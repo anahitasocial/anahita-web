@@ -76,6 +76,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 6. **Recording shows its waveform as you speak:** in the composer, the
    player it will be, with a red stop button and the waveform growing in
    red, in place of a red dot and the time.
+7. **Recording asks the microphone for more:** stereo, its gain control
+   and noise suppression on and echo cancellation off, at 128 kbit/s; and
+   its waveform is drawn on a decibel scale, so that an ordinary voice
+   fills it.
 
 ### Fixed
 

@@ -74,16 +74,26 @@ const peaksOf = (samples, count = 100) => {
   return loudest > 0 ? out.map((value) => { return Math.floor((value * 255) / loudest); }) : out;
 };
 
-// How loud the microphone is at one moment, from 0 to 255: the furthest
-// a reading strays from silence (128), from an analyser's time-domain
-// bytes, doubled, as speech seldom reaches the edges.
+// How loud the microphone is at one moment, from 0 to 255, on a decibel
+// scale, as ears hear it and voice memo apps draw it: from 50 dB below the
+// loudest a microphone takes (0) to the loudest (255). On a straight scale
+// ordinary speech, which seldom reaches a quarter of the loudest, drew low
+// bars, as if the microphone heard nothing (the user, 2026-11-29). Read
+// from an analyser's time-domain bytes, where 128 is silence.
+const FLOOR_DB = 50;
+
 const loudnessOf = (bytes) => {
   let loudest = 0;
   const length = bytes ? bytes.length : 0;
   for (let i = 0; i < length; i += 1) {
     loudest = Math.max(loudest, Math.abs(bytes[i] - 128));
   }
-  return Math.min(255, loudest * 2);
+  if (loudest === 0) {
+    return 0;
+  }
+  const decibels = 20 * Math.log10(Math.min(1, loudest / 128));
+  const share = Math.max(0, (decibels + FLOOR_DB) / FLOOR_DB);
+  return Math.round(share * 255);
 };
 
 // The waveform drawn while recording: the newest `count` levels, from the

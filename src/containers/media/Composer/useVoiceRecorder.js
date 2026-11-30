@@ -12,6 +12,21 @@ import audioPlayer from '../../../utils/audioPlayer';
 // Chrome and Firefox record; Opus in Ogg. The services take all three.
 const KINDS = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
 
+// What the microphone is asked for (the user, 2026-11-29): stereo; the
+// browser's gain control on, which raises a quiet voice; noise suppression
+// on, for a voice note; echo cancellation off, as nothing plays while
+// recording and it thins a voice. Asked for, not demanded: a browser that
+// cannot do one does as it does, and records all the same.
+const MICROPHONE = {
+  channelCount: 2,
+  autoGainControl: true,
+  noiseSuppression: true,
+  echoCancellation: false,
+};
+
+// What the recorder keeps: 128 kbit/s, as the server keeps a sound.
+const BITS_PER_SECOND = 128000;
+
 const EXTENSIONS = { 'audio/mp4': 'm4a', 'audio/webm': 'webm', 'audio/ogg': 'ogg' };
 
 // Whether this browser can record at all.
@@ -133,12 +148,12 @@ const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
       return;
     }
     setPhase('asking');
-    window.navigator.mediaDevices.getUserMedia({ audio: true }).then((microphone) => {
+    window.navigator.mediaDevices.getUserMedia({ audio: MICROPHONE }).then((microphone) => {
       stream.current = microphone;
       const kind = kindToRecord();
-      const made = kind ?
-        new window.MediaRecorder(microphone, { mimeType: kind }) :
-        new window.MediaRecorder(microphone);
+      const made = new window.MediaRecorder(microphone, kind ?
+        { mimeType: kind, audioBitsPerSecond: BITS_PER_SECOND } :
+        { audioBitsPerSecond: BITS_PER_SECOND });
       chunks.current = [];
       kept.current = true;
       made.ondataavailable = (event) => {

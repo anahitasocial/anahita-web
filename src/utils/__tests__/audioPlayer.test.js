@@ -110,11 +110,15 @@ describe('the waveform of a sound in the browser', () => {
 });
 
 describe('the waveform while recording', () => {
-  it('reads how loud a moment is from an analyser\'s bytes', () => {
+  it('reads how loud a moment is from an analyser\'s bytes, as ears hear it', () => {
     expect(audioPlayer.loudnessOf([128, 128, 128])).toBe(0);
-    expect(audioPlayer.loudnessOf([128, 160, 100])).toBe(64);
     expect(audioPlayer.loudnessOf([0, 255])).toBe(255);
     expect(audioPlayer.loudnessOf(null)).toBe(0);
+    // On a decibel scale: a quarter of the loudest, ordinary speech, draws
+    // most of the height; a whisper, a little.
+    expect(audioPlayer.loudnessOf([128, 160])).toBe(194);
+    expect(audioPlayer.loudnessOf([128, 129])).toBe(40);
+    expect(audioPlayer.loudnessOf([128, 132])).toBe(101);
   });
 
   it('grows from the left, then moves on', () => {
