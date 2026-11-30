@@ -219,7 +219,8 @@ Recommendations' are.
 
 For somebody signed in, Explore is what they have not found yet: its
 People, Groups and Channels ask for `unfollowed=1`, which leaves out the
-viewer and whoever they follow or asked to follow, and a tab with only
+viewer, whoever they follow, asked to follow or muted, and every profile
+on a server they blocked for themselves, and a tab with only
 those in it is not shown (the user, 2026-11-30). The People page and
 search keep everybody.
 

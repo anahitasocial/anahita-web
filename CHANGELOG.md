@@ -57,8 +57,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    locations, each tab shown only when it has something in it. People, on
    Explore and the People page, in two tabs, Local and Remote, only those
    who chose to be found. Each tab has its own address, Local and Remote
-   too: `/explore/people/local`. Signed in, Explore leaves out you and
-   whoever you follow, in People, Groups and Channels; the People page and
+   too: `/explore/people/local`. Signed in, Explore leaves out you,
+   whoever you follow or muted, and servers you blocked, in People, Groups
+   and Channels; the People page and
    search keep everybody. Needs Anahita Services Embryo.
 
 ### Changed
