@@ -82,7 +82,9 @@ const Explore = () => {
       {found &&
         <>
           {tabs.length > 1 &&
-            <AppBar position="sticky" color="inherit" elevation={1} sx={{ top: 0, mb: 2 }}>
+            // Where it is, not held at the top as the page scrolls (the
+            // user, 2026-11-30).
+            <AppBar position="static" color="inherit" elevation={1} sx={{ mb: 2 }}>
               <Tabs
                 value={tab}
                 onChange={(event, value) => { navigate(`/explore/${value}`, { replace: true }); }}

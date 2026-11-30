@@ -214,7 +214,7 @@ those that did not ask to be hidden from visitors
 (`GET /people/?from=local|remote`); Remote only when somebody is in it. What
 each tab holds is said in it, on a small line under its name. Both rows of
 tabs are the full width, 16 pixels above what they open: Explore's in a
-bar that stays at the top as the page scrolls, People's over a line, as
+bar, which scrolls with the page, People's over a line, as
 Recommendations' are.
 
 ### Hooks and drawing
