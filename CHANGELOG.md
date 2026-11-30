@@ -37,17 +37,14 @@ Works with Anahita Services v1.9.5 or later.
    the fediverse, and an icon under a post of one: they give their handle,
    kept in their browser, and are sent to their own server's page for it.
    Needs Anahita Services v1.8.1 or later.
-
 6. **Find by name, in a profile's followers and following:** a search box
    under the tabs narrows the open list, with Latest or Oldest beside it.
-
 7. **An audio post's own player:** the cover with a round play button,
    and the sound's waveform as the progress bar, tapped or dragged to go to
    a place, with the time played and the time left. One sound plays at a
-   time, and the ⋮ menu sets the speed, 1×, 1.5× or 2×, for every sound.
-   The waveform needs Anahita Services v1.9.0 or later; a sound posted before has
-   even bars.
-
+   time, and a cog on the player sets the speed, 1×, 1.5× or 2×, for every
+   sound. The waveform needs Anahita Services v1.9.0 or later; a sound
+   posted before has even bars.
 8. **A cover for an audio post:** Add cover in its ⋮ menu, and Change or
    Remove it there. Without one, the player shows the picture the file
    carried, or the author's profile photo.
