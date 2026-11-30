@@ -72,6 +72,9 @@ export default {
   },
   open: 'Followers: {{ count }}. Show who they are',
   failed: 'This list could not be loaded.',
+  // Finding somebody in one of the lists by name.
+  search: 'Find by name',
+  noMatch: 'Nobody here has that name.',
   none: {
     followers: 'No followers to show.',
     leaders: 'Not following anybody you can see.',
@@ -86,9 +89,9 @@ export default {
       waiting: 'Invited',
     },
     search: 'Find a follower by name',
-    help: 'You can invite the people who follow you. Each of them is told, and chooses.',
-    noFollowers: 'Nobody follows you yet, so there is nobody to invite.',
-    noMatch: 'None of your followers has that name.',
+    help: 'Your followers who do not follow it yet. Each is told, and chooses.',
+    noFollowers: 'None of your followers is left to invite.',
+    noMatch: 'Nobody left to invite has that name.',
     send_one: 'Invite {{ count }} person',
     send_other: 'Invite {{ count }} people',
     send_zero: 'Invite',
@@ -110,7 +113,8 @@ export default {
       already_follower: 'Follows the group already',
       not_follower: 'Does not follow you',
       blocked: 'Cannot be invited',
-      cooldown: 'Declined not long ago',
+      // Declined lately: the inviter is not told so.
+      cooldown: 'Can’t be invited yet',
       pending: 'Invited already',
       requested: 'Has asked to follow, and is waiting for an answer',
       unavailable: 'Cannot be invited',

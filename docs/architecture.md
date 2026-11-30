@@ -1639,9 +1639,14 @@ to three lists:
   profile. Only for somebody signed in, on a profile that is not their own.
  Each is
 read when first opened and more of it as its end is scrolled to, whoever
-followed most lately first. The order is a small menu at the right of the
-dialog's title, Latest or Oldest (`?dir=asc`); it was a row of its own under
-the tabs. Each tab's count is in grey after its name, as on the search
+followed most lately first. Under the tabs is one row, as Threads has it: a
+search box, **Find by name**, that narrows the open list to the names and
+handles holding what is typed (`?q=`, a moment after the typing stops), and
+the order, Latest or Oldest (`?dir=asc`), a small menu at its end, its icon
+alone on a mobile (roadmap row 183). A new search or order reads every list
+again; a page that comes back for an earlier one is dropped. The dialog keeps
+one height on a desktop, so that it stays put as a search narrows the list.
+Each tab's count is in grey after its name, as on the search
 page. Whoever looks after the profile can remove a follower there: a
 person their own, a group's administrators the group's (roadmap row 150),
 after a confirmation that says it is not a block. The row leaves the list
@@ -1853,10 +1858,16 @@ tab in its router state, `{ tab: 'rules' }`).
 
 A group's page has **Invite** for whoever the group lets invite
 (`authorized.invite`). It opens `containers/actors/Invite`: the viewer's own
-followers, found by name and ticked, up to 50 at a time. The server answers
-for each person, and its answer is shown beside the name (`utils/invites.js`).
-Whoever looks after the group has a second tab, **Invited**, with who is still
-to answer and a way to take an invitation back.
+followers who do not follow the group yet, found by name and ticked, up to 50
+at a time (`GET /socialgraph/:id/invites/candidates/`, roadmap row 183).
+Anybody who follows it already, or has asked to, is not in the list. Somebody
+with an invitation waiting, or who declined lately, is there, greyed, and
+cannot be ticked: "Invited already", or "Can’t be invited yet" for a
+refusal, which the inviter is not told of. After Invite, the server's answer for each person is shown
+beside the name in the same way (`utils/invites.js`). Cancel and Invite share
+the foot of the dialog, each half its width. Whoever looks after the group
+has a second tab, **Invited**, with who is still to answer and a way to take
+an invitation back; there the foot has Close alone.
 
 The person invited answers with `containers/controls/InviteAnswer.jsx`,
 Decline and Accept, in three places: on the notification, on the group's page,

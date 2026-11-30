@@ -43,6 +43,17 @@ function invite({ actor, personIds }) {
   return axios.post(`/socialgraph/${actor.id}/invites`, { personIds });
 }
 
+// The viewer's followers who could be invited to an actor: the ones who do
+// not follow it yet, each with why not yet when they cannot be asked again
+// (an invitation waits, or they declined lately).
+function inviteCandidates({
+  actor, start = 0, limit = 20, q,
+}) {
+  return axios.get(`/socialgraph/${actor.id}/invites/candidates/`, {
+    params: { start, limit, q },
+  });
+}
+
 function invites({ actor, start = 0, limit = 20 }) {
   return axios.get(`/socialgraph/${actor.id}/invites/`, {
     params: { start, limit },
@@ -96,6 +107,7 @@ export default {
   withdrawFollowRequest,
   invite,
   invites,
+  inviteCandidates,
   withdrawInvite,
   acceptInvite,
   declineInvite,

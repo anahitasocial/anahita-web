@@ -71,6 +71,9 @@ export default {
   },
   open: 'Abonnés : {{ count }}. Voir qui ils sont',
   failed: 'Cette liste n\'a pas pu être chargée.',
+  // Finding somebody in one of the lists by name.
+  search: 'Trouver par nom',
+  noMatch: 'Personne ici ne porte ce nom.',
   none: {
     followers: 'Aucun abonné à afficher.',
     leaders: 'Aucun abonnement que vous puissiez voir.',
@@ -85,9 +88,9 @@ export default {
       waiting: 'Invités',
     },
     search: 'Trouver un abonné par son nom',
-    help: 'Vous pouvez inviter les personnes qui vous suivent. Chacune est prévenue et choisit.',
-    noFollowers: 'Personne ne vous suit encore : il n\'y a personne à inviter.',
-    noMatch: 'Aucun de vos abonnés ne porte ce nom.',
+    help: 'Vos abonnés qui ne le suivent pas encore. Chacun est prévenu et choisit.',
+    noFollowers: 'Il ne reste aucun de vos abonnés à inviter.',
+    noMatch: 'Personne à inviter ne porte ce nom.',
     send_one: 'Inviter {{ count }} personne',
     send_other: 'Inviter {{ count }} personnes',
     send_zero: 'Inviter',
@@ -109,7 +112,8 @@ export default {
       already_follower: 'Suit déjà le groupe',
       not_follower: 'Ne vous suit pas',
       blocked: 'Ne peut pas être invité',
-      cooldown: 'A refusé récemment',
+      // Declined lately: the inviter is not told so.
+      cooldown: 'Ne peut pas encore être invité',
       pending: 'Déjà invité',
       requested: 'A demandé à suivre et attend une réponse',
       unavailable: 'Ne peut pas être invité',

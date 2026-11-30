@@ -71,6 +71,9 @@ export default {
   },
   open: 'Follower: {{ count }}. Zeigen, wer sie sind',
   failed: 'Diese Liste konnte nicht geladen werden.',
+  // Finding somebody in one of the lists by name.
+  search: 'Nach Namen finden',
+  noMatch: 'Niemand hier heißt so.',
   none: {
     followers: 'Keine Follower zu zeigen.',
     leaders: 'Folgt niemandem, den du sehen kannst.',
@@ -85,9 +88,9 @@ export default {
       waiting: 'Eingeladen',
     },
     search: 'Follower nach Namen finden',
-    help: 'Du kannst die Leute einladen, die dir folgen. Alle werden benachrichtigt und entscheiden selbst.',
-    noFollowers: 'Noch folgt dir niemand, daher gibt es niemanden zum Einladen.',
-    noMatch: 'Niemand von deinen Followern heißt so.',
+    help: 'Deine Follower, die noch nicht folgen. Alle werden benachrichtigt und entscheiden selbst.',
+    noFollowers: 'Von deinen Followern ist niemand mehr einzuladen.',
+    noMatch: 'Niemand, den du noch einladen kannst, heißt so.',
     send_one: '{{ count }} Person einladen',
     send_other: '{{ count }} Personen einladen',
     send_zero: 'Einladen',
@@ -109,7 +112,8 @@ export default {
       already_follower: 'Folgt der Gruppe schon',
       not_follower: 'Folgt dir nicht',
       blocked: 'Kann nicht eingeladen werden',
-      cooldown: 'Hat vor Kurzem abgelehnt',
+      // Declined lately: the inviter is not told so.
+      cooldown: 'Kann noch nicht eingeladen werden',
       pending: 'Schon eingeladen',
       requested: 'Hat angefragt, ob sie folgen darf, und wartet auf eine Antwort',
       unavailable: 'Kann nicht eingeladen werden',

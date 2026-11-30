@@ -1,5 +1,5 @@
 // Inviting people to follow a group: what the server said became of each
-// person, and which of the viewer's followers can still be ticked.
+// person, and which of the viewer's followers can be ticked, or not yet.
 //
 // Plain functions, so they can be tested without the dialog.
 
@@ -35,6 +35,21 @@ const resultKey = (result) => {
     'socialgraph:invite.results.unavailable';
 };
 
+// A page of the people who could be invited, as a list of profiles: each
+// person with why they cannot be asked again yet beside them (`standing`:
+// pending or cooldown), so that it pages as any list of profiles does.
+const candidates = (response = {}) => {
+  const rows = Array.isArray(response.data) ? response.data : [];
+  return {
+    ...response,
+    data: rows.filter((row) => {
+      return row && row.person;
+    }).map((row) => {
+      return { ...row.person, standing: row.standing || null };
+    }),
+  };
+};
+
 // How many of the people named were invited.
 const invitedCount = (rows = []) => {
   return (rows || []).filter((row) => {
@@ -58,6 +73,7 @@ export default {
   INVITED,
   byPerson,
   resultKey,
+  candidates,
   invitedCount,
   toggle,
 };

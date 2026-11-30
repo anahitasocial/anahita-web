@@ -36,6 +36,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    kept in their browser, and are sent to their own server's page for it.
    Needs Anahita Services from Embryo after v1.8.0.
 
+6. **Find by name, in a profile's followers and following:** a search box
+   under the tabs narrows the open list, with Latest or Oldest beside it.
+
 ### Changed
 
 1. **An article's cover is the shape of a link card,** 1.91 to 1, on its
@@ -43,11 +46,17 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    in place of a profile's wide band: its author sees it as it is shown on
    Bluesky, Mastodon and wherever its link is pasted. Nothing is stretched:
    a picture of another shape is cropped to its middle, as cards do.
-2. **A note going to Bluesky holds 300 characters,** Bluesky's own, in
+2. **Inviting people to follow a group or an event lists only those who
+   could follow it:** your followers who follow it already are left out,
+   and anybody with an invitation waiting, or who declined lately, is
+   greyed, with why. Cancel and Invite share the foot of the dialog, and it
+   keeps its height as you search. Needs Anahita Services Embryo
+   (`/socialgraph/:id/invites/candidates/`).
+3. **A note going to Bluesky holds 300 characters,** Bluesky's own, in
    place of 500 with a warning at 300: it goes there whole, never cut with
    a link back to the rest here. Longer words are split into a thread, as
    past 500 before.
-3. **An article's words are a little smaller on its page:** 17 px on a wide
+4. **An article's words are a little smaller on its page:** 17 px on a wide
    screen and 16 px on a mobile, as every post is there, where they were
    18 px; the room between their lines stays.
 

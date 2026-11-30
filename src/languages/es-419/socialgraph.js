@@ -71,6 +71,9 @@ export default {
   },
   open: 'Seguidores: {{ count }}. Mostrar quiénes son',
   failed: 'No se pudo cargar esta lista.',
+  // Finding somebody in one of the lists by name.
+  search: 'Buscar por nombre',
+  noMatch: 'Nadie aquí tiene ese nombre.',
   none: {
     followers: 'No hay seguidores que mostrar.',
     leaders: 'No sigue a nadie que puedas ver.',
@@ -85,9 +88,9 @@ export default {
       waiting: 'Invitaciones',
     },
     search: 'Buscar un seguidor por nombre',
-    help: 'Puedes invitar a las personas que te siguen. Cada una recibe un aviso y decide.',
-    noFollowers: 'Todavía nadie te sigue, así que no hay nadie a quien invitar.',
-    noMatch: 'Ninguno de tus seguidores tiene ese nombre.',
+    help: 'Tus seguidores que aún no lo siguen. Cada uno recibe un aviso y decide.',
+    noFollowers: 'No queda ninguno de tus seguidores por invitar.',
+    noMatch: 'Nadie por invitar tiene ese nombre.',
     send_one: 'Invitar a {{ count }} persona',
     send_other: 'Invitar a {{ count }} personas',
     send_zero: 'Invitar',
@@ -109,7 +112,8 @@ export default {
       already_follower: 'Ya sigue el grupo',
       not_follower: 'No te sigue',
       blocked: 'No se puede invitar',
-      cooldown: 'Rechazó hace poco',
+      // Declined lately: the inviter is not told so.
+      cooldown: 'Aún no se puede invitar',
       pending: 'Ya tiene una invitación',
       requested: 'Pidió seguir y espera una respuesta',
       unavailable: 'No se puede invitar',

@@ -40,3 +40,25 @@ describe('ticking people', () => {
     expect(invites.toggle(chosen, 1, 2)).toEqual([2]);
   });
 });
+
+describe('who could be invited', () => {
+  it('pages as a list of profiles, each with why not yet', () => {
+    const page = invites.candidates({
+      data: [
+        { person: { id: 2, name: 'Amos' } },
+        { person: { id: 3, name: 'Naomi' }, standing: 'pending' },
+        { standing: 'cooldown' },
+      ],
+      pagination: { total: 2 },
+    });
+    expect(page.data).toEqual([
+      { id: 2, name: 'Amos', standing: null },
+      { id: 3, name: 'Naomi', standing: 'pending' },
+    ]);
+    expect(page.pagination).toEqual({ total: 2 });
+  });
+
+  it('is empty when nothing came', () => {
+    expect(invites.candidates({}).data).toEqual([]);
+  });
+});

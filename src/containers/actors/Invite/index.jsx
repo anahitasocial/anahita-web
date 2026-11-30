@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
@@ -17,7 +17,6 @@ import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import Stack from '@mui/material/Stack';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
@@ -48,11 +47,12 @@ const WAITING = 'waiting';
 
 // Inviting people to follow a group.
 //
-// Who can be invited is the viewer's own followers: the list is theirs,
-// found by name, and each is ticked. The server answers for each person,
-// and what it said is shown beside their name: invited, follows already,
-// declined lately, and so on. Nobody becomes a follower here. They are
-// told, and choose.
+// Who can be invited is the viewer's own followers who do not follow the
+// group yet: the server leaves out the ones who do, or have asked to. The
+// list is found by name, and each is ticked. Somebody with an invitation
+// waiting, or who declined lately, is there but cannot be ticked, with why
+// beside their name; after Invite, so is what the server said of each
+// person. Nobody becomes a follower here. They are told, and choose.
 //
 // Whoever looks after the group also sees who is still to answer, and can
 // take an invitation back.
@@ -65,7 +65,7 @@ const ActorsInvite = ({
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState(FOLLOWERS);
   const [q, setQ] = useState('');
-  // The viewer's followers: { rows, total } once read.
+  // Who could be invited: { rows, total } once read.
   const [people, setPeople] = useState(null);
   const [chosen, setChosen] = useState([]);
   // What the server said of each person asked so far.
@@ -73,20 +73,28 @@ const ActorsInvite = ({
   const [isSending, setIsSending] = useState(false);
   const [waiting, setWaiting] = useState(null);
   const [hasFailed, setHasFailed] = useState(false);
+  // Which search a page answers, so that one that comes back late, for
+  // what was typed before, is dropped.
+  const asked = useRef(0);
 
   const loadPeople = (start, search) => {
-    api.socialgraph.browse({
-      filter: 'followers',
-      actor: viewer,
+    const mine = asked.current;
+    api.socialgraph.inviteCandidates({
+      actor,
       start,
       limit: LIMIT,
       q: search,
     }).then((result) => {
+      if (mine !== asked.current) {
+        return;
+      }
       setPeople((before) => {
-        return socialgraph.merge(before, result.data, start);
+        return socialgraph.merge(before, invites.candidates(result.data), start);
       });
     }).catch(() => {
-      setHasFailed(true);
+      if (mine === asked.current) {
+        setHasFailed(true);
+      }
     });
   };
 
@@ -116,6 +124,7 @@ const ActorsInvite = ({
       return undefined;
     }
 
+    asked.current += 1;
     setPeople(null);
     const timer = setTimeout(() => {
       loadPeople(0, q);
@@ -124,7 +133,7 @@ const ActorsInvite = ({
     return () => {
       clearTimeout(timer);
     };
-  }, [open, q, viewer.id]);
+  }, [open, q, viewer.id, actor.id]);
 
   useEffect(() => {
     if (open && tab === WAITING && waiting === null) {
@@ -162,6 +171,15 @@ const ActorsInvite = ({
         const { [person.id]: gone, ...rest } = before;
         return rest;
       });
+      // They can be invited again.
+      setPeople((before) => {
+        return before && {
+          ...before,
+          rows: before.rows.map((row) => {
+            return row.id === person.id ? { ...row, standing: null } : row;
+          }),
+        };
+      });
     }).catch(() => {
       alertError(i18n.t('socialgraph:invite.failed'));
     });
@@ -186,6 +204,8 @@ const ActorsInvite = ({
         }}
         fullWidth
         maxWidth="sm"
+        // One height, so that it stays put as a search narrows the list.
+        slotProps={{ paper: { sx: { height: 'min(640px, calc(100% - 64px))' } } }}
         aria-labelledby={`invite-title-${actor.id}`}
       >
         <DialogTitle id={`invite-title-${actor.id}`}>
@@ -246,13 +266,14 @@ const ActorsInvite = ({
             >
               <List disablePadding>
                 {people.rows.map((person) => {
-                  const result = results[person.id];
+                  // What the server said after Invite, or why not yet.
+                  const result = results[person.id] || person.standing;
                   const labelId = `invite-person-${person.id}`;
                   return (
                     <ListItem key={`invite-${person.id}`} divider disablePadding>
                       <ListItemButton
-                        // Somebody already answered for is not asked again
-                        // from here.
+                        // Somebody already answered for, or still to
+                        // answer, is not asked again from here.
                         disabled={Boolean(result) || isSending}
                         onClick={() => {
                           setChosen(invites.toggle(chosen, person.id, MAX));
@@ -320,28 +341,29 @@ const ActorsInvite = ({
             </List>}
         </DialogContent>
         <DialogActions>
-          {/* Side by side, each half the width: Close, then the one that
-              does it. */}
-          <Stack direction="row" spacing={1} sx={{ width: '100%', justifyContent: 'flex-end' }}>
+          {/* A pair side by side, each half the width: Cancel, then the
+              one that does it. Who is invited is only looked at, so Close
+              is alone there, its own size, at the right. */}
+          <Button
+            fullWidth={tab === FOLLOWERS}
+            disabled={isSending}
+            onClick={() => {
+              setOpen(false);
+            }}
+          >
+            {i18n.t(tab === FOLLOWERS ? 'actions:cancel' : 'commons:close')}
+          </Button>
+          {tab === FOLLOWERS &&
             <Button
-              disabled={isSending}
-              onClick={() => {
-                setOpen(false);
-              }}
+              fullWidth
+              variant="contained"
+              color="primary"
+              disabled={isSending || chosen.length === 0}
+              onClick={handleSend}
             >
-              {i18n.t('commons:close')}
-            </Button>
-            {tab === FOLLOWERS &&
-              <Button
-                variant="contained"
-                color="primary"
-                disabled={isSending || chosen.length === 0}
-                onClick={handleSend}
-              >
-                {!isSending && i18n.t('socialgraph:invite.send', { count: chosen.length })}
-                {isSending && <CircularProgress size={24} />}
-              </Button>}
-          </Stack>
+              {!isSending && i18n.t('socialgraph:invite.send', { count: chosen.length })}
+              {isSending && <CircularProgress size={24} color="inherit" />}
+            </Button>}
         </DialogActions>
       </Dialog>
     </>
