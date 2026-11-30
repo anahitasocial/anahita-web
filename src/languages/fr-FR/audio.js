@@ -21,12 +21,13 @@ export default {
     failed: 'Un problème est survenu et le son n’a pas pu être publié.',
   },
   // The player (components/AudioPlayer.jsx, roadmap row 184): where the
-  // sound is, for screen readers, the time left, and the speed in a post's
-  // menu.
+  // sound is, for screen readers, the time left, and its settings behind
+  // a cog: the speed.
   player: {
     position: 'Position',
     left: 'il reste {{time}}',
-    speedOf: 'Vitesse : {{speed}}',
+    settings: 'Réglages du lecteur',
+    speed: 'Vitesse',
   },
   // An audio post's cover, in its menu (roadmap row 184, phase 2).
   cover: {

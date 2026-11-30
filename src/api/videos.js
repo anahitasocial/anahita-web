@@ -40,6 +40,17 @@ const sendPart = (url, blob, { onProgress, signal } = {}) => {
   });
 };
 
+// A sound's cover, chosen in the composer, sent while the sound is
+// (roadmap row 184): the worker makes it the post's cover, so that it is
+// there when the post first goes out.
+const cover = (upload, file) => {
+  const form = new FormData();
+  form.append('cover', file);
+  return axios.post(`/videos/uploads/${upload.id}/cover`, form, {
+    headers: { 'content-type': 'multipart/form-data' },
+  });
+};
+
 // Everything sent: the server makes one file of it and prepares the video.
 const complete = (upload) => {
   return axios.post(`/videos/uploads/${upload.id}/complete`);
@@ -74,6 +85,7 @@ const readElsewhere = (postId) => {
 };
 
 export default {
+  cover,
   askElsewhere,
   readElsewhere,
   start,

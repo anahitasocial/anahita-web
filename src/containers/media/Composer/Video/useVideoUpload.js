@@ -269,7 +269,10 @@ const useVideoUpload = () => {
   // it (after_upload) so that the server makes them in order. What is
   // followed is the last: it is ready when the whole thread is, and fails
   // when any before it does.
-  const start = async (owner, post, file, more = []) => {
+  // `cover`, a picture its author chose for the first file when it is a
+  // sound (roadmap row 184), sent with it before it is complete; one the
+  // server refuses leaves the sound to go without it.
+  const start = async (owner, post, file, more = [], cover = null) => {
     // Only a single upload is begun again with Try again: of a thread, some
     // may be posted already.
     last.current = more.length === 0 ? { owner, post, file } : null;
@@ -300,6 +303,10 @@ const useVideoUpload = () => {
         // eslint-disable-next-line no-await-in-loop
         upload = (await api.start(step.owner, said, step.file)).data;
         begun.current.push(upload);
+        if (at === 0 && cover) {
+          // eslint-disable-next-line no-await-in-loop
+          await api.cover(upload, cover).catch(() => {});
+        }
         set({ upload });
         // eslint-disable-next-line no-await-in-loop
         await sendParts(upload, step.file, signal, sent, total);

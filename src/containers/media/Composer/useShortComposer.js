@@ -138,6 +138,7 @@ const useShortComposer = ({
       photosReady,
       people: files.people,
       video,
+      cover: files.cover,
       linkPreviewUrl: linkPreview.url,
       threadParts,
     }, {

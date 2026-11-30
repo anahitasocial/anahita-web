@@ -43,6 +43,8 @@ const useShortFiles = ({
   const [isTagging, setIsTagging] = useState(false);
   const [video, setVideo] = useState(null);
   const [videoProblem, setVideoProblem] = useState('');
+  // A sound's cover, chosen before it is posted (roadmap row 184).
+  const [cover, setCover] = useState(null);
 
   const canPhotos = kinds.isOffered(takes, 'photo', nodeInfo);
   const canVideo = kinds.isOffered(takes, 'video', nodeInfo);
@@ -75,6 +77,7 @@ const useShortFiles = ({
     }
     setVideoProblem('');
     setVideo(chosen);
+    setCover(null);
     choices.noticeFiles([chosen]);
     setIsAddingPhotos(false);
     // A video posted earlier that is done, or failed, is let go.
@@ -107,6 +110,18 @@ const useShortFiles = ({
       }
     };
   }, [listenTo]);
+
+  // The cover, shown in the player before it is posted.
+  const coverUrl = useMemo(() => {
+    return cover ? URL.createObjectURL(cover) : '';
+  }, [cover]);
+  useEffect(() => {
+    return () => {
+      if (coverUrl) {
+        URL.revokeObjectURL(coverUrl);
+      }
+    };
+  }, [coverUrl]);
 
   // The last photo taken out: the place for them closes, as it opened.
   const hadPhotos = useRef(false);
@@ -178,9 +193,20 @@ const useShortFiles = ({
     },
     removeVideo: () => {
       setVideo(null);
+      setCover(null);
+    },
+    cover,
+    coverUrl,
+    // A picture chosen as the sound's cover, or none.
+    chooseCover: (file) => {
+      setCover(file && file.type && file.type.startsWith('image/') ? file : null);
+    },
+    removeCover: () => {
+      setCover(null);
     },
     // All of it let go, once the post is made.
     clear: () => {
+      setCover(null);
       setPhotoItems([]);
       setPeople([]);
       setPhotoPoint(null);

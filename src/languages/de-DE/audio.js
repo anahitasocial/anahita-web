@@ -21,12 +21,13 @@ export default {
     failed: 'Etwas ist schiefgelaufen, und das Audio konnte nicht veröffentlicht werden.',
   },
   // The player (components/AudioPlayer.jsx, roadmap row 184): where the
-  // sound is, for screen readers, the time left, and the speed in a post's
-  // menu.
+  // sound is, for screen readers, the time left, and its settings behind
+  // a cog: the speed.
   player: {
     position: 'Position',
     left: 'noch {{time}}',
-    speedOf: 'Tempo: {{speed}}',
+    settings: 'Player-Einstellungen',
+    speed: 'Tempo',
   },
   // An audio post's cover, in its menu (roadmap row 184, phase 2).
   cover: {

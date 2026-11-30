@@ -6,8 +6,10 @@ import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import AddCoverIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
 import CloseIcon from '@mui/icons-material/Close';
+import RemoveCoverIcon from '@mui/icons-material/HideImageOutlined';
 import VideoIcon from '@mui/icons-material/VideocamOutlined';
 
 import AudioPlayer from '../../../components/AudioPlayer';
@@ -127,6 +129,37 @@ const ShortWords = ({ composer, thread }) => {
           <Typography variant="body2" sx={{ flexGrow: 1, overflowWrap: 'anywhere' }}>
             {`${video.name} · ${videos.megabytes(video.size)}`}
           </Typography>
+          {/* A sound's cover, chosen before it is posted, so that it is
+              there when the post first goes out (roadmap row 184): Add
+              cover, or, once chosen, Remove cover. */}
+          {!busy && isSound && !files.cover &&
+            <IconButton
+              size="small"
+              component="label"
+              aria-label={i18n.t('audio:cover.add')}
+              title={i18n.t('audio:cover.add')}
+            >
+              <AddCoverIcon fontSize="small" />
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                hidden
+                onChange={(event) => {
+                  files.chooseCover(event.target.files && event.target.files[0]);
+                  // eslint-disable-next-line no-param-reassign
+                  event.target.value = '';
+                }}
+              />
+            </IconButton>}
+          {!busy && isSound && files.cover &&
+            <IconButton
+              size="small"
+              aria-label={i18n.t('audio:cover.remove')}
+              title={i18n.t('audio:cover.remove')}
+              onClick={files.removeCover}
+            >
+              <RemoveCoverIcon fontSize="small" />
+            </IconButton>}
           {!busy &&
             <IconButton
               size="small"
@@ -148,7 +181,10 @@ const ShortWords = ({ composer, thread }) => {
           <AudioPlayer
             audio={{ url: files.listenTo, duration: sound.duration, peaks: sound.peaks }}
             title={i18n.t('composer:listenBack')}
-            post={{ author: viewer }}
+            post={{
+              author: viewer,
+              coverUrls: files.coverUrl ? { medium: { url: files.coverUrl } } : null,
+            }}
             padded={false}
           />
         </Box>}

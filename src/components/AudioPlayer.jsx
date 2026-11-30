@@ -3,11 +3,18 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import ListSubheader from '@mui/material/ListSubheader';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import Slider from '@mui/material/Slider';
 import Typography from '@mui/material/Typography';
 
 import PauseIcon from '@mui/icons-material/PauseRounded';
 import PlayIcon from '@mui/icons-material/PlayArrowRounded';
+import CheckIcon from '@mui/icons-material/Check';
+import SettingsIcon from '@mui/icons-material/SettingsOutlined';
+
+import MenuItemLabel from './MenuItemLabel';
 
 import i18n from '../languages';
 import audioPlayer from '../utils/audioPlayer';
@@ -22,8 +29,8 @@ import videos from '../utils/videos';
 // in the theme's colour and the rest in grey, tapped or dragged to go to a
 // place. Under it, the time played and the time left. The waveform is drawn
 // from the peaks the worker measured; a sound from before they were
-// measured has even bars. Speed is chosen in the post's ⋮ menu, for every
-// sound (utils/audioPlayer).
+// measured has even bars. Speed is chosen behind the cog at the end of its
+// times, for every sound (utils/audioPlayer).
 //
 // MUI's Slider lies over the waveform, unseen: it takes the taps, the drags
 // and the arrow keys, and tells a screen reader where the sound is. Nothing
@@ -89,10 +96,15 @@ const AudioPlayer = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState((audio && audio.duration) || 0);
+  // The player's own settings, behind its cog (the user, 2026-11-29): the
+  // speed, for every sound.
+  const [settingsAt, setSettingsAt] = useState(null);
+  const [speed, setSpeed] = useState(audioPlayer.speed);
 
   // The speed chosen in a post's menu, for every sound.
   useEffect(() => {
     const listen = (event) => {
+      setSpeed(event.detail);
       if (element.current) {
         element.current.playbackRate = event.detail;
       }
@@ -251,14 +263,52 @@ const AudioPlayer = ({
           <Typography variant="caption" color="textSecondary">
             {audioPlayer.clock(time)}
           </Typography>
-          <Typography
-            variant="caption"
-            color="textSecondary"
-            aria-label={i18n.t('audio:player.left', { time: audioPlayer.clock(length - time) })}
-          >
-            {`−${audioPlayer.clock(length - time)}`}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Typography
+              variant="caption"
+              color="textSecondary"
+              aria-label={i18n.t('audio:player.left', { time: audioPlayer.clock(length - time) })}
+            >
+              {`−${audioPlayer.clock(length - time)}`}
+            </Typography>
+            <IconButton
+              size="small"
+              aria-label={i18n.t('audio:player.settings')}
+              aria-haspopup="menu"
+              onClick={(event) => { setSettingsAt(event.currentTarget); }}
+              sx={{ p: 0.5, mr: -0.5, color: 'text.secondary' }}
+            >
+              <SettingsIcon sx={{ fontSize: 16 }} />
+            </IconButton>
+          </Box>
         </Box>
+        <Menu
+          anchorEl={settingsAt}
+          open={Boolean(settingsAt)}
+          onClose={() => { setSettingsAt(null); }}
+        >
+          <ListSubheader sx={{ lineHeight: 4 }}>{i18n.t('audio:player.speed')}</ListSubheader>
+          {audioPlayer.SPEEDS.map((each) => {
+            return (
+              <MenuItem
+                key={each}
+                selected={each === speed}
+                onClick={() => {
+                  audioPlayer.setSpeed(each);
+                  setSettingsAt(null);
+                }}
+              >
+                <MenuItemLabel
+                  icon={each === speed ?
+                    <CheckIcon fontSize="small" /> :
+                    <Box component="span" sx={{ width: 20 }} />}
+                >
+                  {audioPlayer.speedLabel(each)}
+                </MenuItemLabel>
+              </MenuItem>
+            );
+          })}
+        </Menu>
       </Box>
       <audio
         ref={element}

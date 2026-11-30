@@ -140,9 +140,17 @@ describe('sendShort', () => {
     sendShort(written({ video }), to);
     expect(to.upload.start).toHaveBeenCalledWith(actor, {
       title: '', content: 'Hello', access: 'public', language: 'en', allowDownload: true,
-    }, video);
+    }, video, [], null);
     expect(added()).toEqual([]);
     expect(to.reset).toHaveBeenCalled();
+  });
+
+  it('sends a sound with the cover chosen for it (roadmap row 184)', () => {
+    const cover = new File(['a picture'], 'cover.jpg', { type: 'image/jpeg' });
+    sendShort(written({ video, cover }), to);
+    const call = to.upload.start.mock.calls[0];
+    expect(call[2]).toBe(video);
+    expect(call[4]).toBe(cover);
   });
 
   it('makes a thread together, the first note taking what a post takes', async () => {

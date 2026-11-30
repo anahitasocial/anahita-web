@@ -49,6 +49,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 8. **A cover for an audio post:** Add cover in its ⋮ menu, and Change or
    Remove it there. Without one, the player shows the picture the file
    carried, or the author's profile photo.
+9. **A cover for a sound in the composer:** Add cover beside the sound
+   recorded or chosen; it goes with the upload, so Bluesky and the
+   fediverse show it from the first moment.
 
 ### Changed
 
@@ -80,6 +83,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    and noise suppression on and echo cancellation off, at 128 kbit/s; and
    its waveform is drawn on a decibel scale, so that an ordinary voice
    fills it.
+8. **An audio player's speed is behind a cog on the player,** not in the
+   post's ⋮ menu.
 
 ### Fixed
 

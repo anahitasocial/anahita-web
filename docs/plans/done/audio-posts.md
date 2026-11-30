@@ -135,3 +135,10 @@ only if the post is sent again, as row 180's article covers.
 | 1. The player | ✅ | 2026-11-29: `components/AudioPlayer.jsx` and `utils/audioPlayer.js`; peaks measured by the worker (`encode.Peaks`), sent as `audio.peaks`; speed in the ⋮ menu. No one-off command for older sounds: few are posted, and they draw even bars |
 | 2. The cover | ✅ | 2026-11-29: Add, Change and Remove cover in the ⋮ menu (`controls/medium/AudioCover.jsx`); identity-image-service keeps it; video-service signs `cover_urls`; the player falls back to the profile photo. Not in the composer: see the phase |
 | 3. The listening card | ✅ | 2026-11-29: `encode.Card` and `video-service/cards`, drawn by the worker and by the API when missing; Bluesky, the fediverse and web-shell send it; the sweeper keeps a live post's cards. Tried on dev: drawn from a cover and with no picture; Bluesky and Mastodon not tried from dev |
+
+After the row, on 2026-11-29, from the user trying it on banu.io: a cover
+can be chosen in the composer and goes with the upload (so Bluesky and
+the fediverse have it at once); the fediverse is sent the square picture,
+not the wide card, which Mastodon cut to its grey middle; every sound is
+brought to an even loudness (-16 LUFS); and the speed moved from the
+post's menu to a cog on the player.

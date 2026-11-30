@@ -27,7 +27,10 @@ const AudioCoverMenuItemsBase = ({
   onDone = null,
 }) => {
   const [isWaiting, setIsWaiting] = useState(false);
+  // A cover set here, which can be removed here; and any cover, one sent
+  // with the sound included, which can be changed (roadmap row 184).
   const hasCover = Boolean(utils.node.getCoverURL(medium, 'medium'));
+  const anyCover = hasCover || Boolean(medium.audio && medium.audio.cover);
   const namespace = utils.node.getNamespace(medium);
 
   const done = () => {
@@ -65,7 +68,7 @@ const AudioCoverMenuItemsBase = ({
   return [
     <MenuItem key="audio-cover-add" component="label" disabled={isWaiting}>
       <MenuItemLabel icon={<AddCoverIcon fontSize="small" />}>
-        {i18n.t(hasCover ? 'audio:cover.change' : 'audio:cover.add')}
+        {i18n.t(anyCover ? 'audio:cover.change' : 'audio:cover.add')}
       </MenuItemLabel>
       <input type="file" accept="image/*" hidden onChange={handleFile} />
     </MenuItem>,

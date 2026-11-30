@@ -12,13 +12,11 @@ import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import SpeedIcon from '@mui/icons-material/SpeedOutlined';
 
 import MenuItemLabel from '../../components/MenuItemLabel';
 
 import permissions from '../../permissions/medium';
 import utils from '../../utils';
-import audioPlayer from '../../utils/audioPlayer';
 
 import ControlNotificationSub from '../controls/medium/NotificationSub';
 import ControlReplyAccess from '../controls/medium/ReplyAccess';
@@ -62,8 +60,6 @@ const MediaMenu = ({
   const [isEditingPhotos, setIsEditingPhotos] = React.useState(false);
   const [isTagging, setIsTagging] = React.useState(false);
   const [isSettingReplies, setIsSettingReplies] = React.useState(false);
-  // The speed sounds play at, shown on an audio post's menu.
-  const [speed, setSpeed] = React.useState(audioPlayer.speed);
   const [isSettingWarning, setIsSettingWarning] = React.useState(false);
   const [isShowingActivity, setIsShowingActivity] = React.useState(false);
 
@@ -188,19 +184,6 @@ const MediaMenu = ({
             {i18n.t('media:activity.title')}
           </MenuItemLabel>
         </MenuItem>
-        {/* An audio post's speed, for every sound (roadmap row 184): each
-            press the next of 1×, 1.5× and 2×, and the menu stays open to
-            show it. */}
-        {medium.audio &&
-          <MenuItem
-            onClick={() => {
-              setSpeed(audioPlayer.setSpeed(audioPlayer.nextSpeed(speed)));
-            }}
-          >
-            <MenuItemLabel icon={<SpeedIcon fontSize="small" />}>
-              {i18n.t('audio:player.speedOf', { speed: audioPlayer.speedLabel(speed) })}
-            </MenuItemLabel>
-          </MenuItem>}
         <ControlSave
           medium={medium}
           onDone={handleClose}

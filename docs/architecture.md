@@ -1053,9 +1053,14 @@ own, because a video is too big to be sent with the post (the services'
     played and the time left under it. MUI's `Slider` lies over the
     waveform, unseen, for taps, drags, the arrow keys and screen readers.
     One sound plays at a time (`utils/audioPlayer.js`), and the speed, 1×,
-    1.5× or 2×, is chosen in the post's ⋮ menu and kept in the browser for
-    every sound. Its picture (phase 2) is the cover its author gave it
-    (Add cover, Change cover and Remove cover in its ⋮ menu,
+    1.5× or 2×, is chosen behind a cog at the end of its times, the
+    player's own settings (the user, 2026-11-29), and kept in the browser
+    for every sound. Its picture (phase 2) is the cover its author gave it:
+    chosen in the composer beside the sound, Add cover (a picture icon
+    beside ✕), sent with the upload before it is complete
+    (`api.videos.cover`, `POST /videos/uploads/:id/cover`), so that it is
+    there when the post first goes out; or later (Add cover, Change cover
+    and Remove cover in its ⋮ menu,
     `controls/medium/AudioCover.jsx`, kept by identity-image-service at
     `/covers/:id/` as any post's cover is, and shown square, centred), then
     the picture the file carried, then the author's profile photo, as

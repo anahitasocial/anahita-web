@@ -21,12 +21,13 @@ export default {
     failed: 'Algo salió mal y no se pudo publicar el audio.',
   },
   // The player (components/AudioPlayer.jsx, roadmap row 184): where the
-  // sound is, for screen readers, the time left, and the speed in a post's
-  // menu.
+  // sound is, for screen readers, the time left, and its settings behind
+  // a cog: the speed.
   player: {
     position: 'Posición',
     left: 'quedan {{time}}',
-    speedOf: 'Velocidad: {{speed}}',
+    settings: 'Ajustes del reproductor',
+    speed: 'Velocidad',
   },
   // An audio post's cover, in its menu (roadmap row 184, phase 2).
   cover: {
