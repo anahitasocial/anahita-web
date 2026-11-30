@@ -97,7 +97,7 @@ export default {
     default: {
       title: 'Téléchargements',
       label: 'Permettre de télécharger les photos et vidéos publiées ici',
-      help: 'Ce avec quoi commence une nouvelle photo ou vidéo. Seules les personnes qui peuvent voir une publication peuvent la télécharger, chaque publication peut être réglée à part, et ce réglage ne change rien à ce qui est déjà publié.',
+      help: 'Ce avec quoi commence une nouvelle photo ou vidéo. Seules les personnes qui peuvent voir une publication peuvent la télécharger, chaque publication peut être réglée à part, et ce réglage ne change rien à ce qui est déjà publié. Les autres serveurs que vos publications atteignent peuvent proposer leur propre téléchargement.',
       saved: 'Enregistré.',
       notSaved: 'Cela n’a pas pu être enregistré.',
     },

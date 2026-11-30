@@ -100,7 +100,7 @@ export default {
     default: {
       title: 'Downloads',
       label: 'Let people download the photos and videos posted here',
-      help: 'What a new photo or video starts with. Only people who can see a post can download it, each post can be set its own way, and changing this changes nothing already posted.',
+      help: 'What a new photo or video starts with. Only people who can see a post can download it, each post can be set its own way, and changing this changes nothing already posted. Other servers your posts reach may offer a download of their own.',
       saved: 'Saved.',
       notSaved: 'That could not be saved.',
     },

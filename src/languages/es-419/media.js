@@ -100,7 +100,7 @@ export default {
     default: {
       title: 'Descargas',
       label: 'Permitir descargar las fotos y los videos publicados aquí',
-      help: 'Con lo que empieza una foto o un video nuevo. Solo quienes pueden ver una publicación pueden descargarla, cada publicación se puede configurar por separado, y cambiar esto no cambia nada de lo ya publicado.',
+      help: 'Con lo que empieza una foto o un video nuevo. Solo quienes pueden ver una publicación pueden descargarla, cada publicación se puede configurar por separado, y cambiar esto no cambia nada de lo ya publicado. Otros servidores a los que llegan tus publicaciones pueden ofrecer su propia descarga.',
       saved: 'Guardado.',
       notSaved: 'No se pudo guardar.',
     },

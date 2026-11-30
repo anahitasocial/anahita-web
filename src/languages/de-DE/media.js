@@ -100,7 +100,7 @@ export default {
     default: {
       title: 'Herunterladen',
       label: 'Leute dürfen die hier veröffentlichten Fotos und Videos herunterladen',
-      help: 'Womit ein neues Foto oder Video beginnt. Nur wer einen Beitrag sehen kann, kann ihn herunterladen, jeder Beitrag lässt sich einzeln einstellen, und eine Änderung hier ändert nichts an dem, was schon veröffentlicht ist.',
+      help: 'Womit ein neues Foto oder Video beginnt. Nur wer einen Beitrag sehen kann, kann ihn herunterladen, jeder Beitrag lässt sich einzeln einstellen, und eine Änderung hier ändert nichts an dem, was schon veröffentlicht ist. Andere Server, die deine Beiträge erreichen, bieten womöglich ihren eigenen Download an.',
       saved: 'Gespeichert.',
       notSaved: 'Das konnte nicht gespeichert werden.',
     },

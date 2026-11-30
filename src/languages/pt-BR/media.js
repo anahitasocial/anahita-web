@@ -100,7 +100,7 @@ export default {
     default: {
       title: 'Downloads',
       label: 'Deixar as pessoas baixarem as fotos e os vídeos publicados aqui',
-      help: 'O padrão de cada nova foto ou vídeo. Só quem pode ver uma publicação pode baixá-la, cada publicação pode ter sua própria configuração, e mudar isto não muda nada do que já foi publicado.',
+      help: 'O padrão de cada nova foto ou vídeo. Só quem pode ver uma publicação pode baixá-la, cada publicação pode ter sua própria configuração, e mudar isto não muda nada do que já foi publicado. Outros servidores que suas publicações alcançam podem oferecer o próprio download.',
       saved: 'Salvo.',
       notSaved: 'Não foi possível salvar.',
     },
