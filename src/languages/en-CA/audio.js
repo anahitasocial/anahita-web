@@ -34,5 +34,6 @@ export default {
     add: 'Add cover',
     change: 'Change cover',
     remove: 'Remove cover',
+    refused: 'The sound is posted without it; you can add a cover on the post.',
   },
 };

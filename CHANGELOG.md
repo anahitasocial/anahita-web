@@ -124,6 +124,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 7. **A post's audience sits in line with its time:** on a mobile, where
    it takes a line of its own under the time, the globe begins where the
    time and the name do.
+8. **A photo just taken as a sound's cover:** it is made ready as any photo
+   is before it is sent, a camera's HEIC made a JPEG and its longest side
+   2048 pixels, where it could be refused for its size and dropped without
+   a word. A cover refused is now said, and the sound goes without it.
 
 ## v1.3.10 Birth, 2026-11-23
 

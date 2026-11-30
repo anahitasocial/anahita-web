@@ -61,8 +61,9 @@ const blobOf = (canvas, type) => {
 
 // The photo to send: the file itself where it is a JPEG or PNG no larger
 // than is kept, and otherwise drawn again, scaled and turned upright. A
-// PNG stays a PNG, which keeps what is see-through in it.
-export const preparePhoto = async (file) => {
+// PNG stays a PNG, which keeps what is see-through in it. `asItIs` is what
+// may go as it is, for a server that takes fewer kinds.
+export const preparePhoto = async (file, asItIs = SENT_AS_IT_IS) => {
   if (!file || typeof window.createImageBitmap !== 'function') {
     return file;
   }
@@ -73,7 +74,7 @@ export const preparePhoto = async (file) => {
     return file;
   }
   const size = sizeFor(picture.width, picture.height);
-  if (!size.scaled && !isHeic(file) && SENT_AS_IT_IS.includes(file.type)) {
+  if (!size.scaled && !isHeic(file) && asItIs.includes(file.type)) {
     picture.close();
     return file;
   }

@@ -34,5 +34,6 @@ export default {
     add: 'Adicionar capa',
     change: 'Trocar capa',
     remove: 'Remover capa',
+    refused: 'O som é publicado sem ela; você pode adicionar uma capa na publicação.',
   },
 };

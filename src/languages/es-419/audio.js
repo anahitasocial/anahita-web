@@ -34,5 +34,6 @@ export default {
     add: 'Agregar portada',
     change: 'Cambiar portada',
     remove: 'Quitar portada',
+    refused: 'El sonido se publica sin ella; puedes agregar una portada en la publicación.',
   },
 };

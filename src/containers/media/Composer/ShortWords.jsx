@@ -21,6 +21,7 @@ import LIMITS from '../../../constants/limits';
 import i18n from '../../../languages';
 import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
+import { PHOTO_TYPES } from '../../../utils/preparePhoto';
 import videos from '../../../utils/videos';
 import AttachButtons from './AttachButtons';
 import RecordingPlayer from './RecordingPlayer';
@@ -142,7 +143,7 @@ const ShortWords = ({ composer, thread }) => {
               <AddCoverIcon fontSize="small" />
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept={PHOTO_TYPES.join(',')}
                 hidden
                 onChange={(event) => {
                   files.chooseCover(event.target.files && event.target.files[0]);

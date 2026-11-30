@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
 import api from '../../../../api/videos';
+import appActions from '../../../../actions/app';
 import audio from '../../../../utils/audio';
+import uploads from '../../../../utils/upload';
 import videos from '../../../../utils/videos';
 import i18n from '../../../../languages';
 
@@ -122,6 +125,7 @@ const useWakeLock = () => {
 // videos:problems, when it failed, and `kind`, `video` or `audio`, what the
 // file is.
 const useVideoUpload = () => {
+  const dispatch = useDispatch();
   const [state, setState] = useState({
     phase: 'idle',
     percent: 0,
@@ -305,7 +309,11 @@ const useVideoUpload = () => {
         begun.current.push(upload);
         if (at === 0 && cover) {
           // eslint-disable-next-line no-await-in-loop
-          await api.cover(upload, cover).catch(() => {});
+          await api.cover(upload, cover).catch((failure) => {
+            // Said, not lost: the sound goes without it (the user,
+            // 2026-11-30, after a photo just taken went missing).
+            dispatch(appActions.alert.error(`${i18n.t(uploads.refusalKey(failure))} ${i18n.t('audio:cover.refused')}`));
+          });
         }
         set({ upload });
         // eslint-disable-next-line no-await-in-loop

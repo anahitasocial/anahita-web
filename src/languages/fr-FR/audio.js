@@ -34,5 +34,6 @@ export default {
     add: 'Ajouter une pochette',
     change: 'Changer la pochette',
     remove: 'Retirer la pochette',
+    refused: 'Le son est publié sans elle ; vous pouvez ajouter une pochette sur la publication.',
   },
 };

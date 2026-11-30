@@ -34,5 +34,6 @@ export default {
     add: 'Cover hinzufügen',
     change: 'Cover ändern',
     remove: 'Cover entfernen',
+    refused: 'Der Ton wird ohne es veröffentlicht; du kannst dem Beitrag ein Cover hinzufügen.',
   },
 };

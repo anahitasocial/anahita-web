@@ -6,6 +6,7 @@ import i18n from '../../../languages';
 import audioFiles from '../../../utils/audio';
 import chosenMedia from '../../../utils/chosenMedia';
 import photoPosition from '../../../utils/photoPosition';
+import { preparePhoto } from '../../../utils/preparePhoto';
 import kinds from '../../../utils/postKinds';
 import useVoiceRecorder, { canRecord } from './useVoiceRecorder';
 
@@ -22,6 +23,10 @@ import useVoiceRecorder, { canRecord } from './useVoiceRecorder';
 //   upload    the app's (Video/SharedVideoUpload): one file on its way at a
 //             time
 //   busy      while the post is being sent
+// What a sound's cover may be sent as when it needs nothing done:
+// video-service takes JPEG, PNG, WebP and GIF, not AVIF.
+const COVER_AS_IT_IS = ['image/jpeg', 'image/png', 'image/webp'];
+
 const useShortFiles = ({
   open,
   takes,
@@ -197,9 +202,16 @@ const useShortFiles = ({
     },
     cover,
     coverUrl,
-    // A picture chosen as the sound's cover, or none.
+    // A picture chosen as the sound's cover, or none: made ready as a photo
+    // is, no larger than is kept, a camera's HEIC made a JPEG, so that a
+    // photo just taken is not refused for its size (the user, 2026-11-30).
+    // What video-service takes as it is: JPEG, PNG and WebP.
     chooseCover: (file) => {
-      setCover(file && file.type && file.type.startsWith('image/') ? file : null);
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        setCover(null);
+        return;
+      }
+      preparePhoto(file, COVER_AS_IT_IS).then(setCover);
     },
     removeCover: () => {
       setCover(null);
