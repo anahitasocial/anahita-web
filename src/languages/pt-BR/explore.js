@@ -15,7 +15,7 @@ export default {
   people: {
     local: 'Locais',
     remote: 'Remotos',
-    localHelp: 'Nesta instância',
-    remoteHelp: 'De outras instâncias conhecidas',
+    localHelp: 'Neste servidor',
+    remoteHelp: 'De outros servidores conhecidos',
   },
 };
