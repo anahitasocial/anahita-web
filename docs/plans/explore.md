@@ -1,0 +1,113 @@
+# Explore
+
+*Roadmap row 185. Asked for by the user on 2026-11-29: "every instance has
+an explore page … so people who are deciding to join or not can explore the
+content and people … People are visual, they want to see pictures, profiles,
+hashtags and locations." Planned the same day, after looking at Mastodon's
+and Bluesky's. See the [roadmap](roadmap.md) for order.*
+
+## Contents
+
+1. [Why](#why)
+2. [Decisions](#decisions)
+3. [The tabs](#the-tabs)
+4. [Who is discoverable](#who-is-discoverable)
+5. [Phases](#phases)
+6. [Left for later](#left-for-later)
+7. [Status](#status)
+
+## Why
+
+A visitor sees the theme's landing page, with buttons to People, Groups,
+Hashtags, Locations and Channels, each a list of its own. Nothing puts them
+together, and little of it leads with pictures, which is what draws
+somebody to join. Mastodon has an Explore page (trending posts, hashtags,
+people, news); Bluesky has one (trending topics, suggested accounts,
+starter packs, feeds to try, trending videos).
+
+## Decisions
+
+The user's, on 2026-11-29:
+
+1. **A page of its own, `/explore`,** with no search box: search is in the
+   app bar on a desktop and behind the bottom bar's search icon on a
+   mobile. "Explore" in the left menu, and in ≡ on a mobile; the landing
+   page's buttons lead to its tabs.
+2. **A tab only when it has something in it:** no empty page is shown to
+   somebody deciding whether to join. On a new site Explore may be People
+   alone, and fills as the site does.
+3. **Only profiles that chose to be discovered,** here and elsewhere; and
+   the People page gets the same two tabs, Here and Elsewhere.
+4. **Within the product's principles:** posts newest first, never ranked;
+   no site-wide "trending posts", as Mastodon has (a site that wants a
+   ranked list shares a custom feed, which Explore shows under Feeds);
+   nothing from what anybody read, only from what is public; and what a
+   visitor may see is `SITE_READ_ACCESS`'s.
+5. **Pictures first, phone first:** every card leads with a cover or a
+   photo; the tabs scroll sideways on a mobile; lists load more as they
+   are scrolled, with no Show more.
+
+## The tabs
+
+In this order, each shown only when its list has one item, asked of the
+list itself when the page opens, all at once:
+
+| Tab | What it shows | From |
+| --- | --- | --- |
+| Posts | The site's public posts, newest first, photos as a grid | A public custom feed the operator chooses in site settings, such as one of Everyone, written here (row 175); none chosen, no tab |
+| People | Profile cards: cover, photo, name, bio, + Follow; Here, then Elsewhere | `GET /people/?from=here\|elsewhere`, discoverable only |
+| Groups | Group cards with covers and follower counts | The Groups list |
+| Events | Upcoming public events, soonest first | The Events list |
+| Channels | Channel cards | The Channels list |
+| Hashtags | Trending hashtags, each with a picture from a recent public post | The trending list |
+| Locations | Trending locations, with pictures | The trending list |
+| Links | Links shared most by people here lately, as their link cards | To be made: from link previews of public posts |
+| Feeds | Custom feeds people here have shared | `GET /feeds/discover` |
+
+On a mobile, the first tabs that are shown, then the rest under More when
+there are more than five.
+
+## Who is discoverable
+
+1. **People here:** their own `discoverable` setting (Settings ›
+   Fediverse), which they have already. One who turned it off leaves
+   Explore and the People page; today the People page lists everybody.
+2. **People from the fediverse:** the `discoverable` their own server
+   sends with their profile ("Feature profile and posts in discovery
+   algorithms" on Mastodon). activitypub-service keeps it from now on, a
+   column filled when a profile is fetched or updated. Profiles cached
+   before count as not discoverable until they are fetched again; a
+   one-off command may fetch them in the background.
+3. **Bluesky:** it has no such flag, so a Bluesky profile is in neither
+   list. Search finds it, as now.
+4. Each from elsewhere is labelled with its server, `@ana@mastodon.social`,
+   so that nobody takes it for somebody here.
+
+## Phases
+
+1. **Explore and People:** the page, its tabs only when not empty, People
+   (Here and Elsewhere) with `discoverable` kept for profiles from the
+   fediverse, Groups, Events, Channels, Hashtags and Locations from the
+   lists there are; the People page's two tabs; the menu entries.
+2. **Posts and Feeds:** the site setting for the Posts feed, the photo
+   grid, and Feeds from `/feeds/discover`.
+3. **Pictures and Links:** a picture on each trending hashtag and location
+   (from a recent public post), the Links tab, and the landing page's
+   buttons leading to Explore's tabs.
+
+## Left for later
+
+1. Explore in a visitor's bottom bar (Home, Search, Sign in), as a fourth
+   icon: for the user to choose.
+2. Recommendations (`/recommendations`) folded into Explore's People, as
+   suggestions for somebody signed in.
+3. People by topic, as Bluesky has them, once a profile can say what it is
+   about.
+
+## Status
+
+| Phase | | Notes |
+| --- | --- | --- |
+| 1. Explore and People | ⬜ | |
+| 2. Posts and Feeds | ⬜ | |
+| 3. Pictures and Links | ⬜ | |
