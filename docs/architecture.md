@@ -197,7 +197,8 @@ read.
 `/explore` and `/explore/:tab` (`containers/explore`, roadmap row 185,
 [the plan](plans/explore.md)): what there is on the site, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
-in the left menu above People. Its tabs, People, Groups, Events, Channels,
+in the left menu, first of what there is to find, then Recommendations,
+People and the rest. Its tabs, People, Groups, Events, Channels,
 Hashtags and Locations, are each shown only when their list has something
 in it: each list is asked for its first one when the page opens, all at
 once (`utils/explore.js`), and People is always there. Each draws what its

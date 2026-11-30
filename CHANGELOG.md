@@ -90,6 +90,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    fills it.
 8. **An audio player's speed is behind a cog on the player,** not in the
    post's ⋮ menu.
+9. **The left menu is in groups, a line between them:** Home, Feeds and
+   Saved; Explore, Recommendations, People, Groups, Events, Channels,
+   Hashtags and Locations; Administration and Settings; About, Support and
+   Legal; then Customize and Sign out, last.
 
 ### Fixed
 

@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import PropTypes from 'prop-types';
 
 import Badge from '@mui/material/Badge';
+import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -78,6 +79,18 @@ const LeftMenu = ({
   // somebody who cannot use it.
   const inviteSettings = (nodeInfo && nodeInfo.metadata) || {};
 
+  // The menu is one flat list in groups, a line between each (the user,
+  // 2026-11-29): what is the viewer's (Home, feeds, Saved); what there is
+  // to find (Explore, Recommendations, People and the rest); the site's
+  // administration; about the site; and the viewer's colours and Sign
+  // out, last, where nobody presses it by mistake. A group with nothing in
+  // it brings no line of its own.
+  const showAdmin = isAuthenticated && adminTabs.canBrowse(viewer);
+  const showInvites = isAuthenticated && !adminTabs.canBrowse(viewer) &&
+    permissions.invite.canAdd(viewer, inviteSettings);
+  const showSettings = isAuthenticated && permissions.settings.canBrowse(viewer);
+  const hasOwn = Boolean(openColours) || isAuthenticated;
+
   return (
     <List>
       <ListItemButton
@@ -128,17 +141,6 @@ const LeftMenu = ({
           </ListItemIcon>
           <ListItemText primary={i18n.t('customFeeds:menu.feeds')} />
         </ListItemButton>}
-      {hasSuggestions &&
-        <ListItemButton
-          component={Link}
-          to="/recommendations"
-          selected={pathname === '/recommendations'}
-        >
-          <ListItemIcon>
-            <RecommendationsIcon />
-          </ListItemIcon>
-          <ListItemText primary={i18n.t('recommendations:cTitle')} />
-        </ListItemButton>}
       {/* What the viewer saved: theirs, so it is here beside Home and not
           on their profile, which is what other people look at. */}
       {isAuthenticated &&
@@ -157,6 +159,7 @@ const LeftMenu = ({
           would only lead to the same request to sign in. */}
       {!isShutOut &&
         <>
+          <Divider component="li" sx={{ my: 1 }} />
           {/* What there is on the site, its tabs only what it has (roadmap
               row 185). */}
           <ListItemButton
@@ -169,6 +172,19 @@ const LeftMenu = ({
             </ListItemIcon>
             <ListItemText primary={i18n.t('explore:title')} />
           </ListItemButton>
+          {/* Suggestions of who to follow, beside Explore: both are for
+              finding somebody new. */}
+          {hasSuggestions &&
+            <ListItemButton
+              component={Link}
+              to="/recommendations"
+              selected={pathname === '/recommendations'}
+            >
+              <ListItemIcon>
+                <RecommendationsIcon />
+              </ListItemIcon>
+              <ListItemText primary={i18n.t('recommendations:cTitle')} />
+            </ListItemButton>}
           <ListItemButton
             component={Link}
             to="/people/"
@@ -242,7 +258,9 @@ const LeftMenu = ({
           queue and invitations are tabs behind it. Shown to
           anybody who may see at least one of those tabs, with the number
           of things waiting for them. */}
-      {isAuthenticated && adminTabs.canBrowse(viewer) &&
+      {(showAdmin || showInvites || showSettings) &&
+        <Divider component="li" sx={{ my: 1 }} />}
+      {showAdmin &&
         <ListItemButton
           component={Link}
           to="/admin"
@@ -266,8 +284,7 @@ const LeftMenu = ({
           keeps its own entry for them. Gated on canAdd rather than
           canBrowse: anybody registered may READ their own list, but a page
           that can only ever be empty is not worth a permanent menu entry. */}
-      {isAuthenticated && !adminTabs.canBrowse(viewer) &&
-        permissions.invite.canAdd(viewer, inviteSettings) &&
+      {showInvites &&
         <ListItemButton
           component={Link}
           to="/invites"
@@ -281,7 +298,7 @@ const LeftMenu = ({
       {/* Site settings, for super administrators, and for administrators
           the list of refused accounts alone (permissions/settings.js);
           which is why it is not a tab of the administration area above. */}
-      {isAuthenticated && permissions.settings.canBrowse(viewer) &&
+      {showSettings &&
         <ListItemButton
           component={Link}
           to="/settings"
@@ -297,6 +314,7 @@ const LeftMenu = ({
           exists, and About is how a stranger decides whether to ask for one
           — hiding any of them behind authentication hides them from the
           people they are for. */}
+      <Divider component="li" sx={{ my: 1 }} />
       <ListItemButton
         component={Link}
         to="/about"
@@ -327,6 +345,7 @@ const LeftMenu = ({
         </ListItemIcon>
         <ListItemText primary={i18n.t('legal:mTitle')} />
       </ListItemButton>
+      {hasOwn && <Divider component="li" sx={{ my: 1 }} />}
       {/* Colours of one's own, for somebody signed in (components/ColourPicker). */}
       {openColours &&
         <ListItemButton
