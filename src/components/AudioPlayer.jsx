@@ -11,6 +11,7 @@ import PlayIcon from '@mui/icons-material/PlayArrowRounded';
 
 import i18n from '../languages';
 import audioPlayer from '../utils/audioPlayer';
+import utils from '../utils';
 import videos from '../utils/videos';
 
 // An audio post's sound (roadmap rows 137 and 184): our own player, in place
@@ -77,7 +78,9 @@ Waveform.propTypes = {
   played: PropTypes.number.isRequired,
 };
 
-const AudioPlayer = ({ audio = null, title = '', padded = true }) => {
+const AudioPlayer = ({
+  audio = null, title = '', padded = true, post = null,
+}) => {
   const element = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -101,7 +104,13 @@ const AudioPlayer = ({ audio = null, title = '', padded = true }) => {
     return null;
   }
 
-  const cover = videos.urlOf(audio.cover);
+  // The cover its author gave it, the file's own, or the author's profile
+  // photo (phase 2).
+  const { src: cover } = audioPlayer.picture(post, audio, {
+    cover: (node) => { return utils.node.getCoverURL(node, 'medium'); },
+    file: videos.urlOf,
+    avatar: (actor) => { return utils.node.getAvatarURL(actor, 'large'); },
+  });
   const drawn = audioPlayer.bars(audio.peaks);
   const played = length > 0 ? Math.min(1, time / length) : 0;
 
@@ -282,6 +291,12 @@ AudioPlayer.propTypes = {
     peaks: PropTypes.arrayOf(PropTypes.number),
   }),
   title: PropTypes.string,
+  // The post it is, for the cover its author gave it and, without one, the
+  // author's profile photo.
+  post: PropTypes.shape({
+    coverUrls: PropTypes.object,
+    author: PropTypes.object,
+  }),
   // A card's own padding round it; none where what holds it has its own,
   // as a reply.
   padded: PropTypes.bool,

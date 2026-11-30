@@ -1042,7 +1042,13 @@ own, because a video is too big to be sent with the post (the services'
     waveform, unseen, for taps, drags, the arrow keys and screen readers.
     One sound plays at a time (`utils/audioPlayer.js`), and the speed, 1×,
     1.5× or 2×, is chosen in the post's ⋮ menu and kept in the browser for
-    every sound. It is drawn wherever a video's player is. It is at `/audio/:id` here, read, edited and deleted at
+    every sound. Its picture (phase 2) is the cover its author gave it
+    (Add cover, Change cover and Remove cover in its ⋮ menu,
+    `controls/medium/AudioCover.jsx`, kept by identity-image-service at
+    `/covers/:id/` as any post's cover is, and shown square, centred), then
+    the picture the file carried, then the author's profile photo, as
+    SoundCloud has it; never as a banner across the top, as an article's
+    is. It is drawn wherever a video's player is. It is at `/audio/:id` here, read, edited and deleted at
     video-service's addresses, and kept in the `videos` namespace of the
     store (`utils/node.js#getNamespace`); a profile's Audio tab lists them
     with `GET /videos/:owner_id/?type=audio`. The kind word is `audio`

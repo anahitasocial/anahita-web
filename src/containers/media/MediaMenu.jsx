@@ -30,6 +30,7 @@ import useMute from '../controls/useMute';
 import ControlBlockFromOwner from '../controls/BlockFromOwner';
 import ControlSave from '../controls/medium/Save';
 import { DownloadSwitchMenuItem } from '../controls/medium/Download';
+import ControlAudioCover from '../controls/medium/AudioCover';
 import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
 import PhotoFilesDialog from './PhotoFilesDialog';
@@ -158,6 +159,8 @@ const MediaMenu = ({
               {i18n.t('photos:editor.edit')}
             </MenuItemLabel>
           </MenuItem>}
+        {canEdit && medium.audio && !utils.federation.isRemote(medium) &&
+          <ControlAudioCover medium={medium} onDone={handleClose} />}
         {canTagPeople &&
           <MenuItem
             onClick={() => {

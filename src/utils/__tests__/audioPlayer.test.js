@@ -68,3 +68,31 @@ describe('one sound at a time', () => {
     expect(second.pause).not.toHaveBeenCalled();
   });
 });
+
+describe('the picture beside the sound', () => {
+  const urls = {
+    cover: (post) => { return (post.coverUrls && post.coverUrls.medium && post.coverUrls.medium.url) || ''; },
+    file: (path) => { return `https://api.example/${path}`; },
+    avatar: (actor) => { return (actor.avatarUrls && actor.avatarUrls.medium && actor.avatarUrls.medium.url) || ''; },
+  };
+  const author = { avatarUrls: { medium: { url: 'avatar.jpg' } } };
+
+  it('is the cover its author gave it, first', () => {
+    const post = { author, coverUrls: { medium: { url: 'given.jpg' } } };
+    expect(audioPlayer.picture(post, { cover: '/videos/1/files/cover.jpg' }, urls))
+      .toEqual({ src: 'given.jpg', isAuthor: false });
+  });
+
+  it('is the picture the file carried, then', () => {
+    expect(audioPlayer.picture({ author }, { cover: 'x/cover.jpg' }, urls))
+      .toEqual({ src: 'https://api.example/x/cover.jpg', isAuthor: false });
+  });
+
+  it('is the author\'s profile photo where there is no cover', () => {
+    expect(audioPlayer.picture({ author }, {}, urls)).toEqual({ src: 'avatar.jpg', isAuthor: true });
+  });
+
+  it('is nothing where there is nothing', () => {
+    expect(audioPlayer.picture(null, null, urls)).toEqual({ src: '', isAuthor: false });
+  });
+});

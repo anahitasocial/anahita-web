@@ -21,7 +21,8 @@ const useMediumRead = (medium, cover = null) => {
   // words without the line that did.
   const elsewhere = videoElsewhere.of(medium);
   const content = elsewhere ? elsewhere.content : medium.content;
-  const coverUrl = getCoverURL(medium, 'large');
+  // An audio post's cover is in its player, not across the top (row 184).
+  const coverUrl = medium.audio ? '' : getCoverURL(medium, 'large');
 
   // A post with several images is drawn as slides, which load their own.
   const hasSlides = photoFiles.hasSeveral(medium);

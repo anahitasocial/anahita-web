@@ -119,7 +119,7 @@ const ReplyContent = ({
         </Box>}
         {reply.audio &&
         <Box sx={{ mt: 1, mb: 2 }}>
-          <AudioPlayer audio={reply.audio} title={reply.title || ''} padded={false} />
+          <AudioPlayer audio={reply.audio} post={reply} title={reply.title || ''} padded={false} />
         </Box>}
       </WarningCover>
       <WarningCover state={warned} off={media}>

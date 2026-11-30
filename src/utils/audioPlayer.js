@@ -50,6 +50,24 @@ const fractionAt = (x, left, width) => {
   return Math.max(0, Math.min(1, (x - left) / width));
 };
 
+// The picture beside the sound (roadmap row 184, phase 2), as SoundCloud
+// has it: the cover its author gave the post, then the picture the file
+// carried, then the author's profile photo, so that no sound is blank.
+// `urls` turns a stored path into an address: { cover, file, avatar }.
+const picture = (post, audio, urls) => {
+  const uploaded = post ? urls.cover(post) : '';
+  if (uploaded) {
+    return { src: uploaded, isAuthor: false };
+  }
+  const carried = audio && audio.cover ? urls.file(audio.cover) : '';
+  if (carried) {
+    return { src: carried, isAuthor: false };
+  }
+  const author = post && post.author;
+  const avatar = author ? urls.avatar(author) : '';
+  return { src: avatar || '', isAuthor: Boolean(avatar) };
+};
+
 // The speeds offered, in turn, from the post's menu.
 const SPEEDS = [1, 1.5, 2];
 const STORAGE_KEY = 'anahita-audio-speed';
@@ -111,6 +129,7 @@ export default {
   bars,
   clock,
   fractionAt,
+  picture,
   SPEEDS,
   SPEED_EVENT,
   nextSpeed,

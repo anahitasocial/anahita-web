@@ -136,7 +136,7 @@ const MediumReadDefault = ({
       <>
         <Playing state={warned}>
           {medium.video && !elsewhere && <VideoPlayer video={medium.video} title={medium.title} />}
-          {medium.audio && <AudioPlayer audio={medium.audio} title={medium.title} />}
+          {medium.audio && <AudioPlayer audio={medium.audio} post={medium} title={medium.title} />}
           {medium.video && <PeopleInPost medium={medium} />}
         </Playing>
         <WarningCover state={warned} off={media}>

@@ -96,7 +96,7 @@ const SHOWN = {
       return Boolean(post.audio);
     },
     draw: (post) => {
-      return <AudioPlayer audio={post.audio} title={post.title} />;
+      return <AudioPlayer audio={post.audio} post={post} title={post.title} />;
     },
   },
 };

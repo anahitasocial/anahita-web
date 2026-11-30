@@ -28,4 +28,10 @@ export default {
     left: 'faltam {{time}}',
     speedOf: 'Velocidade: {{speed}}',
   },
+  // An audio post's cover, in its menu (roadmap row 184, phase 2).
+  cover: {
+    add: 'Adicionar capa',
+    change: 'Trocar capa',
+    remove: 'Remover capa',
+  },
 };

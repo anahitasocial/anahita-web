@@ -89,11 +89,18 @@ sound is recorded in the composer, may be worth a row of its own.
 
 ## Phase 2: the cover
 
-1. **Add cover** in the composer, for an audio post: a square picture,
-   cropped as a profile photo is, put up with the post.
-2. **Edit** can add one, change it or take it away.
-3. Without one: the picture the file carried, then **the author's profile
+1. **Add cover, Change cover and Remove cover** in an audio post's ⋮
+   menu, for whoever may edit it. A picture of any shape is taken and
+   shown square, centred. It is kept by identity-image-service as any
+   post's cover is (`/covers/:id/`), and video-service sends it as
+   `cover_urls`.
+2. Without one: the picture the file carried, then **the author's profile
    photo.**
+3. **Not in the composer, for now** (2026-11-29): a sound is sent from the
+   composer as an upload that becomes a post a moment later, after the
+   composer has closed, and in a thread after the notes before it; a
+   cover chosen there would be lost if the page were left before the post
+   was made. The menu has it as soon as the post is there.
 
 ## Phase 3: the listening card
 
@@ -114,5 +121,5 @@ the cover or profile photo, a ▶ with how long it plays, and the title.
 | --- | --- | --- |
 | 0. The sound plays on Mastodon | ✅ | 2026-11-29: `ipod` muxer, tested in the worker's image; to be tried on banu.io with a new recording |
 | 1. The player | ✅ | 2026-11-29: `components/AudioPlayer.jsx` and `utils/audioPlayer.js`; peaks measured by the worker (`encode.Peaks`), sent as `audio.peaks`; speed in the ⋮ menu. No one-off command for older sounds: few are posted, and they draw even bars |
-| 2. The cover | ⬜ | |
+| 2. The cover | ✅ | 2026-11-29: Add, Change and Remove cover in the ⋮ menu (`controls/medium/AudioCover.jsx`); identity-image-service keeps it; video-service signs `cover_urls`; the player falls back to the profile photo. Not in the composer: see the phase |
 | 3. The listening card | ⬜ | |

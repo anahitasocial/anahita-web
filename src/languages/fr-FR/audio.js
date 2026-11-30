@@ -28,4 +28,10 @@ export default {
     left: 'il reste {{time}}',
     speedOf: 'Vitesse : {{speed}}',
   },
+  // An audio post's cover, in its menu (roadmap row 184, phase 2).
+  cover: {
+    add: 'Ajouter une pochette',
+    change: 'Changer la pochette',
+    remove: 'Retirer la pochette',
+  },
 };

@@ -75,7 +75,8 @@ const MediumCard = ({
 }) => {
   const navigate = useNavigate();
   const portrait = getPortraitURL(medium);
-  const cover = getCoverURL(medium);
+  // An audio post's cover is in its player, not across the top (row 184).
+  const cover = medium.audio ? '' : getCoverURL(medium);
   const url = getURL(medium);
   const author = getAuthor(medium);
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
@@ -253,7 +254,7 @@ const MediumCard = ({
         {medium.video && !handleView && !elsewhere &&
         <VideoPlayer video={medium.video} title={medium.title} />}
         {/* A sound plays where it is, in a list too: it is small. */}
-        {medium.audio && <AudioPlayer audio={medium.audio} title={medium.title} />}
+        {medium.audio && <AudioPlayer audio={medium.audio} post={medium} title={medium.title} />}
       </WarningCover>
       <WarningCover state={warned} off={media}>
         {/* The title and the text open the post when clicked, unless text

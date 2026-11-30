@@ -84,7 +84,8 @@ const FeedCardDefault = ({
   const authorName = getPersonName(node.author);
   const onAnother = showOwner && isElsewhere(node.owner, node.author);
   const portrait = getPortraitURL(node, 'medium');
-  const cover = getCoverURL(node, 'medium');
+  // An audio post's cover is in its player, not across the top (row 184).
+  const cover = node.audio ? '' : getCoverURL(node, 'medium');
   // A video from elsewhere shows as its poster, leading to it, and its
   // words without the line that did.
   const elsewhere = videoElsewhere.of(node);
@@ -199,7 +200,7 @@ const FeedCardDefault = ({
           <AltBadge text={photoFiles.descriptionOf(node)} />
         </Box>}
         {node.video && !elsewhere && <VideoPlayer video={node.video} title={title} />}
-        {node.audio && <AudioPlayer audio={node.audio} title={title} />}
+        {node.audio && <AudioPlayer audio={node.audio} post={node} title={title} />}
       </WarningCover>
       <WarningCover state={warned} off={media}>
         {/* The title and the text open the post when clicked, unless text

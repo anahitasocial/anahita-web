@@ -28,4 +28,10 @@ export default {
     left: 'quedan {{time}}',
     speedOf: 'Velocidad: {{speed}}',
   },
+  // An audio post's cover, in its menu (roadmap row 184, phase 2).
+  cover: {
+    add: 'Agregar portada',
+    change: 'Cambiar portada',
+    remove: 'Quitar portada',
+  },
 };

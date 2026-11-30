@@ -109,7 +109,7 @@ const Details = ({
             <PeopleInPost medium={medium} />
             {/* A sound has no pane of its own: it plays here. */}
             {medium.audio &&
-              <AudioPlayer audio={medium.audio} title={medium.title || ''} />}
+              <AudioPlayer audio={medium.audio} post={medium} title={medium.title || ''} />}
             {/* Its words are shown when the veil is over its picture
                 (row 122). */}
             <Blurred state={warned} off={warnings.hasMedia(medium)}>

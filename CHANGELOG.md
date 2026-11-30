@@ -46,6 +46,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    The waveform needs Anahita Services Embryo; a sound posted before has
    even bars.
 
+8. **A cover for an audio post:** Add cover in its ⋮ menu, and Change or
+   Remove it there. Without one, the player shows the picture the file
+   carried, or the author's profile photo.
+
 ### Changed
 
 1. **An article's cover is the shape of a link card,** 1.91 to 1, on its

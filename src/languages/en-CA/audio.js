@@ -28,4 +28,10 @@ export default {
     left: '{{time}} left',
     speedOf: 'Speed: {{speed}}',
   },
+  // An audio post's cover, in its menu (roadmap row 184, phase 2).
+  cover: {
+    add: 'Add cover',
+    change: 'Change cover',
+    remove: 'Remove cover',
+  },
 };
