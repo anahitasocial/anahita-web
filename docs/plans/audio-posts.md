@@ -1,0 +1,110 @@
+# Audio posts, presented
+
+*Roadmap row 184. Asked for by the user on 2026-11-29, after a recorded
+audio post went to Mastodon as a file of no known kind and to Bluesky as a
+card with no picture; planned the same day. See the
+[roadmap](roadmap.md) for order.*
+
+## Contents
+
+1. [Why](#why)
+2. [Decisions](#decisions)
+3. [Phase 0: the sound plays on Mastodon](#phase-0-the-sound-plays-on-mastodon)
+4. [Phase 1: the player](#phase-1-the-player)
+5. [Phase 2: the cover](#phase-2-the-cover)
+6. [Phase 3: the listening card](#phase-3-the-listening-card)
+7. [Status](#status)
+
+## Why
+
+An audio post (roadmap row 137) is drawn with the browser's own player, a
+grey bar that looks different in every browser and invites nobody to
+press it. A clip recorded in the composer has no cover, since only a file
+that carries a picture has one. Elsewhere it fares worse: Mastodon showed
+the post with an attachment it could not read (`type: unknown`), and
+Bluesky a link card with no picture, the post's words as its title and its
+description both.
+
+## Decisions
+
+The user's, on 2026-11-29:
+
+1. **As SoundCloud does:** a cover the author may upload, and without one
+   **the author's profile photo**, so that no audio post is blank.
+2. **Our own player,** with Material UI, in place of the browser's: one
+   that is the first thing on the card and asks to be played.
+3. Where the sound cannot go (Bluesky), **a card that leads back** to the
+   post on the site, and asks to be listened to there.
+4. Phone first, as the composer was (row 112).
+
+## Phase 0: the sound plays on Mastodon
+
+The worker wrote the M4A with ffmpeg's `mp4` muxer, which labels the file
+`ftyp isom`, a video's label. Mastodon reads what a file is from its first
+bytes, took it for a video, found no picture, and kept it as a file of no
+known kind. The worker writes it with the `ipod` muxer now, `ftyp M4A `
+(anahita-services, `video-service/encode/audio.go`, with a test that runs
+in the worker's image). What was posted before keeps its file: the servers
+that have it fetched it already. If Mastodon still does not play it, MP3 is
+the fallback, as Mastodon turns its own audio into MP3.
+
+## Phase 1: the player
+
+`components/AudioPlayer.jsx`, the one player for the six places an audio
+post is drawn (a card, a post's page, the lightbox, a reply, an embed, the
+feed):
+
+```
+┌──────────────────────────────────────┐
+│ ┌────────┐  Title of the recording   │
+│ │ cover  │  ▁▃▅▇▅▃▂▅▇▆▄▂▁▃▅▆▅▃▁▂▃▅  │
+│ │   ▶    │  0:04               −0:09 │
+│ └────────┘                           │
+└──────────────────────────────────────┘
+```
+
+1. **The cover,** square, with a round ▶ in the theme's colour over it,
+   the size of a thumb; ❚❚ while it plays.
+2. **The waveform** is the progress bar: what has played in the theme's
+   colour, the rest in grey; tapped or dragged to go to a place, and moved
+   with the arrow keys (a `Slider`'s role and keys, for screen readers).
+3. **Time played and time left,** small, under it.
+4. **Speed** (1×, 1.5×, 2×) in the post's ⋮ menu, not on the card.
+5. One sound at a time: starting one stops another.
+6. Nothing jumps: the card keeps its height before the sound and its
+   picture arrive.
+
+The waveform is measured once, by the worker, when the sound is made: 100
+bars, each the loudest of its part, 0 to 255, kept in the post's meta beside
+the sound and sent as `audio.peaks`. What was posted before has no peaks
+until a one-off command measures it, and shows even bars until then.
+
+## Phase 2: the cover
+
+1. **Add cover** in the composer, for an audio post: a square picture,
+   cropped as a profile photo is, put up with the post.
+2. **Edit** can add one, change it or take it away.
+3. Without one: the picture the file carried, then **the author's profile
+   photo.**
+
+## Phase 3: the listening card
+
+One picture, 1200 × 630, made when the post is made or its cover changes:
+the cover or profile photo, a ▶ with how long it plays, and the title.
+
+1. **Bluesky:** the link card's picture, with "Listen on banu.io · 0:13"
+   (the site's name) as the card's title, so that the post's words are not
+   there twice.
+2. **Mastodon and the fediverse:** the sound's own picture (`icon` on the
+   `Audio`), so that its player shows it.
+3. **A link anywhere else** (search engines, messages): the post's
+   `og:image`, from web-shell.
+
+## Status
+
+| Phase | | Notes |
+| --- | --- | --- |
+| 0. The sound plays on Mastodon | ✅ | 2026-11-29: `ipod` muxer, tested in the worker's image; to be tried on banu.io with a new recording |
+| 1. The player | ⬜ | |
+| 2. The cover | ⬜ | |
+| 3. The listening card | ⬜ | |
