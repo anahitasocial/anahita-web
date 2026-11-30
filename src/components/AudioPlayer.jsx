@@ -33,10 +33,12 @@ import videos from '../utils/videos';
 // address of the API's that asks, every time, whether this viewer may hear
 // the post.
 // The cover's side: room above and below the waveform for its times.
-const COVER = { xs: 80, sm: 88 };
-const WAVE_HEIGHT = 40;
+export const COVER = { xs: 80, sm: 88 };
+export const WAVE_HEIGHT = 40;
 
-const Waveform = ({ drawn, played }) => {
+// The bars, drawn: what has played in `color`, the rest in grey. Also the
+// waveform drawn while a sound is recorded (Composer/RecordingPlayer.jsx).
+export const Waveform = ({ drawn, played, color = 'primary' }) => {
   const width = drawn.length * 2;
   const reached = played * drawn.length;
   return (
@@ -62,7 +64,7 @@ const Waveform = ({ drawn, played }) => {
             sx={{
               fill: (theme) => {
                 return i < reached ?
-                  theme.palette.primary.main :
+                  theme.palette[color].main :
                   theme.palette.action.disabled;
               },
             }}
@@ -76,6 +78,8 @@ const Waveform = ({ drawn, played }) => {
 Waveform.propTypes = {
   drawn: PropTypes.arrayOf(PropTypes.number).isRequired,
   played: PropTypes.number.isRequired,
+  // The theme's colour for what has played: `error`, red, while recording.
+  color: PropTypes.string,
 };
 
 const AudioPlayer = ({

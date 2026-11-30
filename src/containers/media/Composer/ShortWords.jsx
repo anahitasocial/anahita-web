@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
@@ -22,48 +21,13 @@ import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
 import videos from '../../../utils/videos';
 import AttachButtons from './AttachButtons';
+import RecordingPlayer from './RecordingPlayer';
 import useSoundPeaks from './useSoundPeaks';
 import {
   NoteHead, SplitWords, ThreadLine, WORDS,
 } from './NoteParts';
 
 const { CONTENT } = MEDIUM.FIELDS;
-
-// A recording's length as a clock shows it: 0:42, 12:05.
-export const clock = (seconds) => {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-};
-
-// While a sound is recorded, in place of the icons: a red dot and the
-// time, then Cancel and Done.
-const Recording = ({ recorder }) => {
-  return (
-    <Box sx={{
-      display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0,
-    }}
-    >
-      <Box
-        aria-hidden
-        sx={{
-          width: 8, height: 8, borderRadius: '50%', bgcolor: 'error.main', flexShrink: 0,
-        }}
-      />
-      <Typography variant="body2" sx={{ fontVariantNumeric: 'tabular-nums', mr: 1 }} role="timer">
-        {`${i18n.t('composer:recording')} ${clock(recorder.seconds)}`}
-      </Typography>
-      <Button size="small" onClick={recorder.cancel}>
-        {i18n.t('actions:cancel')}
-      </Button>
-      <Button size="small" onClick={recorder.stop}>
-        {i18n.t('composer:recordDone')}
-      </Button>
-    </Box>
-  );
-};
-
-Recording.propTypes = {
-  recorder: PropTypes.object.isRequired,
-};
 
 // A line of small print under the words.
 const Said = ({ children }) => {
@@ -172,6 +136,10 @@ const ShortWords = ({ composer, thread }) => {
               <CloseIcon fontSize="small" />
             </IconButton>}
         </Stack>}
+      {/* While recording, the player it will be, growing as it is spoken
+          into (roadmap row 184). */}
+      {recorder.phase === 'recording' &&
+        <RecordingPlayer recorder={recorder} viewer={viewer} />}
       {/* Listened to before it is posted, in the player it will have
           (roadmap row 184): its waveform measured here, the writer's
           photo for its picture until it has a cover. */}
@@ -213,7 +181,6 @@ const ShortWords = ({ composer, thread }) => {
               onRecord={recorder.start}
             />
           </Stack>}
-        {recorder.phase === 'recording' && <Recording recorder={recorder} />}
         {composer.canWords &&
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
             <ThreadLine

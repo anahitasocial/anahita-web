@@ -108,3 +108,18 @@ describe('the waveform of a sound in the browser', () => {
     expect(audioPlayer.peaksOf(null, 2)).toEqual([0, 0]);
   });
 });
+
+describe('the waveform while recording', () => {
+  it('reads how loud a moment is from an analyser\'s bytes', () => {
+    expect(audioPlayer.loudnessOf([128, 128, 128])).toBe(0);
+    expect(audioPlayer.loudnessOf([128, 160, 100])).toBe(64);
+    expect(audioPlayer.loudnessOf([0, 255])).toBe(255);
+    expect(audioPlayer.loudnessOf(null)).toBe(0);
+  });
+
+  it('grows from the left, then moves on', () => {
+    expect(audioPlayer.recordingBars([10, 20], 4)).toEqual([10, 20, 0, 0]);
+    expect(audioPlayer.recordingBars([1, 2, 3, 4, 5, 6], 4)).toEqual([3, 4, 5, 6]);
+    expect(audioPlayer.recordingBars(undefined, 2)).toEqual([0, 0]);
+  });
+});

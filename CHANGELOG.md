@@ -73,6 +73,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 5. **A sound is listened to before posting in the same player:** recorded
    or chosen in the composer, with its waveform, measured in the browser,
    in place of the browser's own player.
+6. **Recording shows its waveform as you speak:** in the composer, the
+   player it will be, with a red stop button and the waveform growing in
+   red, in place of a red dot and the time.
 
 ### Fixed
 

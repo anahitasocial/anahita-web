@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import audioPlayer from '../../../utils/audioPlayer';
+
 // A sound recorded in the page (the user, 2026-11-08): a file field offers
 // no microphone on a mobile, only the photo library, the camera and files.
 // The browser's own MediaRecorder, with nothing else: what it records is
@@ -37,14 +39,23 @@ export const recordingFile = (blob, kind, at = new Date()) => {
   return new File([blob], name, { type });
 };
 
+// The readings kept while recording: more than are drawn.
+const KEPT_LEVELS = 300;
+
 // `phase` is idle, asking (for the microphone), recording, or refused;
-// `seconds` how long it has been recording. A recording stops by itself at
-// `maxSeconds`. `onRecorded` is given the file once Done is pressed; never
-// for one cancelled. The microphone is let go as soon as it stops, and when
-// the composer closes.
+// `seconds` how long it has been recording; `levels` how loud it has been,
+// ten times a second, 0 to 255, for the waveform drawn while it records
+// (roadmap row 184), measured by the browser's own analyser, on the phone.
+// A recording stops by itself at `maxSeconds`. `onRecorded` is given the
+// file once Done is pressed; never for one cancelled. The microphone is let
+// go as soon as it stops, and when the composer closes.
+
 const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
   const [phase, setPhase] = useState('idle');
   const [seconds, setSeconds] = useState(0);
+  const [levels, setLevels] = useState([]);
+  // The analyser and its clock, let go with the microphone.
+  const meter = useRef(null);
   const recorder = useRef(null);
   const stream = useRef(null);
   const chunks = useRef([]);
@@ -52,6 +63,13 @@ const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
   const kept = useRef(true);
 
   const letGo = () => {
+    if (meter.current) {
+      window.clearInterval(meter.current.timer);
+      if (meter.current.context.close) {
+        meter.current.context.close().catch(() => {});
+      }
+      meter.current = null;
+    }
     if (timer.current) {
       window.clearInterval(timer.current);
       timer.current = null;
@@ -75,6 +93,38 @@ const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
   const stop = () => {
     if (recorder.current && recorder.current.state !== 'inactive') {
       recorder.current.stop();
+    }
+  };
+
+  // How loud the microphone is, ten times a second, kept as the last few
+  // hundred readings. Where the browser has no analyser, nothing is drawn
+  // but the time, and the recording is the same.
+  const listen = (microphone) => {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) {
+      return;
+    }
+    try {
+      const context = new Context();
+      const analyser = context.createAnalyser();
+      // A window longer than the time between readings (8192 samples, a
+      // sixth of a second at 48 kHz), so that no sound falls between two.
+      analyser.fftSize = 8192;
+      context.createMediaStreamSource(microphone).connect(analyser);
+      if (context.resume) {
+        context.resume().catch(() => {});
+      }
+      const bytes = new Uint8Array(analyser.fftSize);
+      meter.current = {
+        context,
+        timer: window.setInterval(() => {
+          analyser.getByteTimeDomainData(bytes);
+          const level = audioPlayer.loudnessOf(bytes);
+          setLevels((before) => { return [...before, level].slice(-KEPT_LEVELS); });
+        }, 100),
+      };
+    } catch (e) {
+      meter.current = null;
     }
   };
 
@@ -109,6 +159,8 @@ const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
       made.start(1000);
       const began = Date.now();
       setSeconds(0);
+      setLevels([]);
+      listen(microphone);
       setPhase('recording');
       timer.current = window.setInterval(() => {
         const elapsed = Math.floor((Date.now() - began) / 1000);
@@ -131,7 +183,7 @@ const useVoiceRecorder = ({ maxSeconds = 3600, onRecorded }) => {
   };
 
   return {
-    phase, seconds, start, stop, cancel,
+    phase, seconds, levels, start, stop, cancel,
   };
 };
 

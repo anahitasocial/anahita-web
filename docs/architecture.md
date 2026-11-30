@@ -1027,8 +1027,13 @@ own, because a video is too big to be sent with the post (the services'
     `audioUploads` says whether sound may be posted at all), with the
     microphone icon beside Audio
     (`Composer/useVoiceRecorder.js`, the browser's own `MediaRecorder`; the
-    user, 2026-11-08): while recording, a red dot, the time, Cancel and
-    Done, in place of the icons; then it is taken as a sound chosen is, M4A
+    user, 2026-11-08): while recording, the player it will be
+    (`Composer/RecordingPlayer.jsx`, roadmap row 184): the writer's photo
+    with a round red stop button, which is Done, and the waveform growing
+    from the left in red as they speak, from how loud the microphone is ten
+    times a second (the Web Audio API's analyser, on the phone, nothing
+    sent), with the time and Cancel under it; then it is taken as a sound
+    chosen is, M4A
     or WebM as the browser records, stopping by itself at the longest a
     sound may be. Any sound, recorded or chosen, can be listened to before
     it is posted, in the same player as a posted one, its waveform and its

@@ -74,6 +74,26 @@ const peaksOf = (samples, count = 100) => {
   return loudest > 0 ? out.map((value) => { return Math.floor((value * 255) / loudest); }) : out;
 };
 
+// How loud the microphone is at one moment, from 0 to 255: the furthest
+// a reading strays from silence (128), from an analyser's time-domain
+// bytes, doubled, as speech seldom reaches the edges.
+const loudnessOf = (bytes) => {
+  let loudest = 0;
+  const length = bytes ? bytes.length : 0;
+  for (let i = 0; i < length; i += 1) {
+    loudest = Math.max(loudest, Math.abs(bytes[i] - 128));
+  }
+  return Math.min(255, loudest * 2);
+};
+
+// The waveform drawn while recording: the newest `count` levels, from the
+// left, and nothing after them until there are as many; then it moves on,
+// the oldest leaving at the left.
+const recordingBars = (levels, count = BARS) => {
+  const newest = (levels || []).slice(-count);
+  return [...newest, ...Array(count - newest.length).fill(0)];
+};
+
 // The picture beside the sound (roadmap row 184, phase 2), as SoundCloud
 // has it: the cover its author gave the post, then the picture the file
 // carried, then the author's profile photo, so that no sound is blank.
@@ -153,7 +173,9 @@ export default {
   bars,
   clock,
   fractionAt,
+  loudnessOf,
   peaksOf,
+  recordingBars,
   picture,
   SPEEDS,
   SPEED_EVENT,
