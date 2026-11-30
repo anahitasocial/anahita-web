@@ -24,11 +24,13 @@ const Groups = ActorsBrowse('groups');
 const Channels = ActorsBrowse('channels');
 
 // What each list is asked for, its first one, to tell whether its tab is
-// shown: nothing empty is shown to somebody deciding whether to join.
+// shown: nothing empty is shown to somebody deciding whether to join. For
+// somebody signed in, profiles they follow are left out (`mine`), so a tab
+// of only those is not shown either.
 const PROBES = {
-  groups: () => { return api.groups.browse({ start: 0, limit: 1 }); },
+  groups: (mine) => { return api.groups.browse({ start: 0, limit: 1, ...mine }); },
   events: () => { return api.eventDetails.discover({ start: 0, limit: 1 }); },
-  channels: () => { return api.channels.browse({ start: 0, limit: 1 }); },
+  channels: (mine) => { return api.channels.browse({ start: 0, limit: 1, ...mine }); },
   hashtags: () => { return api.hashtags.trending({ limit: 1 }); },
   locations: () => { return api.locations.trending({ limit: 1 }); },
 };
@@ -41,7 +43,7 @@ const PROBES = {
 // What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
 // each list's own page.
 const Explore = () => {
-  const { tab: asked } = useParams();
+  const { tab: asked, sub } = useParams();
   const navigate = useNavigate();
   const site = useSelector((state) => {
     return (state.app && state.app.nodeInfo && state.app.nodeInfo.metadata &&
@@ -53,7 +55,8 @@ const Explore = () => {
   useEffect(() => {
     let gone = false;
     const keys = Object.keys(PROBES);
-    Promise.allSettled(keys.map((key) => { return PROBES[key](); })).then((answers) => {
+    const mine = isAuthenticated ? { unfollowed: 1 } : {};
+    Promise.allSettled(keys.map((key) => { return PROBES[key](mine); })).then((answers) => {
       if (gone) {
         return;
       }
@@ -64,7 +67,7 @@ const Explore = () => {
       setFound(has);
     });
     return () => { gone = true; };
-  }, []);
+  }, [isAuthenticated]);
 
   const tabs = explore.visible(found || {});
   const tab = explore.chosen(tabs, asked);
@@ -98,10 +101,18 @@ const Explore = () => {
                 })}
               </Tabs>
             </AppBar>}
-          {tab === 'people' && <PeopleTabs />}
-          {tab === 'groups' && <Groups />}
+          {/* For somebody signed in, Explore is what they have not found
+              yet: nobody and nothing they follow, and not themselves (the
+              user, 2026-11-30). The People page and search keep everybody. */}
+          {tab === 'people' &&
+            <PeopleTabs
+              unfollowed={isAuthenticated}
+              chosen={sub || null}
+              onChoose={(value) => { navigate(`/explore/people/${value}`, { replace: true }); }}
+            />}
+          {tab === 'groups' && <Groups queryFilters={{ unfollowed: isAuthenticated }} />}
           {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} />}
-          {tab === 'channels' && <Channels />}
+          {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated }} />}
           {tab === 'hashtags' && <TrendingHashtags />}
           {tab === 'locations' && <TrendingLocations />}
         </>}

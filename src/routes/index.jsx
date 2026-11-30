@@ -256,6 +256,7 @@ const AppRoutes = () => {
                   to join (roadmap row 185); public, as the lists are. */}
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:tab" element={<Explore />} />
+              <Route path="/explore/:tab/:sub" element={<Explore />} />
               <Route
                 path="/people/add"
                 element={

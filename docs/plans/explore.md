@@ -119,7 +119,7 @@ is let in is shown newest first, as every feed is by default.
    settings, the photo grid, and Feeds from `/feeds/discover`.
    Each tab at an address of its own, People's two too:
    `/explore/people/local` and `/explore/people/remote` (the user,
-   2026-11-30). web-shell gives each its own title, description and
+   2026-11-30; built that day in the web app). web-shell gives each its own title, description and
    picture for link previews: a card it draws of the tab's icon and its
    name, flat and plain, with no Anahita or banu.io on
    it, so that every server can use it.

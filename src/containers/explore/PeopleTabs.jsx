@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
@@ -19,19 +20,30 @@ const REMOTE = 'remote';
 // account on this site, and Remote, profiles from the fediverse this site
 // has met, each labelled with its server; Remote only when there is
 // somebody in it (the user named them so, 2026-11-29). On Explore and on the People page alike.
-const PeopleTabs = () => {
-  const [from, setFrom] = useState(LOCAL);
-  const [hasRemote, setHasRemote] = useState(false);
+//
+// On Explore each has its address, /explore/people/local and
+// /explore/people/remote (the user, 2026-11-30): `chosen` is the one in the
+// address and `onChoose` goes to the other. The People page keeps its
+// choice to itself.
+const PeopleTabs = ({ chosen = null, onChoose = null, unfollowed = false }) => {
+  const [own, setOwn] = useState(LOCAL);
+  // Unknown until asked; Remote is not offered when nobody is in it.
+  const [hasRemote, setHasRemote] = useState(null);
+  const asked = chosen === REMOTE ? REMOTE : LOCAL;
+  const wanted = onChoose ? asked : own;
+  const from = wanted === REMOTE && hasRemote === false ? LOCAL : wanted;
 
   useEffect(() => {
     let gone = false;
-    api.people.browse({ from: REMOTE, start: 0, limit: 1 }).then((response) => {
+    api.people.browse({
+      from: REMOTE, start: 0, limit: 1, ...(unfollowed ? { unfollowed: 1 } : {}),
+    }).then((response) => {
       if (!gone) {
         setHasRemote(explore.hasAny(response));
       }
     }).catch(() => {});
     return () => { gone = true; };
-  }, []);
+  }, [unfollowed]);
 
   return (
     <>
@@ -41,7 +53,13 @@ const PeopleTabs = () => {
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}>
           <Tabs
             value={from}
-            onChange={(event, value) => { setFrom(value); }}
+            onChange={(event, value) => {
+              if (onChoose) {
+                onChoose(value);
+              } else {
+                setOwn(value);
+              }
+            }}
             variant="fullWidth"
             aria-label={i18n.t('explore:tabs.people')}
           >
@@ -73,9 +91,17 @@ const PeopleTabs = () => {
             })}
           </Tabs>
         </Box>}
-      <Browse queryFilters={{ from }} />
+      <Browse queryFilters={{ from, unfollowed }} />
     </>
   );
+};
+
+PeopleTabs.propTypes = {
+  // Local or Remote, from the address, where the address says which.
+  chosen: PropTypes.string,
+  onChoose: PropTypes.func,
+  // Not the viewer, nor whoever they follow: on Explore, signed in.
+  unfollowed: PropTypes.bool,
 };
 
 export default PeopleTabs;

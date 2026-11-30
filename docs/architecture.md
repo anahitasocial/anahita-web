@@ -194,7 +194,7 @@ read.
 
 ### Explore
 
-`/explore` and `/explore/:tab` (`containers/explore`, roadmap row 185,
+`/explore`, `/explore/:tab`, and `/explore/people/local` and `/explore/people/remote` (`containers/explore`, roadmap row 185,
 [the plan](plans/explore.md)): what there is on the site, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
 in the left menu, first of what there is to find, then Recommendations,
@@ -216,6 +216,12 @@ each tab holds is said in it, on a small line under its name. Both rows of
 tabs are the full width, 16 pixels above what they open: Explore's in a
 bar, which scrolls with the page, People's over a line, as
 Recommendations' are.
+
+For somebody signed in, Explore is what they have not found yet: its
+People, Groups and Channels ask for `unfollowed=1`, which leaves out the
+viewer and whoever they follow or asked to follow, and a tab with only
+those in it is not shown (the user, 2026-11-30). The People page and
+search keep everybody.
 
 ### Hooks and drawing
 

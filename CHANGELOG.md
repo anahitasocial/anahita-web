@@ -56,7 +56,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    join, in the left menu: people, groups, events, channels, hashtags and
    locations, each tab shown only when it has something in it. People, on
    Explore and the People page, in two tabs, Local and Remote, only those
-   who chose to be found. Needs Anahita Services Embryo.
+   who chose to be found. Each tab has its own address, Local and Remote
+   too: `/explore/people/local`. Signed in, Explore leaves out you and
+   whoever you follow, in People, Groups and Channels; the People page and
+   search keep everybody. Needs Anahita Services Embryo.
 
 ### Changed
 
