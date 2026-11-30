@@ -7,7 +7,9 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.3.11 Birth, 2026-11-30
+
+Works with Anahita Services v1.9.5 or later.
 
 ### Added
 
@@ -15,26 +17,26 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    engines may index a profile and its posts, for people, groups, events
    and channels. Off for people who sign up from now on; nothing is hidden,
    only search engines are asked not to index. Needs Anahita Services with
-   `PATCH /:id/search-engines` (Embryo after v1.8.0).
+   `PATCH /:id/search-engines` (v1.8.1 or later).
 2. **Your media in your own Photos and Videos tabs:** what you put up from
    the article editor is listed there for you alone, marked "In your media
    only", to edit its alt text or delete it. Needs Anahita Services with
-   `library_only` in its lists (Embryo after v1.8.0).
+   `library_only` in its lists (v1.8.1 or later).
 3. **A site's own timeline:** a feed of Everyone with Posted: On this site
    needs nothing else, and shows everything written on the site, newest
    first; shared, it is the site's public timeline. Needs Anahita Services
-   from Embryo after v1.8.0.
+   v1.8.1 or later.
 4. **Feeds at readable addresses:** `/feeds/12-arts-design`, its name after
    its number, and `/?feed=12-arts-design` for one open as a tab of Home.
    `/feeds/12` and an address with an old name still open it, and are put
-   right. Needs Anahita Services from Embryo after v1.8.0.
+   right. Needs Anahita Services v1.8.1 or later.
 5. **Following and answering from another server's page,** both ways. A
    page on Mastodon or Pixelfed sends somebody from here to
    `/authorize_interaction`, which opens what they were on, signing in first
    if need be. A visitor from another server sees + Follow on a profile on
    the fediverse, and an icon under a post of one: they give their handle,
    kept in their browser, and are sent to their own server's page for it.
-   Needs Anahita Services from Embryo after v1.8.0.
+   Needs Anahita Services v1.8.1 or later.
 
 6. **Find by name, in a profile's followers and following:** a search box
    under the tabs narrows the open list, with Latest or Oldest beside it.
@@ -43,7 +45,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    and the sound's waveform as the progress bar, tapped or dragged to go to
    a place, with the time played and the time left. One sound plays at a
    time, and the ⋮ menu sets the speed, 1×, 1.5× or 2×, for every sound.
-   The waveform needs Anahita Services Embryo; a sound posted before has
+   The waveform needs Anahita Services v1.9.0 or later; a sound posted before has
    even bars.
 
 8. **A cover for an audio post:** Add cover in its ⋮ menu, and Change or
@@ -60,7 +62,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    too: `/explore/people/local`. Signed in, Explore leaves out you,
    whoever you follow or muted, and servers you blocked, in People, Groups
    and Channels; the People page and
-   search keep everybody. Needs Anahita Services Embryo.
+   search keep everybody. Needs Anahita Services v1.9.5 or later.
 
 ### Changed
 
@@ -73,7 +75,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    could follow it:** your followers who follow it already are left out,
    and anybody with an invitation waiting, or who declined lately, is
    greyed, with why. Cancel and Invite share the foot of the dialog, and it
-   keeps its height as you search. Needs Anahita Services Embryo
+   keeps its height as you search. Needs Anahita Services v1.9.0 or later
    (`/socialgraph/:id/invites/candidates/`).
 3. **A note going to Bluesky holds 300 characters,** Bluesky's own, in
    place of 500 with a warning at 300: it goes there whole, never cut with
