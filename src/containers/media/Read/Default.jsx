@@ -33,6 +33,7 @@ import { useStickyColumn } from '../../../components/SideTabs';
 import PeopleInPost from '../PeopleInPost';
 import InPostDialog from '../../../routes/postDialogContext';
 import WrittenBy from '../../../components/WrittenBy';
+import SubheaderRow from '../../../components/SubheaderRow';
 import Pictures from './Pictures';
 import useMediumRead from './useMediumRead';
 
@@ -101,11 +102,11 @@ const MediumReadDefault = ({
         />
         }
       subheader={
-        <>
+        <SubheaderRow>
           <time dateTime={moment.utc(medium.createdAt).toISOString()}>{createdAt}</time>
           {access}
           <WrittenBy node={medium} />
-        </>
+        </SubheaderRow>
         }
       action={menu}
     />

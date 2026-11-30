@@ -42,6 +42,7 @@ import WarningCover, { Blurred, HiddenLine, useWarning } from './WarningCover';
 import warnings from '../utils/warnings';
 import timeAgo from '../utils/timeAgo';
 import WrittenBy from './WrittenBy';
+import SubheaderRow from './SubheaderRow';
 
 const {
   getAuthor,
@@ -159,7 +160,7 @@ const MediumCard = ({
           )
         }
         subheader={
-          <>
+          <SubheaderRow>
             <Link
               href={url}
               title={createdAt}
@@ -168,7 +169,7 @@ const MediumCard = ({
             </Link>
             {access}
             <WrittenBy node={medium} />
-          </>
+          </SubheaderRow>
         }
         action={menu}
       />

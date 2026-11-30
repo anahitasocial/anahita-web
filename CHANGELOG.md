@@ -81,6 +81,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 6. **A message at the foot of the screen on a mobile** ("All marked as
    read") is the screen's width, 8 pixels in from each side and 8 above the
    bar, no longer a short box over the bar's icons.
+7. **A post's audience sits in line with its time:** on a mobile, where
+   it takes a line of its own under the time, the globe begins where the
+   time and the name do.
 
 ## v1.3.10 Birth, 2026-11-23
 

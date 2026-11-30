@@ -23,7 +23,9 @@ const WrittenBy = ({ node }) => {
       component="span"
       variant="caption"
       color="textSecondary"
-      sx={{ display: 'block' }}
+      // The whole width, so that it is a line of its own in a row that
+      // wraps, as a post's line under the name is (MediumCard).
+      sx={{ display: 'block', width: '100%' }}
     >
       {i18n.t('media:writtenBy')}
       {' '}

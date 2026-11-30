@@ -57,9 +57,17 @@ const ControlsMediumAccess = ({
   };
 
   // It sits on the line under the author's name, after the time the post
-  // was made, and needs a little air from it.
+  // was made, the row's own gap from it. Its globe is at the button's edge,
+  // so that on a line of its own it begins where the time and the name do.
   return (
-    <Box component="span" sx={{ ml: 1 }}>
+    <Box
+      component="span"
+      sx={{
+        display: 'inline-flex',
+        '& .MuiButton-root': { minWidth: 0, px: 0 },
+        '& .MuiButton-startIcon': { ml: 0 },
+      }}
+    >
       <AudienceButton
         actor={medium.owner}
         viewer={viewer}
