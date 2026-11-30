@@ -20,4 +20,12 @@ export default {
     network: 'Das Hochladen hat nicht geklappt. Prüfe deine Verbindung und versuche es erneut.',
     failed: 'Etwas ist schiefgelaufen, und das Audio konnte nicht veröffentlicht werden.',
   },
+  // The player (components/AudioPlayer.jsx, roadmap row 184): where the
+  // sound is, for screen readers, the time left, and the speed in a post's
+  // menu.
+  player: {
+    position: 'Position',
+    left: 'noch {{time}}',
+    speedOf: 'Tempo: {{speed}}',
+  },
 };

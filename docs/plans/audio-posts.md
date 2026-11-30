@@ -76,8 +76,16 @@ feed):
 
 The waveform is measured once, by the worker, when the sound is made: 100
 bars, each the loudest of its part, 0 to 255, kept in the post's meta beside
-the sound and sent as `audio.peaks`. What was posted before has no peaks
-until a one-off command measures it, and shows even bars until then.
+the sound and sent as `audio.peaks`. What was posted before has no peaks,
+and shows even bars.
+
+**Moving waves while it plays,** asked about by the user on 2026-11-29: the
+waveform fills with the theme's colour as it plays, which costs nothing. A
+live picture of the sound (the Web Audio API's `AnalyserNode`) would need
+the storage to answer the browser's CORS for every sound, or the sound goes
+silent where it does not, and is left out. wavesurfer.js, suggested the
+same day, draws what this draws; its recording plugin, live waves while a
+sound is recorded in the composer, may be worth a row of its own.
 
 ## Phase 2: the cover
 
@@ -105,6 +113,6 @@ the cover or profile photo, a ▶ with how long it plays, and the title.
 | Phase | | Notes |
 | --- | --- | --- |
 | 0. The sound plays on Mastodon | ✅ | 2026-11-29: `ipod` muxer, tested in the worker's image; to be tried on banu.io with a new recording |
-| 1. The player | ⬜ | |
+| 1. The player | ✅ | 2026-11-29: `components/AudioPlayer.jsx` and `utils/audioPlayer.js`; peaks measured by the worker (`encode.Peaks`), sent as `audio.peaks`; speed in the ⋮ menu. No one-off command for older sounds: few are posted, and they draw even bars |
 | 2. The cover | ⬜ | |
 | 3. The listening card | ⬜ | |

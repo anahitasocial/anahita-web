@@ -20,4 +20,12 @@ export default {
     network: 'O envio não foi concluído. Verifique sua conexão e tente novamente.',
     failed: 'Algo deu errado e o áudio não pôde ser publicado.',
   },
+  // The player (components/AudioPlayer.jsx, roadmap row 184): where the
+  // sound is, for screen readers, the time left, and the speed in a post's
+  // menu.
+  player: {
+    position: 'Posição',
+    left: 'faltam {{time}}',
+    speedOf: 'Velocidade: {{speed}}',
+  },
 };

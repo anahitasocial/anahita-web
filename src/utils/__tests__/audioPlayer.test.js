@@ -1,0 +1,70 @@
+/* eslint-env jest */
+import audioPlayer from '../audioPlayer';
+
+describe('the waveform', () => {
+  it('draws even bars where there are no peaks', () => {
+    const drawn = audioPlayer.bars(undefined, 4);
+    expect(drawn).toHaveLength(4);
+    expect(new Set(drawn).size).toBe(1);
+  });
+
+  it('keeps the loudest of each pair, never quite empty', () => {
+    expect(audioPlayer.bars([0, 255, 0, 0, 51, 102], 3)).toEqual([1, 0.06, 0.4]);
+  });
+
+  it('draws as many bars as asked, from 100 peaks', () => {
+    const peaks = Array.from({ length: 100 }, (each, i) => { return i; });
+    expect(audioPlayer.bars(peaks)).toHaveLength(audioPlayer.BARS);
+  });
+});
+
+describe('the times', () => {
+  it('reads as minutes and seconds, and hours when there are any', () => {
+    expect(audioPlayer.clock(4.7)).toBe('0:04');
+    expect(audioPlayer.clock(222)).toBe('3:42');
+    expect(audioPlayer.clock(3727)).toBe('1:02:07');
+    expect(audioPlayer.clock(undefined)).toBe('0:00');
+  });
+
+  it('finds where a press lands, within the waveform', () => {
+    expect(audioPlayer.fractionAt(150, 100, 200)).toBe(0.25);
+    expect(audioPlayer.fractionAt(50, 100, 200)).toBe(0);
+    expect(audioPlayer.fractionAt(400, 100, 200)).toBe(1);
+    expect(audioPlayer.fractionAt(150, 100, 0)).toBe(0);
+  });
+});
+
+describe('the speed', () => {
+  it('goes round 1×, 1.5× and 2×', () => {
+    expect(audioPlayer.nextSpeed(1)).toBe(1.5);
+    expect(audioPlayer.nextSpeed(1.5)).toBe(2);
+    expect(audioPlayer.nextSpeed(2)).toBe(1);
+    expect(audioPlayer.nextSpeed('nonsense')).toBe(1.5);
+    expect(audioPlayer.speedLabel(1.5)).toBe('1.5×');
+  });
+
+  it('is kept, and said to every player', () => {
+    const heard = [];
+    const listen = (event) => { heard.push(event.detail); };
+    window.addEventListener(audioPlayer.SPEED_EVENT, listen);
+    audioPlayer.setSpeed(2);
+    window.removeEventListener(audioPlayer.SPEED_EVENT, listen);
+    expect(audioPlayer.speed()).toBe(2);
+    expect(heard).toEqual([2]);
+    audioPlayer.setSpeed(1);
+  });
+});
+
+describe('one sound at a time', () => {
+  it('stops the one playing when another starts', () => {
+    const first = { pause: vi.fn() };
+    const second = { pause: vi.fn() };
+    audioPlayer.started(first);
+    audioPlayer.started(second);
+    expect(first.pause).toHaveBeenCalledTimes(1);
+    expect(second.pause).not.toHaveBeenCalled();
+    audioPlayer.stopped(second);
+    audioPlayer.started(first);
+    expect(second.pause).not.toHaveBeenCalled();
+  });
+});

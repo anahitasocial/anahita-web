@@ -1032,9 +1032,17 @@ own, because a video is too big to be sent with the post (the services'
     or WebM as the browser records, stopping by itself at the longest a
     sound may be. Any sound, recorded or chosen, can be listened to before
     it is posted. It plays in
-    `components/AudioPlayer.jsx`: the browser's own `<audio>`, full width,
-    with the cover the file carried, small, beside it, wherever a video's
-    player is drawn. It is at `/audio/:id` here, read, edited and deleted at
+    `components/AudioPlayer.jsx` (roadmap row 184, phase 1), our own
+    player in place of the browser's: the cover, square, with a round play
+    button in the theme's colour over it, and beside it the waveform, which
+    is the progress bar (played in the theme's colour, the rest grey),
+    drawn from the 100 peaks the server sends as `audio.peaks`, two to a
+    bar, or even bars for a sound from before they were measured; the time
+    played and the time left under it. MUI's `Slider` lies over the
+    waveform, unseen, for taps, drags, the arrow keys and screen readers.
+    One sound plays at a time (`utils/audioPlayer.js`), and the speed, 1×,
+    1.5× or 2×, is chosen in the post's ⋮ menu and kept in the browser for
+    every sound. It is drawn wherever a video's player is. It is at `/audio/:id` here, read, edited and deleted at
     video-service's addresses, and kept in the `videos` namespace of the
     store (`utils/node.js#getNamespace`); a profile's Audio tab lists them
     with `GET /videos/:owner_id/?type=audio`. The kind word is `audio`

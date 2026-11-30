@@ -20,4 +20,12 @@ export default {
     network: 'La subida no se completó. Revisa tu conexión e inténtalo de nuevo.',
     failed: 'Algo salió mal y no se pudo publicar el audio.',
   },
+  // The player (components/AudioPlayer.jsx, roadmap row 184): where the
+  // sound is, for screen readers, the time left, and the speed in a post's
+  // menu.
+  player: {
+    position: 'Posición',
+    left: 'quedan {{time}}',
+    speedOf: 'Velocidad: {{speed}}',
+  },
 };

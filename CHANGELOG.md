@@ -39,6 +39,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 6. **Find by name, in a profile's followers and following:** a search box
    under the tabs narrows the open list, with Latest or Oldest beside it.
 
+7. **An audio post's own player:** the cover with a round play button,
+   and the sound's waveform as the progress bar, tapped or dragged to go to
+   a place, with the time played and the time left. One sound plays at a
+   time, and the ⋮ menu sets the speed, 1×, 1.5× or 2×, for every sound.
+   The waveform needs Anahita Services Embryo; a sound posted before has
+   even bars.
+
 ### Changed
 
 1. **An article's cover is the shape of a link card,** 1.91 to 1, on its

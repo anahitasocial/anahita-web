@@ -1,67 +1,274 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
+import IconButton from '@mui/material/IconButton';
+import Slider from '@mui/material/Slider';
+import Typography from '@mui/material/Typography';
 
+import PauseIcon from '@mui/icons-material/PauseRounded';
+import PlayIcon from '@mui/icons-material/PlayArrowRounded';
+
+import i18n from '../languages';
+import audioPlayer from '../utils/audioPlayer';
 import videos from '../utils/videos';
 
-// An audio post's sound (roadmap row 137): the browser's own player, the
-// width of what it is in, and the cover the file carried, small, beside it.
-// Nothing moves as it loads: the cover's square is kept before the picture
-// arrives, and the player is drawn at once, reading only how long the sound
-// is until play is pressed.
+// An audio post's sound (roadmap rows 137 and 184): our own player, in place
+// of the browser's, phone first.
 //
-// It goes on playing when scrolled out of view, as a sound is listened to
-// while reading on. The file is at an address of the API's that asks, every
-// time, whether this viewer may hear the post.
-const COVER = 64;
+// The cover, square, with a round play button over it in the theme's
+// colour; beside it the waveform, which is the progress bar: what has played
+// in the theme's colour and the rest in grey, tapped or dragged to go to a
+// place. Under it, the time played and the time left. The waveform is drawn
+// from the peaks the worker measured; a sound from before they were
+// measured has even bars. Speed is chosen in the post's ⋮ menu, for every
+// sound (utils/audioPlayer).
+//
+// MUI's Slider lies over the waveform, unseen: it takes the taps, the drags
+// and the arrow keys, and tells a screen reader where the sound is. Nothing
+// moves as it loads: every part has its size before the sound or the cover
+// arrives. One sound plays at a time, and it goes on playing when scrolled
+// out of view, as a sound is listened to while reading on. The file is at an
+// address of the API's that asks, every time, whether this viewer may hear
+// the post.
+const COVER = { xs: 72, sm: 88 };
+const WAVE_HEIGHT = 40;
+
+const Waveform = ({ drawn, played }) => {
+  const width = drawn.length * 2;
+  const reached = played * drawn.length;
+  return (
+    <Box
+      component="svg"
+      viewBox={`0 0 ${width} ${WAVE_HEIGHT}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      sx={{ display: 'block', width: '100%', height: WAVE_HEIGHT }}
+    >
+      {drawn.map((level, i) => {
+        const height = Math.max(2, level * WAVE_HEIGHT);
+        return (
+          <Box
+            component="rect"
+            // eslint-disable-next-line react/no-array-index-key
+            key={i}
+            x={i * 2 + 0.25}
+            y={(WAVE_HEIGHT - height) / 2}
+            width={1.5}
+            height={height}
+            rx={0.75}
+            sx={{
+              fill: (theme) => {
+                return i < reached ?
+                  theme.palette.primary.main :
+                  theme.palette.action.disabled;
+              },
+            }}
+          />
+        );
+      })}
+    </Box>
+  );
+};
+
+Waveform.propTypes = {
+  drawn: PropTypes.arrayOf(PropTypes.number).isRequired,
+  played: PropTypes.number.isRequired,
+};
 
 const AudioPlayer = ({ audio = null, title = '', padded = true }) => {
+  const element = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [length, setLength] = useState((audio && audio.duration) || 0);
+
+  // The speed chosen in a post's menu, for every sound.
+  useEffect(() => {
+    const listen = (event) => {
+      if (element.current) {
+        element.current.playbackRate = event.detail;
+      }
+    };
+    window.addEventListener(audioPlayer.SPEED_EVENT, listen);
+    return () => {
+      window.removeEventListener(audioPlayer.SPEED_EVENT, listen);
+      audioPlayer.stopped(element.current);
+    };
+  }, []);
+
   if (!audio || !audio.url) {
     return null;
   }
 
   const cover = videos.urlOf(audio.cover);
+  const drawn = audioPlayer.bars(audio.peaks);
+  const played = length > 0 ? Math.min(1, time / length) : 0;
+
+  const toggle = () => {
+    const sound = element.current;
+    if (!sound) {
+      return;
+    }
+    if (sound.paused) {
+      sound.playbackRate = audioPlayer.speed();
+      audioPlayer.started(sound);
+      sound.play().catch(() => {
+        setIsPlaying(false);
+      });
+    } else {
+      sound.pause();
+    }
+  };
+
+  const seek = (seconds) => {
+    const sound = element.current;
+    if (!sound || !length) {
+      return;
+    }
+    const to = Math.max(0, Math.min(length, seconds));
+    sound.currentTime = to;
+    setTime(to);
+  };
+
+  const label = isPlaying ? i18n.t('videos:player.pause') : i18n.t('videos:player.play');
 
   return (
-    <Stack direction="row" spacing={2} sx={{ alignItems: 'center', px: padded ? 2 : 0, py: padded ? 1 : 0 }}>
-      {cover &&
-        <Box
-          component="img"
-          src={cover}
-          alt=""
-          loading="lazy"
-          sx={{
-            width: COVER,
-            height: COVER,
-            flexShrink: 0,
-            objectFit: 'cover',
-            borderRadius: 1,
-            bgcolor: 'action.hover',
-          }}
-        />}
+    <Box sx={{
+      display: 'flex', alignItems: 'center', gap: 2, px: padded ? 2 : 0, py: padded ? 1 : 0,
+    }}
+    >
       <Box
-        component="audio"
+        sx={{
+          position: 'relative',
+          width: COVER,
+          height: COVER,
+          flexShrink: 0,
+          borderRadius: 1,
+          overflow: 'hidden',
+          bgcolor: 'action.hover',
+        }}
+      >
+        {cover &&
+          <Box
+            component="img"
+            src={cover}
+            alt=""
+            loading="lazy"
+            sx={{
+              display: 'block', width: '100%', height: '100%', objectFit: 'cover',
+            }}
+          />}
+        <IconButton
+          onClick={toggle}
+          aria-label={title ? `${label}: ${title}` : label}
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 48,
+            height: 48,
+            bgcolor: 'primary.main',
+            color: 'primary.contrastText',
+            boxShadow: 2,
+            '&:hover': { bgcolor: 'primary.dark' },
+          }}
+        >
+          {isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
+        </IconButton>
+      </Box>
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
+          <Waveform drawn={drawn} played={played} />
+          <Slider
+            value={time}
+            min={0}
+            max={length || 1}
+            step={0.1}
+            shiftStep={10}
+            onChange={(event, value) => {
+              seek(value);
+            }}
+            aria-label={i18n.t('audio:player.position')}
+            getAriaValueText={(value) => {
+              return audioPlayer.clock(value);
+            }}
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              height: '100%',
+              // MUI pads a slider for a finger; this one is the waveform's
+              // own height already. Doubled, to outweigh MUI's own rule.
+              '&&': { p: 0, boxSizing: 'border-box' },
+              '@media (pointer: coarse)': { '&&': { p: 0 } },
+              color: 'transparent',
+              '& .MuiSlider-rail, & .MuiSlider-track': { opacity: 0 },
+              '& .MuiSlider-thumb': {
+                width: 2,
+                height: WAVE_HEIGHT,
+                borderRadius: 1,
+                bgcolor: 'primary.main',
+                opacity: played > 0 ? 1 : 0,
+                boxShadow: 'none',
+                '&::before': { boxShadow: 'none' },
+                '&:hover, &.Mui-focusVisible, &.Mui-active': {
+                  boxShadow: 'none',
+                  outline: (theme) => { return `2px solid ${theme.palette.primary.main}`; },
+                  outlineOffset: 2,
+                },
+              },
+            }}
+          />
+        </Box>
+        <Box sx={{
+          display: 'flex', justifyContent: 'space-between', mt: 0.5, fontVariantNumeric: 'tabular-nums',
+        }}
+        >
+          <Typography variant="caption" color="textSecondary">
+            {audioPlayer.clock(time)}
+          </Typography>
+          <Typography
+            variant="caption"
+            color="textSecondary"
+            aria-label={i18n.t('audio:player.left', { time: audioPlayer.clock(length - time) })}
+          >
+            {`−${audioPlayer.clock(length - time)}`}
+          </Typography>
+        </Box>
+      </Box>
+      <audio
+        ref={element}
         src={videos.urlOf(audio.url)}
-        title={title || undefined}
-        aria-label={title || undefined}
-        controls
         preload="metadata"
-        sx={{ display: 'block', width: '100%', minWidth: 0 }}
-      />
-    </Stack>
+        onPlay={() => { setIsPlaying(true); }}
+        onPause={() => { setIsPlaying(false); }}
+        onEnded={() => {
+          setIsPlaying(false);
+          setTime(0);
+          audioPlayer.stopped(element.current);
+        }}
+        onTimeUpdate={(event) => { setTime(event.currentTarget.currentTime); }}
+        onLoadedMetadata={(event) => {
+          if (Number.isFinite(event.currentTarget.duration)) {
+            setLength(event.currentTarget.duration);
+          }
+        }}
+      >
+        <track kind="captions" />
+      </audio>
+    </Box>
   );
 };
 
 AudioPlayer.propTypes = {
-  // What an audio post carries as `audio`: its file, how long it plays,
-  // and its cover when it has one, paths under the API.
+  // What an audio post carries as `audio`: its file, how long it plays, its
+  // waveform and its cover when it has them, paths under the API.
   audio: PropTypes.shape({
     duration: PropTypes.number,
     url: PropTypes.string,
     type: PropTypes.string,
     cover: PropTypes.string,
+    peaks: PropTypes.arrayOf(PropTypes.number),
   }),
   title: PropTypes.string,
   // A card's own padding round it; none where what holds it has its own,

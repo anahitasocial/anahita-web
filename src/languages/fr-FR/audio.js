@@ -20,4 +20,12 @@ export default {
     network: 'Le téléversement n’a pas abouti. Vérifiez votre connexion et réessayez.',
     failed: 'Un problème est survenu et le son n’a pas pu être publié.',
   },
+  // The player (components/AudioPlayer.jsx, roadmap row 184): where the
+  // sound is, for screen readers, the time left, and the speed in a post's
+  // menu.
+  player: {
+    position: 'Position',
+    left: 'il reste {{time}}',
+    speedOf: 'Vitesse : {{speed}}',
+  },
 };

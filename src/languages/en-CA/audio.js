@@ -20,4 +20,12 @@ export default {
     network: 'The upload did not go through. Check your connection and try again.',
     failed: 'Something went wrong and the sound could not be posted.',
   },
+  // The player (components/AudioPlayer.jsx, roadmap row 184): where the
+  // sound is, for screen readers, the time left, and the speed in a post's
+  // menu.
+  player: {
+    position: 'Where it is',
+    left: '{{time}} left',
+    speedOf: 'Speed: {{speed}}',
+  },
 };
