@@ -1872,7 +1872,9 @@ tab in its router state, `{ tab: 'rules' }`).
 
 A group's page has **Invite** for whoever the group lets invite
 (`authorized.invite`). It opens `containers/actors/Invite`: the viewer's own
-followers who do not follow the group yet, found by name and ticked, up to 50
+followers with an account here who do not follow the group yet (not those
+from the fediverse or Bluesky, whom an invitation cannot reach), found by
+name and ticked, up to 50
 at a time (`GET /socialgraph/:id/invites/candidates/`, roadmap row 183).
 Anybody who follows it already, or has asked to, is not in the list. Somebody
 with an invitation waiting, or who declined lately, is there, greyed, and
