@@ -2233,7 +2233,10 @@ only. Its paper is 70% opaque and blurs what scrolls under it. Home, tapped
 at home, goes back to the top. A visitor has Home, Search and Sign in; a
 visitor on a members-only site has no bar, only the way in. It stays above
 the phone's home bar (`env(safe-area-inset-bottom)`), as anahita-mobile
-needs, and the page leaves room for it at its foot. The top bar keeps ≡, the
+needs, and the page leaves room for it at its foot. A snackbar ("All marked
+as read") is the width of the screen there, 8 pixels in from each side and
+8 above the bar (`MuiSnackbar` in `styles/index.js`, over
+`--mobile-bar-height`, which `App.jsx` sets while the bar is shown). The top bar keeps ≡, the
 whole menu, and the site's logo in its middle, 40 pixels, 8 clear of the
 bar's top and foot. From 600 pixels up, the top bar holds the search box, the bell and
 the profile photo, and + is the round button at the bottom right.

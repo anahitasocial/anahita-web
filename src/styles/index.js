@@ -46,6 +46,25 @@ const v4Look = (prefersDarkMode) => {
           },
         },
       },
+      // On a mobile a snackbar is the width of the screen, 8 pixels in from
+      // each side, and 8 above the bar at the foot when there is one
+      // (`--mobile-bar-height`, set by App.jsx; the user, 2026-11-29).
+      MuiSnackbar: {
+        styleOverrides: {
+          root: ({ theme }) => {
+            return {
+              [theme.breakpoints.down('sm')]: {
+                left: theme.spacing(1),
+                right: theme.spacing(1),
+                bottom: `calc(var(--mobile-bar-height, 0px) + ${theme.spacing(1)} + env(safe-area-inset-bottom))`,
+                '& > .MuiPaper-root': {
+                  flexGrow: 1,
+                },
+              },
+            };
+          },
+        },
+      },
       MuiCardContent: {
         styleOverrides: {
           root: {

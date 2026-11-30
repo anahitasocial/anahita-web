@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import Snackbar from '@mui/material/Snackbar';
@@ -18,7 +18,6 @@ const Alerts = ({
   alerts = [],
   deleteItem,
 }) => {
-  const underButton = useSelector((state) => { return Boolean(state.composeTarget); });
   const handleClose = (event, id) => {
     deleteItem(id);
   };
@@ -30,11 +29,8 @@ const Alerts = ({
       <Snackbar
         open
         autoHideDuration={6000}
-        // On a mobile, above the + button where there is one (roadmap row
-        // 99): it is across the bottom of the screen there.
-        sx={underButton ?
-          { bottom: { xs: 'calc(96px + env(safe-area-inset-bottom))', sm: 24 } } :
-          {}}
+        // Where it sits on a mobile, above the bar, is the theme's
+        // (MuiSnackbar in styles/index.js).
         onClose={(e) => {
           return handleClose(e, alert.id);
         }}

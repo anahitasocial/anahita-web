@@ -168,6 +168,16 @@ const App = ({
   // in.
   const hasBar = mobile && !isShutOut;
 
+  // For what floats above the bar, such as a snackbar (styles/index.js).
+  useEffect(() => {
+    const root = document.documentElement.style;
+    if (hasBar) {
+      root.setProperty('--mobile-bar-height', `${MOBILE_BAR_HEIGHT}px`);
+    } else {
+      root.removeProperty('--mobile-bar-height');
+    }
+  }, [hasBar]);
+
   useEffect(() => {
     if (!hasAdminArea) {
       return undefined;

@@ -78,6 +78,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 5. **The ✕ of the long composer, the media library and the lists' dialogs
    sits 16 px from the edge,** in line with what is under it, as the short
    composer's does; on a mobile it was 4 px from it.
+6. **A message at the foot of the screen on a mobile** ("All marked as
+   read") is the screen's width, 8 pixels in from each side and 8 above the
+   bar, no longer a short box over the bar's icons.
 
 ## v1.3.10 Birth, 2026-11-23
 
