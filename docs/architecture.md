@@ -209,7 +209,8 @@ events' Discover list, and the trending hashtags and locations
 People, on Explore and on the People page alike, have two tabs, Local and
 Remote (`explore/PeopleTabs.jsx`, the user's words, 2026-11-29): people
 here, and profiles from other servers this one knows, each with its
-server, both only those that chose to be discovered
+server, both only those that chose to be discovered, and from Bluesky
+those that did not ask to be hidden from visitors
 (`GET /people/?from=local|remote`); Remote only when somebody is in it. What
 each tab holds is said in it, on a small line under its name. Both rows of
 tabs are the full width, 16 pixels above what they open: Explore's in a

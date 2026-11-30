@@ -79,8 +79,9 @@ there are more than five.
    column filled when a profile is fetched or updated. Profiles cached
    before count as not discoverable until they are fetched again; a
    one-off command may fetch them in the background.
-3. **Bluesky:** it has no such flag, so a Bluesky profile is in neither
-   list. Search finds it, as now.
+3. **Bluesky:** it has no such flag, so a Bluesky profile is in Remote
+   unless its owner asked Bluesky not to show it to people who are not
+   signed in, the `!no-unauthenticated` label (the user, 2026-11-30).
 4. Each from elsewhere is labelled with its server, `@ana@mastodon.social`,
    so that nobody takes it for somebody here.
 
