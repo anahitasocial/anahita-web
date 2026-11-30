@@ -11,10 +11,11 @@ and Bluesky's. See the [roadmap](roadmap.md) for order.*
 1. [Why](#why)
 2. [Decisions](#decisions)
 3. [The tabs](#the-tabs)
-4. [Who is discoverable](#who-is-discoverable)
-5. [Phases](#phases)
-6. [Left for later](#left-for-later)
-7. [Status](#status)
+4. [The Posts tab](#the-posts-tab)
+5. [Who is discoverable](#who-is-discoverable)
+6. [Phases](#phases)
+7. [Left for later](#left-for-later)
+8. [Status](#status)
 
 ## Why
 
@@ -55,7 +56,7 @@ list itself when the page opens, all at once:
 
 | Tab | What it shows | From |
 | --- | --- | --- |
-| Posts | The site's public posts, newest first, photos as a grid | A public custom feed the operator chooses in site settings, such as one of Everyone, written here (row 175); none chosen, no tab |
+| Posts | The server's own public posts that others found worth answering, newest first, photos as a grid | Built in (see [The Posts tab](#the-posts-tab)), or a public custom feed the operator chooses in site settings instead |
 | People | Profile cards: cover, photo, name, bio, + Follow; Local, then Remote | `GET /people/?from=local\|remote`, discoverable only |
 | Groups | Group cards with covers and follower counts | The Groups list |
 | Events | Upcoming public events, soonest first | The Events list |
@@ -67,6 +68,28 @@ list itself when the page opens, all at once:
 
 On a mobile, the first tabs that are shown, then the rest under More when
 there are more than five.
+
+## The Posts tab
+
+Asked for by the user on 2026-11-30: "a feed of most recent of high
+quality posts". Quality is a threshold a post passes, never a ranking: what
+is let in is shown newest first, as every feed is by default.
+
+1. **What is in it:** public posts written on this server, by people who
+   chose to be discovered (those in Local), their own posts only, no
+   replies and no reposts.
+2. **The threshold:** at least *N* reactions from other people (likes,
+   reposts and replies; not saves, which are private), set by the
+   operator, `EXPLORE_POSTS_MIN_REACTIONS`, 1 unless set. 0 lets
+   everything in, for a new and small server.
+3. **Newest first:** a post passes or does not, and stands where its date
+   puts it. Nothing is pushed up for being liked more, and an old post
+   that passed stays where it was (product principles 2 and 4).
+4. **Built on custom feeds:** two keys a feed's definition gains,
+   `min_reactions` and `discoverable_only`, so that the tab is one feed
+   built in, and anybody can make one like it for themselves. An operator
+   may choose another public feed for the tab in site settings.
+5. **Photos first:** posts with pictures as a grid, the rest as cards.
 
 ## Who is discoverable
 
@@ -91,8 +114,9 @@ there are more than five.
    (Local and Remote) with `discoverable` kept for profiles from the
    fediverse, Groups, Events, Channels, Hashtags and Locations from the
    lists there are; the People page's two tabs; the menu entries.
-2. **Posts and Feeds, and an address for every tab:** the site setting
-   for the Posts feed, the photo grid, and Feeds from `/feeds/discover`.
+2. **Posts and Feeds, and an address for every tab:** the Posts tab,
+   built in ([The Posts tab](#the-posts-tab)), or the feed chosen in site
+   settings, the photo grid, and Feeds from `/feeds/discover`.
    Each tab at an address of its own, People's two too:
    `/explore/people/local` and `/explore/people/remote` (the user,
    2026-11-30). web-shell gives each its own title, description and
@@ -117,5 +141,5 @@ there are more than five.
 | Phase | | Notes |
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
-| 2. Posts and Feeds, an address for every tab | ⬜ | |
+| 2. Posts and Feeds, an address for every tab | ⬜ | About 3 sessions: the Posts tab and its two feed keys 1, tab addresses and link-preview cards in web-shell 1, the photo grid, the Feeds tab and the site setting 1 |
 | 3. Pictures and Links | ⬜ | |
