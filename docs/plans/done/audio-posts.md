@@ -2,8 +2,8 @@
 
 *Roadmap row 184. Asked for by the user on 2026-11-29, after a recorded
 audio post went to Mastodon as a file of no known kind and to Bluesky as a
-card with no picture; planned the same day. See the
-[roadmap](roadmap.md) for order.*
+card with no picture; planned and done the same day. See the
+[roadmap](../roadmap.md) for order.*
 
 ## Contents
 
@@ -105,11 +105,23 @@ sound is recorded in the composer, may be worth a row of its own.
 ## Phase 3: the listening card
 
 One picture, 1200 × 630, made when the post is made or its cover changes:
-the cover or profile photo, a ▶ with how long it plays, and the title.
+the cover or profile photo, square, on flat dark grey (#2E2E2E), a round
+▶ over it, and how long it plays in large type. The user chose this, B,
+over the cover blurred behind it, A, on 2026-11-29. No title on it, and no
+site name: a title may be in any script, which would need many fonts, and
+the site's domain is not told to video-service; Bluesky's card says both.
+
+The worker draws it, with ffmpeg and DejaVu Sans, before the post is made,
+so that it is there when the post goes to Bluesky. It is named by the
+picture it was drawn from (`videos.CardKey` in anahita-libs), so a new
+cover gives a new card, which video-service's API draws the first time it
+is asked for (`/videos/:id/files/card.jpg`); the file sweep keeps a live
+post's cards. A cover added after the post went to Bluesky reaches Bluesky
+only if the post is sent again, as row 180's article covers.
 
 1. **Bluesky:** the link card's picture, with "Listen on banu.io · 0:13"
-   (the site's name) as the card's title, so that the post's words are not
-   there twice.
+   (the site's domain) as the card's title and the post's own title under
+   it, so that the post's words are not there twice.
 2. **Mastodon and the fediverse:** the sound's own picture (`icon` on the
    `Audio`), so that its player shows it.
 3. **A link anywhere else** (search engines, messages): the post's
@@ -122,4 +134,4 @@ the cover or profile photo, a ▶ with how long it plays, and the title.
 | 0. The sound plays on Mastodon | ✅ | 2026-11-29: `ipod` muxer, tested in the worker's image; to be tried on banu.io with a new recording |
 | 1. The player | ✅ | 2026-11-29: `components/AudioPlayer.jsx` and `utils/audioPlayer.js`; peaks measured by the worker (`encode.Peaks`), sent as `audio.peaks`; speed in the ⋮ menu. No one-off command for older sounds: few are posted, and they draw even bars |
 | 2. The cover | ✅ | 2026-11-29: Add, Change and Remove cover in the ⋮ menu (`controls/medium/AudioCover.jsx`); identity-image-service keeps it; video-service signs `cover_urls`; the player falls back to the profile photo. Not in the composer: see the phase |
-| 3. The listening card | ⬜ | |
+| 3. The listening card | ✅ | 2026-11-29: `encode.Card` and `video-service/cards`, drawn by the worker and by the API when missing; Bluesky, the fediverse and web-shell send it; the sweeper keeps a live post's cards. Tried on dev: drawn from a cover and with no picture; Bluesky and Mastodon not tried from dev |
