@@ -91,8 +91,14 @@ there are more than five.
    (Local and Remote) with `discoverable` kept for profiles from the
    fediverse, Groups, Events, Channels, Hashtags and Locations from the
    lists there are; the People page's two tabs; the menu entries.
-2. **Posts and Feeds:** the site setting for the Posts feed, the photo
-   grid, and Feeds from `/feeds/discover`.
+2. **Posts and Feeds, and an address for every tab:** the site setting
+   for the Posts feed, the photo grid, and Feeds from `/feeds/discover`.
+   Each tab at an address of its own, People's two too:
+   `/explore/people/local` and `/explore/people/remote` (the user,
+   2026-11-30). web-shell gives each its own title, description and
+   picture for link previews: a card it draws of the tab's icon and its
+   name, flat and plain, with no Anahita or banu.io on
+   it, so that every server can use it.
 3. **Pictures and Links:** a picture on each trending hashtag and location
    (from a recent public post), the Links tab, and the landing page's
    buttons leading to Explore's tabs.
@@ -111,5 +117,5 @@ there are more than five.
 | Phase | | Notes |
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
-| 2. Posts and Feeds | ⬜ | |
+| 2. Posts and Feeds, an address for every tab | ⬜ | |
 | 3. Pictures and Links | ⬜ | |
