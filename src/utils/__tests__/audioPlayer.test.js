@@ -96,3 +96,15 @@ describe('the picture beside the sound', () => {
     expect(audioPlayer.picture(null, null, urls)).toEqual({ src: '', isAuthor: false });
   });
 });
+
+describe('the waveform of a sound in the browser', () => {
+  it('is the loudest of each share, the loudest at 255', () => {
+    const samples = [0.1, -0.4, 0, 0, 0.2, 0.05, -0.8, 0.01];
+    expect(audioPlayer.peaksOf(samples, 4)).toEqual([127, 0, 63, 255]);
+  });
+
+  it('is nothing for silence or no sound', () => {
+    expect(audioPlayer.peaksOf([0, 0, 0], 3)).toEqual([0, 0, 0]);
+    expect(audioPlayer.peaksOf(null, 2)).toEqual([0, 0]);
+  });
+});

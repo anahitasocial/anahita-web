@@ -70,6 +70,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 4. **An article's words are a little smaller on its page:** 17 px on a wide
    screen and 16 px on a mobile, as every post is there, where they were
    18 px; the room between their lines stays.
+5. **A sound is listened to before posting in the same player:** recorded
+   or chosen in the composer, with its waveform, measured in the browser,
+   in place of the browser's own player.
 
 ### Fixed
 

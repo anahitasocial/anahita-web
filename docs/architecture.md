@@ -1031,7 +1031,11 @@ own, because a video is too big to be sent with the post (the services'
     Done, in place of the icons; then it is taken as a sound chosen is, M4A
     or WebM as the browser records, stopping by itself at the longest a
     sound may be. Any sound, recorded or chosen, can be listened to before
-    it is posted. It plays in
+    it is posted, in the same player as a posted one, its waveform and its
+    length measured in the browser from the file itself
+    (`Composer/useSoundPeaks.js`, the Web Audio API's `decodeAudioData`;
+    nothing is fetched), and the writer's profile photo for its picture.
+    A posted one plays in
     `components/AudioPlayer.jsx` (roadmap row 184, phase 1), our own
     player in place of the browser's: the cover, square, with a round play
     button in the theme's colour over it, and beside it the waveform, which

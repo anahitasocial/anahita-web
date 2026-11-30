@@ -11,6 +11,7 @@ import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import VideoIcon from '@mui/icons-material/VideocamOutlined';
 
+import AudioPlayer from '../../../components/AudioPlayer';
 import HashtagSuggestions from '../../../components/HashtagSuggestions';
 import LinkPreviewCard from '../../../components/LinkPreviewCard';
 import PhotoFilesEditor from '../../../components/PhotoFilesEditor';
@@ -21,6 +22,7 @@ import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
 import videos from '../../../utils/videos';
 import AttachButtons from './AttachButtons';
+import useSoundPeaks from './useSoundPeaks';
 import {
   NoteHead, SplitWords, ThreadLine, WORDS,
 } from './NoteParts';
@@ -92,6 +94,7 @@ const ShortWords = ({ composer, thread }) => {
   const {
     hasPhotos, video, isSound, recorder, offers,
   } = files;
+  const sound = useSoundPeaks(isSound ? video : null);
 
   const placeholder = utils.node.isPerson(actor) && actor.id !== viewer.id ?
     i18n.t('notes:composer.bodyPlaceholderPerson', { name: actor.name }) :
@@ -169,15 +172,18 @@ const ShortWords = ({ composer, thread }) => {
               <CloseIcon fontSize="small" />
             </IconButton>}
         </Stack>}
+      {/* Listened to before it is posted, in the player it will have
+          (roadmap row 184): its waveform measured here, the writer's
+          photo for its picture until it has a cover. */}
       {files.listenTo &&
-        <Box
-          component="audio"
-          src={files.listenTo}
-          controls
-          preload="metadata"
-          aria-label={i18n.t('composer:listenBack')}
-          sx={{ display: 'block', width: '100%', mt: 1 }}
-        />}
+        <Box sx={{ mt: 1 }}>
+          <AudioPlayer
+            audio={{ url: files.listenTo, duration: sound.duration, peaks: sound.peaks }}
+            title={i18n.t('composer:listenBack')}
+            post={{ author: viewer }}
+            padded={false}
+          />
+        </Box>}
       {files.videoProblem &&
         <Typography variant="caption" color="error" component="p" role="alert" sx={{ mt: 1 }}>
           {files.videoProblem}

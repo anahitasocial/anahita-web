@@ -50,6 +50,30 @@ const fractionAt = (x, left, width) => {
   return Math.max(0, Math.min(1, (x - left) / width));
 };
 
+// The waveform of a sound the browser has decoded itself (one chosen or
+// recorded in the composer, before it is posted): `count` numbers from 0
+// to 255, each the loudest of its share, the loudest of all at 255, as the
+// server measures one (video-service, encode.Peaks).
+const peaksOf = (samples, count = 100) => {
+  const out = Array(count).fill(0);
+  const length = samples ? samples.length : 0;
+  if (!length) {
+    return out;
+  }
+  let loudest = 0;
+  for (let i = 0; i < length; i += 1) {
+    const value = Math.abs(samples[i]);
+    const bar = Math.floor((i * count) / length);
+    if (value > out[bar]) {
+      out[bar] = value;
+    }
+    if (value > loudest) {
+      loudest = value;
+    }
+  }
+  return loudest > 0 ? out.map((value) => { return Math.floor((value * 255) / loudest); }) : out;
+};
+
 // The picture beside the sound (roadmap row 184, phase 2), as SoundCloud
 // has it: the cover its author gave the post, then the picture the file
 // carried, then the author's profile photo, so that no sound is blank.
@@ -129,6 +153,7 @@ export default {
   bars,
   clock,
   fractionAt,
+  peaksOf,
   picture,
   SPEEDS,
   SPEED_EVENT,

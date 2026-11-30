@@ -119,6 +119,8 @@ describe('a video being played', () => {
   it('reads its files from the API', () => {
     expect(videos.urlOf('/videos/7/files/720.mp4', 'https://api.example/')).toBe('https://api.example/videos/7/files/720.mp4');
     expect(videos.urlOf('', 'https://api.example')).toBe('');
+    // A sound in the browser, listened to before it is posted.
+    expect(videos.urlOf('blob:https://web.example/1a2b', 'https://api.example')).toBe('blob:https://web.example/1a2b');
   });
 
   it('says how long it is, and how big', () => {

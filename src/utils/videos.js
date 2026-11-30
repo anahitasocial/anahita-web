@@ -193,7 +193,9 @@ const urlOf = (path, base = process.env.REACT_APP_API_BASE_URL || '') => {
   if (!path) {
     return '';
   }
-  if (/^https?:\/\//i.test(path)) {
+  // An address already, or a file of the browser's own: a sound chosen or
+  // recorded in the composer, listened to before it is posted.
+  if (/^(https?:\/\/|blob:|data:)/i.test(path)) {
     return path;
   }
   return `${String(base).replace(/\/+$/, '')}/${String(path).replace(/^\/+/, '')}`;
