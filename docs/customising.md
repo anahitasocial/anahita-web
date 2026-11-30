@@ -205,7 +205,8 @@ them by those names.
 
 The home page somebody not signed in sees has the site's logo, name and
 description, the ways in, and how many are on it; then Anahita's own parts,
-what can be done here and what may be looked at. To say what your site is
+what can be done here and what may be looked at: Explore and About this
+server, a half each, then Support, Terms and Privacy. To say what your site is
 for in its own words as well, give your theme a `pages/home.md`, and name it
 in `pages/index.js`:
 

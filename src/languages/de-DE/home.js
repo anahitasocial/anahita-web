@@ -27,32 +27,28 @@ export default {
       // On an installation that takes part in other networks: which.
       networks: {
         both: {
-          title: 'Teil des Fediverse',
-          body: 'Folge Leuten auf Mastodon und Bluesky, und lass dir von ihnen folgen und antworten, ohne diese Website zu verlassen. Sie spricht beide Protokolle: ActivityPub und das AT Protocol.',
+          title: 'Im Fediverse und auf Bluesky',
+          body: 'Folge Leuten auf Mastodon, Bluesky und anderen föderierten Servern, und lass dir von ihnen folgen und antworten, ohne diesen Server zu verlassen. Er spricht beide Protokolle: ActivityPub, das des Fediverse, und das AT Protocol, das von Bluesky.',
         },
         activitypub: {
           title: 'Teil des Fediverse',
-          body: 'Folge Leuten auf Mastodon und den anderen Servern des Fediverse, und lass dir von ihnen folgen und antworten, ohne diese Website zu verlassen. Sie spricht ihr Protokoll, ActivityPub.',
+          body: 'Folge Leuten auf Mastodon und den anderen Servern des Fediverse, und lass dir von ihnen folgen und antworten, ohne diesen Server zu verlassen. Er spricht ihr Protokoll, ActivityPub.',
         },
         atproto: {
           title: 'Mit Bluesky verbunden',
-          body: 'Folge Leuten auf Bluesky und antworte ihnen mit deinem eigenen Bluesky-Konto, ohne diese Website zu verlassen. Sie spricht das Protokoll von Bluesky, das AT Protocol.',
+          body: 'Folge Leuten auf Bluesky und antworte ihnen mit deinem eigenen Bluesky-Konto, ohne diesen Server zu verlassen. Er spricht das Protokoll von Bluesky, das AT Protocol.',
         },
       },
     },
     lookAround: 'Schau dich um',
     places: {
-      people: 'Personen',
-      groups: 'Gruppen',
-      channels: 'Kanäle',
-      hashtags: 'Hashtags',
-      locations: 'Orte',
-      about: 'Über diese Website',
+      explore: 'Entdecken',
+      about: 'Über diesen Server',
       support: 'Support',
       terms: 'Bedingungen',
       privacy: 'Datenschutz',
     },
-    runsOn: 'Diese Website läuft mit',
+    runsOn: 'Dieser Server läuft mit',
     runsOnAfter: ', freier Software für Gemeinschaften.',
   },
   // Shown in place of every page to somebody who is not signed in, on an

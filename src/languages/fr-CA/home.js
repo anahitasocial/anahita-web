@@ -6,8 +6,5 @@ export default {
         body: 'Composez vos propres fils à partir de mots-clics, de lieux et des profils que vous choisissez. Rien n’est classé à votre insu : le plus récent vient en premier.',
       },
     },
-    places: {
-      hashtags: 'Mots-clics',
-    },
   },
 };

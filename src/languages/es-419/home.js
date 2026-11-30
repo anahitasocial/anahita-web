@@ -27,32 +27,28 @@ export default {
       // On an installation that takes part in other networks: which.
       networks: {
         both: {
-          title: 'Parte del fediverso',
-          body: 'Sigue a personas de Mastodon y Bluesky, y deja que te sigan y te respondan, sin salir de este sitio. Habla los protocolos de ambas: ActivityPub y AT Protocol.',
+          title: 'En el fediverso y Bluesky',
+          body: 'Sigue a personas de Mastodon, Bluesky y otros servidores federados, y deja que te sigan y te respondan, sin salir de este servidor. Habla ambos protocolos: ActivityPub, el del fediverso, y AT Protocol, el de Bluesky.',
         },
         activitypub: {
           title: 'Parte del fediverso',
-          body: 'Sigue a personas de Mastodon y de los otros servidores del fediverso, y deja que te sigan y te respondan, sin salir de este sitio. Habla su protocolo, ActivityPub.',
+          body: 'Sigue a personas de Mastodon y de los otros servidores del fediverso, y deja que te sigan y te respondan, sin salir de este servidor. Habla su protocolo, ActivityPub.',
         },
         atproto: {
           title: 'Conectado a Bluesky',
-          body: 'Sigue a personas de Bluesky y respóndeles con tu propia cuenta de Bluesky, sin salir de este sitio. Habla el protocolo de Bluesky, AT Protocol.',
+          body: 'Sigue a personas de Bluesky y respóndeles con tu propia cuenta de Bluesky, sin salir de este servidor. Habla el protocolo de Bluesky, AT Protocol.',
         },
       },
     },
     lookAround: 'Echa un vistazo',
     places: {
-      people: 'Personas',
-      groups: 'Grupos',
-      channels: 'Canales',
-      hashtags: 'Hashtags',
-      locations: 'Lugares',
-      about: 'Acerca de este sitio',
+      explore: 'Explorar',
+      about: 'Acerca de este servidor',
       support: 'Soporte',
       terms: 'Términos',
       privacy: 'Privacidad',
     },
-    runsOn: 'Este sitio funciona con',
+    runsOn: 'Este servidor funciona con',
     runsOnAfter: ', software de código abierto para comunidades.',
   },
   // Shown in place of every page to somebody who is not signed in, on an

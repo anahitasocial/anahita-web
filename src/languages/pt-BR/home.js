@@ -27,32 +27,28 @@ export default {
       // On an installation that takes part in other networks: which.
       networks: {
         both: {
-          title: 'Parte do fediverso',
-          body: 'Siga pessoas no Mastodon e no Bluesky, e deixe que elas sigam e respondam você, sem sair deste site. Ele fala os dois protocolos: ActivityPub e AT Protocol.',
+          title: 'No fediverso e no Bluesky',
+          body: 'Siga pessoas no Mastodon, no Bluesky e em outros servidores federados, e deixe que elas sigam e respondam você, sem sair deste servidor. Ele fala os dois protocolos: ActivityPub, o do fediverso, e AT Protocol, o do Bluesky.',
         },
         activitypub: {
           title: 'Parte do fediverso',
-          body: 'Siga pessoas no Mastodon e nos outros servidores do fediverso, e deixe que elas sigam e respondam você, sem sair deste site. Ele fala o protocolo delas, o ActivityPub.',
+          body: 'Siga pessoas no Mastodon e nos outros servidores do fediverso, e deixe que elas sigam e respondam você, sem sair deste servidor. Ele fala o protocolo delas, o ActivityPub.',
         },
         atproto: {
           title: 'Conectado ao Bluesky',
-          body: 'Siga pessoas no Bluesky e responda a elas com sua própria conta do Bluesky, sem sair deste site. Ele fala o protocolo do Bluesky, o AT Protocol.',
+          body: 'Siga pessoas no Bluesky e responda a elas com sua própria conta do Bluesky, sem sair deste servidor. Ele fala o protocolo do Bluesky, o AT Protocol.',
         },
       },
     },
     lookAround: 'Dê uma olhada',
     places: {
-      people: 'Pessoas',
-      groups: 'Grupos',
-      channels: 'Canais',
-      hashtags: 'Hashtags',
-      locations: 'Locais',
-      about: 'Sobre este site',
+      explore: 'Explorar',
+      about: 'Sobre este servidor',
       support: 'Suporte',
       terms: 'Termos',
       privacy: 'Privacidade',
     },
-    runsOn: 'Este site funciona com',
+    runsOn: 'Este servidor funciona com',
     runsOnAfter: ', software livre para comunidades.',
   },
   // Shown in place of every page to somebody who is not signed in, on an

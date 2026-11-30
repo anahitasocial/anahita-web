@@ -17,11 +17,7 @@ import FollowIcon from '@mui/icons-material/Diversity3Outlined';
 import FeedsIcon from '@mui/icons-material/TuneOutlined';
 import YoursIcon from '@mui/icons-material/LockPersonOutlined';
 import NetworksIcon from '@mui/icons-material/Hub';
-import PeopleIcon from '@mui/icons-material/PeopleOutlined';
-import GroupsIcon from '@mui/icons-material/GroupsOutlined';
-import WebsitesIcon from '@mui/icons-material/RssFeed';
-import HashtagsIcon from '@mui/icons-material/Tag';
-import LocationsIcon from '@mui/icons-material/LocationOnOutlined';
+import ExploreIcon from '@mui/icons-material/TravelExplore';
 import AboutIcon from '@mui/icons-material/InfoOutlined';
 import SupportIcon from '@mui/icons-material/ContactSupportOutlined';
 import TermsIcon from '@mui/icons-material/MenuBookOutlined';
@@ -58,18 +54,26 @@ const networksKey = (networks) => {
   return bluesky ? 'atproto' : '';
 };
 
-// What somebody who is not signed in may look at: three rows of three, what
-// there is here, then what there is about here.
+// What somebody who is not signed in may look at (the user, 2026-11-30):
+// Explore, which holds the people, groups, channels, hashtags and
+// locations, and About this server, a half each; then Support, Terms and
+// Privacy, a third each. One under another on a mobile.
 const PLACES = [
-  { key: 'people', to: '/people', Icon: PeopleIcon },
-  { key: 'groups', to: '/groups', Icon: GroupsIcon },
-  { key: 'channels', to: '/channels', Icon: WebsitesIcon },
-  { key: 'hashtags', to: '/hashtags', Icon: HashtagsIcon },
-  { key: 'locations', to: '/locations', Icon: LocationsIcon },
-  { key: 'about', to: '/about', Icon: AboutIcon },
-  { key: 'support', to: '/support', Icon: SupportIcon },
-  { key: 'terms', to: '/legal/tos', Icon: TermsIcon },
-  { key: 'privacy', to: '/legal/privacy', Icon: PrivacyIcon },
+  {
+    key: 'explore', to: '/explore', Icon: ExploreIcon, md: 6,
+  },
+  {
+    key: 'about', to: '/about', Icon: AboutIcon, md: 6,
+  },
+  {
+    key: 'support', to: '/support', Icon: SupportIcon, md: 4,
+  },
+  {
+    key: 'terms', to: '/legal/tos', Icon: TermsIcon, md: 4,
+  },
+  {
+    key: 'privacy', to: '/legal/privacy', Icon: PrivacyIcon, md: 4,
+  },
 ];
 
 // Anahita's own parts of the home page: what can be done here, and what may
@@ -124,9 +128,11 @@ const AnahitasOwn = ({ reasons, ruled }) => {
           {i18n.t('home:guest.lookAround')}
         </Typography>
         <Grid container spacing={2}>
-          {PLACES.map(({ key, to, Icon }) => {
+          {PLACES.map(({
+            key, to, Icon, md,
+          }) => {
             return (
-              <Grid key={key} size={{ xs: 12, md: 4 }}>
+              <Grid key={key} size={{ xs: 12, md }}>
                 <ButtonBase
                   component={RouterLink}
                   to={to}

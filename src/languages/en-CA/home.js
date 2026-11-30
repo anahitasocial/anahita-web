@@ -27,32 +27,28 @@ export default {
       // On an installation that takes part in other networks: which.
       networks: {
         both: {
-          title: 'Part of the fediverse',
-          body: 'Follow people on Mastodon and Bluesky, and be followed and answered by them, without leaving this site. It speaks both of their protocols: ActivityPub and the AT Protocol.',
+          title: 'On the fediverse and Bluesky',
+          body: 'Follow people on Mastodon, Bluesky and other federated servers, and be followed and answered by them, without leaving this server. It speaks both protocols: ActivityPub, the fediverse’s, and the AT Protocol, Bluesky’s.',
         },
         activitypub: {
           title: 'Part of the fediverse',
-          body: 'Follow people on Mastodon and the other servers of the fediverse, and be followed and answered by them, without leaving this site. It speaks their protocol, ActivityPub.',
+          body: 'Follow people on Mastodon and the other servers of the fediverse, and be followed and answered by them, without leaving this server. It speaks their protocol, ActivityPub.',
         },
         atproto: {
           title: 'Connected to Bluesky',
-          body: 'Follow people on Bluesky, and answer them as your own Bluesky account, without leaving this site. It speaks Bluesky’s protocol, the AT Protocol.',
+          body: 'Follow people on Bluesky, and answer them as your own Bluesky account, without leaving this server. It speaks Bluesky’s protocol, the AT Protocol.',
         },
       },
     },
     lookAround: 'Have a look around',
     places: {
-      people: 'People',
-      groups: 'Groups',
-      channels: 'Channels',
-      hashtags: 'Hashtags',
-      locations: 'Locations',
-      about: 'About this site',
+      explore: 'Explore',
+      about: 'About this server',
       support: 'Support',
       terms: 'Terms',
       privacy: 'Privacy',
     },
-    runsOn: 'This site runs on',
+    runsOn: 'This server runs on',
     runsOnAfter: ', open source software for communities.',
   },
   // Shown in place of every page to somebody who is not signed in, on an

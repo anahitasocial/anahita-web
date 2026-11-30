@@ -94,6 +94,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    Saved; Explore, Recommendations, People, Groups, Events, Channels,
    Hashtags and Locations; Administration and Settings; About, Support and
    Legal; then Customize and Sign out, last.
+10. **The home page leads to Explore:** under "Have a look around", Explore
+    and About this server, then Support, Terms and Privacy, in place of
+    nine tiles; and the card of the networks says "On the fediverse and
+    Bluesky", following people on federated servers without leaving this
+    one.
 
 ### Fixed
 
