@@ -94,6 +94,20 @@ const useWhereIAm = (wanted) => {
 // many profiles used each and over what span of time; the locations
 // nearest the viewer; and all of them, A to Z, to search. Popular and
 // Recent were dropped, as on the Hashtags page.
+// What is trending, alone: for Explore (roadmap row 185), as on this page.
+export const TrendingLocations = () => {
+  return (
+    <PagedList
+      reloadKey={TRENDING}
+      load={({ limit }) => {
+        return api.locations.trending({ limit });
+      }}
+      renderItem={row}
+      header={trendingHeader}
+    />
+  );
+};
+
 const Locations = () => {
   const { classes } = useStyles();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -160,14 +174,7 @@ const Locations = () => {
         </Tabs>
       </AppBar>
       {tab === TRENDING &&
-        <PagedList
-          reloadKey={TRENDING}
-          load={({ limit }) => {
-            return api.locations.trending({ limit });
-          }}
-          renderItem={row}
-          header={trendingHeader}
-        />}
+        <TrendingLocations />}
       {tab === NEARBY && where.state === 'asking' &&
         <>
           <Typography variant="body2" color="textSecondary" sx={{ px: 2, py: 1 }}>

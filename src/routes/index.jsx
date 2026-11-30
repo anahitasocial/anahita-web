@@ -49,6 +49,8 @@ const Notifications = lazy(() => { return import('../containers/notifications/Br
 const OAuthCallback = lazy(() => { return import('../containers/OAuthCallback'); });
 
 const People = lazy(() => { return import('../containers/people/Browse'); });
+// What there is on the site (roadmap row 185).
+const Explore = lazy(() => { return import('../containers/explore'); });
 const PeopleAdd = lazy(() => { return import('../containers/people/Add'); });
 const CustomFeedsBrowse = lazy(() => { return import('../containers/feeds/Browse'); });
 const CustomFeedAdd = lazy(() => { return import('../containers/feeds/Add'); });
@@ -250,6 +252,10 @@ const AppRoutes = () => {
 
               {/* People — static paths before parameterized */}
               <Route path="/people" element={<People />} />
+              {/* What there is on the site, for somebody deciding whether
+                  to join (roadmap row 185); public, as the lists are. */}
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/explore/:tab" element={<Explore />} />
               <Route
                 path="/people/add"
                 element={

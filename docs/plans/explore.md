@@ -37,7 +37,8 @@ The user's, on 2026-11-29:
    somebody deciding whether to join. On a new site Explore may be People
    alone, and fills as the site does.
 3. **Only profiles that chose to be discovered,** here and elsewhere; and
-   the People page gets the same two tabs, Here and Elsewhere.
+   the People page gets the same two tabs, Local and Remote (the user's
+   words, over Here and Elsewhere).
 4. **Within the product's principles:** posts newest first, never ranked;
    no site-wide "trending posts", as Mastodon has (a site that wants a
    ranked list shares a custom feed, which Explore shows under Feeds);
@@ -55,7 +56,7 @@ list itself when the page opens, all at once:
 | Tab | What it shows | From |
 | --- | --- | --- |
 | Posts | The site's public posts, newest first, photos as a grid | A public custom feed the operator chooses in site settings, such as one of Everyone, written here (row 175); none chosen, no tab |
-| People | Profile cards: cover, photo, name, bio, + Follow; Here, then Elsewhere | `GET /people/?from=here\|elsewhere`, discoverable only |
+| People | Profile cards: cover, photo, name, bio, + Follow; Local, then Remote | `GET /people/?from=local\|remote`, discoverable only |
 | Groups | Group cards with covers and follower counts | The Groups list |
 | Events | Upcoming public events, soonest first | The Events list |
 | Channels | Channel cards | The Channels list |
@@ -86,7 +87,7 @@ there are more than five.
 ## Phases
 
 1. **Explore and People:** the page, its tabs only when not empty, People
-   (Here and Elsewhere) with `discoverable` kept for profiles from the
+   (Local and Remote) with `discoverable` kept for profiles from the
    fediverse, Groups, Events, Channels, Hashtags and Locations from the
    lists there are; the People page's two tabs; the menu entries.
 2. **Posts and Feeds:** the site setting for the Posts feed, the photo
@@ -108,6 +109,6 @@ there are more than five.
 
 | Phase | | Notes |
 | --- | --- | --- |
-| 1. Explore and People | ⬜ | |
+| 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
 | 2. Posts and Feeds | ⬜ | |
 | 3. Pictures and Links | ⬜ | |

@@ -79,6 +79,20 @@ const row = (hashtag) => {
 // changes, and the newest hashtags, which are mostly one-offs. Following
 // was dropped on 2026-10-29: hashtags one wants to read are put in a custom
 // feed, which is what feeds are for.
+// What is trending, alone: for Explore (roadmap row 185), as on this page.
+export const TrendingHashtags = () => {
+  return (
+    <PagedList
+      reloadKey={TRENDING}
+      load={({ limit }) => {
+        return api.hashtags.trending({ limit });
+      }}
+      renderItem={row}
+      header={trendingHeader}
+    />
+  );
+};
+
 const Hashtags = () => {
   const { classes } = useStyles();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -165,15 +179,7 @@ const Hashtags = () => {
             }}
           />
         </Box>}
-      {tab === TRENDING &&
-        <PagedList
-          reloadKey={TRENDING}
-          load={({ limit }) => {
-            return api.hashtags.trending({ limit });
-          }}
-          renderItem={row}
-          header={trendingHeader}
-        />}
+      {tab === TRENDING && <TrendingHashtags />}
       {tab === ALL &&
         <PagedList
           reloadKey={`${ALL}|${q}`}

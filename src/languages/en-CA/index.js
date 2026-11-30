@@ -43,6 +43,7 @@ import topics from './topics';
 import articles from './articles';
 import socialgraph from './socialgraph';
 import hashtags from './hashtags';
+import explore from './explore';
 import agreements from './agreements';
 import onboarding from './onboarding';
 import legal from './legal';
@@ -99,6 +100,7 @@ export default {
   articles,
   socialgraph,
   hashtags,
+  explore,
   agreements,
   onboarding,
   legal,

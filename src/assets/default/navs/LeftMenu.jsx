@@ -12,6 +12,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import SavedIcon from '@mui/icons-material/Bookmark';
 import FeedsIcon from '@mui/icons-material/DynamicFeed';
 import RecommendationsIcon from '@mui/icons-material/Explore';
+import ExploreIcon from '@mui/icons-material/TravelExplore';
 import EventsIcon from '@mui/icons-material/Event';
 import PeopleIcon from '@mui/icons-material/People';
 import GroupsIcon from '@mui/icons-material/GroupWork';
@@ -156,6 +157,18 @@ const LeftMenu = ({
           would only lead to the same request to sign in. */}
       {!isShutOut &&
         <>
+          {/* What there is on the site, its tabs only what it has (roadmap
+              row 185). */}
+          <ListItemButton
+            component={Link}
+            to="/explore"
+            selected={pathname === '/explore' || pathname.startsWith('/explore/')}
+          >
+            <ListItemIcon>
+              <ExploreIcon />
+            </ListItemIcon>
+            <ListItemText primary={i18n.t('explore:title')} />
+          </ListItemButton>
           <ListItemButton
             component={Link}
             to="/people/"

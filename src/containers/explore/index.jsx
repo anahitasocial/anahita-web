@@ -1,0 +1,110 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
+
+import ExploreIcon from '@mui/icons-material/TravelExplore';
+
+import ActorsBrowse from '../actors/Browse';
+import BrowseHeader from '../../components/BrowseHeader';
+import Progress from '../../components/Progress';
+import DiscoverEvents from '../events/Discover';
+import { TrendingHashtags } from '../hashtags';
+import { TrendingLocations } from '../locations';
+import api from '../../api';
+import i18n from '../../languages';
+import explore from '../../utils/explore';
+import PeopleTabs from './PeopleTabs';
+
+const Groups = ActorsBrowse('groups');
+const Channels = ActorsBrowse('channels');
+
+// What each list is asked for, its first one, to tell whether its tab is
+// shown: nothing empty is shown to somebody deciding whether to join.
+const PROBES = {
+  groups: () => { return api.groups.browse({ start: 0, limit: 1 }); },
+  events: () => { return api.eventDetails.discover({ start: 0, limit: 1 }); },
+  channels: () => { return api.channels.browse({ start: 0, limit: 1 }); },
+  hashtags: () => { return api.hashtags.trending({ limit: 1 }); },
+  locations: () => { return api.locations.trending({ limit: 1 }); },
+};
+
+// Explore (roadmap row 185, the user, 2026-11-29; 16 pixels under its tabs): what there is on the
+// site, for somebody deciding whether to join, pictures first. A page of
+// its own, with no search box (search is in the app bar); its tabs People,
+// Groups, Events, Channels, Hashtags and Locations, each shown only when it
+// has something in it, asked of each list at once when the page opens.
+// What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
+// each list's own page.
+const Explore = () => {
+  const { tab: asked } = useParams();
+  const navigate = useNavigate();
+  const site = useSelector((state) => {
+    return (state.app && state.app.nodeInfo && state.app.nodeInfo.metadata &&
+      state.app.nodeInfo.metadata.nodeName) || process.env.REACT_APP_NAME || '';
+  });
+  const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
+  const [found, setFound] = useState(null);
+
+  useEffect(() => {
+    let gone = false;
+    const keys = Object.keys(PROBES);
+    Promise.allSettled(keys.map((key) => { return PROBES[key](); })).then((answers) => {
+      if (gone) {
+        return;
+      }
+      const has = {};
+      answers.forEach((answer, i) => {
+        has[keys[i]] = answer.status === 'fulfilled' && explore.hasAny(answer.value);
+      });
+      setFound(has);
+    });
+    return () => { gone = true; };
+  }, []);
+
+  const tabs = explore.visible(found || {});
+  const tab = explore.chosen(tabs, asked);
+
+  return (
+    <>
+      <Box sx={{ mb: { xs: 0, sm: 2 } }}>
+        <BrowseHeader
+          icon={<ExploreIcon />}
+          title={i18n.t('explore:title')}
+          subheader={i18n.t(site ? 'explore:subheader' : 'explore:subheaderUnnamed', { site })}
+        />
+      </Box>
+      {!found && <Progress />}
+      {found &&
+        <>
+          {tabs.length > 1 &&
+            <AppBar position="sticky" color="inherit" elevation={1} sx={{ top: 0, mb: 2 }}>
+              <Tabs
+                value={tab}
+                onChange={(event, value) => { navigate(`/explore/${value}`, { replace: true }); }}
+                variant="scrollable"
+                scrollButtons="auto"
+                allowScrollButtonsMobile
+                aria-label={i18n.t('explore:title')}
+              >
+                {tabs.map((each) => {
+                  return <Tab key={each} value={each} label={i18n.t(`explore:tabs.${each}`)} />;
+                })}
+              </Tabs>
+            </AppBar>}
+          {tab === 'people' && <PeopleTabs />}
+          {tab === 'groups' && <Groups />}
+          {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} />}
+          {tab === 'channels' && <Channels />}
+          {tab === 'hashtags' && <TrendingHashtags />}
+          {tab === 'locations' && <TrendingLocations />}
+        </>}
+    </>
+  );
+};
+
+export default Explore;

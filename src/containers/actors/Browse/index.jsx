@@ -45,6 +45,9 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
     disabled = false,
     oid = 0,
     filter = '',
+    // People only: `here` or `elsewhere`, those that chose to be
+    // discovered (roadmap row 185).
+    from = '',
   } = queryFilters;
 
   const list = useMemo(() => {
@@ -61,9 +64,9 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
   const { items, hasMore, next } = useBrowse({
     ...list,
     params: {
-      q, disabled, oid, filter,
+      q, disabled, oid, filter, ...(from ? { from } : {}),
     },
-    queryKey: `${namespace}|${q}|${disabled}|${oid}|${filter}`,
+    queryKey: `${namespace}|${q}|${disabled}|${oid}|${filter}|${from}`,
   });
 
   return (

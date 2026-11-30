@@ -192,6 +192,29 @@ A component that draws takes what to draw and never fetches, so that a list
 can be drawn another way, a grid or a column, without touching how it is
 read.
 
+### Explore
+
+`/explore` and `/explore/:tab` (`containers/explore`, roadmap row 185,
+[the plan](plans/explore.md)): what there is on the site, for somebody
+deciding whether to join, a page of its own with no search box, "Explore"
+in the left menu above People. Its tabs, People, Groups, Events, Channels,
+Hashtags and Locations, are each shown only when their list has something
+in it: each list is asked for its first one when the page opens, all at
+once (`utils/explore.js`), and People is always there. Each draws what its
+own page draws: `actors/Browse` for people, groups and channels, the
+events' Discover list, and the trending hashtags and locations
+(`TrendingHashtags`, `TrendingLocations`).
+
+People, on Explore and on the People page alike, have two tabs, Local and
+Remote (`explore/PeopleTabs.jsx`, the user's words, 2026-11-29): people
+here, and profiles from other instances this site knows, each with its
+server, both only those that chose to be discovered
+(`GET /people/?from=local|remote`); Remote only when somebody is in it. What
+each tab holds is said in it, on a small line under its name. Both rows of
+tabs are the full width, 16 pixels above what they open: Explore's in a
+bar that stays at the top as the page scrolls, People's over a line, as
+Recommendations' are.
+
 ### Hooks and drawing
 
 The rest of the large parts are built the same way (roadmap row 140): a

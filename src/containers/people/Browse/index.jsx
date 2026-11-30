@@ -6,14 +6,12 @@ import Box from '@mui/material/Box';
 
 import PeopleIcon from '@mui/icons-material/People';
 
-import ActorsBrowse from '../../actors/Browse';
+import PeopleTabs from '../../explore/PeopleTabs';
 import BrowseHeader from '../../../components/BrowseHeader';
 
 import i18n from '../../../languages';
 import permissions from '../../../permissions';
 import PersonType from '../../../proptypes/Person';
-
-const Browse = ActorsBrowse('people');
 
 // People browse.
 //
@@ -63,7 +61,9 @@ const People = ({ viewer, inviteSettings }) => {
           actionLabel={i18n.t('invites:form.cTitle')}
         />
       </Box>
-      <Browse />
+      {/* Here and Elsewhere, those that chose to be discovered, as on
+          Explore (roadmap row 185). */}
+      <PeopleTabs />
     </>
   );
 };
