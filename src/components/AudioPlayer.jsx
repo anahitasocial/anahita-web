@@ -31,7 +31,8 @@ import videos from '../utils/videos';
 // out of view, as a sound is listened to while reading on. The file is at an
 // address of the API's that asks, every time, whether this viewer may hear
 // the post.
-const COVER = { xs: 72, sm: 88 };
+// The cover's side: room above and below the waveform for its times.
+const COVER = { xs: 80, sm: 88 };
 const WAVE_HEIGHT = 40;
 
 const Waveform = ({ drawn, played }) => {
@@ -177,7 +178,10 @@ const AudioPlayer = ({ audio = null, title = '', padded = true }) => {
           {isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
         </IconButton>
       </Box>
-      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+      {/* The waveform is centred on the play button (the user,
+          2026-11-29); its times hang under it, and take no part in
+          centring it. */}
+      <Box sx={{ flexGrow: 1, minWidth: 0, position: 'relative' }}>
         <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
           <Waveform drawn={drawn} played={played} />
           <Slider
@@ -221,7 +225,14 @@ const AudioPlayer = ({ audio = null, title = '', padded = true }) => {
           />
         </Box>
         <Box sx={{
-          display: 'flex', justifyContent: 'space-between', mt: 0.5, fontVariantNumeric: 'tabular-nums',
+          position: 'absolute',
+          top: '100%',
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'space-between',
+          mt: 0.5,
+          fontVariantNumeric: 'tabular-nums',
         }}
         >
           <Typography variant="caption" color="textSecondary">
