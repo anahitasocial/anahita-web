@@ -7,17 +7,19 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.3.12 Birth, 2026-12-01
+
+Works with Anahita Services v1.9.7 or later.
 
 ### Added
 
 1. **Explore's Posts tab, first among its tabs:** what people who chose to
    be discovered wrote, on the server and on others, in one list, once
-   others answered it, newest first and never ranked; somebody signed in is not shown their
-   own posts nor what they follow. Laid out as their feeds are on Home, in
-   columns or one column, as chosen there. Needs Anahita
-   Services with `GET /feeds/explore/items`; without it the tab is not
-   shown.
+   others answered it, newest first and never ranked; somebody signed in
+   is not shown their own posts nor what they follow. Laid out as their
+   feeds are on Home, in columns or one column, as chosen there. Needs
+   Anahita Services with `GET /feeds/explore/items` (v1.9.6 or later),
+   and posts from other servers v1.9.7; without it the tab is not shown.
 
 ### Changed
 
@@ -26,7 +28,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    this server at least 3 followers (`EXPLORE_PROFILES_MIN_FOLLOWERS` in
    the services); events with a picture and a description. A tab with
    none is not shown. The People page still lists everybody who chose to
-   be discovered. Needs Anahita Services with `explore=1` on its lists.
+   be discovered. Needs Anahita Services with `explore=1` on its lists
+   (v1.9.6 or later).
 
 ## v1.3.11 Birth, 2026-11-30
 
