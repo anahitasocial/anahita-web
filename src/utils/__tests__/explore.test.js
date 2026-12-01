@@ -8,6 +8,11 @@ describe('the tabs of Explore', () => {
       .toEqual(['people', 'groups', 'hashtags']);
   });
 
+  it('puts Posts first when there are any', () => {
+    expect(explore.visible({ posts: true, groups: true })).toEqual(['posts', 'people', 'groups']);
+    expect(explore.chosen(explore.visible({ posts: true }), undefined)).toBe('posts');
+  });
+
   it('opens the tab asked for when it is shown, the first otherwise', () => {
     expect(explore.chosen(['people', 'groups'], 'groups')).toBe('groups');
     expect(explore.chosen(['people', 'groups'], 'events')).toBe('people');

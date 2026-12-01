@@ -154,5 +154,5 @@ for kinds of post.
 | Phase | | Notes |
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
-| 2. Posts, an address for every tab | ⬜ | About 1½ sessions: the two feed keys and the built-in feed in the services, the tab on the web; addresses done 2026-11-30 |
+| 2. Posts, an address for every tab | ✅ | 2026-11-30: `min_reactions`, `discoverable_only` and `exclude.following` in feed definitions, `GET /feeds/explore/items` and `EXPLORE_POSTS_MIN_REACTIONS` in the services; the Posts tab, first, on the web; addresses for every tab |
 | 3. Feeds, previews, pictures and Links | ⬜ | |

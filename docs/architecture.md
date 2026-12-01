@@ -198,13 +198,22 @@ read.
 [the plan](plans/explore.md)): what there is on the site, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
 in the left menu, first of what there is to find, then Recommendations,
-People and the rest. Its tabs, People, Groups, Events, Channels,
+People and the rest. Its tabs, Posts, People, Groups, Events, Channels,
 Hashtags and Locations, are each shown only when their list has something
 in it: each list is asked for its first one when the page opens, all at
 once (`utils/explore.js`), and People is always there. Each draws what its
 own page draws: `actors/Browse` for people, groups and channels, the
 events' Discover list, and the trending hashtags and locations
 (`TrendingHashtags`, `TrendingLocations`).
+
+Posts, the first tab, is a feed built into the services,
+`GET /feeds/explore/items` (anahita-services `docs/feeds.md`, Explore):
+what was written here by people who chose to be discovered, once others
+answered it, newest first. It is drawn by `feed/Custom` as any custom
+feed is (`api.customFeeds.EXPLORE`), laid out as the reader chose for
+their feeds on Home (`useFeedView`), in columns or one column, with the
+same two buttons at the end of the tabs on a wide screen; a line above it
+says what is in it.
 
 People, on Explore and on the People page alike, have two tabs, Local and
 Remote (`explore/PeopleTabs.jsx`, the user's words, 2026-11-29): people
@@ -218,6 +227,7 @@ bar, which scrolls with the page, People's over a line, as
 Recommendations' are.
 
 For somebody signed in, Explore is what they have not found yet: its
+Posts leave out their own and those by or on profiles they follow, and its
 People, Groups and Channels ask for `unfollowed=1`, which leaves out the
 viewer, whoever they follow, asked to follow or muted, and every profile
 on a server they blocked for themselves, and a tab with only

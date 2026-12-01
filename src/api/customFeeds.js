@@ -136,6 +136,11 @@ const whereIAm = (feed) => {
   });
 };
 
+// Explore's Posts tab (roadmap row 185): a feed built into the services,
+// read at /feeds/explore/items as any feed is, a page at a time. Not a feed
+// anybody keeps: it has no definition here, and no name.
+const EXPLORE = { id: 'explore' };
+
 // A page of a feed. `start` is how many the list holds already: 0 begins
 // again.
 const browse = ({ feed, start = 0, limit = 20 }) => {
@@ -176,6 +181,7 @@ const peek = ({ feed, limit = 20 }) => {
 };
 
 export default {
+  EXPLORE,
   add,
   read,
   edit,
