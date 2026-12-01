@@ -14,8 +14,13 @@ const discover = ({
   to = null,
   online = false,
   following = false,
+  // Only those with a picture and a description, as Explore lists them.
+  explore = false,
 }) => {
   const params = { start, limit };
+  if (explore) {
+    params.explore = true;
+  }
   if (from) {
     params.from = from.toISOString();
   }

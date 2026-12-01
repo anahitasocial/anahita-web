@@ -226,6 +226,14 @@ tabs are the full width, 16 pixels above what they open: Explore's in a
 bar, which scrolls with the page, People's over a line, as
 Recommendations' are.
 
+Explore lists only profiles and events filled in, enough to show somebody
+deciding whether to join (the user, 2026-11-30): its People, Groups and
+Channels ask for `explore=1`, a profile photo, and a bio or a cover photo,
+and for a profile here at least `EXPLORE_PROFILES_MIN_FOLLOWERS` followers
+(3 unless set; a profile from another server is asked for no count), and
+its Events `explore=true`, a picture and a description. The People page
+keeps everybody who chose to be discovered.
+
 For somebody signed in, Explore is what they have not found yet: its
 Posts leave out their own and those by or on profiles they follow, and its
 People, Groups and Channels ask for `unfollowed=1`, which leaves out the

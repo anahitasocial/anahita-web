@@ -25,7 +25,9 @@ const REMOTE = 'remote';
 // /explore/people/remote (the user, 2026-11-30): `chosen` is the one in the
 // address and `onChoose` goes to the other. The People page keeps its
 // choice to itself.
-const PeopleTabs = ({ chosen = null, onChoose = null, unfollowed = false }) => {
+const PeopleTabs = ({
+  chosen = null, onChoose = null, unfollowed = false, explore: filledIn = false,
+}) => {
   const [own, setOwn] = useState(LOCAL);
   // Unknown until asked; Remote is not offered when nobody is in it.
   const [hasRemote, setHasRemote] = useState(null);
@@ -36,14 +38,18 @@ const PeopleTabs = ({ chosen = null, onChoose = null, unfollowed = false }) => {
   useEffect(() => {
     let gone = false;
     api.people.browse({
-      from: REMOTE, start: 0, limit: 1, ...(unfollowed ? { unfollowed: 1 } : {}),
+      from: REMOTE,
+      start: 0,
+      limit: 1,
+      ...(unfollowed ? { unfollowed: 1 } : {}),
+      ...(filledIn ? { explore: 1 } : {}),
     }).then((response) => {
       if (!gone) {
         setHasRemote(explore.hasAny(response));
       }
     }).catch(() => {});
     return () => { gone = true; };
-  }, [unfollowed]);
+  }, [unfollowed, filledIn]);
 
   return (
     <>
@@ -91,7 +97,7 @@ const PeopleTabs = ({ chosen = null, onChoose = null, unfollowed = false }) => {
             })}
           </Tabs>
         </Box>}
-      <Browse queryFilters={{ from, unfollowed }} />
+      <Browse queryFilters={{ from, unfollowed, explore: filledIn }} />
     </>
   );
 };
@@ -102,6 +108,8 @@ PeopleTabs.propTypes = {
   onChoose: PropTypes.func,
   // Not the viewer, nor whoever they follow: on Explore, signed in.
   unfollowed: PropTypes.bool,
+  // Only those filled in: on Explore, not on the People page.
+  explore: PropTypes.bool,
 };
 
 export default PeopleTabs;

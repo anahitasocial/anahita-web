@@ -95,7 +95,7 @@ ForYou.propTypes = {
 //
 // Everyone's is in date order, never ranked: For you is a choice somebody
 // makes, and says why each one is there.
-const DiscoverEvents = ({ isAuthenticated }) => {
+const DiscoverEvents = ({ isAuthenticated, explore = false }) => {
   const [params, setParams] = useSearchParams();
   const pick = (name, options) => {
     const asked = params.get(name);
@@ -119,8 +119,9 @@ const DiscoverEvents = ({ isAuthenticated }) => {
       to: span ? span.to : null,
       online,
       following: who === 'following',
+      explore,
     });
-  }, [when, where, who]);
+  }, [when, where, who, explore]);
 
   const choose = (name, options) => {
     return (event) => {
@@ -176,6 +177,9 @@ const DiscoverEvents = ({ isAuthenticated }) => {
 
 DiscoverEvents.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
+  // Only those with a picture and a description: on Explore (the user,
+  // 2026-11-30).
+  explore: PropTypes.bool,
 };
 
 export default DiscoverEvents;

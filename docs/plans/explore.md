@@ -101,6 +101,14 @@ is let in is shown newest first, as every feed is by default.
 
 ## Who is discoverable
 
+Explore lists only profiles and events filled in, enough to show somebody
+deciding whether to join (the user, 2026-11-30): a profile photo, and a bio
+or a cover photo, and for a profile here at least 3 followers,
+`EXPLORE_PROFILES_MIN_FOLLOWERS`; a profile from another server is asked
+for no count, since only its followers here are known; an event needs a
+picture and a description, and no followers. The People page keeps
+everybody who chose to be discovered.
+
 1. **People here:** their own `discoverable` setting (Settings ›
    Fediverse), which they have already. One who turned it off leaves
    Explore and the People page; today the People page lists everybody.

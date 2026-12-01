@@ -19,6 +19,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    Services with `GET /feeds/explore/items`; without it the tab is not
    shown.
 
+### Changed
+
+1. **Explore shows only profiles and events filled in:** people, groups
+   and channels with a profile photo, and a bio or a cover photo, and from
+   this server at least 3 followers (`EXPLORE_PROFILES_MIN_FOLLOWERS` in
+   the services); events with a picture and a description. A tab with
+   none is not shown. The People page still lists everybody who chose to
+   be discovered. Needs Anahita Services with `explore=1` on its lists.
+
 ## v1.3.11 Birth, 2026-11-30
 
 Works with Anahita Services v1.9.5 or later.

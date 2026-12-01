@@ -31,12 +31,22 @@ const Channels = ActorsBrowse('channels');
 // What each list is asked for, its first one, to tell whether its tab is
 // shown: nothing empty is shown to somebody deciding whether to join. For
 // somebody signed in, profiles they follow are left out (`mine`), so a tab
-// of only those is not shown either.
+// of only those is not shown either. Only profiles and events filled in
+// are listed (`explore`, the user, 2026-11-30): a picture, and words about
+// them, and followers for a profile here.
 const PROBES = {
   posts: () => { return api.customFeeds.peek({ feed: api.customFeeds.EXPLORE, limit: 1 }); },
-  groups: (mine) => { return api.groups.browse({ start: 0, limit: 1, ...mine }); },
-  events: () => { return api.eventDetails.discover({ start: 0, limit: 1 }); },
-  channels: (mine) => { return api.channels.browse({ start: 0, limit: 1, ...mine }); },
+  groups: (mine) => {
+    return api.groups.browse({
+      start: 0, limit: 1, explore: 1, ...mine,
+    });
+  },
+  events: () => { return api.eventDetails.discover({ start: 0, limit: 1, explore: true }); },
+  channels: (mine) => {
+    return api.channels.browse({
+      start: 0, limit: 1, explore: 1, ...mine,
+    });
+  },
   hashtags: () => { return api.hashtags.trending({ limit: 1 }); },
   locations: () => { return api.locations.trending({ limit: 1 }); },
 };
@@ -140,13 +150,14 @@ const Explore = () => {
             </PageColumn>}
           {tab === 'people' &&
             <PeopleTabs
+              explore
               unfollowed={isAuthenticated}
               chosen={sub || null}
               onChoose={(value) => { navigate(`/explore/people/${value}`, { replace: true }); }}
             />}
-          {tab === 'groups' && <Groups queryFilters={{ unfollowed: isAuthenticated }} />}
-          {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} />}
-          {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated }} />}
+          {tab === 'groups' && <Groups queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
+          {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} explore />}
+          {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
           {tab === 'hashtags' && <TrendingHashtags />}
           {tab === 'locations' && <TrendingLocations />}
         </>}

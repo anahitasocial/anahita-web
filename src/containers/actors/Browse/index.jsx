@@ -51,6 +51,10 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
     // Not the viewer, nor whoever they follow: Explore, for somebody
     // signed in (the user, 2026-11-30).
     unfollowed = false,
+    // Only those filled in, as Explore lists them: a profile photo, and a
+    // bio or a cover photo, and followers for one here (the user,
+    // 2026-11-30).
+    explore = false,
   } = queryFilters;
 
   const list = useMemo(() => {
@@ -73,8 +77,9 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
       filter,
       ...(from ? { from } : {}),
       ...(unfollowed ? { unfollowed: 1 } : {}),
+      ...(explore ? { explore: 1 } : {}),
     },
-    queryKey: `${namespace}|${q}|${disabled}|${oid}|${filter}|${from}|${unfollowed}`,
+    queryKey: `${namespace}|${q}|${disabled}|${oid}|${filter}|${from}|${unfollowed}|${explore}`,
   });
 
   return (
