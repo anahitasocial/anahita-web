@@ -1293,6 +1293,12 @@ the services' `web-shell`, when the app is hosted through it
 description in the build's `index.html` are what the shell uses for pages
 with nothing of their own to say.
 
+The shell also serves RSS feeds, a profile's, a hashtag's, a location's and
+a shared custom feed's, at their address and `.rss` (`/@ana.rss`), and
+names each in its page's head (roadmap row 186; anahita-services
+`docs/web-shell.md`, RSS feeds). The app itself shows no RSS button, as
+Mastodon and Bluesky show none.
+
 ### Privacy and permissions in settings
 
 A profile's settings keep two things apart:
