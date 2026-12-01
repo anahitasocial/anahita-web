@@ -13,7 +13,6 @@ import ActorsBrowse from '../actors/Browse';
 import FeedCustomBrowse from '../feed/Custom';
 import useFeedView from '../feeds/useFeedView';
 import BrowseHeader from '../../components/BrowseHeader';
-import FeedViewToggle from '../../components/FeedViewToggle';
 import PageColumn from '../../components/PageColumn';
 import Progress from '../../components/Progress';
 import DiscoverEvents from '../events/Discover';
@@ -59,10 +58,9 @@ const PROBES = {
 //
 // Posts is what people who chose to be discovered wrote, here and on other
 // servers, as every feed holds them, once others answered it, newest first
-// and never ranked; with no line to say so (the user, 2026-11-30): one list, laid
-// out as the reader chose for their feeds on Home, in columns or one
-// column, with the same buttons to choose, at the end of the tabs (the
-// user, 2026-11-30).
+// and never ranked; with no line to say so (the user, 2026-11-30): one list,
+// laid out as the reader chose for their feeds on Home, in columns or one
+// column, and not chosen here: no buttons for it (the user, 2026-12-01).
 // What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
 // each list's own page.
 const Explore = () => {
@@ -74,9 +72,7 @@ const Explore = () => {
   });
   const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
   const [found, setFound] = useState(null);
-  const {
-    view, isWide, columns, chooseView,
-  } = useFeedView();
+  const { columns } = useFeedView();
 
   useEffect(() => {
     let gone = false;
@@ -117,9 +113,7 @@ const Explore = () => {
               position="static"
               color="inherit"
               elevation={1}
-              sx={{
-                mb: 2, flexDirection: 'row', alignItems: 'center', pr: tab === 'posts' && isWide ? 2 : 0,
-              }}
+              sx={{ mb: 2 }}
             >
               <Tabs
                 value={tab}
@@ -128,13 +122,11 @@ const Explore = () => {
                 scrollButtons="auto"
                 allowScrollButtonsMobile
                 aria-label={i18n.t('explore:title')}
-                sx={{ flexGrow: 1, minWidth: 0 }}
               >
                 {tabs.map((each) => {
                   return <Tab key={each} value={each} label={i18n.t(`explore:tabs.${each}`)} />;
                 })}
               </Tabs>
-              {tab === 'posts' && isWide && <FeedViewToggle view={view} onChoose={chooseView} />}
             </AppBar>}
           {/* For somebody signed in, Explore is what they have not found
               yet: nobody and nothing they follow, and not themselves (the

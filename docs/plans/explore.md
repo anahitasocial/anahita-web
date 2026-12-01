@@ -94,8 +94,8 @@ is let in is shown newest first, as every feed is by default.
    yet (the user, 2026-11-30).
 6. **One list, as Home shows a feed** (the user, 2026-11-30): the same
    post cards, with no tabs for kinds of post. On a desktop, the reader's
-   own choice for feeds, masonry in columns or one column; on a mobile,
-   one column. Several photos in a post are its carousel, as everywhere.
+   own choice for feeds, masonry in columns or one column, made on Home
+   and not offered here (the user, 2026-12-01); on a mobile, one column. Several photos in a post are its carousel, as everywhere.
    It loads more as it is scrolled.
 7. **Called Posts,** not "Trending" or "Popular", which would say it is
    ranked; with no line under it (taken away by the user, 2026-11-30).
