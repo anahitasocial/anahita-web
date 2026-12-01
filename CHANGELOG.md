@@ -11,9 +11,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
-1. **Explore's Posts tab, first among its tabs:** what was written on the
-   server by people who chose to be discovered, once others answered it,
-   newest first and never ranked; somebody signed in is not shown their
+1. **Explore's Posts tab, first among its tabs:** what people who chose to
+   be discovered wrote, on the server and on others, in one list, once
+   others answered it, newest first and never ranked; somebody signed in is not shown their
    own posts nor what they follow. Laid out as their feeds are on Home, in
    columns or one column, with the same buttons to choose. Needs Anahita
    Services with `GET /feeds/explore/items`; without it the tab is not

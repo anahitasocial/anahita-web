@@ -208,12 +208,12 @@ events' Discover list, and the trending hashtags and locations
 
 Posts, the first tab, is a feed built into the services,
 `GET /feeds/explore/items` (anahita-services `docs/feeds.md`, Explore):
-what was written here by people who chose to be discovered, once others
-answered it, newest first. It is drawn by `feed/Custom` as any custom
-feed is (`api.customFeeds.EXPLORE`), laid out as the reader chose for
-their feeds on Home (`useFeedView`), in columns or one column, with the
-same two buttons at the end of the tabs on a wide screen; a line above it
-says what is in it.
+what people who chose to be discovered wrote, here and on other servers,
+in one list as every feed holds them, once others answered it, newest
+first. It is drawn by `feed/Custom` as any custom feed is
+(`api.customFeeds.EXPLORE`), laid out as the reader chose for their feeds
+on Home (`useFeedView`), in columns or one column, with the same two
+buttons at the end of the tabs on a wide screen.
 
 People, on Explore and on the People page alike, have two tabs, Local and
 Remote (`explore/PeopleTabs.jsx`, the user's words, 2026-11-29): people

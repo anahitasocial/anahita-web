@@ -56,7 +56,7 @@ list itself when the page opens, all at once:
 
 | Tab | What it shows | From |
 | --- | --- | --- |
-| Posts | The server's own public posts that others found worth answering, newest first | Built in (see [The Posts tab](#the-posts-tab)) |
+| Posts | Public posts, from here and elsewhere, that others found worth answering, newest first | Built in (see [The Posts tab](#the-posts-tab)) |
 | People | Profile cards: cover, photo, name, bio, + Follow; Local, then Remote | `GET /people/?from=local\|remote`, discoverable only |
 | Groups | Group cards with covers and follower counts | The Groups list |
 | Events | Upcoming public events, soonest first | The Events list |
@@ -73,9 +73,12 @@ Asked for by the user on 2026-11-30: "a feed of most recent of high
 quality posts". Quality is a threshold a post passes, never a ranking: what
 is let in is shown newest first, as every feed is by default.
 
-1. **What is in it:** public posts written on this server, by people who
-   chose to be discovered (those in Local), their own posts only, no
-   replies and no reposts.
+1. **What is in it:** public posts by people who chose to be discovered,
+   here and on other servers, in one list, as every feed holds them (the
+   user, 2026-11-30, after seeing it with this server's alone): their own
+   posts only, no replies and no reposts. A post from elsewhere is
+   answered as far as this server knows: by people here, or by replies
+   that reached here, much as Mastodon's trending posts are.
 2. **The threshold:** at least *N* reactions from other people (likes,
    reposts and replies; not saves, which are private), set by the
    operator, `EXPLORE_POSTS_MIN_REACTIONS`, 1 unless set. 0 lets
@@ -95,7 +98,7 @@ is let in is shown newest first, as every feed is by default.
    one column. Several photos in a post are its carousel, as everywhere.
    It loads more as it is scrolled.
 7. **Called Posts,** not "Trending" or "Popular", which would say it is
-   ranked; the line under it says what is in it.
+   ranked; with no line under it (taken away by the user, 2026-11-30).
 
 ## Who is discoverable
 

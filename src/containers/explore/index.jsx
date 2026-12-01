@@ -6,7 +6,6 @@ import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import Typography from '@mui/material/Typography';
 
 import ExploreIcon from '@mui/icons-material/TravelExplore';
 
@@ -58,8 +57,9 @@ const PROBES = {
 // when it has something in it, asked of each list at once when the page
 // opens.
 //
-// Posts is what was written here by people who chose to be discovered,
-// once others answered it, newest first and never ranked: one list, laid
+// Posts is what people who chose to be discovered wrote, here and on other
+// servers, as every feed holds them, once others answered it, newest first
+// and never ranked; with no line to say so (the user, 2026-11-30): one list, laid
 // out as the reader chose for their feeds on Home, in columns or one
 // column, with the same buttons to choose, at the end of the tabs (the
 // user, 2026-11-30).
@@ -141,11 +141,6 @@ const Explore = () => {
               user, 2026-11-30). The People page and search keep everybody. */}
           {tab === 'posts' &&
             <PageColumn wide={columns}>
-              {/* In from the edge on a mobile, where the cards are the
-                  screen's width. */}
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, px: { xs: 2, sm: 0 } }}>
-                {i18n.t('explore:posts.help')}
-              </Typography>
               <FeedCustomBrowse feed={api.customFeeds.EXPLORE} columns={columns} />
             </PageColumn>}
           {tab === 'people' &&

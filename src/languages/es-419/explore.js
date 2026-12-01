@@ -13,9 +13,6 @@ export default {
     hashtags: 'Hashtags',
     locations: 'Ubicaciones',
   },
-  posts: {
-    help: 'Escritas en este servidor y respondidas por otros, las más recientes primero',
-  },
   people: {
     local: 'Locales',
     remote: 'Remotos',
