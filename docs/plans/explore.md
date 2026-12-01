@@ -56,7 +56,7 @@ list itself when the page opens, all at once:
 
 | Tab | What it shows | From |
 | --- | --- | --- |
-| Posts | The server's own public posts that others found worth answering, newest first, photos as a grid | Built in (see [The Posts tab](#the-posts-tab)), or a public custom feed the operator chooses in site settings instead |
+| Posts | The server's own public posts that others found worth answering, newest first | Built in (see [The Posts tab](#the-posts-tab)) |
 | People | Profile cards: cover, photo, name, bio, + Follow; Local, then Remote | `GET /people/?from=local\|remote`, discoverable only |
 | Groups | Group cards with covers and follower counts | The Groups list |
 | Events | Upcoming public events, soonest first | The Events list |
@@ -87,9 +87,17 @@ is let in is shown newest first, as every feed is by default.
    that passed stays where it was (product principles 2 and 4).
 4. **Built on custom feeds:** two keys a feed's definition gains,
    `min_reactions` and `discoverable_only`, so that the tab is one feed
-   built in, and anybody can make one like it for themselves. An operator
-   may choose another public feed for the tab in site settings.
-5. **Photos first:** posts with pictures as a grid, the rest as cards.
+   built in, and anybody can make one like it for themselves.
+5. **For somebody signed in,** posts by profiles they follow are left
+   out, as on Explore's other tabs: Explore is what they have not found
+   yet (the user, 2026-11-30).
+6. **One list, as Home shows a feed** (the user, 2026-11-30): the same
+   post cards, with no tabs for kinds of post. On a desktop, the reader's
+   own choice for feeds, masonry in columns or one column; on a mobile,
+   one column. Several photos in a post are its carousel, as everywhere.
+   It loads more as it is scrolled.
+7. **Called Posts,** not "Trending" or "Popular", which would say it is
+   ranked; the line under it says what is in it.
 
 ## Who is discoverable
 
@@ -114,18 +122,19 @@ is let in is shown newest first, as every feed is by default.
    (Local and Remote) with `discoverable` kept for profiles from the
    fediverse, Groups, Events, Channels, Hashtags and Locations from the
    lists there are; the People page's two tabs; the menu entries.
-2. **Posts and Feeds, and an address for every tab:** the Posts tab,
-   built in ([The Posts tab](#the-posts-tab)), or the feed chosen in site
-   settings, the photo grid, and Feeds from `/feeds/discover`.
-   Each tab at an address of its own, People's two too:
+2. **Posts, and an address for every tab:** the Posts tab, built in
+   ([The Posts tab](#the-posts-tab)), with its two feed keys and
+   `EXPLORE_POSTS_MIN_REACTIONS`. Each tab at an address of its own, People's two too:
    `/explore/people/local` and `/explore/people/remote` (the user,
-   2026-11-30; built that day in the web app). web-shell gives each its own title, description and
-   picture for link previews: a card it draws of the tab's icon and its
-   name, flat and plain, with no Anahita or banu.io on
-   it, so that every server can use it.
-3. **Pictures and Links:** a picture on each trending hashtag and location
-   (from a recent public post), the Links tab, and the landing page's
-   buttons leading to Explore's tabs.
+   2026-11-30; built that day in the web app).
+3. **Feeds, previews, pictures and Links:** the Feeds tab, from
+   `/feeds/discover`; web-shell giving each tab its own title,
+   description and picture for link previews, a card it draws of the
+   tab's icon and its name, flat and plain, with no Anahita or banu.io on
+   it, so that every server can use it; a picture on each trending
+   hashtag and location (from a recent public post), the Links tab, and
+   the landing page's buttons leading to Explore's tabs. The Feeds tab and
+   the previews were moved here from phase 2 by the user on 2026-11-30.
 
 ## Left for later
 
@@ -136,10 +145,14 @@ is let in is shown newest first, as every feed is by default.
 3. People by topic, as Bluesky has them, once a profile can say what it is
    about.
 
+Left out by the user on 2026-11-30: a public feed chosen by the operator
+in site settings in place of the built-in one, a grid of photos, and tabs
+for kinds of post.
+
 ## Status
 
 | Phase | | Notes |
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
-| 2. Posts and Feeds, an address for every tab | ⬜ | About 3 sessions: the Posts tab and its two feed keys 1, tab addresses and link-preview cards in web-shell 1, the photo grid, the Feeds tab and the site setting 1 |
-| 3. Pictures and Links | ⬜ | |
+| 2. Posts, an address for every tab | ⬜ | About 1½ sessions: the two feed keys and the built-in feed in the services, the tab on the web; addresses done 2026-11-30 |
+| 3. Feeds, previews, pictures and Links | ⬜ | |
