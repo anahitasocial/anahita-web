@@ -42,7 +42,7 @@ The user's, on 2026-11-29:
    words, over Here and Elsewhere).
 4. **Within the product's principles:** posts newest first, never ranked;
    no site-wide "trending posts", as Mastodon has (a site that wants a
-   ranked list shares a custom feed, which Explore shows under Feeds);
+   ranked list shares a custom feed, found on the Feeds page);
    nothing from what anybody read, only from what is public; and what a
    visitor may see is `SITE_READ_ACCESS`'s.
 5. **Pictures first, phone first:** every card leads with a cover or a
@@ -61,10 +61,8 @@ list itself when the page opens, all at once:
 | Groups | Group cards with covers and follower counts | The Groups list |
 | Events | Upcoming public events, soonest first | The Events list |
 | Channels | Channel cards | The Channels list |
-| Hashtags | Trending hashtags, each with a picture from a recent public post | The trending list |
-| Locations | Trending locations, with pictures | The trending list |
-| Links | Links shared most by people here lately, as their link cards | To be made: from link previews of public posts |
-| Feeds | Custom feeds people here have shared | `GET /feeds/discover` |
+| Hashtags | Trending hashtags | The trending list |
+| Locations | Trending locations | The trending list |
 
 On a mobile, the first tabs that are shown, then the rest under More when
 there are more than five.
@@ -135,14 +133,12 @@ everybody who chose to be discovered.
    `EXPLORE_POSTS_MIN_REACTIONS`. Each tab at an address of its own, People's two too:
    `/explore/people/local` and `/explore/people/remote` (the user,
    2026-11-30; built that day in the web app).
-3. **Feeds, previews, pictures and Links:** the Feeds tab, from
-   `/feeds/discover`; web-shell giving each tab its own title,
-   description and picture for link previews, a card it draws of the
-   tab's icon and its name, flat and plain, with no Anahita or banu.io on
-   it, so that every server can use it; a picture on each trending
-   hashtag and location (from a recent public post), the Links tab, and
-   the landing page's buttons leading to Explore's tabs. The Feeds tab and
-   the previews were moved here from phase 2 by the user on 2026-11-30.
+3. **The visitor's home page:** its buttons (People, Groups, Hashtags,
+   Locations, Channels) lead to Explore's tabs, `/explore/<tab>`, in place
+   of each list's own page. The rest that was phase 3, the Feeds tab,
+   link-preview cards for each tab, pictures on trending hashtags and
+   locations, and a Links tab, was left out by the user on 2026-11-30:
+   "we already have enough for our explore page."
 
 ## Left for later
 
@@ -154,8 +150,9 @@ everybody who chose to be discovered.
    about.
 
 Left out by the user on 2026-11-30: a public feed chosen by the operator
-in site settings in place of the built-in one, a grid of photos, and tabs
-for kinds of post.
+in site settings in place of the built-in one, a grid of photos, tabs for
+kinds of post, a Feeds tab, link-preview cards for each tab, pictures on
+trending hashtags and locations, and a Links tab.
 
 ## Status
 
@@ -163,4 +160,4 @@ for kinds of post.
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
 | 2. Posts, an address for every tab | ✅ | 2026-11-30: `min_reactions`, `discoverable_only` and `exclude.following` in feed definitions, `GET /feeds/explore/items` and `EXPLORE_POSTS_MIN_REACTIONS` in the services; the Posts tab, first, on the web; addresses for every tab |
-| 3. Feeds, previews, pictures and Links | ⬜ | |
+| 3. The visitor's home page | ⬜ | Its buttons to Explore's tabs; the rest left out, 2026-11-30 |
