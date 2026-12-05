@@ -31,6 +31,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    a note, and an address for good or for a while. Throwaway email services
    and domains that cannot receive mail are refused without a rule. Needs
    anahita-services with the migration `20261205000003_signup_rules`.
+5. **The approval queue, when many come at once:** each request shows its
+   email domain and its network, with how many came from that network that
+   day, and why it waits; tapping either shows only the requests from it.
+   Requests are ticked and approved or rejected together, from a bar at the
+   foot of the screen, and the queue is read as it is scrolled. Needs
+   anahita-services with the migration `20261205000004_signup_floods`.
 
 ### Changed
 

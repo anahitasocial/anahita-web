@@ -10,10 +10,19 @@ import axios from 'axios';
 // kept in the table for the record but never come back here, so the
 // list is the work outstanding rather than a history.
 
+// `network` or `domain` narrows the queue to the requests from one network
+// (203.0.113.0/24) or with an email address at one domain (roadmap row 190).
 const browse = (params = {}) => {
-  const { limit = 20, offset = 0 } = params;
+  const {
+    limit = 20, offset = 0, network = '', domain = '',
+  } = params;
   return axios.get('/signup-requests', {
-    params: { limit, start: offset },
+    params: {
+      limit,
+      start: offset,
+      ...(network && { network }),
+      ...(domain && { domain }),
+    },
   });
 };
 
@@ -39,8 +48,21 @@ const reject = (id, note = '') => {
   return axios.post(`/signup-requests/${id}/reject`, { note });
 };
 
+// Many at once, 200 at most a call: { done: [ids], refused: [{ id, error }] }.
+// Each is answered as one alone would be, and those that cannot be are
+// listed with why, `username_taken` and `already_decided` among them.
+const approveMany = (ids, note = '') => {
+  return axios.post('/signup-requests/approve', { ids, note });
+};
+
+const rejectMany = (ids, note = '') => {
+  return axios.post('/signup-requests/reject', { ids, note });
+};
+
 export default {
   browse,
   approve,
   reject,
+  approveMany,
+  rejectMany,
 };

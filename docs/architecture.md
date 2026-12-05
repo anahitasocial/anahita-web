@@ -400,6 +400,15 @@ failure is left to be seen.
 | Scheduled for deletion | `/admin/scheduled` | Super administrators only |
 | Accounts | `/admin/accounts` | Super administrators only |
 
+**Signup requests** (`containers/auth/SignupRequests`) is the approval
+queue, read fifty at a time as it is scrolled. Each request shows its email
+domain and its network, with how many came from that network that day, and
+why an open server sent it there; tapping the domain or the network narrows
+the queue to it. Requests are ticked, one or many, and a bar at the foot of
+the screen, there while any are ticked, rejects or approves them together
+(`api/signupRequests.js`, `approveMany`, `rejectMany`, 200 a call). See
+anahita-services' `docs/registration.md`, "The approval queue".
+
 **Sign-up rules** (`containers/admin/SignupRules`) holds two lists, email
 domains and addresses, each rule refusing sign-ups or sending them to
 approval, with a note, and for an address an end. It asks
@@ -1228,7 +1237,7 @@ own page alone, for the picture in view: one line under it, "Fujifilm X-T5 ·
 23 mm · ƒ/2.8 · 1/250 s · ISO 200", which opens a small dialog naming each,
 and "Taken on" beside "Posted on" (`components/CameraDetails.jsx`,
 `utils/cameraDetails.js`). A photo the browser draws again before sending
-it, smaller or as a JPEG, loses its EXIF, so its eight details are read
+it, smaller or as a JPEG, loses its EXIF, so its camera details are read
 from the original first, with exifr, and sent beside it as `camera`
 (`utils/photoCamera.js`); never where it was taken. What is kept, and the
 rules, are anahita-services' `docs/photos.md`, "Camera details".

@@ -42,26 +42,26 @@ const DecisionDialog = ({
     return null;
   }
 
-  const { request, decision } = deciding;
+  const { requests, decision } = deciding;
   const approving = decision === 'approve';
+  const count = requests.length;
+  const [first] = requests;
+  const about = count === 1 ?
+    { count, username: first.username, email: first.email } :
+    { count };
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="xs">
       <DialogTitle>
         {approving ?
-          i18n.t('signupRequests:confirmApprove.cTitle') :
-          i18n.t('signupRequests:confirmReject.cTitle')}
+          i18n.t('signupRequests:confirmApprove.cTitle', { count }) :
+          i18n.t('signupRequests:confirmReject.cTitle', { count })}
       </DialogTitle>
       <DialogContent>
         <DialogContentText variant="body2">
           {approving ?
-            i18n.t('signupRequests:confirmApprove.cDescription', {
-              username: request.username,
-              email: request.email,
-            }) :
-            i18n.t('signupRequests:confirmReject.cDescription', {
-              username: request.username,
-            })}
+            i18n.t('signupRequests:confirmApprove.cDescription', about) :
+            i18n.t('signupRequests:confirmReject.cDescription', about)}
         </DialogContentText>
         <TextField
           variant="standard"
@@ -78,12 +78,12 @@ const DecisionDialog = ({
         />
       </DialogContent>
       <DialogActions>
-        <Button fullWidth onClick={onClose} disabled={submitting}>
+        <Button fullWidth variant="outlined" onClick={onClose} disabled={submitting}>
           {i18n.t('actions:cancel')}
         </Button>
         <Button
           fullWidth
-          color="primary"
+          color="secondary"
           variant="contained"
           disabled={submitting}
           onClick={() => {
@@ -101,7 +101,8 @@ const DecisionDialog = ({
 
 DecisionDialog.propTypes = {
   deciding: PropTypes.shape({
-    request: SignupRequestType.isRequired,
+    // One request, or many answered together.
+    requests: PropTypes.arrayOf(SignupRequestType).isRequired,
     decision: PropTypes.oneOf(['approve', 'reject']).isRequired,
   }),
   submitting: PropTypes.bool,

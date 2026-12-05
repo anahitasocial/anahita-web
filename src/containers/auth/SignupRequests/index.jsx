@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, {
+  useCallback, useEffect, useRef, useState,
+} from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
@@ -16,6 +18,16 @@ import SignupRequests from './SignupRequests';
 import DecisionDialog from './DecisionDialog';
 
 const SITE_NAME = process.env.REACT_APP_NAME;
+
+const LIMIT = 50;
+
+// How many requests one call answers, as the server takes them.
+const BULK_MAX = 200;
+
+const DONE = {
+  approve: 'signupRequests:alerts.approved',
+  reject: 'signupRequests:alerts.rejected',
+};
 
 // Every refusal here has a cause worth naming, because each one means
 // something different about what to do next.
@@ -54,6 +66,10 @@ const errorMessage = (err, fallbackKey) => {
 // Only pending requests are listed. A decided one is kept in the table
 // for the record and never returned here, so the queue is the work
 // outstanding rather than a history to page through.
+//
+// Read a page at a time, narrowed to a network or a domain when one is
+// tapped, and answered many at once (roadmap row 190): a flood is turned
+// down in a few taps.
 const SignupRequestsPage = ({
   alertError,
   alertSuccess,
@@ -62,79 +78,120 @@ const SignupRequestsPage = ({
   embedded = false,
 }) => {
   const [items, setItems] = useState([]);
+  const [total, setTotal] = useState(0);
   const [isFetching, setIsFetching] = useState(true);
+  // What the queue is narrowed to: one network, or one email domain.
+  const [filter, setFilter] = useState(null);
+  const [selected, setSelected] = useState([]);
   const [deciding, setDeciding] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  // Answers come back in the order the server sends them: only the
+  // latest is kept.
+  const asked = useRef(0);
 
   const canBrowse = permissions.signupRequest.canBrowse(viewer);
   const canApprove = permissions.signupRequest.canApprove(viewer);
   const canReject = permissions.signupRequest.canReject(viewer);
 
-  const fetchList = useCallback(() => {
+  const fetchList = useCallback((offset = 0) => {
     if (!canBrowse) {
       return Promise.resolve();
     }
 
+    asked.current += 1;
+    const mine = asked.current;
     setIsFetching(true);
 
-    return api.signupRequests.browse()
+    return api.signupRequests.browse({
+      limit: LIMIT,
+      offset,
+      ...(filter && { [filter.kind]: filter.value }),
+    })
       .then(({ data }) => {
-        setItems(data.data || []);
+        if (mine !== asked.current) {
+          return;
+        }
+        const page = data.data || [];
+        setItems((kept) => {
+          return offset === 0 ? page : kept.concat(page);
+        });
+        setTotal((data.pagination && data.pagination.total) || 0);
       })
       .catch((err) => {
         alertError(errorMessage(err, 'signupRequests:errors.browse'));
       })
       .finally(() => {
-        setIsFetching(false);
+        if (mine === asked.current) {
+          setIsFetching(false);
+        }
       });
-  }, [alertError, canBrowse]);
+  }, [alertError, canBrowse, filter]);
 
   useEffect(() => {
-    fetchList();
+    setSelected([]);
+    fetchList(0);
   }, [fetchList]);
 
+  // Answered a call's worth at a time, 200 at most each.
+  const decideAll = (call, ids, note) => {
+    const done = [];
+    const refused = [];
+    const chunks = [];
+    for (let at = 0; at < ids.length; at += BULK_MAX) {
+      chunks.push(ids.slice(at, at + BULK_MAX));
+    }
+    return chunks.reduce((previous, chunk) => {
+      return previous.then(() => {
+        return call(chunk, note).then(({ data }) => {
+          done.push(...(data.done || []));
+          refused.push(...(data.refused || []));
+        });
+      });
+    }, Promise.resolve()).then(() => {
+      return { done, refused };
+    });
+  };
+
   const handleDecision = (note) => {
-    const { request, decision } = deciding;
+    const { requests, decision } = deciding;
     const call = decision === 'approve' ?
-      api.signupRequests.approve :
-      api.signupRequests.reject;
+      api.signupRequests.approveMany :
+      api.signupRequests.rejectMany;
+    const ids = requests.map((request) => {
+      return request.id;
+    });
 
     setSubmitting(true);
 
-    return call(request.id, note)
-      .then(() => {
-        // Dropped from the list rather than re-fetched. It is decided
-        // and will not come back from browse, and re-reading the whole
-        // queue to learn that would make every decision flicker.
+    return decideAll(call, ids, note)
+      .then(({ done, refused }) => {
+        // Dropped from the list rather than read again, so that the
+        // reader keeps their place.
         setItems((previous) => {
           return previous.filter((item) => {
-            return item.id !== request.id;
+            return !done.includes(item.id);
           });
         });
+        setTotal((count) => {
+          return Math.max(count - done.length, 0);
+        });
+        setSelected([]);
         setDeciding(null);
-        // One fewer waiting: the number on the menu and on the tab.
+        // Fewer waiting: the number on the menu and on the tab.
         readAdminCounts();
-        alertSuccess(decision === 'approve' ?
-          i18n.t('signupRequests:alerts.approved', {
-            username: request.username,
-          }) :
-          i18n.t('signupRequests:alerts.rejected', {
-            username: request.username,
-          }));
+        if (done.length > 0) {
+          alertSuccess(i18n.t(DONE[decision], { count: done.length }));
+        }
+        if (refused.length > 0) {
+          alertError(i18n.t('signupRequests:alerts.refused', { count: refused.length }));
+          // Those left may have changed underneath: read them again.
+          fetchList(0);
+        }
       })
       .catch((err) => {
         alertError(errorMessage(err, `signupRequests:errors.${decision}`));
-
-        // A 409 means this row no longer reflects the server —
-        // somebody else decided it, or the username went while it
-        // waited. Re-read so the queue stops offering a decision that
-        // cannot be made, instead of leaving a row that fails on every
-        // further click.
-        const status = err && err.response && err.response.status;
-        if (status === 409) {
-          setDeciding(null);
-          fetchList();
-        }
+        setDeciding(null);
+        fetchList(0);
       })
       .finally(() => {
         setSubmitting(false);
@@ -161,11 +218,33 @@ const SignupRequestsPage = ({
       <HeaderMeta title={`${i18n.t('signupRequests:cTitle')} - ${SITE_NAME}`} />
       <SignupRequests
         items={items}
+        total={total}
         isFetching={isFetching}
+        hasMore={items.length < total}
+        onMore={() => {
+          fetchList(items.length);
+        }}
+        filter={filter}
+        onFilter={setFilter}
+        selected={selected}
+        onSelect={(id) => {
+          setSelected((kept) => {
+            return kept.includes(id) ?
+              kept.filter((other) => {
+                return other !== id;
+              }) :
+              kept.concat(id);
+          });
+        }}
+        onSelectAll={(all) => {
+          setSelected(all ? items.map((item) => {
+            return item.id;
+          }) : []);
+        }}
         canApprove={canApprove}
         canReject={canReject}
-        onDecide={(request, decision) => {
-          setDeciding({ request, decision });
+        onDecide={(requests, decision) => {
+          setDeciding({ requests, decision });
         }}
       />
       <DecisionDialog
