@@ -80,6 +80,7 @@ export default {
     notSaved: 'Não foi possível salvar a configuração.',
     lens: 'Lente',
     focalLength: 'Distância focal',
+    focalLength35: 'Equivalente em 35 mm',
     aperture: 'Abertura',
     shutter: 'Velocidade do obturador',
     iso: 'ISO',

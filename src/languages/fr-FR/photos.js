@@ -76,6 +76,7 @@ export default {
     notSaved: 'Le réglage n\'a pas pu être enregistré.',
     lens: 'Objectif',
     focalLength: 'Focale',
+    focalLength35: 'Équivalent 35 mm',
     aperture: 'Ouverture',
     shutter: 'Vitesse',
     iso: 'ISO',

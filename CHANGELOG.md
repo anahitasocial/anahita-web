@@ -17,10 +17,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    one before. Not from the screen's edges, where the phone's Back is, nor
    on photos that scroll sideways, players or fields.
 2. **Camera details:** a photo's page can say how it was taken, the camera
-   and lens, focal length, aperture, shutter, ISO, flash and when, in one
-   line under the picture that opens the rest, and "Taken on" beside
-   "Posted on". Only for those who turn on Settings › Privacy › "Show
-   camera details", off until then; never where a photo was taken.
+   and lens, focal length and its 35 mm equivalent, aperture, shutter, ISO,
+   flash and when, in one line under the picture that opens the rest, and
+   "Taken on" beside "Posted on". Only for those who turn on Settings ›
+   Privacy › "Show camera details", off until then; never where a photo was
+   taken.
 3. **Refusing servers from a file:** in Server settings › Federated ›
    Refused servers, the ⋮ holds Import, for a list shared as Mastodon's CSV
    or one name a line, and Download, the list as the same CSV. A file is

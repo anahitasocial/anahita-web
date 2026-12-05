@@ -26,13 +26,14 @@ const image = (name, type = 'image/jpeg') => {
 };
 
 describe('photoCamera', () => {
-  it('sends the eight details as the server takes them, and nothing else', async () => {
+  it('sends the details as the server takes them, and nothing else', async () => {
     const photo = image('a.heic', '');
     mockAnswers.set(photo, {
       Make: 'Apple',
       Model: 'iPhone 15 Pro',
       LensModel: 'iPhone 15 Pro back triple camera 6.765mm f/1.78',
       FocalLength: 6.765,
+      FocalLengthIn35mmFormat: 24,
       FNumber: 1.78,
       ExposureTime: 0.008,
       ISO: 64,
@@ -48,6 +49,7 @@ describe('photoCamera', () => {
       model: 'iPhone 15 Pro',
       lens: 'iPhone 15 Pro back triple camera 6.765mm f/1.78',
       focal_length: 6.765,
+      focal_length_35mm: 24,
       f_number: 1.78,
       exposure_time: 0.008,
       iso: 64,
@@ -73,7 +75,9 @@ describe('photoCamera', () => {
   });
 
   it('leaves out what is not what it should be', () => {
-    expect(tagsOf({ Make: '  ', ISO: [200, 0], Flash: 'Fired', FNumber: 'f/2' })).toEqual({ iso: 200 });
+    expect(tagsOf({
+      Make: '  ', ISO: [200, 0], Flash: 'Fired', FNumber: 'f/2',
+    })).toEqual({ iso: 200 });
     expect(tagsOf({})).toBe(null);
   });
 });

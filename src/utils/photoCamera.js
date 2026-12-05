@@ -4,8 +4,8 @@
 // "Camera details"). Sent with it; the server reads a photo sent as it is
 // for itself.
 //
-// Eight details and nothing else: the camera and lens, focal length,
-// aperture, shutter, ISO, flash and when. Never where it was taken, a
+// These details and nothing else: the camera and lens, focal length and
+// its 35 mm equivalent, aperture, shutter, ISO, flash and when. Never where it was taken, a
 // serial number or the owner's name, which are not even read. The server
 // holds what is sent to the same rules as what it reads itself, and shows
 // and sends it only while the person shares it (Settings › Privacy).
@@ -15,10 +15,12 @@
 // How much of a photo is read: its metadata is at the start.
 const HEAD_BYTES = 256 * 1024;
 
-// The tags read, as EXIF names them, and nothing else.
+// The tags read, as exifr names them, and nothing else: ExifTool's names,
+// which are EXIF's but for FocalLengthIn35mmFormat, EXIF's
+// FocalLengthIn35mmFilm.
 const PICKED = [
-  'Make', 'Model', 'LensModel', 'FocalLength', 'FNumber', 'ExposureTime',
-  'ISO', 'Flash', 'DateTimeOriginal', 'OffsetTimeOriginal',
+  'Make', 'Model', 'LensModel', 'FocalLength', 'FocalLengthIn35mmFormat',
+  'FNumber', 'ExposureTime', 'ISO', 'Flash', 'DateTimeOriginal', 'OffsetTimeOriginal',
 ];
 
 const numberOf = (value) => {
@@ -41,6 +43,7 @@ export const tagsOf = (read) => {
     model: textOf(read.Model),
     lens: textOf(read.LensModel),
     focal_length: numberOf(read.FocalLength),
+    focal_length_35mm: numberOf(read.FocalLengthIn35mmFormat),
     f_number: numberOf(read.FNumber),
     exposure_time: numberOf(read.ExposureTime),
     iso: numberOf(read.ISO),

@@ -16,7 +16,7 @@ import cameraDetails from '../utils/cameraDetails';
 
 // How a photo was taken, on its post's own page (roadmap row 192): one
 // line under the picture, the camera and its settings, which opens a small
-// dialog with each of them named: small on a mobile too, where seven short
+// dialog with each of them named: small on a mobile too, where a few short
 // rows on a whole screen read as empty. Only where its author shares them, or as
 // the server it came from sent them; nothing at all otherwise.
 
@@ -25,6 +25,7 @@ const rowsOf = (camera) => {
   const rows = [
     ['lens', camera.lens],
     ['focalLength', cameraDetails.focalLength(camera)],
+    ['focalLength35', cameraDetails.focalLength35(camera)],
     ['aperture', cameraDetails.aperture(camera)],
     ['shutter', cameraDetails.shutter(camera)],
     ['iso', camera.iso ? String(camera.iso) : ''],
@@ -125,6 +126,7 @@ CameraDetails.propTypes = {
     model: PropTypes.string,
     lens: PropTypes.string,
     focalLength: PropTypes.number,
+    focalLength35Mm: PropTypes.number,
     aperture: PropTypes.number,
     shutter: PropTypes.string,
     iso: PropTypes.number,

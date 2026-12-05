@@ -17,6 +17,16 @@ const focalLength = (camera) => {
   return camera.focalLength ? `${camera.focalLength} mm` : '';
 };
 
+// What a full-frame camera would need for the same view, "35 mm", and
+// only where it says something the focal length does not: a full-frame
+// camera's own is the same.
+const focalLength35 = (camera) => {
+  if (!camera.focalLength35Mm || camera.focalLength35Mm === Math.round(camera.focalLength || 0)) {
+    return '';
+  }
+  return `${camera.focalLength35Mm} mm`;
+};
+
 const aperture = (camera) => {
   return camera.aperture ? `ƒ/${camera.aperture}` : '';
 };
@@ -57,6 +67,7 @@ const hasAny = (camera) => {
 export default {
   nameOf,
   focalLength,
+  focalLength35,
   aperture,
   shutter,
   iso,

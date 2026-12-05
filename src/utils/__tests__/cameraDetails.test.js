@@ -6,6 +6,7 @@ const fuji = {
   model: 'X-T5',
   lens: 'XF23mmF2 R WR',
   focalLength: 23,
+  focalLength35Mm: 35,
   aperture: 2.8,
   shutter: '1/250',
   iso: 200,
@@ -19,6 +20,14 @@ describe('cameraDetails', () => {
     expect(cameraDetails.settingsOf(fuji)).toEqual(['23 mm', 'ƒ/2.8', '1/250 s', 'ISO 200']);
     expect(cameraDetails.nameOf({ model: 'X-T5' })).toBe('X-T5');
     expect(cameraDetails.settingsOf(null)).toEqual([]);
+  });
+
+  it('gives the 35 mm equivalent only when it says something more', () => {
+    expect(cameraDetails.focalLength35(fuji)).toBe('35 mm');
+    // A full-frame camera's is its focal length.
+    expect(cameraDetails.focalLength35({ focalLength: 50, focalLength35Mm: 50 })).toBe('');
+    expect(cameraDetails.focalLength35({ focalLength: 23 })).toBe('');
+    expect(cameraDetails.focalLength35({ focalLength35Mm: 28 })).toBe('28 mm');
   });
 
   it('says when, by the camera\'s own clock', () => {

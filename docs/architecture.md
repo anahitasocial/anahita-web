@@ -1235,6 +1235,7 @@ Privacy, "Show camera details": `containers/actors/Settings/CameraDetails.jsx`,
 `api/cameraDetails.js`) or as the server it came from sent it. On a photo's
 own page alone, for the picture in view: one line under it, "Fujifilm X-T5 ·
 23 mm · ƒ/2.8 · 1/250 s · ISO 200", which opens a small dialog naming each,
+the 35 mm equivalent among them when it is not the focal length itself,
 and "Taken on" beside "Posted on" (`components/CameraDetails.jsx`,
 `utils/cameraDetails.js`). A photo the browser draws again before sending
 it, smaller or as a JPEG, loses its EXIF, so its camera details are read

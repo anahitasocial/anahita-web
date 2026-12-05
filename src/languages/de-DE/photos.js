@@ -80,6 +80,7 @@ export default {
     notSaved: 'Die Einstellung konnte nicht gespeichert werden.',
     lens: 'Objektiv',
     focalLength: 'Brennweite',
+    focalLength35: 'Kleinbildäquivalent',
     aperture: 'Blende',
     shutter: 'Belichtungszeit',
     iso: 'ISO',
