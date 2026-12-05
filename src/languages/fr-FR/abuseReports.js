@@ -59,20 +59,20 @@ export default {
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
     action: 'Refuser sur ce serveur',
-    caseAction: 'Refuser le compte',
-    confirmTitle: 'Refuser ce compte ?',
-    confirmText: '{{name}} sera refusé sur tout le serveur, et en sera retiré dès maintenant avec ses publications, réponses, mentions J’aime et abonnements. Plus rien ne sera pris de ce compte ni envoyé, et personne ici ne pourra le suivre. Le laisser revenir plus tard ne rend pas ce qui a été retiré.',
+    caseAction: 'Refuser le profil',
+    confirmTitle: 'Refuser ce profil ?',
+    confirmText: '{{name}} sera refusé sur tout le serveur, et en sera retiré dès maintenant avec ses publications, réponses, mentions J’aime et abonnements. Plus rien ne sera pris de ce profil ni envoyé, et personne ici ne pourra le suivre. Le laisser revenir plus tard ne rend pas ce qui a été retiré.',
     reason: {
       label: 'Raison',
-      help: 'Pour les autres administrateurs. Elle n’est montrée à personne d’autre, ni envoyée au compte.',
+      help: 'Pour les autres administrateurs. Elle n’est montrée à personne d’autre, ni envoyée au profil.',
     },
     confirm: 'Refuser',
     refused: '{{name}} est refusé, et retiré de ce serveur.',
-    failed: 'Le compte n’a pas pu être refusé. Veuillez réessayer.',
+    failed: 'Le profil n’a pas pu être refusé. Veuillez réessayer.',
     errors: {
       is_local: 'Ce profil est celui de ce serveur : désactivez-le ou supprimez-le plutôt.',
-      already_refused: 'Ce compte, ou son serveur, est déjà refusé.',
-      account_not_found: 'Ce compte est introuvable.',
+      already_refused: 'Ce profil, ou son serveur, est déjà refusé.',
+      account_not_found: 'Ce profil est introuvable.',
     },
   },
   actions: {
@@ -82,7 +82,7 @@ export default {
     archived: 'Le contenu a été archivé',
     blocked: 'La personne a été bloquée',
     removed_as_spam: 'Supprimé comme spam',
-    refused: 'Le compte a été refusé',
+    refused: 'Le profil a été refusé',
     warned: 'Un avertissement lui a été donné',
     other: 'Autre chose',
   },

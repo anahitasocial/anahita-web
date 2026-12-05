@@ -59,20 +59,20 @@ export default {
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
     action: 'Rechazar en este servidor',
-    caseAction: 'Rechazar la cuenta',
-    confirmTitle: '¿Rechazar esta cuenta?',
-    confirmText: '{{name}} será rechazada en todo el servidor y eliminada ahora con sus publicaciones, respuestas, me gusta y seguimientos. No se tomará nada más de esa cuenta ni se le enviará nada, y nadie aquí podrá seguirla. Volver a admitirla después no recupera lo que se eliminó.',
+    caseAction: 'Rechazar el perfil',
+    confirmTitle: '¿Rechazar este perfil?',
+    confirmText: '{{name}} será rechazado en todo el servidor y eliminado ahora con sus publicaciones, respuestas, me gusta y seguimientos. No se tomará nada más de ese perfil ni se le enviará nada, y nadie aquí podrá seguirlo. Volver a admitirlo después no recupera lo que se eliminó.',
     reason: {
       label: 'Motivo',
-      help: 'Para los demás administradores. No se muestra a nadie más ni se envía a la cuenta.',
+      help: 'Para los demás administradores. No se muestra a nadie más ni se envía al perfil.',
     },
     confirm: 'Rechazar',
-    refused: '{{name}} está rechazada y se eliminó de este servidor.',
-    failed: 'No se pudo rechazar la cuenta. Inténtalo de nuevo.',
+    refused: '{{name}} está rechazado y se eliminó de este servidor.',
+    failed: 'No se pudo rechazar el perfil. Inténtalo de nuevo.',
     errors: {
       is_local: 'Este perfil es de este servidor: desactívalo o elimínalo.',
-      already_refused: 'Esta cuenta, o su servidor, ya está rechazada.',
-      account_not_found: 'No se encontró esa cuenta.',
+      already_refused: 'Este perfil, o su servidor, ya está rechazado.',
+      account_not_found: 'No se encontró ese perfil.',
     },
   },
   actions: {
@@ -82,7 +82,7 @@ export default {
     archived: 'Se archivó',
     blocked: 'Se bloqueó a la persona',
     removed_as_spam: 'Se eliminó como spam',
-    refused: 'Se rechazó la cuenta',
+    refused: 'Se rechazó el perfil',
     warned: 'Se le dio una advertencia de contenido',
     other: 'Otra cosa',
   },

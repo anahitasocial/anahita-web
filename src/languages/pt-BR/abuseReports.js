@@ -59,20 +59,20 @@ export default {
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
     action: 'Recusar neste servidor',
-    caseAction: 'Recusar a conta',
-    confirmTitle: 'Recusar esta conta?',
-    confirmText: '{{name}} será recusada no servidor inteiro e removida agora com suas publicações, respostas, curtidas e quem segue. Nada mais será recebido dessa conta nem enviado a ela, e ninguém aqui poderá segui-la. Aceitá-la de volta depois não traz de volta o que foi removido.',
+    caseAction: 'Recusar o perfil',
+    confirmTitle: 'Recusar este perfil?',
+    confirmText: '{{name}} será recusado no servidor inteiro e removido agora com suas publicações, respostas, curtidas e quem segue. Nada mais será recebido desse perfil nem enviado a ele, e ninguém aqui poderá segui-lo. Aceitá-lo de volta depois não traz de volta o que foi removido.',
     reason: {
       label: 'Motivo',
-      help: 'Para os outros administradores. Não é mostrado a mais ninguém nem enviado à conta.',
+      help: 'Para os outros administradores. Não é mostrado a mais ninguém nem enviado ao perfil.',
     },
     confirm: 'Recusar',
-    refused: '{{name}} está recusada e foi removida deste servidor.',
-    failed: 'Não foi possível recusar a conta. Tente de novo.',
+    refused: '{{name}} está recusado e foi removido deste servidor.',
+    failed: 'Não foi possível recusar o perfil. Tente de novo.',
     errors: {
       is_local: 'Este perfil é deste servidor: desative-o ou exclua-o.',
-      already_refused: 'Esta conta, ou o servidor dela, já está recusada.',
-      account_not_found: 'Essa conta não foi encontrada.',
+      already_refused: 'Este perfil, ou o servidor dele, já está recusado.',
+      account_not_found: 'Esse perfil não foi encontrado.',
     },
   },
   actions: {
@@ -82,7 +82,7 @@ export default {
     archived: 'Foi arquivado',
     blocked: 'A pessoa foi bloqueada',
     removed_as_spam: 'Foi removido como spam',
-    refused: 'A conta foi recusada',
+    refused: 'O perfil foi recusado',
     warned: 'Recebeu um aviso de conteúdo',
     other: 'Outra coisa',
   },

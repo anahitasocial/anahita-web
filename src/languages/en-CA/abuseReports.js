@@ -60,20 +60,20 @@ export default {
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
     action: 'Refuse on this server',
-    caseAction: 'Refuse account',
-    confirmTitle: 'Refuse this account?',
+    caseAction: 'Refuse profile',
+    confirmTitle: 'Refuse this profile?',
     confirmText: '{{name}} will be refused for the whole server, and removed from it now with their posts, replies, likes and follows. Nothing more is taken from them or sent to them, and nobody here can follow them. Letting them back later does not bring back what was removed.',
     reason: {
       label: 'Reason',
-      help: 'For the other administrators. It is not shown to anybody else, nor sent to the account.',
+      help: 'For the other administrators. It is not shown to anybody else, nor sent to the profile.',
     },
     confirm: 'Refuse',
     refused: '{{name}} is refused, and removed from this server.',
-    failed: 'The account could not be refused. Please try again.',
+    failed: 'The profile could not be refused. Please try again.',
     errors: {
       is_local: 'This profile is this server\'s own: disable or delete it instead.',
-      already_refused: 'This account, or its server, is refused already.',
-      account_not_found: 'That account could not be found.',
+      already_refused: 'This profile, or its server, is refused already.',
+      account_not_found: 'That profile could not be found.',
     },
   },
   actions: {
@@ -83,7 +83,7 @@ export default {
     archived: 'It was archived',
     blocked: 'The person was blocked',
     removed_as_spam: 'It was removed as spam',
-    refused: 'The account was refused',
+    refused: 'The profile was refused',
     warned: 'It was given a content warning',
     other: 'Something else',
   },

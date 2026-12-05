@@ -59,20 +59,20 @@ export default {
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
     action: 'Auf diesem Server abweisen',
-    caseAction: 'Konto abweisen',
-    confirmTitle: 'Dieses Konto abweisen?',
-    confirmText: '{{name}} wird für den ganzen Server abgewiesen und jetzt mit allen Beiträgen, Antworten, Likes und Folgen dieses Kontos entfernt. Von diesem Konto wird nichts mehr angenommen und nichts mehr gesendet, und niemand hier kann ihm folgen. Es später wieder zuzulassen, bringt nicht zurück, was entfernt wurde.',
+    caseAction: 'Profil abweisen',
+    confirmTitle: 'Dieses Profil abweisen?',
+    confirmText: '{{name}} wird für den ganzen Server abgewiesen und jetzt mit allen Beiträgen, Antworten, Likes und Folgen dieses Profils entfernt. Von diesem Profil wird nichts mehr angenommen und nichts mehr gesendet, und niemand hier kann ihm folgen. Es später wieder zuzulassen, bringt nicht zurück, was entfernt wurde.',
     reason: {
       label: 'Grund',
-      help: 'Für die anderen Administratoren. Er wird niemandem sonst gezeigt und nicht an das Konto gesendet.',
+      help: 'Für die anderen Administratoren. Er wird niemandem sonst gezeigt und nicht an das Profil gesendet.',
     },
     confirm: 'Abweisen',
     refused: '{{name}} ist abgewiesen und von diesem Server entfernt.',
-    failed: 'Das Konto konnte nicht abgewiesen werden. Bitte versuche es noch einmal.',
+    failed: 'Das Profil konnte nicht abgewiesen werden. Bitte versuche es noch einmal.',
     errors: {
       is_local: 'Dieses Profil gehört zu diesem Server: deaktiviere oder lösche es stattdessen.',
-      already_refused: 'Dieses Konto oder sein Server ist schon abgewiesen.',
-      account_not_found: 'Dieses Konto wurde nicht gefunden.',
+      already_refused: 'Dieses Profil oder sein Server ist schon abgewiesen.',
+      account_not_found: 'Dieses Profil wurde nicht gefunden.',
     },
   },
   actions: {
@@ -82,7 +82,7 @@ export default {
     archived: 'Es wurde archiviert',
     blocked: 'Die Person wurde blockiert',
     removed_as_spam: 'Als Spam entfernt',
-    refused: 'Das Konto wurde abgewiesen',
+    refused: 'Das Profil wurde abgewiesen',
     warned: 'Es bekam eine Inhaltswarnung',
     other: 'Etwas anderes',
   },
