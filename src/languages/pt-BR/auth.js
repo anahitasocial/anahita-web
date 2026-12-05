@@ -10,7 +10,7 @@ export default {
     cTitle: 'Cadastrar-se',
     mTitle: 'Cadastro',
     invitation: 'Primeira vez aqui? Crie um perfil, ou entre se você já tem uma conta.',
-    closed: 'Este site não está aberto a novos cadastros. Você precisa de um convite para entrar.',
+    closed: 'Este servidor não está aberto a novos cadastros. Você precisa de um convite para entrar.',
     displayName: 'Nome de exibição',
     displayNameHelp: 'É assim que seu nome aparece para outras pessoas.',
     username: 'Nome de usuário',

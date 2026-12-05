@@ -47,7 +47,7 @@ export default {
     // Only a fallback: the server sends its own message here, which
     // names the number outstanding and how a slot frees.
     conflict: 'Diese Adresse hat schon ein Konto, oder du hast zu viele offene Einladungen.',
-    forbidden: 'Diese Website verschickt keine Einladungen.',
+    forbidden: 'Dieser Server verschickt keine Einladungen.',
     rateLimited: 'Zu viele Einladungen in letzter Zeit. Versuch es später noch einmal.',
   },
 };

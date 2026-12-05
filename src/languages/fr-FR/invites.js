@@ -41,7 +41,7 @@ export default {
     add: "L'invitation n'a pas pu être envoyée.",
     delete: "L'invitation n'a pas pu être révoquée.",
     conflict: "Cette adresse possède déjà un compte, ou vous avez trop d'invitations en attente.",
-    forbidden: "Ce site n'émet pas d'invitations.",
+    forbidden: "Ce serveur n'émet pas d'invitations.",
     rateLimited: "Trop d'invitations récemment. Réessayez plus tard.",
   },
 };

@@ -44,7 +44,7 @@ export default {
   },
   // The access dialog's reasons a level cannot be chosen (roadmap row 155).
   dialog: {
-    notOnSite: 'Diese Website zeigt Neues nur angemeldeten Personen',
+    notOnSite: 'Dieser Server zeigt Neues nur angemeldeten Personen',
     notNarrower: 'Nicht enger als dieses Profil',
   },
   // Whether search engines may index a profile and its posts (anahita-services

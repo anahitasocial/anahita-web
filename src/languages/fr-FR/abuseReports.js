@@ -58,19 +58,19 @@ export default {
   // Refusing an account from another network for the whole site, from its
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
-    action: 'Refuser sur ce site',
+    action: 'Refuser sur ce serveur',
     caseAction: 'Refuser le compte',
     confirmTitle: 'Refuser ce compte ?',
-    confirmText: '{{name}} sera refusé sur tout le site, et en sera retiré dès maintenant avec ses publications, réponses, mentions J’aime et abonnements. Plus rien ne sera pris de ce compte ni envoyé, et personne ici ne pourra le suivre. Le laisser revenir plus tard ne rend pas ce qui a été retiré.',
+    confirmText: '{{name}} sera refusé sur tout le serveur, et en sera retiré dès maintenant avec ses publications, réponses, mentions J’aime et abonnements. Plus rien ne sera pris de ce compte ni envoyé, et personne ici ne pourra le suivre. Le laisser revenir plus tard ne rend pas ce qui a été retiré.',
     reason: {
       label: 'Raison',
       help: 'Pour les autres administrateurs. Elle n’est montrée à personne d’autre, ni envoyée au compte.',
     },
     confirm: 'Refuser',
-    refused: '{{name}} est refusé, et retiré de ce site.',
+    refused: '{{name}} est refusé, et retiré de ce serveur.',
     failed: 'Le compte n’a pas pu être refusé. Veuillez réessayer.',
     errors: {
-      is_local: 'Ce profil est celui de ce site : désactivez-le ou supprimez-le plutôt.',
+      is_local: 'Ce profil est celui de ce serveur : désactivez-le ou supprimez-le plutôt.',
       already_refused: 'Ce compte, ou son serveur, est déjà refusé.',
       account_not_found: 'Ce compte est introuvable.',
     },
@@ -112,7 +112,7 @@ export default {
     openHint: 'La suppression, la désactivation ou le blocage se font sur la page du contenu. Une publication ou une réponse supprimée ferme son signalement automatiquement.',
     reports: 'Qui l’a signalé',
     noDetails: 'Aucune explication donnée.',
-    siteRule: 'Enfreint une règle du site : {{rule}}',
+    siteRule: 'Enfreint une règle de ce serveur : {{rule}}',
     profileRule: 'Enfreint une règle de {{name}} : {{rule}}',
     reportedOn: '{{date}}',
     decision: 'Décision',

@@ -58,19 +58,19 @@ export default {
   // Refusing an account from another network for the whole site, from its
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
-    action: 'Rechazar en este sitio',
+    action: 'Rechazar en este servidor',
     caseAction: 'Rechazar la cuenta',
     confirmTitle: '¿Rechazar esta cuenta?',
-    confirmText: '{{name}} será rechazada en todo el sitio y eliminada ahora con sus publicaciones, respuestas, me gusta y seguimientos. No se tomará nada más de esa cuenta ni se le enviará nada, y nadie aquí podrá seguirla. Volver a admitirla después no recupera lo que se eliminó.',
+    confirmText: '{{name}} será rechazada en todo el servidor y eliminada ahora con sus publicaciones, respuestas, me gusta y seguimientos. No se tomará nada más de esa cuenta ni se le enviará nada, y nadie aquí podrá seguirla. Volver a admitirla después no recupera lo que se eliminó.',
     reason: {
       label: 'Motivo',
       help: 'Para los demás administradores. No se muestra a nadie más ni se envía a la cuenta.',
     },
     confirm: 'Rechazar',
-    refused: '{{name}} está rechazada y se eliminó de este sitio.',
+    refused: '{{name}} está rechazada y se eliminó de este servidor.',
     failed: 'No se pudo rechazar la cuenta. Inténtalo de nuevo.',
     errors: {
-      is_local: 'Este perfil es de este sitio: desactívalo o elimínalo.',
+      is_local: 'Este perfil es de este servidor: desactívalo o elimínalo.',
       already_refused: 'Esta cuenta, o su servidor, ya está rechazada.',
       account_not_found: 'No se encontró esa cuenta.',
     },
@@ -112,7 +112,7 @@ export default {
     openHint: 'Eliminar, desactivar o bloquear se hace en su propia página. Una publicación o respuesta eliminada cierra su reporte sola.',
     reports: 'Quién lo reportó',
     noDetails: 'Sin explicación.',
-    siteRule: 'Rompe una regla del sitio: {{rule}}',
+    siteRule: 'Rompe una regla de este servidor: {{rule}}',
     profileRule: 'Rompe una regla de {{name}}: {{rule}}',
     reportedOn: '{{date}}',
     decision: 'Decisión',

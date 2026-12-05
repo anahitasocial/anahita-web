@@ -46,7 +46,7 @@ describe('why somebody is suggested', () => {
     expect(why({ type: 'follows_you', count: 1 })).toBe('Follows you');
     expect(why({ type: 'inviter', count: 1 })).toBe('You invited each other here');
     expect(why({ type: 'you_engaged', count: 2 })).toBe('You liked their posts');
-    expect(why({ type: 'featured', count: 1 })).toBe('Featured on this site');
+    expect(why({ type: 'featured', count: 1 })).toBe('Featured on this server');
     expect(why({ type: 'popular', count: 9 })).toBe('Many people followed them lately');
   });
 

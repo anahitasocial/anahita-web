@@ -88,7 +88,7 @@ tone made specific; where they are silent, follow it.
 14. No Delete inside an edit form when the list or page has one already.
 15. A person's settings have a Federated tab for the networks it reaches,
     the fediverse and Bluesky; "Fediverse" is ActivityPub's alone (the
-    user, 2026-11-23). A channel's and the site's settings have one too.
+    user, 2026-11-23). A channel's and the server's settings have one too.
 16. Every string is in every base, `src/languages/en-CA`, `fr-FR`, `de-DE`,
     `es-419` and `pt-BR`; in a layer (`en-US`, `fr-CA`) only when it differs there. `yarn test` fails on
     a base missing one. The translations are Claude's; the docs say so.
@@ -127,7 +127,7 @@ The same in anahita-services' AGENTS.md.
 1. Fediverse first: ActivityPub and AT Protocol natively; nothing that does
    not federate sensibly. Federation is opt-in for each profile: sharing is
    consented to, never assumed.
-2. The default feed is chronological. There is no site-wide "For You"; a
+2. The default feed is chronological. There is no server-wide "For You"; a
    ranked feed is one a person makes, and is always called a **custom feed**.
 3. Nobody is tracked: no profile analytics, share counts or viewer lists.
 4. Old and useful counts as much as new: nothing is pushed down only for
@@ -137,13 +137,13 @@ The same in anahita-services' AGENTS.md.
    Meta and X.
 6. Minimal: built for what people do often, not for every case that could
    arise. A rare need is met by what is there already (a username changed,
-   not an account moved within the site), or waits until somebody asks for
+   not an account moved within the server), or waits until somebody asks for
    it; when in doubt, leave it out (the user, 2026-11-08).
 
 ## Wording, in anything people read
 
 1. A group has **followers**, never members ("abonnés" in French). "Member"
-   is somebody with an account on the site.
+   is somebody with an account on the server.
 2. **Location**, as Instagram has it, for a place posts are tagged with; "Place"
    only for the ActivityStreams type a post from elsewhere carries.
 3. **Profile**, not "actor" or "account". "Actor" is the code's word;
@@ -151,7 +151,7 @@ The same in anahita-services' AGENTS.md.
 4. **Admins** look after a group or a website: in labels and in sentences,
    "Add admins", "its first admin". An event's are its **hosts**.
    **Administrator** and **super administrator** are only the account
-   types, the site's own: "Administrators only", "Tell the administrators".
+   types, the server's own: "Administrators only", "Tell the administrators".
 5. **Profile photo** and **cover photo** for a profile's two pictures,
    never "avatar", which is the code's word.
 6. **Account type** for registered, administrator or super administrator,
@@ -164,6 +164,17 @@ The same in anahita-services' AGENTS.md.
    reply", unless two actions in one menu would otherwise read the same.
 9. Releases are **Embryo** (the main branch) and **Birth** (a tagged
    release), not alpha and beta.
+10. **Server** for one Anahita, the word the fediverse and the Atmosphere
+    both use (the user, 2026-11-30): **this server** for one's own, never
+    "this site", for Anahita is an app, not a website; **other servers**,
+    or **federated servers**, where both networks are meant, in place of
+    "the fediverse and Bluesky". Never "instance", the fediverse's word
+    alone. **Fediverse**, **Atmosphere** or **Bluesky** only for what is
+    ActivityPub's or AT Protocol's alone. "Site" stays for real websites
+    (a channel's), for the browser ("Allow this site to know your
+    location", the cookie notice) and in code and settings
+    (`SITE_READ_ACCESS`). The computer it runs on is the **machine** or
+    the **VM**; Kubernetes' are **nodes**.
 
 ## Naming in code
 

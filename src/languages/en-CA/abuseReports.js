@@ -59,19 +59,19 @@ export default {
   // Refusing an account from another network for the whole site, from its
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
-    action: 'Refuse on this site',
+    action: 'Refuse on this server',
     caseAction: 'Refuse account',
     confirmTitle: 'Refuse this account?',
-    confirmText: '{{name}} will be refused for the whole site, and removed from it now with their posts, replies, likes and follows. Nothing more is taken from them or sent to them, and nobody here can follow them. Letting them back later does not bring back what was removed.',
+    confirmText: '{{name}} will be refused for the whole server, and removed from it now with their posts, replies, likes and follows. Nothing more is taken from them or sent to them, and nobody here can follow them. Letting them back later does not bring back what was removed.',
     reason: {
       label: 'Reason',
       help: 'For the other administrators. It is not shown to anybody else, nor sent to the account.',
     },
     confirm: 'Refuse',
-    refused: '{{name}} is refused, and removed from this site.',
+    refused: '{{name}} is refused, and removed from this server.',
     failed: 'The account could not be refused. Please try again.',
     errors: {
-      is_local: 'This profile is this site\'s own: disable or delete it instead.',
+      is_local: 'This profile is this server\'s own: disable or delete it instead.',
       already_refused: 'This account, or its server, is refused already.',
       account_not_found: 'That account could not be found.',
     },
@@ -113,7 +113,7 @@ export default {
     openHint: 'Deleting, disabling or blocking is done on its own page. A deleted post or reply closes its report by itself.',
     reports: 'Who reported it',
     noDetails: 'No explanation given.',
-    siteRule: 'Breaks a rule of the site: {{rule}}',
+    siteRule: 'Breaks a rule of this server: {{rule}}',
     profileRule: 'Breaks a rule of {{name}}: {{rule}}',
     reportedOn: '{{date}}',
     decision: 'Decision',

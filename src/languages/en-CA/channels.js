@@ -116,8 +116,8 @@ export default {
         confirm: 'Take it off',
       },
       unavailable: {
-        site_private: 'This site keeps what is on it to its members, so no channel on it is on the fediverse.',
-        site_unreachable: 'This site has no address other servers can reach, so no channel on it is on the fediverse.',
+        site_private: 'This server keeps what is on it to its members, so no channel on it is on the fediverse.',
+        site_unreachable: 'This server has no address other servers can reach, so no channel on it is on the fediverse.',
         profile_not_public: 'While the channel is not public, or is switched off or deleted, it cannot be on the fediverse.',
       },
     },

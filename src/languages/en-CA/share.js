@@ -12,5 +12,5 @@ export default {
   open: 'Open',
   close: 'Close',
   notPublic: 'This is not public. Only people who can already see it can open the link.',
-  membersOnly: 'This site is for members. Only people who are signed in can open the link.',
+  membersOnly: 'This server is for members. Only people who are signed in can open the link.',
 };

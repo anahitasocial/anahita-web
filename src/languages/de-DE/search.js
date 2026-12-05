@@ -52,7 +52,7 @@ export default {
       'Unter gleich gut passenden Ergebnissen kommen die zuerst, die Leute nützlich fanden: Jedes „Gefällt mir“, jedes Speichern, jede Antwort, jeder Follower und jede Quellenangabe zählt. Viele davon helfen, aber ein einziger sehr beliebter Beitrag verdrängt nicht alles andere.',
       'Nichts rutscht nach unten, nur weil es alt ist. Aktuelles Interesse zählt etwas mehr und lässt standardmäßig über etwa ein Jahr nach, sodass ein Leitfaden, der diesen Monat gespeichert wurde, so weit oben steht wie die Nachrichten dieser Woche. Quellenangaben lassen nicht nach.',
       'Wem und was du folgst und was dort veröffentlicht wird, bekommt einen Schub.',
-      'Deine Regler multiplizieren für dich die Gewichte der Website: Aus ignoriert ein Signal, Viel mehr verdoppelt es. Sie ändern nur, was du siehst.',
+      'Deine Regler multiplizieren für dich die Gewichte dieses Servers: Aus ignoriert ein Signal, Viel mehr verdoppelt es. Sie ändern nur, was du siehst.',
     ],
     open: 'Anpassen',
     openHelp: 'Wie viel jedes Zeichen, dass etwas nützlich war, für dich zählt',

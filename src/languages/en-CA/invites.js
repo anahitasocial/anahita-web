@@ -47,7 +47,7 @@ export default {
     // Only a fallback: the server sends its own message here, which
     // names the number outstanding and how a slot frees.
     conflict: 'That address already has an account, or you have too many invites outstanding.',
-    forbidden: 'This site is not issuing invites.',
+    forbidden: 'This server is not issuing invites.',
     rateLimited: 'Too many invites recently. Try again later.',
   },
 };

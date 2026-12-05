@@ -52,7 +52,7 @@ export default {
       'Entre los resultados que coinciden igual de bien, primero van los que a la gente le resultaron útiles: cuentan cada Me gusta, cada guardado, cada respuesta, cada seguidor y cada cita. Muchos ayudan, pero una sola publicación muy popular no entierra todo lo demás.',
       'Nada baja por ser antiguo. El interés reciente cuenta un poco más y se desvanece en aproximadamente un año de forma predeterminada, así que una guía guardada este mes queda tan alta como las noticias de esta semana. Las citas no se desvanecen.',
       'Quién y qué sigues, y lo que se publica en ello, reciben un impulso.',
-      'Tus controles multiplican para ti los pesos propios del sitio: «No» ignora una señal, «Mucho más» la duplica. Solo cambian lo que ves tú.',
+      'Tus controles multiplican para ti los pesos propios de este servidor: «No» ignora una señal, «Mucho más» la duplica. Solo cambian lo que ves tú.',
     ],
     open: 'Ajustar',
     openHelp: 'Cuánto cuenta para ti cada señal de que algo resultó útil',

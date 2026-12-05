@@ -115,7 +115,7 @@ export default {
     permanent: 'Isto remove a conta para sempre, agora. Não há prazo para mudar de ideia nem como recuperá-la.',
     personDescription: 'Tudo o que {{ name }} publicou ou respondeu é apagado, onde quer que esteja, junto com as respostas de outras pessoas às publicações, as curtidas, quem seguia, os arquivos enviados e os dados de acesso. O nome de usuário continua reservado.',
     groupDescription: 'Tudo o que foi publicado em {{ name }} é apagado, não importa quem publicou, junto com as respostas a essas publicações e os arquivos enviados. O endereço do grupo continua reservado.',
-    notModeration: 'Isto serve para limpar contas que ninguém usa. Para impedir alguém de usar o site, desative a conta.',
+    notModeration: 'Isto serve para limpar contas que ninguém usa. Para impedir alguém de usar este servidor, desative a conta.',
     confirmLabel: 'Digite {{ alias }} para confirmar',
     action: 'Excluir definitivamente',
     done: '{{ name }} foi excluído definitivamente.',

@@ -5,6 +5,8 @@ import Card from '@mui/material/Card';
 import Divider from '@mui/material/Divider';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 import FediverseAccounts from './FediverseAccounts';
 import FediverseProfiles from './FediverseProfiles';
@@ -16,13 +18,16 @@ const SERVERS = 'servers';
 const ACCOUNTS = 'accounts';
 const PROFILES = 'profiles';
 
-// Site settings' Fediverse tab: what this installation has to do with other
-// networks, in three lists. Servers, refused for everybody on them, by super
-// administrators; Accounts, refused one by one, by administrators too; and
-// Profiles, who from other networks is kept here, for administrators to see
-// (the user, 2026-11-01).
+// Server settings' Federated tab: what this server has to do with other
+// servers, in three lists. Refused servers, refused for everybody on them,
+// by super administrators; Refused profiles, one by one, by administrators
+// too; and Remote profiles, who from other servers is kept here, for
+// administrators to see (the user, 2026-11-01; named 2026-12-04). On a
+// mobile the tabs scroll, since three side by side would wrap.
 const SettingsFediverse = () => {
   const viewer = useSelector((state) => { return state.session.viewer; });
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const lists = permissions.settings.canRefuseServers(viewer) ?
     [SERVERS, ACCOUNTS, PROFILES] :
     [ACCOUNTS, PROFILES];
@@ -38,7 +43,9 @@ const SettingsFediverse = () => {
             onChange={(event, value) => {
               setChosen(value);
             }}
-            variant="fullWidth"
+            variant={isMobile ? 'scrollable' : 'fullWidth'}
+            scrollButtons="auto"
+            allowScrollButtonsMobile
             aria-label={i18n.t('settings:fediverse.mTitle')}
           >
             {lists.map((value) => {

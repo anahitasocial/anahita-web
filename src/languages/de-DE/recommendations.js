@@ -54,14 +54,14 @@ export default {
     sharedInterest: 'Beiträge über {{ tags }}',
     sharedInterestPlain: 'Beiträge über Themen, über die du auch schreibst',
     youEngaged: 'Dir haben Beiträge davon gefallen',
-    featured: 'Hervorgehoben auf dieser Website',
+    featured: 'Hervorgehoben auf diesem Server',
     popular: 'Viele sind in letzter Zeit gefolgt',
   },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [
-      'Vorschläge werden hier berechnet, daraus, wer auf dieser Website wem folgt, wessen Beiträge gefallen und wer wen zitiert. Es gibt kein Modell, und nirgendwo sonst wird etwas über dich gelernt.',
-      'Jeder Grund gibt einem Profil Punkte, bis zu einer Grenze. Am meisten zählen Leute, denen du folgst, wenn sie dem Profil folgen oder es zitieren. Danach: wer dir folgt, wer dich eingeladen hat oder wen du eingeladen hast, wessen Beiträge dir gefallen haben, oder wer Hashtags verwendet, die du verwendest oder denen du folgst. Zitiert werden, von der Website hervorgehoben werden oder in letzter Zeit viele neue Follower bekommen zählt ein wenig.',
+      'Vorschläge werden hier berechnet, daraus, wer auf diesem Server wem folgt, wessen Beiträge gefallen und wer wen zitiert. Es gibt kein Modell, und nirgendwo sonst wird etwas über dich gelernt.',
+      'Jeder Grund gibt einem Profil Punkte, bis zu einer Grenze. Am meisten zählen Leute, denen du folgst, wenn sie dem Profil folgen oder es zitieren. Danach: wer dir folgt, wer dich eingeladen hat oder wen du eingeladen hast, wessen Beiträge dir gefallen haben, oder wer Hashtags verwendet, die du verwendest oder denen du folgst. Zitiert werden, von diesem Server hervorgehoben werden oder in letzter Zeit viele neue Follower bekommen zählt ein wenig.',
       'Auf öffentlichen Fotos oder Videos mit dir oder mit Leuten zu sein, denen du folgst, zählt auch: nur Markierungen, denen zugestimmt wurde, und ein Vorschlag sagt nie, wer oder welches Foto.',
       'Profile, die in letzter Zeit aktiv waren, kommen zuerst. Eine Person, die länger still war als deine Auswahl unter „Personen, die zuletzt hier waren“, wird gar nicht vorgeschlagen.',
       'Mit den Reglern legst du fest, wie viele Punkte jeder Grund für dich wert ist, und „Aus“ lässt ihn weg. Sie ändern nur, was dir vorgeschlagen wird.',
@@ -83,7 +83,7 @@ export default {
     hostedByLeader: 'Eine Gruppe oder ein Kanal, dem du folgst, veranstaltet es',
     youEngaged: 'Dir haben ihre Beiträge gefallen',
     sharedInterest: 'Sie schreiben über das, worüber du schreibst',
-    featured: 'Hervorgehoben auf dieser Website',
+    featured: 'Hervorgehoben auf diesem Server',
     popular: 'Viele sind ihnen in letzter Zeit gefolgt',
     citedByLeaders: 'Leute, denen du folgst, zitieren sie oder ihre Beiträge',
     cited: 'Andere zitieren sie oder ihre Beiträge',

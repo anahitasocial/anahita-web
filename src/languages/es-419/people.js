@@ -5,9 +5,9 @@ export default {
   browse: {
     title: 'Personas',
     local: 'Personas locales en {{ site }}.',
-    localUnnamed: 'Personas locales en esta instancia.',
+    localUnnamed: 'Personas locales en este servidor.',
     elsewhere: {
-      both: 'Para encontrar a alguien en el fediverso o en Bluesky, busca su identificador.',
+      both: 'Para encontrar a alguien en otro servidor, busca su identificador.',
       activitypub: 'Para encontrar a alguien en el fediverso, busca su identificador.',
       atproto: 'Para encontrar a alguien en Bluesky, busca su identificador.',
     },

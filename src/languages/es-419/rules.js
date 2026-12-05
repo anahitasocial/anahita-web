@@ -9,7 +9,7 @@ export default {
     add: 'Agregar una regla',
     full: 'Como máximo {{max}} reglas',
     suggestions: 'Sugerencias',
-    siteRules: 'Las reglas del sitio también se aplican aquí.',
+    siteRules: 'Las reglas de este servidor también se aplican aquí.',
     siteRulesLink: 'Leerlas',
   },
   // Before joining a group or an event with rules.
@@ -37,7 +37,7 @@ export default {
   },
   // A group's or an event's reports against its rules (part 6b).
   reports: {
-    intro: 'Los reportes contra tus reglas, los más recientes primero. Nunca se muestra quién los hizo. Actúa sobre una publicación en su propia página: eliminarla cierra su reporte. Los administradores del sitio también ven cada reporte.',
+    intro: 'Los reportes contra tus reglas, los más recientes primero. Nunca se muestra quién los hizo. Actúa sobre una publicación en su propia página: eliminarla cierra su reporte. Los administradores de este servidor también ven cada reporte.',
     none: 'No se ha reportado nada contra tus reglas.',
     loadError: 'No se pudieron cargar los reportes. Inténtalo de nuevo.',
     broke: 'Rompe “{{rule}}”',

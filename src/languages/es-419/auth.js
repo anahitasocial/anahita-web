@@ -10,7 +10,7 @@ export default {
     cTitle: 'Registrarse',
     mTitle: 'Registrarse',
     invitation: '¿Primera vez aquí? Crea un perfil, o inicia sesión si ya tienes una cuenta.',
-    closed: 'Este sitio no está abierto al registro. Necesitas una invitación para unirte.',
+    closed: 'Este servidor no está abierto al registro. Necesitas una invitación para unirte.',
     displayName: 'Nombre visible',
     displayNameHelp: 'Así es como otras personas ven tu nombre.',
     username: 'Nombre de usuario',

@@ -54,14 +54,14 @@ export default {
     sharedInterest: 'Publica sobre {{ tags }}',
     sharedInterestPlain: 'Publica sobre os mesmos assuntos que você',
     youEngaged: 'Você curtiu as publicações deste perfil',
-    featured: 'Em destaque neste site',
+    featured: 'Em destaque neste servidor',
     popular: 'Muitas pessoas começaram a seguir recentemente',
   },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [
-      'As sugestões são calculadas aqui, a partir de quem segue, curte e cita quem neste site. Não há modelo, e nada é aprendido sobre você em nenhum outro lugar.',
-      'Cada motivo soma pontos a um perfil, até um limite. As pessoas que você segue e que seguem ou citam o perfil contam mais. Depois, alguém que segue você, que convidou você ou que você convidou, cujas publicações você curtiu, ou que publica com hashtags que você usa ou segue. Ser citado, estar em destaque no site ou ter muitos seguidores novos conta um pouco.',
+      'As sugestões são calculadas aqui, a partir de quem segue, curte e cita quem neste servidor. Não há modelo, e nada é aprendido sobre você em nenhum outro lugar.',
+      'Cada motivo soma pontos a um perfil, até um limite. As pessoas que você segue e que seguem ou citam o perfil contam mais. Depois, alguém que segue você, que convidou você ou que você convidou, cujas publicações você curtiu, ou que publica com hashtags que você usa ou segue. Ser citado, estar em destaque neste servidor ou ter muitos seguidores novos conta um pouco.',
       'Aparecer em fotos ou vídeos públicos com você, ou com pessoas que você segue, também conta: só marcações aceitas, e uma sugestão nunca diz quem nem qual foto.',
       'Perfis com atividade recente vêm primeiro. Uma pessoa sem atividade há mais tempo do que você escolheu em “Pessoas que passaram por aqui” não é sugerida.',
       'Os controles deslizantes mudam quantos pontos cada motivo vale para você, e Desligado o deixa de fora. Eles só mudam o que é sugerido a você.',
@@ -83,7 +83,7 @@ export default {
     hostedByLeader: 'Um grupo ou canal que você segue organiza o evento',
     youEngaged: 'Você curtiu as publicações do perfil',
     sharedInterest: 'O perfil publica sobre o que você publica',
-    featured: 'Em destaque neste site',
+    featured: 'Em destaque neste servidor',
     popular: 'Muitas pessoas começaram a seguir o perfil recentemente',
     citedByLeaders: 'Pessoas que você segue citam o perfil ou as publicações dele',
     cited: 'Outras pessoas citam o perfil ou as publicações dele',

@@ -44,7 +44,7 @@ export default {
   },
   // The access dialog's reasons a level cannot be chosen (roadmap row 155).
   dialog: {
-    notOnSite: 'This site keeps what is new to people who are signed in',
+    notOnSite: 'This server keeps what is new to people who are signed in',
     notNarrower: 'No narrower than this profile',
   },
   // Whether search engines may index a profile and its posts (anahita-services

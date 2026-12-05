@@ -115,8 +115,8 @@ export default {
         confirm: 'Tirar',
       },
       unavailable: {
-        site_private: 'Este site reserva o que tem para os membros, então nenhum canal dele está no fediverso.',
-        site_unreachable: 'Este site não tem um endereço que outros servidores consigam alcançar, então nenhum canal dele está no fediverso.',
+        site_private: 'Este servidor reserva o que tem para os membros, então nenhum canal dele está no fediverso.',
+        site_unreachable: 'Este servidor não tem um endereço que outros servidores consigam alcançar, então nenhum canal dele está no fediverso.',
         profile_not_public: 'Enquanto o canal não for público, ou estiver desativado ou excluído, ele não pode estar no fediverso.',
       },
     },

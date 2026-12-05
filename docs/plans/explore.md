@@ -35,13 +35,13 @@ The user's, on 2026-11-29:
    mobile. "Explore" in the left menu, and in ≡ on a mobile; the landing
    page's buttons lead to its tabs.
 2. **A tab only when it has something in it:** no empty page is shown to
-   somebody deciding whether to join. On a new site Explore may be People
-   alone, and fills as the site does.
+   somebody deciding whether to join. On a new server Explore may be People
+   alone, and fills as the server does.
 3. **Only profiles that chose to be discovered,** here and elsewhere; and
    the People page gets the same two tabs, Local and Remote (the user's
    words, over Here and Elsewhere).
 4. **Within the product's principles:** posts newest first, never ranked;
-   no site-wide "trending posts", as Mastodon has (a site that wants a
+   no server-wide "trending posts", as Mastodon has (a server that wants a
    ranked list shares a custom feed, found on the Feeds page);
    nothing from what anybody read, only from what is public; and what a
    visitor may see is `SITE_READ_ACCESS`'s.
@@ -153,7 +153,7 @@ everybody who chose to be discovered.
    about.
 
 Left out by the user on 2026-11-30: a public feed chosen by the operator
-in site settings in place of the built-in one, a grid of photos, tabs for
+in Server settings in place of the built-in one, a grid of photos, tabs for
 kinds of post, a Feeds tab, link-preview cards for each tab, pictures on
 trending hashtags and locations, and a Links tab.
 

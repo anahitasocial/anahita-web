@@ -12,5 +12,5 @@ export default {
   open: 'Öffnen',
   close: 'Schließen',
   notPublic: 'Das ist nicht öffentlich. Nur wer es schon sehen kann, kann den Link öffnen.',
-  membersOnly: 'Diese Website ist für Mitglieder. Nur wer angemeldet ist, kann den Link öffnen.',
+  membersOnly: 'Dieser Server ist für Mitglieder. Nur wer angemeldet ist, kann den Link öffnen.',
 };

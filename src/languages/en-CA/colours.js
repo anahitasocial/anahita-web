@@ -5,6 +5,6 @@ export default {
   title: 'Customize',
   open: 'Customize',
   reset: 'Reset',
-  site: 'This site’s colours',
+  site: 'This server’s colours',
   corners: 'Corners',
 };

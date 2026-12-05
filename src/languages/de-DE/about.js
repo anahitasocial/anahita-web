@@ -2,8 +2,8 @@
 export default {
   cTitle: 'Über',
   mTitle: 'Über',
-  cDescription: 'Was auf dieser Website läuft.',
-  unavailable: 'Diese Website hat ihr NodeInfo-Dokument nicht geliefert.',
+  cDescription: 'Was auf diesem Server läuft.',
+  unavailable: 'Dieser Server hat sein NodeInfo-Dokument nicht geliefert.',
   readOnly: 'Vom Server gemeldet. Ändern lässt sich das in der Serverkonfiguration.',
   promises: {
     title: 'Unsere Versprechen an dich',

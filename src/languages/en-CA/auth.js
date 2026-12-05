@@ -10,7 +10,7 @@ export default {
     cTitle: 'Sign up',
     mTitle: 'Sign up',
     invitation: 'New here? Create an account, or sign in if you already have one.',
-    closed: 'This site is not open for registration. You need an invitation to join.',
+    closed: 'This server is not open for registration. You need an invitation to join.',
     displayName: 'Display name',
     displayNameHelp: 'This is how your name appears to other people.',
     username: 'Username',

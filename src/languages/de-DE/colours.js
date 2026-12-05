@@ -5,6 +5,6 @@ export default {
   title: 'Anpassen',
   open: 'Anpassen',
   reset: 'Zurücksetzen',
-  site: 'Die Farben dieser Website',
+  site: 'Die Farben dieses Servers',
   corners: 'Ecken',
 };

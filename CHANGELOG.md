@@ -1,11 +1,25 @@
 # Changelog
 
 What changes in Anahita Web that people using it, or somebody running it,
-would notice. The newest first. **Embryo** is `main`, which is what a site
+would notice. The newest first. **Embryo** is `main`, which is what a server
 building from `main` runs; a Birth release, with its own version, takes
 the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
+
+## Embryo
+
+### Changed
+
+1. **"Server", not "site" or "instance":** what people read calls one
+   Anahita this server, and the others, on the fediverse and on Bluesky,
+   other servers or federated servers, in all five languages: Server
+   settings, Refuse on this server, Posted: On this server or On other
+   servers, Profiles refused here. "Site" stays for websites, as a
+   channel's, and where the browser is meant.
+2. **Server settings › Federated has clearer tabs:** Refused servers,
+   Refused profiles and Remote profiles, in place of Servers, Accounts and
+   Profiles; on a mobile they scroll rather than wrap.
 
 ## v1.3.12 Birth, 2026-12-01
 

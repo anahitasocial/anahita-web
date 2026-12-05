@@ -52,7 +52,7 @@ export default {
       'Entre os resultados que combinam igualmente bem, vêm primeiro os que as pessoas acharam úteis: cada curtida, salvamento, resposta, seguidor e citação conta. Muitos deles ajudam, mas uma única publicação muito popular não enterra todo o resto.',
       'Nada é empurrado para baixo só por ser antigo. O interesse recente conta um pouco mais, e vai sumindo ao longo de cerca de um ano por padrão, então um guia salvo este mês fica tão alto quanto as notícias desta semana. As citações não perdem força.',
       'Quem e o que você segue, e o que é publicado neles, ganham um impulso.',
-      'Seus controles multiplicam os pesos do próprio site para você: Desligado ignora um sinal, Muito mais o dobra. Eles mudam só o que você vê.',
+      'Seus controles multiplicam os pesos deste servidor para você: Desligado ignora um sinal, Muito mais o dobra. Eles mudam só o que você vê.',
     ],
     open: 'Ajustar',
     openHelp: 'Quanto cada sinal de que algo foi útil conta para você',

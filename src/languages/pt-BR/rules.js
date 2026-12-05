@@ -9,7 +9,7 @@ export default {
     add: 'Adicionar uma regra',
     full: 'No máximo {{max}} regras',
     suggestions: 'Sugestões',
-    siteRules: 'As regras do site também valem aqui.',
+    siteRules: 'As regras deste servidor também valem aqui.',
     siteRulesLink: 'Ler',
   },
   // Before joining a group or an event with rules.
@@ -37,7 +37,7 @@ export default {
   },
   // A group's or an event's reports against its rules (part 6b).
   reports: {
-    intro: 'As denúncias contra suas regras, as mais recentes primeiro. Quem as fez nunca é mostrado. Aja sobre uma publicação na própria página dela: excluí-la encerra a denúncia. Os administradores do site também veem cada denúncia.',
+    intro: 'As denúncias contra suas regras, as mais recentes primeiro. Quem as fez nunca é mostrado. Aja sobre uma publicação na própria página dela: excluí-la encerra a denúncia. Os administradores deste servidor também veem cada denúncia.',
     none: 'Nada foi denunciado contra suas regras.',
     loadError: 'Não foi possível carregar as denúncias. Tente de novo.',
     broke: 'Quebra “{{rule}}”',

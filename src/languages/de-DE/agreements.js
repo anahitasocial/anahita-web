@@ -8,7 +8,7 @@ export default {
     title: 'Unsere Regeln',
     intro: 'Hake jede einzeln ab, um ihr zuzustimmen.',
     read: 'Das sind die Regeln, denen hier alle zustimmen.',
-    none: 'Diese Seite hat noch keine eigenen Regeln.',
+    none: 'Dieser Server hat noch keine eigenen Regeln.',
   },
   actions: {
     acceptTos: 'Ich stimme den Nutzungsbedingungen zu',

@@ -144,7 +144,7 @@ export default {
       openToHostFollowers: 'Toutes les personnes qui suivent {{ name }} peuvent le voir et répondre',
       address: {
         title: 'Où a-t-il lieu ?',
-        help: 'Montrée uniquement aux personnes qui participent. Elle n’est pas ajoutée aux lieux du site.',
+        help: 'Montrée uniquement aux personnes qui participent. Elle n’est pas ajoutée aux lieux de ce serveur.',
         street: 'Adresse',
         city: 'Ville',
         stateProvince: 'Province ou état',

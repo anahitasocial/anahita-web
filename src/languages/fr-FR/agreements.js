@@ -8,7 +8,7 @@ export default {
     title: 'Nos règles',
     intro: "Cochez chacune pour l'accepter.",
     read: 'Voici les règles que tout le monde accepte ici.',
-    none: "Ce site n'a pas encore de règles.",
+    none: "Ce serveur n'a pas encore de règles.",
   },
   actions: {
     acceptTos: "J'accepte les conditions d'utilisation",

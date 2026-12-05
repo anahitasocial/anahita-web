@@ -54,14 +54,14 @@ export default {
     sharedInterest: 'Posts about {{ tags }}',
     sharedInterestPlain: 'Posts about things you post about',
     youEngaged: 'You liked their posts',
-    featured: 'Featured on this site',
+    featured: 'Featured on this server',
     popular: 'Many people followed them lately',
   },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [
-      'Suggestions are worked out here, from who follows, likes and cites whom on this site. There is no model, and nothing is learned about you anywhere else.',
-      'Each reason adds points to a profile, up to a limit. People you follow who follow or cite them count most. Then somebody who follows you, who invited you or whom you invited, whose posts you liked, or who posts with hashtags you use or follow. Being cited, featured by the site or followed by many lately count a little.',
+      'Suggestions are worked out here, from who follows, likes and cites whom on this server. There is no model, and nothing is learned about you anywhere else.',
+      'Each reason adds points to a profile, up to a limit. People you follow who follow or cite them count most. Then somebody who follows you, who invited you or whom you invited, whose posts you liked, or who posts with hashtags you use or follow. Being cited, featured by this server or followed by many lately count a little.',
       'Being in public photos or videos with you, or with people you follow, counts too: only tags people agreed to, and a suggestion never says who or which photo.',
       'Profiles active lately come first. A person quiet for longer than your choice under "People who were last here" is not suggested at all.',
       'The sliders change how many points each reason is worth for you, and Off leaves it out. They change only what you are suggested.',
@@ -83,7 +83,7 @@ export default {
     hostedByLeader: 'A group or channel you follow is hosting it',
     youEngaged: 'You liked their posts',
     sharedInterest: 'They post about what you post about',
-    featured: 'Featured on this site',
+    featured: 'Featured on this server',
     popular: 'Many people followed them lately',
     citedByLeaders: 'People you follow cite them or their posts',
     cited: 'Others cite them or their posts',

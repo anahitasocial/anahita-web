@@ -10,5 +10,5 @@ export default {
   website: {
     title: "Site d'assistance",
   },
-  unconfigured: 'Aucun contact d’assistance n’a encore été configuré pour ce site.',
+  unconfigured: 'Aucun contact d’assistance n’a encore été configuré pour ce serveur.',
 };

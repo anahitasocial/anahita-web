@@ -152,7 +152,7 @@ export default {
       openToHostFollowers: 'Alle, die {{ name }} folgen, können sie sehen und antworten',
       address: {
         title: 'Wo findet sie statt?',
-        help: 'Nur für Personen sichtbar, die teilnehmen. Sie wird nicht zu den Orten der Website hinzugefügt.',
+        help: 'Nur für Personen sichtbar, die teilnehmen. Sie wird nicht zu den Orten dieses Servers hinzugefügt.',
         street: 'Adresse',
         city: 'Stadt',
         stateProvince: 'Bundesland oder Provinz',

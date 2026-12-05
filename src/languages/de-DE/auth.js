@@ -10,7 +10,7 @@ export default {
     cTitle: 'Bitte registriere dich',
     mTitle: 'Registrieren',
     invitation: 'Neu hier? Erstelle ein Konto, oder melde dich an, wenn du schon eins hast.',
-    closed: 'Auf dieser Website kann man sich nicht frei registrieren. Du brauchst eine Einladung.',
+    closed: 'Auf diesem Server kann man sich nicht frei registrieren. Du brauchst eine Einladung.',
     displayName: 'Anzeigename',
     displayNameHelp: 'So erscheint dein Name für andere.',
     username: 'Benutzername',

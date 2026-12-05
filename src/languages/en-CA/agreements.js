@@ -8,7 +8,7 @@ export default {
     title: 'Our rules',
     intro: 'Tick each one to agree to it.',
     read: 'Here are the rules everybody here agrees to.',
-    none: 'This site has no rules of its own yet.',
+    none: 'This server has no rules of its own yet.',
   },
   actions: {
     acceptTos: 'I agree to the Terms of Service',

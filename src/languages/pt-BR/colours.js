@@ -5,6 +5,6 @@ export default {
   title: 'Personalizar',
   open: 'Personalizar',
   reset: 'Redefinir',
-  site: 'As cores do site',
+  site: 'As cores deste servidor',
   corners: 'Cantos',
 };

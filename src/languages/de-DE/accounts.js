@@ -115,7 +115,7 @@ export default {
     permanent: 'Das entfernt das Konto jetzt endgültig. Es gibt keine Frist, es sich anders zu überlegen, und keinen Weg, es zurückzuholen.',
     personDescription: 'Alles, was {{ name }} veröffentlicht oder geantwortet hat, verschwindet, wo auch immer es steht, zusammen mit den Antworten anderer unter den Beiträgen, den „Gefällt mir“-Angaben und Follows, den hochgeladenen Dateien und den Anmeldedaten. Der Benutzername bleibt reserviert.',
     groupDescription: 'Alles, was in {{ name }} veröffentlicht wurde, verschwindet, egal von wem, zusammen mit den Antworten unter diesen Beiträgen und den hochgeladenen Dateien. Die Adresse der Gruppe bleibt reserviert.',
-    notModeration: 'Das ist zum Aufräumen von Profilen gedacht, die niemand nutzt. Um jemanden von der Website auszuschließen, deaktiviere stattdessen das Profil.',
+    notModeration: 'Das ist zum Aufräumen von Profilen gedacht, die niemand nutzt. Um jemanden von diesem Server auszuschließen, deaktiviere stattdessen das Profil.',
     confirmLabel: 'Gib {{ alias }} ein, um zu bestätigen',
     action: 'Endgültig löschen',
     done: '{{ name }} wurde endgültig gelöscht.',

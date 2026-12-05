@@ -27,7 +27,7 @@ export default {
       // On an installation that takes part in other networks: which.
       networks: {
         both: {
-          title: 'En el fediverso y Bluesky',
+          title: 'En servidores federados',
           body: 'Sigue a personas de Mastodon, Bluesky y otros servidores federados, y deja que te sigan y te respondan, sin salir de este servidor. Habla ambos protocolos: ActivityPub, el del fediverso, y AT Protocol, el de Bluesky.',
         },
         activitypub: {
@@ -54,7 +54,7 @@ export default {
   // Shown in place of every page to somebody who is not signed in, on an
   // installation that is members-only (SITE_READ_ACCESS=registered).
   membersOnly: {
-    cTitle: 'Este sitio es para sus miembros',
+    cTitle: 'Este servidor es para sus miembros',
     cDescription: 'Inicia sesión para leerlo. Aquí no se muestra nada a quienes no han iniciado sesión.',
     signIn: 'Iniciar sesión',
   },

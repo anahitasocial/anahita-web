@@ -53,7 +53,7 @@ export default {
       'Among results that match equally well, the ones people found useful come first: each like, save, reply, follower and citation counts. Many of them help, but one very popular post does not bury everything else.',
       'Nothing is pushed down for being old. Recent interest counts a little more, fading over about a year by default, so a guide saved this month stands as high as this week\'s news. Citations do not fade.',
       'Who and what you follow, and what is posted on them, get a boost.',
-      'Your sliders multiply the site\'s own weights for you: Off ignores a sign, Much more doubles it. They change only what you see.',
+      'Your sliders multiply this server\'s own weights for you: Off ignores a sign, Much more doubles it. They change only what you see.',
     ],
     open: 'Adjust',
     openHelp: 'How much each sign that something was found useful counts for you',

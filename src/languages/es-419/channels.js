@@ -115,8 +115,8 @@ export default {
         confirm: 'Sacarlo',
       },
       unavailable: {
-        site_private: 'Este sitio reserva su contenido a sus miembros, así que ningún canal de aquí está en el fediverso.',
-        site_unreachable: 'Este sitio no tiene una dirección a la que otros servidores puedan llegar, así que ningún canal de aquí está en el fediverso.',
+        site_private: 'Este servidor reserva su contenido a sus miembros, así que ningún canal de aquí está en el fediverso.',
+        site_unreachable: 'Este servidor no tiene una dirección a la que otros servidores puedan llegar, así que ningún canal de aquí está en el fediverso.',
         profile_not_public: 'Mientras el canal no sea público, o esté desactivado o eliminado, no puede estar en el fediverso.',
       },
     },

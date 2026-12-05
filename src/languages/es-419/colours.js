@@ -5,6 +5,6 @@ export default {
   title: 'Personalizar',
   open: 'Personalizar',
   reset: 'Restablecer',
-  site: 'Los colores del sitio',
+  site: 'Los colores de este servidor',
   corners: 'Esquinas',
 };

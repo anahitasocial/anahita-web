@@ -2,8 +2,8 @@
 export default {
   cTitle: 'Acerca de',
   mTitle: 'Acerca de',
-  cDescription: 'Lo que ejecuta este sitio.',
-  unavailable: 'Este sitio no devolvió su documento NodeInfo.',
+  cDescription: 'Lo que ejecuta este servidor.',
+  unavailable: 'Este servidor no devolvió su documento NodeInfo.',
   readOnly: 'Informado por el servidor. Cámbialo en la configuración del servidor.',
   promises: {
     title: 'Nuestras promesas para ti',

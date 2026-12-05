@@ -14,7 +14,7 @@ Building the app and hosting it.
 
 ## Which version
 
-The newest Birth release that works with the anahita-services a site runs:
+The newest Birth release that works with the anahita-services a server runs:
 each release says which, at the top of its changelog section and its notes
 on GitHub ("Works with Anahita Services v1.3.4 or later"). The web app has
 its own versions; the services lead, and it follows (the user, 2026-11-09).
@@ -53,7 +53,7 @@ the app's address in two places, or signing in fails:
 | Where | What |
 | --- | --- |
 | The gateway's `WEB_ORIGIN` setting | The app's origin, such as `https://www.example.com`. The gateway allows that one origin to call the API with the session cookie. See anahita-services' `docs/deploying.md` |
-| The `anahita-web` OAuth client | Register `https://www.example.com/oauth/callback` as a redirect URI. A site administrator can do this in the app under **Settings › OAuth clients**; on a new installation it can go in anahita-services' `auth-defaults/oauth_seed_clients.json` before the first run |
+| The `anahita-web` OAuth client | Register `https://www.example.com/oauth/callback` as a redirect URI. An administrator can do this in the app under **Settings › OAuth clients**; on a new installation it can go in anahita-services' `auth-defaults/oauth_seed_clients.json` before the first run |
 
 Serve both over HTTPS. The session is a cookie set by the API's domain and sent
 with the app's requests, and browsers only send such a cookie across sites
@@ -89,7 +89,7 @@ anahita-services' `docs/web-shell.md`.
 
 Any static host works: a CDN in front of object storage, nginx, Netlify, AWS
 Amplify and so on. The app works the same; every shared link shows the
-site's own title and picture, whatever page it is to.
+server's own title and picture, whatever page it is to.
 
 **Every path has to serve `index.html`.** The app uses browser history, so a
 link such as `/people/alice` is a real URL. The host must answer any path that

@@ -8,7 +8,7 @@ export default {
     title: 'Nuestras reglas',
     intro: 'Marca cada una para aceptarla.',
     read: 'Estas son las reglas que todas las personas aquí aceptan.',
-    none: 'Este sitio todavía no tiene reglas propias.',
+    none: 'Este servidor todavía no tiene reglas propias.',
   },
   actions: {
     acceptTos: 'Acepto los Términos del servicio',

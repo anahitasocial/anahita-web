@@ -78,7 +78,7 @@ export default {
   },
   permissions: {
     title: 'Permissions',
-    cDescription: 'Who can post, reply and like here. Until these are saved, the site defaults apply.',
+    cDescription: 'Who can post, reply and like here. Until these are saved, this server’s defaults apply.',
     empty: 'Nothing here has permissions to set.',
     restoreDefaults: 'Restore defaults',
     // Per actor type, because "Admins" of a person is that person.

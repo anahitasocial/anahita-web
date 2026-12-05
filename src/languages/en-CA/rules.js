@@ -10,7 +10,7 @@ export default {
     add: 'Add a rule',
     full: '{{max}} rules at most',
     suggestions: 'Suggestions',
-    siteRules: "The site's rules apply here too.",
+    siteRules: "This server's rules apply here too.",
     siteRulesLink: 'Read them',
   },
   // Before joining a group or an event with rules.
@@ -38,7 +38,7 @@ export default {
   },
   // A group's or an event's reports against its rules (part 6b).
   reports: {
-    intro: "Reports against your rules, newest first. Who made them is never shown. Act on a post on its own page: deleting it closes its report. The site's administrators see every report too.",
+    intro: "Reports against your rules, newest first. Who made them is never shown. Act on a post on its own page: deleting it closes its report. This server's administrators see every report too.",
     none: 'Nothing has been reported against your rules.',
     loadError: 'Could not load the reports. Please try again.',
     broke: 'Breaks “{{rule}}”',

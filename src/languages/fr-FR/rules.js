@@ -9,7 +9,7 @@ export default {
     add: 'Ajouter une règle',
     full: '{{max}} règles au maximum',
     suggestions: 'Suggestions',
-    siteRules: "Les règles du site s'appliquent aussi ici.",
+    siteRules: "Les règles de ce serveur s'appliquent aussi ici.",
     siteRulesLink: 'Les lire',
   },
   // Before joining a group or an event with rules.
@@ -37,7 +37,7 @@ export default {
   },
   // A group's or an event's reports against its rules (part 6b).
   reports: {
-    intro: "Les signalements contre vos règles, les plus récents d'abord. Leurs auteurs ne sont jamais affichés. Agissez sur une publication depuis sa propre page : la supprimer clôt son signalement. Les administrateurs du site voient aussi chaque signalement.",
+    intro: "Les signalements contre vos règles, les plus récents d'abord. Leurs auteurs ne sont jamais affichés. Agissez sur une publication depuis sa propre page : la supprimer clôt son signalement. Les administrateurs de ce serveur voient aussi chaque signalement.",
     none: "Rien n'a été signalé contre vos règles.",
     loadError: 'Impossible de charger les signalements. Veuillez réessayer.',
     broke: 'Enfreint « {{rule}} »',

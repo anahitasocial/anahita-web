@@ -91,7 +91,7 @@ Four components guard routes (`src/routes/`):
 3. **`AgreementsGate`** wraps the whole route table. It sends a signed-in person
    to `/agreements` when the Terms of Service or Privacy Policy has a newer
    version than the one they accepted; after that, to `/rules` when the
-   site's rules have (roadmap row 102). The rules are the server's, read once
+   server's rules have (roadmap row 102). The rules are the server's, read once
    from `GET /site` (`containers/site/useSite.js`, `useRules`, with its own
    client: no credentials, and language names left as they are). On their
    page (`containers/rules`) each is ticked in turn: the next zooms forward
@@ -99,17 +99,17 @@ Four components guard routes (`src/routes/`):
    anybody not behind on them it is a numbered list to read. With
    `metadata.siteRules` false, nobody is sent: whoever installs Anahita makes
    its creator's pledge on auth-service's set-password page instead. `OnboardingGate` waits for both. The About page shows the
-   site's promises first, from the same `GET /site`, with the way to
+   server's promises first, from the same `GET /site`, with the way to
    `/rules` (`containers/about/Promises.jsx`). An administrator removes a
    person or a group as spam, at once, from its menu or from a report's case
    (`containers/moderation/useRemoveAsSpam.jsx`, asked once more), and
-   refuses an account from another network for the whole site, from the
+   refuses a profile from another server for the whole server, from the
    same places (`containers/moderation/useRefuseAccount.jsx`, with a reason;
    roadmap row 116): removing as spam is for profiles made here, and is not
    offered on one from elsewhere. A group's
    and an event's rules are written in a Rules tab of its settings
-   (`actors/Settings/Rules.jsx`: at most ten, in order, picked from the site's
-   suggestions or written; the site's own open in a dialog from there,
+   (`actors/Settings/Rules.jsx`: at most ten, in order, picked from the server's
+   suggestions or written; the server's own open in a dialog from there,
    `rules/SiteRulesDialog.jsx`) and listed in its About card
    (`actors/Read/useRules.js`). Every list of rules, here, on `/rules`, in
    the checklists and on the server's sign-up pages, is numbered when it has
@@ -124,9 +124,9 @@ Four components guard routes (`src/routes/`):
 4. **`OnboardingGate`**, inside it, sends a signed-in person with an
    incomplete profile to `/onboarding`, once, and waits while the agreements
    are outstanding so the two never send somebody back and forth.
-5. **`MembersOnlyGate`**, on a members-only site, shows somebody who is not
+5. **`MembersOnlyGate`**, on a members-only server, shows somebody who is not
    signed in a way in instead of the page they asked for. See
-   [A members-only site](#a-members-only-site).
+   [A members-only server](#a-members-only-server).
 
 All four are gates on the interface. What may be read is decided by the
 server.
@@ -195,7 +195,7 @@ read.
 ### Explore
 
 `/explore`, `/explore/:tab`, and `/explore/people/local` and `/explore/people/remote` (`containers/explore`, roadmap row 185,
-[the plan](plans/explore.md)): what there is on the site, for somebody
+[the plan](plans/explore.md)): what there is on the server, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
 in the left menu, first of what there is to find, then Recommendations,
 People and the rest. Its tabs, Posts, People, Groups, Events, Channels,
@@ -273,7 +273,7 @@ namespace, whether the server may have it off, its placeholders, and what
 its page and editor do (a title, a card for a link, a cover, pictures among
 its words). The composers, the compose button and a post's page read it
 rather than naming kinds themselves, so that a new kind is one row, and a
-site that offers only some kinds (`utils/offers.js`, the server's to say)
+server that offers only some kinds (`utils/offers.js`, the server's to say)
 changes nothing in them.
 
 ## Routes
@@ -306,7 +306,7 @@ history. The main paths:
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
 | `/invites` | Invitations, for a member who may invite. An administrator is sent to `/admin/invites`. The People page's + leads here with the form already open (`{ invite: true }` in the router's state, kept through the redirect); the list's own + is in its header |
-| `/settings` | Site settings, for super administrators, and for administrators the Federated tab's refused accounts alone (`permissions/settings.js`). A page and a menu entry of its own: OAuth clients, signing keys, Privacy, which shows what the installation lets visitors read and can make everything public members-only, and Federated, what the site refuses, in two tabs: Servers and Accounts |
+| `/settings` | Server settings, for super administrators, and for administrators the Federated tab's refused profiles alone (`permissions/settings.js`). A page and a menu entry of its own: OAuth clients, signing keys, Privacy, which shows what the installation lets visitors read and can make everything public members-only, and Federated, what the server refuses and who from other servers is kept, in three tabs: Refused servers, Refused profiles and Remote profiles |
 | `/signup-requests` | Where the signup queue used to be. Redirects to `/admin/signup-requests` |
 | `/legal/tos`, `/legal/privacy`, `/agreements` | The legal documents, and accepting new versions |
 | `/onboarding` | Where somebody signed in with an incomplete profile is sent, once (`routes/OnboardingGate.jsx`): a name and a few words; a picture, in a circle that shows the initials of that name until there is one; hashtags they are interested in, up to ten, which make one "My interests" feed on their home page; profiles the site features; then people and groups recommended for them, with the reason for each. Nothing is followed without a tick. A step with nothing to show is left out (`onboarding/featured.js#stepsFor`), every step can be skipped, and without the recommendation service there are no interests and no recommendations (`containers/onboarding`) |
@@ -339,7 +339,7 @@ the app imports: from `moment/locale/` they were given to a second copy, in
 the first script too, and dates were written in English whatever the
 language.
 
-### A members-only site
+### A members-only server
 
 Everything about who can see what, on the server and here, is in one place:
 [Privacy](https://github.com/anahitasocial/anahita-services/blob/main/docs/privacy.md)
@@ -354,7 +354,7 @@ a Sign in button and the home page, in place of whatever page they asked for
 and at the same address, so a link to a post leads to the post once they are
 in. Every page carries `robots: noindex`.
 
-The pages that stay open, the ways in and the pages about the site, are listed
+The pages that stay open, the ways in and the pages about the server, are listed
 in `routes/membersOnly.js`.
 
 The setting has a middle value, `preview`: visitors are sent only the start of
@@ -366,18 +366,18 @@ lowers their total to what it sent.
 
 **The app does not ask for what a visitor will be refused.** `utils/visitor.js`
 answers, from the session and NodeInfo, whether the viewer is a visitor and on
-which kind of site:
+which kind of server:
 
-- On a preview site the replies under a post and the lists of who follows
+- On a preview server the replies under a post and the lists of who follows
   whom are not requested. A sign-in prompt stands where they would be.
-- On a members-only site the search box and the People, Groups, Hashtags and
+- On a members-only server the search box and the People, Groups, Hashtags and
   Places menu entries are not shown.
 
 **A page that could be refused waits to be drawn** until the session has been
 read and NodeInfo has answered. Drawn sooner, it asks for its content at once,
 is refused, and shows the refusal before the gate has caught up. The wait is a
-moment, and an open site does not pay it: what the site said last time is kept
-in the browser (`site.readAccess` in `localStorage`), and a site that said
+moment, and an open server does not pay it: what the server said last time is kept
+in the browser (`site.readAccess` in `localStorage`), and a server that said
 `public` is drawn straight away.
 
 A request that is refused anyway, because some page did not expect it, is
@@ -404,7 +404,7 @@ on its way out, people, groups, events and channels together, soonest first,
 each with its days left and a Settings button to restore it or remove it for
 good. It asks `GET /accounts` for the deleted of each kind.
 
-Site settings are not a tab. They configure the installation, where this area
+Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
 menu entry.
 
@@ -471,10 +471,10 @@ The reasons it lists come from the server, for the kind of thing being
 reported and in the app's language, and are fetched once per kind.
 
 First among them is **Breaks a rule**, when there are rules to break:
-choosing it lists the site's rules (`GET /site`, unless `SITE_RULES` is
+choosing it lists the server's rules (`GET /site`, unless `SITE_RULES` is
 off) and those of the group or event the thing is in, or is. The rule's
 title and whose it is go with the report (`rule`, `rule_profile_id`, 0 for
-the site's). A case names the rule and whose it is, and "Breaks a rule" is
+the server's). A case names the rule and whose it is, and "Breaks a rule" is
 one of the reasons to filter by.
 
 A group's or an event's administrators find the reports against its rules
@@ -577,7 +577,7 @@ or a dark frame when it has none, with a play button and the site's name in
 its corner, which leads there; the words without the line. Pressing play,
 somebody signed in has it copied here (`POST /videos/elsewhere/:id`),
 "Getting the video…" while it comes, asked after every two seconds, and it
-then plays in place, from this site, with the post's picture as its poster;
+then plays in place, from this server, with the post's picture as its poster;
 signed out, or when it cannot be had here, play leads to its page there.
 One copied already plays at once.
 
@@ -823,7 +823,7 @@ next note under it and "Show the thread" with how many notes it has
     Hide, in a list, is one line, `HiddenLine`, "Hidden: Graphic media",
     that opens it (`MediumCard`, the feed's card, replies, quotes); on a
     post's own page and in the photo theatre, opened on purpose, Hide is as
-    Warn. **A site administrator** (phase 4) gives a warning as a moderator
+    Warn. **An administrator** (phase 4) gives a warning as a moderator
     on any post or reply they did not write
     (`permissions/medium.js`, `isWarningModerator`, `canSetWarning`): from
     its menu, and from a reported post's case, whose ⋮ menu has Content
@@ -937,7 +937,7 @@ ring round the + fills as it is sent and turns while it is prepared, and
 where there is no button a small line in its place says the same
 (`Composer/VideoOnItsWay.jsx`). One video at a time: while one is on its
 way the composer's Video and GIF buttons are off, and it says why; words
-and photos can still be posted. Leaving the site while it is sent is asked
+and photos can still be posted. Leaving the page while it is sent is asked
 about first. What the viewer posts is at the head of an open feed it
 belongs in at once (`reducers/lastPosted.js`, `feed/usePosted.js`): the
 home feed, and the profile it was posted to; the feed is not read again.
@@ -1012,7 +1012,7 @@ own, because a video is too big to be sent with the post (the services'
    is no Video composer and no Videos tab, and nothing here has to hide
    them. NodeInfo's `videoUploads`, `videoMaxBytes`, `videoMaxSeconds`,
    `animationMaxBytes` and `animationMaxSeconds` say what is allowed
-   (`utils/videos.js`). The same holds for every kind a site may leave
+   (`utils/videos.js`). The same holds for every kind a server may leave
    out in its `instance.json` (anahita-services' `docs/instance-features.md`):
    profile tabs and composers follow the features the server sends, and
    NodeInfo's `offers` (`utils/offers.js`) takes Groups, Events and
@@ -1022,12 +1022,12 @@ own, because a video is too big to be sent with the post (the services'
    once if it is not a video or is too large. `useVideoUpload.js` then
    begins the upload, cuts the file into parts and sends them to storage
    three at a time, each tried again when it fails, asking for addresses a
-   few at a time. The site has to stay open for that, and says so, with how
+   few at a time. The page has to stay open for that, and says so, with how
    far it has got and about how many minutes are left
    (`utils/videos.js#minutesLeft`). While it is sent the screen is kept on
    where the browser can (Screen Wake Lock), asked for again when the page
    is back in front, since a mobile that sleeps holds the page. When
-   everything is sent the server prepares the video, and the site can be
+   everything is sent the server prepares the video, and the page can be
    left: the app asks after it and says when it is posted, on whatever page
    is open, and puts the post at the head of an open feed it belongs in. A
    video posted from the + button goes on being sent from page to page (see
@@ -1072,7 +1072,7 @@ own, because a video is too big to be sent with the post (the services'
     Opus, WAV, FLAC, WebM sound), and it is sent through the same upload as
     a video (`useVideoUpload.js`, which keeps its `kind` so that what is said
     of it says audio); the server makes it one M4A file. A sound can be
-    recorded in the composer too, where the site allows it (NodeInfo's
+    recorded in the composer too, where the server allows it (NodeInfo's
     `audioRecording`, `AUDIO_RECORDING` in the services, off unless said;
     `audioUploads` says whether sound may be posted at all), with the
     microphone icon beside Audio
@@ -1289,7 +1289,7 @@ is simply no card.
 step as the viewer moves about. A site a link is pasted into never sees
 them: it runs no JavaScript. What it reads is written into `index.html` by
 the services' `web-shell`, when the app is hosted through it
-([Deploying](deploying.md#through-the-web-shell)). The site's name and
+([Deploying](deploying.md#through-the-web-shell)). The server's name and
 description in the build's `index.html` are what the shell uses for pages
 with nothing of their own to say.
 
@@ -1334,8 +1334,8 @@ says who can open it; and when the sheet will not open.
 2. **Where it is:** under a post, in the row with like, reply and repost, in
    a feed, in a list and on its page; a profile's menu; a shared custom
    feed.
-3. **Only what a visitor could open is sent beyond the site.** Something that
-   is not public, and anything on a members-only site, is offered to copy and
+3. **Only what a visitor could open is sent beyond the server.** Something that
+   is not public, and anything on a members-only server, is offered to copy and
    nothing else, with a note saying who can open the link.
 4. **Nothing is counted and nothing is sent to the server.** The links to
    other networks are plain addresses, and no script of theirs is loaded.
@@ -1391,7 +1391,7 @@ see it (`altText` on each of `medium.files`).
 
 ### Pictures that are no longer kept
 
-The server removes the pictures of a post from another network once the
+The server removes the pictures of a post from another server once the
 post has been left alone for a while, and copies them again when asked. A
 post whose pictures are gone has no `files` and carries
 `mediaRemoved: { count, alts, gone }`.
@@ -1513,7 +1513,7 @@ are about, what to leave out. The server's side is in the services'
    vertical tabs on Home and in the header on a profile, lays posts out one
    under another or in columns. The choice is kept in the browser, one for
    the feeds (`home.feedView`) and one for profiles (`profile.feedView`), so
-   that columns on Home leave profiles in one; each starts as the site
+   that columns on Home leave profiles in one; each starts as the server
    chose, `REACT_APP_FEED_VIEW`, one column unless it chose columns
    (`containers/feeds/useFeedView.js`). On a narrow screen there is one
    column, and no buttons.
@@ -1552,7 +1552,7 @@ are about, what to leave out. The server's side is in the services'
    room on a mobile. Pressing the name opens the feed in full in a dialog
    (`containers/feeds/DetailsDialog.jsx`): its description and every
    setting it has, one line each, with a button on to the feed.
-9. **Finding shared feeds:** the Feeds page, the site's search, and the
+9. **Finding shared feeds:** the Feeds page, the server's search, and the
    Feeds tab of Recommendations (see *Suggestions*). In search a feed that matches is a
    result like any other, among the profiles and posts under **All**, and by
    itself under a **Feeds** tab (`scope=feeds`). Search sends it as a node
@@ -1566,9 +1566,9 @@ are about, what to leave out. The server's side is in the services'
     the + in its header, and the pencil on a feed's card. Hashtags and keywords
     are typed as chips (`components/WordsField.jsx`); profiles and places are
     searched for and picked (`components/NodesField.jsx`). People on other
-    servers are found there too, through the site's search, if anybody here
+    servers are found there too, through the server's search, if anybody here
     has followed or looked them up; the lists of people and groups keep to
-    this site's own. "Posted on" (people, groups, events; people meaning
+    this server's own. "Posted on" (people, groups, events; people meaning
     people here and elsewhere) is not offered when profiles named by hand
     are the feed's only source, since it could only hide some of their
     posts, and is not sent then. Once two kinds of thing to match are
@@ -1697,7 +1697,7 @@ desktop, left aligned:
    profile then takes the place of Follow (roadmap row 124, part 2).
 5. **One line of counts,** "22 followers · 16 following"
    (`actors/Read/SocialgraphMeta.jsx`), each opening the dialog below on
-   that list. Following is counted only for this site's people: whom
+   that list. Following is counted only for this server's people: whom
    somebody on another server follows is not known here.
 
 What the profile says of itself is in its About card, not here.
@@ -1810,7 +1810,7 @@ viewer's. A group blocks somebody from the menu on what they wrote in it:
 menu and the post page's) and on a reply (`replies/Thread.jsx`, which reads
 the thread again afterwards). It is offered where the server says
 `authorized.blockFromOwner`: to the group's administrators, on what somebody
-else wrote, and on the post's own page to site administrators too. Pin is
+else wrote, and on the post's own page to administrators too. Pin is
 offered the same way. A person's own block does not reach the groups they
 run.
 
@@ -1885,7 +1885,7 @@ answer back. The number going opens who they are
 to whoever is going or looks after the event.
 
 **Where it is** is an address typed on the event's form and kept on the
-event, not a place on the site's map: places are public, and an event at
+event, not a place on the server's map: places are public, and an event at
 somebody's home should not put their home on it. The server sends the address
 only to whoever is going or looks after the event, and the About card on the
 event's page shows it (`actors/Read/About.jsx`), which is drawn for an event
@@ -1948,7 +1948,7 @@ tab in its router state, `{ tab: 'rules' }`).
 A group's page has **Invite** for whoever the group lets invite
 (`authorized.invite`). It opens `containers/actors/Invite`: the viewer's own
 followers with an account here who do not follow the group yet (not those
-from the fediverse or Bluesky, whom an invitation cannot reach), found by
+from other servers, whom an invitation cannot reach), found by
 name and ticked, up to 50
 at a time (`GET /socialgraph/:id/invites/candidates/`, roadmap row 183).
 Anybody who follows it already, or has asked to, is not in the list. Somebody
@@ -1998,7 +1998,7 @@ a change there shows here without anybody looking them up.
 about the installation and not about Anahita: its name and description as
 its operator set them (NodeInfo's `nodeName` and `nodeDescription`, the
 build's until that has answered), how many people and posts are on it,
-whether it is part of the fediverse and Bluesky, and the two ways in, Sign in
+whether it is federated, and the two ways in, Sign in
 and, where NodeInfo says profiles can be made, Join. It is one column, no
 wider than 960 pixels, on the page's own background: no box, cards or
 shadows. Under a hairline, what can be done here, three or four short items
@@ -2060,7 +2060,7 @@ draws nothing (`utils/federation.js#isAbsent`).
    Past the limit, "Split into a thread" breaks the words at paragraphs, then
    sentences, then spaces, never inside a link, into ten notes at most;
    "Undo" puts them back while the first note is as the split left it.
-3. **What other networks will show** of a public post on the viewer's own
+3. **What other servers will show** of a public post on the viewer's own
    profile is said in a line under it (roadmap row 100, `Composer/ShortWords.jsx`):
    with more than four photos, that Mastodon, Bluesky or both show the first
    four with a link to all of them (`PICTURES_SHOWN_MAX` in
@@ -2085,25 +2085,25 @@ draws nothing (`utils/federation.js#isAbsent`).
    and videos are not taken in from other servers, so those lists would be
    empty for ever and say the person has none; each comes back when it is
    taken in. Their replies and reposts are in what was posted, not in lists
-   of their own. Its box of locations is the site's administrators' to fill,
+   of their own. Its box of locations is the server's administrators' to fill,
    as it is for any profile here, to say where an organisation on another
    server is (`locations/Gadget`, `hideWhenEmpty`); nobody else sees it
    while it is empty.
-7. **What the site refuses** is in Site settings, under Federated
-   (`settings/Fediverse.jsx`), in two tabs. **Servers**
+7. **What the server refuses** is in Server settings, under Federated
+   (`settings/Fediverse.jsx`), in three tabs. **Refused servers**
    (`settings/FediverseServers.jsx`), for super administrators as every tab
    there is: the list with why, and a button to stop refusing one. The list is
    read fifty at a time as it is scrolled and searched on the server, by
    name or reason, since an installation that takes up somebody else's list
    has thousands; a server is refused from a dialog, which says that
-   refusing it does not remove what already came from it. **Accounts**
-   (`settings/FediverseAccounts.jsx`), for administrators too: the accounts
-   refused one by one, on the fediverse or Bluesky,
+   refusing it does not remove what already came from it. **Refused profiles**
+   (`settings/FediverseAccounts.jsx`), for administrators too: the profiles
+   refused one by one, from other servers,
    newest first, with the network and why, a search, and a button to let
    one back; one is refused by a handle or an address from a dialog, which
-   says that refusing it removes what is here of it. **Profiles**
+   says that refusing it removes what is here of it. **Remote profiles**
    (`settings/FediverseProfiles.jsx`), for administrators too: who from other
-   networks is kept here, newest first, with a search, and each can be refused.
+   servers is kept here, newest first, with a search, and each can be refused.
    Only administrators see this: these people did not ask to be listed here.
 
 8. **The switch** is a card under Settings › Federated, beside the Bluesky
@@ -2116,7 +2116,7 @@ draws nothing (`utils/federation.js#isAbsent`).
    the person, and may not take them back), says that making a profile private
    has the same effect,
    and when they cannot turn it on (their profile is not open to everybody,
-   or the site does not federate) it is disabled with the server's reason
+   or the server does not federate) it is disabled with the server's reason
    beside it. Under it, two cards for moving one's account
    (`actors/Settings/Moving.jsx`, roadmap row 124, part 3): **Moving here**,
    the old accounts this one also is, named by handle and each removable;
@@ -2153,7 +2153,7 @@ draws nothing (`utils/federation.js#isAbsent`).
     (`search/RemoteLookup.jsx`): when what was searched for is a handle with
     a server in it or the address of a profile, a card offers to ask that
     server. It asks when the button is pressed, since asking tells another
-    server that this site did; then the person found is drawn first among the
+    server that this server did; then the person found is drawn first among the
     search page's results, with their card and its Follow button. It asks at once,
     without the button, when somebody signed in typed an unmistakable
     handle into the search box and pressed Enter (`isClearHandle`:
@@ -2161,14 +2161,14 @@ draws nothing (`utils/federation.js#isAbsent`).
     with `@` or on `bsky.social`, or the address of a profile,
     `https://pixelfed.social/dansup`, which is what Pixelfed and others show
     people). The box says so in the router's state; a
-    link to the same search does not, so a link cannot make this site call
+    link to the same search does not, so a link cannot make this server call
     another server just by being opened. See [Search](#search).
 13. **A lookup that fails** says what happened and what to try, naming the
     server (`federation:lookup.errors`): nobody by that name, a group or a
-    post rather than a profile, a server this site does not connect to, or
-    somebody on this site are answers, said with no button; a server that did
+    post rather than a profile, a server this one does not connect to, or
+    somebody on this server are answers, said with no button; a server that did
     not answer, or too many lookups, may pass, and offer **Try again**
-    (`utils/federation.js#isRetryable`). A search of this site that fails
+    (`utils/federation.js#isRetryable`). A search of this server that fails
     says so in a sentence with Try again, never the request's own message;
     and a follow or an unfollow that fails gives the button back and says so
     (`controls/Follow.jsx`).
@@ -2322,13 +2322,13 @@ foot of the screen, icons alone: the open page's is in the theme's colour,
 or ringed for the profile photo, and their names are for screen readers
 only. Its paper is 70% opaque and blurs what scrolls under it. Home, tapped
 at home, goes back to the top. A visitor has Home, Search and Sign in; a
-visitor on a members-only site has no bar, only the way in. It stays above
+visitor on a members-only server has no bar, only the way in. It stays above
 the phone's home bar (`env(safe-area-inset-bottom)`), as anahita-mobile
 needs, and the page leaves room for it at its foot. A snackbar ("All marked
 as read") is the width of the screen there, 8 pixels in from each side and
 8 above the bar (`MuiSnackbar` in `styles/index.js`, over
 `--mobile-bar-height`, which `App.jsx` sets while the bar is shown). The top bar keeps ≡, the
-whole menu, and the site's logo in its middle, 40 pixels, 8 clear of the
+whole menu, and the server's logo in its middle, 40 pixels, 8 clear of the
 bar's top and foot. From 600 pixels up, the top bar holds the search box, the bell and
 the profile photo, and + is the round button at the bottom right.
 

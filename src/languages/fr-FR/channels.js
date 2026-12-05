@@ -111,8 +111,8 @@ export default {
         confirm: 'Le retirer',
       },
       unavailable: {
-        site_private: 'Ce site réserve ce qu’il contient à ses membres : aucune chaîne n’y est sur le fédivers.',
-        site_unreachable: 'Ce site n’a pas d’adresse que d’autres serveurs puissent joindre : aucune chaîne n’y est sur le fédivers.',
+        site_private: 'Ce serveur réserve ce qu’il contient à ses membres : aucune chaîne n’y est sur le fédivers.',
+        site_unreachable: 'Ce serveur n’a pas d’adresse que d’autres serveurs puissent joindre : aucune chaîne n’y est sur le fédivers.',
         profile_not_public: 'Tant que la chaîne n’est pas publique, ou qu’elle est désactivée ou supprimée, elle ne peut pas être sur le fédivers.',
       },
     },

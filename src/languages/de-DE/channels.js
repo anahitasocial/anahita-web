@@ -115,8 +115,8 @@ export default {
         confirm: 'Herausnehmen',
       },
       unavailable: {
-        site_private: 'Diese Website behält ihre Inhalte für ihre Mitglieder, deshalb ist kein Kanal hier im Fediverse.',
-        site_unreachable: 'Diese Website hat keine Adresse, die andere Server erreichen können, deshalb ist kein Kanal hier im Fediverse.',
+        site_private: 'Dieser Server behält seine Inhalte für seine Mitglieder, deshalb ist kein Kanal hier im Fediverse.',
+        site_unreachable: 'Dieser Server hat keine Adresse, die andere Server erreichen können, deshalb ist kein Kanal hier im Fediverse.',
         profile_not_public: 'Solange der Kanal nicht öffentlich, ausgeschaltet oder gelöscht ist, kann er nicht im Fediverse sein.',
       },
     },

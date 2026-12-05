@@ -44,7 +44,7 @@ export default {
   },
   // The access dialog's reasons a level cannot be chosen (roadmap row 155).
   dialog: {
-    notOnSite: 'Este sitio reserva lo nuevo a quienes iniciaron sesión',
+    notOnSite: 'Este servidor reserva lo nuevo a quienes iniciaron sesión',
     notNarrower: 'No más restringido que este perfil',
   },
   // Whether search engines may index a profile and its posts (anahita-services

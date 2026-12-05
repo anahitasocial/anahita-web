@@ -47,7 +47,7 @@ export default {
     // Only a fallback: the server sends its own message here, which
     // names the number outstanding and how a slot frees.
     conflict: 'Esse endereço já tem uma conta, ou você tem convites pendentes demais.',
-    forbidden: 'Este site não está enviando convites.',
+    forbidden: 'Este servidor não está enviando convites.',
     rateLimited: 'Convites demais nos últimos tempos. Tente de novo mais tarde.',
   },
 };

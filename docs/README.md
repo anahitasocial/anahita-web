@@ -4,7 +4,7 @@ Documentation for Anahita Web, the web app for Anahita. The server side,
 including every setting an operator changes without rebuilding this app, is
 documented in [anahita-services](https://github.com/anahitasocial/anahita-services).
 
-To set up a whole site, make it your own, keep it running or build on it,
+To set up a whole server, make it your own, keep it running or build on it,
 begin with the four ways in that the services' docs give:
 [Where to begin](https://github.com/anahitasocial/anahita-services/blob/main/docs/README.md#where-to-begin).
 

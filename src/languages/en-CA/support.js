@@ -12,5 +12,5 @@ export default {
   },
   // Shown when neither a support address nor a help site is configured.
   // Saying so is better than an empty card, which reads as a broken page.
-  unconfigured: 'No support contact has been set up for this site yet.',
+  unconfigured: 'No support contact has been set up for this server yet.',
 };

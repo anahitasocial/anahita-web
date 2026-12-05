@@ -12,5 +12,5 @@ export default {
   },
   // Shown when neither a support address nor a help site is configured.
   // Saying so is better than an empty card, which reads as a broken page.
-  unconfigured: 'Todavía no se configuró ningún contacto de ayuda para este sitio.',
+  unconfigured: 'Todavía no se configuró ningún contacto de ayuda para este servidor.',
 };

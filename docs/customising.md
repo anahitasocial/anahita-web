@@ -17,7 +17,7 @@ documents.
 ## Name, description and logo
 
 The three are the server's settings, in anahita-services' `config.env`,
-which the app reads from NodeInfo when it loads: a site changes them with no
+which the app reads from NodeInfo when it loads: a server changes them with no
 code and no rebuild.
 
 | Shown | Set by, on the server | Without it |
@@ -30,7 +30,7 @@ code and no rebuild.
 the server has answered, and used in the page title and meta tags in
 `index.html`. See [Configuration](configuration.md).
 
-**The icons** are files in the build, at fixed names, which a site's own
+**The icons** are files in the build, at fixed names, which a server's own
 build replaces with its own after `yarn build` (banu.io's `web/build.sh`
 does):
 
@@ -123,7 +123,7 @@ and `make web` builds it.
    export default { global };
    ```
 
-4. **The home page's words,** in `pages/home.md`: what the site is for and
+4. **The home page's words,** in `pages/home.md`: what the server is for and
    who looks after it. A line of `---` puts what follows in a narrow column
    beside it, where a list of handles becomes rows with the networks' icons
    ([A home page of your own](#a-home-page-of-your-own)).
@@ -131,7 +131,7 @@ and `make web` builds it.
    ```markdown
    # Hello there!
 
-   This site is for the people of our library: its readers, its staff and
+   This server is for the people of our library: its readers, its staff and
    its friends. You need an invitation to join; anybody may follow its
    public profiles from Mastodon or Bluesky.
 
@@ -144,7 +144,7 @@ and `make web` builds it.
    ```
 
 5. **The join and contact pages:** copy `join.md` and `contact.md` from
-   `src/assets/default/pages/`, say in them how your site is joined and
+   `src/assets/default/pages/`, say in them how your server is joined and
    reached, and name all three pages in `pages/index.js`:
 
    ```js
@@ -162,7 +162,7 @@ and `make web` builds it.
 7. **Build it, and look at it:** set `REACT_APP_ASSETS=mysite` in
    `.env.local` and run `yarn start`. Look at the home page signed out, in
    light and dark mode (your system's setting) and as narrow as a mobile.
-   Then build it for the site with the same setting
+   Then build it for the server with the same setting
    ([Building](deploying.md#building)).
 
 ## Themes
@@ -189,12 +189,12 @@ A theme exports, from its `index.js`:
 | `Home` | `home/` | The home page signed-out visitors see. The default's, under the name, description and ways in, shows a theme's `pages/home.md` if it has one, with an icon above Anahita's own parts |
 | `navs` | `navs/` | The left menu |
 | `styles` | `styles/` | The Material UI theme: fonts and colours, for light and dark mode |
-| `pages` | `pages/` | Markdown pages for the site, such as `contact.md` and `join.md` at `/pages/:alias`, and `home.md`, the home page's own words |
+| `pages` | `pages/` | Markdown pages for the server, such as `contact.md` and `join.md` at `/pages/:alias`, and `home.md`, the home page's own words |
 
 **The picture of a shared link** is `public/statics/media/ogimage.jpg`, 1200
 by 630 pixels: Anahita's logo, its name and "Connect your people, here and
 everywhere." Every page without a picture of its own shows it, in
-`index.html` and from web-shell. A site with its own puts its picture
+`index.html` and from web-shell. A server with its own puts its picture
 there in its build, at the same name.
 
 A theme is compiled into the bundle, so changing one means rebuilding. Keep
@@ -203,10 +203,10 @@ them by those names.
 
 ### A home page of your own
 
-The home page somebody not signed in sees has the site's logo, name and
+The home page somebody not signed in sees has the server's logo, name and
 description, the ways in, and how many are on it; then Anahita's own parts,
 what can be done here and what may be looked at: Explore and About this
-server, a half each, then Support, Terms and Privacy. To say what your site is
+server, a half each, then Support, Terms and Privacy. To say what your server is
 for in its own words as well, give your theme a `pages/home.md`, and name it
 in `pages/index.js`:
 
@@ -266,9 +266,9 @@ its shape tokens: `none` (square), `sm` (4 pixels), `md` (8), `lg` (16) or
 The theme carries the four as `shape.borderRadiusSm` to
 `shape.borderRadiusXl`, for what is to be as round whatever is chosen. Under
 the palettes in Customize, somebody signed in may choose their own of the
-five on a slider, which stands at the site's until it is moved, kept in their
+five on a slider, which stands at the server's until it is moved, kept in their
 browser by name as the
-palette is; Reset goes back to the site's, colours and corners. Profile
+palette is; Reset goes back to the server's, colours and corners. Profile
 photos stay round, and chips and the small labels on photos stay pills. On
 a mobile, cards are square and flat whatever is chosen
 ([architecture](architecture.md#the-bar-on-a-mobile)).
@@ -312,7 +312,7 @@ in their order, by `src/languages/choose.js`:
 | Any German: `de-DE`, `de-AT`, `de-CH`, `de` | `de-DE` |
 | Any Spanish: `es-MX`, `es-ES`, `es-AR`, `es` | `es-419` |
 | Any Portuguese: `pt-BR`, `pt-PT`, `pt` | `pt-BR` |
-| None of these | The site's default, `REACT_APP_LANGUAGE`; `en-CA` when unset |
+| None of these | The server's default, `REACT_APP_LANGUAGE`; `en-CA` when unset |
 
 So somebody whose browser prefers Japanese, then French, sees French. It is
 chosen again on each visit. There is no choice of language in a person's
@@ -366,7 +366,7 @@ use the app again. This applies to existing members and new ones alike.
   changed, or people are asked to accept a document they have already
   accepted.
 
-The site's rules, which everybody ticks one by one on the same page, are not
+The server's rules, which everybody ticks one by one on the same page, are not
 the web app's: they are in the services' `site.json`, with their version, and
 changed there ([Rules and promises](https://github.com/anahitasocial/anahita-services/blob/main/docs/configuration.md#rules-and-promises)).
 

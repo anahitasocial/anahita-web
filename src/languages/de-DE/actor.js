@@ -77,7 +77,7 @@ export default {
   },
   permissions: {
     title: 'Berechtigungen',
-    cDescription: 'Wer hier veröffentlichen, antworten und „Gefällt mir“ geben kann. Bis diese gespeichert sind, gelten die Standardwerte der Website.',
+    cDescription: 'Wer hier veröffentlichen, antworten und „Gefällt mir“ geben kann. Bis diese gespeichert sind, gelten die Standardwerte dieses Servers.',
     empty: 'Hier gibt es keine Berechtigungen einzustellen.',
     restoreDefaults: 'Standardwerte wiederherstellen',
     // Per actor type, because "Admins" of a person is that person.

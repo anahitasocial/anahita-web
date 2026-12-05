@@ -2,8 +2,8 @@
 export default {
   cTitle: 'About',
   mTitle: 'About',
-  cDescription: 'What this site is running.',
-  unavailable: 'This site did not return its NodeInfo document.',
+  cDescription: 'What this server is running.',
+  unavailable: 'This server did not return its NodeInfo document.',
   readOnly: 'Reported by the server. Change these in the server configuration.',
   // What the site promises (site.json, roadmap row 102), and the way to
   // its rules.

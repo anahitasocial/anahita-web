@@ -152,7 +152,7 @@ export default {
       openToHostFollowers: 'Todo el mundo que sigue a {{ name }} puede verlo y responder',
       address: {
         title: '¿Dónde es?',
-        help: 'Solo lo ven quienes van. No se agrega a los lugares del sitio.',
+        help: 'Solo lo ven quienes van. No se agrega a los lugares de este servidor.',
         street: 'Dirección',
         city: 'Ciudad',
         stateProvince: 'Provincia o estado',

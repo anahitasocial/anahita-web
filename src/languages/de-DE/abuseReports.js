@@ -58,19 +58,19 @@ export default {
   // Refusing an account from another network for the whole site, from its
   // profile or a report about it (anahita-services' docs/federation.md).
   refuse: {
-    action: 'Auf dieser Seite abweisen',
+    action: 'Auf diesem Server abweisen',
     caseAction: 'Konto abweisen',
     confirmTitle: 'Dieses Konto abweisen?',
-    confirmText: '{{name}} wird für die ganze Seite abgewiesen und jetzt mit allen Beiträgen, Antworten, Likes und Folgen dieses Kontos entfernt. Von diesem Konto wird nichts mehr angenommen und nichts mehr gesendet, und niemand hier kann ihm folgen. Es später wieder zuzulassen, bringt nicht zurück, was entfernt wurde.',
+    confirmText: '{{name}} wird für den ganzen Server abgewiesen und jetzt mit allen Beiträgen, Antworten, Likes und Folgen dieses Kontos entfernt. Von diesem Konto wird nichts mehr angenommen und nichts mehr gesendet, und niemand hier kann ihm folgen. Es später wieder zuzulassen, bringt nicht zurück, was entfernt wurde.',
     reason: {
       label: 'Grund',
       help: 'Für die anderen Administratoren. Er wird niemandem sonst gezeigt und nicht an das Konto gesendet.',
     },
     confirm: 'Abweisen',
-    refused: '{{name}} ist abgewiesen und von dieser Seite entfernt.',
+    refused: '{{name}} ist abgewiesen und von diesem Server entfernt.',
     failed: 'Das Konto konnte nicht abgewiesen werden. Bitte versuche es noch einmal.',
     errors: {
-      is_local: 'Dieses Profil gehört zu dieser Seite: deaktiviere oder lösche es stattdessen.',
+      is_local: 'Dieses Profil gehört zu diesem Server: deaktiviere oder lösche es stattdessen.',
       already_refused: 'Dieses Konto oder sein Server ist schon abgewiesen.',
       account_not_found: 'Dieses Konto wurde nicht gefunden.',
     },
@@ -112,7 +112,7 @@ export default {
     openHint: 'Löschen, Deaktivieren oder Blockieren geschieht auf der jeweiligen Seite. Ein gelöschter Beitrag oder eine gelöschte Antwort schließt die Meldung von selbst.',
     reports: 'Wer es gemeldet hat',
     noDetails: 'Keine Erklärung angegeben.',
-    siteRule: 'Verstößt gegen eine Regel der Seite: {{rule}}',
+    siteRule: 'Verstößt gegen eine Regel dieses Servers: {{rule}}',
     profileRule: 'Verstößt gegen eine Regel von {{name}}: {{rule}}',
     reportedOn: '{{date}}',
     decision: 'Entscheidung',

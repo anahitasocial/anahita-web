@@ -1,3 +1,3 @@
 export default {
-  site: 'This site’s colors',
+  site: 'This server’s colors',
 };

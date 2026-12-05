@@ -115,7 +115,7 @@ export default {
     permanent: "Le compte est supprimé définitivement, tout de suite. Il n'y a pas de délai pour changer d'avis, ni de moyen de le récupérer.",
     personDescription: 'Tout ce que {{ name }} a publié ou répondu disparaît, où que ce soit, avec les réponses des autres sous ses publications, ses mentions J’aime et ses abonnements, ses fichiers et ses identifiants de connexion. Le nom d’utilisateur reste réservé.',
     groupDescription: 'Tout ce qui a été publié dans {{ name }} disparaît, quel qu’en soit l’auteur, avec les réponses sous ces publications et les fichiers. L’adresse du groupe reste réservée.',
-    notModeration: 'Ceci sert à retirer les comptes que personne n’utilise. Pour empêcher quelqu’un d’utiliser le site, désactivez plutôt le compte.',
+    notModeration: 'Ceci sert à retirer les comptes que personne n’utilise. Pour empêcher quelqu’un d’utiliser ce serveur, désactivez plutôt le compte.',
     confirmLabel: 'Saisissez {{ alias }} pour confirmer',
     action: 'Supprimer définitivement',
     done: '{{ name }} a été supprimé définitivement.',
