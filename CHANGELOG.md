@@ -7,7 +7,9 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.3.13 Birth, 2026-12-05
+
+Works with Anahita Services v1.9.10 or later.
 
 ### Added
 
@@ -21,23 +23,25 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    flash and when, in one line under the picture that opens the rest, and
    "Taken on" beside "Posted on". Only for those who turn on Settings ›
    Privacy › "Show camera details", off until then; never where a photo was
-   taken.
+   taken. Inspired by projects such as Flickr, whose photo pages say how
+   each photo was taken. Needs Anahita Services v1.9.10 or later.
 3. **Refusing servers from a file:** in Server settings › Federated ›
    Refused servers, the ⋮ holds Import, for a list shared as Mastodon's CSV
    or one name a line, and Download, the list as the same CSV. A file is
    looked at first: a dialog says how many it would refuse, how many are
    refused already and what is left out, and nothing changes until Refuse.
+   Needs Anahita Services v1.9.10 or later.
 4. **Sign-up rules:** a tab of the administration area for email domains
    and addresses to refuse sign-ups from, or to send to approval, each with
    a note, and an address for good or for a while. Throwaway email services
    and domains that cannot receive mail are refused without a rule. Needs
-   anahita-services with the migration `20261205000003_signup_rules`.
+   Anahita Services v1.9.10 or later.
 5. **The approval queue, when many come at once:** each request shows its
    email domain and its network, with how many came from that network that
    day, and why it waits; tapping either shows only the requests from it.
    Requests are ticked and approved or rejected together, from a bar at the
    foot of the screen, and the queue is read as it is scrolled. Needs
-   anahita-services with the migration `20261205000004_signup_floods`.
+   Anahita Services v1.9.10 or later.
 
 ### Changed
 
@@ -45,8 +49,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    Anahita this server, and the others, on the fediverse and on Bluesky,
    other servers or federated servers, in all five languages: Server
    settings, Refuse on this server, Posted: On this server or On other
-   servers, Profiles refused here, and Refuse profile on a report. "Site" stays for websites, as a
-   channel's, and where the browser is meant.
+   servers, Profiles refused here, and Refuse profile on a report. "Site"
+   stays for websites, as a channel's, and where the browser is meant.
 2. **Server settings › Federated has clearer tabs:** Refused servers,
    Refused profiles and Remote profiles, in place of Servers, Accounts and
    Profiles; on a mobile they scroll rather than wrap.
