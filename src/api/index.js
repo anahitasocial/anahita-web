@@ -15,6 +15,7 @@ import searchPreferences from './searchPreferences';
 import reposts from './reposts';
 import graphAccess from './graphAccess';
 import searchEngines from './searchEngines';
+import cameraDetails from './cameraDetails';
 import serverBlocks from './serverBlocks';
 
 import agreements from './agreements';
@@ -181,6 +182,7 @@ const apis = {
   reposts,
   graphAccess,
   searchEngines,
+  cameraDetails,
   serverBlocks,
   session,
   socialgraph,

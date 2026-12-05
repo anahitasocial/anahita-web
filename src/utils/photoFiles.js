@@ -61,6 +61,13 @@ const altOf = (medium, index = 0) => {
   return (file && file.altText) || (medium && medium.title) || '';
 };
 
+// How an image was taken (roadmap row 192), where it may be shown: its
+// author shares it, or the server it came from sent it. null otherwise.
+const cameraOf = (medium, index = 0) => {
+  const file = filesOf(medium)[index];
+  return (file && file.camera) || null;
+};
+
 // What its author said an image shows, and nothing else: no falling back
 // to the post's title, which is what a screen reader is given when there
 // is no description. For telling a reader that a photo has one.
@@ -198,6 +205,7 @@ export default {
   canSubmit,
   countOf,
   filesOf,
+  cameraOf,
   fromMedium,
   hasSeveral,
   isChanged,

@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import { withStyles } from 'tss-react/mui';
@@ -36,6 +36,9 @@ import WrittenBy from '../../../components/WrittenBy';
 import SubheaderRow from '../../../components/SubheaderRow';
 import Pictures from './Pictures';
 import useMediumRead from './useMediumRead';
+import cameraDetails from '../../../utils/cameraDetails';
+import photoFiles from '../../../utils/photoFiles';
+import i18n from '../../../languages';
 
 const { getAuthor } = utils.node;
 
@@ -84,6 +87,15 @@ const MediumReadDefault = ({
   const author = getAuthor(medium);
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
 
+  // The photo in view, and how it was taken, where its author shares it
+  // (roadmap row 192): under it, and when beside when it was posted.
+  const [inView, setInView] = useState(0);
+  useEffect(() => {
+    setInView(0);
+  }, [medium.id]);
+  const camera = photoFiles.cameraOf(medium, inView);
+  const takenOn = cameraDetails.takenOf(camera);
+
   // Who wrote it.
   const header = (
     <CardHeader
@@ -103,7 +115,11 @@ const MediumReadDefault = ({
         }
       subheader={
         <SubheaderRow>
-          <time dateTime={moment.utc(medium.createdAt).toISOString()}>{createdAt}</time>
+          <time dateTime={moment.utc(medium.createdAt).toISOString()}>
+            {takenOn ? i18n.t('photos:camera.postedOn', { date: createdAt }) : createdAt}
+          </time>
+          {takenOn &&
+          <span>{i18n.t('photos:camera.takenOn', { date: takenOn })}</span>}
           {access}
           <WrittenBy node={medium} />
         </SubheaderRow>
@@ -128,6 +144,8 @@ const MediumReadDefault = ({
           read={read}
           cover={cover}
           handleView={handleView}
+          camera={camera}
+          onIndexChange={setInView}
         />
       </Top>
       {header}

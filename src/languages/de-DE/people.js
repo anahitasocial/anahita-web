@@ -25,6 +25,7 @@ export default {
     permissions: 'Berechtigungen',
     access: 'Zugriff',
     reposts: 'Reposts',
+    camera: 'Kameradaten',
     quotes: 'Zitate',
     // Deletion copy, namespace-specific — groups carry their own in groups.js,
     // because the sign-in and passkey lines here are meaningless for a group.

@@ -4,6 +4,7 @@ import { useDropzone } from 'react-dropzone';
 import api from '../api';
 import i18n from '../languages';
 import photoFiles from '../utils/photoFiles';
+import photoCamera from '../utils/photoCamera';
 import { PHOTO_TYPES, preparePhoto } from '../utils/preparePhoto';
 
 const { STATUS } = photoFiles;
@@ -97,6 +98,15 @@ const usePhotoUploads = ({
       return photoFiles.update(current, key, { status: STATUS.UPLOADING, progress: 0, error: '' });
     });
     preparePhoto(file).then((prepared) => {
+      // Drawn again, it has lost how it was taken: read from the original
+      // and sent beside it. One sent as it is says so itself.
+      if (prepared === file) {
+        return [prepared, ''];
+      }
+      return photoCamera.read(file).then((camera) => {
+        return [prepared, camera];
+      });
+    }).then(([prepared, camera]) => {
       if (prepared !== file) {
         const previewUrl = URL.createObjectURL(prepared);
         previews.current.push(previewUrl);
@@ -108,7 +118,7 @@ const usePhotoUploads = ({
         onChange((current) => {
           return photoFiles.update(current, key, { progress });
         });
-      });
+      }, camera);
     }).then((result) => {
       delete originals.current[key];
       // A HEIC this browser could not read was sent as it is (roadmap row
@@ -122,14 +132,15 @@ const usePhotoUploads = ({
           ...(made && made.url ? { previewUrl: made.url } : {}),
         });
       });
-    }).catch((error) => {
-      onChange((current) => {
-        return photoFiles.update(current, key, {
-          status: STATUS.FAILED,
-          error: failureText(error),
+    })
+      .catch((error) => {
+        onChange((current) => {
+          return photoFiles.update(current, key, {
+            status: STATUS.FAILED,
+            error: failureText(error),
+          });
         });
       });
-    });
   };
 
   const handleDrop = (dropped) => {

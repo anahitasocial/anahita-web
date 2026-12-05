@@ -69,6 +69,27 @@ export default {
     // A slide on a profile whose post holds more photos.
     album: 'Varias fotos',
   },
+  // How a photo was taken (roadmap row 192): the setting that shares it,
+  // and the line and dialog under a photo on its own page.
+  camera: {
+    title: 'Datos de la cámara',
+    label: 'Mostrar los datos de la cámara',
+    help: 'La cámara, el lente y los ajustes con que se tomaron tus fotos, y cuándo, debajo de cada foto. Nunca dónde se tomaron.',
+    kept: 'Otros servidores los reciben con cada publicación que hagas o edites mientras esto esté activado, y conservan lo que recibieron.',
+    saved: 'Se guardó la configuración.',
+    notSaved: 'No se pudo guardar la configuración.',
+    lens: 'Lente',
+    focalLength: 'Distancia focal',
+    aperture: 'Apertura',
+    shutter: 'Velocidad de obturación',
+    iso: 'ISO',
+    flash: 'Flash',
+    fired: 'Se disparó',
+    notFired: 'No se disparó',
+    taken: 'Tomada',
+    postedOn: 'Publicada el {{ date }}',
+    takenOn: 'Tomada el {{ date }}',
+  },
   settings: {
     photo: {
       add: '¿Quién puede publicar fotos en este perfil?',

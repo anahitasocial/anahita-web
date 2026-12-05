@@ -116,6 +116,8 @@ const ALL_SECTIONS = [
     items: [
       { key: ITEMS.ACCESS, bare: false, viewerOnly: false },
       { key: ITEMS.REPOSTS, bare: false, viewerOnly: false },
+      // How their photos were taken, shown and sent or not (row 192).
+      { key: ITEMS.CAMERA, bare: false, viewerOnly: false },
       // Who you have blocked, and muted, is yours alone to see and to undo.
       { key: ITEMS.BLOCKED, bare: false, viewerOnly: true },
       { key: ITEMS.MUTED, bare: false, viewerOnly: true },

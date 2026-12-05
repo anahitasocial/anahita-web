@@ -27,6 +27,8 @@ export default shape({
     width: number,
     height: number,
     urls: object,
+    // How it was taken, where it may be shown (roadmap row 192).
+    camera: object,
   })),
   coverUrls: ImageUrls,
   commands: arrayOf(string),

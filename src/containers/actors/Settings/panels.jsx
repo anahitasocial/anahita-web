@@ -38,6 +38,7 @@ import QuotePolicy from './QuotePolicy';
 import ContentChoices from './ContentChoices';
 import GraphAccess from './GraphAccess';
 import SearchEngines from './SearchEngines';
+import CameraDetails from './CameraDetails';
 import BlockedServers from './BlockedServers';
 import ActorBlocked from './Blocked';
 import DataExport from './DataExport';
@@ -108,6 +109,7 @@ const cardsFor = (namespace) => {
       ActorPermissions: Permissions(namespace),
       ActorPostKinds: PostKinds(namespace),
       ActorReposts: RepostsOnProfile(namespace),
+      ActorCamera: CameraDetails(namespace),
       ActorDownloads: DownloadDefault(namespace),
       ActorQuotes: QuotePolicy(namespace),
       ActorDelete: Delete(namespace),
@@ -130,6 +132,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
     ActorSearchEngines,
     ActorPermissions,
     ActorReposts,
+    ActorCamera,
     ActorQuotes,
     ActorDownloads,
     ActorDisable,
@@ -157,6 +160,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
       </Stack>
     ),
     [ITEMS.REPOSTS]: <ActorReposts />,
+    [ITEMS.CAMERA]: <ActorCamera />,
     [ITEMS.QUOTES]: <ActorQuotes />,
     [ITEMS.DOWNLOADS]: <ActorDownloads />,
     [ITEMS.BLOCKED]: <ActorBlocked actor={actor} />,

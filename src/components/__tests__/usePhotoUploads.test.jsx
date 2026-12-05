@@ -13,13 +13,20 @@ vi.mock('../../api', () => {
   return { default: { photos: { upload: vi.fn() } } };
 });
 
-// A photo is sent as it was picked: making it ready is preparePhoto's, and
-// tested there.
+// A photo is sent as it was picked, or as the test has it drawn again:
+// making it ready is preparePhoto's, and tested there.
+let mockDrawnAgain = null;
 vi.mock('../../utils/preparePhoto', () => {
   return {
     PHOTO_TYPES: ['image/jpeg', 'image/png', 'image/heic'],
-    preparePhoto: (file) => { return Promise.resolve(file); },
+    preparePhoto: (file) => { return Promise.resolve(mockDrawnAgain || file); },
   };
+});
+
+// How a photo was taken, as read from the original: photoCamera's, and
+// tested there.
+vi.mock('../../utils/photoCamera', () => {
+  return { default: { read: vi.fn(() => { return Promise.resolve('{"make":"Fujifilm"}'); }) } };
 });
 
 const { STATUS } = photoFiles;
@@ -89,10 +96,29 @@ describe('usePhotoUploads', () => {
     expect(onIncomingTaken).toHaveBeenCalledTimes(1);
 
     await settle();
+    // Sent as it is, it says how it was taken itself.
     expect(api.photos.upload)
-      .toHaveBeenCalledWith({ id: 7 }, expect.any(File), expect.any(Function));
+      .toHaveBeenCalledWith({ id: 7 }, expect.any(File), expect.any(Function), '');
     expect(items[0].status).toBe(STATUS.READY);
     expect(items[0].uploadId).toBe('u1');
+  });
+
+  it('sends how a photo drawn again was taken, read from the original', async () => {
+    api.photos.upload.mockResolvedValue({ data: { uploadId: 'u2', urls: {} } });
+    const drawn = new File(['y'], 'mars.jpg', { type: 'image/jpeg' });
+    mockDrawnAgain = drawn;
+    const made = globalThis.URL.createObjectURL;
+    globalThis.URL.createObjectURL = vi.fn(() => { return 'blob:drawn'; });
+    try {
+      draw();
+      pick([jpeg()]);
+      await settle();
+      expect(api.photos.upload)
+        .toHaveBeenLastCalledWith({ id: 7 }, drawn, expect.any(Function), '{"make":"Fujifilm"}');
+    } finally {
+      mockDrawnAgain = null;
+      globalThis.URL.createObjectURL = made;
+    }
   });
 
   it('says how far an upload has got', async () => {

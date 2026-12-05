@@ -24,6 +24,7 @@ export default {
     permissions: 'Autorisations',
     access: 'Accès',
     reposts: 'Repartages',
+    camera: 'Données de prise de vue',
     quotes: 'Citations',
     delete: 'Supprimer',
     // The card title. Its text is in the accounts namespace, shared with

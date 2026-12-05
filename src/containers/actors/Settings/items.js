@@ -19,6 +19,8 @@ export const ITEMS = {
   ACCESS: 'access',
   // Whether reposts show among the posts on the profile.
   REPOSTS: 'reposts',
+  // Whether a person shares how their photos were taken (roadmap row 192).
+  CAMERA: 'camera',
   // Who can quote this person's posts.
   QUOTES: 'quotes',
   // Whether new photos and videos start out downloadable.

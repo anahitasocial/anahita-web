@@ -8,6 +8,7 @@ import CardMedia from '@mui/material/CardMedia';
 
 import MediumType from '../../../proptypes/Medium';
 import AltBadge from '../../../components/AltBadge';
+import CameraDetails from '../../../components/CameraDetails';
 import PhotoSlides from '../../../components/PhotoSlides';
 import Progress from '../../../components/Progress';
 import RemovedPictures from '../../../components/RemovedPictures';
@@ -25,6 +26,8 @@ const Pictures = ({
   read,
   cover = null,
   handleView = null,
+  camera = null,
+  onIndexChange = null,
 }) => {
   const {
     portrait,
@@ -63,6 +66,7 @@ const Pictures = ({
         onOpen={handleView ? () => {
           handleView();
         } : null}
+        onIndexChange={onIndexChange}
       />}
       {/* One photo opens in the theatre too, as several do, to be seen
         larger and zoomed into (asked for again by the user on
@@ -93,7 +97,10 @@ const Pictures = ({
       <CardContent>
         <Progress />
       </CardContent>}
-      {/* Who is in it, right under the picture (roadmap row 103). */}
+      {/* How the one in view was taken, where its author shares it (roadmap
+        row 192), then who is in it (row 103): what is said of the picture,
+        right under it. */}
+      {!medium.video && <CameraDetails camera={camera} />}
       {!medium.video && <PeopleInPost medium={medium} />}
     </>
   );
@@ -109,6 +116,10 @@ Pictures.propTypes = {
   cover: PropTypes.node,
   // Opens the post in the theatre.
   handleView: PropTypes.func,
+  // How the photo in view was taken, as the services answer it.
+  camera: PropTypes.object,
+  // Told which photo is in view, as the slides change.
+  onIndexChange: PropTypes.func,
 };
 
 export default Pictures;

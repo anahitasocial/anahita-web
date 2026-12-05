@@ -1211,6 +1211,21 @@ adds and takes off (`containers/media/TagPeopleDialog.jsx`). Each person
 decides: tagged at once, asked first, or not at all, and the author is told
 who is asked and who cannot be. People are found by name or by handle.
 
+### Camera details
+
+How a photo was taken (roadmap row 192), as the services answer it on each
+of a post's `files` (`camera`), only while its author shares it (Settings ›
+Privacy, "Show camera details": `containers/actors/Settings/CameraDetails.jsx`,
+`api/cameraDetails.js`) or as the server it came from sent it. On a photo's
+own page alone, for the picture in view: one line under it, "Fujifilm X-T5 ·
+23 mm · ƒ/2.8 · 1/250 s · ISO 200", which opens a small dialog naming each,
+and "Taken on" beside "Posted on" (`components/CameraDetails.jsx`,
+`utils/cameraDetails.js`). A photo the browser draws again before sending
+it, smaller or as a JPEG, loses its EXIF, so its eight details are read
+from the original first, with exifr, and sent beside it as `camera`
+(`utils/photoCamera.js`); never where it was taken. What is kept, and the
+rules, are anahita-services' `docs/photos.md`, "Camera details".
+
 ### Locations of a new post
 
 **Location** on the short composer's second step, and the pin among the

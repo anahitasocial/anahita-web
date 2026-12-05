@@ -133,6 +133,7 @@ const PhotoSlides = ({
   onOpen = null,
   natural = false,
   albumAt = null,
+  onIndexChange = null,
 }) => {
   const { classes } = useStyles();
   // The first photo's shape as it loads, where the server does not know it.
@@ -149,6 +150,13 @@ const PhotoSlides = ({
     show,
     handleScroll,
   } = useSlideRow(count);
+
+  // Which is in view, for what goes with it (a photo's camera details).
+  useEffect(() => {
+    if (onIndexChange) {
+      onIndexChange(index);
+    }
+  }, [index]);
 
   // The same card is reused as a list is paged through.
   useEffect(() => {
@@ -278,6 +286,8 @@ PhotoSlides.propTypes = {
   // icon on it then shows. A post's own slides need none: "2 of 4" and the
   // dots say so.
   albumAt: PropTypes.func,
+  // Told which photo is in view, from 0, as it changes.
+  onIndexChange: PropTypes.func,
 };
 
 export default PhotoSlides;

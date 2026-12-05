@@ -7,10 +7,15 @@ const { constructFormData } = utils.api;
 // will be posted to. Each image goes in a request of its own, so no request
 // carries more than one however many the post has.
 // One image, stored for a profile before the post is made. `onProgress`
-// is told how far it has got, from 0 to 100.
-const upload = (owner, file, onProgress = null) => {
+// is told how far it has got, from 0 to 100. `camera` is how it was taken,
+// as JSON, for a photo drawn again here, which lost its EXIF
+// (utils/photoCamera).
+const upload = (owner, file, onProgress = null, camera = '') => {
   const data = new FormData();
   data.append('file', file);
+  if (camera) {
+    data.append('camera', camera);
+  }
   return axios.post(`/photos/${owner.id}/uploads`, data, onProgress ? {
     onUploadProgress: (event) => {
       if (event.total) {
