@@ -90,6 +90,8 @@
     "lint": "eslint --ext .js,.jsx src"
   },
   "resolutions": {
-    "react-is": "^19.3.0"
+    "cross-spawn": "^7.1.2",
+    "react-is": "^19.3.0",
+    "ws": "^8.23.1"
   }
 }
