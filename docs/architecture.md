@@ -2119,7 +2119,12 @@ draws nothing (`utils/federation.js#isAbsent`).
    read fifty at a time as it is scrolled and searched on the server, by
    name or reason, since an installation that takes up somebody else's list
    has thousands; a server is refused from a dialog, which says that
-   refusing it does not remove what already came from it. **Refused profiles**
+   refusing it does not remove what already came from it. Many are refused
+   from a file, Mastodon's CSV or one name a line (roadmap row 108): Import
+   and Download are in the ⋮ of the card's header; a file chosen is sent to
+   be looked at, and a dialog says what it would do, a sentence for each
+   kind, before **Refuse 312** sends it again to be applied
+   (`api/federation.js`, `importBlocks`, `exportBlocks`). **Refused profiles**
    (`settings/FediverseAccounts.jsx`), for administrators too: the profiles
    refused one by one, from other servers,
    newest first, with the network and why, a search, and a button to let

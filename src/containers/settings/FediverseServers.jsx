@@ -19,6 +19,8 @@ import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import List from '@mui/material/List';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import TextField from '@mui/material/TextField';
@@ -26,6 +28,11 @@ import Typography from '@mui/material/Typography';
 
 import FediverseIcon from '@mui/icons-material/Hub';
 import RemoveIcon from '@mui/icons-material/Delete';
+import DownloadIcon from '@mui/icons-material/Download';
+import ImportIcon from '@mui/icons-material/UploadFile';
+import MoreIcon from '@mui/icons-material/MoreVert';
+
+import MenuItemLabel from '../../components/MenuItemLabel';
 
 import Progress from '../../components/Progress';
 import actions from '../../actions';
@@ -52,6 +59,11 @@ const SEARCH_WAIT = 300;
 // scrolling. Refusing one is done in a dialog, opened from the foot of the
 // card: a form there would be a long way to read past.
 //
+// Many at once come from a file, Mastodon's CSV or one name a line, as
+// communities share them (roadmap row 108): in the ⋮ of the card's header,
+// with Download, the list as the same CSV. A file is looked at first; the
+// dialog says what it would do, and nothing changes until Refuse.
+//
 // Refusing a server does not reach back. People from it who are already
 // kept here stay, with their posts; that is said where one is refused,
 // since the opposite is what most would expect.
@@ -70,6 +82,11 @@ const FediverseServers = ({
   const [domain, setDomain] = useState('');
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [menuAt, setMenuAt] = useState(null);
+  // The file chosen, and what it would do, while its dialog is open.
+  const [file, setFile] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const chooser = useRef(null);
 
   // Answers come back in the order the server sends them, not the order
   // they were asked in: only the latest is kept.
@@ -168,6 +185,81 @@ const FediverseServers = ({
       });
   };
 
+  const choose = (event) => {
+    const chosen = event.target.files && event.target.files[0];
+    // The same file may be chosen again.
+    chooser.current.value = '';
+    if (!chosen) {
+      return null;
+    }
+    setSubmitting(true);
+    return api.federation.importBlocks(chosen)
+      .then(({ data }) => {
+        setFile(chosen);
+        setSummary(data);
+      })
+      .catch((err) => {
+        alertError(i18n.t(`settings:fediverse.errors.${federation.reasonOf(err)}`, {
+          defaultValue: i18n.t('settings:fediverse.errors.generic'),
+        }));
+      })
+      .finally(() => {
+        setSubmitting(false);
+      });
+  };
+
+  const closeImport = () => {
+    setFile(null);
+    setSummary(null);
+  };
+
+  const applyImport = () => {
+    setSubmitting(true);
+    return api.federation.importBlocks(file, true)
+      .then(({ data }) => {
+        alertSuccess(i18n.t('settings:fediverse.file.done', { count: data.new.count }));
+        closeImport();
+        return load(query, 0);
+      })
+      .catch((err) => {
+        alertError(i18n.t(`settings:fediverse.errors.${federation.reasonOf(err)}`, {
+          defaultValue: i18n.t('settings:fediverse.errors.generic'),
+        }));
+      })
+      .finally(() => {
+        setSubmitting(false);
+      });
+  };
+
+  const download = () => {
+    setMenuAt(null);
+    return api.federation.exportBlocks()
+      .then((result) => {
+        const url = URL.createObjectURL(result.data);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'refused-servers.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+      })
+      .catch(() => {
+        alertError(i18n.t('settings:fediverse.errors.generic'));
+      });
+  };
+
+  // What the file would do, a sentence for each kind there is: the new
+  // ones first, with a few of their names.
+  const said = summary ? [
+    summary.new.count > 0 ?
+      i18n.t('settings:fediverse.file.new', { count: summary.new.count }) :
+      i18n.t('settings:fediverse.file.none'),
+    ...['already', 'severity', 'unreadable'].filter((kind) => {
+      return summary[kind].count > 0;
+    }).map((kind) => {
+      return i18n.t(`settings:fediverse.file.${kind}`, { count: summary[kind].count });
+    }),
+  ] : [];
+
   const searching = query !== '';
   // Nothing to search until there is something refused.
   const showSearch = searching || total > 0;
@@ -187,9 +279,49 @@ const FediverseServers = ({
           </Typography>
           }
         subheader={i18n.t('settings:fediverse.cDescription')}
+        action={!absent &&
+          <IconButton
+            aria-label={i18n.t('settings:fediverse.file.more')}
+            aria-haspopup="menu"
+            onClick={(event) => {
+              setMenuAt(event.currentTarget);
+            }}
+          >
+            <MoreIcon />
+          </IconButton>}
+      />
+      <Menu
+        anchorEl={menuAt}
+        open={Boolean(menuAt)}
+        onClose={() => {
+          setMenuAt(null);
+        }}
+      >
+        <MenuItem
+          onClick={() => {
+            setMenuAt(null);
+            chooser.current.click();
+          }}
+        >
+          <MenuItemLabel icon={<ImportIcon fontSize="small" />}>
+            {i18n.t('settings:fediverse.file.import')}
+          </MenuItemLabel>
+        </MenuItem>
+        <MenuItem onClick={download} disabled={total === 0 && !searching}>
+          <MenuItemLabel icon={<DownloadIcon fontSize="small" />}>
+            {i18n.t('settings:fediverse.file.download')}
+          </MenuItemLabel>
+        </MenuItem>
+      </Menu>
+      <input
+        ref={chooser}
+        type="file"
+        accept=".csv,.txt,text/csv,text/plain"
+        onChange={choose}
+        hidden
       />
       <Divider />
-      {isFetching && <LinearProgress />}
+      {(isFetching || (submitting && !open)) && <LinearProgress />}
 
       {absent &&
       <CardContent>
@@ -342,11 +474,59 @@ const FediverseServers = ({
           </DialogActions>
         </form>
       </Dialog>
+
+      <Dialog
+        open={Boolean(summary)}
+        onClose={closeImport}
+        aria-labelledby="refuse-servers-file-title"
+        fullWidth
+      >
+        <DialogTitle id="refuse-servers-file-title">
+          {i18n.t('settings:fediverse.file.title')}
+        </DialogTitle>
+        {summary &&
+        <DialogContent>
+          {said.map((line, index) => {
+            return (
+              <DialogContentText key={line} sx={{ mb: 1 }}>
+                {line}
+                {index === 0 && summary.new.count > 0 &&
+                  ` ${i18n.t('settings:fediverse.file.some', { names: summary.new.some.join(', ') })}`}
+              </DialogContentText>
+            );
+          })}
+          {summary.new.count > 0 &&
+          <Typography variant="body2" color="textSecondary">
+            {i18n.t('settings:fediverse.file.reason')}
+          </Typography>}
+        </DialogContent>}
+        {summary && summary.new.count > 0 ?
+          <DialogActions>
+            <Button fullWidth onClick={closeImport} variant="outlined">
+              {i18n.t('settings:fediverse.cancel')}
+            </Button>
+            <Button
+              fullWidth
+              color="secondary"
+              variant="contained"
+              onClick={applyImport}
+              disabled={submitting}
+            >
+              {i18n.t('settings:fediverse.file.refuse', { count: summary.new.count })}
+            </Button>
+          </DialogActions> :
+          <DialogActions>
+            <Button onClick={closeImport}>
+              {i18n.t('settings:fediverse.file.close')}
+            </Button>
+          </DialogActions>}
+      </Dialog>
     </>
   );
 };
 
 FediverseServers.propTypes = {
+
   alertSuccess: PropTypes.func.isRequired,
   alertError: PropTypes.func.isRequired,
 };

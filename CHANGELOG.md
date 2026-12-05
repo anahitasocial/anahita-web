@@ -21,6 +21,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    line under the picture that opens the rest, and "Taken on" beside
    "Posted on". Only for those who turn on Settings › Privacy › "Show
    camera details", off until then; never where a photo was taken.
+3. **Refusing servers from a file:** in Server settings › Federated ›
+   Refused servers, the ⋮ holds Import, for a list shared as Mastodon's CSV
+   or one name a line, and Download, the list as the same CSV. A file is
+   looked at first: a dialog says how many it would refuse, how many are
+   refused already and what is left out, and nothing changes until Refuse.
 
 ### Changed
 

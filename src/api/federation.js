@@ -116,6 +116,24 @@ const deleteBlock = (domain) => {
   return axios.delete(`/activitypub/blocks/${encodeURIComponent(domain)}`);
 };
 
+// Servers refused from a file, Mastodon's CSV or one name a line (roadmap
+// row 108): looked at first, when `apply` is false, and nothing changes;
+// the answer says how many are new, refused already, left out for their
+// severity, and not names, with a few of each.
+const importBlocks = (file, apply = false) => {
+  const form = new FormData();
+  form.append('file', file);
+  if (apply) {
+    form.append('apply', 'true');
+  }
+  return axios.post('/activitypub/blocks/import', form);
+};
+
+// The list as Mastodon's CSV, to share or to take to another server.
+const exportBlocks = () => {
+  return axios.get('/activitypub/blocks/export', { responseType: 'blob' });
+};
+
 // The accounts on other networks refused one by one, on the fediverse
 // and on Bluesky (anahita-services' docs/federation.md, "Accounts that are
 // refused"). For administrators. Newest first, a page at a time.
@@ -204,6 +222,8 @@ export default {
   blocks,
   addBlock,
   deleteBlock,
+  importBlocks,
+  exportBlocks,
   refusedAccounts,
   refuseAccount,
   letAccountBack,
