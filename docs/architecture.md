@@ -195,7 +195,7 @@ read.
 ### Explore
 
 `/explore`, `/explore/:tab`, and `/explore/people/local` and `/explore/people/remote` (`containers/explore`, roadmap row 185,
-[the plan](plans/explore.md)): what there is on the server, for somebody
+[the plan](plans/done/explore.md)): what there is on the server, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
 in the left menu, first of what there is to find, then Recommendations,
 People and the rest. Its tabs, Posts, People, Groups, Events, Channels,

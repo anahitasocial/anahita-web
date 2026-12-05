@@ -4,7 +4,7 @@
 an explore page … so people who are deciding to join or not can explore the
 content and people … People are visual, they want to see pictures, profiles,
 hashtags and locations." Planned the same day, after looking at Mastodon's
-and Bluesky's. See the [roadmap](roadmap.md) for order.*
+and Bluesky's. See the [roadmap](../roadmap.md) for order.*
 
 ## Contents
 
@@ -136,9 +136,10 @@ everybody who chose to be discovered.
    `EXPLORE_POSTS_MIN_REACTIONS`. Each tab at an address of its own, People's two too:
    `/explore/people/local` and `/explore/people/remote` (the user,
    2026-11-30; built that day in the web app).
-3. **The visitor's home page:** its buttons (People, Groups, Hashtags,
-   Locations, Channels) lead to Explore's tabs, `/explore/<tab>`, in place
-   of each list's own page. The rest that was phase 3, the Feeds tab,
+3. **The visitor's home page:** one Explore tile, beside About this
+   server, in place of the five buttons (People, Groups, Hashtags,
+   Locations, Channels) that led to each list's own page (the user,
+   2026-11-30). The rest that was phase 3, the Feeds tab,
    link-preview cards for each tab, pictures on trending hashtags and
    locations, and a Links tab, was left out by the user on 2026-11-30:
    "we already have enough for our explore page."
@@ -163,4 +164,4 @@ trending hashtags and locations, and a Links tab.
 | --- | --- | --- |
 | 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
 | 2. Posts, an address for every tab | ✅ | 2026-11-30: `min_reactions`, `discoverable_only` and `exclude.following` in feed definitions, `GET /feeds/explore/items` and `EXPLORE_POSTS_MIN_REACTIONS` in the services; the Posts tab, first, on the web; addresses for every tab |
-| 3. The visitor's home page | ⬜ | Its buttons to Explore's tabs; the rest left out, 2026-11-30 |
+| 3. The visitor's home page | ✅ | 2026-11-30: one Explore tile and About this server, a half each, then Support, Terms and Privacy (`assets/default/home/index.jsx`); the rest left out the same day |
