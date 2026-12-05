@@ -157,7 +157,9 @@ const useStyles = makeStyles()((theme) => {
         backgroundColor: theme.palette.action.hover,
         color: theme.palette.text.secondary,
       },
-      '& blockquote > :first-child': {
+      // The warning is switched off as for `& > :first-child` below: a
+      // quote may begin with a list, which :first-of-type would miss.
+      '& blockquote > :first-child/* emotion-disable-server-rendering-unsafe-selector-warning-please-do-not-use-this-the-warning-exists-for-a-reason */': {
         marginTop: 0,
       },
       '& blockquote > :last-child': {

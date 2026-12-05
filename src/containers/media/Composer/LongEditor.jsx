@@ -69,7 +69,8 @@ const textSx = (theme, height) => {
       bgcolor: 'action.hover',
       color: 'text.secondary',
     },
-    '& .ProseMirror blockquote > :first-child': { mt: 0 },
+    // The warning switched off as for the placeholder below.
+    '& .ProseMirror blockquote > :first-child/* emotion-disable-server-rendering-unsafe-selector-warning-please-do-not-use-this-the-warning-exists-for-a-reason */': { mt: 0 },
     '& .ProseMirror blockquote > :last-child': { mb: 0 },
     '& .ProseMirror a': { color: 'primary.main' },
     '& .ProseMirror pre': {
