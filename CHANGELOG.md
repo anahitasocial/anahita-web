@@ -43,6 +43,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 2. **Server settings › Federated has clearer tabs:** Refused servers,
    Refused profiles and Remote profiles, in place of Servers, Accounts and
    Profiles; on a mobile they scroll rather than wrap.
+3. **Adding to a long list is a + at its top:** Sign-up rules, Refused
+   servers, Refused profiles and OAuth clients, as Invites has it, so it is
+   there without scrolling to the end of the list.
+4. **Import says what a file may hold first:** in Refused servers, Import
+   opens a dialog with the columns read and an example, for somebody
+   making their own list, before a file is chosen.
 
 ## v1.3.12 Birth, 2026-12-01
 

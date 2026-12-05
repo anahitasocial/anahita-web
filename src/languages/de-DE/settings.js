@@ -122,6 +122,13 @@ export default {
       more: 'Mehr',
       import: 'Importieren',
       download: 'Herunterladen',
+      format: {
+        intro: 'Eine CSV-Datei, wie Mastodon die Server exportiert, die es sperrt, oder eine Textdatei mit einem Servernamen je Zeile. Höchstens 10.000 Zeilen und 1 MB. Die erste Zeile einer CSV nennt ihre Spalten, in beliebiger Reihenfolge; diese werden gelesen, die übrigen übergangen:',
+        domain: 'Der Name des Servers. Die einzige, die nötig ist.',
+        severity: 'suspend, oder nichts, lehnt ihn ab; silence und noop bleiben außen vor.',
+        public_comment: 'Warum, als Grund behalten.',
+        after: 'Noch ändert sich nichts: Was die Datei täte, wird zuerst gezeigt.',
+      },
       title: 'Server aus einer Datei ablehnen',
       new: '{{ count }} Server abzulehnen.',
       new_other: '{{ count }} Server abzulehnen.',

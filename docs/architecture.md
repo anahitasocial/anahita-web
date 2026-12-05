@@ -2125,17 +2125,20 @@ draws nothing (`utils/federation.js#isAbsent`).
    there is: the list with why, and a button to stop refusing one. The list is
    read fifty at a time as it is scrolled and searched on the server, by
    name or reason, since an installation that takes up somebody else's list
-   has thousands; a server is refused from a dialog, which says that
-   refusing it does not remove what already came from it. Many are refused
-   from a file, Mastodon's CSV or one name a line (roadmap row 108): Import
-   and Download are in the ⋮ of the card's header; a file chosen is sent to
-   be looked at, and a dialog says what it would do, a sentence for each
+   has thousands; a server is refused from a dialog, opened from the + in
+   the card's header, which says that refusing it does not remove what
+   already came from it. Many are refused from a file, Mastodon's CSV or
+   one name a line (roadmap row 108): Import and Download are in the ⋮
+   beside the +. Import first says what a file may hold, the three columns
+   read (`#domain`, `#severity`, `#public_comment`) and an example, for
+   somebody making their own; a file chosen is sent to be looked at, and a dialog says what it would do, a sentence for each
    kind, before **Refuse 312** sends it again to be applied
    (`api/federation.js`, `importBlocks`, `exportBlocks`). **Refused profiles**
    (`settings/FediverseAccounts.jsx`), for administrators too: the profiles
    refused one by one, from other servers,
    newest first, with the network and why, a search, and a button to let
-   one back; one is refused by a handle or an address from a dialog, which
+   one back; one is refused by a handle or an address from a dialog,
+   opened from the + in the card's header, which
    says that refusing it removes what is here of it. **Remote profiles**
    (`settings/FediverseProfiles.jsx`), for administrators too: who from other
    servers is kept here, newest first, with a search, and each can be refused.

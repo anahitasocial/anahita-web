@@ -2,13 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -92,6 +91,19 @@ const OAuthClients = ({
           </Typography>
         }
         subheader={i18n.t('settings:oauthClients.cDescription')}
+        // Adding is the header's +, as on the other lists, so it is there
+        // without scrolling past a long list (the user, 2026-12-05).
+        action={canAdd &&
+          <Tooltip title={i18n.t('settings:oauthClients.actions.add')}>
+            <IconButton
+              color="primary"
+              aria-label={i18n.t('settings:oauthClients.actions.add')}
+              onClick={onAdd}
+              size="large"
+            >
+              <AddIcon />
+            </IconButton>
+          </Tooltip>}
       />
       <Divider />
 
@@ -196,19 +208,6 @@ const OAuthClients = ({
             );
           })}
         </List>}
-
-      {canAdd &&
-        <CardActions sx={{ justifyContent: 'flex-end' }}>
-          <Button
-            fullWidth
-            color="primary"
-            variant="outlined"
-            startIcon={<AddIcon />}
-            onClick={onAdd}
-          >
-            {i18n.t('settings:oauthClients.actions.add')}
-          </Button>
-        </CardActions>}
     </Card>
   );
 };

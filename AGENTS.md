@@ -84,7 +84,11 @@ tone made specific; where they are silent, follow it.
 13. A card's main action goes in its action area at the bottom:
     `CardActions`, after `CardContent`, never inside it. Keep a list
     card's action row short: Download only on a post's own page. Share is
-    always the last action, after Download.
+    always the last action, after Download. A list that can grow long is
+    the exception: adding to it is a + in the card's header
+    (`CardHeader`'s `action`), its words in the tooltip and the accessible
+    name, so it is there without scrolling to the end (the user,
+    2026-12-05; Invites, Sign-up rules, Refused servers, OAuth clients).
 14. No Delete inside an edit form when the list or page has one already.
 15. A person's settings have a Federated tab for the networks it reaches,
     the fediverse and Bluesky; "Fediverse" is ActivityPub's alone (the

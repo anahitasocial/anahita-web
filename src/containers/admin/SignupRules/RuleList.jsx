@@ -7,7 +7,6 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Dialog from '@mui/material/Dialog';
@@ -22,8 +21,10 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
+import AddIcon from '@mui/icons-material/Add';
 import AddressIcon from '@mui/icons-material/Router';
 import DomainIcon from '@mui/icons-material/AlternateEmail';
 import RemoveIcon from '@mui/icons-material/Delete';
@@ -46,8 +47,8 @@ const DOMAINS = 'domains';
 // One kind of rule for sign-ups (roadmap row 190): the email domains, or
 // the addresses and ranges, each refused or sent to approval. A list read a
 // page at a time and searched on the server, a button beside each to stop
-// it, and a dialog to add one, opened from the foot of the card, as the
-// servers refused in Server settings are.
+// it, and a dialog to add one, opened from the header's +, as the servers
+// refused in Server settings are.
 const RuleList = ({
   kind,
   alertSuccess,
@@ -199,6 +200,22 @@ const RuleList = ({
           </Typography>
         }
         subheader={t('cDescription')}
+        // Adding is the header's +, as on the other lists, so it is there
+        // without scrolling past a long list (the user, 2026-12-05).
+        action={
+          <Tooltip title={t('open')}>
+            <IconButton
+              color="primary"
+              aria-label={t('open')}
+              onClick={() => {
+                setOpen(true);
+              }}
+              size="large"
+            >
+              <AddIcon />
+            </IconButton>
+          </Tooltip>
+        }
       />
       <Divider />
       {isFetching && <LinearProgress />}
@@ -269,19 +286,6 @@ const RuleList = ({
           })}
         </List>
       </InfiniteScroll>}
-
-      <CardActions>
-        <Button
-          fullWidth
-          color="secondary"
-          variant="contained"
-          onClick={() => {
-            setOpen(true);
-          }}
-        >
-          {t('open')}
-        </Button>
-      </CardActions>
 
       <Dialog
         open={open}

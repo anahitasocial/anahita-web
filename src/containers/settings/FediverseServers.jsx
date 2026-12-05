@@ -6,8 +6,8 @@ import { connect } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Dialog from '@mui/material/Dialog';
@@ -24,8 +24,10 @@ import MenuItem from '@mui/material/MenuItem';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
+import AddIcon from '@mui/icons-material/Add';
 import FediverseIcon from '@mui/icons-material/Hub';
 import RemoveIcon from '@mui/icons-material/Delete';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -45,6 +47,15 @@ const LIMIT = 50;
 // How long after the last key the list is asked for again.
 const SEARCH_WAIT = 300;
 
+// The columns of Mastodon's CSV that are read, and a file that uses them;
+// the rest are passed over. Not translated: they are the file's own words.
+const FILE_COLUMNS = ['domain', 'severity', 'public_comment'];
+const FILE_EXAMPLE = [
+  '#domain,#severity,#public_comment',
+  'spam.example,suspend,Spam',
+  'bots.example,,',
+].join('\n');
+
 // The servers this installation refuses, the Federated tab's Servers
 // (Fediverse.jsx): nothing is taken from them, nothing is sent to them,
 // and nobody on them can be looked up.
@@ -56,13 +67,15 @@ const SEARCH_WAIT = 300;
 // The list is read a page at a time and searched on the server. Most
 // installations refuse a few dozen servers, but one that takes up a list
 // somebody else keeps has thousands, and nobody finds a name in that by
-// scrolling. Refusing one is done in a dialog, opened from the foot of the
-// card: a form there would be a long way to read past.
+// scrolling. Refusing one is done in a dialog, opened from the +
+// in the card's header: a form there would be a long way to read past.
 //
 // Many at once come from a file, Mastodon's CSV or one name a line, as
 // communities share them (roadmap row 108): in the ⋮ of the card's header,
-// with Download, the list as the same CSV. A file is looked at first; the
-// dialog says what it would do, and nothing changes until Refuse.
+// with Download, the list as the same CSV. Import says first what a file
+// may hold, for somebody making their own (the user, 2026-12-05); a file
+// chosen is looked at, the dialog says what it would do, and nothing
+// changes until Refuse.
 //
 // Refusing a server does not reach back. People from it who are already
 // kept here stay, with their posts; that is said where one is refused,
@@ -83,6 +96,8 @@ const FediverseServers = ({
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [menuAt, setMenuAt] = useState(null);
+  // What a file may hold, said before one is chosen.
+  const [explaining, setExplaining] = useState(false);
   // The file chosen, and what it would do, while its dialog is open.
   const [file, setFile] = useState(null);
   const [summary, setSummary] = useState(null);
@@ -279,16 +294,31 @@ const FediverseServers = ({
           </Typography>
           }
         subheader={i18n.t('settings:fediverse.cDescription')}
+        // Adding is the header's +, beside the file's menu, so it is there
+        // without scrolling past a long list (the user, 2026-12-05).
         action={!absent &&
-          <IconButton
-            aria-label={i18n.t('settings:fediverse.file.more')}
-            aria-haspopup="menu"
-            onClick={(event) => {
-              setMenuAt(event.currentTarget);
-            }}
-          >
-            <MoreIcon />
-          </IconButton>}
+          <Box sx={{ display: 'flex' }}>
+            <Tooltip title={i18n.t('settings:fediverse.open')}>
+              <IconButton
+                color="primary"
+                aria-label={i18n.t('settings:fediverse.open')}
+                onClick={() => {
+                  setOpen(true);
+                }}
+              >
+                <AddIcon />
+              </IconButton>
+            </Tooltip>
+            <IconButton
+              aria-label={i18n.t('settings:fediverse.file.more')}
+              aria-haspopup="menu"
+              onClick={(event) => {
+                setMenuAt(event.currentTarget);
+              }}
+            >
+              <MoreIcon />
+            </IconButton>
+          </Box>}
       />
       <Menu
         anchorEl={menuAt}
@@ -300,7 +330,7 @@ const FediverseServers = ({
         <MenuItem
           onClick={() => {
             setMenuAt(null);
-            chooser.current.click();
+            setExplaining(true);
           }}
         >
           <MenuItemLabel icon={<ImportIcon fontSize="small" />}>
@@ -400,20 +430,6 @@ const FediverseServers = ({
           </List>
         </InfiniteScroll>}
 
-        {/* Last, so the list ends on its own line and not on the
-                edge of the card. */}
-        <CardActions sx={{ justifyContent: 'flex-end' }}>
-          <Button
-            fullWidth
-            color="secondary"
-            variant="contained"
-            onClick={() => {
-              setOpen(true);
-            }}
-          >
-            {i18n.t('settings:fediverse.open')}
-          </Button>
-        </CardActions>
       </>}
 
       <Dialog
@@ -473,6 +489,77 @@ const FediverseServers = ({
             </Button>
           </DialogActions>
         </form>
+      </Dialog>
+
+      <Dialog
+        open={explaining}
+        onClose={() => {
+          setExplaining(false);
+        }}
+        aria-labelledby="refuse-servers-format-title"
+        fullWidth
+      >
+        <DialogTitle id="refuse-servers-format-title">
+          {i18n.t('settings:fediverse.file.title')}
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText variant="body2">
+            {i18n.t('settings:fediverse.file.format.intro')}
+          </DialogContentText>
+          <List dense disablePadding>
+            {FILE_COLUMNS.map((column) => {
+              return (
+                <ListItem key={column} disableGutters>
+                  <ListItemText
+                    primary={`#${column}`}
+                    secondary={i18n.t(`settings:fediverse.file.format.${column}`)}
+                    slotProps={{ primary: { sx: { fontFamily: 'monospace' } } }}
+                  />
+                </ListItem>
+              );
+            })}
+          </List>
+          <Typography
+            component="pre"
+            variant="caption"
+            sx={{
+              display: 'block',
+              fontFamily: 'monospace',
+              bgcolor: 'action.hover',
+              borderRadius: 1,
+              p: 1,
+              my: 1,
+              overflowX: 'auto',
+            }}
+          >
+            {FILE_EXAMPLE}
+          </Typography>
+          <DialogContentText variant="body2">
+            {i18n.t('settings:fediverse.file.format.after')}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            fullWidth
+            variant="outlined"
+            onClick={() => {
+              setExplaining(false);
+            }}
+          >
+            {i18n.t('settings:fediverse.cancel')}
+          </Button>
+          <Button
+            fullWidth
+            color="secondary"
+            variant="contained"
+            onClick={() => {
+              setExplaining(false);
+              chooser.current.click();
+            }}
+          >
+            {i18n.t('settings:fediverse.file.import')}
+          </Button>
+        </DialogActions>
       </Dialog>
 
       <Dialog

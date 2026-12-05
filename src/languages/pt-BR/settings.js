@@ -122,6 +122,13 @@ export default {
       more: 'Mais',
       import: 'Importar',
       download: 'Baixar',
+      format: {
+        intro: 'Um arquivo CSV, como o Mastodon exporta os servidores que bloqueia, ou um arquivo de texto com o nome de um servidor por linha. No máximo 10.000 linhas e 1 MB. A primeira linha de um CSV nomeia suas colunas, em qualquer ordem; estas são lidas, e as demais ignoradas:',
+        domain: 'O nome do servidor. A única necessária.',
+        severity: 'suspend, ou nada, o recusa; silence e noop ficam de fora.',
+        public_comment: 'Por quê, guardado como motivo.',
+        after: 'Nada muda ainda: o que o arquivo faria é mostrado primeiro.',
+      },
       title: 'Recusar servidores a partir de um arquivo',
       new: '{{ count }} servidor a recusar.',
       new_other: '{{ count }} servidores a recusar.',

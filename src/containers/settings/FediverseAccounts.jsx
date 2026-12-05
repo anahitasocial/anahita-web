@@ -7,7 +7,6 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Dialog from '@mui/material/Dialog';
@@ -22,8 +21,10 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
+import AddIcon from '@mui/icons-material/Add';
 import RefusedIcon from '@mui/icons-material/PersonOffOutlined';
 import RemoveIcon from '@mui/icons-material/Delete';
 
@@ -200,6 +201,21 @@ const FediverseAccounts = ({
           </Typography>
         }
         subheader={i18n.t('settings:fediverse.accounts.cDescription')}
+        // Adding is the header's +, so it is there without scrolling past
+        // a long list (the user, 2026-12-05).
+        action={!absent &&
+          <Tooltip title={i18n.t('settings:fediverse.accounts.open')}>
+            <IconButton
+              color="primary"
+              aria-label={i18n.t('settings:fediverse.accounts.open')}
+              onClick={() => {
+                setOpen(true);
+              }}
+              size="large"
+            >
+              <AddIcon />
+            </IconButton>
+          </Tooltip>}
       />
       <Divider />
       {isFetching && <LinearProgress />}
@@ -281,21 +297,6 @@ const FediverseAccounts = ({
                 })}
               </List>
             </InfiniteScroll>}
-
-          {/* Last, so the list ends on its own line and not on the edge
-              of the card. */}
-          <CardActions sx={{ justifyContent: 'flex-end' }}>
-            <Button
-              fullWidth
-              color="secondary"
-              variant="contained"
-              onClick={() => {
-                setOpen(true);
-              }}
-            >
-              {i18n.t('settings:fediverse.accounts.open')}
-            </Button>
-          </CardActions>
         </>}
 
       <Dialog

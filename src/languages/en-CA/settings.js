@@ -122,6 +122,13 @@ export default {
       more: 'More',
       import: 'Import',
       download: 'Download',
+      format: {
+        intro: 'A CSV file, as Mastodon exports the servers it blocks, or a text file with one server’s name a line. At most 10,000 lines and 1 MB. A CSV’s first line names its columns, in any order; these are read, and the rest passed over:',
+        domain: 'The server’s name. The only one needed.',
+        severity: 'suspend, or nothing, refuses it; silence and noop are left out.',
+        public_comment: 'Why, kept as its reason.',
+        after: 'Nothing changes yet: what the file would do is shown first.',
+      },
       title: 'Refuse servers from a file',
       new: '{{ count }} server to refuse.',
       new_other: '{{ count }} servers to refuse.',
