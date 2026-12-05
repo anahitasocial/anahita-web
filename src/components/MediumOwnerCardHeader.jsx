@@ -7,6 +7,7 @@ import Link from '@mui/material/Link';
 
 import ActorAvatar from './ActorAvatar';
 import ActorHandle from './ActorHandle';
+import VerifiedMark from './VerifiedMark';
 import NodeType from '../proptypes/Node';
 import utils from '../utils';
 
@@ -52,15 +53,18 @@ const MediumOwner = ({
               display: 'flex', alignItems: 'baseline', columnGap: 1, flexWrap: 'wrap', minWidth: 0,
             }}
           >
-            <Link
-              href={url}
-              variant="body1"
-              color="textPrimary"
-              underline="hover"
-              sx={{ fontWeight: 500 }}
-            >
-              {owner.name}
-            </Link>
+            <span>
+              <Link
+                href={url}
+                variant="body1"
+                color="textPrimary"
+                underline="hover"
+                sx={{ fontWeight: 500 }}
+              >
+                {owner.name}
+              </Link>
+              <VerifiedMark actor={owner} />
+            </span>
             <ActorHandle actor={owner} variant="body2" />
           </Box>
         }

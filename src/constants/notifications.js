@@ -38,6 +38,9 @@ const KINDS = [
   // The administrators gave the reader's post a content warning
   // (anahita-services row 122, phase 4).
   'medium_warned',
+  // The reader's profile, or one they look after, is no longer verified:
+  // its domain's record has been missing a week (anahita-services row 63).
+  'domain_lapsed',
 ];
 
 export default {

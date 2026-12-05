@@ -35,6 +35,7 @@ export default {
   undo: 'Undo',
   adminAdd: '<0>{{subject}}</0> is now an admin of <2>{{target}}</2>',
   mediumWarned: 'The administrators gave your <1>post</1> a content warning',
+  domainLapsed: '<2>{{target}}</2> is no longer verified: the domain’s record has been missing for a week',
   other: 'Something new from <0>{{subject}}</0>',
   bell_one: 'Notifications, {{count}} unread',
   bell_other: 'Notifications, {{count}} unread',

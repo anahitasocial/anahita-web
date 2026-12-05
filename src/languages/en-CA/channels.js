@@ -83,10 +83,6 @@ export default {
     disconnectTitle: 'Disconnect its feed?',
     disconnectText: 'What the site publishes will stop coming here. The posts it brought stay.',
   },
-  // In its About card.
-  about: {
-    verified: 'Verified',
-  },
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'What it posts',

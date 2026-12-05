@@ -24,6 +24,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    tell Bluesky". It is sent from their account, as Bluesky has reports
    made, and the line beside the tick says Bluesky's moderators see it is
    theirs.
+4. **Verified domains:** a person, a group or a channel can prove it holds
+   a domain by a DNS record, from the Domain card in its settings, and is
+   then shown with a tick after its name, the domain in its tooltip and in
+   the About card. Gone a week, the tick comes off and its owner is told.
+   Needs Anahita Services from Embryo.
+
+### Changed
+
+1. A channel's website is ticked in its About card only when its host is
+   the channel's verified domain, as any profile's is.
 
 ## v1.3.13 Birth, 2026-12-05
 

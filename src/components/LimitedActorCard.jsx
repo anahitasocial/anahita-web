@@ -12,6 +12,7 @@ import Typography from '@mui/material/Typography';
 import LockIcon from '@mui/icons-material/LockOutlined';
 
 import ActorAvatar from './ActorAvatar';
+import VerifiedMark from './VerifiedMark';
 import i18n from '../languages';
 import utils from '../utils';
 
@@ -34,9 +35,12 @@ const LimitedActorCard = ({
       <CardHeader
         avatar={<ActorAvatar actor={actor} linked />}
         title={
-          <Link href={getURL(actor)} color="inherit" underline="hover">
-            {getActorName(actor)}
-          </Link>
+          <>
+            <Link href={getURL(actor)} color="inherit" underline="hover">
+              {getActorName(actor)}
+            </Link>
+            <VerifiedMark actor={actor} />
+          </>
         }
         subheader={actor.alias ? `@${actor.alias}` : null}
         slotProps={{

@@ -82,10 +82,6 @@ export default {
     disconnectTitle: 'Seinen Feed trennen?',
     disconnectText: 'Was die Website veröffentlicht, kommt nicht mehr hierher. Die Beiträge, die schon da sind, bleiben.',
   },
-  // In its About card.
-  about: {
-    verified: 'Bestätigt',
-  },
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'Was er veröffentlicht',

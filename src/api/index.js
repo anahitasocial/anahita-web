@@ -57,6 +57,7 @@ import session from './session';
 import socialgraph from './socialgraph';
 import handles from './handles';
 import channelConnect from './channelConnect';
+import profileDomain from './profileDomain';
 import inbounds from './inbounds';
 import tagGraph from './tag_graph';
 import totp from './totp';
@@ -157,6 +158,7 @@ const apis = {
   // Connecting a website. The `channels` namespace below is the channel as an
   // actor, like `groups`.
   channelConnect,
+  profileDomain,
   hashtags,
   is,
   likes,

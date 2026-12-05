@@ -7,6 +7,7 @@ import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 
 import ActorAvatar from './ActorAvatar';
+import VerifiedMark from './VerifiedMark';
 import i18n from '../languages';
 import utils from '../utils';
 
@@ -40,9 +41,12 @@ const ProfileRow = ({
       <ListItemText
         sx={{ minWidth: 0, flex: '1 1 120px' }}
         primary={
-          <Link href={getURL(actor)} color="inherit" underline="hover" sx={{ display: 'block', ...oneLine }}>
-            {getActorName(actor)}
-          </Link>
+          <Box component="span" sx={{ display: 'flex', alignItems: 'center', minWidth: 0 }}>
+            <Link href={getURL(actor)} color="inherit" underline="hover" sx={{ display: 'block', ...oneLine }}>
+              {getActorName(actor)}
+            </Link>
+            <VerifiedMark actor={actor} />
+          </Box>
         }
         secondary={
           <>

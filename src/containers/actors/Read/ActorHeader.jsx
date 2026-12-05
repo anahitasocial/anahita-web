@@ -11,6 +11,7 @@ import Typography from '@mui/material/Typography';
 
 import SocialgraphMeta from './SocialgraphMeta';
 import ScheduledDeletion from '../../../components/ScheduledDeletion';
+import VerifiedMark from '../../../components/VerifiedMark';
 import ActorType from '../../../proptypes/Actor';
 import i18n from '../../../languages';
 import utils from '../../../utils';
@@ -137,6 +138,7 @@ const ActorHeader = ({
           }}
         >
           {getActorName(actor)}
+          <VerifiedMark actor={actor} />
           {pronouns &&
             <Box
               component="span"

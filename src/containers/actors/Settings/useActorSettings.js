@@ -118,7 +118,6 @@ const useActorSettings = (namespace, selectedTab = ITEMS.INFO) => {
   const tabs = getGroupTabs({
     canDelete,
     isAdmin,
-    infoHasCard: isEvent,
     canCancel,
     isChannel,
   });

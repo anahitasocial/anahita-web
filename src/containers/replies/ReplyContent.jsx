@@ -9,6 +9,7 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 import ActorHandle from '../../components/ActorHandle';
+import VerifiedMark from '../../components/VerifiedMark';
 import AudioPlayer from '../../components/AudioPlayer';
 import EntityBody from '../../components/NodeBody';
 import LinkPreviewCard from '../../components/LinkPreviewCard';
@@ -74,6 +75,7 @@ const ReplyContent = ({
               {getActorName(author)}
             </Link> :
             getActorName(author)}
+          <VerifiedMark actor={author} />
         </Typography>
         {/* Their handle in grey: @ana here, and the whole handle for
             somebody on another server, which says where they are. */}

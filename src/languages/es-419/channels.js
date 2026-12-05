@@ -82,10 +82,6 @@ export default {
     disconnectTitle: '¿Desconectar su feed?',
     disconnectText: 'Lo que el sitio publique dejará de llegar aquí. Las publicaciones que ya trajo se quedan.',
   },
-  // In its About card.
-  about: {
-    verified: 'Verificado',
-  },
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'Lo que publica',

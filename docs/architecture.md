@@ -299,7 +299,7 @@ history. The main paths:
 | `/people/:id/settings/:section` | A person's settings, grouped into sections |
 | `/groups`, `/groups/:id` | Groups, and a group. `:id` is `<id>-<slug>` |
 | `/groups/:id/settings` | A group's settings |
-| `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info, Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
+| `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
 | `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
@@ -1366,6 +1366,27 @@ A profile's settings keep two things apart:
 A setting goes where its question does. What somebody is shown, such as
 which recommendations, is neither, and is chosen where it is shown.
 
+### A verified domain
+
+A person, a group or a channel may prove it holds a domain by a TXT
+record (anahita-services roadmap row 63; its `docs/profiles.md`, "Its
+domain"):
+
+1. **The Domain card** (`actors/Settings/Domain.jsx`), in a person's
+   Account section after Info, and on a group's or a channel's Info tab
+   under its info. Add domain asks for the domain, then the record to add,
+   its name and value each copied when pressed; Check looks for it at
+   once, and the line under the record says what was found. Adding,
+   changing and removing ask for a step-up first (`useStepUp`). A
+   channel's domain comes from its feed, and is changed only with the feed.
+2. **The mark** (`components/VerifiedMark.jsx`), a tick after the name
+   wherever a profile's name is drawn: the top of its page, its card, a
+   row in a list, a post's and a reply's header, an embed. Its tooltip
+   names the domain. Only when `verified` and `verified_domain` are both
+   sent; a post's `author` carries them too.
+3. **When it lapses,** gone a week, the person, or the admins, are told
+   (`notifications:domainLapsed`), and the card shows the record again.
+
 ### Sharing
 
 Share is the paper plane. It opens one dialog for the whole app
@@ -1752,7 +1773,8 @@ desktop, left aligned:
    viewer may use, and the ⋮ menu. They were a row of their own under
    everything, which left a band of white.
 3. **The name, with the pronouns after it** in a lighter grey, "Sarah Noble
-   (they/them)".
+   (they/them)", and the verified mark after the name when the profile
+   proved a domain (see *A verified domain*).
 4. **The handle,** and "· Follows you" after it for somebody who follows
    the viewer. Under it, for somebody from another server who moved their
    account, "Moved to" and the new handle, a link (`moved_to`); View new
@@ -1770,7 +1792,8 @@ What the profile says of itself, then one list (`actors/Read/About.jsx`):
 
 | Row | Shown for |
 | --- | --- |
-| Website, or the network somebody from elsewhere is on | A profile with a website; a channel's is its verified domain |
+| Website, or the network somebody from elsewhere is on | A profile with a website, ticked when its host is the verified domain or under it |
+| Verified domain, a link to it | A verified profile whose website is not on its domain |
 | Fediverse, the handle whole, `@ana@banu.io`, copied when pressed | A person or a channel here that is on the fediverse. Whether they are is asked of WebFinger, as another server would ask (`actors/Read/useFediverseHandle.js`): it answers for those who turned federation on and for nobody else, so nothing in the profile says it |
 | Joined, or Created for a group or a channel, as month and year | Every profile here but an event, whose own date is what matters; not somebody from elsewhere, who joined their own server |
 | Where, with the maps it opens in | An event with an address |

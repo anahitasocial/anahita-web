@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import Link from '@mui/material/Link';
 import Truncate from 'react-truncate';
 import ActorHandle from './ActorHandle';
+import VerifiedMark from './VerifiedMark';
 import ActorType from '../proptypes/Actor';
 import utils from '../utils';
 
@@ -34,6 +35,7 @@ const ActorTitle = (props) => {
               {getActorName(actor)}
             </Truncate>
           </Link>
+          <VerifiedMark actor={actor} />
         </Typography>}
       {!linked &&
         <Typography
@@ -42,6 +44,7 @@ const ActorTitle = (props) => {
           <Truncate>
             {getActorName(actor)}
           </Truncate>
+          <VerifiedMark actor={actor} />
         </Typography>}
     </>
   );

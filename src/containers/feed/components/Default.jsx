@@ -16,6 +16,7 @@ import ReadMore from '../../../components/ReadMore';
 import ActorAvatar from '../../../components/ActorAvatar';
 import NodeType from '../../../proptypes/Node';
 import ActorHandle from '../../../components/ActorHandle';
+import VerifiedMark from '../../../components/VerifiedMark';
 import LongSummary, { isLong, SummaryPicture } from '../../../components/LongSummary';
 import PostedOn, { isElsewhere } from '../../../components/PostedOn';
 import openOnClick from '../../../utils/openOnClick';
@@ -130,11 +131,14 @@ const FeedCardDefault = ({
               display: 'flex', alignItems: 'baseline', columnGap: 1, flexWrap: 'wrap', minWidth: 0,
             }}
           >
-            {node.author.id > 0 ? (
-              <Link href={getURL(node.author)}>
-                {authorName}
-              </Link>
-            ) : authorName}
+            <span>
+              {node.author.id > 0 ? (
+                <Link href={getURL(node.author)}>
+                  {authorName}
+                </Link>
+              ) : authorName}
+              <VerifiedMark actor={node.author} />
+            </span>
             {/* Where it was made, in place of the handle, which would not
                 fit beside it on a mobile. */}
             {onAnother ?

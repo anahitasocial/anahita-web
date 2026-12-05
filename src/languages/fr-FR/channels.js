@@ -81,9 +81,6 @@ export default {
     disconnectTitle: 'Déconnecter son fil ?',
     disconnectText: 'Ce que le site publie n’arrivera plus ici. Les publications déjà venues restent.',
   },
-  about: {
-    verified: 'Vérifié',
-  },
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'Ce qu’elle publie',

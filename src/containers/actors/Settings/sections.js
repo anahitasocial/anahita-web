@@ -80,6 +80,8 @@ const ALL_SECTIONS = [
     key: SECTIONS.ACCOUNT,
     items: [
       { key: ITEMS.INFO, bare: true, viewerOnly: false },
+      // Right under what the profile says of itself. Brings its own Card.
+      { key: ITEMS.DOMAIN, bare: false, viewerOnly: false },
       { key: ITEMS.EMAIL, bare: false, viewerOnly: true },
       { key: ITEMS.USERNAME, bare: false, viewerOnly: true },
       // What you agreed to, and when. Yours to see without asking an

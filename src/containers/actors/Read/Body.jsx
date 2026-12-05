@@ -132,8 +132,8 @@ const ActorBody = ({
   const besidePosts = columns && value === 'feed';
   const [detailsRef, detailsTop] = useStickyColumn(sideTabs || besidePosts);
 
-  const hasAbout = actor.body || actor.websiteUrl || eventDetails.hasWhere(actor) ||
-    utils.federation.isRemote(actor) || hasRules || addRules;
+  const hasAbout = actor.body || actor.websiteUrl || actor.verified ||
+    eventDetails.hasWhere(actor) || utils.federation.isRemote(actor) || hasRules || addRules;
 
   // What the profile says about itself: the first items in columns, and
   // otherwise beside its posts or above them. Who looks after it (a

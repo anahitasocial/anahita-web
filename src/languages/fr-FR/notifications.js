@@ -35,6 +35,7 @@ export default {
   undo: 'Annuler',
   adminAdd: '<0>{{subject}}</0> fait désormais partie des admins de <2>{{target}}</2>',
   mediumWarned: 'Les administrateurs ont donné un avertissement à votre <1>publication</1>',
+  domainLapsed: '<2>{{target}}</2> n’est plus vérifié : l’enregistrement du domaine manque depuis une semaine',
   other: 'Du nouveau de <0>{{subject}}</0>',
   bell_one: 'Notifications, {{count}} non lue',
   bell_other: 'Notifications, {{count}} non lues',

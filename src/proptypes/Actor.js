@@ -31,6 +31,10 @@ export default shape({
     ordering: number, // The order in which the feature should be processed
   })),
   commands: arrayOf(string),
+  // It proved it holds a domain (anahita-services roadmap row 63), and
+  // which, as people read it.
+  verified: bool,
+  verifiedDomain: string,
   avatarUrls: imageUrls,
   coverUrls: imageUrls,
   administrators: arrayOf(personType),

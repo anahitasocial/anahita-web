@@ -9,6 +9,9 @@
 // Item keys. These double as i18n lookups and as React keys.
 export const ITEMS = {
   INFO: 'info',
+  // The domain it proved it holds, and the mark beside its name
+  // (anahita-services roadmap row 63): a person's, a group's, a channel's.
+  DOMAIN: 'domain',
   ADMINS: 'admins',
   EMAIL: 'email',
   USERNAME: 'username',

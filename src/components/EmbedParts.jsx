@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 
 import ActorAvatar from './ActorAvatar';
 import ActorHandle from './ActorHandle';
+import VerifiedMark from './VerifiedMark';
 import SmartLink from './SmartLink';
 import plainText from '../utils/plainText';
 import utils from '../utils';
@@ -111,6 +112,7 @@ const Who = ({ actor, size = 24, byline = false }) => {
         >
           {getActorName(actor)}
         </Link>
+        <VerifiedMark actor={actor} />
       </Typography>
       <ActorHandle actor={actor} />
     </Box>

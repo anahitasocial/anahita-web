@@ -91,6 +91,14 @@ const ActorBodyAbout = (props) => {
   // verified, which is what says who is behind it.
   const isChannel = (actor.type || '').includes('.channel.');
   const siteShown = isChannel ? hostOf(websiteUrl) : websiteUrl;
+  // The domain it proved it holds (anahita-services roadmap row 63): the
+  // mark on its website, when the website is on it, and otherwise a line
+  // of its own, so that it is not said twice.
+  const verifiedDomain = !remote && actor.verified ? actor.verifiedDomain : '';
+  const siteHost = websiteUrl ? hostOf(websiteUrl) : '';
+  const siteVerified = Boolean(verifiedDomain) && Boolean(siteHost) &&
+    (siteHost === verifiedDomain || siteHost.endsWith(`.${verifiedDomain}`));
+  const domainLine = Boolean(verifiedDomain) && !siteVerified;
 
   // Its handle on the fediverse, copied when pressed, for somebody on
   // Mastodon to follow it by: a person's or a website's that is on it.
@@ -110,7 +118,8 @@ const ActorBodyAbout = (props) => {
   // joined their own server, not this one.
   const isPerson = (actor.type || '').includes('.person-service.person.');
   const since = !remote && !events.isEvent(actor) ? monthYear(actor.createdAt) : '';
-  const hasList = Boolean(address || event.hasAddress || websiteUrl || fediverseHandle || since);
+  const hasList = Boolean(address || event.hasAddress || websiteUrl || domainLine ||
+    fediverseHandle || since);
 
   return (
     <Card component="section">
@@ -173,15 +182,31 @@ const ActorBodyAbout = (props) => {
                       sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
                     >
                       {siteShown}
-                      {isChannel &&
+                      {siteVerified &&
                         <VerifiedIcon
                           fontSize="small"
                           color="primary"
-                          titleAccess={i18n.t('channels:about.verified')}
+                          titleAccess={i18n.t('actor:domain.mark', { domain: verifiedDomain })}
                         />}
                     </Typography>
                   }
                 />}
+            </ListItemButton>}
+          {domainLine &&
+            <ListItemButton
+              component="a"
+              href={`https://${verifiedDomain}`}
+              target="_blank"
+              rel="me nofollow noopener noreferrer"
+            >
+              <ListItemIcon>
+                <VerifiedIcon color="primary" />
+              </ListItemIcon>
+              <ListItemText
+                primary={i18n.t('actor:domain.about')}
+                secondary={verifiedDomain}
+                slotProps={{ secondary: { sx: { overflowWrap: 'anywhere' } } }}
+              />
             </ListItemButton>}
           {fediverseHandle &&
             <ListItemButton

@@ -26,6 +26,7 @@ import Purge from './Purge';
 import Archive from './Archive';
 import Disable from './Disable';
 import Info from './Info';
+import Domain from './Domain';
 import PersonInfo from '../../people/Settings/Info';
 import Access from './Access';
 import Permissions from './Permissions';
@@ -143,6 +144,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
 
   const panels = {
     [ITEMS.INFO]: <PersonInfo />,
+    [ITEMS.DOMAIN]: <Domain profile={actor} />,
     [ITEMS.EMAIL]: <Email />,
     [ITEMS.USERNAME]: <Username />,
     [ITEMS.PASSWORD]: <Password />,
@@ -226,8 +228,17 @@ export const panelsOfGroup = ({
 
   const groupPanels = {
     // An event's name is saved with when it is and how many may go, so
-    // its Info is the event's own form and not the one a group has.
-    [ITEMS.INFO]: isEvent ? <EventForm actor={actor} /> : <ActorInfo />,
+    // its Info is the event's own form and not the one a group has. A
+    // group's and a channel's are followed by the domain they proved
+    // (anahita-services roadmap row 63), each a card of its own.
+    [ITEMS.INFO]: isEvent ? <EventForm actor={actor} /> : (
+      <Stack spacing={2}>
+        <SettingsItem bare title={i18n.t(`${namespace}:settings.info`)} icon={ITEM_ICONS[ITEMS.INFO]}>
+          <ActorInfo />
+        </SettingsItem>
+        <Domain profile={actor} />
+      </Stack>
+    ),
     [ITEMS.ADMINS]: <ActorAdmins />,
     // Who can see it, and who it has blocked: one of its administrators
     // blocks somebody from the menu on what they wrote in it. A channel's

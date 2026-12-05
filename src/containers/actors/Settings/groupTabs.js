@@ -16,9 +16,9 @@ import { ITEMS, isOffered } from './items';
 
 // A group's and an event's tabs, in order.
 const GROUP_TABS = [
-  // An event's Info is the event form, which brings its own Card: see
-  // `infoHasCard` below.
-  { key: ITEMS.INFO, bare: true },
+  // Every Info tab brings its own cards: an event's form, and a group's
+  // Info followed by its domain (panels.jsx).
+  { key: ITEMS.INFO, bare: false },
   { key: ITEMS.ADMINS, bare: true },
   { key: ITEMS.ACCESS, bare: false },
   // Brings its own Card, like Access.
@@ -48,7 +48,7 @@ const GROUP_TABS = [
 // posts (phase 3) rather than who may; then the lines its site pastes in
 // to lead people to it.
 const CHANNEL_TABS = [
-  { key: ITEMS.INFO, bare: true },
+  { key: ITEMS.INFO, bare: false },
   { key: ITEMS.ADMINS, bare: true },
   { key: ITEMS.ACCESS, bare: false },
   { key: ITEMS.PERMISSIONS, bare: false },
@@ -85,7 +85,6 @@ const DANGER_ITEMS = [
 export const getGroupTabs = ({
   canDelete,
   isAdmin,
-  infoHasCard = false,
   canCancel = false,
   isChannel = false,
 }) => {
@@ -97,9 +96,6 @@ export const getGroupTabs = ({
       return !item.requiresDanger || hasDanger;
     })
     .map((item) => {
-      if (!isChannel && item.key === ITEMS.INFO) {
-        return { ...item, bare: !infoHasCard };
-      }
       return { ...item };
     });
 };
