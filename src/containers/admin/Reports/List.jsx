@@ -174,6 +174,9 @@ const ReportsList = ({
             <MenuItem value="rule">
               {i18n.t('abuseReports:dialog.rule')}
             </MenuItem>
+            <MenuItem value="from_server">
+              {i18n.t('abuseReports:case.fromServer')}
+            </MenuItem>
             {reasons.map((item) => {
               return (
                 <MenuItem key={item.key} value={item.key}>

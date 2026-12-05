@@ -16,6 +16,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    mastodon.social", sends the reason and the words there as well, never
    the reporter's name. A case says where a report was sent. Needs Anahita
    Services from Embryo.
+2. **Reports from other servers:** a case shows the server that reported
+   it, and "Reported by another server" as its reason, one to filter the
+   list by.
 
 ## v1.3.13 Birth, 2026-12-05
 

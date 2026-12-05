@@ -120,6 +120,7 @@ export default {
     siteRule: 'Breaks a rule of this server: {{rule}}',
     profileRule: 'Breaks a rule of {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    fromServer: 'Reported by another server',
     sentTo: 'Sent to {{server}}',
     decision: 'Decision',
     decidedBy: '{{status}} by {{name}} on {{date}}',

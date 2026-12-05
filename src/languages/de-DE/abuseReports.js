@@ -119,6 +119,7 @@ export default {
     siteRule: 'Verstößt gegen eine Regel dieses Servers: {{rule}}',
     profileRule: 'Verstößt gegen eine Regel von {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    fromServer: 'Von einem anderen Server gemeldet',
     sentTo: 'An {{server}} gesendet',
     decision: 'Entscheidung',
     decidedBy: '{{status}} von {{name}} am {{date}}',

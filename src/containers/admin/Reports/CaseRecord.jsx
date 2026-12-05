@@ -143,11 +143,11 @@ export const CaseReports = ({ item }) => {
                     disableTypography
                     primary={
                       <Typography variant="subtitle2">
-                        {report.reporter ?
+                        {report.reporter &&
                           <Link component={RouterLink} to={getURL(report.reporter)}>
                             {report.reporter.name || `@${report.reporter.alias}`}
-                          </Link> :
-                          `#${report.reporterId}`}
+                          </Link>}
+                        {!report.reporter && (report.reporterServer || `#${report.reporterId}`)}
                         {` · ${target.reasonOf(report)}`}
                       </Typography>
                     }

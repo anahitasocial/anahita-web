@@ -67,13 +67,22 @@ const url = (item) => {
 
 // What a reason given is called. "Breaks a rule" is not on the
 // installation's list, so the server has no words for it (roadmap row 102,
-// part 6).
+// part 6), nor for a report another server sent (row 177).
 const reasonLabel = (given) => {
-  return given.key === 'rule' ? i18n.t('abuseReports:dialog.rule') : given.label;
+  if (given.key === 'rule') {
+    return i18n.t('abuseReports:dialog.rule');
+  }
+  if (given.key === 'from_server') {
+    return i18n.t('abuseReports:case.fromServer');
+  }
+  return given.label;
 };
 
 // One report's reason: with a rule, which, and whose.
 const reasonOf = (report) => {
+  if (report.reasonKey === 'from_server') {
+    return i18n.t('abuseReports:case.fromServer');
+  }
   if (report.reasonKey !== 'rule') {
     return report.reasonLabel;
   }

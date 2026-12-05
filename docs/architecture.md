@@ -504,6 +504,11 @@ in the answer). The server's name comes from the thing's own
 date of a report that went (`admin/Reports/CaseRecord.jsx`). Bluesky is
 planned (anahita-services' `docs/plans/report-forwarding.md`).
 
+A report another server sent has no person behind it here: the case shows
+the server's name where the reporter's would be (`reporterServer`), and
+its reason, `from_server`, as "Reported by another server", which the
+reasons filter offers too (`admin/Reports/target.js`, `List.jsx`).
+
 A group's or an event's administrators find the reports against its rules
 in the **Reports** tab of its settings (`actors/Settings/Reports.jsx`,
 `GET /abuse-reports/profiles/:id/cases`): what was reported, the rule and

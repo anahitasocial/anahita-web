@@ -119,6 +119,7 @@ export default {
     siteRule: 'Enfreint une règle de ce serveur : {{rule}}',
     profileRule: 'Enfreint une règle de {{name}} : {{rule}}',
     reportedOn: '{{date}}',
+    fromServer: 'Signalé par un autre serveur',
     sentTo: 'Envoyé à {{server}}',
     decision: 'Décision',
     decidedBy: '{{status}} par {{name}} le {{date}}',

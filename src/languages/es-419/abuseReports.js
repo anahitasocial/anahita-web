@@ -119,6 +119,7 @@ export default {
     siteRule: 'Rompe una regla de este servidor: {{rule}}',
     profileRule: 'Rompe una regla de {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    fromServer: 'Reportado por otro servidor',
     sentTo: 'Enviado a {{server}}',
     decision: 'Decisión',
     decidedBy: '{{status}} por {{name}} el {{date}}',
