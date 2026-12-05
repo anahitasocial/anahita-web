@@ -91,6 +91,7 @@
   },
   "resolutions": {
     "cross-spawn": "^7.1.2",
+    "flat-cache": "^4.0.1",
     "react-is": "^19.3.0",
     "ws": "^8.23.1"
   }
