@@ -160,6 +160,8 @@ export const CaseReports = ({ item }) => {
                           {i18n.t('abuseReports:case.reportedOn', {
                             date: formatDateTime(report.createdAt),
                           })}
+                          {report.forwardedTo &&
+                            ` · ${i18n.t('abuseReports:case.sentTo', { server: report.forwardedTo })}`}
                         </Typography>
                       </>
                     }

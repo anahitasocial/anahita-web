@@ -7,6 +7,16 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Added
+
+1. **Reports sent to the server a post is from:** reporting a post or a
+   profile from another server on the fediverse, a tick, "Also tell
+   mastodon.social", sends the reason and the words there as well, never
+   the reporter's name. A case says where a report was sent. Needs Anahita
+   Services from Embryo.
+
 ## v1.3.13 Birth, 2026-12-05
 
 Works with Anahita Services v1.9.10 or later.

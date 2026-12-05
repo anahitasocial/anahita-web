@@ -493,6 +493,17 @@ title and whose it is go with the report (`rule`, `rule_profile_id`, 0 for
 the server's). A case names the rule and whose it is, and "Breaks a rule" is
 one of the reasons to filter by.
 
+Under the words, for a post or a profile from another server on the
+fediverse, the dialog has a tick, "Also tell mastodon.social", with the
+line "Its moderators get your reason and words, not your name." It is off
+until ticked, and shown or not from the moment the dialog opens, so
+nothing moves as somebody types. Ticked, the report is sent with `forward`,
+and the thank-you says whether it reached the other server (`forwarded_to`
+in the answer). The server's name comes from the thing's own
+(`utils/federation.js`, `domainOf`). A case says "Sent to …" beside the
+date of a report that went (`admin/Reports/CaseRecord.jsx`). Bluesky is
+planned (anahita-services' `docs/plans/report-forwarding.md`).
+
 A group's or an event's administrators find the reports against its rules
 in the **Reports** tab of its settings (`actors/Settings/Reports.jsx`,
 `GET /abuse-reports/profiles/:id/cases`): what was reported, the rule and

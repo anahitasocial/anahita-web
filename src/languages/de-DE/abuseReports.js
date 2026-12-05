@@ -14,10 +14,14 @@ export default {
     submitting: 'Wird gesendet …',
     rule: 'Verstößt gegen eine Regel',
     whichRule: 'Welche Regel',
+    forward: 'Auch {{server}} informieren',
+    forwardHint: 'Die Moderation dort bekommt deinen Grund und deine Worte, nicht deinen Namen.',
   },
   alerts: {
     reported: 'Danke. Die Administrator:innen sehen es sich an.',
     updated: 'Deine Meldung wurde aktualisiert.',
+    forwarded: 'Danke. Die Meldung ging auch an {{server}}.',
+    notForwarded: 'Danke. Die Administrator:innen hier sehen es sich an. An {{server}} konnte sie nicht gesendet werden.',
   },
   errors: {
     chooseReason: 'Wähle einen Grund.',
@@ -115,6 +119,7 @@ export default {
     siteRule: 'Verstößt gegen eine Regel dieses Servers: {{rule}}',
     profileRule: 'Verstößt gegen eine Regel von {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    sentTo: 'An {{server}} gesendet',
     decision: 'Entscheidung',
     decidedBy: '{{status}} von {{name}} am {{date}}',
     decidedAutomatically: '{{status}} am {{date}}, als es gelöscht wurde',

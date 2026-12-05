@@ -14,10 +14,14 @@ export default {
     submitting: 'Enviando…',
     rule: 'Quebra uma regra',
     whichRule: 'Qual regra',
+    forward: 'Avisar também {{server}}',
+    forwardHint: 'A moderação de lá recebe seu motivo e suas palavras, não seu nome.',
   },
   alerts: {
     reported: 'Obrigado. A administração vai analisar isto.',
     updated: 'Sua denúncia foi atualizada.',
+    forwarded: 'Obrigado. A denúncia também foi enviada para {{server}}.',
+    notForwarded: 'Obrigado. A administração daqui vai analisar. Não foi possível enviar para {{server}}.',
   },
   errors: {
     chooseReason: 'Escolha um motivo.',
@@ -115,6 +119,7 @@ export default {
     siteRule: 'Quebra uma regra deste servidor: {{rule}}',
     profileRule: 'Quebra uma regra de {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    sentTo: 'Enviado para {{server}}',
     decision: 'Decisão',
     decidedBy: '{{status}} por {{name}} em {{date}}',
     decidedAutomatically: '{{status}} em {{date}}, quando foi excluído',

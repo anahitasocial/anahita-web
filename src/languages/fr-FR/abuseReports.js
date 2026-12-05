@@ -14,10 +14,14 @@ export default {
     submitting: 'Envoi…',
     rule: 'Enfreint une règle',
     whichRule: 'Quelle règle',
+    forward: 'Prévenir aussi {{server}}',
+    forwardHint: 'Ses modérateurs reçoivent votre motif et vos mots, pas votre nom.',
   },
   alerts: {
     reported: 'Merci. Les administrateurs vont examiner ce signalement.',
     updated: 'Votre signalement a été mis à jour.',
+    forwarded: 'Merci. Le signalement a aussi été envoyé à {{server}}.',
+    notForwarded: 'Merci. Les administrateurs d’ici vont l’examiner. Il n’a pas pu être envoyé à {{server}}.',
   },
   errors: {
     chooseReason: 'Choisissez un motif.',
@@ -115,6 +119,7 @@ export default {
     siteRule: 'Enfreint une règle de ce serveur : {{rule}}',
     profileRule: 'Enfreint une règle de {{name}} : {{rule}}',
     reportedOn: '{{date}}',
+    sentTo: 'Envoyé à {{server}}',
     decision: 'Décision',
     decidedBy: '{{status}} par {{name}} le {{date}}',
     decidedAutomatically: '{{status}} le {{date}}, à la suppression du contenu',

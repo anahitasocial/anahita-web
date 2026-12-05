@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
 
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
 import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -21,6 +23,7 @@ import Typography from '@mui/material/Typography';
 import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
+import utils from '../../utils';
 import useActorRules from '../actors/Read/useRules';
 import { textIn, useRules } from '../site/useSite';
 
@@ -101,6 +104,19 @@ const submitError = (err) => {
   return i18n.t('abuseReports:errors.generic');
 };
 
+// The server a post or a profile from the fediverse can be reported to as
+// well, or '' (roadmap row 177): not a hashtag or a place, which are
+// nobody's there.
+const { domainOf, fromFediverse } = utils.federation;
+
+const forwardServer = (node) => {
+  const type = (node && node.type) || '';
+  if (!fromFediverse(node) || !(type.includes('node.actor.') || type.includes('node.medium.'))) {
+    return '';
+  }
+  return domainOf(node) || domainOf(node.author) || '';
+};
+
 // The form somebody fills in to report a node: a reason from the
 // installation's list, or a rule it breaks, the site's or its group's or
 // event's; and, if they wish or the reason demands, a few words.
@@ -120,6 +136,9 @@ const ReportDialog = ({
   const [submitting, setSubmitting] = useState(false);
   // The rule chosen, by its place in `rules`.
   const [ruleIndex, setRuleIndex] = useState('');
+  // Sent on to its own server as well, at the reporter's choice.
+  const [forward, setForward] = useState(false);
+  const server = forwardServer(node);
 
   const { site } = useRules();
   const rulesOn = useSelector((state) => {
@@ -197,11 +216,19 @@ const ReportDialog = ({
       details: details.trim(),
       rule: chosenRule ? chosenRule.title : '',
       ruleProfileId: chosenRule ? chosenRule.profileId : 0,
+      forward: Boolean(server) && forward,
     })
       .then((response) => {
-        alertSuccess(response.status === 200 ?
-          i18n.t('abuseReports:alerts.updated') :
-          i18n.t('abuseReports:alerts.reported'));
+        const sentTo = response.data && response.data.forwardedTo;
+        if (server && forward) {
+          alertSuccess(sentTo ?
+            i18n.t('abuseReports:alerts.forwarded', { server: sentTo }) :
+            i18n.t('abuseReports:alerts.notForwarded', { server }));
+        } else {
+          alertSuccess(response.status === 200 ?
+            i18n.t('abuseReports:alerts.updated') :
+            i18n.t('abuseReports:alerts.reported'));
+        }
         onClose();
       })
       .catch((err) => {
@@ -338,6 +365,34 @@ const ReportDialog = ({
               slotProps={{
                 htmlInput: { maxLength: DETAILS_MAX },
               }}
+            />}
+
+          {/* Its own server, told as well: what goes, and what does not,
+              said beside the choice. */}
+          {reasons && server &&
+            <FormControlLabel
+              sx={{ alignItems: 'flex-start', mt: 1 }}
+              control={
+                <Checkbox
+                  size="small"
+                  checked={forward}
+                  onChange={(event) => {
+                    setForward(event.target.checked);
+                  }}
+                  disabled={submitting}
+                  sx={{ mt: -1 }}
+                />
+              }
+              label={
+                <Box>
+                  <Typography variant="body2">
+                    {i18n.t('abuseReports:dialog.forward', { server })}
+                  </Typography>
+                  <Typography variant="caption" color="textSecondary" component="p">
+                    {i18n.t('abuseReports:dialog.forwardHint')}
+                  </Typography>
+                </Box>
+              }
             />}
 
           {error &&

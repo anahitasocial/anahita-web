@@ -14,10 +14,14 @@ export default {
     submitting: 'Sending…',
     rule: 'Breaks a rule',
     whichRule: 'Which rule',
+    forward: 'Also tell {{server}}',
+    forwardHint: 'Its moderators get your reason and words, not your name.',
   },
   alerts: {
     reported: 'Thank you. The administrators will look at this.',
     updated: 'Your report was updated.',
+    forwarded: 'Thank you. It was sent to {{server}} as well.',
+    notForwarded: 'Thank you. The administrators here will look at it. It could not be sent to {{server}}.',
   },
   errors: {
     chooseReason: 'Choose a reason.',
@@ -116,6 +120,7 @@ export default {
     siteRule: 'Breaks a rule of this server: {{rule}}',
     profileRule: 'Breaks a rule of {{name}}: {{rule}}',
     reportedOn: '{{date}}',
+    sentTo: 'Sent to {{server}}',
     decision: 'Decision',
     decidedBy: '{{status}} by {{name}} on {{date}}',
     decidedAutomatically: '{{status}} on {{date}}, when it was deleted',
