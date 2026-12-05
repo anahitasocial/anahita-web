@@ -49,6 +49,7 @@ import oauthSigningKeys from './oauthSigningKeys';
 import openidConfiguration from './openidConfiguration';
 import invites from './invites';
 import signupRequests from './signupRequests';
+import signupRules from './signupRules';
 import password from './password';
 import reauth from './reauth';
 import repost from './feed/repost';
@@ -170,6 +171,7 @@ const apis = {
   openidConfiguration,
   invites,
   signupRequests,
+  signupRules,
   password,
   reauth,
   pins,

@@ -20,6 +20,7 @@ import i18n from '../../languages';
 import PersonType from '../../proptypes/Person';
 
 import SignupRequests from '../auth/SignupRequests';
+import SignupRules from './SignupRules';
 import Invites from '../auth/Invites';
 import Accounts from './Accounts';
 import Reports from './Reports';
@@ -33,6 +34,7 @@ const SITE_NAME = process.env.REACT_APP_NAME;
 const PANELS = {
   reports: Reports,
   'signup-requests': SignupRequests,
+  'signup-rules': SignupRules,
   invites: Invites,
   scheduled: Scheduled,
   accounts: Accounts,

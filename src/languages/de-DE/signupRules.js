@@ -1,0 +1,73 @@
+// Wer sich registrieren darf (Zeile 190): die Regeln der Admins,
+// E-Mail-Domains und Adressen, jeweils abgelehnt oder zur Freigabe geschickt.
+export default {
+  mTitle: 'Registrierungsregeln',
+  search: 'Nach Name oder Notiz suchen',
+  noneFound: 'Keine Regel passt dazu.',
+  remove: 'Regel für {{ value }} beenden',
+  cancel: 'Abbrechen',
+  add: 'Hinzufügen',
+  until: 'bis {{ date }}',
+  actions: {
+    refuse: 'Abgelehnt',
+    approval: 'Zur Freigabe',
+  },
+  action: {
+    label: 'Was geschieht',
+    help: {
+      refuse: 'Registrierungen werden abgelehnt, ohne Angabe von Gründen.',
+      approval: 'Registrierungen werden zu Anfragen, die ein Administrator beantwortet, auch wenn der Server offen ist.',
+    },
+  },
+  days: {
+    label: 'Wie lange',
+    d0: 'Dauerhaft',
+    d1: 'Einen Tag',
+    d7: 'Eine Woche',
+    d30: 'Einen Monat',
+    d180: 'Sechs Monate',
+    d365: 'Ein Jahr',
+    d1095: 'Drei Jahre',
+  },
+  note: {
+    label: 'Notiz',
+    help: 'Für die anderen Administratoren. Niemand sonst sieht sie.',
+  },
+  domains: {
+    tab: 'E-Mail-Domains',
+    cTitle: 'E-Mail-Domains',
+    cDescription: 'Registrierungen mit einer Adresse bei diesen Domains oder deren Post an ihre Mailserver geht. Eine Domain umfasst jeden Namen darunter. Wegwerf-E-Mail-Dienste und Domains, die keine Post empfangen können, werden außerdem abgelehnt.',
+    none: 'Keine E-Mail-Domain hat eine Regel.',
+    count: '{{ count }} Domain',
+    count_other: '{{ count }} Domains',
+    open: 'Domain hinzufügen',
+    field: {
+      label: 'E-Mail-Domain',
+      help: 'Etwa example.com. Eine E-Mail-Adresse geht auch: Die Domain wird daraus genommen.',
+    },
+    added: 'Die Regel für {{ value }} ist gespeichert.',
+    removed: 'Die Regel für {{ value }} ist beendet.',
+  },
+  addresses: {
+    tab: 'Adressen',
+    cTitle: 'Adressen',
+    cDescription: 'Registrierungen von diesen Adressen und Bereichen. Viele Menschen können eine teilen, etwa eine Schule oder ein Mobilfunknetz: Eine Regel für ein paar Tage reicht oft.',
+    none: 'Keine Adresse hat eine Regel.',
+    count: '{{ count }} Regel',
+    count_other: '{{ count }} Regeln',
+    open: 'Adresse hinzufügen',
+    field: {
+      label: 'Adresse oder Bereich',
+      help: 'Etwa 203.0.113.7, oder 203.0.113.0/24 für einen Bereich.',
+    },
+    added: 'Die Regel für {{ value }} ist gespeichert.',
+    removed: 'Die Regel für {{ value }} ist beendet.',
+  },
+  errors: {
+    load: 'Die Regeln konnten nicht gelesen werden. Bitte versuch es noch einmal.',
+    domain_unreadable: 'Das ist keine E-Mail-Domain.',
+    address_unreadable: 'Das ist keine Adresse und kein Bereich.',
+    range_too_wide: 'Dieser Bereich ist zu groß: höchstens /8, bei IPv6 /16.',
+    generic: 'Das hat nicht geklappt. Bitte versuch es noch einmal.',
+  },
+};

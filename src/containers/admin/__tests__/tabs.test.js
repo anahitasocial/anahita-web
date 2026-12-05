@@ -12,16 +12,16 @@ const keys = (list) => {
 };
 
 describe('administration tabs', () => {
-  it('shows an administrator the three shared tabs', () => {
+  it('shows an administrator the four shared tabs', () => {
     expect(keys(tabs.visibleTabs(viewer('administrator'))))
-      .toEqual(['reports', 'signup-requests', 'invites']);
+      .toEqual(['reports', 'signup-requests', 'signup-rules', 'invites']);
   });
 
   // Removing accounts for good is a super administrator's power, so the
   // list for choosing them is theirs alone.
   it('shows a super administrator what is scheduled for deletion, and the accounts', () => {
     expect(keys(tabs.visibleTabs(viewer('super-administrator'))))
-      .toEqual(['reports', 'signup-requests', 'invites', 'scheduled', 'accounts']);
+      .toEqual(['reports', 'signup-requests', 'signup-rules', 'invites', 'scheduled', 'accounts']);
   });
 
   // Site settings are a page of their own, for super administrators.

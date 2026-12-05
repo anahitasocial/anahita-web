@@ -395,9 +395,16 @@ failure is left to be seen.
 | --- | --- | --- |
 | Reports | `/admin/reports`, and `/admin/reports/:id` for one case | Administrators and super administrators |
 | Signup requests | `/admin/signup-requests` | Administrators and super administrators |
+| Sign-up rules | `/admin/signup-rules` | Administrators and super administrators |
 | Invites | `/admin/invites` | Administrators and super administrators |
 | Scheduled for deletion | `/admin/scheduled` | Super administrators only |
 | Accounts | `/admin/accounts` | Super administrators only |
+
+**Sign-up rules** (`containers/admin/SignupRules`) holds two lists, email
+domains and addresses, each rule refusing sign-ups or sending them to
+approval, with a note, and for an address an end. It asks
+`/signup-rules/domains` and `/signup-rules/addresses`; what the rules do is
+in anahita-services' `docs/registration.md`, "Who may sign up".
 
 **Scheduled for deletion** (`containers/admin/Scheduled`) lists every profile
 on its way out, people, groups, events and channels together, soonest first,

@@ -26,6 +26,7 @@ import accounts from './accounts';
 import admin from './admin';
 import settings from './settings';
 import signupRequests from './signupRequests';
+import signupRules from './signupRules';
 import invites from './invites';
 import support from './support';
 import events from './events';
@@ -83,6 +84,7 @@ export default {
   admin,
   settings,
   signupRequests,
+  signupRules,
   invites,
   support,
   events,

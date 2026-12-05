@@ -38,6 +38,15 @@ const TABS = [
     },
   },
   {
+    // Who may sign up (roadmap row 190): email domains and addresses
+    // refused, or sent to approval. Beside the queue, by the same rule.
+    key: 'signup-rules',
+    title: 'signupRules:mTitle',
+    canView: (viewer) => {
+      return permissions.signupRequest.canBrowse(viewer);
+    },
+  },
+  {
     // An administrator's own invitations. Where members may invite too
     // (INVITES_FROM), they keep the page at /invites: this area is not
     // theirs to open.

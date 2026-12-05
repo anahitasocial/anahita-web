@@ -26,6 +26,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    or one name a line, and Download, the list as the same CSV. A file is
    looked at first: a dialog says how many it would refuse, how many are
    refused already and what is left out, and nothing changes until Refuse.
+4. **Sign-up rules:** a tab of the administration area for email domains
+   and addresses to refuse sign-ups from, or to send to approval, each with
+   a note, and an address for good or for a while. Throwaway email services
+   and domains that cannot receive mail are refused without a rule. Needs
+   anahita-services with the migration `20261205000003_signup_rules`.
 
 ### Changed
 
