@@ -20,7 +20,9 @@ const NewPosts = ({ count, onShow }) => {
     <Box
       sx={{
         position: 'sticky',
-        top: 80,
+        // Under the top bar, and under tabs held there with it (Home on a
+        // mobile sets --held-tabs-height).
+        top: 'calc(80px + var(--held-tabs-height, 0px))',
         zIndex: 2,
         height: 0,
         display: 'flex',

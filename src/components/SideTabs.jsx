@@ -56,7 +56,9 @@ export const useStickyColumn = (enabled, top = 80) => {
 // the next one is read, or the page would collapse and the window jump.
 export const listSx = { minHeight: 'calc(100vh - 80px)' };
 
-export const useTabbedList = () => {
+// `above` is how much is held at the top of the screen over the list: the
+// top bar and some room, and on Home on a mobile its tabs too.
+export const useTabbedList = (above = 80) => {
   const listRef = useRef(null);
 
   const startList = () => {
@@ -64,7 +66,7 @@ export const useTabbedList = () => {
     if (!list) {
       return;
     }
-    const start = list.getBoundingClientRect().top + window.scrollY - 80;
+    const start = list.getBoundingClientRect().top + window.scrollY - above;
     if (window.scrollY > start) {
       window.scrollTo(0, start);
     }

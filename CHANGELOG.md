@@ -9,6 +9,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+1. **Home's tabs on a mobile stay at the top, and a swipe changes them:**
+   the row of feeds is held under the top bar as the feed is scrolled, and
+   a quick swipe across the feed, left or right, opens the next feed or the
+   one before. Not from the screen's edges, where the phone's Back is, nor
+   on photos that scroll sideways, players or fields.
+
 ### Changed
 
 1. **"Server", not "site" or "instance":** what people read calls one

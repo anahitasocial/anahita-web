@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { connect, useDispatch } from 'react-redux';
 import { Helmet } from 'react-helmet-async';
@@ -7,6 +7,8 @@ import { useSearchParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 import FollowingIcon from '@mui/icons-material/HowToRegOutlined';
 import CompleteProfileCard from './CompleteProfileCard';
@@ -25,12 +27,18 @@ import SideTabs, {
 import actions from '../../actions';
 import i18n from '../../languages';
 import customFeeds from '../../utils/customFeeds';
+import { listenForSwipes } from '../../utils/swipe';
 import BackToTop from '../../components/BackToTop';
 
 import PersonType from '../../proptypes/Person';
 
 // Which tab is the feed of the people and groups the viewer follows.
 const FOLLOWING = 0;
+
+// On a mobile the tabs are held under the top bar as the feed is scrolled:
+// the top bar's height, and the tabs' with the line under them.
+const TOP_BAR_HEIGHT = 8 * 7;
+const HELD_TABS_HEIGHT = 49;
 
 // A feed's name in its tab, on one line: one too long for the room there is
 // ends in an ellipsis, and the whole of it is in the tab's title.
@@ -67,7 +75,9 @@ FeedName.propTypes = {
 // On a wide screen the feeds are read one post under another with the tabs
 // beside them, or by a pair of buttons in columns, with the tabs above and the
 // width of the page. On a narrow one there is one column with the tabs above,
-// and the buttons are not shown.
+// and the buttons are not shown. On a mobile the tabs stay under the top bar
+// as the feed is scrolled, and a swipe across the feed, left or right, opens
+// the next feed or the one before (the user, 2026-12-05).
 const FeedsPage = ({
   viewer,
 }) => {
@@ -84,13 +94,46 @@ const FeedsPage = ({
   const {
     view, isWide, columns, sideTabs, chooseView,
   } = useFeedView();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [params, setParams] = useSearchParams();
-  const [listRef, startList] = useTabbedList();
+  // On a mobile a list starts under the held tabs, 16 pixels below them.
+  const [listRef, startList] = useTabbedList(isMobile ?
+    TOP_BAR_HEIGHT + HELD_TABS_HEIGHT + 16 :
+    undefined);
 
   const asked = customFeeds.idOf(params.get('feed')) || FOLLOWING;
   const open = pinned.find((feed) => {
     return feed.id === asked;
   });
+
+  const choose = (feedId) => {
+    const chosen = pinned.find((feed) => { return feed.id === feedId; });
+    setParams(
+      !chosen ? {} : { feed: customFeeds.homeParamOf(chosen) },
+      { state: { keepPlace: true } },
+    );
+    startList();
+  };
+
+  // The tabs in their order, for a swipe to the next one or the one before.
+  // Kept in a ref, so that the listener, added once, chooses from the
+  // tabs as they are now.
+  const order = [FOLLOWING, ...pinned.map((feed) => { return feed.id; })];
+  const swiped = useRef(null);
+  swiped.current = (direction) => {
+    const next = order[order.indexOf(open ? open.id : FOLLOWING) + direction];
+    if (next !== undefined) {
+      choose(next);
+    }
+  };
+  useEffect(() => {
+    const list = listRef.current;
+    if (!isMobile || !list) {
+      return undefined;
+    }
+    return listenForSwipes(list, (direction) => { swiped.current(direction); });
+  }, [isMobile]);
 
   const tabSx = sideTabs ? sideTabSx : { minHeight: 48 };
 
@@ -100,14 +143,7 @@ const FeedsPage = ({
       orientation={sideTabs ? 'vertical' : 'horizontal'}
       variant="scrollable"
       scrollButtons="auto"
-      onChange={(event, feedId) => {
-        const chosen = pinned.find((feed) => { return feed.id === feedId; });
-        setParams(
-          !chosen ? {} : { feed: customFeeds.homeParamOf(chosen) },
-          { state: { keepPlace: true } },
-        );
-        startList();
-      }}
+      onChange={(event, feedId) => { choose(feedId); }}
       sx={sideTabs ? sideTabsSx : { flexGrow: 1, minWidth: 0 }}
     >
       {/* With an icon, as the custom feeds beside it have. */}
@@ -143,7 +179,10 @@ const FeedsPage = ({
   );
 
   const feed = (
-    <Box ref={listRef} sx={listSx}>
+    <Box
+      ref={listRef}
+      sx={isMobile ? { ...listSx, '--held-tabs-height': `${HELD_TABS_HEIGHT}px` } : listSx}
+    >
       {/* A video posted, on its way, at the head of the feed it will
             be in (roadmap row 115). */}
       <VideoOnItsWayCard />
@@ -205,6 +244,14 @@ const FeedsPage = ({
                 borderBottom: 1,
                 borderColor: 'divider',
                 mb: 2,
+                // Held under the top bar on a mobile, on the page's own
+                // colour, so that the feed passes under it.
+                ...(isMobile && {
+                  position: 'sticky',
+                  top: TOP_BAR_HEIGHT,
+                  zIndex: theme.zIndex.appBar - 1,
+                  bgcolor: 'background.default',
+                }),
               }}
             >
               {tabs}

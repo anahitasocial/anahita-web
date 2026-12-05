@@ -1417,8 +1417,9 @@ feed).
 - **At the top of the page, what is new is put in at once.** Further
   down, the page is left alone, since a page that grows above what is
   being read loses the reader's place: a button, "3 new posts", stays in
-  sight (`containers/feed/components/NewPosts.jsx`) and puts them in and
-  goes to the top when pressed.
+  sight (`containers/feed/components/NewPosts.jsx`), under Home's tabs
+  where they are held at the top (`--held-tabs-height`), and puts them in
+  and goes to the top when pressed.
 - **In the store** it is `<FEED>_BROWSE_PREPEND` (`reducers/createFeed.js`):
   the page goes before what is held, in the server's order, and what is
   held already is brought up to date. When none of the page is held, more
@@ -1516,7 +1517,14 @@ are about, what to leave out. The server's side is in the services'
    that columns on Home leave profiles in one; each starts as the server
    chose, `REACT_APP_FEED_VIEW`, one column unless it chose columns
    (`containers/feeds/useFeedView.js`). On a narrow screen there is one
-   column, and no buttons.
+   column, and no buttons. On a mobile, Home's tabs stay under the top bar
+   as the feed is scrolled, and a quick swipe across the feed, left or
+   right, opens the next feed or the one before (`utils/swipe.js`, the
+   user, 2026-12-05). A swipe does not begin within 24 pixels of the
+   screen's edges, where the phone's own Back is, nor on what needs the
+   touch itself: a field, a player, a slider, or a row that scrolls
+   sideways, as a post's photos do. It is listened for on the list itself,
+   so that a touch in a dialog opened from it is not taken for one.
 4. **One set of cards.** `containers/feed/components/Items.jsx` draws a feed's
    posts and reposts, with their menus and buttons, for Following and for
    custom feeds alike. `containers/feed/Custom` is the list for a custom feed,
