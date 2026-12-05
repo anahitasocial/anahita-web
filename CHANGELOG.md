@@ -19,6 +19,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 2. **Reports from other servers:** a case shows the server that reported
    it, and "Reported by another server" as its reason, one to filter the
    list by.
+3. **Reports sent to Bluesky:** reporting a post or a profile from
+   Bluesky, somebody whose own Bluesky account is connected may tick "Also
+   tell Bluesky". It is sent from their account, as Bluesky has reports
+   made, and the line beside the tick says Bluesky's moderators see it is
+   theirs.
 
 ## v1.3.13 Birth, 2026-12-05
 

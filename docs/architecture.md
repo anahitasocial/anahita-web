@@ -501,8 +501,14 @@ nothing moves as somebody types. Ticked, the report is sent with `forward`,
 and the thank-you says whether it reached the other server (`forwarded_to`
 in the answer). The server's name comes from the thing's own
 (`utils/federation.js`, `domainOf`). A case says "Sent to …" beside the
-date of a report that went (`admin/Reports/CaseRecord.jsx`). Bluesky is
-planned (anahita-services' `docs/plans/report-forwarding.md`).
+date of a report that went (`admin/Reports/CaseRecord.jsx`).
+
+For a post or a profile from Bluesky, the tick is "Also tell Bluesky", and
+only for somebody whose own Bluesky account is connected and working
+(`GET /atproto/settings`): Bluesky has reports made by people, so it is
+sent from that account, and the line beside it says so, with its handle.
+The form waits for that answer as well as for the reasons, so the tick
+never arrives after the rest and pushes the buttons down.
 
 A report another server sent has no person behind it here: the case shows
 the server's name where the reporter's would be (`reporterServer`), and

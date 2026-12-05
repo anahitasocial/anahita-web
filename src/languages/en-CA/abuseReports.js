@@ -16,6 +16,7 @@ export default {
     whichRule: 'Which rule',
     forward: 'Also tell {{server}}',
     forwardHint: 'Its moderators get your reason and words, not your name.',
+    forwardHintBluesky: 'Sent from your Bluesky account, @{{handle}}. Bluesky’s moderators see it is yours.',
   },
   alerts: {
     reported: 'Thank you. The administrators will look at this.',

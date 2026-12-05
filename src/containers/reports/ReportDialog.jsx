@@ -117,6 +117,15 @@ const forwardServer = (node) => {
   return domainOf(node) || domainOf(node.author) || '';
 };
 
+// Whether it is a post or a profile from Bluesky, which can be reported
+// there from the reporter's own connected account, and only so: Bluesky
+// has reports made by people, not servers.
+const fromBluesky = (node) => {
+  const type = (node && node.type) || '';
+  return typeof node.uri === 'string' && node.uri.startsWith('at://') &&
+    (type.includes('node.actor.') || type.includes('node.medium.'));
+};
+
 // The form somebody fills in to report a node: a reason from the
 // installation's list, or a rule it breaks, the site's or its group's or
 // event's; and, if they wish or the reason demands, a few words.
@@ -138,7 +147,14 @@ const ReportDialog = ({
   const [ruleIndex, setRuleIndex] = useState('');
   // Sent on to its own server as well, at the reporter's choice.
   const [forward, setForward] = useState(false);
-  const server = forwardServer(node);
+  // The reporter's own Bluesky account, when it is connected and works,
+  // for something from Bluesky.
+  const [blueskyHandle, setBlueskyHandle] = useState('');
+  const bluesky = fromBluesky(node);
+  // Whether that is known yet. The form waits for it, so that the tick
+  // does not arrive after the rest and push the buttons down.
+  const [blueskyKnown, setBlueskyKnown] = useState(!bluesky);
+  const server = bluesky ? (blueskyHandle && 'Bluesky') : forwardServer(node);
 
   const { site } = useRules();
   const rulesOn = useSelector((state) => {
@@ -183,6 +199,34 @@ const ReportDialog = ({
     };
   }, [node.type]);
 
+  useEffect(() => {
+    if (!bluesky) {
+      return undefined;
+    }
+    let current = true;
+    api.federation.blueskySettings()
+      .then((response) => {
+        const account = response.data || {};
+        if (current && account.connected && !account.broken) {
+          setBlueskyHandle(account.handle);
+        }
+      })
+      .catch(() => {
+        // Not connected, or this server does not write to Bluesky: no tick.
+      })
+      .finally(() => {
+        if (current) {
+          setBlueskyKnown(true);
+        }
+      });
+    return () => {
+      current = false;
+    };
+  }, [bluesky]);
+
+  // The form, once everything it shows is known.
+  const ready = Boolean(reasons) && blueskyKnown;
+
   const breaksRule = reasonKey === RULE;
   const reason = breaksRule ? null : (reasons || []).find((item) => {
     return item.key === reasonKey;
@@ -222,7 +266,7 @@ const ReportDialog = ({
         const sentTo = response.data && response.data.forwardedTo;
         if (server && forward) {
           alertSuccess(sentTo ?
-            i18n.t('abuseReports:alerts.forwarded', { server: sentTo }) :
+            i18n.t('abuseReports:alerts.forwarded', { server: bluesky ? server : sentTo }) :
             i18n.t('abuseReports:alerts.notForwarded', { server }));
         } else {
           alertSuccess(response.status === 200 ?
@@ -263,7 +307,7 @@ const ReportDialog = ({
             {i18n.t('abuseReports:dialog.cDescription')}
           </DialogContentText>
 
-          {!reasons && !loadFailed &&
+          {!ready && !loadFailed &&
             <Typography variant="body2" color="textSecondary">
               {i18n.t('abuseReports:dialog.loading')}
             </Typography>}
@@ -273,7 +317,7 @@ const ReportDialog = ({
               {i18n.t('abuseReports:dialog.loadError')}
             </Typography>}
 
-          {reasons &&
+          {ready &&
             <FormControl
               variant="standard"
               margin="normal"
@@ -340,7 +384,7 @@ const ReportDialog = ({
                 </FormHelperText>}
             </FormControl>}
 
-          {reasons &&
+          {ready &&
             <TextField
               variant="outlined"
               name="details"
@@ -369,7 +413,7 @@ const ReportDialog = ({
 
           {/* Its own server, told as well: what goes, and what does not,
               said beside the choice. */}
-          {reasons && server &&
+          {ready && server &&
             <FormControlLabel
               sx={{ alignItems: 'flex-start', mt: 1 }}
               control={
@@ -389,7 +433,9 @@ const ReportDialog = ({
                     {i18n.t('abuseReports:dialog.forward', { server })}
                   </Typography>
                   <Typography variant="caption" color="textSecondary" component="p">
-                    {i18n.t('abuseReports:dialog.forwardHint')}
+                    {bluesky ?
+                      i18n.t('abuseReports:dialog.forwardHintBluesky', { handle: blueskyHandle }) :
+                      i18n.t('abuseReports:dialog.forwardHint')}
                   </Typography>
                 </Box>
               }
@@ -409,7 +455,7 @@ const ReportDialog = ({
             type="submit"
             color="primary"
             variant="contained"
-            disabled={submitting || !reasons}
+            disabled={submitting || !ready}
             startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : null}
           >
             {submitting ?

@@ -16,6 +16,7 @@ export default {
     whichRule: 'Quelle règle',
     forward: 'Prévenir aussi {{server}}',
     forwardHint: 'Ses modérateurs reçoivent votre motif et vos mots, pas votre nom.',
+    forwardHintBluesky: 'Envoyé depuis votre compte Bluesky, @{{handle}}. Les modérateurs de Bluesky voient qu’il vient de vous.',
   },
   alerts: {
     reported: 'Merci. Les administrateurs vont examiner ce signalement.',

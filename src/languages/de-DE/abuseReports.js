@@ -16,6 +16,7 @@ export default {
     whichRule: 'Welche Regel',
     forward: 'Auch {{server}} informieren',
     forwardHint: 'Die Moderation dort bekommt deinen Grund und deine Worte, nicht deinen Namen.',
+    forwardHintBluesky: 'Gesendet von deinem Bluesky-Konto, @{{handle}}. Die Moderation von Bluesky sieht, dass es von dir kommt.',
   },
   alerts: {
     reported: 'Danke. Die Administrator:innen sehen es sich an.',
