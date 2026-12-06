@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 
 import Chip from '@mui/material/Chip';
 import List from '@mui/material/List';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
@@ -11,8 +12,13 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import FollowedIcon from '@mui/icons-material/BookmarkAddedOutlined';
 
+import ActorAvatar from './ActorAvatar';
 import i18n from '../languages';
+import federation from '../utils/federation';
 import shortCount from '../utils/shortCount';
+import utils from '../utils';
+
+const { getActorName } = utils.node;
 
 // Room kept between the line being written and what is offered.
 const GAP = 4;
@@ -29,7 +35,8 @@ const bottomOfView = () => {
 };
 
 // Hashtags in use, offered under the line somebody is writing as they type
-// one (roadmap row 78). Over the page, by where the caret is, so that
+// one (roadmap row 78), and profiles as they type a handle after an @ (row
+// 198), each with their picture, name and handle. Over the page, by where the caret is, so that
 // nothing under it moves: on a mobile a row of chips the width of the
 // screen, one tap to take one; on a desktop a short list, the arrow keys
 // moving through it and Enter or Tab taking one. Pressing on it does not
@@ -39,6 +46,7 @@ const bottomOfView = () => {
 // many as count.
 const HashtagSuggestions = ({
   rect = null,
+  kind = 'hashtag',
   items = [],
   active = 0,
   notice = '',
@@ -62,6 +70,8 @@ const HashtagSuggestions = ({
     event.preventDefault();
   };
 
+  const isProfile = kind === 'profile';
+
   return (
     <Portal>
       <Paper
@@ -69,7 +79,7 @@ const HashtagSuggestions = ({
         onMouseDown={keep}
         onPointerDown={keep}
         role={notice ? 'status' : 'listbox'}
-        aria-label={i18n.t('composer:hashtags.label')}
+        aria-label={i18n.t(isProfile ? 'composer:profiles.label' : 'composer:hashtags.label')}
         sx={{
           position: 'fixed',
           zIndex: (theme) => { return theme.zIndex.modal + 2; },
@@ -90,7 +100,21 @@ const HashtagSuggestions = ({
               alignItems: 'center', px: 1, height: MOBILE_HEIGHT, overflowX: 'auto',
             }}
           >
-            {items.map((item) => {
+            {isProfile && items.map((item) => {
+              return (
+                <Chip
+                  key={item.id}
+                  avatar={<ActorAvatar actor={item} size="small" linked={false} />}
+                  label={getActorName(item)}
+                  title={federation.displayHandle(item)}
+                  variant="outlined"
+                  onClick={() => {
+                    onPick(item);
+                  }}
+                />
+              );
+            })}
+            {!isProfile && items.map((item) => {
               return (
                 <Chip
                   key={item.id}
@@ -118,15 +142,29 @@ const HashtagSuggestions = ({
                   }}
                   sx={{ minHeight: ROW_HEIGHT - 8 }}
                 >
-                  <ListItemText
-                    primary={`#${item.name}`}
-                    secondary={i18n.t('composer:hashtags.uses', {
-                      count: item.uses,
-                      short: shortCount(item.uses, i18n.language),
-                    })}
-                    slotProps={{ primary: { noWrap: true } }}
-                  />
-                  {item.followed &&
+                  {isProfile &&
+                    <ListItemAvatar>
+                      <ActorAvatar actor={item} size="small" linked={false} />
+                    </ListItemAvatar>}
+                  {isProfile &&
+                    <ListItemText
+                      primary={getActorName(item)}
+                      secondary={federation.displayHandle(item)}
+                      slotProps={{
+                        primary: { noWrap: true },
+                        secondary: { noWrap: true },
+                      }}
+                    />}
+                  {!isProfile &&
+                    <ListItemText
+                      primary={`#${item.name}`}
+                      secondary={i18n.t('composer:hashtags.uses', {
+                        count: item.uses,
+                        short: shortCount(item.uses, i18n.language),
+                      })}
+                      slotProps={{ primary: { noWrap: true } }}
+                    />}
+                  {!isProfile && item.followed &&
                     <FollowedIcon
                       fontSize="small"
                       color="primary"
@@ -149,7 +187,10 @@ HashtagSuggestions.propTypes = {
     bottom: PropTypes.number,
     left: PropTypes.number,
   }),
-  // The hashtags offered, the best first, as hashtag-service sends them.
+  // What is offered: 'hashtag', or 'profile' for a handle after an @.
+  kind: PropTypes.oneOf(['hashtag', 'profile']),
+  // The hashtags offered, the best first, as hashtag-service sends them;
+  // or the profiles, as search sends them.
   items: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.number,
     alias: PropTypes.string,

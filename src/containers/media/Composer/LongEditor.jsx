@@ -191,6 +191,7 @@ const LongEditor = ({
         </Box>
         <HashtagSuggestions
           rect={typing.rect}
+          kind={offer.kind}
           items={offer.items}
           notice={offer.notice}
           active={offer.active}

@@ -3,18 +3,46 @@ import { useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Markdown } from '@tiptap/markdown';
+import { marked, Tokenizer } from 'marked';
 
 import EmbedNode from './EmbedNode';
 import { useOffer, samePlace } from './useHashtagSuggestions';
 import embeds from '../../../utils/embeds';
 import { hashtagsIn } from '../../../utils/contentfilter/hashtag';
-import { typedHashtag, isFullAmong } from '../../../utils/hashtagTyping';
+import { typedTag, isFullAmong } from '../../../utils/hashtagTyping';
+
+// An address like an email's, which a handle on another server holds
+// (@stux@mstdn.social): kept as words in long writing, never made a link
+// to write to (mailto), which no server reads as a mention (row 198). The
+// post, once shown, still links an email address written in it.
+const EMAIL = /^[^\s/:@]+@[^\s/:@]+\.[^\s/:@]+$/;
+const notAnEmail = (url) => {
+  return !EMAIL.test(url.replace(/^mailto:/i, ''));
+};
+
+// The same as the text is read in, a draft or the short box's words:
+// GitHub's Markdown, which the editor reads with marked, makes an email
+// address a link of itself. The editor's marked is the module's own, so
+// this is said once, as the module is first read.
+marked.use({
+  tokenizer: {
+    url(src) {
+      const token = Tokenizer.prototype.url.call(this, src);
+      if (token && !notAnEmail(token.href)) {
+        return { type: 'text', raw: token.raw, text: token.raw };
+      }
+      return token;
+    },
+  },
+});
 
 // The least the text can be dragged down to: a few lines.
 export const MIN_HEIGHT = 96;
 
-// Not typing a hashtag.
-const NOT_TYPING = { typed: null, full: false, rect: null };
+// Not typing a hashtag or a handle.
+const NOT_TYPING = {
+  typed: null, kind: 'hashtag', full: false, rect: null,
+};
 
 // What the text of long writing is, and what is done to it (LongEditor.jsx
 // draws it): the Tiptap editor, kept as Markdown; which of the buttons are
@@ -72,6 +100,8 @@ const useLongEditor = ({
           openOnClick: false,
           autolink: true,
           defaultProtocol: 'https',
+          // An address is made a link as it is typed; a handle is not.
+          shouldAutoLink: notAnEmail,
         },
       }),
       Placeholder.configure({ placeholder }),
@@ -114,8 +144,8 @@ const useLongEditor = ({
     }
   }, [editor, dir, label]);
 
-  // Whether a hashtag is being typed, and where, as the caret moves, the
-  // text changes and what is around it scrolls.
+  // Whether a hashtag or a handle is being typed, and where, as the caret
+  // moves, the text changes and what is around it scrolls.
   useEffect(() => {
     if (!editor) {
       return undefined;
@@ -127,22 +157,25 @@ const useLongEditor = ({
         return;
       }
       const { $from } = selection;
-      const typed = typedHashtag($from.parent.textBetween(0, $from.parentOffset, null, '￼'));
-      if (typed === null) {
+      const tag = typedTag($from.parent.textBetween(0, $from.parentOffset, null, '￼'));
+      if (tag === null) {
         setTyping(NOT_TYPING);
         return;
       }
-      const others = hashtagsIn(editor.getText()).filter((alias) => {
+      const { typed, kind } = tag;
+      const others = kind === 'hashtag' ? hashtagsIn(editor.getText()).filter((alias) => {
         return alias !== typed.toLowerCase();
-      });
+      }) : [];
       const at = editor.view.coordsAtPos(selection.from);
       setTyping((was) => {
         const rect = samePlace(was.rect, { top: at.top, bottom: at.bottom, left: at.left });
-        const full = isFullAmong(others, typed);
-        if (was.typed === typed && was.full === full && was.rect === rect) {
+        const full = kind === 'hashtag' && isFullAmong(others, typed);
+        if (was.typed === typed && was.kind === kind && was.full === full && was.rect === rect) {
           return was;
         }
-        return { typed, full, rect };
+        return {
+          typed, kind, full, rect,
+        };
       });
     };
     editor.on('selectionUpdate', look);
@@ -163,18 +196,21 @@ const useLongEditor = ({
     return editor.chain().focus();
   };
 
-  // The hashtag picked in place of what was typed after the #, and a space.
+  // The hashtag or the profile picked in place of what was typed after the
+  // # or the @, and a space: a profile by its whole handle.
   const pickHashtag = (item) => {
     const { from } = editor.state.selection;
+    const text = typing.kind === 'profile' ? `@${item.alias} ` : `#${item.name} `;
     chain()
       .insertContentAt(
         { from: from - typing.typed.length - 1, to: from },
-        { type: 'text', text: `#${item.name} ` },
+        { type: 'text', text },
       )
       .run();
   };
   const offer = useOffer({
     typed: typing.typed,
+    kind: typing.kind,
     full: typing.full,
     mobile,
     onPick: pickHashtag,

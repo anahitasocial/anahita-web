@@ -52,6 +52,13 @@ describe('useLongEditor', () => {
     expect(onChange.mock.calls.at(-1)[0]).toContain('and more');
   });
 
+  it('keeps a handle on another server as words, not a link to write to', () => {
+    const { editor } = draw({ value: 'Hello @stux@mstdn.social and https://example.org' });
+    expect(editor.getHTML()).not.toContain('mailto:');
+    expect(editor.getMarkdown()).toContain('@stux@mstdn.social');
+    expect(editor.getHTML()).toContain('href="https://example.org"');
+  });
+
   it('puts in a value from outside without saying it back', () => {
     const { editor } = draw({ value: 'First' });
     onChange.mockClear();

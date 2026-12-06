@@ -98,6 +98,10 @@ export default {
   },
   untitledVideo: 'Vidéo',
   untitledAudio: 'Audio',
+  // Profiles offered as a handle is typed after an @ (row 198).
+  profiles: {
+    label: 'Profils',
+  },
   hashtags: {
     label: 'Hashtags',
     suggested: 'Hashtags suggérés',

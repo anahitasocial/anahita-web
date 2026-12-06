@@ -1,6 +1,7 @@
-// Hashtags as somebody writes them: the one being typed where the caret
-// is, putting a suggestion in its place, and where the caret is on the
-// screen, for the suggestions to be shown by (components/HashtagSuggestions).
+// Hashtags and handles as somebody writes them: the one being typed where
+// the caret is, putting a suggestion in its place, and where the caret is
+// on the screen, for the suggestions to be shown by
+// (components/HashtagSuggestions).
 
 import { hashtagsIn } from './contentfilter/hashtag';
 import { Medium as MEDIUM } from '../constants';
@@ -9,11 +10,53 @@ import { Medium as MEDIUM } from '../constants';
 // start of the text or after a space, as the services find hashtags.
 const TYPING = /(^|\s)#([\p{L}\p{N}_]*)$/u;
 
+// An @ and a handle after it, ending at the caret, as a mention is read
+// (contentfilter/mention.js): a name, and perhaps a second @ and as much of
+// a server as has been typed, for somebody on another server (row 198).
+const TYPING_HANDLE = /(^|\s)@([\w-]*(?:@[A-Za-z0-9.-]*)?)$/;
+
+// The rest of a handle the caret was inside of.
+const HANDLE_REST = /^[\w-]*(?:@[A-Za-z0-9.-]*)?/;
+
 // The hashtag being typed, given the text before the caret: what follows
 // its # (perhaps nothing yet), or null when the caret is not in one.
 const typedHashtag = (before = '') => {
   const found = before.match(TYPING);
   return found ? found[2] : null;
+};
+
+// The handle being typed, given the text before the caret: what follows
+// its @ (perhaps nothing yet), or null when the caret is not in one.
+const typedHandle = (before = '') => {
+  const found = before.match(TYPING_HANDLE);
+  return found ? found[2] : null;
+};
+
+// What is being typed where the caret is, given the text before it: a
+// hashtag ({ kind: 'hashtag', typed }) or a handle ({ kind: 'profile',
+// typed }), or null.
+const typedTag = (before = '') => {
+  const hashtag = typedHashtag(before);
+  if (hashtag !== null) {
+    return { kind: 'hashtag', typed: hashtag };
+  }
+  const handle = typedHandle(before);
+  return handle === null ? null : { kind: 'profile', typed: handle };
+};
+
+// The text with the tag being typed, ending at `caret`, made `put` (its #
+// or @ and what follows), and a space after it; and where the caret goes,
+// after the space. `typed` is what followed the # or the @, and `rest` what
+// is left of a word the caret was inside of.
+const putTag = (text, caret, typed, put, rest) => {
+  const start = caret - typed.length - 1;
+  // The rest of a word the caret was inside of goes too.
+  const after = text.slice(caret).replace(rest, '');
+  const spaced = `${put}${after.startsWith(' ') ? '' : ' '}`;
+  return {
+    text: `${text.slice(0, start)}${spaced}${after}`,
+    caret: start + spaced.length + (after.startsWith(' ') ? 1 : 0),
+  };
 };
 
 // The text with the hashtag being typed, ending at `caret`, made `name`,
@@ -23,14 +66,18 @@ const putHashtag = (text, caret, name) => {
   if (typed === null) {
     return { text, caret };
   }
-  const start = caret - typed.length - 1;
-  // The rest of a word the caret was inside of goes too.
-  const after = text.slice(caret).replace(/^[\p{L}\p{N}_]*/u, '');
-  const put = `#${name}${after.startsWith(' ') ? '' : ' '}`;
-  return {
-    text: `${text.slice(0, start)}${put}${after}`,
-    caret: start + put.length + (after.startsWith(' ') ? 1 : 0),
-  };
+  return putTag(text, caret, typed, `#${name}`, /^[\p{L}\p{N}_]*/u);
+};
+
+// The text with the handle being typed, ending at `caret`, made `alias`
+// (somebody here, `worf`, or elsewhere, `stux@mstdn.social`), and a space
+// after it; and where the caret goes, after the space.
+const putHandle = (text, caret, alias) => {
+  const typed = typedHandle(text.slice(0, caret));
+  if (typed === null) {
+    return { text, caret };
+  }
+  return putTag(text, caret, typed, `@${alias}`, HANDLE_REST);
 };
 
 // Whether a post is at its hashtags' cap, given the other hashtags
@@ -107,7 +154,10 @@ const caretRect = (textarea, position) => {
 
 export {
   typedHashtag,
+  typedHandle,
+  typedTag,
   putHashtag,
+  putHandle,
   isFull,
   isFullAmong,
   appendHashtag,

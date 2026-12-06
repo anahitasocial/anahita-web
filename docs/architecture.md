@@ -999,6 +999,23 @@ home feed, and the profile it was posted to; the feed is not read again.
 The notice that it is posted has **View**, to the post wherever the feed is
 scrolled (an alert's `link`, `actions/app.js`).
 
+**Hashtags and profiles while writing** (roadmap rows 78 and 198), in the
+short box, a reply, the edit form and a long post alike
+(`Composer/useHashtagSuggestions.js`, drawn by
+`components/HashtagSuggestions.jsx`): `#` and a few letters offer hashtags
+in use (the services' `docs/hashtags.md`); `@` and a few letters offer
+profiles whose handle or name has them, each with its picture, name and
+handle, as a list under the caret on a desktop and chips above the
+keyboard on a mobile. They come from search's Most relevant
+(`sort=relevant`, `scope=actors`): where the letters are first, then whom
+the writer follows; people here and on other servers, never a Bluesky
+handle, which is not read as a mention. A whole `@name@server` that search
+does not know is looked up on its server after a longer pause, once for
+each handle (a lookup keeps whom it finds, thirty in ten minutes). The one
+picked is put in whole, `@worf` or `@stux@mstdn.social`. A long post keeps
+such a handle as words: neither the editor's autolink nor its Markdown
+reader (marked) makes it a link to write an email to (`useLongEditor.js`).
+
 ### Suggestions
 
 Suggestions of who to follow come from the installation's recommendation

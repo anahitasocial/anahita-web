@@ -1,6 +1,6 @@
 /* eslint-env jest */
 import {
-  typedHashtag, putHashtag, isFull, appendHashtag,
+  typedHashtag, typedHandle, typedTag, putHashtag, putHandle, isFull, appendHashtag,
 } from '../hashtagTyping';
 
 describe('typedHashtag', () => {
@@ -49,5 +49,44 @@ describe('appendHashtag', () => {
     expect(appendHashtag('Words.\n\n#one', 'two')).toBe('Words.\n\n#one #two');
     expect(appendHashtag('Words.\n', 'two')).toBe('Words.\n\n#two');
     expect(appendHashtag('', 'two')).toBe('#two');
+  });
+});
+
+describe('typedHandle', () => {
+  it('is what follows the @ being typed, a server too', () => {
+    expect(typedHandle('Hello @wo')).toBe('wo');
+    expect(typedHandle('@')).toBe('');
+    expect(typedHandle('Hi @stux@')).toBe('stux@');
+    expect(typedHandle('Hi @stux@mstdn.so')).toBe('stux@mstdn.so');
+  });
+
+  it('is null away from one, and in an email address', () => {
+    expect(typedHandle('Hello @worf ')).toBeNull();
+    expect(typedHandle('write to ana@example')).toBeNull();
+    expect(typedHandle('')).toBeNull();
+  });
+});
+
+describe('typedTag', () => {
+  it('says whether a hashtag or a handle is typed', () => {
+    expect(typedTag('Hi #ana')).toEqual({ kind: 'hashtag', typed: 'ana' });
+    expect(typedTag('Hi @ana')).toEqual({ kind: 'profile', typed: 'ana' });
+    expect(typedTag('Hi ana')).toBeNull();
+  });
+});
+
+describe('putHandle', () => {
+  it('puts the whole handle in place of what was typed, a space after it', () => {
+    expect(putHandle('Hi @wo', 6, 'worf')).toEqual({ text: 'Hi @worf ', caret: 9 });
+    expect(putHandle('Hi @stux@mst', 12, 'stux@mstdn.social'))
+      .toEqual({ text: 'Hi @stux@mstdn.social ', caret: 22 });
+  });
+
+  it('takes the rest of a handle the caret is in, and keeps a space after it', () => {
+    expect(putHandle('Hi @woxx there', 6, 'worf')).toEqual({ text: 'Hi @worf there', caret: 9 });
+  });
+
+  it('leaves the text alone away from a handle', () => {
+    expect(putHandle('Hi worf', 7, 'worf')).toEqual({ text: 'Hi worf', caret: 7 });
   });
 });

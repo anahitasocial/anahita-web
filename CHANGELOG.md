@@ -18,11 +18,19 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    picture is pressed, larger and zoomed into, as a reply's pictures do.
 3. **A cover photo can be seen larger**, as the profile photo can: pressed,
    or from View in its menu for whoever may change it.
+4. **Profiles offered while writing**: `@` and a few letters offer the
+   people and groups whose handle or name has them, here and on other
+   servers, whom one follows first among those alike; one tap or Enter
+   puts the whole handle in. A whole `@name@server` not known here yet is
+   looked up on its server.
 
 ### Fixed
 
 1. **Zoomed into a picture, its buttons stay in their corner** as it is
    panned, rather than scrolling away with it.
+2. **A handle on another server stays a handle in a long post**:
+   `@stux@mstdn.social` became a link to write an email to, as it was
+   typed or when a draft was opened again, and so no mention.
 
 ## v1.3.15 Birth, 2026-12-05
 

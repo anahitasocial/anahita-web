@@ -121,6 +121,10 @@ export default {
   untitledVideo: 'Vídeo',
   untitledAudio: 'Áudio',
   // Hashtags offered while writing (roadmap row 78).
+  // Profiles offered as a handle is typed after an @ (row 198).
+  profiles: {
+    label: 'Perfis',
+  },
   hashtags: {
     label: 'Hashtags',
     suggested: 'Hashtags sugeridas',
