@@ -18,13 +18,23 @@ const baseURL = window.location.origin.toString();
 // not taken for part of it. A name with a second @ and no host after it
 // names nobody, and is left as written. This server's own host is
 // somebody here, linked as one.
-const host = '[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+';
-const regex = new RegExp(`(^|\\s)@([\\w-]+)(?:@(${host}))?(?![\\w-]|@)`, 'g');
+//
+// A name followed by a dot and more of a domain, @ana.bsky.social, is a
+// Bluesky handle, whole, and links to /@ana.bsky.social/. Until row 199
+// it linked whoever here is called ana. A full stop with nothing after it
+// ends the sentence: "thanks @worf." is worf.
+const label = '[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?';
+const host = `${label}(?:\\.${label})+`;
+const regex = new RegExp(`(^|\\s)@([\\w-]+)(?:@(${host})|((?:\\.${label})+))?(?![\\w-]|@)`, 'g');
 
 const contentfilterMention = (text) => {
   const here = window.location.hostname.toLowerCase();
-  return text.replace(regex, (match, before, name, server) => {
+  return text.replace(regex, (match, before, name, server, domain) => {
     const lower = name.toLowerCase();
+    if (domain) {
+      const handle = `${lower}${domain.toLowerCase()}`;
+      return `${before}[@${name}${domain}](${baseURL}/@${handle}/)`;
+    }
     if (!server || server.toLowerCase() === here) {
       return `${before}[@${name}](${baseURL}/@${lower}/)`;
     }

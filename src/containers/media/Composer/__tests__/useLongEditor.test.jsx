@@ -59,6 +59,14 @@ describe('useLongEditor', () => {
     expect(editor.getHTML()).toContain('href="https://example.org"');
   });
 
+  it('keeps a Bluesky handle as words as it is typed', () => {
+    const { editor } = draw({ value: '' });
+    act(() => { editor.commands.insertContent('Hi @worf.bsky.social and example.org '); });
+    expect(editor.getHTML()).toContain('href="https://example.org"');
+    expect(editor.getHTML()).not.toContain('worf.bsky.social"');
+    expect(editor.getMarkdown()).toContain('@worf.bsky.social');
+  });
+
   it('puts in a value from outside without saying it back', () => {
     const { editor } = draw({ value: 'First' });
     onChange.mockClear();

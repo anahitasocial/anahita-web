@@ -18,6 +18,8 @@ export default {
   eventReminder: '<2>{{target}}</2> starts within a day',
   actorMention: '<0>{{subject}}</0> mentioned you in a <1>post</1>',
   actorMentionReply: '<0>{{subject}}</0> mentioned you in a <1>reply</1>',
+  profileMention: '<0>{{subject}}</0> mentioned <2>{{target}}</2> in a <1>post</1>',
+  profileMentionReply: '<0>{{subject}}</0> mentioned <2>{{target}}</2> in a <1>reply</1>',
   actorTagRequest: '<0>{{subject}}</0> wants to tag you in a <1>post</1>',
   actorTag: '<0>{{subject}}</0> tagged you in a <1>post</1>',
   actorTagAccept: '<0>{{subject}}</0> accepted being tagged in your <1>post</1>',

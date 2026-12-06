@@ -60,6 +60,11 @@ describe('typedHandle', () => {
     expect(typedHandle('Hi @stux@mstdn.so')).toBe('stux@mstdn.so');
   });
 
+  it('is a Bluesky handle, dots and all', () => {
+    expect(typedHandle('Hi @worf.')).toBe('worf.');
+    expect(typedHandle('Hi @worf.bsky.so')).toBe('worf.bsky.so');
+  });
+
   it('is null away from one, and in an email address', () => {
     expect(typedHandle('Hello @worf ')).toBeNull();
     expect(typedHandle('write to ana@example')).toBeNull();
@@ -84,6 +89,8 @@ describe('putHandle', () => {
 
   it('takes the rest of a handle the caret is in, and keeps a space after it', () => {
     expect(putHandle('Hi @woxx there', 6, 'worf')).toEqual({ text: 'Hi @worf there', caret: 9 });
+    expect(putHandle('Hi @worf.bs there', 8, 'worf.bsky.social'))
+      .toEqual({ text: 'Hi @worf.bsky.social there', caret: 21 });
   });
 
   it('leaves the text alone away from a handle', () => {

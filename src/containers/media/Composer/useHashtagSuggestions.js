@@ -5,7 +5,6 @@ import i18n from '../../../languages';
 import {
   typedTag, putHashtag, putHandle, isFull, caretRect,
 } from '../../../utils/hashtagTyping';
-import federation from '../../../utils/federation';
 import { Medium as MEDIUM } from '../../../constants';
 
 // What was offered for what was typed, kept while the page is open: typing
@@ -59,10 +58,11 @@ const PROFILES = 6;
 
 // A whole handle on another server, as far as can be told while it is
 // typed: a name, a second @ and a server with a dot in it, ending in two
-// letters or more. Only then is it looked up there, and only after a
-// longer pause: a lookup reaches the other server and keeps whom it finds,
-// and each person has thirty in ten minutes.
-const ELSEWHERE = /^[\w-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+// letters or more; or a Bluesky handle, a name and a domain after a dot
+// (row 199). Only then is it looked up there, and only after a longer
+// pause: a lookup reaches the other server and keeps whom it finds, and
+// each person has thirty in ten minutes.
+const ELSEWHERE = /^[\w-]+(?:@|\.)[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 const WAIT = 150;
 const WAIT_ELSEWHERE = 700;
 
@@ -71,15 +71,15 @@ const WAIT_ELSEWHERE = 700;
 const offeredProfiles = new Map();
 const lookedUp = new Map();
 
-// Whether a profile can be named in a post by its handle: somebody here,
-// or on the fediverse. A Bluesky handle is not read as a mention.
+// Whether a profile can be named in a post by its handle: anybody with
+// one, here, on the fediverse or on Bluesky (row 199).
 const mentionable = (node) => {
-  return Boolean(node && node.alias) &&
-    (!federation.isRemote(node) || federation.fromFediverse(node));
+  return Boolean(node && node.alias);
 };
 
-// Somebody on another server, by their whole handle, from their server:
-// once for each handle, whatever it answers.
+// Somebody on another server, by their whole handle, from their server
+// (`api.federation.lookup` asks the fediverse or Bluesky, as the handle
+// says): once for each handle, whatever it answers.
 const lookUp = (handle) => {
   const key = handle.toLowerCase();
   if (lookedUp.has(key)) {

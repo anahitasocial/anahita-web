@@ -12,11 +12,12 @@ const TYPING = /(^|\s)#([\p{L}\p{N}_]*)$/u;
 
 // An @ and a handle after it, ending at the caret, as a mention is read
 // (contentfilter/mention.js): a name, and perhaps a second @ and as much of
-// a server as has been typed, for somebody on another server (row 198).
-const TYPING_HANDLE = /(^|\s)@([\w-]*(?:@[A-Za-z0-9.-]*)?)$/;
+// a server as has been typed, for somebody on another server (row 198), or
+// a dot and as much of a domain, for a Bluesky handle (row 199).
+const TYPING_HANDLE = /(^|\s)@([\w-]*(?:[.@][A-Za-z0-9.-]*)?)$/;
 
 // The rest of a handle the caret was inside of.
-const HANDLE_REST = /^[\w-]*(?:@[A-Za-z0-9.-]*)?/;
+const HANDLE_REST = /^[\w-]*(?:[.@][A-Za-z0-9.-]*)?/;
 
 // The hashtag being typed, given the text before the caret: what follows
 // its # (perhaps nothing yet), or null when the caret is not in one.

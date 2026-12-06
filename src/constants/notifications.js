@@ -16,6 +16,10 @@ const KINDS = [
   'voteup',
   'actor_mention',
   'actor_mention_reply',
+  // A channel, a group or an event named, told to its admins or hosts
+  // (roadmap row 199).
+  'profile_mention',
+  'profile_mention_reply',
   // Somebody in a photo or a video (roadmap row 103): asked, tagged at
   // once, and the author told of a yes.
   'actor_tag_request',

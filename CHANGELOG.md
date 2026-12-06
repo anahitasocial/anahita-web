@@ -23,6 +23,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    servers, whom one follows first among those alike; one tap or Enter
    puts the whole handle in. A whole `@name@server` not known here yet is
    looked up on its server.
+5. **A channel, a group or an event mentioned tells its admins**, or an
+   event's hosts: "Naomi mentioned Rocinante in a post".
 
 ### Fixed
 
@@ -31,6 +33,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 2. **A handle on another server stays a handle in a long post**:
    `@stux@mstdn.social` became a link to write an email to, as it was
    typed or when a draft was opened again, and so no mention.
+3. **A Bluesky handle names that profile**: `@worf.bsky.social` linked to
+   whoever here is called worf. It is linked whole now, and Bluesky
+   profiles are offered after `@` as the others are.
 
 ## v1.3.15 Birth, 2026-12-05
 

@@ -18,6 +18,8 @@ export default {
   eventReminder: '<2>{{target}}</2> beginnt in weniger als einem Tag',
   actorMention: '<0>{{subject}}</0> hat dich in einem <1>Beitrag</1> erwähnt',
   actorMentionReply: '<0>{{subject}}</0> hat dich in einer <1>Antwort</1> erwähnt',
+  profileMention: '<0>{{subject}}</0> hat <2>{{target}}</2> in einem <1>Beitrag</1> erwähnt',
+  profileMentionReply: '<0>{{subject}}</0> hat <2>{{target}}</2> in einer <1>Antwort</1> erwähnt',
   actorTagRequest: '<0>{{subject}}</0> möchte dich in einem <1>Beitrag</1> markieren',
   actorTag: '<0>{{subject}}</0> hat dich in einem <1>Beitrag</1> markiert',
   actorTagAccept: '<0>{{subject}}</0> hat die Markierung in deinem <1>Beitrag</1> angenommen',

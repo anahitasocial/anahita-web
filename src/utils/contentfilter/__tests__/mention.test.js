@@ -24,6 +24,13 @@ describe('the mention filter', () => {
     expect(mention('by @Evan@CoSocial.ca was')).toBe(`by [@Evan@CoSocial.ca](${origin}/@evan@cosocial.ca/) was`);
   });
 
+  it('links a Bluesky handle whole, never somebody here', () => {
+    const worf = `[@worf.bsky.social](${origin}/@worf.bsky.social/)`;
+    expect(mention('cc @worf.bsky.social.')).toBe(`cc ${worf}.`);
+    expect(mention('@Worf.Bsky.Social and @ana')).toBe(`[@Worf.Bsky.Social](${origin}/@worf.bsky.social/) and ${link('ana')}`);
+    expect(mention('thanks @worf.')).toBe(`thanks ${link('worf')}.`);
+  });
+
   it('leaves a name with a second @ and no host as written', () => {
     expect(mention('@alice@nowhere and @ana')).toBe(`@alice@nowhere and ${link('ana')}`);
     expect(mention('@alice@mastodon.social-')).toBe('@alice@mastodon.social-');

@@ -1008,11 +1008,15 @@ profiles whose handle or name has them, each with its picture, name and
 handle, as a list under the caret on a desktop and chips above the
 keyboard on a mobile. They come from search's Most relevant
 (`sort=relevant`, `scope=actors`): where the letters are first, then whom
-the writer follows; people here and on other servers, never a Bluesky
-handle, which is not read as a mention. A whole `@name@server` that search
-does not know is looked up on its server after a longer pause, once for
-each handle (a lookup keeps whom it finds, thirty in ten minutes). The one
-picked is put in whole, `@worf` or `@stux@mstdn.social`. A long post keeps
+the writer follows; people here, on the fediverse and on Bluesky. A whole
+`@name@server`, or a whole Bluesky handle (`@ana.bsky.social`, row 199),
+that search does not know is looked up on its server after a longer pause,
+once for each handle (a lookup keeps whom it finds, thirty in ten minutes).
+The one picked is put in whole, `@worf`, `@stux@mstdn.social` or
+`@ana.bsky.social`. A Bluesky handle is read whole, dots and all, never as
+somebody here with its first part as their handle: `@worf.bsky.social` is
+not `@worf` (`utils/contentfilter/mention.js`, `utils/hashtagTyping.js`;
+the services' `entities.ParseMentions`), while "thanks @worf." is. A long post keeps
 such a handle as words: neither the editor's autolink nor its Markdown
 reader (marked) makes it a link to write an email to (`useLongEditor.js`).
 

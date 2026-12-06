@@ -18,6 +18,8 @@ export default {
   eventReminder: '<2>{{target}}</2> começa em menos de um dia',
   actorMention: '<0>{{subject}}</0> mencionou você em uma <1>publicação</1>',
   actorMentionReply: '<0>{{subject}}</0> mencionou você em uma <1>resposta</1>',
+  profileMention: '<0>{{subject}}</0> mencionou <2>{{target}}</2> em uma <1>publicação</1>',
+  profileMentionReply: '<0>{{subject}}</0> mencionou <2>{{target}}</2> em uma <1>resposta</1>',
   actorTagRequest: '<0>{{subject}}</0> quer marcar você em uma <1>publicação</1>',
   actorTag: '<0>{{subject}}</0> marcou você em uma <1>publicação</1>',
   actorTagAccept: '<0>{{subject}}</0> aceitou a marcação na sua <1>publicação</1>',
