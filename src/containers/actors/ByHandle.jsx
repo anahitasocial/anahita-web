@@ -5,6 +5,7 @@ import ActorsRead from './Read';
 import NotFoundPage from '../NotFound';
 import Progress from '../../components/Progress';
 import api from '../../api';
+import searchAddress from '../../utils/searchAddress';
 
 const READS = {
   people: ActorsRead('people'),
@@ -21,6 +22,11 @@ const READS = {
 // profile is drawn as its own page would draw it, its tabs under /@alias.
 // An answer is kept with the alias it was for, so that moving from one
 // profile to another never draws, or redirects to, the one before.
+//
+// Somebody on another server whom this server does not know yet, as a
+// mention in a post links to them, is searched for instead: the search
+// offers to look them up, and asks their server only when that is pressed
+// (search/RemoteLookup.jsx).
 const ActorByHandle = () => {
   const { handle = '', '*': rest = '' } = useParams();
   const isHandle = handle.startsWith('@') && handle.length > 1;
@@ -49,6 +55,9 @@ const ActorByHandle = () => {
     };
   }, [alias]);
 
+  if (isHandle && missing === alias && alias.includes('@')) {
+    return <Navigate to={searchAddress.of({ q: `@${alias}` })} replace />;
+  }
   if (!isHandle || missing === alias) {
     return <NotFoundPage />;
   }

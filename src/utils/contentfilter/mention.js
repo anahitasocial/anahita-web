@@ -1,8 +1,7 @@
 const baseURL = window.location.origin.toString();
 
-// Somebody here, named as the server reads a name: at the start of the text
-// or after a space, so the address in "write to ana@example.org" names
-// nobody.
+// Somebody named, as the server reads a name: at the start of the text or
+// after a space, so the address in "write to ana@example.org" names nobody.
 //
 // It links to /@name/, which finds whichever kind of profile the name is,
 // a person, a group, an event or a channel (containers/actors/ByHandle.jsx):
@@ -10,14 +9,27 @@ const baseURL = window.location.origin.toString();
 // is not there (the user, 2026-11-16).
 //
 // A name followed by a second @ and a host, @alice@mastodon.social, is
-// somebody on another server and is left as written: whoever is called
-// alice here is not them. The look ahead refuses the whole name, not just
-// its last letter, when that is what follows.
-const regex = /(^|\s)@([\w-]+)(?![\w-]|@[A-Za-z0-9])/g;
+// somebody on another server, and links to /@alice@mastodon.social/: their
+// profile as this server knows it, or a search that offers to look them
+// up. Left as written, Markdown made the end of it an email address, and
+// opened a message to alice@mastodon.social (the user, 2026-12-05). The
+// host is the server's own pattern (entities.ParseMentions): a dot in it,
+// beginning and ending in a letter or digit, so a sentence's full stop is
+// not taken for part of it. A name with a second @ and no host after it
+// names nobody, and is left as written. This server's own host is
+// somebody here, linked as one.
+const host = '[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+';
+const regex = new RegExp(`(^|\\s)@([\\w-]+)(?:@(${host}))?(?![\\w-]|@)`, 'g');
 
 const contentfilterMention = (text) => {
-  return text.replace(regex, (match, before, name) => {
-    return `${before}[@${name}](${baseURL}/@${name.toLowerCase()}/)`;
+  const here = window.location.hostname.toLowerCase();
+  return text.replace(regex, (match, before, name, server) => {
+    const lower = name.toLowerCase();
+    if (!server || server.toLowerCase() === here) {
+      return `${before}[@${name}](${baseURL}/@${lower}/)`;
+    }
+    const at = server.toLowerCase();
+    return `${before}[@${name}@${server}](${baseURL}/@${lower}@${at}/)`;
   });
 };
 

@@ -7,6 +7,15 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Fixed
+
+1. **Somebody on another server, mentioned in a post, links to their
+   profile**: `@evan@cosocial.ca` opened an email to evan@cosocial.ca. It
+   now opens their profile here, or, when this server does not know them
+   yet, a search that offers to look them up.
+
 ## v1.3.14 Birth, 2026-12-05
 
 Works with Anahita Services v1.10.0 or later.
