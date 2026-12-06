@@ -17,9 +17,16 @@ describe('the mention filter', () => {
     expect(mention('one\n@ana')).toBe(`one\n${link('ana')}`);
   });
 
-  it('leaves somebody on another server as written', () => {
-    expect(mention('cc @alice@mastodon.social.')).toBe('cc @alice@mastodon.social.');
-    expect(mention('@alice@mastodon.social and @ana')).toBe(`@alice@mastodon.social and ${link('ana')}`);
+  it('links somebody on another server to their handle here', () => {
+    const alice = `[@alice@mastodon.social](${origin}/@alice@mastodon.social/)`;
+    expect(mention('cc @alice@mastodon.social.')).toBe(`cc ${alice}.`);
+    expect(mention('@alice@mastodon.social and @ana')).toBe(`${alice} and ${link('ana')}`);
+    expect(mention('by @Evan@CoSocial.ca was')).toBe(`by [@Evan@CoSocial.ca](${origin}/@evan@cosocial.ca/) was`);
+  });
+
+  it('leaves a name with a second @ and no host as written', () => {
+    expect(mention('@alice@nowhere and @ana')).toBe(`@alice@nowhere and ${link('ana')}`);
+    expect(mention('@alice@mastodon.social-')).toBe('@alice@mastodon.social-');
   });
 
   it('names nobody in an email address or a link', () => {
