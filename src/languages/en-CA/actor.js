@@ -168,6 +168,8 @@ export default {
     },
     mark: 'Verified: {{domain}}',
     about: 'Verified domain',
+    fediverse: 'When this profile is on the fediverse, other servers show the domain as a link on it, and tick it once the site’s home page links back with this:',
+    link: 'Link',
     errors: {
       not_a_domain: 'That is not a domain.',
       domain_taken: 'Another profile has proved this domain.',

@@ -155,6 +155,8 @@ export default {
     },
     mark: 'Vérifié : {{domain}}',
     about: 'Domaine vérifié',
+    fediverse: 'Quand ce profil est sur le fédivers, les autres serveurs affichent le domaine comme un lien, et le cochent dès que la page d’accueil du site renvoie vers lui avec ceci :',
+    link: 'Lien',
     errors: {
       not_a_domain: 'Ce n’est pas un domaine.',
       domain_taken: 'Un autre profil a déjà prouvé ce domaine.',

@@ -25,6 +25,7 @@ import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../languages';
 import timeAgo from '../../../utils/timeAgo';
+import utils from '../../../utils';
 
 // What a refusal says, as syndication-service names it in `error`.
 const refusalOf = (failure) => {
@@ -153,6 +154,12 @@ const Domain = ({ profile }) => {
   };
 
   const verified = domain && domain.state === 'verified';
+  // People and channels are on the fediverse, where the domain is a link
+  // on the profile; a server ticks it when the site links back to the
+  // profile's address with rel="me", which is what is copied here.
+  const onFediverse = ['people', 'channels'].includes(utils.node.getNamespace(profile)) &&
+    Boolean(profile.alias);
+  const linkBack = `<a rel="me" href="${window.location.origin}/@${profile.alias}">`;
   // A channel's domain is its feed's: changed only with the feed.
   const fixed = domain && domain.fromFeed;
 
@@ -186,6 +193,13 @@ const Domain = ({ profile }) => {
                 </Typography>
                 <CopyValue label={i18n.t('actor:domain.name')} value={domain.recordName} />
                 <CopyValue label={i18n.t('actor:domain.value')} value={domain.token} />
+              </>}
+            {verified && onFediverse &&
+              <>
+                <Typography variant="body2" color="textSecondary" sx={{ mt: 2, mb: 1 }}>
+                  {i18n.t('actor:domain.fediverse')}
+                </Typography>
+                <CopyValue label={i18n.t('actor:domain.link')} value={linkBack} />
               </>}
             {/* The line the answer is written on is kept, so that
                 nothing moves when it is. */}
@@ -270,6 +284,7 @@ Domain.propTypes = {
   profile: PropTypes.shape({
     id: PropTypes.number.isRequired,
     type: PropTypes.string.isRequired,
+    alias: PropTypes.string,
   }).isRequired,
 };
 

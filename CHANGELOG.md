@@ -28,7 +28,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    a domain by a DNS record, from the Domain card in its settings, and is
    then shown with a tick after its name, the domain in its tooltip and in
    the About card. Gone a week, the tick comes off and its owner is told.
-   Needs Anahita Services from Embryo.
+   On the fediverse the domain is a link on the profile, and the card gives
+   the link to paste on the site so that Mastodon ticks it too. Needs
+   Anahita Services from Embryo.
 
 ### Changed
 

@@ -167,6 +167,8 @@ export default {
     },
     mark: 'Verificado: {{domain}}',
     about: 'Dominio verificado',
+    fediverse: 'Cuando este perfil está en el fediverso, otros servidores muestran el dominio como un enlace en él, y lo marcan en cuanto la página de inicio del sitio enlaza de vuelta con esto:',
+    link: 'Enlace',
     errors: {
       not_a_domain: 'Eso no es un dominio.',
       domain_taken: 'Otro perfil ya demostró este dominio.',

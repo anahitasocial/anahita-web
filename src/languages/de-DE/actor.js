@@ -167,6 +167,8 @@ export default {
     },
     mark: 'Bestätigt: {{domain}}',
     about: 'Bestätigte Domain',
+    fediverse: 'Ist dieses Profil im Fediverse, zeigen andere Server die Domain als Link darin und haken sie ab, sobald die Startseite der Website hiermit zurückverweist:',
+    link: 'Link',
     errors: {
       not_a_domain: 'Das ist keine Domain.',
       domain_taken: 'Ein anderes Profil hat diese Domain schon bewiesen.',

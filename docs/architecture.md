@@ -1379,6 +1379,9 @@ domain"):
    once, and the line under the record says what was found. Adding,
    changing and removing ask for a step-up first (`useStepUp`). A
    channel's domain comes from its feed, and is changed only with the feed.
+   Once verified, a person's or a channel's card gives the link to paste
+   on the site's home page, `<a rel="me" href="…/@handle">`, for servers
+   on the fediverse to tick the domain they are sent as a profile link.
 2. **The mark** (`components/VerifiedMark.jsx`), a tick after the name
    wherever a profile's name is drawn: the top of its page, its card, a
    row in a list, a post's and a reply's header, an embed. Its tooltip
