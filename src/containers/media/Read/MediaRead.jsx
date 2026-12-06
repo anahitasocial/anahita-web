@@ -76,6 +76,7 @@ const MediaReadView = ({
         node={medium}
         canEdit={canEdit}
         ratio={ARTICLE_COVER_RATIO}
+        viewable
       />
     ) : null,
     form: (

@@ -1,14 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { withStyles } from 'tss-react/mui';
+import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
+import Dialog from '@mui/material/Dialog';
+import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import CircularProgress from '@mui/material/CircularProgress';
 import CardMedia from '@mui/material/CardMedia';
 import Fade from '@mui/material/Fade';
 import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
+import ViewIcon from '@mui/icons-material/ZoomInOutlined';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 
 import MenuItemLabel from './MenuItemLabel';
@@ -85,7 +90,14 @@ const CoverForm = ({
   handleDelete,
   band = false,
   ratio = null,
+  viewable = false,
 }) => {
+  const [viewing, setViewing] = useState(false);
+  // Whether the cover can be seen larger, as the profile photo can: by
+  // pressing it, or for somebody who can change it, from the menu it opens
+  // (row 197).
+  const canView = viewable && Boolean(cover);
+
   // No cover: nothing at all for whoever may not add one, rather than an
   // empty grey box.
   if (!cover && !isFetching && !canEdit) {
@@ -96,8 +108,9 @@ const CoverForm = ({
     <>
       <ButtonBase
         className={classes.button}
-        disabled={!canEdit || isFetching}
-        onClick={handleOpen}
+        disabled={!(canEdit || canView) || isFetching}
+        onClick={canEdit ? handleOpen : () => { setViewing(true); }}
+        aria-label={canEdit ? undefined : i18n.t('actions:view')}
       >
         {cover &&
           <Fade in>
@@ -127,6 +140,56 @@ const CoverForm = ({
           </span>}
         {isFetching && <CircularProgress className={classes.progress} />}
       </ButtonBase>
+      {/* The cover alone over the page, whole and as large as the screen
+      lets it be: a Dialog's paper made clear, as the profile photo's. */}
+      {canView &&
+        <Dialog
+          open={viewing}
+          onClose={() => { setViewing(false); }}
+          maxWidth={false}
+          slotProps={{
+            paper: {
+              'aria-label': getActorName(node),
+              sx: {
+                bgcolor: 'transparent',
+                backgroundImage: 'none',
+                boxShadow: 'none',
+                m: 2,
+                maxWidth: 'calc(100% - 32px)',
+                overflow: 'visible',
+              },
+            },
+          }}
+        >
+          <Box
+            component="img"
+            src={cover}
+            alt={getActorName(node)}
+            sx={{
+              display: 'block',
+              maxWidth: 'min(1440px, calc(100vw - 32px))',
+              maxHeight: 'calc(100dvh - 32px)',
+              objectFit: 'contain',
+              borderRadius: 1,
+              boxShadow: 8,
+            }}
+          />
+          <IconButton
+            aria-label={i18n.t('actions:close')}
+            onClick={() => { setViewing(false); }}
+            size="small"
+            sx={{
+              position: 'absolute',
+              top: 8,
+              right: 8,
+              color: 'common.white',
+              bgcolor: 'rgba(0, 0, 0, 0.56)',
+              '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.72)' },
+            }}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Dialog>}
       {/* In the middle of the cover, where it was pressed, and not at its
       far left, where the picture is and the menu read as the picture's. The
       whole row is the file's label, so that all of it opens the picker;
@@ -139,6 +202,17 @@ const CoverForm = ({
         anchorOrigin={{ vertical: 'center', horizontal: 'center' }}
         transformOrigin={{ vertical: 'center', horizontal: 'center' }}
       >
+        {canView &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              setViewing(true);
+            }}
+          >
+            <MenuItemLabel icon={<ViewIcon fontSize="small" />}>
+              {i18n.t('actions:view')}
+            </MenuItemLabel>
+          </MenuItem>}
         <MenuItem component="label" htmlFor="selectCoverFile">
           <input
             accept="image/*"
@@ -179,6 +253,9 @@ CoverForm.propTypes = {
   band: PropTypes.bool,
   // How wide it is to how tall, when not a profile's band: an article's.
   ratio: PropTypes.string,
+  // Whether the cover may be seen larger: not on a profile the viewer has
+  // blocked, as for its profile photo.
+  viewable: PropTypes.bool,
 };
 
 export default withStyles(CoverForm, styles);

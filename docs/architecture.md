@@ -257,7 +257,7 @@ with several kinds of post to choose between, is a plain function
 | The long composer and its editor | `useComposer.js`, `useLongComposer.js`, `useLongEditor.js` | `Long.jsx`, `LongEditor.jsx`, `EditorToolbar.jsx` |
 | A thread being written | `media/Composer/useThreadNote.js` | `ThreadParts.jsx`, `ThreadNote.jsx`, `NoteParts.jsx` |
 | A post's page | `media/Read/useMediumRead.js` | `media/Read/Default.jsx`, `Pictures.jsx` |
-| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx` |
+| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
@@ -691,6 +691,18 @@ show out of the row and shows it at full size, as for any photo. A post with
 one image is drawn as it always was, with no arrows where there is nothing
 to step to.
 
+**Full screen, on a desktop** (row 197): a button at the picture's top
+right puts the picture alone over the whole screen, by the browser's own
+full-screen mode (`Lightbox/useFullScreen.js`). What goes full screen is the
+pane, so its arrows, "2 of 4" and zoom go with it, and the arrow keys still
+step; the same button, or Esc, comes back, and closing the lightbox gives
+the screen back too. Its tooltips are drawn inside the pane while it has
+the screen (`tooltipInFullScreen`). There is no button where the browser
+has no full-screen mode for a page's element, as on an iPhone, nor on a
+mobile, where the lightbox has the screen already. Zoomed, the picture at
+full size scrolls in a layer of its own over the pane, so that the buttons
+in its corners stay there as it is panned.
+
 **On a mobile** (below `md`, where the two panels used to stack), the
 lightbox is the picture alone, full screen on black
 (`Lightbox/Immersive.jsx`; the user, 2026-11-22): a bar at the top with
@@ -739,7 +751,12 @@ replies, made directly to the post.
 one pressed (`containers/replies/ReplyTheatre.jsx`): larger, zoomed into,
 and stepped or swiped through, its writer, words and heart beside them. It
 steps through that reply's pictures only, and has no tabs: the thread it is
-in is the post's, behind it.
+in is the post's, behind it. The lightbox over the page is
+`containers/media/Theatre.jsx`, which a photo post embedded in an article
+opens too, at the picture pressed (row 197). An embed is drawn inside the
+lightbox's own words, so it opens the theatre through
+`components/TheatreContext.js`, given at the root by
+`media/TheatreProvider.jsx`, rather than importing it.
 
 **A conversation** (roadmap row 129) is drawn flat, though each reply still
 answers what it answered. The replies to the post, or to the reply a page
@@ -1763,7 +1780,10 @@ desktop, left aligned:
    none, whoever may add one sees an empty band of the same size, in the
    page's colour, with "Add a cover photo" (`band` on `CoverForm`); anybody
    else sees no band at all. Cards of profiles use the same band. The cover's
-   and the profile photo's menus have **Upload** and Delete. An article's
+   and the profile photo's menus have View, **Upload** and Delete; anybody
+   else presses either to see it larger, alone over the page (`viewable`,
+   not on a profile they have blocked; the cover's since row 197). An
+   article's cover is seen larger the same way. An article's
    cover is not a band but the shape of a link card, 1.91 to 1, wherever it
    is shown or chosen (`ratio` on `CoverForm`, `constants/cover.js`), so
    that its author sees it as Bluesky, Mastodon and link previews show it;

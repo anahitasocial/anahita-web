@@ -7,6 +7,23 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Added
+
+1. **A picture full screen, on a desktop**: a button at the top right of
+   the lightbox puts the picture alone over the whole screen; the arrows
+   still step through, and Esc comes back.
+2. **A photo post embedded in an article opens in the lightbox** when its
+   picture is pressed, larger and zoomed into, as a reply's pictures do.
+3. **A cover photo can be seen larger**, as the profile photo can: pressed,
+   or from View in its menu for whoever may change it.
+
+### Fixed
+
+1. **Zoomed into a picture, its buttons stay in their corner** as it is
+   panned, rather than scrolling away with it.
+
 ## v1.3.15 Birth, 2026-12-05
 
 Works with Anahita Services v1.10.0 or later.

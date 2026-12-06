@@ -19,7 +19,7 @@ import { ThemeProvider, useTheme } from '@mui/material/styles';
 
 import CloseIcon from '@mui/icons-material/Close';
 import ReplyIcon from '@mui/icons-material/ModeCommentOutlined';
-import ZoomOutIcon from '@mui/icons-material/FullscreenExit';
+import ZoomOutIcon from '@mui/icons-material/ZoomOutOutlined';
 
 import ActorAvatar from '../../../../components/ActorAvatar';
 import EntityBody from '../../../../components/NodeBody';

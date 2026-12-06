@@ -40,6 +40,8 @@ export default {
     open: 'Open in the lightbox',
     zoomIn: 'Zoom in to full size',
     zoomOut: 'Zoom out to fit',
+    fullScreen: 'Full screen',
+    exitFullScreen: 'Exit full screen',
   },
   confirm: {
     delete: 'Do you want to delete this post?',

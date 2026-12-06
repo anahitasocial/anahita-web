@@ -37,6 +37,8 @@ export default {
     open: 'Ouvrir dans la visionneuse',
     zoomIn: 'Zoomer à la taille réelle',
     zoomOut: 'Dézoomer pour ajuster',
+    fullScreen: 'Plein écran',
+    exitFullScreen: 'Quitter le plein écran',
   },
   confirm: {
     delete: 'Voulez-vous supprimer cette publication ?',

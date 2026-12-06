@@ -97,14 +97,26 @@ export default (theme) => {
       top: theme.spacing(1),
       right: theme.spacing(1),
       zIndex: 1,
+      display: 'flex',
+      gap: theme.spacing(1),
     },
-    mediaPaneZoomed: {
+    // A zoomed picture, at full size, scrolling over the whole pane: a
+    // layer of its own, so that the buttons in the pane's corners stay
+    // where they are as it is panned.
+    zoomed: {
+      position: 'absolute',
+      inset: 0,
       overflow: 'auto',
-      alignItems: 'flex-start',
-      justifyContent: 'flex-start',
       cursor: 'grab',
+      // In the middle where it is smaller than the pane one way, and from
+      // its edge where it is larger, so that none of it is out of reach.
+      display: 'flex',
+      '& > img': {
+        margin: 'auto',
+        flexShrink: 0,
+      },
     },
-    mediaPanePanning: {
+    zoomedPanning: {
       cursor: 'grabbing',
     },
     // At natural size inside a scrolling pane, so the browser handles panning

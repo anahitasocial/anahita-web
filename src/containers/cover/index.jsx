@@ -15,6 +15,7 @@ const Cover = (props) => {
     alertError,
     band = false,
     ratio = null,
+    viewable = false,
   } = props;
 
   const [anchorEl, setAnchorEl] = useState(null);
@@ -105,6 +106,7 @@ const Cover = (props) => {
       handleDelete={handleDelete}
       band={band}
       ratio={ratio}
+      viewable={viewable}
     />
   );
 };
@@ -116,6 +118,8 @@ Cover.propTypes = {
   // See CoverForm.
   band: PropTypes.bool,
   ratio: PropTypes.string,
+  // See CoverForm.
+  viewable: PropTypes.bool,
 };
 
 const mapDispatchToProps = (dispatch) => {

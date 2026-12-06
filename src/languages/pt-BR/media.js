@@ -40,6 +40,8 @@ export default {
     open: 'Abrir em tela cheia',
     zoomIn: 'Ampliar para o tamanho real',
     zoomOut: 'Reduzir para caber',
+    fullScreen: 'Tela cheia',
+    exitFullScreen: 'Sair da tela cheia',
   },
   confirm: {
     delete: 'Você quer excluir esta publicação?',

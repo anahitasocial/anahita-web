@@ -337,6 +337,7 @@ const ActorsRead = (props) => {
             node={actor}
             canEdit={canEdit}
             band
+            viewable={!isBlocked}
           />
         }
         // An event has no avatar to show or to upload: its cover is its

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { Link as RouterLink } from 'react-router-dom';
 
@@ -11,6 +11,7 @@ import LinkPreviewCard from './LinkPreviewCard';
 import PhotoSlides from './PhotoSlides';
 import VideoPlayer from './VideoPlayer';
 import AudioPlayer from './AudioPlayer';
+import TheatreContext from './TheatreContext';
 import {
   SPACE,
   Caption,
@@ -79,8 +80,10 @@ const SHOWN = {
     has: () => {
       return true;
     },
-    draw: (post) => {
-      return <PhotoSlides medium={post} size="large" natural />;
+    // Pressed, its pictures open in the theatre over the article, as a
+    // reply's do (row 197).
+    draw: (post, open) => {
+      return <PhotoSlides medium={post} size="large" natural onOpen={open} />;
     },
   },
   video: {
@@ -108,6 +111,8 @@ const Post = ({ url, at }) => {
   // Its content warning, over its picture, video or sound and not its
   // caption, or over its words when it has nothing else (row 122).
   const warned = useWarning(post);
+  // How its pictures open in the theatre, over the article.
+  const openTheatre = useContext(TheatreContext);
 
   if (failed) {
     return <PlainLink url={url} />;
@@ -121,7 +126,7 @@ const Post = ({ url, at }) => {
     return (
       <Box sx={SPACE}>
         <WarningCover state={warned}>
-          {shown.draw(post)}
+          {shown.draw(post, openTheatre ? (index) => { openTheatre(post, index); } : null)}
         </WarningCover>
         <Caption post={post} />
       </Box>

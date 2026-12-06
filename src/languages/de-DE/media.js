@@ -40,6 +40,8 @@ export default {
     open: 'In der Großansicht öffnen',
     zoomIn: 'Auf volle Größe vergrößern',
     zoomOut: 'Auf Fenstergröße verkleinern',
+    fullScreen: 'Vollbild',
+    exitFullScreen: 'Vollbild beenden',
   },
   confirm: {
     delete: 'Willst du diesen Beitrag löschen?',

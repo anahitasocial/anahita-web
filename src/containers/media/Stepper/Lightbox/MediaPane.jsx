@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
 
@@ -8,7 +8,9 @@ import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 
-import ZoomOutIcon from '@mui/icons-material/FullscreenExit';
+import FullScreenIcon from '@mui/icons-material/Fullscreen';
+import FullScreenExitIcon from '@mui/icons-material/FullscreenExit';
+import ZoomOutIcon from '@mui/icons-material/ZoomOutOutlined';
 
 import MediumType from '../../../../proptypes/Medium';
 import PhotoSlideImage from '../../../../components/PhotoSlideImage';
@@ -17,6 +19,7 @@ import { WarningVeil } from '../../../../components/WarningCover';
 import i18n from '../../../../languages';
 import photoFiles from '../../../../utils/photoFiles';
 import StepButton, { labelOf } from './StepButton';
+import useFullScreen, { tooltipInFullScreen } from './useFullScreen';
 
 // A button that zooms into the picture it holds. Fitted, a real button
 // carries the affordance and gives the keyboard a way in.
@@ -82,6 +85,13 @@ const MediaPane = ({
     handleZoomToggle,
   } = picture;
   const zoomLabel = i18n.t(isZoomed ? 'media:stepper.zoomOut' : 'media:stepper.zoomIn');
+  // On a desktop, the picture alone over the whole screen (row 197).
+  // The pane is what goes full screen; a zoomed picture scrolls inside it
+  // (paneRef), so that what is over it stays in its corners.
+  const frameRef = useRef(null);
+  const { canFullScreen, isFullScreen, toggleFullScreen } = useFullScreen(frameRef);
+  const fullScreenLabel = i18n.t(isFullScreen ?
+    'media:stepper.exitFullScreen' : 'media:stepper.fullScreen');
 
   // A video plays where a photo would be shown; the arrows to step are
   // under the post, as for anything without a picture.
@@ -133,7 +143,7 @@ const MediaPane = ({
   const overlayStep = (way, onClick, disabled, placeClass) => {
     return (
       <div className={clsx(classes.overlayNav, placeClass)}>
-        <Tooltip title={labelOf(way)}>
+        <Tooltip title={labelOf(way)} slotProps={tooltipInFullScreen}>
           <span>
             <StepButton
               way={way}
@@ -150,19 +160,13 @@ const MediaPane = ({
   return (
     <Grid
       key="portrait"
-      ref={paneRef}
+      ref={frameRef}
       className={clsx(
         classes.mediaPane,
         immersive && classes.mediaPaneImmersive,
-        isZoomed && classes.mediaPaneZoomed,
-        isPanning && classes.mediaPanePanning,
       )}
       onTouchStart={swipe.handleTouchStart}
       onTouchEnd={swipe.handleTouchEnd}
-      onMouseDown={picture.handleMouseDown}
-      onMouseMove={picture.handleMouseMove}
-      onMouseUp={picture.handleMouseUp}
-      onMouseLeave={picture.handleMouseUp}
       size={{ xs: 12, md: 8 }}
     >
       <WarningVeil state={warned} />
@@ -175,9 +179,22 @@ const MediaPane = ({
             total: fileCount,
           })}
         </span>}
-      {/* Zoomed, the pane itself takes the click so a pan does not
-          register as one. */}
-      {isZoomed && image}
+      {/* Zoomed, the picture at full size scrolls in a layer of its own,
+          which takes the click so a pan does not register as one. */}
+      {isZoomed &&
+        <div
+          ref={paneRef}
+          // Panned with a mouse only; the keyboard's way back is the
+          // zoom-out button over it.
+          role="presentation"
+          className={clsx(classes.zoomed, isPanning && classes.zoomedPanning)}
+          onMouseDown={picture.handleMouseDown}
+          onMouseMove={picture.handleMouseMove}
+          onMouseUp={picture.handleMouseUp}
+          onMouseLeave={picture.handleMouseUp}
+        >
+          {image}
+        </div>}
       {!isZoomed && hasRow &&
         <div
           // A row of its own for each post, so it starts where that post
@@ -229,18 +246,31 @@ const MediaPane = ({
           {image}
         </ZoomButton>}
       {!isZoomed && !hasRow && !canZoom && !immersive && image}
-      {isZoomed && !immersive &&
+      {/* Top right: full screen and back, and out of a zoom. */}
+      {!immersive && (canFullScreen || isZoomed) &&
         <div className={classes.zoomExit}>
-          <Tooltip title={zoomLabel}>
-            <IconButton
-              className={classes.overlayNavButton}
-              aria-label={zoomLabel}
-              onClick={handleZoomToggle}
-              size="large"
-            >
-              <ZoomOutIcon />
-            </IconButton>
-          </Tooltip>
+          {canFullScreen &&
+            <Tooltip title={fullScreenLabel} slotProps={tooltipInFullScreen}>
+              <IconButton
+                className={classes.overlayNavButton}
+                aria-label={fullScreenLabel}
+                onClick={toggleFullScreen}
+                size="large"
+              >
+                {isFullScreen ? <FullScreenExitIcon /> : <FullScreenIcon />}
+              </IconButton>
+            </Tooltip>}
+          {isZoomed &&
+            <Tooltip title={zoomLabel} slotProps={tooltipInFullScreen}>
+              <IconButton
+                className={classes.overlayNavButton}
+                aria-label={zoomLabel}
+                onClick={handleZoomToggle}
+                size="large"
+              >
+                <ZoomOutIcon />
+              </IconButton>
+            </Tooltip>}
         </div>}
       {/* None where there is nothing to step to: a picture alone. */}
       {!isZoomed && !immersive && (hasPrev || hasNext) &&

@@ -40,6 +40,8 @@ export default {
     open: 'Abrir en el visor',
     zoomIn: 'Ampliar a tamaño completo',
     zoomOut: 'Reducir para ajustar',
+    fullScreen: 'Pantalla completa',
+    exitFullScreen: 'Salir de pantalla completa',
   },
   confirm: {
     delete: '¿Quieres eliminar esta publicación?',

@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from '@mui/material/styles';
 import App from './App';
 import SharedVideoUpload from './media/Composer/Video/SharedVideoUpload';
+import TheatreProvider from './media/TheatreProvider';
 import Routes from '../routes';
 import styles from '../styles';
 import ColourPicker, { ColourPickerContext, savedCorners, savedPalette } from '../components/ColourPicker';
@@ -69,9 +70,12 @@ const Themed = ({ store }) => {
         <ColourPickerContext.Provider value={picking ? openPicker : null}>
           {/* A video posted goes on being sent from page to page. */}
           <SharedVideoUpload>
-            <App>
-              <Routes store={store} />
-            </App>
+            {/* A post's pictures opened from where they are embedded. */}
+            <TheatreProvider>
+              <App>
+                <Routes store={store} />
+              </App>
+            </TheatreProvider>
           </SharedVideoUpload>
         </ColourPickerContext.Provider>
         {picking && (
