@@ -7,7 +7,9 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.3.14 Birth, 2026-12-05
+
+Works with Anahita Services v1.10.0 or later.
 
 ### Added
 
@@ -15,7 +17,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    profile from another server on the fediverse, a tick, "Also tell
    mastodon.social", sends the reason and the words there as well, never
    the reporter's name. A case says where a report was sent. Needs Anahita
-   Services from Embryo.
+   Services v1.10.0.
 2. **Reports from other servers:** a case shows the server that reported
    it, and "Reported by another server" as its reason, one to filter the
    list by.
@@ -30,7 +32,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    the About card. Gone a week, the tick comes off and its owner is told.
    On the fediverse the domain is a link on the profile, and the card gives
    the link to paste on the site so that Mastodon ticks it too. Needs
-   Anahita Services from Embryo.
+   Anahita Services v1.10.0.
 
 ### Changed
 
