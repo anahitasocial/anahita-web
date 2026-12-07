@@ -1,16 +1,16 @@
 import React from 'react';
 import Card from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
-import Typography from '@mui/material/Typography';
 
+import AdminsIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import ActorAvatar from '../../../components/ActorAvatar';
 import ActorType from '../../../proptypes/Actor';
 import utils from '../../../utils';
 import i18n from '../../../languages';
+import GadgetHeader from '../../../components/GadgetHeader';
 
 const { getActorName, getURL } = utils.node;
 const { displayHandle } = utils.federation;
@@ -30,17 +30,7 @@ const ActorBodyAdmins = (props) => {
 
   return (
     <Card>
-      <CardHeader
-        title={
-          <Typography
-            variant="subtitle1"
-            component="h3"
-            sx={{ fontWeight: 500 }}
-          >
-            {i18n.t(`${namespace}:settings.admins`)}
-          </Typography>
-        }
-      />
+      <GadgetHeader icon={AdminsIcon} title={i18n.t(`${namespace}:settings.admins`)} />
       <List>
         {admins.map((admin) => {
           const key = `admin_${admin.id}`;

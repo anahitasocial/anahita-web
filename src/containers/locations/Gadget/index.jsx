@@ -3,10 +3,9 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
 import List from '@mui/material/List';
-import Typography from '@mui/material/Typography';
 
+import LocationsIcon from '@mui/icons-material/LocationOnOutlined';
 import utils from '../../../utils';
 import i18n from '../../../languages';
 import permissions from '../../../permissions/node';
@@ -17,6 +16,7 @@ import { AnahitaMap } from '../../../components/Maps';
 import ListItem from '../Browse/ListItem';
 import ControlDelete from '../../controls/tags/location/Delete';
 import useLocations, { announceChanged } from '../useLocations';
+import GadgetHeader from '../../../components/GadgetHeader';
 
 // The map's shape: wider than tall, by the golden ratio, whatever the
 // width of the column it is in (the user, 2026-12-07: square was too tall).
@@ -49,17 +49,7 @@ const LocationsGadget = ({
 
   return (
     <Card {...cardProps}>
-      <CardHeader
-        title={
-          <Typography
-            variant="subtitle1"
-            component="h3"
-            sx={{ fontWeight: 500 }}
-          >
-            {i18n.t('locations:cTitle')}
-          </Typography>
-        }
-      />
+      <GadgetHeader icon={LocationsIcon} title={i18n.t('locations:cTitle')} />
       <Box sx={{ aspectRatio: MAP_RATIO }}>
         <AnahitaMap
           locations={locations}

@@ -98,6 +98,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    in the lightbox, rather than an empty card with its button.
 4. **Every location's row is as tall as the next,** its address on one
    line, cut short, and **×** takes it away, as it does an admin.
+5. **The cards beside a profile or a post have an icon before their
+   title,** small and grey, the one the app shows for that thing
+   elsewhere: About, Admins, Photos, Locations and Cited by.
+6. **A post's title on its card is lighter,** a step above its text in
+   size, not heavy in narrow columns.
 
 ### Fixed
 

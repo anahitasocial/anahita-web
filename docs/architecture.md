@@ -2621,6 +2621,14 @@ draws nothing (`utils/federation.js#isAbsent`).
    distance, rather than search everywhere and look as though it had not.
    While the browser is still asking, it waits.
 
+### Cards beside a profile or a post
+
+The cards in the column beside a profile or a post (About, Admins,
+Photos, Locations, Cited by) share one header, `components/GadgetHeader.jsx`:
+a small icon before the title, 20 pixels in the quieter text colour, the
+one the app shows for that thing elsewhere (the pin of Locations, the
+Photos tab's), then the title, `subtitle1` as an `h3`.
+
 ### Cards in lists
 
 The cards that show posts in lists, `components/MediumCard.jsx` (search,
@@ -2628,8 +2636,9 @@ hashtags, places, saved, a profile's tabs) and the feed's
 (`feed/components/Default.jsx`), are drawn alike:
 
 1. **A title** (an article's, a topic's, a photo's) through
-   `components/PostTitle.jsx`: one size, a little larger and bolder than the
-   text, in the text's colour, a link with no underline.
+   `components/PostTitle.jsx`: one size, 18 pixels (17 on a mobile) at a
+   weight of 500, a step above the text and light enough for narrow
+   columns, in the text's colour, a link with no underline.
 2. **The title and the text open the post** when clicked
    (`utils/openOnClick.js`), unless text is being selected, so it can still
    be copied, or the click was on a link or a button in it: a hashtag, a

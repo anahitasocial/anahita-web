@@ -5,9 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
-import CardHeader from '@mui/material/CardHeader';
-import Typography from '@mui/material/Typography';
 
+import PhotosIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import api from '../../../api';
 import PhotoSlides from '../../../components/PhotoSlides';
 import ActorType from '../../../proptypes/Actor';
@@ -15,6 +14,7 @@ import i18n from '../../../languages';
 import photoFiles from '../../../utils/photoFiles';
 import utils from '../../../utils';
 import warnings from '../../../utils/warnings';
+import GadgetHeader from '../../../components/GadgetHeader';
 
 const { getURL } = utils.node;
 
@@ -63,13 +63,7 @@ const ActorPhotos = ({ actor, onSeeAll }) => {
 
   return (
     <Card>
-      <CardHeader
-        title={
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 500 }}>
-            {i18n.t('photos:mTitle')}
-          </Typography>
-        }
-      />
+      <GadgetHeader icon={PhotosIcon} title={i18n.t('photos:mTitle')} />
       <PhotoSlides
         medium={slides}
         onOpen={(at) => {

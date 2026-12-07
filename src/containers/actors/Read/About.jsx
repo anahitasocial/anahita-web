@@ -4,7 +4,6 @@ import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
@@ -28,6 +27,7 @@ import WebsiteIcon from '@mui/icons-material/Web';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import FediverseIcon from '@mui/icons-material/Hub';
 
+import AboutIcon from '@mui/icons-material/InfoOutlined';
 import { listProps } from '../../../utils/lists';
 import i18n from '../../../languages';
 import EntityBody from '../../../components/NodeBody';
@@ -38,6 +38,7 @@ import federation from '../../../utils/federation';
 import events from '../../../utils/events';
 import ActorType from '../../../proptypes/Actor';
 import useFediverseHandle from './useFediverseHandle';
+import GadgetHeader from '../../../components/GadgetHeader';
 
 // The host of an address, without its "www.": example.com.
 const hostOf = (address) => {
@@ -123,17 +124,7 @@ const ActorBodyAbout = (props) => {
 
   return (
     <Card component="section">
-      <CardHeader
-        title={
-          <Typography
-            variant="subtitle1"
-            component="h3"
-            sx={{ fontWeight: 500 }}
-          >
-            {i18n.t('actor:about')}
-          </Typography>
-        }
-      />
+      <GadgetHeader icon={AboutIcon} title={i18n.t('actor:about')} />
       {body &&
         <CardContent>
           <EntityBody contentFilter>

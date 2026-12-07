@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Card from '@mui/material/Card';
-import CardHeader from '@mui/material/CardHeader';
 import List from '@mui/material/List';
-import Typography from '@mui/material/Typography';
 
+import CitedByIcon from '@mui/icons-material/LinkOutlined';
 import Progress from '../../../components/Progress';
 import { PostRow } from '../../../components/Citations';
 import api from '../../../api';
 import i18n from '../../../languages';
+import GadgetHeader from '../../../components/GadgetHeader';
 
 const LIMIT = 20;
 
@@ -82,13 +82,7 @@ const CitedByTab = ({
     <Card sx={{ py: titled ? 0 : 1 }}>
       {/* Its own title where it is a card of its own, and not a tab. */}
       {titled &&
-        <CardHeader
-          title={
-            <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 500 }}>
-              {i18n.t('media:citations.citedBy')}
-            </Typography>
-          }
-        />}
+        <GadgetHeader icon={CitedByIcon} title={i18n.t('media:citations.citedBy')} />}
       {isLoading && <Progress />}
       {posts.length > 0 &&
         <InfiniteScroll
