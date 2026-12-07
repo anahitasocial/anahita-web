@@ -67,6 +67,16 @@ describe('the kinds of post', () => {
     expect(kinds.of('poll').withCover).toBeUndefined();
   });
 
+  // Made in its own editor, not in either composer (roadmap row 66).
+  it('gives a collection its own editor, a title, a cover and the fediverse', () => {
+    const takes = ['note', 'article', 'collection'];
+    expect(kinds.forComposer('short', takes)).toEqual(['note']);
+    expect(kinds.forComposer('long', takes)).toEqual(['article']);
+    expect(kinds.forComposer('collection', takes)).toEqual(['collection']);
+    expect(kinds.byNamespace('collections')).toMatchObject({ titled: true, withCover: true, federates: true });
+    expect(kinds.isLong({ type: 'node.medium.anthology-service.collection.v1' })).toBe(false);
+  });
+
   it("gives a long kind its words, and an article's to one without", () => {
     expect(kinds.wordsOf('topic').titlePlaceholder).toBe('topics:composer.titlePlaceholder');
     expect(kinds.wordsOf('note').namespace).toBe('articles');

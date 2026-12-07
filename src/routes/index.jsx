@@ -171,6 +171,7 @@ const VideosRead = MediaRead('videos');
 const AudioRead = MediaRead('videos');
 
 const TopicsRead = MediaRead('topics');
+const CollectionsRead = MediaRead('collections');
 
 const AppRoutes = () => {
   const isAuthenticated = useSelector((state) => {
@@ -536,6 +537,9 @@ const AppRoutes = () => {
               <Route path="/topics" element={<Navigate to="/" replace />} />
               <Route path="/topics/:id" element={<TopicsRead />} />
 
+              <Route path="/collections" element={<Navigate to="/" replace />} />
+              <Route path="/collections/:id" element={<CollectionsRead />} />
+
               <Route path="/hashtags" element={<Hashtags />} />
               <Route path="/hashtags/:alias" element={<HashtagsRead />} />
               {/* What other servers are given for a hashtag's page, the address
@@ -595,6 +599,7 @@ const AppRoutes = () => {
               <Route path="/videos/:id" element={<PostDialog><VideosRead /></PostDialog>} />
               <Route path="/audio/:id" element={<PostDialog><AudioRead /></PostDialog>} />
               <Route path="/topics/:id" element={<PostDialog><TopicsRead /></PostDialog>} />
+              <Route path="/collections/:id" element={<PostDialog><CollectionsRead /></PostDialog>} />
             </Routes>}
         </OnboardingGate>
       </AgreementsGate>

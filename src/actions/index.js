@@ -24,6 +24,8 @@ const namespaces = {
   ],
   media: [
     'articles',
+    // Posts gathered, in order (roadmap row 66): anthology-service's.
+    'collections',
     'notes',
     'photos',
     'topics',

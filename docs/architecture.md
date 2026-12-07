@@ -183,7 +183,8 @@ empty only then. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
 | Home | `feed/Leaders` | `feed/components/Items.jsx` |
 | A custom feed | `feed/Custom` | `feed/components/Items.jsx` |
 | A profile's posts, replies, reposts, tagged | `feed/Actor` | `feed/components/ActorItems.jsx` |
-| A profile's notes, photos, articles, topics | `media/Browse` | `media/Browse/List.jsx` |
+| A profile's notes, photos, articles, topics, collections | `media/Browse` | `media/Browse/List.jsx` |
+| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry |
 | A hashtag's or a location's posts | `inbounds/Browse` | its cards, in a masonry |
 | People, groups and events | `actors/Browse` | its cards, in a masonry |
 | Search | `search/Browse/SearchList.jsx` | its cards, in a masonry |
@@ -268,7 +269,7 @@ with several kinds of post to choose between, is a plain function
 | An app, in settings | `settings/OAuthClients/useOAuthClientForm.js` | `OAuthClientForm.jsx` |
 
 **The kinds of post** are one table, `utils/postKinds.js`: for each (note,
-photo, video, audio, article, topic), which composer writes it, its
+photo, video, audio, article, topic, collection), which composer writes it, its
 namespace, whether the server may have it off, its placeholders, and what
 its page and editor do (a title, a card for a link, a cover, pictures among
 its words). The composers, the compose button and a post's page read it
@@ -301,7 +302,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page shows its posts in its order under it, two columns wide on a desktop (roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1809,8 +1810,9 @@ stops saying so. The new order shows when the list is next read.
 the left menu under Home, at `/saved` (`containers/saved/index.jsx`, the list
 in `Browse.jsx`), in the same masonry as the other lists. It was a tab on the
 viewer's own profile for a day and was moved on 2026-10-06: a profile is what
-other people look at. There are no folders. Collections, planned for later, would be a separate feature filled from
-this list, and would leave it as it is.
+other people look at. There are no folders. Collections (roadmap row 66)
+are a separate feature, public posts of their own, and leave this list as
+it is.
 
 It is private end to end: the server never says who saved a post. The page
 says so in one line under its title. The mark is told to every list on the page (`POST_SAVED_CHANGED`,

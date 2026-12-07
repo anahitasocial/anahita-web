@@ -21,6 +21,7 @@ describe('embeds', () => {
   it('reads which post an address here is to', () => {
     expect(embeds.postAt('https://example.org/photos/12')).toEqual({ namespace: 'photos', kind: 'photo', id: 12 });
     expect(embeds.postAt('https://example.org/articles/40-a-title/')).toEqual({ namespace: 'articles', kind: 'article', id: 40 });
+    expect(embeds.postAt('https://example.org/collections/7')).toEqual({ namespace: 'collections', kind: 'collection', id: 7 });
     expect(embeds.postAt('https://example.org/people/5')).toBe(null);
     expect(embeds.postAt('https://example.org/photos/')).toBe(null);
   });

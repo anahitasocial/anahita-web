@@ -39,6 +39,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 8. **A cover is dragged into place**: up or down over the band, at once
    after it is uploaded, or any time from Reposition in its menu; Save
    keeps it, Cancel leaves it as it was.
+9. **Collections** (roadmap row 66): posts gathered and put in order, a
+   post of their own with a title, a description and a cover. A profile
+   has a Collections tab, and a collection's page shows its posts, in its
+   order, as their cards; a post in one lists it under Cited by. Making
+   and arranging them come next.
 
 ### Changed
 

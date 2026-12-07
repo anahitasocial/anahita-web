@@ -42,4 +42,14 @@ export default {
       like: '¿Quién puede dar Me gusta?',
     },
   },
+  anthology: {
+    title: 'Colecciones',
+    description: 'Publicaciones reunidas y puestas en orden.',
+    addPermissions: {
+      title: 'Permisos',
+      collection: '¿Quién puede crear colecciones y agregarles publicaciones?',
+      comment: '¿Quién puede responder?',
+      like: '¿Quién puede dar me gusta?',
+    },
+  },
 };

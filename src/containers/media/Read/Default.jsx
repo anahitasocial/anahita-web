@@ -54,6 +54,7 @@ const MediumReadDefault = ({
   menu = null,
   locations = null,
   replies = null,
+  items = null,
   context = null,
   quote = null,
   editing = false,
@@ -201,6 +202,9 @@ const MediumReadDefault = ({
     </Card>
   );
 
+  // What a collection holds, under it: two columns where it is wide.
+  const held = items && React.cloneElement(items, { columns: isWide ? 2 : 1 });
+
   // What is said about the post, and what it is tied to: its places, and the
   // posts that cite or quote it. Each a card, one under another.
   const about = (
@@ -215,6 +219,7 @@ const MediumReadDefault = ({
       <PageColumn width={800}>
         <Stack spacing={2}>
           {post}
+          {held}
           {replies}
           {!inDialog && about}
         </Stack>
@@ -235,6 +240,7 @@ const MediumReadDefault = ({
     >
       <Stack ref={postRef} spacing={2} sx={{ position: 'sticky', top: postTop, minWidth: 0 }}>
         {post}
+        {held}
         {replies}
       </Stack>
       <Stack ref={talkRef} spacing={2} sx={{ position: 'sticky', top: talkTop, minWidth: 0 }}>
@@ -257,6 +263,8 @@ MediumReadDefault.propTypes = {
   context: PropTypes.node,
   // The thread of replies under the post.
   replies: PropTypes.node,
+  // A collection's posts, between it and its replies.
+  items: PropTypes.element,
   form: PropTypes.node,
   stats: PropTypes.node,
   editing: PropTypes.bool,

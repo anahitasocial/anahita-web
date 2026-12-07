@@ -12,8 +12,9 @@ import videos from './videos';
 //
 // How it is written:
 //
-//   composer           'short', the one box (Composer/Short.jsx), or 'long',
-//                      the extended composer (Composer/Long.jsx)
+//   composer           'short', the one box (Composer/Short.jsx), 'long',
+//                      the extended composer (Composer/Long.jsx), or
+//                      'collection', its own full-screen editor
 //   namespace          its place in `actions` and `api`, and the namespace
 //                      its page is read from; a sound is read as a video is
 //   uploaded           sent by the app as a file (Video/SharedVideoUpload),
@@ -83,6 +84,15 @@ const KINDS = {
     richText: true,
     withCover: false,
     withMedia: false,
+  },
+  // Posts gathered, in order (roadmap row 66): a title, a description and
+  // a cover, and the posts in it, which are arranged on its own page.
+  collection: {
+    composer: 'collection',
+    namespace: 'collections',
+    federates: true,
+    titled: true,
+    withCover: true,
   },
 };
 

@@ -25,6 +25,7 @@ import MediumForm from '../EditForm';
 
 import utils from '../../../utils';
 import kinds from '../../../utils/postKinds';
+import CollectionItems from '../../collections/Items';
 
 const { getPortraitURL, getCoverURL } = utils.node;
 
@@ -145,6 +146,8 @@ const MediaReadView = ({
           <ReplyParent id={medium.parentId} />}
       </ReplyContext>
     ) : null,
+    // A collection's posts, in its order, under it (roadmap row 66).
+    items: namespace === 'collections' ? <CollectionItems collection={medium} /> : null,
     locations: (
       <LocationsGadget
         node={medium}

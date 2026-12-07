@@ -42,4 +42,14 @@ export default {
       like: 'Qui peut aimer ?',
     },
   },
+  anthology: {
+    title: 'Collections',
+    description: 'Des publications rassemblées et mises en ordre.',
+    addPermissions: {
+      title: 'Autorisations',
+      collection: 'Qui peut créer des collections et y ajouter ?',
+      comment: 'Qui peut répondre ?',
+      like: 'Qui peut aimer ?',
+    },
+  },
 };

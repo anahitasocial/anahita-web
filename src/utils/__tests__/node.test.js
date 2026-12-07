@@ -170,12 +170,15 @@ describe('getActorFeatureTabs', () => {
     {
       service: 'video-service', enabled: false, ordering: 4, nodeTypes: ['video'],
     },
+    {
+      service: 'anthology-service', enabled: true, ordering: 5, nodeTypes: ['collection'],
+    },
   ];
 
   it('gives somebody here every list that is on', () => {
     const tabs = node.getActorFeatureTabs({ type: 'node.actor.person-service.person.v1', features });
 
-    expect(tabs).toEqual(['feed', 'notes', 'articles', 'photos']);
+    expect(tabs).toEqual(['feed', 'notes', 'articles', 'photos', 'collections']);
   });
 
   it('gives somebody on another server only what is taken in from there', () => {

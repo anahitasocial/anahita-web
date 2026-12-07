@@ -16,6 +16,8 @@ export default {
       'node.medium.video-service.video.v1',
       // A sound, made by video-service as a video is (roadmap row 137).
       'node.medium.video-service.audio.v1',
+      // Posts gathered, in order (roadmap row 66).
+      'node.medium.anthology-service.collection.v1',
     ],
     FEED: [
       'node.base.feed-service.repost.v1',
@@ -30,6 +32,7 @@ export default {
       'text-service',
       'photo-service',
       'video-service',
+      'anthology-service',
     ],
   },
 };

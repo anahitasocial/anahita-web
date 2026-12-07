@@ -1,0 +1,79 @@
+import React, { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
+
+import Box from '@mui/material/Box';
+
+import apis from '../../api';
+import i18n from '../../languages';
+import tabIcon from '../actors/Read/tabIcons';
+import EmptyList from '../../components/EmptyList';
+import Masonry, { FixedColumns } from '../../components/BreakpointMasonry';
+import MediaListItem from '../media/Browse/ListItem';
+import Progress from '../../components/Progress';
+
+// The posts in a collection, in its order (roadmap row 66), each as its own
+// card, in the masonry the other lists use. Each is shown only to somebody
+// who could see it anyway: the server leaves the rest out. A collection
+// holds at most 100, read in one page.
+const CollectionItems = ({ collection, columns = 1 }) => {
+  const viewer = useSelector((state) => { return state.session.viewer; });
+  const [items, setItems] = useState(null);
+
+  useEffect(() => {
+    let current = true;
+    setItems(null);
+    apis.collections.browseItems(collection.id).then((response) => {
+      if (current) {
+        setItems(response.data.data || []);
+      }
+    }).catch(() => {
+      // Nothing to say where the collection itself is shown: its posts are
+      // left out, as they would be with none.
+      if (current) {
+        setItems([]);
+      }
+    });
+    return () => { current = false; };
+  }, [collection.id, collection.updatedAt]);
+
+  if (!items) {
+    return <Progress />;
+  }
+
+  if (items.length === 0) {
+    return (
+      <EmptyList icon={tabIcon('collections')} compact>
+        {i18n.t('collections:items.empty')}
+      </EmptyList>
+    );
+  }
+
+  return (
+    <Box component="section" aria-label={collection.title || i18n.t('collections:mTitle')}>
+      <FixedColumns count={columns}>
+        <Masonry>
+          {items.map((item) => {
+            return (
+              <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
+                <MediaListItem medium={item} viewer={viewer} />
+              </Box>
+            );
+          })}
+        </Masonry>
+      </FixedColumns>
+    </Box>
+  );
+};
+
+CollectionItems.propTypes = {
+  collection: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string,
+    updatedAt: PropTypes.string,
+  }).isRequired,
+  // How many columns, where it is wide enough for more than one.
+  columns: PropTypes.number,
+};
+
+export default CollectionItems;

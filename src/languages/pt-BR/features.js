@@ -42,4 +42,14 @@ export default {
       like: 'Quem pode curtir?',
     },
   },
+  anthology: {
+    title: 'Coleções',
+    description: 'Publicações reunidas e postas em ordem.',
+    addPermissions: {
+      title: 'Permissões',
+      collection: 'Quem pode criar coleções e adicionar a elas?',
+      comment: 'Quem pode responder?',
+      like: 'Quem pode curtir?',
+    },
+  },
 };

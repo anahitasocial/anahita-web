@@ -42,4 +42,14 @@ export default {
       like: 'Wer kann mit „Gefällt mir“ markieren?',
     },
   },
+  anthology: {
+    title: 'Sammlungen',
+    description: 'Beiträge, gesammelt und geordnet.',
+    addPermissions: {
+      title: 'Berechtigungen',
+      collection: 'Wer kann Sammlungen anlegen und ihnen etwas hinzufügen?',
+      comment: 'Wer kann antworten?',
+      like: 'Wer kann mit „Gefällt mir“ markieren?',
+    },
+  },
 };

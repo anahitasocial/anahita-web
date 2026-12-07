@@ -11,6 +11,7 @@ import replies from './replies';
 import warnings from './warnings';
 import saved from './saved';
 import citations from './citations';
+import collections from './collections';
 import searchPreferences from './searchPreferences';
 import reposts from './reposts';
 import graphAccess from './graphAccess';
@@ -125,6 +126,8 @@ const namespaces = {
   ],
   media: [
     'articles',
+    // Posts gathered, in order (roadmap row 66): anthology-service's.
+    'collections',
     'notes',
     'photos',
     'topics',
@@ -225,6 +228,12 @@ apis.photos = {
     ...apis.photos.photo,
     ...photos,
   },
+};
+
+// What only a collection has: the posts in it.
+apis.collections = {
+  ...apis.collections,
+  ...collections,
 };
 
 namespaces.nodes.forEach((ns) => {
