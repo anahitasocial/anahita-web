@@ -77,6 +77,11 @@ export default {
     help: 'Tap where the subject is. Every crop of the picture keeps it in view.',
     failed: 'The focal point could not be saved.',
   },
+  reposition: {
+    title: 'Reposition',
+    hint: 'Drag to reposition',
+    failed: 'The cover\'s position could not be saved.',
+  },
   image: {
     tooLarge: 'This image is too large. The limit is 10 MB.',
     unsupported: 'Only JPEG and PNG images can be uploaded.',

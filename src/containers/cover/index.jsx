@@ -31,7 +31,7 @@ const Cover = (props) => {
   // Where its subject is (roadmap row 136), kept here as it is moved.
   const givenPoint = focal.pointOf(node.coverUrls);
   const [point, setPoint] = useState(givenPoint);
-  const [focusing, setFocusing] = useState(false);
+  const [repositioning, setRepositioning] = useState(false);
   const [savingPoint, setSavingPoint] = useState(false);
   useEffect(() => {
     setCover(given || null);
@@ -71,6 +71,9 @@ const Cover = (props) => {
       const { data } = result;
       setCover(data.large.url);
       setPoint(focal.pointOf(data));
+      // A new cover is placed at once: dragged where it looks right, or
+      // left in the middle with Cancel.
+      setRepositioning(true);
     }).catch((failure) => {
       // Said, and why: too large, not an image. A refused upload used to
       // leave the cover spinning for good with nothing to explain it.
@@ -83,6 +86,7 @@ const Cover = (props) => {
   const handleDelete = () => {
     setAnchorEl(null);
     setWaiting(true);
+    setRepositioning(false);
     api.deleteItem(node).then(() => {
       setCover(null);
     }).catch(() => {
@@ -96,9 +100,9 @@ const Cover = (props) => {
     setSavingPoint(true);
     api.editFocalPoint(node, chosen).then((result) => {
       setPoint(focal.pointOf(result.data));
-      setFocusing(false);
+      setRepositioning(false);
     }).catch(() => {
-      alertError(i18n.t('media:focal.failed'));
+      alertError(i18n.t('media:reposition.failed'));
     }).finally(() => {
       setSavingPoint(false);
     });
@@ -125,14 +129,14 @@ const Cover = (props) => {
       handleFieldChange={handleFieldChange}
       handleDelete={handleDelete}
       focalPoint={point}
-      focusing={focusing}
+      repositioning={repositioning}
       savingFocalPoint={savingPoint}
-      handleFocusOpen={() => {
+      handleRepositionOpen={() => {
         setAnchorEl(null);
-        setFocusing(true);
+        setRepositioning(true);
       }}
-      handleFocusClose={() => {
-        setFocusing(false);
+      handleRepositionClose={() => {
+        setRepositioning(false);
       }}
       handleFocalPoint={handleFocalPoint}
       band={band}

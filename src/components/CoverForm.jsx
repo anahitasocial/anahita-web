@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { withStyles } from 'tss-react/mui';
 import Box from '@mui/material/Box';
@@ -15,9 +15,9 @@ import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import ViewIcon from '@mui/icons-material/ZoomInOutlined';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
-import FocusIcon from '@mui/icons-material/CenterFocusStrongOutlined';
+import MoveIcon from '@mui/icons-material/OpenWithOutlined';
 
-import FocalPointDialog from './FocalPointDialog';
+import CoverReposition from './CoverReposition';
 import MenuItemLabel from './MenuItemLabel';
 import NodeType from '../proptypes/Node';
 import i18n from '../languages';
@@ -95,13 +95,23 @@ const CoverForm = ({
   ratio = null,
   viewable = false,
   focalPoint = focal.MIDDLE,
-  focusing = false,
+  repositioning = false,
   savingFocalPoint = false,
-  handleFocusOpen = () => {},
-  handleFocusClose = () => {},
+  handleRepositionOpen = () => {},
+  handleRepositionClose = () => {},
   handleFocalPoint = () => {},
 }) => {
   const [viewing, setViewing] = useState(false);
+  // Where the cover is placed while it is being dragged, before it is
+  // saved; from where it was each time moving it begins.
+  const [draft, setDraft] = useState(focalPoint);
+  useEffect(() => {
+    if (repositioning) {
+      setDraft(focalPoint);
+    }
+  }, [repositioning]);
+  const moving = canEdit && repositioning && Boolean(cover);
+  const shown = moving ? draft : focalPoint;
   // Whether the cover can be seen larger, as the profile photo can: by
   // pressing it, or for somebody who can change it, from the menu it opens
   // (row 197).
@@ -115,13 +125,14 @@ const CoverForm = ({
 
   return (
     <>
-      <ButtonBase
-        className={classes.button}
-        disabled={!(canEdit || canView) || isFetching}
-        onClick={canEdit ? handleOpen : () => { setViewing(true); }}
-        aria-label={canEdit ? undefined : i18n.t('actions:view')}
-      >
-        {cover &&
+      <Box sx={{ position: 'relative' }}>
+        <ButtonBase
+          className={classes.button}
+          disabled={!(canEdit || canView) || isFetching || moving}
+          onClick={canEdit ? handleOpen : () => { setViewing(true); }}
+          aria-label={canEdit ? undefined : i18n.t('actions:view')}
+        >
+          {cover &&
           <Fade in>
             <CardMedia
               className={classes.cover}
@@ -129,7 +140,7 @@ const CoverForm = ({
               // article's own shape, in place of a profile's band, in a
               // style of its own, over the class's.
               style={{
-                backgroundPosition: focal.position(focalPoint),
+                backgroundPosition: focal.position(shown),
                 ...(ratio ? { aspectRatio: ratio, maxHeight: 'none' } : {}),
               }}
               title={getActorName(node)}
@@ -137,11 +148,11 @@ const CoverForm = ({
               src="picture"
             />
           </Fade>}
-        {!cover && !isFetching && !band &&
+          {!cover && !isFetching && !band &&
           <Typography variant="body2" className={classes.addCover} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {i18n.t('actions:addCover')}
           </Typography>}
-        {!cover && band &&
+          {!cover && band &&
           <span className={classes.addCoverBand}>
             {!isFetching &&
               <>
@@ -151,8 +162,18 @@ const CoverForm = ({
                 </Typography>
               </>}
           </span>}
-        {isFetching && <CircularProgress className={classes.progress} />}
-      </ButtonBase>
+          {isFetching && <CircularProgress className={classes.progress} />}
+        </ButtonBase>
+        {moving &&
+        <CoverReposition
+          src={cover}
+          value={draft}
+          onChange={setDraft}
+          onCancel={handleRepositionClose}
+          onSave={handleFocalPoint}
+          saving={savingFocalPoint}
+        />}
+      </Box>
       {/* The cover alone over the page, whole and as large as the screen
       lets it be: a Dialog's paper made clear, as the profile photo's. */}
       {canView &&
@@ -240,9 +261,9 @@ const CoverForm = ({
           </MenuItemLabel>
         </MenuItem>
         {cover &&
-          <MenuItem onClick={handleFocusOpen}>
-            <MenuItemLabel icon={<FocusIcon fontSize="small" />}>
-              {i18n.t('media:focal.title')}
+          <MenuItem onClick={handleRepositionOpen}>
+            <MenuItemLabel icon={<MoveIcon fontSize="small" />}>
+              {i18n.t('media:reposition.title')}
             </MenuItemLabel>
           </MenuItem>}
         {cover &&
@@ -252,20 +273,6 @@ const CoverForm = ({
             </MenuItemLabel>
           </MenuItem>}
       </Menu>
-      {canEdit && cover &&
-        <FocalPointDialog
-          open={focusing}
-          src={cover}
-          value={focalPoint}
-          // A profile's band, or an article's own shape, and the 16 to 9
-          // of an article's summary.
-          shapes={ratio ?
-            [{ ratio }, { ratio: '16 / 9' }] :
-            [{ ratio: '3 / 1' }]}
-          onClose={handleFocusClose}
-          onSave={handleFocalPoint}
-          saving={savingFocalPoint}
-        />}
     </>
   );
 };
@@ -289,14 +296,14 @@ CoverForm.propTypes = {
   // Whether the cover may be seen larger: not on a profile the viewer has
   // blocked, as for its profile photo.
   viewable: PropTypes.bool,
-  // Where its subject is, [x, y] (utils/focal), and the dialog that moves
-  // it: whether it is open, whether it is saving, and the way to open it,
-  // close it and save a point.
+  // Where it is placed, [x, y] (utils/focal), and moving it by dragging it
+  // in place (CoverReposition): whether it is being moved, whether it is
+  // saving, and the way to begin, cancel and save a point.
   focalPoint: PropTypes.arrayOf(PropTypes.number),
-  focusing: PropTypes.bool,
+  repositioning: PropTypes.bool,
   savingFocalPoint: PropTypes.bool,
-  handleFocusOpen: PropTypes.func,
-  handleFocusClose: PropTypes.func,
+  handleRepositionOpen: PropTypes.func,
+  handleRepositionClose: PropTypes.func,
   handleFocalPoint: PropTypes.func,
 };
 

@@ -74,6 +74,11 @@ export default {
     help: 'Touchez l’endroit où se trouve le sujet. Chaque recadrage de l’image le garde en vue.',
     failed: 'Le point focal n’a pas pu être enregistré.',
   },
+  reposition: {
+    title: 'Repositionner',
+    hint: 'Faites glisser pour repositionner',
+    failed: 'La position de la photo de couverture n’a pas pu être enregistrée.',
+  },
   image: {
     tooLarge: 'Cette image est trop volumineuse. La limite est de 10 Mo.',
     unsupported: 'Seules les images JPEG et PNG peuvent être envoyées.',

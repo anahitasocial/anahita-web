@@ -1531,14 +1531,23 @@ of a picture, and leave it out for the middle (anahita-services:
 | Picture | Where it is set | Saved by |
 | --- | --- | --- |
 | A photo post's photo | the focus button at the bottom right of each photo in the composer and in "Edit photos" (`PhotoFileSlide.jsx`) | the post's own Save (`utils/photoFiles.js#toRequest`) |
-| A cover photo | Focal point in the cover's menu (`containers/cover/index.jsx`, `CoverForm.jsx`) | `api/cover.js#editFocalPoint` |
+| A cover photo | dragged in place: at once after an upload, and from Reposition in the cover's menu (`components/CoverReposition.jsx`) | `api/cover.js#editFocalPoint` |
 | A profile photo | Focal point in its menu (`containers/actors/Read/Avatar.jsx`, `Forms/Avatar.jsx`) | `api/avatar.js#editFocalPoint` |
 
-`components/FocalPointDialog.jsx` shows the whole picture with a ring
-where the point is, and under it the shapes the picture is cut to, as
-they will be: 4 to 5, square and 1.91 to 1 for a photo, the band for a
-cover, a circle for a profile photo. A tap or a click puts the point
+For a photo and a profile photo, `components/FocalPointDialog.jsx` shows
+the whole picture with a ring where the point is, and under it the shapes
+the picture is cut to, as they will be: 4 to 5, square and 1.91 to 1 for
+a photo, a circle for a profile photo. A tap or a click puts the point
 there; the arrow keys move it a tenth at a time.
+
+A cover is moved where it is, as most sites let one be placed: few
+people crop a picture to a band before they upload it. Over the cover,
+"Drag to reposition", with Cancel and Save at its bottom right; the
+picture follows the pointer or the finger up and down, or across when it
+is wider than the band, and the arrow keys move it the same way. What is
+dragged is the cover's focal point, worked out from how far the picture
+overflows its band, so that cards and link cards cut it as the band
+shows it. Cancel after an upload leaves it in the middle.
 
 Every crop turns the point into CSS with `utils/focal.js#position`,
 Mastodon's own formula: `object-position` on an image, or
@@ -1843,8 +1852,9 @@ desktop, left aligned:
    none, whoever may add one sees an empty band of the same size, in the
    page's colour, with "Add a cover photo" (`band` on `CoverForm`); anybody
    else sees no band at all. Cards of profiles use the same band. The cover's
-   and the profile photo's menus have View, **Upload**, Focal point and
-   Delete ([focal points](#focal-points)); anybody
+   and the profile photo's menus have View, **Upload**, Reposition (the
+   cover's) or Focal point (the profile photo's) and Delete
+   ([focal points](#focal-points)); anybody
    else presses either to see it larger, alone over the page (`viewable`,
    not on a profile they have blocked; the cover's since row 197). An
    article's cover is seen larger the same way. An article's

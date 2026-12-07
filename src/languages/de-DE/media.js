@@ -77,6 +77,11 @@ export default {
     help: 'Tippen Sie auf das Motiv. Jeder Ausschnitt des Bildes behält es im Blick.',
     failed: 'Der Fokuspunkt konnte nicht gespeichert werden.',
   },
+  reposition: {
+    title: 'Verschieben',
+    hint: 'Zum Verschieben ziehen',
+    failed: 'Die Position des Titelbilds konnte nicht gespeichert werden.',
+  },
   image: {
     tooLarge: 'Dieses Bild ist zu groß. Das Limit liegt bei 10 MB.',
     unsupported: 'Nur JPEG- und PNG-Bilder können hochgeladen werden.',

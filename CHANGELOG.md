@@ -33,9 +33,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 7. **A picture's focal point**: tap where the subject of a photo, a cover
    or a profile photo is, and every crop of it keeps that in view, in
    feeds, cards and link previews. A photo's is set with the button at
-   its corner while writing or in Edit photos; a cover's and a profile
-   photo's from Focal point in their menus. Mastodon's and Pixelfed's
-   points are kept both ways.
+   its corner while writing or in Edit photos, and a profile photo's from
+   Focal point in its menu. Mastodon's and Pixelfed's points are kept
+   both ways.
+8. **A cover is dragged into place**: up or down over the band, at once
+   after it is uploaded, or any time from Reposition in its menu; Save
+   keeps it, Cancel leaves it as it was.
 
 ### Changed
 

@@ -77,6 +77,11 @@ export default {
     help: 'Toca donde está el sujeto. Cada recorte de la imagen lo mantiene a la vista.',
     failed: 'No se pudo guardar el punto focal.',
   },
+  reposition: {
+    title: 'Reposicionar',
+    hint: 'Arrastra para reposicionar',
+    failed: 'No se pudo guardar la posición de la foto de portada.',
+  },
   image: {
     tooLarge: 'Esta imagen es demasiado grande. El límite es de 10 MB.',
     unsupported: 'Solo se pueden subir imágenes JPEG y PNG.',

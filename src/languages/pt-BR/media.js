@@ -77,6 +77,11 @@ export default {
     help: 'Toque onde está o assunto. Cada recorte da imagem o mantém à vista.',
     failed: 'Não foi possível salvar o ponto focal.',
   },
+  reposition: {
+    title: 'Reposicionar',
+    hint: 'Arraste para reposicionar',
+    failed: 'Não foi possível salvar a posição da foto de capa.',
+  },
   image: {
     tooLarge: 'Esta imagem é grande demais. O limite é 10 MB.',
     unsupported: 'Só é possível enviar imagens JPEG e PNG.',
