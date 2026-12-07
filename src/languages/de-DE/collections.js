@@ -32,6 +32,16 @@ export default {
     changed: 'Die Beiträge haben sich inzwischen geändert. Schließ und versuch es erneut.',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
+  // Pinning a collection first in its profile's Collections tab, apart
+  // from the profile's one pinned post.
+  pin: {
+    pin: 'In Sammlungen anheften',
+    unpin: 'Aus Sammlungen lösen',
+    pinned: 'Angeheftet. Sie steht jetzt zuerst in Sammlungen.',
+    unpinned: 'Gelöst.',
+    tooMany: 'Sechs sind schon angeheftet. Löse zuerst eine.',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   items: {
     empty: 'Noch keine Beiträge darin',
   },

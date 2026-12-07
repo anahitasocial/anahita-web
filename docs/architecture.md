@@ -1861,6 +1861,23 @@ again (`ITEMS_CHANGED` in `itemsChanged.js`, which `Items.jsx` listens
 for). If the collection's posts changed meanwhile, the server refuses the
 order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
+### Pinned collections
+
+"Pin to Collections" in a collection's menu, for whoever runs its profile
+(`authorized.pin`, as for Pin to profile), puts it first in the profile's
+Collections tab, marked Pinned; "Unpin from Collections" takes it out. Up to
+six, in the order pinned: a new one goes last, and a seventh is refused
+(`too_many_pins`). It is apart from Pin to profile, the profile's one pinned
+post, which a collection can also be, so the two items say which they are.
+
+The whole list is sent each time (`PUT /collections/:owner_id/pins`
+`{ids}`). A profile's pins are read once and kept for every card and the
+tab (`containers/collections/usePins.js`, `GET
+/collections/:owner_id/pins`), and a change is told to them all
+(`PINS_CHANGED`). The tab draws the pinned ones first and leaves them out of
+the rest (`containers/media/Browse/List.jsx`, the `pinned` prop of
+`MediumCard`); it waits for them, so that nothing moves when they come.
+
 ### A post's interactions
 
 "Interactions" is a dialog about a post: who liked it, reposted it, quoted

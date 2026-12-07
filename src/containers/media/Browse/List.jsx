@@ -27,6 +27,7 @@ const useStyles = makeStyles()((theme) => {
 
 const MediaList = ({
   items,
+  pinned = [],
   namespace,
   tab = '',
   viewer,
@@ -42,6 +43,21 @@ const MediaList = ({
     return <EmptyList icon={tabIcon(tab || namespace)} />;
   }
 
+  // Waiting for the pinned ones, so that the list does not move under
+  // the reader when they come.
+  if (pinned === null) {
+    return <Progress />;
+  }
+
+  const pinnedIds = pinned.map((node) => { return node.id; });
+  const rest = items.allIds.filter((id) => { return !pinnedIds.includes(id); });
+  const cards = [
+    // As the store has it once the list has read it too, so a like or an
+    // edit shows on it.
+    ...pinned.map((node) => { return { node: items.byId[node.id] || node, isPinned: true }; }),
+    ...rest.map((id) => { return { node: items.byId[id], isPinned: false }; }),
+  ];
+
   return (
     <InfiniteScroll
       dataLength={items.allIds.length}
@@ -50,8 +66,7 @@ const MediaList = ({
       loader={<Progress key={`${namespace}-progress`} />}
     >
       <Masonry>
-        {items.allIds.map((itemId) => {
-          const node = items.byId[itemId];
+        {cards.map(({ node, isPinned }) => {
           const key = `${namespace}_node_list_item${node.id}`;
           return (
             <div
@@ -62,6 +77,7 @@ const MediaList = ({
                 medium={node}
                 viewer={viewer}
                 handleView={handleView}
+                pinned={isPinned}
               />
             </div>
           );
@@ -73,6 +89,9 @@ const MediaList = ({
 
 MediaList.propTypes = {
   items: MediaType.isRequired,
+  // Shown first and marked, as a profile's pinned collections are; null
+  // while they are read.
+  pinned: PropTypes.arrayOf(PropTypes.object),
   namespace: PropTypes.string.isRequired,
   // The profile's tab, where it is not the namespace's (`audio`).
   tab: PropTypes.string,

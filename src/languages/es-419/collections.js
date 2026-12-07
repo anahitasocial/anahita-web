@@ -32,6 +32,16 @@ export default {
     changed: 'Sus publicaciones cambiaron mientras tanto. Cierra e inténtalo de nuevo.',
     failed: 'Eso no funcionó. Inténtalo de nuevo.',
   },
+  // Pinning a collection first in its profile's Collections tab, apart
+  // from the profile's one pinned post.
+  pin: {
+    pin: 'Fijar en Colecciones',
+    unpin: 'Desfijar de Colecciones',
+    pinned: 'Fijada. Ahora aparece primero en Colecciones.',
+    unpinned: 'Desfijada.',
+    tooMany: 'Ya hay seis fijadas. Desfija una primero.',
+    failed: 'Eso no funcionó. Inténtalo de nuevo.',
+  },
   items: {
     empty: 'Todavía no tiene publicaciones',
   },

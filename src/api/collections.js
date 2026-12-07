@@ -28,10 +28,23 @@ const holders = (postId, ownerId = null) => {
   return axios.get(`/collections/for/${postId}`, { params: ownerId ? { owner_id: ownerId } : {} });
 };
 
+// A profile's pinned collections, first in its Collections tab, in its
+// order, as the viewer may see them; and the whole list set at once, which
+// pins, unpins and orders alike: too_many_pins past six.
+const pins = (ownerId) => {
+  return axios.get(`/collections/${ownerId}/pins`);
+};
+
+const editPins = (ownerId, ids) => {
+  return axios.put(`/collections/${ownerId}/pins`, { ids });
+};
+
 export default {
   browseItems,
   putItem,
   deleteItemFrom,
   editOrder,
   holders,
+  pins,
+  editPins,
 };

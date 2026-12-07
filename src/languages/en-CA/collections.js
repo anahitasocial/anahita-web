@@ -32,6 +32,16 @@ export default {
     changed: 'Its posts changed meanwhile. Close it and try again.',
     failed: 'That didn’t work. Try again.',
   },
+  // Pinning a collection first in its profile's Collections tab, apart
+  // from the profile's one pinned post.
+  pin: {
+    pin: 'Pin to Collections',
+    unpin: 'Unpin from Collections',
+    pinned: 'Pinned. It now comes first in Collections.',
+    unpinned: 'Unpinned.',
+    tooMany: 'Six are pinned already. Unpin one first.',
+    failed: 'That didn’t work. Try again.',
+  },
   items: {
     empty: 'No posts in it yet',
   },

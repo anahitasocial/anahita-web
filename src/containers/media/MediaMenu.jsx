@@ -35,6 +35,7 @@ import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
+import useCollectionPin from '../collections/useCollectionPin';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
 
@@ -100,6 +101,8 @@ const MediaMenu = ({
   const locate = useAddLocation(viewer, medium);
   // A collection's posts dragged into a new order.
   const arrange = useArrange(viewer, medium);
+  // A collection pinned first in its profile's Collections tab.
+  const collectionPin = useCollectionPin(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
   // order, their descriptions, and which there are.
   const canEditPhotos = canEdit && getNamespace(medium) === 'photos';
@@ -238,6 +241,18 @@ const MediaMenu = ({
             onDone={handleClose}
             key={`medium-pin-${medium.id}`}
           />}
+        {collectionPin.canPin &&
+          <MenuItem
+            disabled={collectionPin.waiting}
+            onClick={() => {
+              handleClose();
+              collectionPin.toggle();
+            }}
+          >
+            <MenuItemLabel icon={collectionPin.icon}>
+              {collectionPin.label}
+            </MenuItemLabel>
+          </MenuItem>}
         {canEdit &&
           <DownloadSwitchMenuItem
             medium={medium}

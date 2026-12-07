@@ -32,6 +32,16 @@ export default {
     changed: 'Ses publications ont changé entre-temps. Fermez et réessayez.',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
+  // Pinning a collection first in its profile's Collections tab, apart
+  // from the profile's one pinned post.
+  pin: {
+    pin: 'Épingler aux collections',
+    unpin: 'Désépingler des collections',
+    pinned: 'Épinglée. Elle vient désormais en premier dans Collections.',
+    unpinned: 'Désépinglée.',
+    tooMany: 'Six sont déjà épinglées. Désépinglez-en une d’abord.',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+  },
   items: {
     empty: 'Aucune publication pour l’instant',
   },

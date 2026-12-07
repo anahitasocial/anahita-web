@@ -47,7 +47,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    by. "Add to collection" in a post's menu puts it in one, or in a new
    one made there. **Arrange** in a collection's menu drags its posts
    into order, by a handle, with a finger, a mouse or the keyboard; Save
-   keeps the order.
+   keeps the order. **Pin to Collections** in a collection's menu puts it
+   first in its profile's Collections tab, marked Pinned, up to six in the
+   order pinned; apart from Pin to profile.
 
 ### Changed
 

@@ -28,6 +28,7 @@ const MediaListItem = ({
   viewer,
   isAuthenticated,
   handleView = null,
+  pinned = false,
 }) => {
   const namespace = getNamespace(medium);
 
@@ -64,6 +65,7 @@ const MediaListItem = ({
     <MediumCard
       medium={medium}
       handleView={handleView}
+      pinned={pinned}
       menu={isAuthenticated &&
         <MediumMenu
           medium={medium}
@@ -90,6 +92,7 @@ MediaListItem.propTypes = {
   viewer: PersonType.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   handleView: PropTypes.func,
+  pinned: PropTypes.bool,
 };
 
 const mapStateToProps = (state) => {

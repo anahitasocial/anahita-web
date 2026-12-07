@@ -32,6 +32,16 @@ export default {
     changed: 'As publicações mudaram nesse meio-tempo. Feche e tente de novo.',
     failed: 'Não deu certo. Tente de novo.',
   },
+  // Pinning a collection first in its profile's Collections tab, apart
+  // from the profile's one pinned post.
+  pin: {
+    pin: 'Fixar em Coleções',
+    unpin: 'Desafixar de Coleções',
+    pinned: 'Fixada. Agora aparece primeiro em Coleções.',
+    unpinned: 'Desafixada.',
+    tooMany: 'Já há seis fixadas. Desafixe uma primeiro.',
+    failed: 'Não deu certo. Tente de novo.',
+  },
   items: {
     empty: 'Ainda não há publicações nela',
   },

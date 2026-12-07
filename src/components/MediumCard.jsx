@@ -70,6 +70,7 @@ const MediumCard = ({
   access = null,
   menu = null,
   handleView = null,
+  pinned = false,
   cardProps = {
     component: 'section',
   },
@@ -120,7 +121,7 @@ const MediumCard = ({
 
   return (
     <Card {...cardProps}>
-      <PinnedLabel show={Boolean(medium.pinned)} />
+      <PinnedLabel show={Boolean(medium.pinned) || pinned} />
       <Blurred state={warned}>
         {cover &&
           <Link href={url}>
@@ -297,6 +298,9 @@ MediumCard.propTypes = {
   menu: PropTypes.node,
   medium: MediumType.isRequired,
   handleView: PropTypes.func,
+  // Pinned where it is listed, as a collection in its profile's
+  // Collections tab, apart from the profile's one pinned post.
+  pinned: PropTypes.bool,
   cardProps: PropTypes.objectOf(PropTypes.any),
 };
 
