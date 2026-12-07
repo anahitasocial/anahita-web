@@ -6,6 +6,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditIcon from '@mui/icons-material/EditOutlined';
+import RemoveIcon from '@mui/icons-material/PlaylistRemoveOutlined';
 import PhotosIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import TagPeopleIcon from '@mui/icons-material/PersonAddOutlined';
 import ActivityIcon from '@mui/icons-material/BarChartOutlined';
@@ -32,6 +33,7 @@ import ControlAudioCover from '../controls/medium/AudioCover';
 import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
+import useRemoveFromCollection from '../collections/useRemoveFromCollection';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
 import useCollectionPin from '../collections/useCollectionPin';
@@ -98,6 +100,8 @@ const MediaMenu = ({
   // (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
   const toAlbum = useAddToCollection(viewer, medium, 'album');
+  // Out of the collection whose page it is shown on.
+  const takeOut = useRemoveFromCollection(viewer, medium);
   // Tie it to a location; its Locations card shows once it has one.
   const locate = useAddLocation(viewer, medium);
   // A collection's posts dragged into a new order.
@@ -228,6 +232,18 @@ const MediaMenu = ({
             </MenuItemLabel>
           </MenuItem>;
         })}
+        {takeOut.canRemove &&
+          <MenuItem
+            disabled={takeOut.waiting}
+            onClick={() => {
+              handleClose();
+              takeOut.remove();
+            }}
+          >
+            <MenuItemLabel icon={<RemoveIcon fontSize="small" />}>
+              {takeOut.label}
+            </MenuItemLabel>
+          </MenuItem>}
         {locate.canAdd &&
           <MenuItem
             onClick={() => {

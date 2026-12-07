@@ -8,6 +8,8 @@ export default {
   add: {
     menu: 'Zur Sammlung hinzufügen',
     title: 'Zur Sammlung hinzufügen',
+    // The profile whose collections the list is, where the post is on another.
+    whose: 'Wessen Sammlungen',
     new: 'Neue Sammlung',
     newPlaceholder: 'Titel',
     newLabel: 'Titel der neuen Sammlung',
@@ -40,6 +42,12 @@ export default {
     pinned: 'Angeheftet. Sie steht jetzt zuerst in Sammlungen.',
     unpinned: 'Gelöst.',
     tooMany: 'Sechs sind schon angeheftet. Löse zuerst eine.',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
+  // Remove from collection, in a post's menu on its page.
+  remove: {
+    menu: 'Aus Sammlung entfernen',
+    removed: 'Aus der Sammlung entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
   items: {

@@ -11,6 +11,8 @@ export default {
   add: {
     menu: 'Zum Album hinzufügen',
     title: 'Zum Album hinzufügen',
+    // The profile whose albums the list is, where the post is on another.
+    whose: 'Wessen Alben',
     new: 'Neues Album',
     newPlaceholder: 'Titel',
     newLabel: 'Titel des neuen Albums',
@@ -42,6 +44,12 @@ export default {
     pinned: 'Angeheftet. Es steht jetzt zuerst in Alben.',
     unpinned: 'Gelöst.',
     tooMany: 'Sechs sind schon angeheftet. Löse zuerst eine.',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
+  // Remove from album, in a post's menu on its page.
+  remove: {
+    menu: 'Aus Album entfernen',
+    removed: 'Aus dem Album entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
   items: {

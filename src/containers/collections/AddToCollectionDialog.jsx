@@ -12,6 +12,7 @@ import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
+import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -21,6 +22,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import actions from '../../actions';
 import apis from '../../api';
 import audience from '../../utils/audience';
+import collectionKinds from '../../utils/collectionKinds';
+import utils from '../../utils';
 import i18n from '../../languages';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import Progress from '../../components/Progress';
@@ -42,8 +45,19 @@ export const failureOf = (error, ns = 'collections') => {
   return `${ns}:add.failed`;
 };
 
+// The profiles whose collections of a kind the viewer may add a post to:
+// the profile the post is on, first, where the viewer may post that kind
+// there (`authorized.composers`, as a group's admins, or its followers by
+// its setting), and the viewer's own. Never every profile the viewer runs.
+export const placesFor = (viewer, owner, kindName) => {
+  const elsewhere = owner && owner.id && owner.id !== viewer.id &&
+    utils.node.getComposers(owner).includes(kindName);
+  return elsewhere ? [owner, viewer] : [viewer];
+};
+
 // Add to collection, or to album (roadmap row 66), by `ns`, the kind's
-// address and words: the viewer's own collections of that kind, a tick
+// address and words: the collections of that kind of the profile chosen
+// at the top, where there is a choice (placesFor), a tick
 // beside each that holds the post, ticked and unticked at once; New
 // collection at the top, made with the post in it; and a search, where
 // there are enough to need one. A list, so full screen on a mobile and
@@ -53,6 +67,14 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   const dispatch = useDispatch();
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
 
+  const kind = collectionKinds.byNamespace(ns);
+  // Where the post is, read for whether the viewer may add there; until
+  // it is known, the list waits, so that nothing moves.
+  const postOwner = post.owner && post.owner.id && post.owner.id !== viewer.id ? post.owner : null;
+  const [places, setPlaces] = useState(postOwner ? null : [viewer]);
+  const [placeId, setPlaceId] = useState(null);
+  const place = places && (places.find((each) => { return each.id === placeId; }) || places[0]);
+  const placeKey = place ? place.id : null;
   const [collections, setCollections] = useState(null);
   const [holding, setHolding] = useState(new Set());
   const [waiting, setWaiting] = useState(new Set());
@@ -66,10 +88,31 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   };
 
   useEffect(() => {
+    if (!postOwner) {
+      return undefined;
+    }
     let current = true;
+    apis[utils.node.getNamespace(postOwner)].read(postOwner.id).then(({ data }) => {
+      if (current) {
+        setPlaces(placesFor(viewer, data, kind.name));
+      }
+    }).catch(() => {
+      if (current) {
+        setPlaces([viewer]);
+      }
+    });
+    return () => { current = false; };
+  }, [postOwner && postOwner.id, viewer.id, kind.name]);
+
+  useEffect(() => {
+    if (!placeKey) {
+      return undefined;
+    }
+    let current = true;
+    setCollections(null);
     Promise.all([
-      apis[ns].browse({ oid: viewer.id, limit: 100 }),
-      apis[ns].holders(post.id),
+      apis[ns].browse({ oid: placeKey, limit: 100 }),
+      apis[ns].holders(post.id, placeKey === viewer.id ? null : placeKey),
     ]).then(([list, held]) => {
       if (current) {
         setCollections(list.data.data || []);
@@ -82,7 +125,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
       }
     });
     return () => { current = false; };
-  }, [ns, post.id, viewer.id]);
+  }, [ns, post.id, viewer.id, placeKey]);
 
   const shown = useMemo(() => {
     const words = q.trim().toLowerCase();
@@ -125,7 +168,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
       return;
     }
     setMaking(true);
-    apis[ns].add({ title: words, access: audience.defaultFor(viewer, viewer) }, viewer)
+    apis[ns].add({ title: words, access: audience.defaultFor(place, viewer) }, place)
       .then(({ data }) => {
         return apis[ns].putItem(data.id, post.id).then(() => { return data; });
       })
@@ -160,6 +203,25 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
         title={i18n.t(`${ns}:add.title`)}
         onClose={onClose}
       />
+      {places && places.length > 1 &&
+        <Box sx={{ px: 2, pt: 2, pb: 1 }}>
+          <TextField
+            select
+            fullWidth
+            size="small"
+            value={place.id}
+            onChange={(event) => {
+              setPlaceId(event.target.value);
+              setQ('');
+              setNaming(false);
+            }}
+            slotProps={{ htmlInput: { 'aria-label': i18n.t(`${ns}:add.whose`) } }}
+          >
+            {places.map((each) => {
+              return <MenuItem key={each.id} value={each.id}>{each.name}</MenuItem>;
+            })}
+          </TextField>
+        </Box>}
       {collections && collections.length > SEARCH_FROM &&
         <Box sx={{ px: 2, py: 1 }}>
           <TextField
@@ -185,7 +247,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
           />
         </Box>}
       <DialogContent dividers sx={{ p: 0 }}>
-        {!collections && <Progress />}
+        {(!places || !collections) && <Progress />}
         {collections &&
           <List disablePadding>
             {/* The same height as a name, so that nothing moves as one
@@ -266,6 +328,11 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
 AddToCollectionDialog.propTypes = {
   post: PropTypes.shape({
     id: PropTypes.number.isRequired,
+    // The profile it is on, offered first where the viewer may add there.
+    owner: PropTypes.shape({
+      id: PropTypes.number,
+      type: PropTypes.string,
+    }),
   }).isRequired,
   ns: PropTypes.string,
   onClose: PropTypes.func.isRequired,

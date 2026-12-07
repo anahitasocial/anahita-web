@@ -60,6 +60,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     in their own shapes, a post of several marked with how many; a
     picture opens the light box, and **Play** there makes it a slide
     show. Arrange and Pin to Albums work as they do for a collection.
+11. **Remove from collection** in a post's ⋮ on a collection's page, and
+    **Remove from album** in an album's light box, for whoever looks after
+    it and the post's author. **Add to collection** and **Add to album**
+    on a group's post offer the group's own, first, to whoever may add
+    there, and one's own in a select.
+12. **An article or a collection with no cover** shows the same place to
+    put one as a profile has, a band the size of a cover with its icon,
+    in place of a thin line.
 
 ### Changed
 

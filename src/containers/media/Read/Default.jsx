@@ -42,6 +42,7 @@ import FeedViewToggle from '../../../components/FeedViewToggle';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
+import useItemCount from '../../collections/useItemCount';
 
 const { getAuthor } = utils.node;
 
@@ -80,6 +81,7 @@ const MediumReadDefault = ({
 
   // A collection's details beside its posts, or its posts alone.
   const collectionView = useFeedView(COLLECTIONS);
+  const itemCount = useItemCount(items ? medium : null);
 
   const read = useMediumRead(medium, cover);
   const {
@@ -129,8 +131,8 @@ const MediumReadDefault = ({
           <span>{i18n.t('photos:camera.takenOn', { date: takenOn })}</span>}
           {/* A collection's size: the posts in it the viewer may see, or
               an album's photos. */}
-          {items && medium.itemCount != null &&
-          <span>{i18n.t(`${utils.node.getNamespace(medium)}:count`, { count: medium.itemCount })}</span>}
+          {items && itemCount != null &&
+          <span>{i18n.t(`${utils.node.getNamespace(medium)}:count`, { count: itemCount })}</span>}
           {access}
           <WrittenBy node={medium} />
         </SubheaderRow>

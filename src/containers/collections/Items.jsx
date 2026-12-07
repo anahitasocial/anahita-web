@@ -15,7 +15,8 @@ import Progress from '../../components/Progress';
 import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import AlbumPictures from './AlbumPictures';
-import { ITEMS_CHANGED } from './itemsChanged';
+import InCollection from './inCollection';
+import { ITEMS_CHANGED, announceItemsCounted } from './itemsChanged';
 
 // What the light box shows: a post with pictures or a video. A note or an
 // article opens its own page, and is passed over in stepping.
@@ -55,7 +56,9 @@ const CollectionItems = ({ collection, columns = 3 }) => {
     let current = true;
     apis[ns].browseItems(collection.id).then((response) => {
       if (current) {
-        setItems(response.data.data || []);
+        const read = response.data.data || [];
+        setItems(read);
+        announceItemsCounted(collection.id, read.length);
       }
     }).catch(() => {
       // Nothing to say where the collection itself is shown: its posts are
@@ -79,6 +82,13 @@ const CollectionItems = ({ collection, columns = 3 }) => {
     };
   }, [items]);
 
+  // A post taken out while the light box shows it closes the light box.
+  useEffect(() => {
+    if (viewing && !given.byId[viewing]) {
+      setViewing(null);
+    }
+  }, [viewing, given]);
+
   if (!items) {
     return <Progress />;
   }
@@ -92,34 +102,36 @@ const CollectionItems = ({ collection, columns = 3 }) => {
   }
 
   return (
-    <Box component="section" aria-label={collection.title || i18n.t(`${ns}:mTitle`)}>
-      {viewing &&
-        <Stepper
-          mediumId={viewing}
-          items={given}
-          open
-          // An album's light box plays as a slide show too.
-          slideshow={isAlbum}
-          handleClose={() => { setViewing(null); }}
-        />}
-      {isAlbum ?
-        <AlbumPictures
-          items={given.allIds.map((id) => { return given.byId[id]; })}
-          columns={Math.max(columns, 2)}
-          onView={setViewing}
-        /> :
-        <FixedColumns count={columns}>
-          <Masonry>
-            {items.map((item) => {
-              return (
-                <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
-                  <MediaListItem medium={item} viewer={viewer} handleView={setViewing} />
-                </Box>
-              );
-            })}
-          </Masonry>
-        </FixedColumns>}
-    </Box>
+    <InCollection.Provider value={collection}>
+      <Box component="section" aria-label={collection.title || i18n.t(`${ns}:mTitle`)}>
+        {viewing &&
+          <Stepper
+            mediumId={viewing}
+            items={given}
+            open
+            // An album's light box plays as a slide show too.
+            slideshow={isAlbum}
+            handleClose={() => { setViewing(null); }}
+          />}
+        {isAlbum ?
+          <AlbumPictures
+            items={given.allIds.map((id) => { return given.byId[id]; })}
+            columns={Math.max(columns, 2)}
+            onView={setViewing}
+          /> :
+          <FixedColumns count={columns}>
+            <Masonry>
+              {items.map((item) => {
+                return (
+                  <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
+                    <MediaListItem medium={item} viewer={viewer} handleView={setViewing} />
+                  </Box>
+                );
+              })}
+            </Masonry>
+          </FixedColumns>}
+      </Box>
+    </InCollection.Provider>
   );
 };
 

@@ -1840,11 +1840,15 @@ A profile has a tab for each kind the server offers.
 ### Adding to a collection
 
 "Add to collection" in a post's menu, after Save, opens a dialog listing
-the viewer's own collections, each with a checkbox: ticked when the post is
+the collections of one profile, each with a checkbox. On a post on another
+profile where the viewer may post that kind (`authorized.composers` on the
+profile, as a group's admins, or its followers by its setting), a select at
+the top chooses between that profile, first, and the viewer's own; elsewhere
+it is the viewer's own (`placesFor`). Each item has a checkbox: ticked when the post is
 in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
 out at once (`PUT` and `DELETE /collections/:id/items/:post_id`); there is
 no Save. "New collection" at the top turns into a title field: Enter makes
-the collection, with the viewer's default audience, and puts the post in it,
+the collection on the chosen profile, with its default audience, and puts the post in it,
 first in the list and ticked; Escape backs out. A search field appears past
 six collections. A full collection (100 posts) and too many added in an hour
 (200) each say so in the dialog (`containers/collections/AddToCollectionDialog.jsx`).
@@ -1855,6 +1859,17 @@ not a collection itself, when the server offers collections
 in the feed's. "Add to album" beside it is the same dialog for albums, on a
 photo alone, when the server offers albums (`useAddToCollection(viewer,
 post, 'album')`).
+
+### Taking a post out of a collection
+
+On a collection's page, a post's ⋮ has "Remove from collection" ("Remove
+from album" in an album, in the light box's ⋮), for whoever may change the
+collection and for the post's author, as the server allows
+(`useRemoveFromCollection.js`). The page tells its cards and the light box
+which collection they are in (`InCollection`, `inCollection.js`). It is
+out at once (`DELETE /collections/:id/items/:post_id`); the page reads the
+posts again, and the count beside the collection's date follows
+(`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
 
 ### Arranging a collection
 

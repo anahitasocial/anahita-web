@@ -11,6 +11,8 @@ export default {
   add: {
     menu: 'Add to album',
     title: 'Add to album',
+    // The profile whose albums the list is, where the post is on another.
+    whose: 'Whose albums',
     new: 'New album',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new album',
@@ -42,6 +44,12 @@ export default {
     pinned: 'Pinned. It now comes first in Albums.',
     unpinned: 'Unpinned.',
     tooMany: 'Six are pinned already. Unpin one first.',
+    failed: 'That didn’t work. Try again.',
+  },
+  // Remove from album, in a post's menu on its page.
+  remove: {
+    menu: 'Remove from album',
+    removed: 'Removed from the album',
     failed: 'That didn’t work. Try again.',
   },
   items: {

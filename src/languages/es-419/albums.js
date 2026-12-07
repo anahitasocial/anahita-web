@@ -11,6 +11,8 @@ export default {
   add: {
     menu: 'Agregar a un álbum',
     title: 'Agregar a un álbum',
+    // The profile whose albums the list is, where the post is on another.
+    whose: 'Álbumes de quién',
     new: 'Nuevo álbum',
     newPlaceholder: 'Título',
     newLabel: 'Título del nuevo álbum',
@@ -43,6 +45,12 @@ export default {
     unpinned: 'Desfijada.',
     tooMany: 'Ya hay seis fijadas. Desfija una primero.',
     failed: 'Eso no funcionó. Inténtalo de nuevo.',
+  },
+  // Remove from album, in a post's menu on its page.
+  remove: {
+    menu: 'Quitar del álbum',
+    removed: 'Se quitó del álbum',
+    failed: 'No funcionó. Inténtalo de nuevo.',
   },
   items: {
     // A photo with no description and no title, as it is called in the list.

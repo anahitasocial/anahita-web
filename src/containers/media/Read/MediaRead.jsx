@@ -72,7 +72,7 @@ const MediaReadView = ({
     handleView: portrait ? handleView : null,
     access: canEdit && medium.access && <Access medium={medium} />,
     editing: isEditing,
-    // Only an article has a cover its author chooses.
+    // An article's and a collection's cover, chosen by its author.
     cover: kind.withCover ? (
       <Cover
         node={medium}
@@ -80,6 +80,9 @@ const MediaReadView = ({
         // A collection's is a band across its page, as a profile's is: no
         // ratio of its own.
         ratio={collectionKinds.isKind(namespace) ? null : ARTICLE_COVER_RATIO}
+        // With none, the same place to put one as a profile has, a band
+        // with its icon, not a thin line.
+        band
         viewable
       />
     ) : null,

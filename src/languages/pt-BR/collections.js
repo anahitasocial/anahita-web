@@ -8,6 +8,8 @@ export default {
   add: {
     menu: 'Adicionar à coleção',
     title: 'Adicionar à coleção',
+    // The profile whose collections the list is, where the post is on another.
+    whose: 'Coleções de quem',
     new: 'Nova coleção',
     newPlaceholder: 'Título',
     newLabel: 'Título da nova coleção',
@@ -40,6 +42,12 @@ export default {
     pinned: 'Fixada. Agora aparece primeiro em Coleções.',
     unpinned: 'Desafixada.',
     tooMany: 'Já há seis fixadas. Desafixe uma primeiro.',
+    failed: 'Não deu certo. Tente de novo.',
+  },
+  // Remove from collection, in a post's menu on its page.
+  remove: {
+    menu: 'Remover da coleção',
+    removed: 'Removida da coleção',
     failed: 'Não deu certo. Tente de novo.',
   },
   items: {

@@ -8,6 +8,8 @@ export default {
   add: {
     menu: 'Add to collection',
     title: 'Add to collection',
+    // The profile whose collections the list is, where the post is on another.
+    whose: 'Whose collections',
     new: 'New collection',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new collection',
@@ -40,6 +42,12 @@ export default {
     pinned: 'Pinned. It now comes first in Collections.',
     unpinned: 'Unpinned.',
     tooMany: 'Six are pinned already. Unpin one first.',
+    failed: 'That didn’t work. Try again.',
+  },
+  // Remove from collection, in a post's menu on its page.
+  remove: {
+    menu: 'Remove from collection',
+    removed: 'Removed from the collection',
     failed: 'That didn’t work. Try again.',
   },
   items: {

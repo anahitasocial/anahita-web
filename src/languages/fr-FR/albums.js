@@ -11,6 +11,8 @@ export default {
   add: {
     menu: 'Ajouter à un album',
     title: 'Ajouter à un album',
+    // The profile whose albums the list is, where the post is on another.
+    whose: 'Les albums de qui',
     new: 'Nouvel album',
     newPlaceholder: 'Titre',
     newLabel: 'Titre du nouvel album',
@@ -42,6 +44,12 @@ export default {
     pinned: 'Épinglé. Il vient désormais en premier dans Albums.',
     unpinned: 'Désépinglée.',
     tooMany: 'Six sont déjà épinglées. Désépinglez-en une d’abord.',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+  },
+  // Remove from album, in a post's menu on its page.
+  remove: {
+    menu: 'Retirer de l’album',
+    removed: 'Retirée de l’album',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
   items: {

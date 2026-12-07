@@ -8,6 +8,8 @@ export default {
   add: {
     menu: 'Ajouter à une collection',
     title: 'Ajouter à une collection',
+    // The profile whose collections the list is, where the post is on another.
+    whose: 'Les collections de qui',
     new: 'Nouvelle collection',
     newPlaceholder: 'Titre',
     newLabel: 'Titre de la nouvelle collection',
@@ -40,6 +42,12 @@ export default {
     pinned: 'Épinglée. Elle vient désormais en premier dans Collections.',
     unpinned: 'Désépinglée.',
     tooMany: 'Six sont déjà épinglées. Désépinglez-en une d’abord.',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+  },
+  // Remove from collection, in a post's menu on its page.
+  remove: {
+    menu: 'Retirer de la collection',
+    removed: 'Retirée de la collection',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
   items: {
