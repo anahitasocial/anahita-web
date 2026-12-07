@@ -40,6 +40,7 @@ const MediaStepper = ({
   success,
   isFetching,
   open,
+  given = false,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -201,7 +202,7 @@ const MediaStepper = ({
       Like={Like}
       handleNext={handleNext}
       handlePrev={handlePrev}
-      handleEdit={handleEdit}
+      handleEdit={given ? null : handleEdit}
       handleCancel={handleCancel}
       handleOnChange={handleOnChange}
       handleOnSubmit={handleOnSubmit}
@@ -223,15 +224,21 @@ MediaStepper.propTypes = {
   success: PropTypes.bool.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   open: PropTypes.bool.isRequired,
+  // The posts were given (`items`), not the namespace's list: no edit
+  // here, which goes through the namespace's own actions.
+  given: PropTypes.bool,
 };
 
 const mapStateToProps = (namespace) => {
-  return (state) => {
+  // The posts to step through are the namespace's list, or those given,
+  // as a collection's, in its order and of any kind.
+  return (state, ownProps) => {
     const { isFetching, error, success } = state[namespace];
     const { viewer, isAuthenticated } = state.session;
 
     return {
-      items: state[namespace][namespace],
+      items: ownProps.items || state[namespace][namespace],
+      given: Boolean(ownProps.items),
       namespace,
       error,
       success,

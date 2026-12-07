@@ -10,8 +10,11 @@ const KINDS = [
   'topic_add',
   'video_add',
   'audio_add',
+  'collection_add',
   'reply_add',
   'quote_add',
+  // The reader's post put in somebody's collection (roadmap row 66).
+  'collection_item_add',
   'repost_add',
   'voteup',
   'actor_mention',

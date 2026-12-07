@@ -49,7 +49,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    into order, by a handle, with a finger, a mouse or the keyboard; Save
    keeps the order. **Pin to Collections** in a collection's menu puts it
    first in its profile's Collections tab, marked Pinned, up to six in the
-   order pinned; apart from Pin to profile.
+   order pinned; apart from Pin to profile. **"Worf added your post to
+   Mornings aboard"** tells somebody their post was put in a collection,
+   under Reposts, quotes and collections in what one is told about. On a
+   collection's page a picture opens the light box, which steps through
+   its pictures and videos in its order.
 
 ### Changed
 

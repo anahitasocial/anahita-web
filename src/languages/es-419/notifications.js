@@ -4,6 +4,7 @@ export default {
   articleAdd: '<0>{{subject}}</0> publicó un <1>artículo</1>',
   noteAdd: '<0>{{subject}}</0> publicó una <1>nota</1>',
   photoAdd: '<0>{{subject}}</0> publicó una <1>foto</1>',
+  collectionAdd: '<0>{{subject}}</0> publicó una <1>colección</1>',
   topicAdd: '<0>{{subject}}</0> abrió un <1>tema</1>',
   actorFollow: '<0>{{subject}}</0> sigue a <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> pidió seguir a <2>{{target}}</2>',
@@ -27,6 +28,8 @@ export default {
   repostAdd: '<0>{{subject}}</0> reposteó tu <1>publicación</1>',
   replyAdd: '<0>{{subject}}</0> respondió a una <1>publicación</1>',
   quoteAdd: '<0>{{subject}}</0> citó tu publicación en una <1>nota</1>',
+  // A post of the reader's put in a collection (roadmap row 66).
+  collectionItemAdd: '<0>{{subject}}</0> agregó tu <2>publicación</2> a <1>{{object}}</1>',
   videoAdd: '<0>{{subject}}</0> publicó un <1>video</1>',
   audioAdd: '<0>{{subject}}</0> publicó un <1>audio</1>',
   // Turning off a profile's new posts from a notification of one
@@ -51,7 +54,7 @@ export default {
     help: 'Si lo desactivas, no te avisaremos de nada de ese tipo.',
     topics: {
       likes: 'Me gusta',
-      reposts: 'Compartidos y citas',
+      reposts: 'Compartidos, citas y colecciones',
       replies: 'Respuestas',
       mentions: 'Menciones y etiquetas',
       follows: 'Seguidores y solicitudes para seguirte',

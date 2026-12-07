@@ -91,7 +91,7 @@ const MediaStepperView = ({
   Like = null,
   handleNext,
   handlePrev,
-  handleEdit,
+  handleEdit = null,
   handleCancel,
   handleOnChange,
   handleOnSubmit,
@@ -256,7 +256,8 @@ MediaStepperView.propTypes = {
   Like: PropTypes.elementType,
   handleNext: PropTypes.func.isRequired,
   handlePrev: PropTypes.func.isRequired,
-  handleEdit: PropTypes.func.isRequired,
+  // None where the posts are of several kinds, as a collection's.
+  handleEdit: PropTypes.func,
   handleCancel: PropTypes.func.isRequired,
   handleOnChange: PropTypes.func.isRequired,
   handleOnSubmit: PropTypes.func.isRequired,

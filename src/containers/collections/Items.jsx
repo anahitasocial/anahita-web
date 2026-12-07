@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -10,8 +10,19 @@ import tabIcon from '../actors/Read/tabIcons';
 import EmptyList from '../../components/EmptyList';
 import Masonry, { FixedColumns } from '../../components/BreakpointMasonry';
 import MediaListItem from '../media/Browse/ListItem';
+import MediumStepper from '../media/Stepper';
 import Progress from '../../components/Progress';
+import photoFiles from '../../utils/photoFiles';
+import utils from '../../utils';
 import { ITEMS_CHANGED } from './itemsChanged';
+
+// What the light box shows: a post with pictures or a video. A note or an
+// article opens its own page, and is passed over in stepping.
+export const viewable = (items) => {
+  return (items || []).filter((item) => {
+    return photoFiles.countOf(item) > 0 || Boolean(item.video) || Boolean(utils.node.getPortraitURL(item));
+  });
+};
 
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
@@ -50,6 +61,18 @@ const CollectionItems = ({ collection, columns = 3 }) => {
     return () => { current = false; };
   }, [collection.id, collection.updatedAt, changes]);
 
+  // Opened from a card's picture, the light box steps through the
+  // collection's pictures and videos, in its order, whoever posted them.
+  const [viewing, setViewing] = useState(null);
+  const Stepper = useMemo(() => { return MediumStepper('collections'); }, []);
+  const given = useMemo(() => {
+    const list = viewable(items);
+    return {
+      allIds: list.map((item) => { return item.id; }),
+      byId: Object.fromEntries(list.map((item) => { return [item.id, item]; })),
+    };
+  }, [items]);
+
   if (!items) {
     return <Progress />;
   }
@@ -64,12 +87,19 @@ const CollectionItems = ({ collection, columns = 3 }) => {
 
   return (
     <Box component="section" aria-label={collection.title || i18n.t('collections:mTitle')}>
+      {viewing &&
+        <Stepper
+          mediumId={viewing}
+          items={given}
+          open
+          handleClose={() => { setViewing(null); }}
+        />}
       <FixedColumns count={columns}>
         <Masonry>
           {items.map((item) => {
             return (
               <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
-                <MediaListItem medium={item} viewer={viewer} />
+                <MediaListItem medium={item} viewer={viewer} handleView={setViewing} />
               </Box>
             );
           })}

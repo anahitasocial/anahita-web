@@ -4,6 +4,7 @@ export default {
   articleAdd: '<0>{{subject}}</0> a publié un <1>article</1>',
   noteAdd: '<0>{{subject}}</0> a posté une <1>note</1>',
   photoAdd: '<0>{{subject}}</0> a posté une <1>photo</1>',
+  collectionAdd: '<0>{{subject}}</0> a publié une <1>collection</1>',
   topicAdd: '<0>{{subject}}</0> a commencé un <1>sujet</1>',
   actorFollow: '<0>{{subject}}</0> suit <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> a demandé à suivre <2>{{target}}</2>',
@@ -27,6 +28,8 @@ export default {
   repostAdd: '<0>{{subject}}</0> a repartagé votre <1>publication</1>',
   replyAdd: '<0>{{subject}}</0> a répondu à une <1>publication</1>',
   quoteAdd: '<0>{{subject}}</0> a cité votre publication dans une <1>note</1>',
+  // A post of the reader's put in a collection (roadmap row 66).
+  collectionItemAdd: '<0>{{subject}}</0> a ajouté votre <2>publication</2> à <1>{{object}}</1>',
   videoAdd: '<0>{{subject}}</0> a posté une <1>vidéo</1>',
   audioAdd: '<0>{{subject}}</0> a posté un <1>son</1>',
   // Turning off a profile's new posts from a notification of one
@@ -51,7 +54,7 @@ export default {
     help: 'Désactivé, vous n’êtes plus averti de ce genre de chose.',
     topics: {
       likes: 'Mentions j’aime',
-      reposts: 'Repartages et citations',
+      reposts: 'Repartages, citations et collections',
       replies: 'Réponses',
       mentions: 'Mentions et identifications',
       follows: 'Abonnements et demandes d’abonnement',

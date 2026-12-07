@@ -4,6 +4,7 @@ export default {
   articleAdd: '<0>{{subject}}</0> published an <1>article</1>',
   noteAdd: '<0>{{subject}}</0> posted a <1>note</1>',
   photoAdd: '<0>{{subject}}</0> posted a <1>photo</1>',
+  collectionAdd: '<0>{{subject}}</0> posted a <1>collection</1>',
   topicAdd: '<0>{{subject}}</0> started a <1>topic</1>',
   actorFollow: '<0>{{subject}}</0> is following <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> asked to follow <2>{{target}}</2>',
@@ -27,6 +28,8 @@ export default {
   repostAdd: '<0>{{subject}}</0> reposted your <1>post</1>',
   replyAdd: '<0>{{subject}}</0> replied to a <1>post</1>',
   quoteAdd: '<0>{{subject}}</0> quoted your post in a <1>note</1>',
+  // A post of the reader's put in a collection (roadmap row 66).
+  collectionItemAdd: '<0>{{subject}}</0> added your <2>post</2> to <1>{{object}}</1>',
   videoAdd: '<0>{{subject}}</0> posted a <1>video</1>',
   audioAdd: '<0>{{subject}}</0> posted a <1>sound</1>',
   // Turning off a profile's new posts from a notification of one
@@ -51,7 +54,7 @@ export default {
     help: 'Turned off, you are not told about that kind of thing at all.',
     topics: {
       likes: 'Likes',
-      reposts: 'Reposts and quotes',
+      reposts: 'Reposts, quotes and collections',
       replies: 'Replies',
       mentions: 'Mentions and tags',
       follows: 'Follows and requests to follow',

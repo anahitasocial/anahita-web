@@ -4,6 +4,7 @@ export default {
   articleAdd: '<0>{{subject}}</0> hat einen <1>Artikel</1> veröffentlicht',
   noteAdd: '<0>{{subject}}</0> hat eine <1>Notiz</1> veröffentlicht',
   photoAdd: '<0>{{subject}}</0> hat ein <1>Foto</1> veröffentlicht',
+  collectionAdd: '<0>{{subject}}</0> hat eine <1>Sammlung</1> veröffentlicht',
   topicAdd: '<0>{{subject}}</0> hat ein <1>Thema</1> begonnen',
   actorFollow: '<0>{{subject}}</0> folgt <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> möchte <2>{{target}}</2> folgen',
@@ -27,6 +28,8 @@ export default {
   repostAdd: '<0>{{subject}}</0> hat deinen <1>Beitrag</1> repostet',
   replyAdd: '<0>{{subject}}</0> hat auf einen <1>Beitrag</1> geantwortet',
   quoteAdd: '<0>{{subject}}</0> hat deinen Beitrag in einer <1>Notiz</1> zitiert',
+  // A post of the reader's put in a collection (roadmap row 66).
+  collectionItemAdd: '<0>{{subject}}</0> hat deinen <2>Beitrag</2> zu <1>{{object}}</1> hinzugefügt',
   videoAdd: '<0>{{subject}}</0> hat ein <1>Video</1> veröffentlicht',
   audioAdd: '<0>{{subject}}</0> hat einen <1>Ton</1> veröffentlicht',
   // Turning off a profile's new posts from a notification of one
@@ -51,7 +54,7 @@ export default {
     help: 'Ausgeschaltet wirst du über so etwas gar nicht mehr benachrichtigt.',
     topics: {
       likes: '„Gefällt mir“',
-      reposts: 'Geteilte und zitierte Beiträge',
+      reposts: 'Geteilte, zitierte und gesammelte Beiträge',
       replies: 'Antworten',
       mentions: 'Erwähnungen und Markierungen',
       follows: 'Neue Follower und Folgeanfragen',

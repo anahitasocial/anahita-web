@@ -1861,6 +1861,15 @@ again (`ITEMS_CHANGED` in `itemsChanged.js`, which `Items.jsx` listens
 for). If the collection's posts changed meanwhile, the server refuses the
 order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
+### A collection in the light box
+
+On a collection's page, a card's picture opens the light box, which steps
+through the collection's pictures and videos in its order, whoever posted
+them; a note or an article opens its own page, and is passed over
+(`viewable` in `containers/collections/Items.jsx`). The stepper is given
+that list (`items` on `media/Stepper`) rather than a namespace's from the
+store; given, it has no Edit, which goes through a namespace's own actions.
+
 ### Pinned collections
 
 "Pin to Collections" in a collection's menu, for whoever runs its profile
