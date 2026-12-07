@@ -16,6 +16,12 @@ const deleteItemFrom = (id, postId) => {
   return axios.delete(`/collections/${id}/items/${postId}`);
 };
 
+// Every post it holds, each once, in a new order; order_mismatch when the
+// ids are not exactly the posts it holds.
+const editOrder = (id, order) => {
+  return axios.patch(`/collections/${id}/items`, { order });
+};
+
 // Which of a profile's collections hold a post, of those the viewer may
 // see: the viewer's own unless ownerId names another. { data: [ids] }.
 const holders = (postId, ownerId = null) => {
@@ -26,5 +32,6 @@ export default {
   browseItems,
   putItem,
   deleteItemFrom,
+  editOrder,
   holders,
 };

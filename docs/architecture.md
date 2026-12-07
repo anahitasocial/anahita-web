@@ -1842,6 +1842,25 @@ not a collection itself, when the server offers collections
 (`useAddToCollection.jsx`, a hook as `useReport` is), in a post's own menu and
 in the feed's.
 
+### Arranging a collection
+
+"Arrange" in a collection's menu, for whoever may change it, opens a dialog
+listing its posts in their order, one row each, of one height: a handle,
+the post's picture (a photo's square, a video's poster, an article's cover)
+or else its author's profile photo, what it is called or opens with, and
+who wrote it (`containers/collections/ArrangeDialog.jsx`, `useArrange.jsx`).
+A row is dragged by its handle, with a finger, a mouse or the keyboard
+(Space or Enter picks it up, the arrows move it, Space or Enter drops it,
+Escape puts it back), so the rest of the row scrolls the list on a touch
+screen. Dragging is `@dnd-kit/core` and `@dnd-kit/sortable`; what a screen
+reader is told is in the viewer's language (`collections:arrange`).
+
+Nothing changes until Save, which sends every post in its new order
+(`PATCH /collections/:id/items` `{order}`). Then the page reads the posts
+again (`ITEMS_CHANGED` in `itemsChanged.js`, which `Items.jsx` listens
+for). If the collection's posts changed meanwhile, the server refuses the
+order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
+
 ### A post's interactions
 
 "Interactions" is a dialog about a post: who liked it, reposted it, quoted

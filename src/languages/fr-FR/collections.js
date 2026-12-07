@@ -17,6 +17,21 @@ export default {
     full: 'Cette collection contient déjà 100 publications',
     tooMany: 'Beaucoup d’ajouts en une heure. Réessayez plus tard.',
   },
+  // Arrange, in a collection's menu: its posts dragged into order.
+  arrange: {
+    menu: 'Organiser',
+    title: 'Organiser',
+    explain: 'Faites glisser une publication par sa poignée jusqu’à sa place. Rien ne change avant d’enregistrer.',
+    handle: 'Déplacer {{name}}',
+    instructions: 'Pour prendre une publication, appuyez sur Espace ou Entrée. Déplacez-la avec les flèches, puis appuyez de nouveau sur Espace ou Entrée pour la poser, ou sur Échap pour annuler.',
+    picked: '{{name}} pris.',
+    over: '{{name}} est maintenant à la place {{place}}.',
+    dropped: '{{name}} posé à la place {{place}}.',
+    cancelled: '{{name}} est revenu à sa place.',
+    saved: 'Ordre enregistré',
+    changed: 'Ses publications ont changé entre-temps. Fermez et réessayez.',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+  },
   items: {
     empty: 'Aucune publication pour l’instant',
   },

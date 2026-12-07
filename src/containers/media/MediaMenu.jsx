@@ -34,6 +34,7 @@ import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
 import useAddLocation from '../locations/useAddLocation';
+import useArrange from '../collections/useArrange';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
 
@@ -97,6 +98,8 @@ const MediaMenu = ({
   const collect = useAddToCollection(viewer, medium);
   // Tie it to a location; its Locations card shows once it has one.
   const locate = useAddLocation(viewer, medium);
+  // A collection's posts dragged into a new order.
+  const arrange = useArrange(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
   // order, their descriptions, and which there are.
   const canEditPhotos = canEdit && getNamespace(medium) === 'photos';
@@ -149,6 +152,17 @@ const MediaMenu = ({
           >
             <MenuItemLabel icon={<EditIcon fontSize="small" />}>
               {i18n.t('actions:edit')}
+            </MenuItemLabel>
+          </MenuItem>}
+        {arrange.canArrange &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              arrange.open();
+            }}
+          >
+            <MenuItemLabel icon={arrange.icon}>
+              {i18n.t('collections:arrange.menu')}
             </MenuItemLabel>
           </MenuItem>}
         {canEditPhotos &&
@@ -292,6 +306,7 @@ const MediaMenu = ({
       {report.dialog}
       {collect.dialog}
       {locate.dialog}
+      {arrange.dialog}
       {mute.dialog}
       <PostActivity
         post={medium}

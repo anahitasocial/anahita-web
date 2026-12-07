@@ -249,5 +249,7 @@ Citations.propTypes = {
   cards: PropTypes.arrayOf(PropTypes.object),
 };
 
-export { PostRow, citedIn, siteOf };
+export {
+  PostRow, citedIn, siteOf, whoIs,
+};
 export default Citations;

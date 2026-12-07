@@ -17,6 +17,21 @@ export default {
     full: 'That collection holds 100 posts already',
     tooMany: 'That’s a lot added in an hour. Try again later.',
   },
+  // Arrange, in a collection's menu: its posts dragged into order.
+  arrange: {
+    menu: 'Arrange',
+    title: 'Arrange',
+    explain: 'Drag a post by its handle to its place. Nothing changes until you save.',
+    handle: 'Move {{name}}',
+    instructions: 'To pick a post up, press Space or Enter. Move it with the arrow keys, then press Space or Enter again to drop it, or Escape to cancel.',
+    picked: 'Picked up {{name}}.',
+    over: '{{name}} is now at place {{place}}.',
+    dropped: '{{name}} dropped at place {{place}}.',
+    cancelled: '{{name}} is back where it was.',
+    saved: 'Order saved',
+    changed: 'Its posts changed meanwhile. Close it and try again.',
+    failed: 'That didn’t work. Try again.',
+  },
   items: {
     empty: 'No posts in it yet',
   },

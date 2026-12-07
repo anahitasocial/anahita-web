@@ -17,6 +17,21 @@ export default {
     full: 'Esa colección ya tiene 100 publicaciones',
     tooMany: 'Agregaste mucho en una hora. Inténtalo más tarde.',
   },
+  // Arrange, in a collection's menu: its posts dragged into order.
+  arrange: {
+    menu: 'Ordenar',
+    title: 'Ordenar',
+    explain: 'Arrastra una publicación por su asa hasta su lugar. Nada cambia hasta que guardes.',
+    handle: 'Mover {{name}}',
+    instructions: 'Para tomar una publicación, presiona Espacio o Intro. Muévela con las flechas y presiona de nuevo Espacio o Intro para soltarla, o Escape para cancelar.',
+    picked: '{{name}} tomada.',
+    over: '{{name}} está ahora en el lugar {{place}}.',
+    dropped: '{{name}} soltada en el lugar {{place}}.',
+    cancelled: '{{name}} volvió a su lugar.',
+    saved: 'Orden guardado',
+    changed: 'Sus publicaciones cambiaron mientras tanto. Cierra e inténtalo de nuevo.',
+    failed: 'Eso no funcionó. Inténtalo de nuevo.',
+  },
   items: {
     empty: 'Todavía no tiene publicaciones',
   },

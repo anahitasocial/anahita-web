@@ -17,6 +17,21 @@ export default {
     full: 'Diese Sammlung enthält schon 100 Beiträge',
     tooMany: 'Viel hinzugefügt in einer Stunde. Versuch es später noch einmal.',
   },
+  // Arrange, in a collection's menu: its posts dragged into order.
+  arrange: {
+    menu: 'Anordnen',
+    title: 'Anordnen',
+    explain: 'Zieh einen Beitrag am Griff an seinen Platz. Nichts ändert sich, bevor du speicherst.',
+    handle: '{{name}} verschieben',
+    instructions: 'Um einen Beitrag aufzunehmen, drück die Leertaste oder Eingabe. Verschieb ihn mit den Pfeiltasten und drück dann erneut Leertaste oder Eingabe, um ihn abzulegen, oder Escape, um abzubrechen.',
+    picked: '{{name}} aufgenommen.',
+    over: '{{name}} ist jetzt an Platz {{place}}.',
+    dropped: '{{name}} an Platz {{place}} abgelegt.',
+    cancelled: '{{name}} ist wieder an seinem Platz.',
+    saved: 'Reihenfolge gespeichert',
+    changed: 'Die Beiträge haben sich inzwischen geändert. Schließ und versuch es erneut.',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   items: {
     empty: 'Noch keine Beiträge darin',
   },

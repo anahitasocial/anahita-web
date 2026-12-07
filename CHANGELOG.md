@@ -45,7 +45,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    holds and shows them, in its order, as their cards, beside its locations, what cites it and its
    replies, or alone in three columns; a post in one lists it under Cited
    by. "Add to collection" in a post's menu puts it in one, or in a new
-   one made there. Arranging them comes next.
+   one made there. **Arrange** in a collection's menu drags its posts
+   into order, by a handle, with a finger, a mouse or the keyboard; Save
+   keeps the order.
 
 ### Changed
 

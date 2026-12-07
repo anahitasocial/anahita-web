@@ -11,6 +11,7 @@ import EmptyList from '../../components/EmptyList';
 import Masonry, { FixedColumns } from '../../components/BreakpointMasonry';
 import MediaListItem from '../media/Browse/ListItem';
 import Progress from '../../components/Progress';
+import { ITEMS_CHANGED } from './itemsChanged';
 
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
@@ -19,10 +20,22 @@ import Progress from '../../components/Progress';
 const CollectionItems = ({ collection, columns = 3 }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [items, setItems] = useState(null);
+  // Counted up when its posts change here, such as their order, to read
+  // them again.
+  const [changes, setChanges] = useState(0);
+
+  useEffect(() => {
+    const onChanged = (event) => {
+      if (event.detail && event.detail.id === collection.id) {
+        setChanges((n) => { return n + 1; });
+      }
+    };
+    window.addEventListener(ITEMS_CHANGED, onChanged);
+    return () => { window.removeEventListener(ITEMS_CHANGED, onChanged); };
+  }, [collection.id]);
 
   useEffect(() => {
     let current = true;
-    setItems(null);
     apis.collections.browseItems(collection.id).then((response) => {
       if (current) {
         setItems(response.data.data || []);
@@ -35,7 +48,7 @@ const CollectionItems = ({ collection, columns = 3 }) => {
       }
     });
     return () => { current = false; };
-  }, [collection.id, collection.updatedAt]);
+  }, [collection.id, collection.updatedAt, changes]);
 
   if (!items) {
     return <Progress />;
