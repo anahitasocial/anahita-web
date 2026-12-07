@@ -189,18 +189,22 @@ const MediumReadDefault = ({
               {medium.title}
             </Typography>}
             {content &&
-            <EntityBody
-              contentFilter
+            // A collection's card is as wide as the page; its description
+            // stays at a length of line that is easy to read.
+            <Box sx={items ? { maxWidth: '70ch' } : null}>
+              <EntityBody
+                contentFilter
             // Long writing is read at length, in larger type.
-              size={isLong ? 'reading' : 'body1'}
-              lang={medium.language}
+                size={isLong ? 'reading' : 'body1'}
+                lang={medium.language}
             // Long writing shows what an address on a line of its own
             // is to: a post here as itself, a page by its card.
-              embeds={isLong}
-              cards={medium.linkPreviews || []}
-            >
-              {content}
-            </EntityBody>}
+                embeds={isLong}
+                cards={medium.linkPreviews || []}
+              >
+                {content}
+              </EntityBody>
+            </Box>}
             {isLong && medium.content &&
             <Citations text={medium.content} cards={medium.linkPreviews || []} />}
             {linkPreviews.isShown(medium.linkPreview) &&
