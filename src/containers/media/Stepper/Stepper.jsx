@@ -27,6 +27,7 @@ import MediaMenu from '../MediaMenu';
 import ControlRepost from '../../controls/Repost';
 import { ShareAction, ofNode } from '../../controls/Share';
 import Lightbox from './Lightbox';
+import useAlone from './Lightbox/useAlone';
 import MediumForm from '../EditForm';
 
 import i18n from '../../../languages';
@@ -101,12 +102,19 @@ const MediaStepperView = ({
   // picture (Lightbox/Immersive.jsx); this bar is for a wider screen, or
   // the post being edited.
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
-  const hasBar = !isStacked || isEditing;
+  // The picture alone in the window has no bar either (row 202).
+  const {
+    alone,
+    canAlone,
+    toggleAlone,
+    closeWith,
+  } = useAlone({ medium, editing: isEditing });
+  const hasBar = (!isStacked || isEditing) && !alone;
 
   return (
     <Dialog
       open={open}
-      onClose={handleClose}
+      onClose={closeWith(handleClose)}
       fullScreen
       aria-labelledby="medium-stepper-title"
     >
@@ -168,6 +176,8 @@ const MediaStepperView = ({
       <Lightbox
         medium={medium}
         handleClose={handleClose}
+        alone={alone}
+        toggleAlone={canAlone ? toggleAlone : null}
         fileIndex={fileIndex}
         handleFileIndex={handleFileIndex}
         editing={isEditing}

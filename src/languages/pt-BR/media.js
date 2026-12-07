@@ -42,6 +42,8 @@ export default {
     zoomOut: 'Reduzir para caber',
     fullScreen: 'Tela cheia',
     exitFullScreen: 'Sair da tela cheia',
+    showDetails: 'Mostrar detalhes',
+    hideDetails: 'Ocultar detalhes',
   },
   confirm: {
     delete: 'Você quer excluir esta publicação?',

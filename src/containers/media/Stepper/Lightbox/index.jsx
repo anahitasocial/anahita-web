@@ -27,6 +27,9 @@ MediumStepperLightbox.propTypes = {
   handleNext: PropTypes.func,
   handlePrev: PropTypes.func,
   handleClose: PropTypes.func,
+  // The picture alone in the window, and the way there and back (row 202).
+  alone: PropTypes.bool,
+  toggleAlone: PropTypes.func,
 };
 
 export default MediumStepperLightbox;

@@ -18,18 +18,13 @@ import actions from '../../../actions';
 import form from '../../../utils/form';
 import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
+// Arrow keys belong to whatever the viewer is typing in — a comment box, the
+// edit form — before they belong to the stepper.
+import { isTypingTarget } from './Lightbox/useAlone';
 
 const { getPortraitURL, getNamespace } = utils.node;
 
 const formFields = form.createFormFields(['title', 'content']);
-
-// Arrow keys belong to whatever the viewer is typing in — a comment box, the
-// edit form — before they belong to the stepper.
-const isTypingTarget = (target) => {
-  if (!target) return false;
-  if (target.isContentEditable) return true;
-  return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
-};
 
 const MediaStepper = ({
   editItem,

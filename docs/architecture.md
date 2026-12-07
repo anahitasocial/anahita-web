@@ -257,7 +257,7 @@ with several kinds of post to choose between, is a plain function
 | The long composer and its editor | `useComposer.js`, `useLongComposer.js`, `useLongEditor.js` | `Long.jsx`, `LongEditor.jsx`, `EditorToolbar.jsx` |
 | A thread being written | `media/Composer/useThreadNote.js` | `ThreadParts.jsx`, `ThreadNote.jsx`, `NoteParts.jsx` |
 | A post's page | `media/Read/useMediumRead.js` | `media/Read/Default.jsx`, `Pictures.jsx` |
-| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
+| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
@@ -691,11 +691,26 @@ show out of the row and shows it at full size, as for any photo. A post with
 one image is drawn as it always was, with no arrows where there is nothing
 to step to.
 
+**The picture alone in the window, on a desktop** (row 202): between the
+picture beside its post and the whole screen, a step where the picture has
+the browser's window and nothing else, as most photo sites have it
+(`Lightbox/useAlone.js`). The ⓘ at the picture's top right, Hide details,
+or `I`, takes the post's panel and the lightbox's bar away; Close is then at
+the top left, beside "2 of 4", and what is over the picture fades with the
+cursor while the mouse is still, coming back as it moves or a key is
+pressed. It stays so while stepping through, to the next post too, until
+Show details, or `I`, brings the post back. Esc steps back one level at a
+time: the picture alone to the post, then out. The panel is kept while it
+is hidden, so the replies and what was typed are there again. A post with
+no picture, one being edited, and a mobile, whose lightbox is the
+picture's already, show the post. Both lightboxes have it, a gallery's and
+the theatre over a page.
+
 **Full screen, on a desktop** (row 197): a button at the picture's top
-right puts the picture alone over the whole screen, by the browser's own
+right, or `F`, puts the picture alone over the whole screen, by the browser's own
 full-screen mode (`Lightbox/useFullScreen.js`). What goes full screen is the
 pane, so its arrows, "2 of 4" and zoom go with it, and the arrow keys still
-step; the same button, or Esc, comes back, and closing the lightbox gives
+step; `F`, the same button, or Esc, comes back, and closing the lightbox gives
 the screen back too. Its tooltips are drawn inside the pane while it has
 the screen (`tooltipInFullScreen`). There is no button where the browser
 has no full-screen mode for a page's element, as on an iPhone, nor on a

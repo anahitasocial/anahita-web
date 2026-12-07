@@ -42,6 +42,8 @@ export default {
     zoomOut: 'Auf Fenstergröße verkleinern',
     fullScreen: 'Vollbild',
     exitFullScreen: 'Vollbild beenden',
+    showDetails: 'Details einblenden',
+    hideDetails: 'Details ausblenden',
   },
   confirm: {
     delete: 'Willst du diesen Beitrag löschen?',

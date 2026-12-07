@@ -42,6 +42,8 @@ export default {
     zoomOut: 'Zoom out to fit',
     fullScreen: 'Full screen',
     exitFullScreen: 'Exit full screen',
+    showDetails: 'Show details',
+    hideDetails: 'Hide details',
   },
   confirm: {
     delete: 'Do you want to delete this post?',

@@ -19,15 +19,10 @@ import i18n from '../../languages';
 import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import warnings from '../../utils/warnings';
+// Arrow keys belong to whatever the viewer is typing in before the theatre.
+import useAlone, { isTypingTarget } from './Stepper/Lightbox/useAlone';
 
 const { getURL } = utils.node;
-
-// Arrow keys belong to whatever the viewer is typing in before the theatre.
-const isTypingTarget = (target) => {
-  if (!target) return false;
-  if (target.isContentEditable) return true;
-  return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
-};
 
 // A post's pictures in the theatre, over the page they are on, as a photo
 // post's are on its own: full screen, to be seen larger, zoomed into, and
@@ -72,12 +67,20 @@ const Theatre = ({
     warnings.say(warning, i18n.t.bind(i18n)) :
     striptags(post.content || '').substring(0, 60);
 
-  // On a mobile the lightbox has the whole screen and its own bars.
+  // On a mobile the lightbox has the whole screen and its own bars; on a
+  // desktop, the picture alone in the window has no bar either (row 202).
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
+  const {
+    alone,
+    canAlone,
+    toggleAlone,
+    closeWith,
+  } = useAlone({ medium: post });
+  const hasBar = !isStacked && !alone;
 
   return (
-    <Dialog open fullScreen onClose={onClose} aria-labelledby="theatre-title">
-      {!isStacked &&
+    <Dialog open fullScreen onClose={closeWith(onClose)} aria-labelledby="theatre-title">
+      {hasBar &&
       <Toolbar variant="dense" sx={{ flexShrink: 0, px: 1 }}>
         <Tooltip title={i18n.t('commons:close')}>
           <IconButton aria-label={i18n.t('commons:close')} onClick={onClose} edge="start" size="large">
@@ -105,10 +108,12 @@ const Theatre = ({
           </IconButton>
         </Tooltip>
       </Toolbar>}
-      {!isStacked && <Divider />}
+      {hasBar && <Divider />}
       <Lightbox
         medium={post}
         handleClose={onClose}
+        alone={alone}
+        toggleAlone={canAlone ? toggleAlone : null}
         fileIndex={fileIndex}
         handleFileIndex={setFileIndex}
         hasNext={hasNext}

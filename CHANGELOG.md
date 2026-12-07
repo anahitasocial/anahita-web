@@ -25,6 +25,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    looked up on its server.
 5. **A channel, a group or an event mentioned tells its admins**, or an
    event's hosts: "Naomi mentioned Rocinante in a post".
+6. **A picture alone in the window, on a desktop**: ⓘ over a picture in
+   the lightbox, or `I`, hides the post beside it, and the picture has the
+   browser's window; what is over it fades while the mouse is still. It
+   stays so while stepping through, and ⓘ or `I` shows the post again. `F`
+   is full screen, and Esc steps back one level at a time.
 
 ### Changed
 

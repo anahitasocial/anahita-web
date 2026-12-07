@@ -28,6 +28,38 @@ export default (theme) => {
         minHeight: 240,
       },
     },
+    // The picture alone in the browser's window, on a desktop (row 202).
+    mediaPaneAlone: {
+      [theme.breakpoints.up('md')]: {
+        height: '100vh',
+      },
+    },
+    // What is over the picture alone, faded while the mouse is still; the
+    // cursor with it.
+    overlayIdle: {
+      opacity: 0,
+    },
+    cursorIdle: {
+      cursor: 'none',
+      '& *': {
+        cursor: 'none',
+      },
+    },
+    // Close, top left, with the picture alone; the image count beside it.
+    closeCorner: {
+      position: 'absolute',
+      top: theme.spacing(1),
+      left: theme.spacing(1),
+      zIndex: 1,
+      transition: theme.transitions.create('opacity'),
+    },
+    // Doubled, to be over fileCount's own, which comes after it.
+    fileCountAlone: {
+      '&&': {
+        top: theme.spacing(3),
+        left: theme.spacing(9),
+      },
+    },
     // The whole screen, in the lightbox on a mobile (Immersive.jsx).
     mediaPaneImmersive: {
       width: '100%',
@@ -83,6 +115,7 @@ export default (theme) => {
     // Which of a post's images this is, "2 of 4".
     fileCount: {
       position: 'absolute',
+      transition: theme.transitions.create('opacity'),
       top: theme.spacing(1),
       left: theme.spacing(1),
       zIndex: 1,
@@ -94,6 +127,7 @@ export default (theme) => {
     },
     zoomExit: {
       position: 'absolute',
+      transition: theme.transitions.create('opacity'),
       top: theme.spacing(1),
       right: theme.spacing(1),
       zIndex: 1,
@@ -131,6 +165,7 @@ export default (theme) => {
     },
     overlayNav: {
       position: 'absolute',
+      transition: theme.transitions.create('opacity'),
       top: '50%',
       transform: 'translateY(-50%)',
       zIndex: 1,

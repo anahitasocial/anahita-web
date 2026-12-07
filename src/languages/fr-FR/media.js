@@ -39,6 +39,8 @@ export default {
     zoomOut: 'Dézoomer pour ajuster',
     fullScreen: 'Plein écran',
     exitFullScreen: 'Quitter le plein écran',
+    showDetails: 'Afficher les détails',
+    hideDetails: 'Masquer les détails',
   },
   confirm: {
     delete: 'Voulez-vous supprimer cette publication ?',

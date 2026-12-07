@@ -44,6 +44,8 @@ const MediumStepperLightboxDefault = ({
   handleNext,
   handlePrev,
   handleClose = null,
+  alone = false,
+  toggleAlone = null,
 }) => {
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
   const fileCount = photoFiles.countOf(medium);
@@ -107,8 +109,16 @@ const MediumStepperLightboxDefault = ({
           hasPrev={hasPrev}
           handleNext={handleNext}
           handlePrev={handlePrev}
+          alone={alone}
+          toggleAlone={toggleAlone}
+          handleClose={handleClose}
         />
-        <Grid size={{ xs: 12, md: hasPicture ? 4 : 12 }}>
+        {/* Kept while the picture is alone, so the replies and what was
+            typed are there when it is shown again (row 202). */}
+        <Grid
+          size={{ xs: 12, md: hasPicture ? 4 : 12 }}
+          sx={alone ? { display: 'none' } : undefined}
+        >
           <div className={classes.details} id={DETAILS_ID}>
             <Details
               classes={classes}
@@ -157,6 +167,10 @@ MediumStepperLightboxDefault.propTypes = {
   handlePrev: PropTypes.func.isRequired,
   // Closes the lightbox: given, it is the whole screen on a mobile.
   handleClose: PropTypes.func,
+  // The picture alone in the window, without the post beside it, and the
+  // way there and back; null where it cannot be (useAlone.js, row 202).
+  alone: PropTypes.bool,
+  toggleAlone: PropTypes.func,
 };
 
 export default withStyles(MediumStepperLightboxDefault, styles);
