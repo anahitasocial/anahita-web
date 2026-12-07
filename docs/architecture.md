@@ -1480,7 +1480,9 @@ be and its gutters. Inside it a page chooses its own width.
 centred at 600px at most on anything wider, or all of it with `wide`. Home,
 the pages of custom feeds and the event forms use it. A post's own page has
 the post and its replies under it in two thirds of the page and, in the last
-third, its Locations and Cited by, each a card, one under the other. On a narrow
+third, its Locations and Cited by, each a card, one under the other; Cited
+by only when something cites the post, here and as a tab in the light box
+(`useIsCited` in `media/Read/CitedByTab.jsx`; the user, 2026-12-07). On a narrow
 screen all four are one under another, at most 800px. Each stays in view beside the others. A post
 on a profile other than its author's says whose above them, as in a list. An
 article's or a topic's text there is larger, 18px (`size="reading"` in

@@ -7,9 +7,6 @@ import CardHeader from '@mui/material/CardHeader';
 import List from '@mui/material/List';
 import Typography from '@mui/material/Typography';
 
-import CitedByIcon from '@mui/icons-material/FormatQuote';
-
-import EmptyList from '../../../components/EmptyList';
 import Progress from '../../../components/Progress';
 import { PostRow } from '../../../components/Citations';
 import api from '../../../api';
@@ -17,10 +14,36 @@ import i18n from '../../../languages';
 
 const LIMIT = 20;
 
+// Whether anything here cites a post: null until it is known. Cited by is
+// shown only when something does (the user, 2026-12-07), and its count is
+// no guide, counting people and not posts.
+export const useIsCited = (medium) => {
+  const [cited, setCited] = useState(null);
+
+  useEffect(() => {
+    let current = true;
+    setCited(null);
+    api.citations.citedBy(medium, { start: 0, limit: 1 }).then((result) => {
+      if (current) {
+        setCited(Boolean(result.data && result.data.data && result.data.data.length > 0));
+      }
+    }).catch(() => {
+      if (current) {
+        setCited(false);
+      }
+    });
+    return () => { current = false; };
+  }, [medium.id]);
+
+  return cited;
+};
+
 // What cites a post here, in a tab of its own beside its replies and its
 // places (the user, 2026-10-17: "citations are part of the article, cited
 // by are relations"): newest first, as the viewer may see them, more as
-// they scroll. What an article cites stays at the end of its text.
+// they scroll. What an article cites stays at the end of its text. With
+// nothing citing the post, nothing is shown: as a card of its own, not
+// even while it is asked, so that it does not appear only to go.
 // scrollableTarget is the id of the element that scrolls, where that is not
 // the window: the stepper's side panel.
 const CitedByTab = ({
@@ -48,6 +71,13 @@ const CitedByTab = ({
     load(0);
   }, [medium.id]);
 
+  if (!isLoading && posts.length === 0) {
+    return null;
+  }
+  if (isLoading && titled) {
+    return null;
+  }
+
   return (
     <Card sx={{ py: titled ? 0 : 1 }}>
       {/* Its own title where it is a card of its own, and not a tab. */}
@@ -60,8 +90,6 @@ const CitedByTab = ({
           }
         />}
       {isLoading && <Progress />}
-      {!isLoading && posts.length === 0 &&
-        <EmptyList icon={<CitedByIcon />} inCard compact={titled} />}
       {posts.length > 0 &&
         <InfiniteScroll
           dataLength={posts.length}

@@ -50,6 +50,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 1. **Unsaving from Saved is the bookmark,** filled since the post is
    saved, in the card's row with the others; pressed, it unsaves. A post's
    menu says **Unsave**, not "Remove from saved".
+2. **Cited by is shown only when something cites the post,** on its page
+   and as a tab in the lightbox, and not as an empty card.
 
 ### Fixed
 

@@ -16,7 +16,7 @@ import MediumType from '../../../../proptypes/Medium';
 import ActorTitle from '../../../../components/ActorTitle';
 import ActorAvatar from '../../../../components/ActorAvatar';
 import CardHeaderOwner from '../../../../components/MediumOwnerCardHeader';
-import CitedByTab from '../../Read/CitedByTab';
+import CitedByTab, { useIsCited } from '../../Read/CitedByTab';
 import AudioPlayer from '../../../../components/AudioPlayer';
 import EntityBody from '../../../../components/NodeBody';
 import i18n from '../../../../languages';
@@ -64,6 +64,8 @@ const Details = ({
   scrollableTarget,
 }) => {
   const [tab, setTab] = useState(TABS.REPLIES);
+  // Cited by is a tab only when something cites the post.
+  const isCited = useIsCited(medium);
   const url = getURL(medium);
   const author = getAuthor(medium);
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
@@ -157,11 +159,12 @@ const Details = ({
       >
         <Tab label={i18n.t('replies:cTitle')} value={TABS.REPLIES} />
         <Tab label={i18n.t('locations:cTitle')} value={TABS.LOCATIONS} />
-        <Tab label={i18n.t('media:citations.citedBy')} value={TABS.CITED_BY} />
+        {isCited &&
+        <Tab label={i18n.t('media:citations.citedBy')} value={TABS.CITED_BY} />}
       </Tabs>}
       {tab === TABS.REPLIES && replies}
       {tab === TABS.LOCATIONS && locations}
-      {tab === TABS.CITED_BY && (replies || locations) &&
+      {tab === TABS.CITED_BY && isCited && (replies || locations) &&
         <CitedByTab
           medium={medium}
           scrollableTarget={scrollableTarget}
