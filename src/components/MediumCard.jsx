@@ -49,6 +49,7 @@ const {
   getURL,
   getPortraitURL,
   getCoverURL,
+  getCoverPosition,
 } = utils.node;
 
 const styles = () => {
@@ -128,6 +129,8 @@ const MediumCard = ({
               image={cover}
               title={medium.title}
               src="picture"
+              // Cut around where its subject is (roadmap row 136).
+              style={{ backgroundPosition: getCoverPosition(medium) }}
             />
           </Link>}
         {!cover && isLong(medium) && <SummaryPicture node={medium} url={url} />}

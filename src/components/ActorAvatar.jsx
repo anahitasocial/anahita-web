@@ -13,6 +13,7 @@ const {
   getActorName,
   getURL,
   getAvatarURL,
+  getAvatarPosition,
   getActorInitials,
 } = utils.node;
 
@@ -64,6 +65,8 @@ const ActorAvatar = ({
 
   const avatar = getAvatarURL(actor);
   const initials = getActorInitials(actor);
+  // Cut to its circle around where its subject is (roadmap row 136).
+  const img = { img: { style: { objectPosition: getAvatarPosition(actor) } } };
 
   return (
     <>
@@ -76,6 +79,7 @@ const ActorAvatar = ({
             aria-label={getActorName(actor)}
             alt={getActorName(actor)}
             src={avatar || undefined}
+            slotProps={img}
             className={clsx(classes[`${size}Avatar`], classes.avatar)}
           >
             {initials}
@@ -87,6 +91,7 @@ const ActorAvatar = ({
           aria-label={getActorName(actor)}
           alt={getActorName(actor)}
           src={avatar || undefined}
+          slotProps={img}
           className={size === 'default' ? undefined : classes[`${size}Avatar`]}
         >
           {initials}

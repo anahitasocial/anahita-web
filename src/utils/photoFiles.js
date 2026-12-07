@@ -1,4 +1,5 @@
 import LIMITS from '../constants/limits';
+import focal from './focal';
 
 // The images of a photo post: what the server sends, what the composer and
 // the edit dialog hold while somebody arranges them, and what is sent back.
@@ -68,6 +69,13 @@ const cameraOf = (medium, index = 0) => {
   return (file && file.camera) || null;
 };
 
+// Where an image's subject is (roadmap row 136): [x, y], the middle when
+// its author set none.
+const focalPointOf = (medium, index = 0) => {
+  const file = filesOf(medium)[index];
+  return focal.pointOf(file && file.urls);
+};
+
 // What its author said an image shows, and nothing else: no falling back
 // to the post's title, which is what a screen reader is given when there
 // is no description. For telling a reader that a photo has one.
@@ -114,6 +122,7 @@ const picked = (file, previewUrl) => {
     name: file ? file.name : '',
     previewUrl,
     altText: '',
+    focalPoint: focal.MIDDLE,
   };
 };
 
@@ -126,6 +135,7 @@ const fromMedium = (medium) => {
       id: file.id,
       previewUrl: urlOf(file, 'small') || urlOf(file, 'medium'),
       altText: file.altText || '',
+      focalPoint: focal.pointOf(file.urls),
     };
   });
 };
@@ -182,12 +192,22 @@ const canSubmit = (items) => {
 const toRequest = (items) => {
   return items.map((item) => {
     const named = item.uploadId ? { uploadId: item.uploadId } : { id: item.id };
-    return { ...named, altText: (item.altText || '').trim() };
+    // Where its subject is: always for an image the post has, so that one
+    // set back to the middle is; for a new one only when set, since the
+    // server gives it the middle.
+    const point = focal.isPoint(item.focalPoint) ? item.focalPoint : focal.MIDDLE;
+    const saysPoint = !item.uploadId || !focal.isMiddle(point);
+    return {
+      ...named,
+      altText: (item.altText || '').trim(),
+      ...(saysPoint ? { focalPoint: point } : {}),
+    };
   });
 };
 
 // Whether the editor holds something other than what the post has: a
-// different order, a different set, or a changed description.
+// different order, a different set, or a changed description or focal
+// point.
 const isChanged = (items, medium) => {
   const now = JSON.stringify(toRequest(items));
   const before = JSON.stringify(toRequest(fromMedium(medium)));
@@ -206,6 +226,7 @@ export default {
   countOf,
   filesOf,
   cameraOf,
+  focalPointOf,
   fromMedium,
   hasSeveral,
   isChanged,

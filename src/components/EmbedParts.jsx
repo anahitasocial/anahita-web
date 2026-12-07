@@ -20,6 +20,7 @@ const {
   getActorName,
   getURL,
   getCoverURL,
+  getCoverPosition,
 } = utils.node;
 
 // The parts an embed in a post's text is drawn with (PostEmbed): the plain
@@ -161,7 +162,12 @@ Caption.propTypes = {
 // Framed as a page's card is, a light border and slightly rounded corners
 // (the user, 2026-10-16), with a cover across its top where there is one:
 // an embedded post of words, or a profile.
-const Framed = ({ cover = '', ratio = '3 / 1', children }) => {
+const Framed = ({
+  cover = '',
+  ratio = '3 / 1',
+  position = '50% 50%',
+  children,
+}) => {
   return (
     <Box
       sx={{
@@ -182,6 +188,7 @@ const Framed = ({ cover = '', ratio = '3 / 1', children }) => {
             width: '100%',
             aspectRatio: ratio,
             objectFit: 'cover',
+            objectPosition: position,
             display: 'block',
             borderBottom: 1,
             borderColor: 'divider',
@@ -198,6 +205,8 @@ Framed.propTypes = {
   cover: PropTypes.string,
   // How wide its cover is to how tall: a profile's band, or an article's.
   ratio: PropTypes.string,
+  // Where the cover is cut around, as CSS object-position (utils/focal).
+  position: PropTypes.string,
   children: PropTypes.node,
 };
 
@@ -211,7 +220,11 @@ const Words = ({ post }) => {
   const elsewhere = owner && owner.id && owner.id !== author.id;
   const url = getURL(post);
   return (
-    <Framed cover={getCoverURL(post, 'medium')} ratio={ARTICLE_COVER_RATIO}>
+    <Framed
+      cover={getCoverURL(post, 'medium')}
+      ratio={ARTICLE_COVER_RATIO}
+      position={getCoverPosition(post)}
+    >
       <Box
         sx={{
           display: 'flex', alignItems: 'center', columnGap: 1, rowGap: 0.5, flexWrap: 'wrap', mb: 1,

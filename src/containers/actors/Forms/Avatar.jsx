@@ -13,9 +13,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import ViewIcon from '@mui/icons-material/ZoomInOutlined';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
+import FocusIcon from '@mui/icons-material/CenterFocusStrongOutlined';
+import FocalPointDialog from '../../../components/FocalPointDialog';
 import MenuItemLabel from '../../../components/MenuItemLabel';
 import NodeType from '../../../proptypes/Node';
 import utils from '../../../utils';
+import focal from '../../../utils/focal';
 import i18n from '../../../languages';
 
 const { getActorName, getActorInitials } = utils.node;
@@ -69,7 +72,15 @@ const ActorAvatarForm = ({
   size = 'default',
   prominent = false,
   viewable = false,
+  focalPoint = focal.MIDDLE,
+  focusing = false,
+  savingFocalPoint = false,
+  handleFocusOpen = () => {},
+  handleFocusClose = () => {},
+  handleFocalPoint = () => {},
 }) => {
+  // Cut around where its subject is (roadmap row 136).
+  const at = focal.position(focalPoint);
   const [viewing, setViewing] = useState(false);
   const initials = getActorInitials(node);
 
@@ -118,6 +129,7 @@ const ActorAvatarForm = ({
           sx={prominentLook || emptyLook}
           alt={getActorName(node)}
           src={isFetching ? '' : avatar}
+          slotProps={{ img: { style: { objectPosition: at } } }}
         >
           {!isFetching && !avatar && initials}
           {isFetching && <CircularProgress />}
@@ -156,6 +168,7 @@ const ActorAvatarForm = ({
               width: 'min(480px, calc(100vw - 32px), calc(100dvh - 32px))',
               aspectRatio: '1 / 1',
               objectFit: 'cover',
+              objectPosition: at,
               borderRadius: '50%',
               border: 4,
               borderColor: 'background.paper',
@@ -212,12 +225,28 @@ const ActorAvatarForm = ({
           </MenuItemLabel>
         </MenuItem>
         {avatar &&
+          <MenuItem onClick={handleFocusOpen}>
+            <MenuItemLabel icon={<FocusIcon fontSize="small" />}>
+              {i18n.t('media:focal.title')}
+            </MenuItemLabel>
+          </MenuItem>}
+        {avatar &&
           <MenuItem onClick={handleDelete}>
             <MenuItemLabel icon={<DeleteIcon fontSize="small" />}>
               {i18n.t('actions:delete')}
             </MenuItemLabel>
           </MenuItem>}
       </Menu>
+      {canEdit && avatar &&
+        <FocalPointDialog
+          open={focusing}
+          src={avatar}
+          value={focalPoint}
+          shapes={[{ ratio: '1 / 1', round: true }]}
+          onClose={handleFocusClose}
+          onSave={handleFocalPoint}
+          saving={savingFocalPoint}
+        />}
     </>
   );
 };
@@ -239,6 +268,14 @@ ActorAvatarForm.propTypes = {
   // Whether the picture may be seen larger: not
   // on a profile they have blocked, where it is blurred.
   viewable: PropTypes.bool,
+  // Where its subject is, [x, y] (utils/focal), and the dialog that moves
+  // it, as CoverForm's.
+  focalPoint: PropTypes.arrayOf(PropTypes.number),
+  focusing: PropTypes.bool,
+  savingFocalPoint: PropTypes.bool,
+  handleFocusOpen: PropTypes.func,
+  handleFocusClose: PropTypes.func,
+  handleFocalPoint: PropTypes.func,
 };
 
 export default withStyles(ActorAvatarForm, styles);

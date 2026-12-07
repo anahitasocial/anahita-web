@@ -16,6 +16,7 @@ const {
   getActorName,
   getActorInitials,
   getAvatarURL,
+  getAvatarPosition,
   getURL,
 } = utils.node;
 
@@ -51,6 +52,7 @@ const ActorSettingCard = ({
                 aria-label={getActorName(actor)}
                 alt={getActorName(actor)}
                 src={src}
+                slotProps={{ img: { style: { objectPosition: getAvatarPosition(actor) } } }}
               >
                 {!src && initials}
               </Avatar>}

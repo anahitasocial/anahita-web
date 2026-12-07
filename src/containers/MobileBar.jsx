@@ -21,7 +21,7 @@ import actions from '../actions';
 import i18n from '../languages';
 import utils from '../utils';
 
-const { getActorInitials, getAvatarURL } = utils.node;
+const { getActorInitials, getAvatarURL, getAvatarPosition } = utils.node;
 
 // Out of sight, still read by a screen reader: Material UI's own
 // visuallyHidden, which the app does not depend on directly.
@@ -116,6 +116,7 @@ const MobileBar = ({
         <Avatar
           alt=""
           src={getAvatarURL(viewer) || undefined}
+          slotProps={{ img: { style: { objectPosition: getAvatarPosition(viewer) } } }}
           sx={{
             width: 24,
             height: 24,

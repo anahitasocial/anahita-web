@@ -71,6 +71,12 @@ export default {
     private: 'Las personas aquí mantienen su perfil privado.',
   },
   // An avatar or a cover the server would not take.
+  // Where a picture's subject is, so every crop keeps it (roadmap row 136).
+  focal: {
+    title: 'Punto focal',
+    help: 'Toca donde está el sujeto. Cada recorte de la imagen lo mantiene a la vista.',
+    failed: 'No se pudo guardar el punto focal.',
+  },
   image: {
     tooLarge: 'Esta imagen es demasiado grande. El límite es de 10 MB.',
     unsupported: 'Solo se pueden subir imágenes JPEG y PNG.',

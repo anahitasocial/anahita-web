@@ -15,11 +15,14 @@ import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import ViewIcon from '@mui/icons-material/ZoomInOutlined';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
+import FocusIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 
+import FocalPointDialog from './FocalPointDialog';
 import MenuItemLabel from './MenuItemLabel';
 import NodeType from '../proptypes/Node';
 import i18n from '../languages';
 import utils from '../utils';
+import focal from '../utils/focal';
 
 const { getActorName } = utils.node;
 
@@ -91,6 +94,12 @@ const CoverForm = ({
   band = false,
   ratio = null,
   viewable = false,
+  focalPoint = focal.MIDDLE,
+  focusing = false,
+  savingFocalPoint = false,
+  handleFocusOpen = () => {},
+  handleFocusClose = () => {},
+  handleFocalPoint = () => {},
 }) => {
   const [viewing, setViewing] = useState(false);
   // Whether the cover can be seen larger, as the profile photo can: by
@@ -116,9 +125,13 @@ const CoverForm = ({
           <Fade in>
             <CardMedia
               className={classes.cover}
-              // An article's own shape, in place of a profile's band: a
+              // Cut around where its subject is (roadmap row 136); an
+              // article's own shape, in place of a profile's band, in a
               // style of its own, over the class's.
-              style={ratio ? { aspectRatio: ratio, maxHeight: 'none' } : undefined}
+              style={{
+                backgroundPosition: focal.position(focalPoint),
+                ...(ratio ? { aspectRatio: ratio, maxHeight: 'none' } : {}),
+              }}
               title={getActorName(node)}
               image={cover}
               src="picture"
@@ -227,12 +240,32 @@ const CoverForm = ({
           </MenuItemLabel>
         </MenuItem>
         {cover &&
+          <MenuItem onClick={handleFocusOpen}>
+            <MenuItemLabel icon={<FocusIcon fontSize="small" />}>
+              {i18n.t('media:focal.title')}
+            </MenuItemLabel>
+          </MenuItem>}
+        {cover &&
           <MenuItem onClick={handleDelete}>
             <MenuItemLabel icon={<DeleteIcon fontSize="small" />}>
               {i18n.t('actions:delete')}
             </MenuItemLabel>
           </MenuItem>}
       </Menu>
+      {canEdit && cover &&
+        <FocalPointDialog
+          open={focusing}
+          src={cover}
+          value={focalPoint}
+          // A profile's band, or an article's own shape, and the 16 to 9
+          // of an article's summary.
+          shapes={ratio ?
+            [{ ratio }, { ratio: '16 / 9' }] :
+            [{ ratio: '3 / 1' }]}
+          onClose={handleFocusClose}
+          onSave={handleFocalPoint}
+          saving={savingFocalPoint}
+        />}
     </>
   );
 };
@@ -256,6 +289,15 @@ CoverForm.propTypes = {
   // Whether the cover may be seen larger: not on a profile the viewer has
   // blocked, as for its profile photo.
   viewable: PropTypes.bool,
+  // Where its subject is, [x, y] (utils/focal), and the dialog that moves
+  // it: whether it is open, whether it is saving, and the way to open it,
+  // close it and save a point.
+  focalPoint: PropTypes.arrayOf(PropTypes.number),
+  focusing: PropTypes.bool,
+  savingFocalPoint: PropTypes.bool,
+  handleFocusOpen: PropTypes.func,
+  handleFocusClose: PropTypes.func,
+  handleFocalPoint: PropTypes.func,
 };
 
 export default withStyles(CoverForm, styles);

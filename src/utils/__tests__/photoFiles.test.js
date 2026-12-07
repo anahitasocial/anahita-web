@@ -151,8 +151,33 @@ describe('sending the list', () => {
 
     expect(photoFiles.toRequest([added, ...kept])).toEqual([
       { uploadId: 31, altText: 'a heron' },
-      { id: 'a.jpg', altText: 'first' },
+      { id: 'a.jpg', altText: 'first', focalPoint: [0, 0] },
     ]);
+  });
+
+  // Where each image's subject is (roadmap row 136): read from what the
+  // server sent, said for an upload only once it is set, and a change to
+  // it is a change.
+  it('carries where each subject is', () => {
+    const medium = post({
+      ...file('a.jpg', 'first'),
+      urls: { medium: { url: 'https://media.example/a', focalPoint: [0.5, -0.25] } },
+    });
+    const kept = photoFiles.fromMedium(medium);
+    expect(kept[0].focalPoint).toEqual([0.5, -0.25]);
+    expect(photoFiles.focalPointOf(medium)).toEqual([0.5, -0.25]);
+
+    const added = {
+      key: 'picked-y', status: STATUS.READY, uploadId: 32, altText: '', focalPoint: [-1, 1],
+    };
+    expect(photoFiles.toRequest([added, ...kept])).toEqual([
+      { uploadId: 32, altText: '', focalPoint: [-1, 1] },
+      { id: 'a.jpg', altText: 'first', focalPoint: [0.5, -0.25] },
+    ]);
+
+    expect(photoFiles.isChanged(kept, medium)).toBe(false);
+    const moved = photoFiles.update(kept, kept[0].key, { focalPoint: [0, 0] });
+    expect(photoFiles.isChanged(moved, medium)).toBe(true);
   });
 
   it('knows when nothing has changed', () => {

@@ -1520,6 +1520,33 @@ see it (`altText` on each of `medium.files`).
   fall back), and shows it when pressed. It sits over photos that are
   links or open the lightbox, and pressing it does neither.
 
+### Focal points
+
+Whoever posts a picture may tap where its subject is, and every crop of
+it keeps that in view. The point is Mastodon's: `[x, y]`, each from −1 to
+1, the middle `[0, 0]`; the services send it as `focalPoint` on each size
+of a picture, and leave it out for the middle (anahita-services:
+`docs/photos.md`, "Focal points").
+
+| Picture | Where it is set | Saved by |
+| --- | --- | --- |
+| A photo post's photo | the focus button at the bottom right of each photo in the composer and in "Edit photos" (`PhotoFileSlide.jsx`) | the post's own Save (`utils/photoFiles.js#toRequest`) |
+| A cover photo | Focal point in the cover's menu (`containers/cover/index.jsx`, `CoverForm.jsx`) | `api/cover.js#editFocalPoint` |
+| A profile photo | Focal point in its menu (`containers/actors/Read/Avatar.jsx`, `Forms/Avatar.jsx`) | `api/avatar.js#editFocalPoint` |
+
+`components/FocalPointDialog.jsx` shows the whole picture with a ring
+where the point is, and under it the shapes the picture is cut to, as
+they will be: 4 to 5, square and 1.91 to 1 for a photo, the band for a
+cover, a circle for a profile photo. A tap or a click puts the point
+there; the arrow keys move it a tenth at a time.
+
+Every crop turns the point into CSS with `utils/focal.js#position`,
+Mastodon's own formula: `object-position` on an image, or
+`background-position` on a `CardMedia`; `utils/node.js` has
+`getAvatarPosition` and `getCoverPosition`. A subject near an edge stays
+near that edge of the crop: in view, not centred. The lightbox shows the
+whole picture, so it ignores the point (`focused` on `PhotoSlideImage`).
+
 ### Pictures that are no longer kept
 
 The server removes the pictures of a post from another server once the
@@ -1816,14 +1843,16 @@ desktop, left aligned:
    none, whoever may add one sees an empty band of the same size, in the
    page's colour, with "Add a cover photo" (`band` on `CoverForm`); anybody
    else sees no band at all. Cards of profiles use the same band. The cover's
-   and the profile photo's menus have View, **Upload** and Delete; anybody
+   and the profile photo's menus have View, **Upload**, Focal point and
+   Delete ([focal points](#focal-points)); anybody
    else presses either to see it larger, alone over the page (`viewable`,
    not on a profile they have blocked; the cover's since row 197). An
    article's cover is seen larger the same way. An article's
    cover is not a band but the shape of a link card, 1.91 to 1, wherever it
    is shown or chosen (`ratio` on `CoverForm`, `constants/cover.js`), so
    that its author sees it as Bluesky, Mastodon and link previews show it;
-   a picture of another shape is cropped to its middle, never stretched.
+   a picture of another shape is cropped around its focal point, the
+   middle until one is set, never stretched.
 2. **The profile photo** over the cover's lower edge, or at the top of the
    card when there is no band, smaller on a mobile. Since the empty band is
    there whenever a cover may be added, putting one up or taking it down

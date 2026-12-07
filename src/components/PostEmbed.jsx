@@ -28,7 +28,7 @@ import utils from '../utils';
 import i18n from '../languages';
 import WarningCover, { useWarning } from './WarningCover';
 
-const { getURL, getCoverURL } = utils.node;
+const { getURL, getCoverURL, getCoverPosition } = utils.node;
 
 // Room kept while a post or a profile is read, so the text under it moves
 // as little as it can when it comes.
@@ -51,7 +51,7 @@ const Profile = ({ url, alias }) => {
 
   const about = excerptOf(actor.body || '', 200);
   return (
-    <Framed cover={getCoverURL(actor, 'medium')}>
+    <Framed cover={getCoverURL(actor, 'medium')} position={getCoverPosition(actor)}>
       <Who actor={actor} size={40} />
       {about &&
         <Typography variant="body2" component="div" dir="auto" sx={{ mt: 1, ...clamp(3) }}>

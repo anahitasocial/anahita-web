@@ -30,6 +30,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    browser's window; what is over it fades while the mouse is still. It
    stays so while stepping through, and ⓘ or `I` shows the post again. `F`
    is full screen, and Esc steps back one level at a time.
+7. **A picture's focal point**: tap where the subject of a photo, a cover
+   or a profile photo is, and every crop of it keeps that in view, in
+   feeds, cards and link previews. A photo's is set with the button at
+   its corner while writing or in Edit photos; a cover's and a profile
+   photo's from Focal point in their menus. Mastodon's and Pixelfed's
+   points are kept both ways.
 
 ### Changed
 

@@ -3,6 +3,7 @@ import { pluralize } from 'inflection';
 import countryList from 'country-list';
 import i18n from '../languages';
 import federation from './federation';
+import focal from './focal';
 import {
   Node as NODE,
   Person as PERSON,
@@ -224,6 +225,16 @@ const getAuthor = (node) => {
     type: TYPES.ACTOR.PERSON,
     imageURL: {},
   };
+};
+
+// Where a profile photo's or a cover's subject is, as CSS object-position
+// (utils/focal, roadmap row 136): every crop of it keeps it in view.
+const getAvatarPosition = (node) => {
+  return focal.position(focal.pointOf(node && node.avatarUrls));
+};
+
+const getCoverPosition = (node) => {
+  return focal.position(focal.pointOf(node && node.coverUrls));
 };
 
 const getCoverURL = (node, size = 'medium') => {
@@ -503,7 +514,9 @@ export default {
   getAddress,
   getAuthor,
   getAvatarURL,
+  getAvatarPosition,
   getCoverURL,
+  getCoverPosition,
   getOwnerName,
   getPortraitURL,
   getPortraitURLs,

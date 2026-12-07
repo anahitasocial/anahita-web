@@ -10,6 +10,8 @@ import { usePost } from './PostEmbed';
 import postKinds from '../utils/postKinds';
 import summary from '../utils/summary';
 import utils from '../utils';
+import focal from '../utils/focal';
+import photoFiles from '../utils/photoFiles';
 import i18n from '../languages';
 
 const { getPortraitURL } = utils.node;
@@ -35,7 +37,12 @@ const SummaryPicture = ({ node, url }) => {
         alt=""
         loading="lazy"
         sx={{
-          width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block',
+          width: '100%',
+          aspectRatio: '16 / 9',
+          objectFit: 'cover',
+          // Cut around where its subject is (roadmap row 136).
+          objectPosition: focal.position(photoFiles.focalPointOf(post)),
+          display: 'block',
         }}
       />
     </Link>

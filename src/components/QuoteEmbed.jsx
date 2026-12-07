@@ -12,6 +12,8 @@ import ActorAvatar from './ActorAvatar';
 import SmartLink from './SmartLink';
 import i18n from '../languages';
 import utils from '../utils';
+import photoFiles from '../utils/photoFiles';
+import focal from '../utils/focal';
 import quotes from '../utils/quotes';
 import timeAgo from '../utils/timeAgo';
 import excerptOf from '../utils/excerpt';
@@ -148,6 +150,8 @@ const QuoteEmbed = ({
                 width: '100%',
                 maxHeight: 320,
                 objectFit: 'cover',
+                // Cut around where its subject is (roadmap row 136).
+                objectPosition: focal.position(photoFiles.focalPointOf(post)),
                 display: 'block',
               }}
             />

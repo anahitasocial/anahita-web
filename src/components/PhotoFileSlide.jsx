@@ -11,12 +11,15 @@ import Typography from '@mui/material/Typography';
 
 import AltIcon from '@mui/icons-material/SubtitlesOutlined';
 import EarlierIcon from '@mui/icons-material/ArrowBack';
+import FocusIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 import LaterIcon from '@mui/icons-material/ArrowForward';
 import RemoveIcon from '@mui/icons-material/Close';
 import RetryIcon from '@mui/icons-material/Refresh';
 
 import i18n from '../languages';
 import photoFiles from '../utils/photoFiles';
+import focal from '../utils/focal';
+import FocalPointDialog from './FocalPointDialog';
 import { slideStyles } from './SlideRow';
 
 const { STATUS } = photoFiles;
@@ -53,6 +56,11 @@ const useStyles = makeStyles()((theme) => {
     },
     remove: {
       top: 8,
+      right: 8,
+      padding: 4,
+    },
+    focus: {
+      bottom: 8,
       right: 8,
       padding: 4,
     },
@@ -123,8 +131,11 @@ const PhotoFileSlide = ({
   onRemove,
   onMove,
   onAltText,
+  onFocalPoint,
 }) => {
   const { classes, cx } = useStyles();
+  // Whether where its subject is is being set (roadmap row 136).
+  const [focusing, setFocusing] = useState(false);
   // Whether its description was asked to be written.
   const [describing, setDescribing] = useState(false);
 
@@ -191,7 +202,38 @@ const PhotoFileSlide = ({
             <RemoveIcon fontSize="small" />
           </IconButton>
         </Tooltip>
+        {/* Where its subject is, so that a feed's frame keeps it in view.
+        Once it is in, since the server needs it to have arrived first. */}
+        {isReady &&
+          <Tooltip title={i18n.t('media:focal.title')}>
+            <IconButton
+              className={cx(classes.over, classes.focus)}
+              aria-label={`${i18n.t('media:focal.title')} (${position})`}
+              onClick={() => {
+                setFocusing(true);
+              }}
+              disabled={disabled}
+              size="small"
+            >
+              <FocusIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>}
       </div>
+      {isReady &&
+        <FocalPointDialog
+          open={focusing}
+          src={item.previewUrl}
+          value={item.focalPoint || focal.MIDDLE}
+          // The frames a feed cuts a photo to: from 4 by 5 to about 2 by 1.
+          shapes={[{ ratio: '4 / 5' }, { ratio: '1 / 1' }, { ratio: '1.91 / 1' }]}
+          onClose={() => {
+            setFocusing(false);
+          }}
+          onSave={(point) => {
+            onFocalPoint(point);
+            setFocusing(false);
+          }}
+        />}
       {count > 1 &&
         <div className={classes.order}>
           <Button
@@ -292,6 +334,8 @@ PhotoFileSlide.propTypes = {
   onMove: PropTypes.func.isRequired,
   // Given its description as it is typed.
   onAltText: PropTypes.func.isRequired,
+  // Given where its subject is, [x, y] (utils/focal).
+  onFocalPoint: PropTypes.func.isRequired,
 };
 
 export default PhotoFileSlide;

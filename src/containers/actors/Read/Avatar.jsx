@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import api from '../../../api/avatar';
 import AvatarForm from '../Forms/Avatar';
 import NodeType from '../../../proptypes/Node';
+import focal from '../../../utils/focal';
 
 const ActorsAvatar = (props) => {
   const {
@@ -24,12 +25,18 @@ const ActorsAvatar = (props) => {
   // profile to another went on showing the first one's picture: the
   // viewer's own on somebody else's profile (the user, 2026-11-07).
   const given = node.avatarUrls && node.avatarUrls.large && node.avatarUrls.large.url;
+  // Where its subject is (roadmap row 136), kept here as it is moved.
+  const givenPoint = focal.pointOf(node.avatarUrls);
+  const [point, setPoint] = useState(givenPoint);
+  const [focusing, setFocusing] = useState(false);
+  const [savingPoint, setSavingPoint] = useState(false);
   useEffect(() => {
     setAvatar(given || null);
+    setPoint(givenPoint);
     if (!given) {
       setIsLoading(false);
     }
-  }, [node.id, given]);
+  }, [node.id, given, givenPoint[0], givenPoint[1]]);
 
   useEffect(() => {
     if (avatar) {
@@ -65,6 +72,7 @@ const ActorsAvatar = (props) => {
       .then((result) => {
         const { data } = result;
         setAvatar(data.large.url);
+        setPoint(focal.pointOf(data));
         onChange(data);
       })
       // Stop spinning either way. On a failed upload the avatar was left
@@ -83,6 +91,18 @@ const ActorsAvatar = (props) => {
       })
       .catch(onError)
       .then(() => { setWaiting(false); });
+  };
+
+  const handleFocalPoint = (chosen) => {
+    setSavingPoint(true);
+    api.editFocalPoint(node, chosen)
+      .then((result) => {
+        setPoint(focal.pointOf(result.data));
+        setFocusing(false);
+        onChange(result.data);
+      })
+      .catch(onError)
+      .then(() => { setSavingPoint(false); });
   };
 
   const handleOpen = (event) => {
@@ -105,6 +125,17 @@ const ActorsAvatar = (props) => {
       handleClose={handleClose}
       handleFieldChange={handleFieldChange}
       handleDelete={handleDelete}
+      focalPoint={point}
+      focusing={focusing}
+      savingFocalPoint={savingPoint}
+      handleFocusOpen={() => {
+        setAnchorEl(null);
+        setFocusing(true);
+      }}
+      handleFocusClose={() => {
+        setFocusing(false);
+      }}
+      handleFocalPoint={handleFocalPoint}
       prominent={prominent}
       viewable={viewable}
       size="large"

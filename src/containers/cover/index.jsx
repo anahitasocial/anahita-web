@@ -7,6 +7,7 @@ import NodeType from '../../proptypes/Node';
 import actions from '../../actions';
 import i18n from '../../languages';
 import upload from '../../utils/upload';
+import focal from '../../utils/focal';
 
 const Cover = (props) => {
   const {
@@ -27,10 +28,16 @@ const Cover = (props) => {
   // comes in: it used to be read only once, so a page moved to another
   // post, or the post read again, went on showing the first.
   const given = node.coverUrls && node.coverUrls.large && node.coverUrls.large.url;
+  // Where its subject is (roadmap row 136), kept here as it is moved.
+  const givenPoint = focal.pointOf(node.coverUrls);
+  const [point, setPoint] = useState(givenPoint);
+  const [focusing, setFocusing] = useState(false);
+  const [savingPoint, setSavingPoint] = useState(false);
   useEffect(() => {
     setCover(given || null);
+    setPoint(givenPoint);
     setIsLoading(false);
-  }, [node.id, given]);
+  }, [node.id, given, givenPoint[0], givenPoint[1]]);
 
   useEffect(() => {
     if (cover) {
@@ -63,6 +70,7 @@ const Cover = (props) => {
     api.add(node, files[0]).then((result) => {
       const { data } = result;
       setCover(data.large.url);
+      setPoint(focal.pointOf(data));
     }).catch((failure) => {
       // Said, and why: too large, not an image. A refused upload used to
       // leave the cover spinning for good with nothing to explain it.
@@ -81,6 +89,18 @@ const Cover = (props) => {
       alertError(i18n.t('media:image.failed'));
     }).finally(() => {
       setWaiting(false);
+    });
+  };
+
+  const handleFocalPoint = (chosen) => {
+    setSavingPoint(true);
+    api.editFocalPoint(node, chosen).then((result) => {
+      setPoint(focal.pointOf(result.data));
+      setFocusing(false);
+    }).catch(() => {
+      alertError(i18n.t('media:focal.failed'));
+    }).finally(() => {
+      setSavingPoint(false);
     });
   };
 
@@ -104,6 +124,17 @@ const Cover = (props) => {
       handleClose={handleClose}
       handleFieldChange={handleFieldChange}
       handleDelete={handleDelete}
+      focalPoint={point}
+      focusing={focusing}
+      savingFocalPoint={savingPoint}
+      handleFocusOpen={() => {
+        setAnchorEl(null);
+        setFocusing(true);
+      }}
+      handleFocusClose={() => {
+        setFocusing(false);
+      }}
+      handleFocalPoint={handleFocalPoint}
       band={band}
       ratio={ratio}
       viewable={viewable}

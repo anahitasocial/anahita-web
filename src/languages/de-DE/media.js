@@ -71,6 +71,12 @@ export default {
     private: 'Die Leute hier halten ihr Profil privat.',
   },
   // An avatar or a cover the server would not take.
+  // Where a picture's subject is, so every crop keeps it (roadmap row 136).
+  focal: {
+    title: 'Fokuspunkt',
+    help: 'Tippen Sie auf das Motiv. Jeder Ausschnitt des Bildes behält es im Blick.',
+    failed: 'Der Fokuspunkt konnte nicht gespeichert werden.',
+  },
   image: {
     tooLarge: 'Dieses Bild ist zu groß. Das Limit liegt bei 10 MB.',
     unsupported: 'Nur JPEG- und PNG-Bilder können hochgeladen werden.',

@@ -24,6 +24,7 @@ const {
   getActorName,
   getURL,
   getCoverURL,
+  getCoverPosition,
   isAdmin,
   isPerson,
 } = utils.node;
@@ -79,7 +80,7 @@ const ActorCard = ({
             alias={actor.name}
             image={cover}
             // A wide band, as on the profile, whatever shape the picture.
-            sx={{ aspectRatio: '3 / 1', objectFit: 'cover' }}
+            sx={{ aspectRatio: '3 / 1', objectFit: 'cover', objectPosition: getCoverPosition(actor) }}
           />
         </Link>}
       <CardHeader

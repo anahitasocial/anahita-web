@@ -218,6 +218,7 @@ const PhotoSlides = ({
                 size={size}
                 onMeasure={natural && at === 0 && !ownRatio(medium) ? setMeasured : null}
                 imageClassName={clsx(classes.image, natural && classes.whole)}
+                focused={!natural}
               />
             );
             return (

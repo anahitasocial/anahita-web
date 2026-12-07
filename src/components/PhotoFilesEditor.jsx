@@ -156,6 +156,11 @@ const PhotoFilesEditor = ({
                       return photoFiles.update(current, item.key, { altText });
                     });
                   }}
+                  onFocalPoint={(focalPoint) => {
+                    onChange((current) => {
+                      return photoFiles.update(current, item.key, { focalPoint });
+                    });
+                  }}
                 />
               );
             })}

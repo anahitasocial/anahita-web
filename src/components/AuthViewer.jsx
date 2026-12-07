@@ -14,6 +14,7 @@ import actions from '../actions';
 const {
   getActorInitials,
   getAvatarURL,
+  getAvatarPosition,
 } = utils.node;
 
 const styles = () => {
@@ -62,6 +63,7 @@ const AuthViewer = ({
             <Avatar
               alt={viewer.alias}
               src={avatar || undefined}
+              slotProps={{ img: { style: { objectPosition: getAvatarPosition(viewer) } } }}
               className={classes.avatar}
             >
               {initials}
