@@ -1,4 +1,7 @@
 export default {
+  // How many posts it holds that the viewer may see, beside its date.
+  count_one: '{{count}} post',
+  count_other: '{{count}} posts',
   cTitle: 'Collections',
   mTitle: 'Collections',
   // Add to collection, in a post's menu.
