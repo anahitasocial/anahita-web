@@ -77,7 +77,7 @@ export default {
     title: 'Enregistrements',
     private: 'Vous seul pouvez voir vos enregistrements',
     save: 'Enregistrer',
-    remove: 'Retirer des enregistrements',
+    remove: 'Ne plus enregistrer',
     saved: 'Enregistrée. Elle est sous Enregistrements dans le menu.',
     removed: 'Retirée des enregistrements.',
     failed: 'Cette action n\'a pas pu être effectuée.',

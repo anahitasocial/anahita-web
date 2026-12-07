@@ -26,6 +26,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 5. **A channel, a group or an event mentioned tells its admins**, or an
    event's hosts: "Naomi mentioned Rocinante in a post".
 
+### Changed
+
+1. **Unsaving from Saved is the bookmark,** filled since the post is
+   saved, in the card's row with the others; pressed, it unsaves. A post's
+   menu says **Unsave**, not "Remove from saved".
+
 ### Fixed
 
 1. **Zoomed into a picture, its buttons stay in their corner** as it is

@@ -80,7 +80,7 @@ export default {
     title: 'Guardado',
     private: 'Solo tú puedes ver lo guardado',
     save: 'Guardar',
-    remove: 'Quitar de guardados',
+    remove: 'Dejar de guardar',
     saved: 'Guardado. Está en Guardado, en el menú.',
     removed: 'Se quitó de guardados.',
     failed: 'No se pudo hacer.',

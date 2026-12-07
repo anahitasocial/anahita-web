@@ -80,7 +80,7 @@ export default {
     title: 'Salvos',
     private: 'Só você pode ver os itens salvos',
     save: 'Salvar',
-    remove: 'Remover dos salvos',
+    remove: 'Deixar de salvar',
     saved: 'Salvo. Está em Salvos, no menu.',
     removed: 'Removido dos salvos.',
     failed: 'Não foi possível fazer isso.',

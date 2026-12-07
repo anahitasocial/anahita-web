@@ -3,6 +3,7 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import SavedIcon from '@mui/icons-material/Bookmark';
 import Typography from '@mui/material/Typography';
 
 import Masonry from '../../components/BreakpointMasonry';
@@ -26,6 +27,8 @@ const SavedBrowse = () => {
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [hasFailed, setHasFailed] = useState(false);
+  // The post being unsaved, so that its button cannot be pressed twice.
+  const [removing, setRemoving] = useState(null);
 
   const load = (start) => {
     return api.saved.browse({ start, limit: LIMIT }).then((result) => {
@@ -52,6 +55,7 @@ const SavedBrowse = () => {
   }, []);
 
   const handleRemove = (post) => {
+    setRemoving(post.id);
     api.saved.set(post, false).then(() => {
       setPosts((before) => {
         return before.filter((each) => {
@@ -63,6 +67,8 @@ const SavedBrowse = () => {
       });
     }).catch(() => {
       setHasFailed(true);
+    }).finally(() => {
+      setRemoving(null);
     });
   };
 
@@ -104,15 +110,22 @@ const SavedBrowse = () => {
                 stats={
                   <LikesStats node={post} />
                 }
+                // The bookmark, filled since the post is saved: pressed,
+                // it unsaves, as the same icon saves elsewhere. A button
+                // of the row's own kind, not a label of its own (the user,
+                // 2026-12-06).
                 actions={
                   <Button
+                    color="inherit"
                     fullWidth
+                    startIcon={<SavedIcon />}
+                    disabled={removing === post.id}
+                    aria-label={i18n.t('media:saved.remove')}
+                    title={i18n.t('media:saved.remove')}
                     onClick={() => {
                       handleRemove(post);
                     }}
-                  >
-                    {i18n.t('media:saved.remove')}
-                  </Button>
+                  />
                 }
               />
             </Box>

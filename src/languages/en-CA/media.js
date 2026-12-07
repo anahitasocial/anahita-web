@@ -80,7 +80,7 @@ export default {
     title: 'Saved',
     private: 'Only you can see the saved items',
     save: 'Save',
-    remove: 'Remove from saved',
+    remove: 'Unsave',
     saved: 'Saved. It is under Saved in the menu.',
     removed: 'Removed from saved.',
     failed: 'That could not be done.',

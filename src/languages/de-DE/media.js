@@ -80,7 +80,7 @@ export default {
     title: 'Gespeichert',
     private: 'Nur du kannst deine gespeicherten Beiträge sehen',
     save: 'Speichern',
-    remove: 'Aus Gespeichert entfernen',
+    remove: 'Nicht mehr speichern',
     saved: 'Gespeichert. Du findest es im Menü unter Gespeichert.',
     removed: 'Aus Gespeichert entfernt.',
     failed: 'Das hat nicht geklappt.',
