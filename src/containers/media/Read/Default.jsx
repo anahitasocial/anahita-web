@@ -37,13 +37,12 @@ import SubheaderRow from '../../../components/SubheaderRow';
 import Pictures from './Pictures';
 import useMediumRead from './useMediumRead';
 import CollectionLayout from '../../collections/Layout';
-import useFeedView, { COLLECTIONS, COLUMNS, GRID } from '../../feeds/useFeedView';
+import useFeedView, { COLLECTIONS } from '../../feeds/useFeedView';
 import FeedViewToggle from '../../../components/FeedViewToggle';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
 import useItemCount from '../../collections/useItemCount';
-import { canPlay, playAlbum } from '../../collections/playAlbum';
 
 const { getAuthor } = utils.node;
 
@@ -60,7 +59,6 @@ const MediumReadDefault = ({
   locations = null,
   replies = null,
   items = null,
-  adder = null,
   context = null,
   quote = null,
   editing = false,
@@ -107,20 +105,13 @@ const MediumReadDefault = ({
   const camera = photoFiles.cameraOf(medium, inView);
   const takenOn = cameraDetails.takenOf(camera);
 
-  // How a collection's posts are laid out, and an album's slide show.
-  const isAlbum = utils.node.getNamespace(medium) === 'albums';
+  // How a collection's posts are laid out, on a wide screen.
   const showViews = Boolean(items) && collectionView.isWide && !inDialog;
-  const showSlides = Boolean(items) && isAlbum && canPlay(itemCount) && !inDialog;
-  const switcher = (showViews || showSlides) ? (
+  const switcher = showViews ? (
     <FeedViewToggle
-      // One choice is kept for every collection; Grid, an album's alone,
-      // is Masonry on a collection of posts.
-      view={!isAlbum && collectionView.view === GRID ? COLUMNS : collectionView.view}
+      view={collectionView.view}
       onChoose={collectionView.chooseView}
-      views={showViews}
       collection
-      grid={isAlbum}
-      onSlideshow={showSlides ? () => { playAlbum(medium.id); } : null}
     />
   ) : null;
 
@@ -148,8 +139,7 @@ const MediumReadDefault = ({
           </time>
           {takenOn &&
           <span>{i18n.t('photos:camera.takenOn', { date: takenOn })}</span>}
-          {/* A collection's size: the posts in it the viewer may see, or
-              an album's photos. */}
+          {/* A collection's size: the posts in it the viewer may see. */}
           {items && itemCount != null &&
           <span>{i18n.t(`${utils.node.getNamespace(medium)}:count`, { count: itemCount })}</span>}
           {access}
@@ -158,7 +148,6 @@ const MediumReadDefault = ({
         }
       action={
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          {adder}
           {menu}
         </Box>
       }
@@ -236,8 +225,7 @@ const MediumReadDefault = ({
             {quote}
             <SignInPrompt show={Boolean(medium.truncated)} />
             {/* A collection's views, at the foot of its card, at the
-                right, as a profile's are; an album's with its slide show
-                (the user, 2026-12-07). */}
+                right, as a profile's are (the user, 2026-12-07). */}
             {switcher &&
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
               {switcher}
@@ -322,8 +310,6 @@ MediumReadDefault.propTypes = {
   replies: PropTypes.node,
   // A collection's posts, between it and its replies.
   items: PropTypes.element,
-  // What adds to it, beside its menu: an album's Add photos.
-  adder: PropTypes.node,
   form: PropTypes.node,
   stats: PropTypes.node,
   editing: PropTypes.bool,

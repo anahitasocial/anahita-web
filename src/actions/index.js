@@ -26,7 +26,6 @@ const namespaces = {
     'articles',
     // Posts gathered, in order (roadmap row 66): anthology-service's,
     // in its kinds (utils/collectionKinds).
-    'albums',
     'collections',
     'notes',
     'photos',

@@ -54,37 +54,18 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    under Reposts, quotes and collections in what one is told about. On a
    collection's page a picture opens the light box, which steps through
    its pictures and videos in its order.
-10. **Albums** (roadmap row 66): photos gathered and put in order, in an
-    Albums tab. "Add to album" in a photo's menu puts it in one, or in a
-    new one. An album's page shows its photos as an image list, whole and
-    in their own shapes; a picture opens the light box. Arrange and Pin to Albums work as they do for a collection.
-11. **Remove from collection** in a post's ⋮ on a collection's page, and
-    **Remove from album** in an album's light box, for whoever looks after
-    it and the post's author. **Add to collection** and **Add to album**
-    on a group's post offer the group's own, first, to whoever may add
+10. **Remove from collection** in a post's ⋮ on a collection's page, for
+    whoever looks after it and the post's author. **Add to collection** on
+    a group's post offers the group's own, first, to whoever may add
     there, and one's own in a select.
-12. **An article or a collection with no cover** shows the same place to
+11. **An article or a collection with no cover** shows the same place to
     put one as a profile has, a band the size of a cover with its icon,
     in place of a thin line.
-13. **Many photos put into an album at once**: the + in an album's header
-    picks them, or, on a desktop, they are dropped on its page; they go
-    in in the order picked. Each is a quiet photo post on the album's
-    profile, with its audience: in the Photos tab and the album, but in
-    no feed, and nobody is told of it.
-14. **An album shows every picture**: a post of four photos is four tiles,
-    16 pixels apart as cards are, its title and words over the foot of
-    its first. A picture opens the light box at that picture, where Edit
-    changes the post's title and words. The count is of photos.
-15. **An album's slide show**: Slide show, beside its views at the foot of
-    its card, shows its pictures alone over the whole screen, each fading
-    slowly into the next, with the post's title, words and the photo's
-    date over it. It plays round, its buttons fade away while nothing
-    moves, and the arrows, Space and a swipe step it.
-16. **More room for a collection's replies**: beside its posts, its
-    details and replies take half the page, its posts the other half; alone,
-    a collection's posts are in three columns and an album's in four. A
-    Locations map is wider than tall, by the golden ratio, in place of
-    square. The two layouts are called **Side by side** and **Masonry** there.
+12. **More room for a collection's replies**: beside its posts, its
+    details and replies take half the page, its posts the other half;
+    alone, a collection's posts are in three columns. A Locations map is
+    wider than tall, by the golden ratio, in place of square. The two
+    layouts are called **Side by side** and **Masonry** there.
 
 ### Changed
 
@@ -103,24 +84,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    elsewhere: About, Admins, Photos, Locations and Cited by.
 6. **A post's title on its card is lighter,** a step above its text in
    size, not heavy in narrow columns.
-7. **An album reads across each row,** in its order, and on a mobile its
-   pictures are a grid of squares, three across, with room around them. A
-   collection's second layout is called **Masonry**, not Grid, with a
-   masonry's icon, and an album has a third, **Grid**: its pictures as
-   squares of one size.
-8. **Remove from collection or album asks first,** saying that the post is
-   not deleted and, in an album, how many photos go with it.
-9. **Cited by says what kind of post each is,** before who wrote it:
-   "Album · Rastin Mehr @rastin".
-10. **Add photos to an album opens a dialog first,** where they are
-    dragged into the order they go in, taken out or added to, then sent,
-    each with its own bar. It may be closed while they go, and keeps those
-    that failed to try again.
-11. **A photo too heavy to send is made lighter in the browser,** in an
-    album and in the composer alike; one that cannot be, as a HEIC the
-    browser cannot read, is said to be too large and not sent.
-12. **Remove photos, in an album's menu,** takes many out at once: press
-    the ones to go, then Remove.
+7. **Remove from collection asks first,** saying that the post is not
+   deleted.
+8. **Cited by says what kind of post each is,** before who wrote it:
+   "Photo · Rastin Mehr @rastin".
+9. **A photo too heavy to send is made lighter in the browser** in the
+   composer; one that cannot be, as a HEIC the browser cannot read, is
+   said to be too large and not sent.
 
 ### Fixed
 

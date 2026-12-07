@@ -22,7 +22,6 @@ export default {
     video: 'Vidéo',
     audio: 'Audio',
     collection: 'Collection',
-    album: 'Album',
   },
   embed: {
     in: 'dans',

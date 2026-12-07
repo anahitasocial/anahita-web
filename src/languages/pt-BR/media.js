@@ -25,7 +25,6 @@ export default {
     video: 'Vídeo',
     audio: 'Áudio',
     collection: 'Coleção',
-    album: 'Álbum',
   },
   embed: {
     in: 'em',

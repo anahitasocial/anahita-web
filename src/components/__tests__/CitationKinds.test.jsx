@@ -2,7 +2,7 @@ import { kindOf } from '../Citations';
 
 describe('what kind of post a citing post is', () => {
   it('is named in a word, by its kind', () => {
-    expect(kindOf({ id: 1, type: 'node.medium.anthology-service.album.v1' })).toBe('Album');
+    expect(kindOf({ id: 1, type: 'node.medium.photo-service.photo.v1' })).toBe('Photo');
     expect(kindOf({ id: 2, type: 'node.medium.anthology-service.collection.v1' })).toBe('Collection');
     expect(kindOf({ id: 3, type: 'node.medium.text-service.article.v1' })).toBe('Article');
   });

@@ -11,7 +11,6 @@ const KINDS = [
   'video_add',
   'audio_add',
   'collection_add',
-  'album_add',
   'reply_add',
   'quote_add',
   // The reader's post put in somebody's collection (roadmap row 66).

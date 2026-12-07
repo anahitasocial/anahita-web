@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // What only a collection has (anahita-services docs/collections.md), for
-// each of its kinds at its own address (/collections, /albums): the posts
+// each of its kinds at its own address (/collections): the posts
 // in it, in its order, as the viewer may see them. A collection holds at
 // most 100, so one page is all of it.
 const collections = (ns) => {

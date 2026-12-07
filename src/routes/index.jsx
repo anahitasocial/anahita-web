@@ -172,7 +172,6 @@ const AudioRead = MediaRead('videos');
 
 const TopicsRead = MediaRead('topics');
 const CollectionsRead = MediaRead('collections');
-const AlbumsRead = MediaRead('albums');
 
 const AppRoutes = () => {
   const isAuthenticated = useSelector((state) => {
@@ -540,8 +539,6 @@ const AppRoutes = () => {
 
               <Route path="/collections" element={<Navigate to="/" replace />} />
               <Route path="/collections/:id" element={<CollectionsRead />} />
-              <Route path="/albums" element={<Navigate to="/" replace />} />
-              <Route path="/albums/:id" element={<AlbumsRead />} />
 
               <Route path="/hashtags" element={<Hashtags />} />
               <Route path="/hashtags/:alias" element={<HashtagsRead />} />
@@ -603,7 +600,6 @@ const AppRoutes = () => {
               <Route path="/audio/:id" element={<PostDialog><AudioRead /></PostDialog>} />
               <Route path="/topics/:id" element={<PostDialog><TopicsRead /></PostDialog>} />
               <Route path="/collections/:id" element={<PostDialog><CollectionsRead /></PostDialog>} />
-              <Route path="/albums/:id" element={<PostDialog><AlbumsRead /></PostDialog>} />
             </Routes>}
         </OnboardingGate>
       </AgreementsGate>

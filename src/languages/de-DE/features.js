@@ -48,7 +48,6 @@ export default {
     addPermissions: {
       title: 'Berechtigungen',
       collection: 'Wer kann Sammlungen anlegen und ihnen etwas hinzufügen?',
-      album: 'Wer kann Alben anlegen und ihnen etwas hinzufügen?',
       comment: 'Wer kann antworten?',
       like: 'Wer kann mit „Gefällt mir“ markieren?',
     },

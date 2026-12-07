@@ -183,8 +183,8 @@ empty only then. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
 | Home | `feed/Leaders` | `feed/components/Items.jsx` |
 | A custom feed | `feed/Custom` | `feed/components/Items.jsx` |
 | A profile's posts, replies, reposts, tagged | `feed/Actor` | `feed/components/ActorItems.jsx` |
-| A profile's notes, photos, articles, topics, collections, albums | `media/Browse` | `media/Browse/List.jsx` |
-| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry; an album's photos as an image list (`AlbumPictures.jsx`) |
+| A profile's notes, photos, articles, topics, collections | `media/Browse` | `media/Browse/List.jsx` |
+| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry |
 | A hashtag's or a location's posts | `inbounds/Browse` | its cards, in a masonry |
 | People, groups and events | `actors/Browse` | its cards, in a masonry |
 | Search | `search/Browse/SearchList.jsx` | its cards, in a masonry |
@@ -302,7 +302,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, and for an album Grid too, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in half the page beside its posts, a collection's in one column and an album's pictures in two, or its posts alone, a collection's in three columns and an album's in four, a column fewer below 1200 pixels; one column on a mobile, an album's pictures there a grid of squares. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in half the page beside its posts, in one column, or its posts alone in three columns, a column fewer below 1200 pixels; one column on a mobile. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1835,15 +1835,15 @@ handled in `reducers/create.js`).
 
 ### Kinds of collection
 
-A collection comes in kinds, each a type of its own at its own address
-(anahita-services `docs/collections.md`): a **collection**, which holds any
-post, and an **album**, which holds photos alone. What tells them apart in
-the app is one table, `utils/collectionKinds.js`: each kind's name, its
-namespace (`collections`, `albums`) and what it may hold. Add to, Arrange,
-pins, the posts on its page and the light box read the kind from the
-node's namespace and use that kind's address (`api/collections.js` makes
-the same functions for each) and its strings (`collections:`, `albums:`).
-A profile has a tab for each kind the server offers.
+A collection is a type of its own at its own address (anahita-services
+`docs/collections.md`), and the app reads what it is from one table,
+`utils/collectionKinds.js`: each kind's name, its namespace
+(`collections`) and what it may hold. Add to, Arrange, pins, the posts on
+its page and the light box read the kind from the node's namespace and use
+that kind's address (`api/collections.js` makes the same functions for
+each) and its strings (`collections:`), so that a timeline, when it is
+built, is a second row. A profile has a tab for each kind the server
+offers.
 
 ### Adding to a collection
 
@@ -1864,63 +1864,19 @@ six collections. A full collection (100 posts) and too many added in an hour
 The item is there for a signed-in viewer, on a post that is not a reply and
 not a collection itself, when the server offers collections
 (`useAddToCollection.jsx`, a hook as `useReport` is), in a post's own menu and
-in the feed's. "Add to album" beside it is the same dialog for albums, on a
-photo alone, when the server offers albums (`useAddToCollection(viewer,
-post, 'album')`).
+in the feed's.
 
 ### Taking a post out of a collection
 
-On a collection's page, a post's ⋮ has "Remove from collection" ("Remove
-from album" in an album, in the light box's ⋮), for whoever may change the
-collection and for the post's author, as the server allows
+On a collection's page, a post's ⋮ has "Remove from collection", for
+whoever may change the collection and for the post's author, as the server allows
 (`useRemoveFromCollection.js`). The page tells its cards and the light box
 which collection they are in (`InCollection`, `inCollection.js`). It asks
-first, saying that the post is not deleted and stays where it was posted;
-in an album, a post of several photos says how many go with it ("All 4
-photos of this post go with it"). Then it is out
+first, saying that the post is not deleted and stays where it was posted.
+Then it is out
 (`DELETE /collections/:id/items/:post_id`); the page reads the
 posts again, and the count beside the collection's date follows
 (`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
-
-### Putting photos up into an album
-
-An album's header has a + (Add photos), for whoever may change it, on an
-album made here (`containers/collections/AddPhotos.jsx`); on a desktop,
-photos can be dropped on its page too. Many are picked at once, and they
-open a dialog first (`AddPhotosDialog.jsx`; the user, 2026-12-07): each a
-square, dragged anywhere on it into the order they go in, with a finger, a
-mouse or the keyboard, as Arrange is, × to take one out, and a + after
-them for more. Nothing is sent until Upload. Then they go in in that
-order, one after another (`useAlbumUpload.js`), each with its own bar:
-
-1. Each is made ready as the composer makes a photo, lighter still where
-   it is too heavy to send (`utils/preparePhoto`'s `fitPhoto`,
-   `utils/photoCamera`), and uploaded for the album's profile
-   (`POST /photos/:owner_id/uploads`).
-2. It becomes a photo post of its own on that profile, with the album's
-   audience, made quiet (`POST /photos/:owner_id/` with `quiet`): in the profile's
-   Photos tab, in search and in the album, in no feed, and nobody here or
-   on other servers is told of it. The album is what people see.
-3. It is put at the album's end (`PUT /albums/:id/items/:post_id`).
-
-The dialog may be closed while they go: a bar under the header shows how
-many are in; the album is read again every four photos and at the end
-(`ITEMS_CHANGED`). When all went in, the dialog closes itself and the
-alert says how many. One that failed keeps its square, marked, with why
-under it where trying again would not change it: too large to send, a
-kind not taken, or unreadable (`reasonOf`). Try again sends the others
-again; with none of those, the dialog has Close alone. A failure is said
-in the dialog while it is open, in the alert once it is closed. Too many
-at once (429) or a full album stops it there, and the alert says why.
-
-"Remove photos" in an album's menu, after Arrange, for whoever may arrange
-it, opens a dialog of its pictures as squares, pressed to choose those to
-take out, then Remove, once for all (`RemovePhotosDialog.jsx`,
-`useRemovePhotos.jsx`). A post of several photos is chosen whole, all its
-squares with it, as it is the post that leaves; the line over them counts
-the photos chosen and says that they are not deleted and stay where they
-were posted (`DELETE /albums/:id/items/:post_id`, one after another). An empty album says where to add, by the + on a mobile,
-by the + or a drop on a desktop.
 
 ### Arranging a collection
 
@@ -1950,72 +1906,17 @@ them; a note or an article opens its own page, and is passed over
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
 
-### An album's page
-
-An album's photos are a masonry, each picture whole, in its own shape:
-four columns with the posts alone, two beside its details
-(`containers/collections/AlbumPictures.jsx`), 16 pixels apart, as cards
-are. Grid, the third choice of an album's layouts, lays them out alone as
-squares of one size instead, as many across and as far apart (`GRID` in
-`useFeedView`, MUI's GridView icon; Masonry's is Dashboard). Below 900
-pixels they are always squares, three across on a mobile and four on a
-tablet, 8 pixels apart and 16 from the edges. Squares carry no words; the
-light box shows them (`SquareGrid`, `square`; the user, 2026-12-07). A
-collection of posts has no Grid, and shows Masonry when Grid was chosen
-on an album, the choice being one for every collection. It reads across each row, in the album's order: the tiles are dealt
-into the columns in turn, the first to the first, the second to the
-second (`columnsOf`; the user, 2026-12-07), and each tells a screen reader
-its place in the whole (`aria-posinset`). Each picture is a tile of its
-own, a post of four photos four tiles side by side (`tilesOf`). A post's title and the opening of its words, as
-plain words, are over the foot of its first tile, in MUI's
-`ImageListItemBar`, one line each, cut with "…"; its other tiles carry
-none, so nothing is said twice. The count beside the album's date is of
-pictures too: `photo_count` from the server, then what its page read
-(`picturesIn`, `useItemCount.js`).
-
-A picture opens the light box at that picture (`startFile` of
-`media/Stepper`), which steps through the whole album, each photo of a
-post and then the next post. Its ⋮ has Edit, for whoever may change the
-post: saved through the post's own kind (`onEdited`), then the album's
-posts are read again, so a new title shows on its tile. Remove from album
-takes the whole post out, with all its pictures.
-
-### An album's slide show
-
-An album's views, at the foot of its card on the right as a profile's
-are, have a third button, **Slide show** (`components/FeedViewToggle.jsx`,
-`onSlideshow`); on a mobile, with no layouts to choose, it is there
-alone. It is offered for an album of more than one picture, and opens a
-view of its own, not the light box (`containers/collections/Slideshow.jsx`,
-opened by `playAlbum` in `playAlbum.js`, which `Items.jsx` hears):
-
-1. **The pictures alone**, every one of every post, in order, the large
-   size, whole, on black, over the whole screen where the browser allows
-   it and the whole window otherwise (`useFullScreen`).
-2. **Calm:** each stays seven seconds and fades into the next over a
-   second and a half, drifting a little closer while it is shown. Where
-   the viewer asks for less motion, nothing drifts and the fades are
-   short.
-3. **What is said over it**, at its foot: the post's title and words, as
-   plain words, three lines at most, and the photo's date, when it was
-   taken where its author shares that, else when it was posted
-   (`slidesOf`). Each fades in after its picture.
-4. **It plays from the start,** round again after the last. Previous,
-   Pause, Next, Full screen and Close are at the top right, and fade away
-   while nothing moves; the arrows, Space and a swipe step it by hand, and
-   Esc closes it.
-
 ### Pinned collections
 
 "Pin to Collections" in a collection's menu, for whoever runs its profile
 (`authorized.pin`, as for Pin to profile), puts it first in the profile's
-Collections tab (an album's, "Pin to Albums", in its Albums tab), marked Pinned; "Unpin from Collections" takes it out. Up to
-six, in the order pinned: a new one goes last, and a seventh is refused
+Collections tab, marked Pinned; "Unpin from Collections" takes it out. Up
+to six, in the order pinned: a new one goes last, and a seventh is refused
 (`too_many_pins`). It is apart from Pin to profile, the profile's one pinned
 post, which a collection can also be, so the two items say which they are.
 
 The whole list is sent each time (`PUT /collections/:owner_id/pins`
-`{ids}`). A profile's pins of each kind are read once and kept for every card and the
+`{ids}`). A profile's pins are read once and kept for every card and the
 tab (`containers/collections/usePins.js`, `GET
 /collections/:owner_id/pins`), and a change is told to them all
 (`PINS_CHANGED`). The tab draws the pinned ones first and leaves them out of

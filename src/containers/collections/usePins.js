@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import apis from '../../api';
 
 // A profile's pinned collections of one kind (roadmap row 66): first in its
-// Collections or Albums tab, and what Pin and Unpin in a collection's menu
+// Collections tab, and what Pin and Unpin in a collection's menu
 // say. Read once for each kind and profile and kept, so a tab of them asks
 // once, not once for each card; said on the window when they change here.
 export const PINS_CHANGED = 'anahita:collection-pins-changed';

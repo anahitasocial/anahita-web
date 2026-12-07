@@ -35,7 +35,6 @@ const KINDS = {
   // An audio post, read from video-service's address (roadmap row 137).
   audio: 'audio',
   collections: 'collection',
-  albums: 'album',
 };
 
 // Where a kind is read from, where it is not its own first part.

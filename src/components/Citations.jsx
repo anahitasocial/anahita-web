@@ -172,7 +172,7 @@ Citation.propTypes = {
 };
 
 // A post here as a row: what it is called or opens with, and who wrote it.
-// What kind of post one is, in a word ("Album", "Article"), for a list
+// What kind of post one is, in a word ("Photo", "Article"), for a list
 // that holds several kinds: a sound is kept as a video is.
 const KINDS = {
   notes: 'note',
@@ -181,7 +181,6 @@ const KINDS = {
   photos: 'photo',
   videos: 'video',
   collections: 'collection',
-  albums: 'album',
 };
 
 export const kindOf = (post) => {
@@ -191,7 +190,7 @@ export const kindOf = (post) => {
 };
 
 // A post that cites one, in Cited by: what it is called or opens with, and
-// under it what kind of post it is and who wrote it, "Album · Rastin Mehr
+// under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
 // @rastin" (the user, 2026-12-07).
 const PostRow = ({ post }) => {
   const author = getAuthor(post);

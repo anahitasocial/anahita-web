@@ -37,7 +37,6 @@ import useRemoveFromCollection from '../collections/useRemoveFromCollection';
 import DialogConfirm from '../../components/DialogConfirm';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
-import useRemovePhotos from '../collections/useRemovePhotos';
 import useCollectionPin from '../collections/useCollectionPin';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
@@ -67,7 +66,7 @@ const MediaMenu = ({
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
   const [isEditingPhotos, setIsEditingPhotos] = React.useState(false);
   const [isTagging, setIsTagging] = React.useState(false);
-  // Remove from collection or album, asked first (the user, 2026-12-07).
+  // Remove from collection, asked first (the user, 2026-12-07).
   const [isRemoving, setIsRemoving] = React.useState(false);
   const [isSettingReplies, setIsSettingReplies] = React.useState(false);
   const [isSettingWarning, setIsSettingWarning] = React.useState(false);
@@ -100,18 +99,14 @@ const MediaMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, medium.author);
   const report = useReport(viewer, medium);
-  // Put in one of the viewer's collections, or a photo in an album
-  // (roadmap row 66).
+  // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
-  const toAlbum = useAddToCollection(viewer, medium, 'album');
   // Out of the collection whose page it is shown on.
   const takeOut = useRemoveFromCollection(viewer, medium);
   // Tie it to a location; its Locations card shows once it has one.
   const locate = useAddLocation(viewer, medium);
   // A collection's posts dragged into a new order.
   const arrange = useArrange(viewer, medium);
-  // An album's photos, many taken out at once.
-  const removePhotos = useRemovePhotos(viewer, medium);
   // A collection pinned first in its profile's Collections tab.
   const collectionPin = useCollectionPin(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
@@ -179,17 +174,6 @@ const MediaMenu = ({
               {i18n.t('collections:arrange.menu')}
             </MenuItemLabel>
           </MenuItem>}
-        {removePhotos.canRemovePhotos &&
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              removePhotos.open();
-            }}
-          >
-            <MenuItemLabel icon={removePhotos.icon}>
-              {i18n.t('albums:removeMany.menu')}
-            </MenuItemLabel>
-          </MenuItem>}
         {canEditPhotos &&
           <MenuItem
             onClick={() => {
@@ -235,20 +219,17 @@ const MediaMenu = ({
           onDone={handleClose}
           key={`post-save-${medium.id}`}
         />
-        {[collect, toAlbum].map((each) => {
-          return each.canAdd &&
+        {collect.canAdd &&
           <MenuItem
-            key={each.label}
             onClick={() => {
               handleClose();
-              each.open();
+              collect.open();
             }}
           >
-            <MenuItemLabel icon={each.icon}>
-              {each.label}
+            <MenuItemLabel icon={collect.icon}>
+              {collect.label}
             </MenuItemLabel>
-          </MenuItem>;
-        })}
+          </MenuItem>}
         {takeOut.canRemove &&
           <MenuItem
             disabled={takeOut.waiting}
@@ -357,10 +338,8 @@ const MediaMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
-      {toAlbum.dialog}
       {locate.dialog}
       {arrange.dialog}
-      {removePhotos.dialog}
       {mute.dialog}
       <PostActivity
         post={medium}

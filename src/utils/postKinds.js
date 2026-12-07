@@ -95,15 +95,6 @@ const KINDS = {
     titled: true,
     withCover: true,
   },
-  // Photos gathered, in order, shown as an image list. It stays on this
-  // server until it goes out as a post linking back to it.
-  album: {
-    composer: 'collection',
-    namespace: 'albums',
-    federates: false,
-    titled: true,
-    withCover: true,
-  },
 };
 
 // What is said of a kind that is not in the table: nothing it does not have.

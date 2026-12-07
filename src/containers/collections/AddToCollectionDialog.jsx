@@ -55,7 +55,7 @@ export const placesFor = (viewer, owner, kindName) => {
   return elsewhere ? [owner, viewer] : [viewer];
 };
 
-// Add to collection, or to album (roadmap row 66), by `ns`, the kind's
+// Add to collection (roadmap row 66), by `ns`, the kind's
 // address and words: the collections of that kind of the profile chosen
 // at the top, where there is a choice (placesFor), a tick
 // beside each that holds the post, ticked and unticked at once; New

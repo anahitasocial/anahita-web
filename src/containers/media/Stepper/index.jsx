@@ -244,8 +244,8 @@ MediaStepper.propTypes = {
   // The posts were given (`items`), not the namespace's list: no edit
   // here, which goes through the namespace's own actions.
   given: PropTypes.bool,
-  // Which picture of the first post to open at: the one pressed in an
-  // album, where each picture has a tile of its own.
+  // Which picture of the first post to open at: the one pressed, where
+  // each of a post's pictures has a tile of its own.
   startFile: PropTypes.number,
   // Told when a given post was edited here, to read the list again. Edit
   // is offered on given posts only where there is one.

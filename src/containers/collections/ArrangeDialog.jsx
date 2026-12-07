@@ -147,7 +147,7 @@ export const failureOf = (error, ns = 'collections') => {
 // the order they are to be in, by a handle, with a finger, a mouse or the
 // keyboard. Nothing changes until Save. Full screen on a mobile.
 const ArrangeDialog = ({ collection, onClose }) => {
-  // Its kind's address and words: /collections, /albums.
+  // Its kind's address and words: /collections.
   const ns = utils.node.getNamespace(collection);
   const dispatch = useDispatch();
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });

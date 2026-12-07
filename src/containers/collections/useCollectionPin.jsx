@@ -11,7 +11,7 @@ import collectionKinds from '../../utils/collectionKinds';
 import usePins, { setPins } from './usePins';
 
 // Whether the viewer may pin a collection, of any kind, in its profile's
-// tab of that kind (Collections, Albums):
+// tab of that kind (Collections):
 // whoever runs the profile, as the server says with the profile's one
 // pinned post (authorized.pin).
 export const canPinCollection = (collection) => {

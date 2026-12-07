@@ -4,13 +4,12 @@
 // every kind shares (Add to, Arrange, pins, the posts in it) read this
 // table rather than naming a kind.
 //
-//   name        the word the server offers it by ("album")
+//   name        the word the server offers it by ("collection")
 //   namespace   its address and its place in `actions` and `api`
 //   holds       the namespaces of the posts it may hold; none, any post
 //               but a reply or a collection of any kind
 const KINDS = [
   { name: 'collection', namespace: 'collections', holds: null },
-  { name: 'album', namespace: 'albums', holds: ['photos'] },
 ];
 
 const NAMESPACES = KINDS.map((kind) => { return kind.namespace; });
@@ -29,7 +28,7 @@ const isKind = (namespace) => {
 };
 
 // A node's kind of collection, read from its type
-// (node.medium.anthology-service.album.v1), or null.
+// (node.medium.anthology-service.collection.v1), or null.
 const of = (node) => {
   const parts = typeOf(node).split('.');
   if (parts[2] !== 'anthology-service') {

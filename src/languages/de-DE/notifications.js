@@ -5,7 +5,6 @@ export default {
   noteAdd: '<0>{{subject}}</0> hat eine <1>Notiz</1> veröffentlicht',
   photoAdd: '<0>{{subject}}</0> hat ein <1>Foto</1> veröffentlicht',
   collectionAdd: '<0>{{subject}}</0> hat eine <1>Sammlung</1> veröffentlicht',
-  albumAdd: '<0>{{subject}}</0> hat ein <1>Album</1> veröffentlicht',
   topicAdd: '<0>{{subject}}</0> hat ein <1>Thema</1> begonnen',
   actorFollow: '<0>{{subject}}</0> folgt <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> möchte <2>{{target}}</2> folgen',

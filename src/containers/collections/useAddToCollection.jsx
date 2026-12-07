@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import AddPhotoIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import CollectIcon from '@mui/icons-material/LibraryAddOutlined';
 
 import i18n from '../../languages';
@@ -14,7 +13,6 @@ import AddToCollectionDialog from './AddToCollectionDialog';
 // The icon of each kind's "Add to" in a post's menu.
 const ICONS = {
   collections: CollectIcon,
-  albums: AddPhotoIcon,
 };
 
 // Whether a post may be put in a collection of a kind by this viewer:
@@ -30,11 +28,10 @@ export const canCollect = (viewer, post, metadata, name = 'collection') => {
     offers.post(metadata, name);
 };
 
-// "Add to collection" or "Add to album", for a post's menu, as useReport
-// is: the dialog sits beside the menu, not in it, as choosing the item
-// closes the menu.
+// "Add to collection", for a post's menu, as useReport is: the dialog sits
+// beside the menu, not in it, as choosing the item closes the menu.
 //
-//   const collect = useAddToCollection(viewer, post, 'album');
+//   const collect = useAddToCollection(viewer, post);
 //   {collect.canAdd && <MenuItem onClick={() => { close(); collect.open(); }}>…}
 //   {collect.dialog}
 const useAddToCollection = (viewer, post, name = 'collection') => {

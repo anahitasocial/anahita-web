@@ -1,7 +1,6 @@
 import React from 'react';
 
 import ArticleIcon from '@mui/icons-material/ArticleOutlined';
-import AlbumIcon from '@mui/icons-material/PhotoAlbumOutlined';
 import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
 import CollectionIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import EventIcon from '@mui/icons-material/EventOutlined';
@@ -21,7 +20,6 @@ import VideoIcon from '@mui/icons-material/VideoLibraryOutlined';
 // A reply, a repost and a like have the icons their buttons have under a
 // post.
 const ICONS = {
-  albums: AlbumIcon,
   articles: ArticleIcon,
   audio: AudioIcon,
   collections: CollectionIcon,

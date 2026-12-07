@@ -68,10 +68,8 @@ const FeedItemMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, node.author);
   const report = useReport(viewer, node);
-  // Put in one of the viewer's collections, or a photo in an album
-  // (roadmap row 66).
+  // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, node);
-  const toAlbum = useAddToCollection(viewer, node, 'album');
 
   return (
     <>
@@ -131,20 +129,17 @@ const FeedItemMenu = ({
           onDone={handleClose}
           key={`post-save-${node.id}`}
         />
-        {[collect, toAlbum].map((each) => {
-          return each.canAdd &&
+        {collect.canAdd &&
           <MenuItem
-            key={each.label}
             onClick={() => {
               handleClose();
-              each.open();
+              collect.open();
             }}
           >
-            <MenuItemLabel icon={each.icon}>
-              {each.label}
+            <MenuItemLabel icon={collect.icon}>
+              {collect.label}
             </MenuItemLabel>
-          </MenuItem>;
-        })}
+          </MenuItem>}
         {canPin &&
           <ControlPin
             medium={node}
@@ -190,7 +185,6 @@ const FeedItemMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
-      {toAlbum.dialog}
       {mute.dialog}
       <PostActivity
         post={node}
