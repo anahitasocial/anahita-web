@@ -49,6 +49,10 @@ export default {
     menu: 'Quitar de la colección',
     removed: 'Se quitó de la colección',
     failed: 'No funcionó. Inténtalo de nuevo.',
+    // Asked first: the post is not deleted.
+    title: '¿Quitar de la colección?',
+    message: 'La publicación no se elimina. Se queda donde se publicó.',
+    confirm: 'Quitar',
   },
   items: {
     empty: 'Todavía no tiene publicaciones',

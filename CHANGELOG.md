@@ -103,6 +103,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    elsewhere: About, Admins, Photos, Locations and Cited by.
 6. **A post's title on its card is lighter,** a step above its text in
    size, not heavy in narrow columns.
+7. **An album reads across each row,** in its order, and Grid's icon is a
+   masonry's.
+8. **Remove from collection or album asks first,** saying that the post is
+   not deleted and, in an album, how many photos go with it.
+9. **Cited by says what kind of post each is,** before who wrote it:
+   "Album · Rastin Mehr @rastin".
 
 ### Fixed
 

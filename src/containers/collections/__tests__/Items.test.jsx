@@ -1,7 +1,9 @@
 import { vi } from 'vitest';
 
 import { viewable } from '../Items';
-import { pictureOf, picturesIn, tilesOf } from '../AlbumPictures';
+import {
+  columnsOf, pictureOf, picturesIn, tilesOf,
+} from '../AlbumPictures';
 
 vi.mock('../../../api', () => {
   return { default: { collections: { browseItems: vi.fn() } } };
@@ -65,5 +67,16 @@ describe('an album’s tiles', () => {
     expect(first).toMatchObject({ title: 'Rocinante', subtitle: 'Docked at Tycho station', alt: 'bow' });
     expect(second).toMatchObject({ title: '', subtitle: '', alt: 'stern' });
     expect(tilesOf([ganymede])[0]).toMatchObject({ title: '', subtitle: '' });
+  });
+});
+
+describe('an album’s columns', () => {
+  it('read across each row, in order', () => {
+    const tiles = ['a', 'b', 'c', 'd', 'e'].map((key) => { return { key }; });
+    const keys = (column) => { return column.map((tile) => { return tile.key; }); };
+    expect(columnsOf(tiles, 2).map(keys))
+      .toEqual([['a', 'c', 'e'], ['b', 'd']]);
+    expect(columnsOf(tiles, 4)[3].map((tile) => { return tile.at; })).toEqual([3]);
+    expect(columnsOf([], 3)).toEqual([[], [], []]);
   });
 });

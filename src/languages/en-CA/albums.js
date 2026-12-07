@@ -51,6 +51,11 @@ export default {
     menu: 'Remove from album',
     removed: 'Removed from the album',
     failed: 'That didn’t work. Try again.',
+    // Asked first: how many photos go, and that they are not deleted.
+    title: 'Remove from the album?',
+    message_one: 'The photo isn’t deleted. It stays where it was posted.',
+    message_other: 'All {{count}} photos of this post go with it. They aren’t deleted, and stay where they were posted.',
+    confirm: 'Remove',
   },
   items: {
     // A photo with no description and no title, as it is called in the list.

@@ -5,6 +5,7 @@ import actions from '../../actions';
 import apis from '../../api';
 import i18n from '../../languages';
 import permissions from '../../permissions/medium';
+import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
@@ -20,8 +21,9 @@ export const canRemove = (viewer, collection, post) => {
 };
 
 // "Remove from collection" or "Remove from album", for a post's menu on its
-// collection's page (InCollection): out at once, and the page reads its
-// posts again.
+// collection's page (InCollection): asked first, saying that the post is
+// not deleted and, in an album, how many photos go with it (the user,
+// 2026-12-07); then out, and the page reads its posts again.
 const useRemoveFromCollection = (viewer, post) => {
   const collection = useContext(InCollection);
   const dispatch = useDispatch();
@@ -45,6 +47,9 @@ const useRemoveFromCollection = (viewer, post) => {
     waiting,
     remove,
     label: i18n.t(`${ns}:remove.menu`),
+    confirmTitle: i18n.t(`${ns}:remove.title`),
+    confirmMessage: i18n.t(`${ns}:remove.message`, { count: Math.max(photoFiles.countOf(post), 1) }),
+    confirmLabel: i18n.t(`${ns}:remove.confirm`),
   };
 };
 

@@ -49,6 +49,10 @@ export default {
     menu: 'Remove from collection',
     removed: 'Removed from the collection',
     failed: 'That didn’t work. Try again.',
+    // Asked first: the post is not deleted.
+    title: 'Remove from the collection?',
+    message: 'The post isn’t deleted. It stays where it was posted.',
+    confirm: 'Remove',
   },
   items: {
     empty: 'No posts in it yet',

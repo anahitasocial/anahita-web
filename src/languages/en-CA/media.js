@@ -16,6 +16,17 @@ export default {
   citations: {
     citedBy: 'Cited by',
   },
+  // What kind of post one is, where a list holds several kinds (Cited by).
+  kinds: {
+    note: 'Note',
+    article: 'Article',
+    topic: 'Topic',
+    photo: 'Photo',
+    video: 'Video',
+    audio: 'Audio',
+    collection: 'Collection',
+    album: 'Album',
+  },
   embed: {
     in: 'in',
     citations: 'Citations',

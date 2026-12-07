@@ -172,6 +172,27 @@ Citation.propTypes = {
 };
 
 // A post here as a row: what it is called or opens with, and who wrote it.
+// What kind of post one is, in a word ("Album", "Article"), for a list
+// that holds several kinds: a sound is kept as a video is.
+const KINDS = {
+  notes: 'note',
+  articles: 'article',
+  topics: 'topic',
+  photos: 'photo',
+  videos: 'video',
+  collections: 'collection',
+  albums: 'album',
+};
+
+export const kindOf = (post) => {
+  if (!post) return '';
+  const kind = post.audio ? 'audio' : KINDS[utils.node.getNamespace(post)];
+  return kind ? i18n.t(`media:kinds.${kind}`) : '';
+};
+
+// A post that cites one, in Cited by: what it is called or opens with, and
+// under it what kind of post it is and who wrote it, "Album · Rastin Mehr
+// @rastin" (the user, 2026-12-07).
 const PostRow = ({ post }) => {
   const author = getAuthor(post);
   return (
@@ -180,7 +201,7 @@ const PostRow = ({ post }) => {
       to={getURL(post)}
       avatar={author && <ActorAvatar actor={author} />}
       primary={post.title || excerptOf(post.content, 160)}
-      secondary={author && whoIs(author)}
+      secondary={[kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
     />
   );
 };

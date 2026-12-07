@@ -49,6 +49,10 @@ export default {
     menu: 'Remover da coleção',
     removed: 'Removida da coleção',
     failed: 'Não deu certo. Tente de novo.',
+    // Asked first: the post is not deleted.
+    title: 'Remover da coleção?',
+    message: 'A publicação não é excluída. Ela continua onde foi publicada.',
+    confirm: 'Remover',
   },
   items: {
     empty: 'Ainda não há publicações nela',

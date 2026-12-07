@@ -1483,7 +1483,9 @@ the post and its replies under it in two thirds of the page and, in the last
 third, its Locations and Cited by, each a card, one under the other; each
 only when it has something in it, here and as a tab in the light box
 (`useIsCited` in `media/Read/CitedByTab.jsx`, `locations/useLocations.js`;
-the user, 2026-12-06). A location is added from **Add location** in the
+the user, 2026-12-06). Each post in Cited by says what kind it is before
+who wrote it, "Collection · Worf Mogh @worf" (`kindOf` in
+`components/Citations.jsx`, `media:kinds`). A location is added from **Add location** in the
 post's menu, or a profile's, for whoever may tie it to one
 (`locations/useAddLocation.jsx`); it tells every list of the node's locations
 on the page to read them again (`LOCATIONS_CHANGED`). The card's − takes one
@@ -1866,8 +1868,11 @@ On a collection's page, a post's ⋮ has "Remove from collection" ("Remove
 from album" in an album, in the light box's ⋮), for whoever may change the
 collection and for the post's author, as the server allows
 (`useRemoveFromCollection.js`). The page tells its cards and the light box
-which collection they are in (`InCollection`, `inCollection.js`). It is
-out at once (`DELETE /collections/:id/items/:post_id`); the page reads the
+which collection they are in (`InCollection`, `inCollection.js`). It asks
+first, saying that the post is not deleted and stays where it was posted;
+in an album, a post of several photos says how many go with it ("All 4
+photos of this post go with it"). Then it is out
+(`DELETE /collections/:id/items/:post_id`); the page reads the
 posts again, and the count beside the collection's date follows
 (`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
 
@@ -1923,12 +1928,14 @@ store; given, it has no Edit, which goes through a namespace's own actions.
 
 ### An album's page
 
-An album's photos are a masonry image list (MUI's `ImageList`,
-`variant="masonry"`), each picture whole, in its own shape: four columns
-with the posts alone, two beside its details and on a mobile
+An album's photos are a masonry, each picture whole, in its own shape:
+four columns with the posts alone, two beside its details and on a mobile
 (`containers/collections/AlbumPictures.jsx`), 16 pixels apart, as cards
-are. Each picture is a tile of its own, a post of four photos four tiles
-side by side (`tilesOf`). A post's title and the opening of its words, as
+are. It reads across each row, in the album's order: the tiles are dealt
+into the columns in turn, the first to the first, the second to the
+second (`columnsOf`; the user, 2026-12-07), and each tells a screen reader
+its place in the whole (`aria-posinset`). Each picture is a tile of its
+own, a post of four photos four tiles side by side (`tilesOf`). A post's title and the opening of its words, as
 plain words, are over the foot of its first tile, in MUI's
 `ImageListItemBar`, one line each, cut with "…"; its other tiles carry
 none, so nothing is said twice. The count beside the album's date is of

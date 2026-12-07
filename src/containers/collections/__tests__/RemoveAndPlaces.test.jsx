@@ -2,6 +2,7 @@ import { vi } from 'vitest';
 
 import { placesFor } from '../AddToCollectionDialog';
 import { canRemove } from '../useRemoveFromCollection';
+import i18n from '../../../languages';
 
 vi.mock('../../../api', () => {
   return {
@@ -53,5 +54,13 @@ describe('who may take a post out of a collection', () => {
     expect(canRemove(worf, { ...album, authorized: { edit: false } }, photo)).toBe(false);
     expect(canRemove(worf, null, photo)).toBe(false);
     expect(canRemove({}, album, photo)).toBe(false);
+  });
+});
+
+describe('what Remove asks first', () => {
+  it('says in an album how many photos go with a post, and that none is deleted', () => {
+    expect(i18n.t('albums:remove.message', { count: 1 })).toMatch(/isn’t deleted/);
+    expect(i18n.t('albums:remove.message', { count: 4 })).toMatch(/All 4 photos/);
+    expect(i18n.t('collections:remove.message')).toMatch(/isn’t deleted/);
   });
 });

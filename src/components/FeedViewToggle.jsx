@@ -8,7 +8,8 @@ import ColumnsIcon from '@mui/icons-material/ViewColumnOutlined';
 import StreamIcon from '@mui/icons-material/ViewStreamOutlined';
 import SlideshowIcon from '@mui/icons-material/SlideshowOutlined';
 import BesideIcon from '@mui/icons-material/VerticalSplitOutlined';
-import GridIcon from '@mui/icons-material/GridViewOutlined';
+// Grid is a masonry: MUI's Dashboard, tiles of unequal sizes.
+import GridIcon from '@mui/icons-material/DashboardOutlined';
 
 import i18n from '../languages';
 import { COLUMNS, STREAM } from '../containers/feeds/useFeedView';

@@ -51,6 +51,11 @@ export default {
     menu: 'Retirer de l’album',
     removed: 'Retirée de l’album',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
+    // Asked first: how many photos go, and that they are not deleted.
+    title: 'Retirer de l’album ?',
+    message_one: 'La photo n’est pas supprimée. Elle reste là où elle a été publiée.',
+    message_other: 'Les {{count}} photos de cette publication partent avec elle. Elles ne sont pas supprimées et restent là où elles ont été publiées.',
+    confirm: 'Retirer',
   },
   items: {
     // A photo with no description and no title, as it is called in the list.

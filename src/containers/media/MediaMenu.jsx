@@ -34,6 +34,7 @@ import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
 import useRemoveFromCollection from '../collections/useRemoveFromCollection';
+import DialogConfirm from '../../components/DialogConfirm';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
 import useCollectionPin from '../collections/useCollectionPin';
@@ -65,6 +66,8 @@ const MediaMenu = ({
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
   const [isEditingPhotos, setIsEditingPhotos] = React.useState(false);
   const [isTagging, setIsTagging] = React.useState(false);
+  // Remove from collection or album, asked first (the user, 2026-12-07).
+  const [isRemoving, setIsRemoving] = React.useState(false);
   const [isSettingReplies, setIsSettingReplies] = React.useState(false);
   const [isSettingWarning, setIsSettingWarning] = React.useState(false);
   const [isShowingActivity, setIsShowingActivity] = React.useState(false);
@@ -237,7 +240,7 @@ const MediaMenu = ({
             disabled={takeOut.waiting}
             onClick={() => {
               handleClose();
-              takeOut.remove();
+              setIsRemoving(true);
             }}
           >
             <MenuItemLabel icon={<RemoveIcon fontSize="small" />}>
@@ -375,6 +378,18 @@ const MediaMenu = ({
           onClose={() => {
             setIsEditingPhotos(false);
           }}
+        />}
+      {takeOut.canRemove &&
+        <DialogConfirm
+          open={isRemoving}
+          onClose={() => { setIsRemoving(false); }}
+          onConfirm={() => {
+            setIsRemoving(false);
+            takeOut.remove();
+          }}
+          title={takeOut.confirmTitle}
+          message={takeOut.confirmMessage}
+          confirm={takeOut.confirmLabel}
         />}
       {canTagPeople &&
         <TagPeopleDialog

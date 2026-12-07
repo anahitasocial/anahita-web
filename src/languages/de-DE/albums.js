@@ -51,6 +51,11 @@ export default {
     menu: 'Aus Album entfernen',
     removed: 'Aus dem Album entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+    // Asked first: how many photos go, and that they are not deleted.
+    title: 'Aus dem Album entfernen?',
+    message_one: 'Das Foto wird nicht gelöscht. Es bleibt, wo es veröffentlicht wurde.',
+    message_other: 'Alle {{count}} Fotos dieses Beitrags gehen mit. Sie werden nicht gelöscht und bleiben, wo sie veröffentlicht wurden.',
+    confirm: 'Entfernen',
   },
   items: {
     // A photo with no description and no title, as it is called in the list.

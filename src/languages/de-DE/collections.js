@@ -49,6 +49,10 @@ export default {
     menu: 'Aus Sammlung entfernen',
     removed: 'Aus der Sammlung entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+    // Asked first: the post is not deleted.
+    title: 'Aus der Sammlung entfernen?',
+    message: 'Der Beitrag wird nicht gelöscht. Er bleibt, wo er veröffentlicht wurde.',
+    confirm: 'Entfernen',
   },
   items: {
     empty: 'Noch keine Beiträge darin',

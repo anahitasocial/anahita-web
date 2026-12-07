@@ -51,6 +51,11 @@ export default {
     menu: 'Quitar del álbum',
     removed: 'Se quitó del álbum',
     failed: 'No funcionó. Inténtalo de nuevo.',
+    // Asked first: how many photos go, and that they are not deleted.
+    title: '¿Quitar del álbum?',
+    message_one: 'La foto no se elimina. Se queda donde se publicó.',
+    message_other: 'Las {{count}} fotos de esta publicación se van con ella. No se eliminan y se quedan donde se publicaron.',
+    confirm: 'Quitar',
   },
   items: {
     // A photo with no description and no title, as it is called in the list.

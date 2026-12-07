@@ -49,6 +49,10 @@ export default {
     menu: 'Retirer de la collection',
     removed: 'Retirée de la collection',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
+    // Asked first: the post is not deleted.
+    title: 'Retirer de la collection ?',
+    message: 'La publication n’est pas supprimée. Elle reste là où elle a été publiée.',
+    confirm: 'Retirer',
   },
   items: {
     empty: 'Aucune publication pour l’instant',
