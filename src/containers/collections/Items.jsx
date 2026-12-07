@@ -16,7 +16,7 @@ import Progress from '../../components/Progress';
 // card, in the masonry the other lists use. Each is shown only to somebody
 // who could see it anyway: the server leaves the rest out. A collection
 // holds at most 100, read in one page.
-const CollectionItems = ({ collection, columns = 1 }) => {
+const CollectionItems = ({ collection, columns = 3 }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [items, setItems] = useState(null);
 

@@ -11,10 +11,19 @@ export const STREAM = 'stream';
 export const COLUMNS = 'columns';
 export const FEEDS = 'feeds';
 export const PROFILES = 'profiles';
+// A collection's page: its details beside its posts, or its posts alone in
+// three columns (the user, 2026-12-07).
+export const COLLECTIONS = 'collections';
 // Where each is kept: the feeds' under the name both had before.
 const VIEW_KEYS = {
   [FEEDS]: 'home.feedView',
   [PROFILES]: 'profile.feedView',
+  [COLLECTIONS]: 'collection.feedView',
+};
+// What each starts as. A collection starts with its details beside its
+// posts, whatever the site chose for feeds.
+const FIRST_VIEWS = {
+  [COLLECTIONS]: () => { return STREAM; },
 };
 
 // The site's default, read when a view is first needed, so that a test can
@@ -23,12 +32,12 @@ export const siteView = () => {
   return process.env.REACT_APP_FEED_VIEW === COLUMNS ? COLUMNS : STREAM;
 };
 
-const rememberedView = (key) => {
+const rememberedView = (key, first = siteView) => {
   try {
     const kept = window.localStorage.getItem(key);
-    return kept === COLUMNS || kept === STREAM ? kept : siteView();
+    return kept === COLUMNS || kept === STREAM ? kept : first();
   } catch (e) {
-    return siteView();
+    return first();
   }
 };
 
@@ -40,11 +49,11 @@ const rememberView = (key, view) => {
   }
 };
 
-// `place` is FEEDS or PROFILES.
+// `place` is FEEDS, PROFILES or COLLECTIONS.
 const useFeedView = (place = FEEDS) => {
   const key = VIEW_KEYS[place] || VIEW_KEYS[FEEDS];
   const [view, setView] = useState(() => {
-    return rememberedView(key);
+    return rememberedView(key, FIRST_VIEWS[place]);
   });
   const isWide = useMediaQuery((theme) => {
     return theme.breakpoints.up('md');

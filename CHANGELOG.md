@@ -42,9 +42,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 9. **Collections** (roadmap row 66): posts gathered and put in order, a
    post of their own with a title, a description and a cover. A profile
    has a Collections tab, and a collection's page shows its posts, in its
-   order, as their cards; a post in one lists it under Cited by. "Add to
-   collection" in a post's menu puts it in one, or in a new one made
-   there. Arranging them comes next.
+   order, as their cards, beside its locations, what cites it and its
+   replies, or alone in three columns; a post in one lists it under Cited
+   by. "Add to collection" in a post's menu puts it in one, or in a new
+   one made there. Arranging them comes next.
 
 ### Changed
 

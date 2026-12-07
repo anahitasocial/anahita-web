@@ -76,7 +76,9 @@ const MediaReadView = ({
       <Cover
         node={medium}
         canEdit={canEdit}
-        ratio={ARTICLE_COVER_RATIO}
+        // A collection's is a band across its page, as a profile's is: no
+        // ratio of its own.
+        ratio={namespace === 'collections' ? null : ARTICLE_COVER_RATIO}
         viewable
       />
     ) : null,

@@ -36,6 +36,9 @@ import WrittenBy from '../../../components/WrittenBy';
 import SubheaderRow from '../../../components/SubheaderRow';
 import Pictures from './Pictures';
 import useMediumRead from './useMediumRead';
+import CollectionLayout from '../../collections/Layout';
+import useFeedView, { COLLECTIONS } from '../../feeds/useFeedView';
+import FeedViewToggle from '../../../components/FeedViewToggle';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
@@ -74,6 +77,9 @@ const MediumReadDefault = ({
   // Each keeps its place beside the other, however long the other is.
   const [postRef, postTop] = useStickyColumn(isWide, 64);
   const [talkRef, talkTop] = useStickyColumn(isWide, 64);
+
+  // A collection's details beside its posts, or its posts alone.
+  const collectionView = useFeedView(COLLECTIONS);
 
   const read = useMediumRead(medium, cover);
   const {
@@ -125,7 +131,15 @@ const MediumReadDefault = ({
           <WrittenBy node={medium} />
         </SubheaderRow>
         }
-      action={menu}
+      action={items && collectionView.isWide && !inDialog ? (
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <FeedViewToggle
+            view={collectionView.view}
+            onChoose={collectionView.chooseView}
+          />
+          {menu}
+        </Box>
+      ) : menu}
     />
   );
 
@@ -202,9 +216,6 @@ const MediumReadDefault = ({
     </Card>
   );
 
-  // What a collection holds, under it: two columns where it is wide.
-  const held = items && React.cloneElement(items, { columns: isWide ? 2 : 1 });
-
   // What is said about the post, and what it is tied to: its places, and the
   // posts that cite or quote it. Each a card, one under another.
   const about = (
@@ -214,12 +225,26 @@ const MediumReadDefault = ({
     </>
   );
 
+  // A collection is laid out as a profile is: itself across the page, then
+  // its posts, replies and the rest in tabs.
+  if (items) {
+    return (
+      <CollectionLayout
+        medium={medium}
+        post={post}
+        items={items}
+        view={collectionView}
+        replies={replies}
+        locations={locations}
+      />
+    );
+  }
+
   if (!isWide) {
     return (
       <PageColumn width={800}>
         <Stack spacing={2}>
           {post}
-          {held}
           {replies}
           {!inDialog && about}
         </Stack>
@@ -240,7 +265,6 @@ const MediumReadDefault = ({
     >
       <Stack ref={postRef} spacing={2} sx={{ position: 'sticky', top: postTop, minWidth: 0 }}>
         {post}
-        {held}
         {replies}
       </Stack>
       <Stack ref={talkRef} spacing={2} sx={{ position: 'sticky', top: talkTop, minWidth: 0 }}>
