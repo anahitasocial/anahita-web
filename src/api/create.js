@@ -29,9 +29,16 @@ const read = (namespace) => {
   };
 };
 
+// A post's words, as a form. A photo post's pictures, when what they show
+// or their focal points changed, go with them as `files`, which only JSON
+// carries (photo-service's PATCH /photos/{id}).
 const edit = (namespace) => {
   return (node) => {
-    return axios.patch(`/${namespace}/${node.id}`, constructFormData(node));
+    const { pictures, ...rest } = node;
+    if (Array.isArray(pictures)) {
+      return axios.patch(`/${namespace}/${node.id}`, { ...rest, files: pictures });
+    }
+    return axios.patch(`/${namespace}/${node.id}`, constructFormData(rest));
   };
 };
 

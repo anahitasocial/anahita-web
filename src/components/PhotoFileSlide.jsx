@@ -128,8 +128,8 @@ const PhotoFileSlide = ({
   disabled = false,
   canRetry,
   onRetry,
-  onRemove,
-  onMove,
+  onRemove = null,
+  onMove = null,
   onAltText,
   onFocalPoint,
 }) => {
@@ -191,17 +191,18 @@ const PhotoFileSlide = ({
                 {i18n.t('photos:editor.retry')}
               </Button>}
           </div>}
-        <Tooltip title={i18n.t('photos:editor.remove')}>
-          <IconButton
-            className={cx(classes.over, classes.remove)}
-            aria-label={`${i18n.t('photos:editor.remove')} (${position})`}
-            onClick={onRemove}
-            disabled={disabled}
-            size="small"
-          >
-            <RemoveIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+        {onRemove &&
+          <Tooltip title={i18n.t('photos:editor.remove')}>
+            <IconButton
+              className={cx(classes.over, classes.remove)}
+              aria-label={`${i18n.t('photos:editor.remove')} (${position})`}
+              onClick={onRemove}
+              disabled={disabled}
+              size="small"
+            >
+              <RemoveIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>}
         {/* Where its subject is, so that a feed's frame keeps it in view.
         Once it is in, since the server needs it to have arrived first. */}
         {isReady &&
@@ -234,7 +235,7 @@ const PhotoFileSlide = ({
             setFocusing(false);
           }}
         />}
-      {count > 1 &&
+      {count > 1 && onMove &&
         <div className={classes.order}>
           <Button
             size="small"
@@ -329,9 +330,10 @@ PhotoFileSlide.propTypes = {
   // Whether a failed upload can be sent again, and the way to.
   canRetry: PropTypes.bool.isRequired,
   onRetry: PropTypes.func.isRequired,
-  onRemove: PropTypes.func.isRequired,
+  // Taken out; none on a published post, whose pictures are final.
+  onRemove: PropTypes.func,
   // Given -1 to move it earlier, 1 later.
-  onMove: PropTypes.func.isRequired,
+  onMove: PropTypes.func,
   // Given its description as it is typed.
   onAltText: PropTypes.func.isRequired,
   // Given where its subject is, [x, y] (utils/focal).

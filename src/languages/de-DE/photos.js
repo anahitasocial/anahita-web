@@ -8,8 +8,6 @@ export default {
     bodyPlaceholder: 'Schreib eine Beschreibung ...',
   },
   editor: {
-    title: 'Fotos in diesem Beitrag',
-    edit: 'Fotos bearbeiten',
     add: 'Fotos hinzufügen',
     // Where a post may hold a video instead.
     addOrVideo: 'Fotos oder Video',
@@ -39,12 +37,6 @@ export default {
     tooLarge: 'Dieses Foto ist zu groß. Das Limit liegt bei 10 MB.',
     unreadable: 'Diese Datei konnte nicht als Foto gelesen werden.',
     stillUploading: 'Die Fotos werden noch hochgeladen. Versuch es gleich noch einmal.',
-    needOne: 'Ein Fotobeitrag braucht mindestens ein Foto.',
-    tooMany: 'Das sind mehr Fotos, als ein Beitrag fassen kann.',
-    gone: 'Eins der Fotos ist nicht mehr da. Schließ dies und versuch es noch einmal.',
-    altTooLong: 'Eine der Beschreibungen ist zu lang.',
-    saved: 'Die Fotos wurden aktualisiert.',
-    notSaved: 'Die Fotos konnten nicht aktualisiert werden.',
   },
   // On a photo that has a description, for somebody who can see it.
   alt: {

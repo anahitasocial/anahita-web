@@ -163,6 +163,9 @@ const MediumReadDefault = ({
             it was said in its context, below. */}
       {!context && medium.owner && medium.owner.id !== author.id &&
       <CardHeaderOwner owner={medium.owner} author={medium.author} roomy />}
+      {/* A photo post being edited shows its pictures in its form, each
+          with what it shows: not twice. */}
+      {!(editing && utils.node.getNamespace(medium) === 'photos' && photoFiles.countOf(medium) > 0) &&
       <Top state={warned}>
         <Pictures
           classes={classes}
@@ -173,7 +176,7 @@ const MediumReadDefault = ({
           camera={camera}
           onIndexChange={setInView}
         />
-      </Top>
+      </Top>}
       {header}
       {editing && form}
       {!editing &&

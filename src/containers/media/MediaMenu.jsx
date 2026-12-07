@@ -7,7 +7,6 @@ import MenuItem from '@mui/material/MenuItem';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditIcon from '@mui/icons-material/EditOutlined';
 import RemoveIcon from '@mui/icons-material/PlaylistRemoveOutlined';
-import PhotosIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import TagPeopleIcon from '@mui/icons-material/PersonAddOutlined';
 import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
@@ -38,7 +37,6 @@ import DialogConfirm from '../../components/DialogConfirm';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
 import useCollectionPin from '../collections/useCollectionPin';
-import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
 
 import PersonType from '../../proptypes/Person';
@@ -64,7 +62,6 @@ const MediaMenu = ({
   inline = false,
 }) => {
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
-  const [isEditingPhotos, setIsEditingPhotos] = React.useState(false);
   const [isTagging, setIsTagging] = React.useState(false);
   // Remove from collection, asked first (the user, 2026-12-07).
   const [isRemoving, setIsRemoving] = React.useState(false);
@@ -109,9 +106,6 @@ const MediaMenu = ({
   const arrange = useArrange(viewer, medium);
   // A collection pinned first in its profile's Collections tab.
   const collectionPin = useCollectionPin(viewer, medium);
-  // A photo post's images are changed in a dialog of their own: their
-  // order, their descriptions, and which there are.
-  const canEditPhotos = canEdit && getNamespace(medium) === 'photos';
   // Who is in a photo or a video is its author's to say (roadmap row 103).
   const canTagPeople = Boolean(viewer && medium.author && medium.author.id === viewer.id) &&
     ['photos', 'videos'].includes(getNamespace(medium)) && !utils.federation.isRemote(medium);
@@ -172,17 +166,6 @@ const MediaMenu = ({
           >
             <MenuItemLabel icon={arrange.icon}>
               {i18n.t('collections:arrange.menu')}
-            </MenuItemLabel>
-          </MenuItem>}
-        {canEditPhotos &&
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              setIsEditingPhotos(true);
-            }}
-          >
-            <MenuItemLabel icon={<PhotosIcon fontSize="small" />}>
-              {i18n.t('photos:editor.edit')}
             </MenuItemLabel>
           </MenuItem>}
         {canEdit && medium.audio && !utils.federation.isRemote(medium) &&
@@ -363,14 +346,6 @@ const MediaMenu = ({
           open={isSettingWarning}
           onClose={() => {
             setIsSettingWarning(false);
-          }}
-        />}
-      {canEditPhotos &&
-        <PhotoFilesDialog
-          medium={medium}
-          open={isEditingPhotos}
-          onClose={() => {
-            setIsEditingPhotos(false);
           }}
         />}
       {takeOut.canRemove &&

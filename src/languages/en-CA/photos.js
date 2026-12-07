@@ -8,8 +8,6 @@ export default {
     bodyPlaceholder: 'Write a description ...',
   },
   editor: {
-    title: 'Photos in this post',
-    edit: 'Edit photos',
     add: 'Add photos',
     // Where a post may hold a video instead.
     addOrVideo: 'Add photos or a video',
@@ -39,12 +37,6 @@ export default {
     tooLarge: 'This photo is too large. The limit is 10 MB.',
     unreadable: 'This file could not be read as a photo.',
     stillUploading: 'The photos are still uploading. Try again in a moment.',
-    needOne: 'A photo post needs at least one photo.',
-    tooMany: 'That is more photos than a post can hold.',
-    gone: 'One of the photos is no longer there. Close this and try again.',
-    altTooLong: 'One of the descriptions is too long.',
-    saved: 'The photos were updated.',
-    notSaved: 'The photos could not be updated.',
   },
   // On a photo that has a description, for somebody who can see it.
   alt: {

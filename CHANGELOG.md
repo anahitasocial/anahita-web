@@ -33,7 +33,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 7. **A picture's focal point**: tap where the subject of a photo, a cover
    or a profile photo is, and every crop of it keeps that in view, in
    feeds, cards and link previews. A photo's is set with the button at
-   its corner while writing or in Edit photos, and a profile photo's from
+   its corner while writing or in its post's Edit, and a profile photo's from
    Focal point in its menu. Mastodon's and Pixelfed's points are kept
    both ways.
 8. **A cover is dragged into place**: up or down over the band, at once
@@ -91,6 +91,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 9. **A photo too heavy to send is made lighter in the browser** in the
    composer; one that cannot be, as a HEIC the browser cannot read, is
    said to be too large and not sent.
+10. **A photo post's pictures are final once posted.** Edit shows them
+    with the words, where what each shows and where its subject is can be
+    changed, but none added, taken out or moved, and they are shown there
+    alone, not over the form as well; for other pictures, the post is
+    deleted and posted again.
+
+### Removed
+
+1. **Edit photos,** in a photo post's menu: its descriptions and focal
+   points are in the post's Edit now.
 
 ### Fixed
 

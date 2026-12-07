@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -10,6 +10,8 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import LinkPreviewCard from '../../components/LinkPreviewCard';
+import PhotoFilesEditor from '../../components/PhotoFilesEditor';
+import photoFiles from '../../utils/photoFiles';
 import HashtagSuggestions from '../../components/HashtagSuggestions';
 import useTextareaHashtags from './Composer/useHashtagSuggestions';
 import LongEditor from './Composer/LazyLongEditor';
@@ -73,6 +75,28 @@ const MediumFormEdit = (props) => {
     threadSplit.lengthOf((medium.content || '').trim());
   const bodyTooLong = length > most;
 
+  // A photo post's pictures: final once posted, so only what each shows
+  // and where its subject is change (the user, 2026-12-07). Told to the
+  // form as `pictures`, the long editor's way, only once they differ.
+  const isPhoto = utils.node.getNamespace(medium) === 'photos' && photoFiles.countOf(medium) > 0;
+  const [pictures, setPictures] = useState(() => {
+    return isPhoto ? photoFiles.fromMedium(medium) : [];
+  });
+  useEffect(() => {
+    if (!isPhoto) {
+      return;
+    }
+    handleOnChange({
+      target: {
+        name: 'pictures',
+        value: photoFiles.isChanged(pictures, medium) ? photoFiles.toRequest(pictures) : null,
+        type: 'text',
+        required: false,
+        willValidate: false,
+      },
+    });
+  }, [pictures]);
+
   const viewer = useSelector((state) => { return state.session.viewer; });
   const onBluesky = useOnBluesky(viewer);
   const editStaysHere = onBluesky && Boolean(viewer) && medium.createdBy === viewer.id &&
@@ -81,6 +105,14 @@ const MediumFormEdit = (props) => {
   return (
     <form onSubmit={handleOnSubmit} noValidate>
       <CardContent>
+        {isPhoto &&
+          <PhotoFilesEditor
+            owner={medium.owner}
+            items={pictures}
+            onChange={setPictures}
+            disabled={isFetching}
+            fixed
+          />}
         {fields.title &&
           <TextField
             variant="standard"

@@ -746,9 +746,14 @@ from (`theme.anahita`), and the lightbox makes them again in dark.
 Every image carries its description as `alt`. One without a description falls
 back to the post's title.
 
-**Changing one.** "Edit photos" in a photo's menu opens
-`containers/media/PhotoFilesDialog.jsx`, the same editor over what the post
-has. Save sends the whole list as it is to be; nothing changes before that.
+**Once it is posted, its pictures are final** (the user, 2026-12-07): the
+same ones, in the same order, as other servers were sent them; for others,
+it is deleted and posted again. Edit shows them in its form
+(`containers/media/EditForm.jsx`), the same editor as the composer's with
+`fixed`: nothing is added, taken out or moved, and only what each shows and
+where its subject is change. Changed, they go with the post's words as
+`pictures`, which `api/create.js` sends as `files` in JSON
+(`PATCH /photos/:id`); unchanged, the words go as a form, as for any post.
 
 The rules that can be tested without a browser are in
 `src/utils/photoFiles.js`: what can be sent, how a list is reordered, what a
@@ -1521,8 +1526,8 @@ buttons.
 Each image of a photo post has its own description, for people who cannot
 see it (`altText` on each of `medium.files`).
 
-- **Writing it** is a field under each photo in the composer and in
-  "Edit photos" (`components/PhotoFilesEditor.jsx`). The photos are a row
+- **Writing it** is a field under each photo in the composer and in a
+  photo post's Edit (`components/PhotoFilesEditor.jsx`). The photos are a row
   that is swiped through one at a time, like the slides a reader sees,
   each with its place in the order and the way to remove it; a photo just
   picked is the one shown. Under a photo with no description is a prompt,
@@ -1546,7 +1551,7 @@ of a picture, and leave it out for the middle (anahita-services:
 
 | Picture | Where it is set | Saved by |
 | --- | --- | --- |
-| A photo post's photo | the focus button at the bottom right of each photo in the composer and in "Edit photos" (`PhotoFileSlide.jsx`) | the post's own Save (`utils/photoFiles.js#toRequest`) |
+| A photo post's photo | the focus button at the bottom right of each photo in the composer and in a photo post's Edit (`PhotoFileSlide.jsx`) | the post's own Save (`utils/photoFiles.js#toRequest`) |
 | A cover photo | dragged in place: at once after an upload, and from Reposition in the cover's menu (`components/CoverReposition.jsx`) | `api/cover.js#editFocalPoint` |
 | A profile photo | Focal point in its menu (`containers/actors/Read/Avatar.jsx`, `Forms/Avatar.jsx`) | `api/avatar.js#editFocalPoint` |
 

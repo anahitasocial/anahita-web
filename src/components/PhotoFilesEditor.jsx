@@ -61,6 +61,7 @@ const PhotoFilesEditor = ({
   onPicked = null,
   incoming = null,
   onIncomingTaken = null,
+  fixed = false,
 }) => {
   const { classes } = useStyles();
   const {
@@ -142,13 +143,13 @@ const PhotoFilesEditor = ({
                   onRetry={() => {
                     retry(item.key);
                   }}
-                  onRemove={() => {
+                  onRemove={fixed ? null : () => {
                     setLeftOut(0);
                     onChange((current) => {
                       return photoFiles.remove(current, item.key);
                     });
                   }}
-                  onMove={(delta) => {
+                  onMove={fixed ? null : (delta) => {
                     move(item.key, delta);
                   }}
                   onAltText={(altText) => {
@@ -168,7 +169,7 @@ const PhotoFilesEditor = ({
           <SlideArrows index={index} count={count} show={show} top={ARROWS_TOP} />
           {count > 1 && <SlideDots steps={count} activeStep={Math.min(index, count - 1)} />}
         </div>}
-      {room > 0 &&
+      {room > 0 && !fixed &&
         <Button
           {...getRootProps()}
           className={count > 0 ? classes.add : undefined}
@@ -186,9 +187,10 @@ const PhotoFilesEditor = ({
         <Typography variant="caption" color="error" component="p" role="alert" sx={{ mt: 1 }}>
           {i18n.t('photos:editor.leftOut', { count: leftOut, max })}
         </Typography>}
-      <Typography variant="caption" color="textSecondary" component="p" sx={{ mt: 1 }}>
-        {i18n.t('photos:editor.limit', { max })}
-      </Typography>
+      {!fixed &&
+        <Typography variant="caption" color="textSecondary" component="p" sx={{ mt: 1 }}>
+          {i18n.t('photos:editor.limit', { max })}
+        </Typography>}
       {/* With several photos, most are out of sight: how many still have
           no description is said here. With one, the prompt says it. */}
       {undescribed > 0 && count > 1 &&
@@ -219,6 +221,10 @@ PhotoFilesEditor.propTypes = {
   incoming: PropTypes.shape({ files: PropTypes.array }),
   // Told once `incoming` is taken, to let it go.
   onIncomingTaken: PropTypes.func,
+  // A published post's: the pictures are final, so nothing is added,
+  // taken out or moved, and only what each shows and where its subject is
+  // change (the user, 2026-12-07).
+  fixed: PropTypes.bool,
 };
 
 export default PhotoFilesEditor;

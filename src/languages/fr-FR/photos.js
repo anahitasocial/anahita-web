@@ -8,8 +8,6 @@ export default {
     bodyPlaceholder: 'Rédigez une description ...',
   },
   editor: {
-    title: 'Photos de cette publication',
-    edit: 'Modifier les photos',
     add: 'Ajouter des photos',
     addOrVideo: 'Ajouter photos ou vidéo',
     addMore: 'Ajouter une autre',
@@ -38,12 +36,6 @@ export default {
     tooLarge: 'Cette photo est trop volumineuse. La limite est de 10 Mo.',
     unreadable: 'Ce fichier n\'a pas pu être lu comme une photo.',
     stillUploading: 'Les photos sont encore en cours d\'envoi. Réessayez dans un instant.',
-    needOne: 'Une publication photo doit contenir au moins une photo.',
-    tooMany: 'C\'est plus de photos qu\'une publication ne peut en contenir.',
-    gone: 'L\'une des photos n\'est plus là. Fermez et réessayez.',
-    altTooLong: 'L\'une des descriptions est trop longue.',
-    saved: 'Les photos ont été mises à jour.',
-    notSaved: 'Les photos n\'ont pas pu être mises à jour.',
   },
   alt: {
     show: 'Lire la description de cette photo',

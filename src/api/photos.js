@@ -36,14 +36,7 @@ const add = (node, owner) => {
   return axios.post(`/photos/${owner.id}/`, constructFormData(node));
 };
 
-// The whole list of images a post is to have, in order. One left out is
-// removed from the post.
-const editFiles = (node, files) => {
-  return axios.patch(`/photos/${node.id}/files`, { files });
-};
-
 export default {
   add,
-  editFiles,
   upload,
 };
