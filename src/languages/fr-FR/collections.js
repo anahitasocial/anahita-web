@@ -53,4 +53,10 @@ export default {
   items: {
     empty: 'Aucune publication pour l’instant',
   },
+  // The two ways its page is laid out, at the foot of its card: its
+  // details and replies beside its posts, or its posts alone.
+  views: {
+    beside: 'Côte à côte',
+    grid: 'Grille',
+  },
 };

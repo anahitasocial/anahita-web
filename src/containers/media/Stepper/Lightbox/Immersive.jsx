@@ -32,7 +32,6 @@ import photoFiles from '../../../../utils/photoFiles';
 import timeAgo from '../../../../utils/timeAgo';
 import utils from '../../../../utils';
 import warnings from '../../../../utils/warnings';
-import SlideshowButton from '../SlideshowButton';
 import MediaPane from './MediaPane';
 import styles from './styles';
 import usePortrait from './usePortrait';
@@ -156,7 +155,6 @@ const Immersive = ({
   handleNext,
   handlePrev,
   handleClose,
-  slideshow = null,
 }) => {
   const fileCount = photoFiles.countOf(medium);
   const hasRow = fileCount > 1;
@@ -348,8 +346,6 @@ const Immersive = ({
               >
                 <ZoomOutIcon />
               </IconButton>}
-            {slideshow && !picture.isZoomed &&
-              <SlideshowButton slideshow={slideshow} color="inherit" />}
             {menu}
           </Box>}
           <Box
@@ -530,7 +526,6 @@ Immersive.propTypes = {
   handleNext: PropTypes.func.isRequired,
   handlePrev: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
-  slideshow: PropTypes.object,
 };
 
 export default withStyles(Immersive, styles);

@@ -11,11 +11,11 @@ import { connect } from 'react-redux';
 
 import ControlLike from '../../likes/controls/Like';
 import MediaStepperView from './Stepper';
-import useSlideshow from './useSlideshow';
 import MEDIUM_DEFAULT from '../../../proptypes/MediumDefault';
 import PersonType from '../../../proptypes/Person';
 import MediaType from '../../../proptypes/Media';
 import actions from '../../../actions';
+import apis from '../../../api';
 import form from '../../../utils/form';
 import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
@@ -42,7 +42,8 @@ const MediaStepper = ({
   isFetching,
   open,
   given = false,
-  slideshow = false,
+  startFile = 0,
+  onEdited = null,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -52,7 +53,7 @@ const MediaStepper = ({
   const [currentId, setCurrentId] = useState(mediumId);
   // Which image of the post is on show. A photo post can hold several, and
   // Next goes through them before it goes to the next post.
-  const [fileIndex, setFileIndex] = useState(0);
+  const [fileIndex, setFileIndex] = useState(startFile);
   const [current, setCurrent] = useState({ ...MEDIUM_DEFAULT });
 
   // byId is a plain object, so its keys are strings while allIds holds whatever
@@ -67,8 +68,8 @@ const MediaStepper = ({
   // only changes this prop.
   useEffect(() => {
     setCurrentId(mediumId);
-    setFileIndex(0);
-  }, [mediumId]);
+    setFileIndex(startFile);
+  }, [mediumId, startFile]);
 
   useEffect(() => {
     if (error) alertError('Something went wrong!');
@@ -171,18 +172,24 @@ const MediaStepper = ({
     const newFields = form.validateForm(event.target, fields);
     if (form.isValid(newFields)) {
       const formData = form.fieldsToData(newFields);
-      editItem({ id: current.id, ...formData }).then(handleCancel);
+      const node = { id: current.id, ...formData };
+      if (given) {
+        // Posts given, as a collection's, of any kind: each saved through
+        // its own kind's address, and the list read again by whoever gave
+        // them.
+        apis[getNamespace(current)].edit(node).then(() => {
+          handleCancel();
+          alertSuccess('Updated successfully.');
+          if (onEdited) onEdited(node);
+        }, () => {
+          alertError('Something went wrong!');
+        });
+        return;
+      }
+      editItem(node).then(handleCancel);
     }
     setFields({ ...newFields });
-  }, [fields, current, editItem, handleCancel]);
-
-  // An album's slide show: Play in the light box.
-  const show = useSlideshow({
-    enabled: slideshow,
-    hasNext,
-    handleNext,
-    editing: isEditing,
-  });
+  }, [fields, current, editItem, handleCancel, given, onEdited]);
 
   const Like = useMemo(() => {
     if (!medium) return null;
@@ -212,8 +219,7 @@ const MediaStepper = ({
       Like={Like}
       handleNext={handleNext}
       handlePrev={handlePrev}
-      handleEdit={given ? null : handleEdit}
-      slideshow={show.canPlay ? show : null}
+      handleEdit={given && !onEdited ? null : handleEdit}
       handleCancel={handleCancel}
       handleOnChange={handleOnChange}
       handleOnSubmit={handleOnSubmit}
@@ -238,8 +244,12 @@ MediaStepper.propTypes = {
   // The posts were given (`items`), not the namespace's list: no edit
   // here, which goes through the namespace's own actions.
   given: PropTypes.bool,
-  // Play and pause, stepping on by itself: an album's (useSlideshow).
-  slideshow: PropTypes.bool,
+  // Which picture of the first post to open at: the one pressed in an
+  // album, where each picture has a tile of its own.
+  startFile: PropTypes.number,
+  // Told when a given post was edited here, to read the list again. Edit
+  // is offered on given posts only where there is one.
+  onEdited: PropTypes.func,
 };
 
 const mapStateToProps = (namespace) => {

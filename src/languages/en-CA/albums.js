@@ -56,12 +56,25 @@ export default {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Photo',
     empty: 'No photos in it yet',
-    // A post of several photos shows its first, marked with how many.
-    more: '{{count}} photos in this post',
   },
-  // The light box's slide show, over the whole album.
+  // Photos put up into it many at once, from its page: the + in its
+  // header, the bar while they go in, and what was done.
+  upload: {
+    add: 'Add photos',
+    progress: 'Adding photos: {{done}} of {{total}}',
+    done_one: '{{count}} photo added',
+    done_other: '{{count}} photos added',
+    some_one: '{{count}} photo didn’t go in. Try again.',
+    some_other: '{{count}} photos didn’t go in. Try again.',
+    empty: 'No photos in it yet. Add some with the + above, or drop them here.',
+    emptyMobile: 'No photos in it yet. Add some with the + above.',
+  },
+  // The slide show: an album's pictures alone, over the whole screen.
   slideshow: {
-    play: 'Play slide show',
-    pause: 'Pause slide show',
+    open: 'Slide show',
+    play: 'Play',
+    pause: 'Pause',
+    next: 'Next photo',
+    previous: 'Previous photo',
   },
 };

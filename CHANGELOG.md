@@ -57,9 +57,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 10. **Albums** (roadmap row 66): photos gathered and put in order, in an
     Albums tab. "Add to album" in a photo's menu puts it in one, or in a
     new one. An album's page shows its photos as an image list, whole and
-    in their own shapes, a post of several marked with how many; a
-    picture opens the light box, and **Play** there makes it a slide
-    show. Arrange and Pin to Albums work as they do for a collection.
+    in their own shapes; a picture opens the light box. Arrange and Pin to Albums work as they do for a collection.
 11. **Remove from collection** in a post's ⋮ on a collection's page, and
     **Remove from album** in an album's light box, for whoever looks after
     it and the post's author. **Add to collection** and **Add to album**
@@ -68,6 +66,25 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 12. **An article or a collection with no cover** shows the same place to
     put one as a profile has, a band the size of a cover with its icon,
     in place of a thin line.
+13. **Many photos put into an album at once**: the + in an album's header
+    picks them, or, on a desktop, they are dropped on its page; they go
+    in in the order picked. Each is a quiet photo post on the album's
+    profile, with its audience: in the Photos tab and the album, but in
+    no feed, and nobody is told of it.
+14. **An album shows every picture**: a post of four photos is four tiles,
+    16 pixels apart as cards are, its title and words over the foot of
+    its first. A picture opens the light box at that picture, where Edit
+    changes the post's title and words. The count is of photos.
+15. **An album's slide show**: Slide show, beside its views at the foot of
+    its card, shows its pictures alone over the whole screen, each fading
+    slowly into the next, with the post's title, words and the photo's
+    date over it. It plays round, its buttons fade away while nothing
+    moves, and the arrows, Space and a swipe step it.
+16. **More room for a collection's replies**: beside its posts, its
+    details and replies take half the page, its posts the other half; alone,
+    a collection's posts are in three columns and an album's in four. A
+    Locations map is wider than tall, by the golden ratio, in place of
+    square. The two layouts are called **Side by side** and **Grid** there.
 
 ### Changed
 

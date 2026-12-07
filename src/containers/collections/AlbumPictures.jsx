@@ -5,24 +5,56 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
-import SeveralIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import ImageListItemBar from '@mui/material/ImageListItemBar';
 
 import i18n from '../../languages';
 import photoFiles from '../../utils/photoFiles';
+import plainText from '../../utils/plainText';
 import utils from '../../utils';
 
-// The first picture of a post, its address, how it is described and its
-// shape, so that the list keeps its place as the pictures come in.
-export const pictureOf = (post) => {
-  const first = photoFiles.filesOf(post)[0];
-  const src = photoFiles.urlOf(first, 'medium') || utils.node.getPortraitURL(post, 'medium');
-  const ratio = first && first.width && first.height ? first.width / first.height : null;
-  return { src, alt: photoFiles.altOf(post, 0), ratio };
+// One picture of a post, its address, how it is described and its shape,
+// so that the list keeps its place as the pictures come in.
+export const pictureOf = (post, index = 0) => {
+  const file = photoFiles.filesOf(post)[index];
+  const src = photoFiles.urlOf(file, 'medium') ||
+    (index === 0 ? utils.node.getPortraitURL(post, 'medium') : '');
+  const ratio = file && file.width && file.height ? file.width / file.height : null;
+  return { src, alt: photoFiles.altOf(post, index), ratio };
 };
 
+// Every picture of the posts, in order, a post's own together: a post of
+// four photos is four tiles. Its title and the opening of its words go on
+// its first alone, not said again on the rest.
+export const tilesOf = (posts) => {
+  return (posts || []).flatMap((post) => {
+    const count = Math.max(photoFiles.countOf(post), 1);
+    return Array.from({ length: count }, (unused, file) => {
+      return {
+        key: `${post.id}-${file}`,
+        post,
+        file,
+        ...pictureOf(post, file),
+        title: file === 0 ? (post.title || '') : '',
+        subtitle: file === 0 ? plainText(post.content) : '',
+      };
+    }).filter((tile) => { return tile.src; });
+  });
+};
+
+// How many pictures the posts hold: what an album counts.
+export const picturesIn = (posts) => {
+  return (posts || []).reduce((sum, post) => {
+    return sum + Math.max(photoFiles.countOf(post), 1);
+  }, 0);
+};
+
+// The space between pictures: the layout's own between cards.
+const GUTTER = 16;
+
 // An album's photos (roadmap row 66), in its order, as a masonry image list:
-// each picture whole, in its own shape. A post of several photos shows its
-// first, marked with how many; each opens the light box, which steps
+// each picture whole, in its own shape, one tile to a picture. A post's
+// title and words, where it has them, are over the foot of its first
+// (ImageListItemBar). Each opens the light box at that picture, which steps
 // through the whole album.
 const AlbumPictures = ({
   items, columns = 3, label = '', onView,
@@ -31,24 +63,17 @@ const AlbumPictures = ({
     <ImageList
       variant="masonry"
       cols={columns}
-      gap={8}
+      gap={GUTTER}
       aria-label={label || undefined}
       sx={{ m: 0 }}
     >
-      {items.map((post) => {
-        const { src, alt, ratio } = pictureOf(post);
-        const count = photoFiles.countOf(post);
-        if (!src) {
-          return null;
-        }
+      {tilesOf(items).map((tile) => {
+        const words = [tile.title, tile.subtitle].filter(Boolean);
         return (
-          <ImageListItem key={`album-photo-${post.id}`}>
+          <ImageListItem key={`album-photo-${tile.key}`}>
             <ButtonBase
-              onClick={() => { onView(post.id); }}
-              aria-label={[
-                alt || i18n.t('albums:items.photo'),
-                count > 1 ? i18n.t('albums:items.more', { count }) : '',
-              ].filter(Boolean).join(', ')}
+              onClick={() => { onView(tile.post.id, tile.file); }}
+              aria-label={tile.alt || tile.title || i18n.t('albums:items.photo')}
               sx={{
                 display: 'block',
                 width: '100%',
@@ -59,37 +84,27 @@ const AlbumPictures = ({
             >
               <Box
                 component="img"
-                src={src}
+                src={tile.src}
                 alt=""
                 loading="lazy"
                 sx={{
                   display: 'block',
                   width: '100%',
                   height: 'auto',
-                  aspectRatio: ratio ? `${ratio}` : undefined,
+                  aspectRatio: tile.ratio ? `${tile.ratio}` : undefined,
                   objectFit: 'cover',
                 }}
               />
-              {count > 1 &&
-                <Box
-                  aria-hidden
+              {words.length > 0 &&
+                <ImageListItemBar
+                  title={words[0]}
+                  subtitle={words[1]}
                   sx={{
-                    position: 'absolute',
-                    top: 8,
-                    right: 8,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 0.5,
-                    px: 1,
-                    borderRadius: 2,
-                    bgcolor: 'rgba(0, 0, 0, 0.56)',
-                    color: 'common.white',
-                    typography: 'caption',
+                    textAlign: 'left',
+                    '& .MuiImageListItemBar-title': { typography: 'subtitle2' },
+                    '& .MuiImageListItemBar-subtitle': { typography: 'caption' },
                   }}
-                >
-                  <SeveralIcon sx={{ fontSize: 16 }} />
-                  {count}
-                </Box>}
+                />}
             </ButtonBase>
           </ImageListItem>
         );
@@ -105,7 +120,7 @@ AlbumPictures.propTypes = {
   columns: PropTypes.number,
   // What the list is called to somebody who cannot see it: the album's title.
   label: PropTypes.string,
-  // Opens the light box at a post.
+  // Opens the light box at a post, and at which of its pictures.
   onView: PropTypes.func.isRequired,
 };
 

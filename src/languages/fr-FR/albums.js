@@ -56,12 +56,25 @@ export default {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Photo',
     empty: 'Aucune photo pour l’instant',
-    // A post of several photos shows its first, marked with how many.
-    more: '{{count}} photos dans cette publication',
   },
-  // The light box's slide show, over the whole album.
+  // Photos put up into it many at once, from its page: the + in its
+  // header, the bar while they go in, and what was done.
+  upload: {
+    add: 'Ajouter des photos',
+    progress: 'Ajout des photos : {{done}} sur {{total}}',
+    done_one: '{{count}} photo ajoutée',
+    done_other: '{{count}} photos ajoutées',
+    some_one: '{{count}} photo n’a pas été ajoutée. Réessayez.',
+    some_other: '{{count}} photos n’ont pas été ajoutées. Réessayez.',
+    empty: 'Aucune photo pour l’instant. Ajoutez-en avec le + ci-dessus, ou déposez-les ici.',
+    emptyMobile: 'Aucune photo pour l’instant. Ajoutez-en avec le + ci-dessus.',
+  },
+  // The slide show: an album's pictures alone, over the whole screen.
   slideshow: {
-    play: 'Lancer le diaporama',
-    pause: 'Mettre le diaporama en pause',
+    open: 'Diaporama',
+    play: 'Lecture',
+    pause: 'Pause',
+    next: 'Photo suivante',
+    previous: 'Photo précédente',
   },
 };

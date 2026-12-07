@@ -302,7 +302,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (the two icons beside its ⋮, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in a third beside two columns of its posts, or its posts alone in three; one column on a mobile (`collections/Layout.jsx`; roadmap row 66) |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Grid, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in half the page beside its posts, a collection's in one column and an album's pictures in two, or its posts alone, a collection's in three columns and an album's in four, a column fewer below 1200 pixels; one column on a mobile. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1871,6 +1871,28 @@ out at once (`DELETE /collections/:id/items/:post_id`); the page reads the
 posts again, and the count beside the collection's date follows
 (`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
 
+### Putting photos up into an album
+
+An album's header has a + (Add photos), for whoever may change it, on an
+album made here (`containers/collections/AddPhotos.jsx`); on a desktop,
+photos can be dropped on its page too. Many are picked at once, and they
+go in in the order picked, one after another (`useAlbumUpload.js`):
+
+1. Each is made ready as the composer makes a photo
+   (`utils/preparePhoto`, `utils/photoCamera`) and uploaded for the
+   album's profile (`POST /photos/:owner_id/uploads`).
+2. It becomes a photo post of its own on that profile, with the album's
+   audience, made quiet (`POST /photos/:owner_id/` with `quiet`): in the profile's
+   Photos tab, in search and in the album, in no feed, and nobody here or
+   on other servers is told of it. The album is what people see.
+3. It is put at the album's end (`PUT /albums/:id/items/:post_id`).
+
+A bar under the header shows how many are in; the album is read again
+every four photos and at the end (`ITEMS_CHANGED`). The alert says how
+many went in, or how many did not. Too many at once (429) or a full album
+stops it there. An empty album says where to add, by the + on a mobile,
+by the + or a drop on a desktop.
+
 ### Arranging a collection
 
 "Arrange" in a collection's menu, for whoever may change it, opens a dialog
@@ -1899,20 +1921,51 @@ them; a note or an article opens its own page, and is passed over
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
 
-### An album's page and its slide show
+### An album's page
 
 An album's photos are a masonry image list (MUI's `ImageList`,
-`variant="masonry"`), each picture whole, in its own shape: three columns
+`variant="masonry"`), each picture whole, in its own shape: four columns
 with the posts alone, two beside its details and on a mobile
-(`containers/collections/AlbumPictures.jsx`). A post of several photos
-shows its first, marked with how many. A picture opens the light box,
-which steps through the whole album, each photo of a post and then the
-next post. There it has **Play**: the light box steps on by itself every
-four seconds, stops at the last picture, and Pause stops it sooner; stepping
-by hand while it plays starts the wait again (`media/Stepper/useSlideshow.js`,
-`SlideshowButton.jsx`; the `slideshow` prop of `media/Stepper`). The button
-is over the picture, beside ⓘ on a wider screen and in the top bar on a
-mobile.
+(`containers/collections/AlbumPictures.jsx`), 16 pixels apart, as cards
+are. Each picture is a tile of its own, a post of four photos four tiles
+side by side (`tilesOf`). A post's title and the opening of its words, as
+plain words, are over the foot of its first tile, in MUI's
+`ImageListItemBar`, one line each, cut with "…"; its other tiles carry
+none, so nothing is said twice. The count beside the album's date is of
+pictures too: `photo_count` from the server, then what its page read
+(`picturesIn`, `useItemCount.js`).
+
+A picture opens the light box at that picture (`startFile` of
+`media/Stepper`), which steps through the whole album, each photo of a
+post and then the next post. Its ⋮ has Edit, for whoever may change the
+post: saved through the post's own kind (`onEdited`), then the album's
+posts are read again, so a new title shows on its tile. Remove from album
+takes the whole post out, with all its pictures.
+
+### An album's slide show
+
+An album's views, at the foot of its card on the right as a profile's
+are, have a third button, **Slide show** (`components/FeedViewToggle.jsx`,
+`onSlideshow`); on a mobile, with no layouts to choose, it is there
+alone. It is offered for an album of more than one picture, and opens a
+view of its own, not the light box (`containers/collections/Slideshow.jsx`,
+opened by `playAlbum` in `playAlbum.js`, which `Items.jsx` hears):
+
+1. **The pictures alone**, every one of every post, in order, the large
+   size, whole, on black, over the whole screen where the browser allows
+   it and the whole window otherwise (`useFullScreen`).
+2. **Calm:** each stays seven seconds and fades into the next over a
+   second and a half, drifting a little closer while it is shown. Where
+   the viewer asks for less motion, nothing drifts and the fades are
+   short.
+3. **What is said over it**, at its foot: the post's title and words, as
+   plain words, three lines at most, and the photo's date, when it was
+   taken where its author shares that, else when it was posted
+   (`slidesOf`). Each fades in after its picture.
+4. **It plays from the start,** round again after the last. Previous,
+   Pause, Next, Full screen and Close are at the top right, and fade away
+   while nothing moves; the arrows, Space and a swipe step it by hand, and
+   Esc closes it.
 
 ### Pinned collections
 

@@ -53,4 +53,10 @@ export default {
   items: {
     empty: 'No posts in it yet',
   },
+  // The two ways its page is laid out, at the foot of its card: its
+  // details and replies beside its posts, or its posts alone.
+  views: {
+    beside: 'Side by side',
+    grid: 'Grid',
+  },
 };

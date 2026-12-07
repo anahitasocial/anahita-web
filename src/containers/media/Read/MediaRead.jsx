@@ -25,6 +25,7 @@ import MediumForm from '../EditForm';
 
 import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
+import AddPhotos, { canAddPhotos } from '../../collections/AddPhotos';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
 
@@ -155,6 +156,8 @@ const MediaReadView = ({
     // A collection's posts, of any kind, in its order, under it (roadmap
     // row 66).
     items: collectionKinds.isKind(namespace) ? <CollectionItems collection={medium} /> : null,
+    // Add photos, a + in an album's header (roadmap row 66).
+    adder: canAddPhotos(viewer, medium) ? <AddPhotos album={medium} /> : null,
     locations: (
       <LocationsGadget
         node={medium}

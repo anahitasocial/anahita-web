@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 
 import { viewable } from '../Items';
-import { pictureOf } from '../AlbumPictures';
+import { pictureOf, picturesIn, tilesOf } from '../AlbumPictures';
 
 vi.mock('../../../api', () => {
   return { default: { collections: { browseItems: vi.fn() } } };
@@ -37,5 +37,33 @@ describe('an album’s picture of a post', () => {
     };
     expect(pictureOf(post)).toEqual({ src: 'https://example.org/a.jpg', alt: 'A ship over Ganymede', ratio: 1.5 });
     expect(pictureOf({ id: 5, files: [] })).toMatchObject({ src: '', ratio: null });
+  });
+});
+
+describe('an album’s tiles', () => {
+  const picture = (name) => {
+    return {
+      altText: name, width: 800, height: 800, urls: { medium: { url: `https://example.org/${name}.jpg` } },
+    };
+  };
+  const rocinante = {
+    id: 4,
+    title: 'Rocinante',
+    content: 'Docked at **Tycho** station',
+    files: [picture('bow'), picture('stern'), picture('hangar')],
+  };
+  const ganymede = { id: 5, files: [picture('greenhouse')] };
+
+  it('are one to a picture, a post’s together, in order', () => {
+    expect(tilesOf([rocinante, ganymede]).map((tile) => { return [tile.post.id, tile.file]; }))
+      .toEqual([[4, 0], [4, 1], [4, 2], [5, 0]]);
+    expect(picturesIn([rocinante, ganymede])).toBe(4);
+  });
+
+  it('carry a post’s title and words on its first alone, as plain words', () => {
+    const [first, second] = tilesOf([rocinante]);
+    expect(first).toMatchObject({ title: 'Rocinante', subtitle: 'Docked at Tycho station', alt: 'bow' });
+    expect(second).toMatchObject({ title: '', subtitle: '', alt: 'stern' });
+    expect(tilesOf([ganymede])[0]).toMatchObject({ title: '', subtitle: '' });
   });
 });

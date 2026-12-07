@@ -43,6 +43,7 @@ import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
 import useItemCount from '../../collections/useItemCount';
+import { canPlay, playAlbum } from '../../collections/playAlbum';
 
 const { getAuthor } = utils.node;
 
@@ -59,6 +60,7 @@ const MediumReadDefault = ({
   locations = null,
   replies = null,
   items = null,
+  adder = null,
   context = null,
   quote = null,
   editing = false,
@@ -105,6 +107,20 @@ const MediumReadDefault = ({
   const camera = photoFiles.cameraOf(medium, inView);
   const takenOn = cameraDetails.takenOf(camera);
 
+  // How a collection's posts are laid out, and an album's slide show.
+  const isAlbum = utils.node.getNamespace(medium) === 'albums';
+  const showViews = Boolean(items) && collectionView.isWide && !inDialog;
+  const showSlides = Boolean(items) && isAlbum && canPlay(itemCount) && !inDialog;
+  const switcher = (showViews || showSlides) ? (
+    <FeedViewToggle
+      view={collectionView.view}
+      onChoose={collectionView.chooseView}
+      views={showViews}
+      collection
+      onSlideshow={showSlides ? () => { playAlbum(medium.id); } : null}
+    />
+  ) : null;
+
   // Who wrote it.
   const header = (
     <CardHeader
@@ -137,15 +153,12 @@ const MediumReadDefault = ({
           <WrittenBy node={medium} />
         </SubheaderRow>
         }
-      action={items && collectionView.isWide && !inDialog ? (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <FeedViewToggle
-            view={collectionView.view}
-            onChoose={collectionView.chooseView}
-          />
+      action={
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          {adder}
           {menu}
         </Box>
-      ) : menu}
+      }
     />
   );
 
@@ -219,6 +232,13 @@ const MediumReadDefault = ({
             </Blurred>}
             {quote}
             <SignInPrompt show={Boolean(medium.truncated)} />
+            {/* A collection's views, at the foot of its card, at the
+                right, as a profile's are; an album's with its slide show
+                (the user, 2026-12-07). */}
+            {switcher &&
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
+              {switcher}
+            </Box>}
           </CardContent>
         </WarningCover>
       </>}
@@ -299,6 +319,8 @@ MediumReadDefault.propTypes = {
   replies: PropTypes.node,
   // A collection's posts, between it and its replies.
   items: PropTypes.element,
+  // What adds to it, beside its menu: an album's Add photos.
+  adder: PropTypes.node,
   form: PropTypes.node,
   stats: PropTypes.node,
   editing: PropTypes.bool,
