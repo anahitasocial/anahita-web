@@ -24,6 +24,7 @@ import MediumMenu from '../MediaMenu';
 import MediumForm from '../EditForm';
 
 import utils from '../../../utils';
+import collectionKinds from '../../../utils/collectionKinds';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
 
@@ -78,7 +79,7 @@ const MediaReadView = ({
         canEdit={canEdit}
         // A collection's is a band across its page, as a profile's is: no
         // ratio of its own.
-        ratio={namespace === 'collections' ? null : ARTICLE_COVER_RATIO}
+        ratio={collectionKinds.isKind(namespace) ? null : ARTICLE_COVER_RATIO}
         viewable
       />
     ) : null,
@@ -148,8 +149,9 @@ const MediaReadView = ({
           <ReplyParent id={medium.parentId} />}
       </ReplyContext>
     ) : null,
-    // A collection's posts, in its order, under it (roadmap row 66).
-    items: namespace === 'collections' ? <CollectionItems collection={medium} /> : null,
+    // A collection's posts, of any kind, in its order, under it (roadmap
+    // row 66).
+    items: collectionKinds.isKind(namespace) ? <CollectionItems collection={medium} /> : null,
     locations: (
       <LocationsGadget
         node={medium}

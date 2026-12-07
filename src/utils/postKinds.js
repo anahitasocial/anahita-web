@@ -14,7 +14,8 @@ import videos from './videos';
 //
 //   composer           'short', the one box (Composer/Short.jsx), 'long',
 //                      the extended composer (Composer/Long.jsx), or
-//                      'collection', its own full-screen editor
+//                      'collection', its own full-screen editor, for
+//                      every kind of collection
 //   namespace          its place in `actions` and `api`, and the namespace
 //                      its page is read from; a sound is read as a video is
 //   uploaded           sent by the app as a file (Video/SharedVideoUpload),
@@ -91,6 +92,15 @@ const KINDS = {
     composer: 'collection',
     namespace: 'collections',
     federates: true,
+    titled: true,
+    withCover: true,
+  },
+  // Photos gathered, in order, shown as an image list. It stays on this
+  // server until it goes out as a post linking back to it.
+  album: {
+    composer: 'collection',
+    namespace: 'albums',
+    federates: false,
     titled: true,
     withCover: true,
   },

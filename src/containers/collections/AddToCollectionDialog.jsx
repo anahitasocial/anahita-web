@@ -31,23 +31,24 @@ const SEARCH_FROM = 6;
 const TITLE_MAX = 100;
 
 // What the server's refusal means, in words.
-export const failureOf = (error) => {
+export const failureOf = (error, ns = 'collections') => {
   const response = error && error.response;
   if (response && response.status === 429) {
-    return 'collections:add.tooMany';
+    return `${ns}:add.tooMany`;
   }
   if (response && response.data && response.data.error === 'collection_full') {
-    return 'collections:add.full';
+    return `${ns}:add.full`;
   }
-  return 'collections:add.failed';
+  return `${ns}:add.failed`;
 };
 
-// Add to collection (roadmap row 66): the viewer's own collections, a tick
+// Add to collection, or to album (roadmap row 66), by `ns`, the kind's
+// address and words: the viewer's own collections of that kind, a tick
 // beside each that holds the post, ticked and unticked at once; New
 // collection at the top, made with the post in it; and a search, where
 // there are enough to need one. A list, so full screen on a mobile and
 // closed with the X, with no row of buttons at its foot.
-const AddToCollectionDialog = ({ post, onClose }) => {
+const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const dispatch = useDispatch();
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
@@ -67,8 +68,8 @@ const AddToCollectionDialog = ({ post, onClose }) => {
   useEffect(() => {
     let current = true;
     Promise.all([
-      apis.collections.browse({ oid: viewer.id, limit: 100 }),
-      apis.collections.holders(post.id),
+      apis[ns].browse({ oid: viewer.id, limit: 100 }),
+      apis[ns].holders(post.id),
     ]).then(([list, held]) => {
       if (current) {
         setCollections(list.data.data || []);
@@ -77,11 +78,11 @@ const AddToCollectionDialog = ({ post, onClose }) => {
     }).catch(() => {
       if (current) {
         setCollections([]);
-        alertError('collections:add.failed');
+        alertError(`${ns}:add.failed`);
       }
     });
     return () => { current = false; };
-  }, [post.id, viewer.id]);
+  }, [ns, post.id, viewer.id]);
 
   const shown = useMemo(() => {
     const words = q.trim().toLowerCase();
@@ -94,8 +95,8 @@ const AddToCollectionDialog = ({ post, onClose }) => {
     const held = holding.has(collection.id);
     setWaiting((before) => { return new Set(before).add(collection.id); });
     const asked = held ?
-      apis.collections.deleteItemFrom(collection.id, post.id) :
-      apis.collections.putItem(collection.id, post.id);
+      apis[ns].deleteItemFrom(collection.id, post.id) :
+      apis[ns].putItem(collection.id, post.id);
     asked.then(() => {
       setHolding((before) => {
         const after = new Set(before);
@@ -107,7 +108,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
         return after;
       });
     }).catch((error) => {
-      alertError(failureOf(error));
+      alertError(failureOf(error, ns));
     }).finally(() => {
       setWaiting((before) => {
         const after = new Set(before);
@@ -124,9 +125,9 @@ const AddToCollectionDialog = ({ post, onClose }) => {
       return;
     }
     setMaking(true);
-    apis.collections.add({ title: words, access: audience.defaultFor(viewer, viewer) }, viewer)
+    apis[ns].add({ title: words, access: audience.defaultFor(viewer, viewer) }, viewer)
       .then(({ data }) => {
-        return apis.collections.putItem(data.id, post.id).then(() => { return data; });
+        return apis[ns].putItem(data.id, post.id).then(() => { return data; });
       })
       .then((made) => {
         setCollections((before) => { return [made, ...(before || [])]; });
@@ -136,7 +137,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
         setQ('');
       })
       .catch((error) => {
-        alertError(failureOf(error));
+        alertError(failureOf(error, ns));
       })
       .finally(() => {
         setMaking(false);
@@ -156,7 +157,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
     >
       <ListDialogHeader
         id={`add-to-collection-${post.id}`}
-        title={i18n.t('collections:add.title')}
+        title={i18n.t(`${ns}:add.title`)}
         onClose={onClose}
       />
       {collections && collections.length > SEARCH_FROM &&
@@ -166,7 +167,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
             size="small"
             value={q}
             onChange={(event) => { setQ(event.target.value); }}
-            placeholder={i18n.t('collections:add.search')}
+            placeholder={i18n.t(`${ns}:add.search`)}
             slotProps={{
               input: {
                 startAdornment: (
@@ -176,7 +177,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
                 ),
               },
               htmlInput: {
-                'aria-label': i18n.t('collections:add.search'),
+                'aria-label': i18n.t(`${ns}:add.search`),
                 maxLength: TITLE_MAX,
                 enterKeyHint: 'search',
               },
@@ -209,10 +210,10 @@ const AddToCollectionDialog = ({ post, onClose }) => {
                       setTitle('');
                     }
                   }}
-                  placeholder={i18n.t('collections:add.newPlaceholder')}
+                  placeholder={i18n.t(`${ns}:add.newPlaceholder`)}
                   slotProps={{
                     htmlInput: {
-                      'aria-label': i18n.t('collections:add.newLabel'),
+                      'aria-label': i18n.t(`${ns}:add.newLabel`),
                       maxLength: TITLE_MAX,
                       enterKeyHint: 'done',
                     },
@@ -221,7 +222,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
               </ListItem> :
               <ListItemButton sx={{ minHeight: 56 }} onClick={() => { setNaming(true); }}>
                 <ListItemIcon><AddIcon /></ListItemIcon>
-                <ListItemText primary={i18n.t('collections:add.new')} />
+                <ListItemText primary={i18n.t(`${ns}:add.new`)} />
               </ListItemButton>}
             {shown.map((collection) => {
               const held = holding.has(collection.id);
@@ -252,7 +253,7 @@ const AddToCollectionDialog = ({ post, onClose }) => {
             {q && shown.length === 0 &&
               <ListItem>
                 <ListItemText
-                  secondary={i18n.t('collections:add.none')}
+                  secondary={i18n.t(`${ns}:add.none`)}
                   sx={{ textAlign: 'center' }}
                 />
               </ListItem>}
@@ -266,6 +267,7 @@ AddToCollectionDialog.propTypes = {
   post: PropTypes.shape({
     id: PropTypes.number.isRequired,
   }).isRequired,
+  ns: PropTypes.string,
   onClose: PropTypes.func.isRequired,
 };
 

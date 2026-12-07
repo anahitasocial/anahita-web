@@ -18,6 +18,8 @@ export default {
       'node.medium.video-service.audio.v1',
       // Posts gathered, in order (roadmap row 66).
       'node.medium.anthology-service.collection.v1',
+      // Photos gathered, in order.
+      'node.medium.anthology-service.album.v1',
     ],
     FEED: [
       'node.base.feed-service.repost.v1',

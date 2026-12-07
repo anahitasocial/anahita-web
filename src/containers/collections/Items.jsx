@@ -14,21 +14,27 @@ import MediumStepper from '../media/Stepper';
 import Progress from '../../components/Progress';
 import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
+import AlbumPictures from './AlbumPictures';
 import { ITEMS_CHANGED } from './itemsChanged';
 
 // What the light box shows: a post with pictures or a video. A note or an
 // article opens its own page, and is passed over in stepping.
 export const viewable = (items) => {
   return (items || []).filter((item) => {
-    return photoFiles.countOf(item) > 0 || Boolean(item.video) || Boolean(utils.node.getPortraitURL(item));
+    return photoFiles.countOf(item) > 0 || Boolean(item.video) ||
+      Boolean(utils.node.getPortraitURL(item));
   });
 };
 
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
 // who could see it anyway: the server leaves the rest out. A collection
-// holds at most 100, read in one page.
+// holds at most 100, read in one page. An album's are its photos alone, in
+// an image list, two columns at least.
 const CollectionItems = ({ collection, columns = 3 }) => {
+  // Its kind's address and words: /collections, /albums.
+  const ns = utils.node.getNamespace(collection);
+  const isAlbum = ns === 'albums';
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [items, setItems] = useState(null);
   // Counted up when its posts change here, such as their order, to read
@@ -47,7 +53,7 @@ const CollectionItems = ({ collection, columns = 3 }) => {
 
   useEffect(() => {
     let current = true;
-    apis.collections.browseItems(collection.id).then((response) => {
+    apis[ns].browseItems(collection.id).then((response) => {
       if (current) {
         setItems(response.data.data || []);
       }
@@ -59,12 +65,12 @@ const CollectionItems = ({ collection, columns = 3 }) => {
       }
     });
     return () => { current = false; };
-  }, [collection.id, collection.updatedAt, changes]);
+  }, [ns, collection.id, collection.updatedAt, changes]);
 
   // Opened from a card's picture, the light box steps through the
   // collection's pictures and videos, in its order, whoever posted them.
   const [viewing, setViewing] = useState(null);
-  const Stepper = useMemo(() => { return MediumStepper('collections'); }, []);
+  const Stepper = useMemo(() => { return MediumStepper(ns); }, [ns]);
   const given = useMemo(() => {
     const list = viewable(items);
     return {
@@ -79,32 +85,40 @@ const CollectionItems = ({ collection, columns = 3 }) => {
 
   if (items.length === 0) {
     return (
-      <EmptyList icon={tabIcon('collections')} compact>
-        {i18n.t('collections:items.empty')}
+      <EmptyList icon={tabIcon(ns)} compact>
+        {i18n.t(`${ns}:items.empty`)}
       </EmptyList>
     );
   }
 
   return (
-    <Box component="section" aria-label={collection.title || i18n.t('collections:mTitle')}>
+    <Box component="section" aria-label={collection.title || i18n.t(`${ns}:mTitle`)}>
       {viewing &&
         <Stepper
           mediumId={viewing}
           items={given}
           open
+          // An album's light box plays as a slide show too.
+          slideshow={isAlbum}
           handleClose={() => { setViewing(null); }}
         />}
-      <FixedColumns count={columns}>
-        <Masonry>
-          {items.map((item) => {
-            return (
-              <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
-                <MediaListItem medium={item} viewer={viewer} handleView={setViewing} />
-              </Box>
-            );
-          })}
-        </Masonry>
-      </FixedColumns>
+      {isAlbum ?
+        <AlbumPictures
+          items={given.allIds.map((id) => { return given.byId[id]; })}
+          columns={Math.max(columns, 2)}
+          onView={setViewing}
+        /> :
+        <FixedColumns count={columns}>
+          <Masonry>
+            {items.map((item) => {
+              return (
+                <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
+                  <MediaListItem medium={item} viewer={viewer} handleView={setViewing} />
+                </Box>
+              );
+            })}
+          </Masonry>
+        </FixedColumns>}
     </Box>
   );
 };

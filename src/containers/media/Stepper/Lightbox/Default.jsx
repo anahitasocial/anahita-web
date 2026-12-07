@@ -46,6 +46,7 @@ const MediumStepperLightboxDefault = ({
   handleClose = null,
   alone = false,
   toggleAlone = null,
+  slideshow = null,
 }) => {
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
   const fileCount = photoFiles.countOf(medium);
@@ -89,6 +90,7 @@ const MediumStepperLightboxDefault = ({
         handleNext={handleNext}
         handlePrev={handlePrev}
         handleClose={handleClose}
+        slideshow={slideshow}
       />
     );
   }
@@ -112,6 +114,7 @@ const MediumStepperLightboxDefault = ({
           alone={alone}
           toggleAlone={toggleAlone}
           handleClose={handleClose}
+          slideshow={slideshow}
         />
         {/* Kept while the picture is alone, so the replies and what was
             typed are there when it is shown again (row 202). */}
@@ -171,6 +174,7 @@ MediumStepperLightboxDefault.propTypes = {
   // way there and back; null where it cannot be (useAlone.js, row 202).
   alone: PropTypes.bool,
   toggleAlone: PropTypes.func,
+  slideshow: PropTypes.object,
 };
 
 export default withStyles(MediumStepperLightboxDefault, styles);

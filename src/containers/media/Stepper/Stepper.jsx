@@ -92,6 +92,7 @@ const MediaStepperView = ({
   handleNext,
   handlePrev,
   handleEdit = null,
+  slideshow = null,
   handleCancel,
   handleOnChange,
   handleOnSubmit,
@@ -178,6 +179,7 @@ const MediaStepperView = ({
         handleClose={handleClose}
         alone={alone}
         toggleAlone={canAlone ? toggleAlone : null}
+        slideshow={slideshow}
         fileIndex={fileIndex}
         handleFileIndex={handleFileIndex}
         editing={isEditing}
@@ -258,6 +260,11 @@ MediaStepperView.propTypes = {
   handlePrev: PropTypes.func.isRequired,
   // None where the posts are of several kinds, as a collection's.
   handleEdit: PropTypes.func,
+  // An album's slide show, where there is more than one picture to show.
+  slideshow: PropTypes.shape({
+    playing: PropTypes.bool,
+    toggle: PropTypes.func,
+  }),
   handleCancel: PropTypes.func.isRequired,
   handleOnChange: PropTypes.func.isRequired,
   handleOnSubmit: PropTypes.func.isRequired,

@@ -30,6 +30,8 @@ MediumStepperLightbox.propTypes = {
   // The picture alone in the window, and the way there and back (row 202).
   alone: PropTypes.bool,
   toggleAlone: PropTypes.func,
+  // An album's slide show: Play and pause over the picture.
+  slideshow: PropTypes.object,
 };
 
 export default MediumStepperLightbox;

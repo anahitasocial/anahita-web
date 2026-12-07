@@ -53,11 +53,30 @@ describe('who may add a post to a collection', () => {
   });
 });
 
+describe('who may add a photo to an album', () => {
+  const photo = { id: 71, type: 'node.medium.photo-service.photo.v1' };
+  const album = { id: 12, type: 'node.medium.anthology-service.album.v1' };
+  const withAlbums = { offers: { posts: ['note', 'photo', 'album'] } };
+
+  it('is somebody signed in, with a photo, on a server with albums', () => {
+    expect(canCollect(naomi, photo, withAlbums, 'album')).toBe(true);
+    expect(canCollect(naomi, photo, withCollections, 'album')).toBe(false);
+  });
+
+  it('is nobody with a note, a reply or an album', () => {
+    expect(canCollect(naomi, note, withAlbums, 'album')).toBe(false);
+    expect(canCollect(naomi, { ...photo, rootId: 3 }, withAlbums, 'album')).toBe(false);
+    expect(canCollect(naomi, album, withAlbums, 'album')).toBe(false);
+    expect(canCollect(naomi, album, { offers: { posts: ['album', 'collection'] } })).toBe(false);
+  });
+});
+
 describe('a refusal', () => {
   it('says why, where the server said', () => {
     expect(failureOf({ response: { status: 429 } })).toBe('collections:add.tooMany');
     expect(failureOf({ response: { status: 422, data: { error: 'collection_full' } } })).toBe('collections:add.full');
     expect(failureOf({ response: { status: 500 } })).toBe('collections:add.failed');
+    expect(failureOf({ response: { status: 422, data: { error: 'collection_full' } } }, 'albums')).toBe('albums:add.full');
     expect(failureOf(null)).toBe('collections:add.failed');
   });
 });

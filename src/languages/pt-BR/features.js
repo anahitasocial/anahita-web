@@ -48,6 +48,7 @@ export default {
     addPermissions: {
       title: 'Permissões',
       collection: 'Quem pode criar coleções e adicionar a elas?',
+      album: 'Quem pode criar álbuns e adicionar a eles?',
       comment: 'Quem pode responder?',
       like: 'Quem pode curtir?',
     },

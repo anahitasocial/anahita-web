@@ -11,6 +11,7 @@ import { connect } from 'react-redux';
 
 import ControlLike from '../../likes/controls/Like';
 import MediaStepperView from './Stepper';
+import useSlideshow from './useSlideshow';
 import MEDIUM_DEFAULT from '../../../proptypes/MediumDefault';
 import PersonType from '../../../proptypes/Person';
 import MediaType from '../../../proptypes/Media';
@@ -41,6 +42,7 @@ const MediaStepper = ({
   isFetching,
   open,
   given = false,
+  slideshow = false,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -174,6 +176,14 @@ const MediaStepper = ({
     setFields({ ...newFields });
   }, [fields, current, editItem, handleCancel]);
 
+  // An album's slide show: Play in the light box.
+  const show = useSlideshow({
+    enabled: slideshow,
+    hasNext,
+    handleNext,
+    editing: isEditing,
+  });
+
   const Like = useMemo(() => {
     if (!medium) return null;
     return ControlLike(getNamespace(medium));
@@ -203,6 +213,7 @@ const MediaStepper = ({
       handleNext={handleNext}
       handlePrev={handlePrev}
       handleEdit={given ? null : handleEdit}
+      slideshow={show.canPlay ? show : null}
       handleCancel={handleCancel}
       handleOnChange={handleOnChange}
       handleOnSubmit={handleOnSubmit}
@@ -227,6 +238,8 @@ MediaStepper.propTypes = {
   // The posts were given (`items`), not the namespace's list: no edit
   // here, which goes through the namespace's own actions.
   given: PropTypes.bool,
+  // Play and pause, stepping on by itself: an album's (useSlideshow).
+  slideshow: PropTypes.bool,
 };
 
 const mapStateToProps = (namespace) => {

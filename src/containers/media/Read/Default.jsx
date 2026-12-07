@@ -127,9 +127,10 @@ const MediumReadDefault = ({
           </time>
           {takenOn &&
           <span>{i18n.t('photos:camera.takenOn', { date: takenOn })}</span>}
-          {/* A collection's size: the posts in it the viewer may see. */}
+          {/* A collection's size: the posts in it the viewer may see, or
+              an album's photos. */}
           {items && medium.itemCount != null &&
-          <span>{i18n.t('collections:count', { count: medium.itemCount })}</span>}
+          <span>{i18n.t(`${utils.node.getNamespace(medium)}:count`, { count: medium.itemCount })}</span>}
           {access}
           <WrittenBy node={medium} />
         </SubheaderRow>

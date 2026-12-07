@@ -42,6 +42,7 @@ import audio from './audio';
 import media from './media';
 import topics from './topics';
 import articles from './articles';
+import albums from './albums';
 import collections from './collections';
 import socialgraph from './socialgraph';
 import hashtags from './hashtags';
@@ -101,6 +102,7 @@ export default {
   media,
   topics,
   articles,
+  albums,
   collections,
   socialgraph,
   hashtags,

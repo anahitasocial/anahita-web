@@ -8,7 +8,6 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditIcon from '@mui/icons-material/EditOutlined';
 import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
-import CollectIcon from '@mui/icons-material/LibraryAddOutlined';
 
 import MenuItemLabel from '../../components/MenuItemLabel';
 
@@ -69,8 +68,10 @@ const FeedItemMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, node.author);
   const report = useReport(viewer, node);
-  // Put in one of the viewer's collections (roadmap row 66).
+  // Put in one of the viewer's collections, or a photo in an album
+  // (roadmap row 66).
   const collect = useAddToCollection(viewer, node);
+  const toAlbum = useAddToCollection(viewer, node, 'album');
 
   return (
     <>
@@ -130,17 +131,20 @@ const FeedItemMenu = ({
           onDone={handleClose}
           key={`post-save-${node.id}`}
         />
-        {collect.canAdd &&
+        {[collect, toAlbum].map((each) => {
+          return each.canAdd &&
           <MenuItem
+            key={each.label}
             onClick={() => {
               handleClose();
-              collect.open();
+              each.open();
             }}
           >
-            <MenuItemLabel icon={<CollectIcon fontSize="small" />}>
-              {i18n.t('collections:add.menu')}
+            <MenuItemLabel icon={each.icon}>
+              {each.label}
             </MenuItemLabel>
-          </MenuItem>}
+          </MenuItem>;
+        })}
         {canPin &&
           <ControlPin
             medium={node}
@@ -186,6 +190,7 @@ const FeedItemMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
+      {toAlbum.dialog}
       {mute.dialog}
       <PostActivity
         post={node}

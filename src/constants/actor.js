@@ -35,5 +35,6 @@ export default {
     // address (roadmap row 137).
     audio: 'medium',
     collections: 'medium',
+    albums: 'medium',
   },
 };

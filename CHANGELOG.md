@@ -54,6 +54,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    under Reposts, quotes and collections in what one is told about. On a
    collection's page a picture opens the light box, which steps through
    its pictures and videos in its order.
+10. **Albums** (roadmap row 66): photos gathered and put in order, in an
+    Albums tab. "Add to album" in a photo's menu puts it in one, or in a
+    new one. An album's page shows its photos as an image list, whole and
+    in their own shapes, a post of several marked with how many; a
+    picture opens the light box, and **Play** there makes it a slide
+    show. Arrange and Pin to Albums work as they do for a collection.
 
 ### Changed
 

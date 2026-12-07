@@ -7,6 +7,7 @@ import actions from '../../../actions';
 import MediumStepper from '../Stepper';
 import MediaList from './List';
 import useBrowse from '../../browse/useBrowse';
+import collectionKinds from '../../../utils/collectionKinds';
 import usePins from '../../collections/usePins';
 
 // A profile's notes, photos, articles or topics, by `namespace`: the list
@@ -43,7 +44,9 @@ const MediaBrowse = ({ namespace, queryFilters, tab = '' }) => {
 
   // A profile's pinned collections come first in its Collections tab, in
   // its order, and are left out of the rest (roadmap row 66).
-  const pinned = usePins(queryFilters.oid, namespace === 'collections');
+  // A profile's pinned collections of this tab's kind, first in it.
+  const pinsHere = collectionKinds.isKind(namespace);
+  const pinned = usePins(namespace, queryFilters.oid, pinsHere);
 
   const [currentId, setCurrentId] = useState(null);
   const [stepperOpen, setStepperOpen] = useState(false);
@@ -73,7 +76,7 @@ const MediaBrowse = ({ namespace, queryFilters, tab = '' }) => {
       )}
       <MediaList
         items={items}
-        pinned={namespace === 'collections' ? pinned : []}
+        pinned={pinsHere ? pinned : []}
         namespace={namespace}
         tab={tab}
         viewer={viewer}

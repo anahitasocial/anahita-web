@@ -74,7 +74,7 @@ export const moved = (ids, activeId, overId) => {
 
 // One post, a row of one height, dragged by its handle: the rest of the
 // row is left to scroll the list with, on a touch screen.
-const Row = ({ post, disabled }) => {
+const Row = ({ post, ns, disabled }) => {
   const {
     attributes,
     listeners,
@@ -105,7 +105,7 @@ const Row = ({ post, disabled }) => {
         ref={setActivatorNodeRef}
         {...attributes}
         {...listeners}
-        aria-label={i18n.t('collections:arrange.handle', { name: nameOf(post) })}
+        aria-label={i18n.t(`${ns}:arrange.handle`, { name: nameOf(post) })}
         disabled={disabled}
         sx={{ touchAction: 'none', cursor: isDragging ? 'grabbing' : 'grab', mr: 1 }}
       >
@@ -131,21 +131,24 @@ const Row = ({ post, disabled }) => {
 
 Row.propTypes = {
   post: PropTypes.object.isRequired,
+  ns: PropTypes.string.isRequired,
   disabled: PropTypes.bool.isRequired,
 };
 
 // Why the order was not kept, in words.
-export const failureOf = (error) => {
+export const failureOf = (error, ns = 'collections') => {
   const data = error && error.response && error.response.data;
   return data && data.error === 'order_mismatch' ?
-    'collections:arrange.changed' :
-    'collections:arrange.failed';
+    `${ns}:arrange.changed` :
+    `${ns}:arrange.failed`;
 };
 
 // Arrange (roadmap row 66): a collection's posts as a list, dragged into
 // the order they are to be in, by a handle, with a finger, a mouse or the
 // keyboard. Nothing changes until Save. Full screen on a mobile.
 const ArrangeDialog = ({ collection, onClose }) => {
+  // Its kind's address and words: /collections, /albums.
+  const ns = utils.node.getNamespace(collection);
   const dispatch = useDispatch();
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const [posts, setPosts] = useState(null);
@@ -154,7 +157,7 @@ const ArrangeDialog = ({ collection, onClose }) => {
 
   useEffect(() => {
     let current = true;
-    apis.collections.browseItems(collection.id).then((response) => {
+    apis[ns].browseItems(collection.id).then((response) => {
       if (current) {
         const read = response.data.data || [];
         setPosts(read);
@@ -181,24 +184,24 @@ const ArrangeDialog = ({ collection, onClose }) => {
 
   // What a screen reader is told, in the viewer's language.
   const accessibility = {
-    screenReaderInstructions: { draggable: i18n.t('collections:arrange.instructions') },
+    screenReaderInstructions: { draggable: i18n.t(`${ns}:arrange.instructions`) },
     announcements: {
       onDragStart: ({ active }) => {
-        return i18n.t('collections:arrange.picked', { name: named(active.id) });
+        return i18n.t(`${ns}:arrange.picked`, { name: named(active.id) });
       },
       onDragOver: ({ active, over }) => {
         return over ?
-          i18n.t('collections:arrange.over', { name: named(active.id), place: placeOf(over.id) }) :
+          i18n.t(`${ns}:arrange.over`, { name: named(active.id), place: placeOf(over.id) }) :
           undefined;
       },
       onDragEnd: ({ active, over }) => {
-        return i18n.t('collections:arrange.dropped', {
+        return i18n.t(`${ns}:arrange.dropped`, {
           name: named(active.id),
           place: placeOf(over ? over.id : active.id),
         });
       },
       onDragCancel: ({ active }) => {
-        return i18n.t('collections:arrange.cancelled', { name: named(active.id) });
+        return i18n.t(`${ns}:arrange.cancelled`, { name: named(active.id) });
       },
     },
   };
@@ -212,12 +215,12 @@ const ArrangeDialog = ({ collection, onClose }) => {
 
   const handleSave = () => {
     setSaving(true);
-    apis.collections.editOrder(collection.id, ids).then(() => {
+    apis[ns].editOrder(collection.id, ids).then(() => {
       announceItemsChanged(collection.id);
-      dispatch(actions.app.alert.success(i18n.t('collections:arrange.saved')));
+      dispatch(actions.app.alert.success(i18n.t(`${ns}:arrange.saved`)));
       onClose();
     }).catch((error) => {
-      dispatch(actions.app.alert.error(i18n.t(failureOf(error))));
+      dispatch(actions.app.alert.error(i18n.t(failureOf(error, ns))));
       setSaving(false);
     });
   };
@@ -234,18 +237,18 @@ const ArrangeDialog = ({ collection, onClose }) => {
       aria-labelledby={titleId}
     >
       <DialogTitle id={titleId}>
-        {i18n.t('collections:arrange.title')}
+        {i18n.t(`${ns}:arrange.title`)}
       </DialogTitle>
       <DialogContent dividers sx={{ px: 1 }}>
         {!posts && <Progress />}
         {posts && posts.length === 0 &&
           <EmptyList compact>
-            {i18n.t('collections:items.empty')}
+            {i18n.t(`${ns}:items.empty`)}
           </EmptyList>}
         {posts && posts.length > 0 &&
           <>
             <Typography variant="body2" color="text.secondary" sx={{ px: 1, pb: 1 }}>
-              {i18n.t('collections:arrange.explain')}
+              {i18n.t(`${ns}:arrange.explain`)}
             </Typography>
             <DndContext
               sensors={sensors}
@@ -256,7 +259,7 @@ const ArrangeDialog = ({ collection, onClose }) => {
               <SortableContext items={ids} strategy={verticalListSortingStrategy}>
                 <List component="ol" disablePadding>
                   {ids.map((id) => {
-                    return <Row key={id} post={byId[id]} disabled={saving} />;
+                    return <Row key={id} post={byId[id]} ns={ns} disabled={saving} />;
                   })}
                 </List>
               </SortableContext>

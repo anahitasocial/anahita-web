@@ -183,8 +183,8 @@ empty only then. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
 | Home | `feed/Leaders` | `feed/components/Items.jsx` |
 | A custom feed | `feed/Custom` | `feed/components/Items.jsx` |
 | A profile's posts, replies, reposts, tagged | `feed/Actor` | `feed/components/ActorItems.jsx` |
-| A profile's notes, photos, articles, topics, collections | `media/Browse` | `media/Browse/List.jsx` |
-| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry |
+| A profile's notes, photos, articles, topics, collections, albums | `media/Browse` | `media/Browse/List.jsx` |
+| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry; an album's photos as an image list (`AlbumPictures.jsx`) |
 | A hashtag's or a location's posts | `inbounds/Browse` | its cards, in a masonry |
 | People, groups and events | `actors/Browse` | its cards, in a masonry |
 | Search | `search/Browse/SearchList.jsx` | its cards, in a masonry |
@@ -302,7 +302,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (the two icons beside its ⋮, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in a third beside two columns of its posts, or its posts alone in three; one column on a mobile (`collections/Layout.jsx`; roadmap row 66) |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (the two icons beside its ⋮, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in a third beside two columns of its posts, or its posts alone in three; one column on a mobile (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1825,6 +1825,18 @@ It is private end to end: the server never says who saved a post. The page
 says so in one line under its title. The mark is told to every list on the page (`POST_SAVED_CHANGED`,
 handled in `reducers/create.js`).
 
+### Kinds of collection
+
+A collection comes in kinds, each a type of its own at its own address
+(anahita-services `docs/collections.md`): a **collection**, which holds any
+post, and an **album**, which holds photos alone. What tells them apart in
+the app is one table, `utils/collectionKinds.js`: each kind's name, its
+namespace (`collections`, `albums`) and what it may hold. Add to, Arrange,
+pins, the posts on its page and the light box read the kind from the
+node's namespace and use that kind's address (`api/collections.js` makes
+the same functions for each) and its strings (`collections:`, `albums:`).
+A profile has a tab for each kind the server offers.
+
 ### Adding to a collection
 
 "Add to collection" in a post's menu, after Save, opens a dialog listing
@@ -1840,7 +1852,9 @@ six collections. A full collection (100 posts) and too many added in an hour
 The item is there for a signed-in viewer, on a post that is not a reply and
 not a collection itself, when the server offers collections
 (`useAddToCollection.jsx`, a hook as `useReport` is), in a post's own menu and
-in the feed's.
+in the feed's. "Add to album" beside it is the same dialog for albums, on a
+photo alone, when the server offers albums (`useAddToCollection(viewer,
+post, 'album')`).
 
 ### Arranging a collection
 
@@ -1870,17 +1884,32 @@ them; a note or an article opens its own page, and is passed over
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
 
+### An album's page and its slide show
+
+An album's photos are a masonry image list (MUI's `ImageList`,
+`variant="masonry"`), each picture whole, in its own shape: three columns
+with the posts alone, two beside its details and on a mobile
+(`containers/collections/AlbumPictures.jsx`). A post of several photos
+shows its first, marked with how many. A picture opens the light box,
+which steps through the whole album, each photo of a post and then the
+next post. There it has **Play**: the light box steps on by itself every
+four seconds, stops at the last picture, and Pause stops it sooner; stepping
+by hand while it plays starts the wait again (`media/Stepper/useSlideshow.js`,
+`SlideshowButton.jsx`; the `slideshow` prop of `media/Stepper`). The button
+is over the picture, beside ⓘ on a wider screen and in the top bar on a
+mobile.
+
 ### Pinned collections
 
 "Pin to Collections" in a collection's menu, for whoever runs its profile
 (`authorized.pin`, as for Pin to profile), puts it first in the profile's
-Collections tab, marked Pinned; "Unpin from Collections" takes it out. Up to
+Collections tab (an album's, "Pin to Albums", in its Albums tab), marked Pinned; "Unpin from Collections" takes it out. Up to
 six, in the order pinned: a new one goes last, and a seventh is refused
 (`too_many_pins`). It is apart from Pin to profile, the profile's one pinned
 post, which a collection can also be, so the two items say which they are.
 
 The whole list is sent each time (`PUT /collections/:owner_id/pins`
-`{ids}`). A profile's pins are read once and kept for every card and the
+`{ids}`). A profile's pins of each kind are read once and kept for every card and the
 tab (`containers/collections/usePins.js`, `GET
 /collections/:owner_id/pins`), and a change is told to them all
 (`PINS_CHANGED`). The tab draws the pinned ones first and leaves them out of

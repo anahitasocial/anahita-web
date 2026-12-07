@@ -12,7 +12,6 @@ import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import CollectIcon from '@mui/icons-material/LibraryAddOutlined';
 
 import MenuItemLabel from '../../components/MenuItemLabel';
 
@@ -95,8 +94,10 @@ const MediaMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, medium.author);
   const report = useReport(viewer, medium);
-  // Put in one of the viewer's collections (roadmap row 66).
+  // Put in one of the viewer's collections, or a photo in an album
+  // (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
+  const toAlbum = useAddToCollection(viewer, medium, 'album');
   // Tie it to a location; its Locations card shows once it has one.
   const locate = useAddLocation(viewer, medium);
   // A collection's posts dragged into a new order.
@@ -213,17 +214,20 @@ const MediaMenu = ({
           onDone={handleClose}
           key={`post-save-${medium.id}`}
         />
-        {collect.canAdd &&
+        {[collect, toAlbum].map((each) => {
+          return each.canAdd &&
           <MenuItem
+            key={each.label}
             onClick={() => {
               handleClose();
-              collect.open();
+              each.open();
             }}
           >
-            <MenuItemLabel icon={<CollectIcon fontSize="small" />}>
-              {i18n.t('collections:add.menu')}
+            <MenuItemLabel icon={each.icon}>
+              {each.label}
             </MenuItemLabel>
-          </MenuItem>}
+          </MenuItem>;
+        })}
         {locate.canAdd &&
           <MenuItem
             onClick={() => {
@@ -320,6 +324,7 @@ const MediaMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
+      {toAlbum.dialog}
       {locate.dialog}
       {arrange.dialog}
       {mute.dialog}

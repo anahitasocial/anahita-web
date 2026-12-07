@@ -12,6 +12,7 @@ import warnings from './warnings';
 import saved from './saved';
 import citations from './citations';
 import collections from './collections';
+import collectionKinds from '../utils/collectionKinds';
 import searchPreferences from './searchPreferences';
 import reposts from './reposts';
 import graphAccess from './graphAccess';
@@ -126,7 +127,9 @@ const namespaces = {
   ],
   media: [
     'articles',
-    // Posts gathered, in order (roadmap row 66): anthology-service's.
+    // Posts gathered, in order (roadmap row 66): anthology-service's,
+    // in its kinds (utils/collectionKinds).
+    'albums',
     'collections',
     'notes',
     'photos',
@@ -230,11 +233,13 @@ apis.photos = {
   },
 };
 
-// What only a collection has: the posts in it.
-apis.collections = {
-  ...apis.collections,
-  ...collections,
-};
+// What only a collection has, of every kind: the posts in it.
+collectionKinds.NAMESPACES.forEach((ns) => {
+  apis[ns] = {
+    ...apis[ns],
+    ...collections(ns),
+  };
+});
 
 namespaces.nodes.forEach((ns) => {
   apis[ns] = createApi(ns);

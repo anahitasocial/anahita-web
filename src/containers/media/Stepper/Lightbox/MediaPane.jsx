@@ -21,6 +21,7 @@ import VideoPlayer from '../../../../components/VideoPlayer';
 import { WarningVeil } from '../../../../components/WarningCover';
 import i18n from '../../../../languages';
 import photoFiles from '../../../../utils/photoFiles';
+import SlideshowButton from '../SlideshowButton';
 import StepButton, { labelOf } from './StepButton';
 import useFullScreen, { tooltipInFullScreen } from './useFullScreen';
 import { isTypingTarget } from './useAlone';
@@ -79,6 +80,7 @@ const MediaPane = ({
   alone = false,
   toggleAlone = null,
   handleClose = null,
+  slideshow = null,
 }) => {
   // On a mobile (Immersive.jsx) the screen is the picture's: a tap is the
   // lightbox's to answer, and what is over the picture is in its bars.
@@ -325,8 +327,10 @@ const MediaPane = ({
         </ZoomButton>}
       {!isZoomed && !hasRow && !canZoom && !immersive && image}
       {/* Top right: full screen and back, and out of a zoom. */}
-      {!immersive && (canFullScreen || isZoomed || toggleAlone) &&
+      {!immersive && (canFullScreen || isZoomed || toggleAlone || slideshow) &&
         <div className={clsx(classes.zoomExit, fading)}>
+          {slideshow && !isZoomed &&
+            <SlideshowButton slideshow={slideshow} className={classes.overlayNavButton} />}
           {toggleAlone && !isFullScreen &&
             <Tooltip title={detailsLabel} slotProps={tooltipInFullScreen}>
               <IconButton
@@ -396,6 +400,8 @@ MediaPane.propTypes = {
   // and out of the lightbox, whose bar is gone then (row 202).
   alone: PropTypes.bool,
   toggleAlone: PropTypes.func,
+  // An album's slide show, Play and pause by the buttons over the picture.
+  slideshow: PropTypes.object,
   handleClose: PropTypes.func,
 };
 

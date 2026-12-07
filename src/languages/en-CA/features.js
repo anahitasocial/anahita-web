@@ -48,6 +48,7 @@ export default {
     addPermissions: {
       title: 'Permissions',
       collection: 'Who can make collections and add to them?',
+      album: 'Who can make albums and add to them?',
       comment: 'Who can reply?',
       like: 'Who can like?',
     },
