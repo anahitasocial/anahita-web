@@ -257,6 +257,13 @@ kept in their browser, and Reset goes back to the theme's. A palette chosen
 replaces the theme's `primary` and `secondary` only
 ([Anahita's colours](plans/colours.md#the-colour-picker-2026-10-26)).
 
+The theme's dark page, `palette.background.default` in dark mode
+(`#303030`, from `styles/neutrals.js`, unless the theme gives its own), is
+also the ground of a profile's link card, which web-shell draws where the
+profile's link is shared. The build writes it into `index.html` as
+`anahita-dark-page`, reading only the theme's `styles` module for it
+(`vite.config.mjs`).
+
 **Corners.** How round the corners of cards, dialogs, menus, fields and
 buttons are is the app's, set when it is built, with Material UI's names for
 its shape tokens: `none` (square), `sm` (4 pixels), `md` (8), `lg` (16) or

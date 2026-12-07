@@ -2,6 +2,7 @@ import { createTheme } from '@mui/material/styles';
 import { colors } from '@mui/material';
 import assets from '../assets';
 import { CORNER_RADII } from '../utils/corners';
+import NEUTRALS from './neutrals';
 
 const { red } = colors;
 const { styles } = assets;
@@ -21,9 +22,7 @@ const v4Look = (prefersDarkMode) => {
       },
     },
     palette: {
-      background: prefersDarkMode
-        ? { default: '#303030', paper: '#424242' }
-        : { default: '#fafafa', paper: '#fff' },
+      background: { ...NEUTRALS[prefersDarkMode ? 'dark' : 'light'] },
     },
     components: {
       MuiAppBar: {
