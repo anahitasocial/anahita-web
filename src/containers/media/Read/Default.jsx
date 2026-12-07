@@ -37,7 +37,7 @@ import SubheaderRow from '../../../components/SubheaderRow';
 import Pictures from './Pictures';
 import useMediumRead from './useMediumRead';
 import CollectionLayout from '../../collections/Layout';
-import useFeedView, { COLLECTIONS } from '../../feeds/useFeedView';
+import useFeedView, { COLLECTIONS, COLUMNS, GRID } from '../../feeds/useFeedView';
 import FeedViewToggle from '../../../components/FeedViewToggle';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
@@ -113,10 +113,13 @@ const MediumReadDefault = ({
   const showSlides = Boolean(items) && isAlbum && canPlay(itemCount) && !inDialog;
   const switcher = (showViews || showSlides) ? (
     <FeedViewToggle
-      view={collectionView.view}
+      // One choice is kept for every collection; Grid, an album's alone,
+      // is Masonry on a collection of posts.
+      view={!isAlbum && collectionView.view === GRID ? COLUMNS : collectionView.view}
       onChoose={collectionView.chooseView}
       views={showViews}
       collection
+      grid={isAlbum}
       onSlideshow={showSlides ? () => { playAlbum(medium.id); } : null}
     />
   ) : null;

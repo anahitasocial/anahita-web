@@ -61,6 +61,7 @@ export default {
   // details and replies beside its posts, or its posts alone.
   views: {
     beside: 'Côte à côte',
+    masonry: 'Mosaïque',
     grid: 'Grille',
   },
 };

@@ -23,7 +23,8 @@ import utils from '../../utils';
 // last, as they grow the most, with room to be read. Its posts are the other
 // half: an album's pictures in two columns, a collection's cards in one
 // (the user, 2026-12-07). On a narrow screen everything is one column: the
-// collection, its details, its posts, its replies.
+// collection, its details, its posts, its replies; an album's pictures
+// there are a grid of squares (the user, 2026-12-07).
 const CollectionLayout = ({
   medium,
   post,
@@ -57,7 +58,7 @@ const CollectionLayout = ({
         <Stack spacing={{ xs: 0, sm: 2 }} useFlexGap>
           {post}
           {details}
-          {React.cloneElement(items, { columns: 1 })}
+          {React.cloneElement(items, { columns: 1, square: true })}
           {replies}
         </Stack>
       </PageColumn>
@@ -69,7 +70,11 @@ const CollectionLayout = ({
       <PageColumn wide>
         <Stack spacing={2} useFlexGap>
           {post}
-          {React.cloneElement(items, { columns: isLarge ? alone : alone - 1 })}
+          {React.cloneElement(items, {
+            columns: isLarge ? alone : alone - 1,
+            // An album's pictures in squares, if that is the choice.
+            square: isAlbum && view.grid,
+          })}
         </Stack>
       </PageColumn>
     );
@@ -113,6 +118,7 @@ CollectionLayout.propTypes = {
   // How its posts are laid out (useFeedView, COLLECTIONS).
   view: PropTypes.shape({
     sideTabs: PropTypes.bool,
+    grid: PropTypes.bool,
   }).isRequired,
   replies: PropTypes.node,
   locations: PropTypes.element,

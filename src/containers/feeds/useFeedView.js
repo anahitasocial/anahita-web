@@ -9,6 +9,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // none (roadmap row 139). On a narrow screen there is one column either way.
 export const STREAM = 'stream';
 export const COLUMNS = 'columns';
+// An album's pictures alone, as a grid of squares (the user, 2026-12-07).
+export const GRID = 'grid';
 export const FEEDS = 'feeds';
 export const PROFILES = 'profiles';
 // A collection's page: its details beside its posts, or its posts alone in
@@ -35,7 +37,7 @@ export const siteView = () => {
 const rememberedView = (key, first = siteView) => {
   try {
     const kept = window.localStorage.getItem(key);
-    return kept === COLUMNS || kept === STREAM ? kept : first();
+    return [COLUMNS, STREAM, GRID].includes(kept) ? kept : first();
   } catch (e) {
     return first();
   }
@@ -63,6 +65,8 @@ const useFeedView = (place = FEEDS) => {
     view,
     isWide,
     columns: isWide && view === COLUMNS,
+    // An album's pictures alone, in squares.
+    grid: isWide && view === GRID,
     // One post under another, with the tabs beside them.
     sideTabs: isWide && view === STREAM,
     chooseView: (chosen) => {

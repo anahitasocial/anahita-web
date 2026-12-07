@@ -302,7 +302,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Grid, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in half the page beside its posts, a collection's in one column and an album's pictures in two, or its posts alone, a collection's in three columns and an album's in four, a column fewer below 1200 pixels; one column on a mobile. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id`, `/albums/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, and for an album Grid too, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its Locations, Cited by and replies in half the page beside its posts, a collection's in one column and an album's pictures in two, or its posts alone, a collection's in three columns and an album's in four, a column fewer below 1200 pixels; one column on a mobile, an album's pictures there a grid of squares. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1929,9 +1929,16 @@ store; given, it has no Edit, which goes through a namespace's own actions.
 ### An album's page
 
 An album's photos are a masonry, each picture whole, in its own shape:
-four columns with the posts alone, two beside its details and on a mobile
+four columns with the posts alone, two beside its details
 (`containers/collections/AlbumPictures.jsx`), 16 pixels apart, as cards
-are. It reads across each row, in the album's order: the tiles are dealt
+are. Grid, the third choice of an album's layouts, lays them out alone as
+squares of one size instead, as many across and as far apart (`GRID` in
+`useFeedView`, MUI's GridView icon; Masonry's is Dashboard). Below 900
+pixels they are always squares, three across on a mobile and four on a
+tablet, 8 pixels apart and 16 from the edges. Squares carry no words; the
+light box shows them (`SquareGrid`, `square`; the user, 2026-12-07). A
+collection of posts has no Grid, and shows Masonry when Grid was chosen
+on an album, the choice being one for every collection. It reads across each row, in the album's order: the tiles are dealt
 into the columns in turn, the first to the first, the second to the
 second (`columnsOf`; the user, 2026-12-07), and each tells a screen reader
 its place in the whole (`aria-posinset`). Each picture is a tile of its

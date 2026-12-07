@@ -39,7 +39,7 @@ export const viewable = (items) => {
 // who could see it anyway: the server leaves the rest out. A collection
 // holds at most 100, read in one page. An album's are its photos alone, in
 // an image list, two columns at least.
-const CollectionItems = ({ collection, columns = 3 }) => {
+const CollectionItems = ({ collection, columns = 3, square = false }) => {
   // Its kind's address and words: /collections, /albums.
   const ns = utils.node.getNamespace(collection);
   const isAlbum = ns === 'albums';
@@ -199,7 +199,10 @@ const CollectionItems = ({ collection, columns = 3 }) => {
         {isAlbum ?
           <AlbumPictures
             items={given.allIds.map((id) => { return given.byId[id]; })}
-            columns={Math.max(columns, 2)}
+            // A masonry has two columns at least; squares on a narrow
+            // screen (one column) choose their own.
+            columns={square ? columns : Math.max(columns, 2)}
+            square={square}
             onView={view}
           /> :
           <FixedColumns count={columns}>
@@ -230,6 +233,8 @@ CollectionItems.propTypes = {
   }).isRequired,
   // How many columns, where it is wide enough for more than one.
   columns: PropTypes.number,
+  // An album's pictures as a grid of squares, on a narrow screen.
+  square: PropTypes.bool,
 };
 
 export default CollectionItems;

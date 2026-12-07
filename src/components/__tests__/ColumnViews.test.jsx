@@ -8,7 +8,7 @@ import EmptyList from '../EmptyList';
 import Masonry, { FixedColumns } from '../BreakpointMasonry';
 import { useTabbedList } from '../SideTabs';
 import useFeedView, {
-  COLUMNS, STREAM, PROFILES,
+  COLLECTIONS, COLUMNS, GRID, STREAM, PROFILES,
 } from '../../containers/feeds/useFeedView';
 
 describe('the views of a feed', () => {
@@ -118,6 +118,21 @@ describe('the views of a feed', () => {
       draw(both);
       expect(seen.columns).toBe(true);
       expect(profile.view).toBe(STREAM);
+    });
+
+    it('keeps an album\'s Grid, squares and nothing else', () => {
+      wide(true);
+      window.localStorage.setItem('collection.feedView', GRID);
+      let album;
+      const Album = () => {
+        album = useFeedView(COLLECTIONS);
+        return null;
+      };
+      draw(<Album />);
+      expect(album.view).toBe(GRID);
+      expect(album.grid).toBe(true);
+      expect(album.columns).toBe(false);
+      expect(album.sideTabs).toBe(false);
     });
 
     it('has neither on a narrow screen, whatever was chosen', () => {
