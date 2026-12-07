@@ -1820,6 +1820,23 @@ It is private end to end: the server never says who saved a post. The page
 says so in one line under its title. The mark is told to every list on the page (`POST_SAVED_CHANGED`,
 handled in `reducers/create.js`).
 
+### Adding to a collection
+
+"Add to collection" in a post's menu, after Save, opens a dialog listing
+the viewer's own collections, each with a checkbox: ticked when the post is
+in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
+out at once (`PUT` and `DELETE /collections/:id/items/:post_id`); there is
+no Save. "New collection" at the top turns into a title field: Enter makes
+the collection, with the viewer's default audience, and puts the post in it,
+first in the list and ticked; Escape backs out. A search field appears past
+six collections. A full collection (100 posts) and too many added in an hour
+(200) each say so in the dialog (`containers/collections/AddToCollectionDialog.jsx`).
+
+The item is there for a signed-in viewer, on a post that is not a reply and
+not a collection itself, when the server offers collections
+(`useAddToCollection.jsx`, a hook as `useReport` is), in a post's own menu and
+in the feed's.
+
 ### A post's interactions
 
 "Interactions" is a dialog about a post: who liked it, reposted it, quoted

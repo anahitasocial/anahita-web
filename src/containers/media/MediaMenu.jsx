@@ -12,6 +12,7 @@ import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import CollectIcon from '@mui/icons-material/LibraryAddOutlined';
 
 import MenuItemLabel from '../../components/MenuItemLabel';
 
@@ -31,6 +32,7 @@ import { DownloadSwitchMenuItem } from '../controls/medium/Download';
 import ControlAudioCover from '../controls/medium/AudioCover';
 import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
+import useAddToCollection from '../collections/useAddToCollection';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
 
@@ -90,6 +92,8 @@ const MediaMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, medium.author);
   const report = useReport(viewer, medium);
+  // Put in one of the viewer's collections (roadmap row 66).
+  const collect = useAddToCollection(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
   // order, their descriptions, and which there are.
   const canEditPhotos = canEdit && getNamespace(medium) === 'photos';
@@ -189,6 +193,17 @@ const MediaMenu = ({
           onDone={handleClose}
           key={`post-save-${medium.id}`}
         />
+        {collect.canAdd &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              collect.open();
+            }}
+          >
+            <MenuItemLabel icon={<CollectIcon fontSize="small" />}>
+              {i18n.t('collections:add.menu')}
+            </MenuItemLabel>
+          </MenuItem>}
         {canPin &&
           <ControlPin
             medium={medium}
@@ -261,6 +276,7 @@ const MediaMenu = ({
           </MenuItem>}
       </Menu>
       {report.dialog}
+      {collect.dialog}
       {mute.dialog}
       <PostActivity
         post={medium}
