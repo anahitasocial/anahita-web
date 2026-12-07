@@ -10,6 +10,8 @@ export default {
     country: 'Country',
   },
   add: {
+    // In a profile's and a post's menu.
+    menu: 'Add location',
     search: 'Search for a location',
     noneFound: 'No location called “{{ name }}” yet.',
     noneNearby: 'No locations nearby yet. Search for one, or add it.',

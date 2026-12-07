@@ -151,7 +151,9 @@ const ActorBody = ({
         }}
       />
     ),
-    locations && <Box key="locations">{locations}</Box>,
+    // No box around it: the card draws nothing until it has a location,
+    // and an empty box would still take its gap in the column.
+    locations && React.cloneElement(locations, { key: 'locations' }),
   ].filter(Boolean);
 
   const tabList = (

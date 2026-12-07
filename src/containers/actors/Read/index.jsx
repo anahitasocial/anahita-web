@@ -35,6 +35,7 @@ import BackToTop from '../../../components/BackToTop';
 import FeedViewToggle from '../../../components/FeedViewToggle';
 import useFeedView, { PROFILES } from '../../feeds/useFeedView';
 import LocationsGadget from '../../locations/Gadget';
+import useLocations from '../../locations/useLocations';
 import MediaBrowse from '../../media/Browse';
 import Progress from '../../../components/Progress';
 import FeedActorBrowse from '../../feed/Actor';
@@ -156,6 +157,8 @@ const ActorsRead = (props) => {
   // read that comes back after a later one would put the earlier profile
   // back; it is then asked for once more.
   const isAsked = isProfileAsked(actor, id, namespace);
+  // Its locations, read here to know whether to keep room for their card.
+  const located = useLocations(isAsked ? actor : null);
   const askedAgain = useRef('');
   useEffect(() => {
     if (actor.id && !isAsked && !isFetching && askedAgain.current !== id) {
@@ -467,14 +470,15 @@ const ActorsRead = (props) => {
           filter="liked"
           key={`feed-liked-${actor.id}`}
         />}
-          // A profile from another server too (the user, 2026-10-19): the
-          // site's administrators may say where an organisation there is,
-          // as they may for any profile here. Nobody else sees an empty card.
-        locations={actor.id &&
+        // Drawn only when it has a location; one is added from the
+        // profile's menu, a profile from another server's too (the user,
+        // 2026-10-19), by the server's administrators.
+        // No column kept for it while there is none.
+        locations={located && located.length > 0 &&
         <LocationsGadget
           node={actor}
           viewer={viewer}
-          hideWhenEmpty={utils.federation.isRemote(actor)}
+          locations={located}
         />}
       />}
       <BackToTop />

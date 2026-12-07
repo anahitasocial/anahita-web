@@ -16,6 +16,7 @@ import useBlockServer from '../../controls/useBlockServer';
 import ControlFeature from '../../controls/Feature';
 import { ShareMenuItem, ofNode } from '../../controls/Share';
 import useReport from '../../reports/useReport';
+import useAddLocation from '../../locations/useAddLocation';
 import useRemoveAsSpam from '../../moderation/useRemoveAsSpam';
 import useRefuseAccount from '../../moderation/useRefuseAccount';
 
@@ -56,6 +57,8 @@ const ActorsReadControls = ({
   const showEdit = perms.canEdit(actor);
   const showFeature = isAuthenticated && perms.canFeature(actor, viewer);
   const report = useReport(viewer, actor);
+  // Where it is; its Locations card shows once it has one.
+  const locate = useAddLocation(isAuthenticated ? viewer : null, actor);
   // An administrator removing spam at once (roadmap row 102), then the
   // page read again, which finds it gone.
   const spam = useRemoveAsSpam(viewer, actor, onChanged);
@@ -139,6 +142,18 @@ const ActorsReadControls = ({
             onFeatured={setFeatured}
             key="actor-featured"
           />}
+        {locate.canAdd &&
+          <MenuItem
+            key="actor-add-location"
+            onClick={() => {
+              handleClose();
+              locate.open();
+            }}
+          >
+            <MenuItemLabel icon={locate.icon}>
+              {i18n.t('locations:add.menu')}
+            </MenuItemLabel>
+          </MenuItem>}
         {showEdit &&
           <MenuItem
             key={`actor-edit-${actor.id}`}
@@ -191,6 +206,7 @@ const ActorsReadControls = ({
       {mute.dialog}
       {server.dialog}
       {report.dialog}
+      {locate.dialog}
       {spam.dialog}
       {refuse.dialog}
     </>

@@ -1480,9 +1480,14 @@ be and its gutters. Inside it a page chooses its own width.
 centred at 600px at most on anything wider, or all of it with `wide`. Home,
 the pages of custom feeds and the event forms use it. A post's own page has
 the post and its replies under it in two thirds of the page and, in the last
-third, its Locations and Cited by, each a card, one under the other; Cited
-by only when something cites the post, here and as a tab in the light box
-(`useIsCited` in `media/Read/CitedByTab.jsx`; the user, 2026-12-07). On a narrow
+third, its Locations and Cited by, each a card, one under the other; each
+only when it has something in it, here and as a tab in the light box
+(`useIsCited` in `media/Read/CitedByTab.jsx`, `locations/useLocations.js`;
+the user, 2026-12-06). A location is added from **Add location** in the
+post's menu, or a profile's, for whoever may tie it to one
+(`locations/useAddLocation.jsx`); it tells every list of the node's locations
+on the page to read them again (`LOCATIONS_CHANGED`). The card's − takes one
+away. Past five a post's, the server refuses another, and an alert says so. On a narrow
 screen all four are one under another, at most 800px. Each stays in view beside the others. A post
 on a profile other than its author's says whose above them, as in a list. An
 article's or a topic's text there is larger, 18px (`size="reading"` in
@@ -2289,10 +2294,10 @@ draws nothing (`utils/federation.js#isAbsent`).
    and videos are not taken in from other servers, so those lists would be
    empty for ever and say the person has none; each comes back when it is
    taken in. Their replies and reposts are in what was posted, not in lists
-   of their own. Its box of locations is the server's administrators' to fill,
-   as it is for any profile here, to say where an organisation on another
-   server is (`locations/Gadget`, `hideWhenEmpty`); nobody else sees it
-   while it is empty.
+   of their own. Its locations are the server's administrators' to add,
+   from its menu, as for any profile here, to say where an organisation on
+   another server is; its Locations card shows once there is one, as every
+   profile's does.
 7. **What the server refuses** is in Server settings, under Federated
    (`settings/Fediverse.jsx`), in three tabs. **Refused servers**
    (`settings/FediverseServers.jsx`), for super administrators as every tab

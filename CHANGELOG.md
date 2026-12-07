@@ -53,6 +53,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    menu says **Unsave**, not "Remove from saved".
 2. **Cited by is shown only when something cites the post,** on its page
    and as a tab in the lightbox, and not as an empty card.
+3. **Add location is in a profile's and a post's menu,** and the
+   Locations card shows only when there is a location, here and as a tab
+   in the lightbox, rather than an empty card with its button.
 
 ### Fixed
 

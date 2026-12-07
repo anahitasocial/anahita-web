@@ -10,6 +10,8 @@ export default {
     country: 'Land',
   },
   add: {
+    // In a profile's and a post's menu.
+    menu: 'Ort hinzufügen',
     search: 'Nach einem Ort suchen',
     noneFound: 'Noch kein Ort namens „{{ name }}“.',
     noneNearby: 'Noch keine Orte in der Nähe. Such nach einem oder füge ihn hinzu.',

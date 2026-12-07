@@ -27,6 +27,7 @@ import { Blurred } from '../../../../components/WarningCover';
 import warnings from '../../../../utils/warnings';
 import WrittenBy from '../../../../components/WrittenBy';
 import StepButton from './StepButton';
+import useLocations from '../../../locations/useLocations';
 
 const {
   getAuthor,
@@ -66,6 +67,10 @@ const Details = ({
   const [tab, setTab] = useState(TABS.REPLIES);
   // Cited by is a tab only when something cites the post.
   const isCited = useIsCited(medium);
+  // And Locations only when it is tied to one.
+  const located = useLocations(medium, Boolean(locations));
+  const isLocated = Boolean(located && located.length > 0);
+  const shown = (tab === TABS.LOCATIONS && !isLocated) ? TABS.REPLIES : tab;
   const url = getURL(medium);
   const author = getAuthor(medium);
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
@@ -149,7 +154,7 @@ const Details = ({
       {(replies || locations) &&
       <Tabs
         className={classes.tabs}
-        value={tab}
+        value={shown}
         onChange={(event, value) => {
           setTab(value);
         }}
@@ -158,13 +163,14 @@ const Details = ({
         variant="fullWidth"
       >
         <Tab label={i18n.t('replies:cTitle')} value={TABS.REPLIES} />
-        <Tab label={i18n.t('locations:cTitle')} value={TABS.LOCATIONS} />
+        {isLocated &&
+        <Tab label={i18n.t('locations:cTitle')} value={TABS.LOCATIONS} />}
         {isCited &&
         <Tab label={i18n.t('media:citations.citedBy')} value={TABS.CITED_BY} />}
       </Tabs>}
-      {tab === TABS.REPLIES && replies}
-      {tab === TABS.LOCATIONS && locations}
-      {tab === TABS.CITED_BY && isCited && (replies || locations) &&
+      {shown === TABS.REPLIES && replies}
+      {shown === TABS.LOCATIONS && locations}
+      {shown === TABS.CITED_BY && isCited && (replies || locations) &&
         <CitedByTab
           medium={medium}
           scrollableTarget={scrollableTarget}

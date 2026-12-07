@@ -33,6 +33,7 @@ import ControlAudioCover from '../controls/medium/AudioCover';
 import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
+import useAddLocation from '../locations/useAddLocation';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
 
@@ -94,6 +95,8 @@ const MediaMenu = ({
   const report = useReport(viewer, medium);
   // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
+  // Tie it to a location; its Locations card shows once it has one.
+  const locate = useAddLocation(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
   // order, their descriptions, and which there are.
   const canEditPhotos = canEdit && getNamespace(medium) === 'photos';
@@ -204,6 +207,17 @@ const MediaMenu = ({
               {i18n.t('collections:add.menu')}
             </MenuItemLabel>
           </MenuItem>}
+        {locate.canAdd &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              locate.open();
+            }}
+          >
+            <MenuItemLabel icon={locate.icon}>
+              {i18n.t('locations:add.menu')}
+            </MenuItemLabel>
+          </MenuItem>}
         {canPin &&
           <ControlPin
             medium={medium}
@@ -277,6 +291,7 @@ const MediaMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
+      {locate.dialog}
       {mute.dialog}
       <PostActivity
         post={medium}
