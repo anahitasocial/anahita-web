@@ -27,6 +27,19 @@ const SENT_AS_IT_IS = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 const JPEG_QUALITY = 0.9;
 
+// The most one photo may weigh as it is sent: what the gateway and
+// photo-service take (anahita-services' photo-service MaxFileSize, and
+// client_max_body_size in its nginx.conf).
+export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+
+// How a photo still too heavy is drawn again, each a step smaller than the
+// last, until it is light enough: a JPEG, which weighs least.
+export const LIGHTER = [
+  { longest: LONGEST, quality: 0.8 },
+  { longest: 1600, quality: 0.8 },
+  { longest: 1280, quality: 0.75 },
+];
+
 // The size a picture is drawn at: its own, or scaled down so that its
 // longest side is LONGEST.
 export const sizeFor = (width, height, longest = LONGEST) => {
@@ -53,10 +66,28 @@ const isHeic = (file) => {
   return /^image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(file.name || '');
 };
 
-const blobOf = (canvas, type) => {
+const blobOf = (canvas, type, quality = JPEG_QUALITY) => {
   return new Promise((resolve) => {
-    canvas.toBlob(resolve, type, type === 'image/jpeg' ? JPEG_QUALITY : undefined);
+    canvas.toBlob(resolve, type, type === 'image/jpeg' ? quality : undefined);
   });
+};
+
+// A picture drawn at a size, as a file of a type.
+const drawn = async (picture, size, type, name, lastModified, quality = JPEG_QUALITY) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = size.width;
+  canvas.height = size.height;
+  canvas.getContext('2d').drawImage(picture, 0, 0, size.width, size.height);
+  const blob = await blobOf(canvas, type, quality);
+  return blob ? new File([blob], renamed(name, type), { type, lastModified }) : null;
+};
+
+// Refused here, as the gateway would refuse it, so that whoever sent it
+// says why in the same words: too large.
+export const tooLarge = () => {
+  const error = new Error('file_too_large');
+  error.response = { status: 413, data: { error: 'file_too_large' } };
+  return error;
 };
 
 // The photo to send: the file itself where it is a JPEG or PNG no larger
@@ -80,16 +111,50 @@ export const preparePhoto = async (file, asItIs = SENT_AS_IT_IS) => {
   }
   // A PNG or a WebP drawn again stays one that can be see-through.
   const type = ['image/png', 'image/webp'].includes(file.type) ? 'image/png' : 'image/jpeg';
-  const canvas = document.createElement('canvas');
-  canvas.width = size.width;
-  canvas.height = size.height;
-  canvas.getContext('2d').drawImage(picture, 0, 0, size.width, size.height);
+  const made = await drawn(picture, size, type, file.name, file.lastModified);
   picture.close();
-  const blob = await blobOf(canvas, type);
-  if (!blob) {
-    return file;
+  return made || file;
+};
+
+// A photo made ready, as preparePhoto makes it, and light enough to send
+// (the user, 2026-12-07). One still heavier than the server takes, as a
+// busy PNG, is drawn again as a JPEG, smaller each time, until it is light
+// enough. One this browser cannot read, as a HEIC outside Safari, and too
+// heavy as it is, is refused here, not sent to be refused: tooLarge.
+export const fitPhoto = async (file, maxBytes = MAX_PHOTO_BYTES, asItIs = SENT_AS_IT_IS) => {
+  const prepared = await preparePhoto(file, asItIs);
+  if (!prepared || prepared.size <= maxBytes) {
+    return prepared;
   }
-  return new File([blob], renamed(file.name, type), { type, lastModified: file.lastModified });
+  if (typeof window.createImageBitmap !== 'function') {
+    throw tooLarge();
+  }
+  let picture;
+  try {
+    picture = await window.createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    throw tooLarge();
+  }
+  try {
+    for (let step = 0; step < LIGHTER.length; step += 1) {
+      const { longest, quality } = LIGHTER[step];
+      // eslint-disable-next-line no-await-in-loop
+      const made = await drawn(
+        picture,
+        sizeFor(picture.width, picture.height, longest),
+        'image/jpeg',
+        file.name,
+        file.lastModified,
+        quality,
+      );
+      if (made && made.size <= maxBytes) {
+        return made;
+      }
+    }
+  } finally {
+    picture.close();
+  }
+  throw tooLarge();
 };
 
 export default preparePhoto;

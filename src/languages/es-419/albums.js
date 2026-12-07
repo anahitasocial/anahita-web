@@ -57,6 +57,18 @@ export default {
     message_other: 'Las {{count}} fotos de esta publicación se van con ella. No se eliminan y se quedan donde se publicaron.',
     confirm: 'Quitar',
   },
+  // Varias fotos quitadas a la vez, desde el menú del álbum.
+  removeMany: {
+    menu: 'Quitar fotos',
+    title: 'Quitar fotos',
+    explain: 'Elige las fotos que quieres quitar del álbum. No se eliminan y siguen donde se publicaron.',
+    chosen_one: '{{count}} foto elegida. No se elimina y sigue donde se publicó.',
+    chosen_other: '{{count}} fotos elegidas. No se eliminan y siguen donde se publicaron.',
+    confirm: 'Quitar',
+    removed_one: 'Se quitó {{count}} foto del álbum',
+    removed_other: 'Se quitaron {{count}} fotos del álbum',
+    failed: 'Algunas no se quitaron. Inténtalo de nuevo.',
+  },
   items: {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Foto',
@@ -66,6 +78,21 @@ export default {
   // header, the bar while they go in, and what was done.
   upload: {
     add: 'Agregar fotos',
+    explain: 'Arrástralas al orden en que van. No se agrega nada hasta que las subas.',
+    remove: 'Quitar {{name}}',
+    more: 'Agregar más fotos',
+    refused_one: '{{count}} foto no se pudo agregar. Su cuadro dice por qué.',
+    refused_other: '{{count}} fotos no se pudieron agregar. Sus cuadros dicen por qué.',
+    retry: 'Reintentar',
+    state: {
+      waiting: 'En espera',
+      going: '{{percent}} % enviado',
+      done: 'Agregada',
+      failed: 'No se agregó',
+      tooLarge: 'Demasiado grande',
+      unsupported: 'Formato no admitido',
+      unreadable: 'No se puede leer',
+    },
     progress: 'Agregando fotos: {{done}} de {{total}}',
     done_one: 'Se agregó {{count}} foto',
     done_other: 'Se agregaron {{count}} fotos',

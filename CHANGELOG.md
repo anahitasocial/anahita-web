@@ -84,7 +84,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     details and replies take half the page, its posts the other half; alone,
     a collection's posts are in three columns and an album's in four. A
     Locations map is wider than tall, by the golden ratio, in place of
-    square. The two layouts are called **Side by side** and **Grid** there.
+    square. The two layouts are called **Side by side** and **Masonry** there.
 
 ### Changed
 
@@ -112,6 +112,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    not deleted and, in an album, how many photos go with it.
 9. **Cited by says what kind of post each is,** before who wrote it:
    "Album · Rastin Mehr @rastin".
+10. **Add photos to an album opens a dialog first,** where they are
+    dragged into the order they go in, taken out or added to, then sent,
+    each with its own bar. It may be closed while they go, and keeps those
+    that failed to try again.
+11. **A photo too heavy to send is made lighter in the browser,** in an
+    album and in the composer alike; one that cannot be, as a HEIC the
+    browser cannot read, is said to be too large and not sent.
+12. **Remove photos, in an album's menu,** takes many out at once: press
+    the ones to go, then Remove.
 
 ### Fixed
 

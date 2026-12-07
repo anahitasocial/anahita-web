@@ -57,6 +57,18 @@ export default {
     message_other: 'As {{count}} fotos desta publicação saem junto. Elas não são excluídas e continuam onde foram publicadas.',
     confirm: 'Remover',
   },
+  // Várias fotos removidas de uma vez, pelo menu do álbum.
+  removeMany: {
+    menu: 'Remover fotos',
+    title: 'Remover fotos',
+    explain: 'Escolha as fotos que vão sair do álbum. Elas não são excluídas e continuam onde foram publicadas.',
+    chosen_one: '{{count}} foto escolhida. Ela não é excluída e continua onde foi publicada.',
+    chosen_other: '{{count}} fotos escolhidas. Elas não são excluídas e continuam onde foram publicadas.',
+    confirm: 'Remover',
+    removed_one: '{{count}} foto removida do álbum',
+    removed_other: '{{count}} fotos removidas do álbum',
+    failed: 'Algumas não saíram. Tente de novo.',
+  },
   items: {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Foto',
@@ -66,6 +78,21 @@ export default {
   // header, the bar while they go in, and what was done.
   upload: {
     add: 'Adicionar fotos',
+    explain: 'Arraste-as para a ordem em que entram. Nada é adicionado até você enviar.',
+    remove: 'Remover {{name}}',
+    more: 'Adicionar mais fotos',
+    refused_one: '{{count}} foto não pôde entrar. O quadrado dela diz por quê.',
+    refused_other: '{{count}} fotos não puderam entrar. Os quadrados delas dizem por quê.',
+    retry: 'Tentar de novo',
+    state: {
+      waiting: 'Aguardando',
+      going: '{{percent}}% enviado',
+      done: 'Adicionada',
+      failed: 'Não entrou',
+      tooLarge: 'Grande demais',
+      unsupported: 'Formato não aceito',
+      unreadable: 'Não dá para ler',
+    },
     progress: 'Adicionando fotos: {{done}} de {{total}}',
     done_one: '{{count}} foto adicionada',
     done_other: '{{count}} fotos adicionadas',

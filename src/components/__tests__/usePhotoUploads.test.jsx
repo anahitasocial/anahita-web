@@ -14,12 +14,12 @@ vi.mock('../../api', () => {
 });
 
 // A photo is sent as it was picked, or as the test has it drawn again:
-// making it ready is preparePhoto's, and tested there.
+// making it ready, and light enough, is fitPhoto's, and tested there.
 let mockDrawnAgain = null;
 vi.mock('../../utils/preparePhoto', () => {
   return {
     PHOTO_TYPES: ['image/jpeg', 'image/png', 'image/heic'],
-    preparePhoto: (file) => { return Promise.resolve(mockDrawnAgain || file); },
+    fitPhoto: (file) => { return Promise.resolve(mockDrawnAgain || file); },
   };
 });
 

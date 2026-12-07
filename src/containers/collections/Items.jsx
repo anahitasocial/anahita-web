@@ -19,6 +19,7 @@ import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import { canAddPhotos } from './AddPhotos';
 import AlbumPictures, { picturesIn } from './AlbumPictures';
+import AddPhotosDialog from './AddPhotosDialog';
 import useAlbumUpload, { addPhotos } from './useAlbumUpload';
 import InCollection from './inCollection';
 import { PLAY_ALBUM } from './playAlbum';
@@ -118,7 +119,8 @@ const CollectionItems = ({ collection, columns = 3, square = false }) => {
 
   // Photos put up into an album from its page: picked with the + in its
   // header, or dropped on it, by whoever may change it (useAlbumUpload).
-  const progress = useAlbumUpload(collection);
+  const upload = useAlbumUpload(collection);
+  const { progress } = upload;
   const mayAdd = isAlbum && canAddPhotos(viewer, collection);
   const [over, setOver] = useState(false);
   const hasFiles = (event) => {
@@ -158,6 +160,7 @@ const CollectionItems = ({ collection, columns = 3, square = false }) => {
           outline: 2, outlineColor: 'primary.main', outlineOffset: 4, borderRadius: 1,
         } : undefined}
       >
+        {upload.open && <AddPhotosDialog album={collection} upload={upload} />}
         {uploading}
         {body}
       </Box>

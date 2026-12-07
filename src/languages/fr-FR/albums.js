@@ -57,6 +57,18 @@ export default {
     message_other: 'Les {{count}} photos de cette publication partent avec elle. Elles ne sont pas supprimées et restent là où elles ont été publiées.',
     confirm: 'Retirer',
   },
+  // Plusieurs photos retirées à la fois, depuis le menu de l’album.
+  removeMany: {
+    menu: 'Retirer des photos',
+    title: 'Retirer des photos',
+    explain: 'Choisissez les photos à retirer de l’album. Elles ne sont pas supprimées et restent là où elles ont été publiées.',
+    chosen_one: '{{count}} photo choisie. Elle n’est pas supprimée et reste là où elle a été publiée.',
+    chosen_other: '{{count}} photos choisies. Elles ne sont pas supprimées et restent là où elles ont été publiées.',
+    confirm: 'Retirer',
+    removed_one: '{{count}} photo retirée de l’album',
+    removed_other: '{{count}} photos retirées de l’album',
+    failed: 'Certaines n’ont pas été retirées. Réessayez.',
+  },
   items: {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Photo',
@@ -66,6 +78,21 @@ export default {
   // header, the bar while they go in, and what was done.
   upload: {
     add: 'Ajouter des photos',
+    explain: 'Faites-les glisser dans l’ordre voulu. Rien n’est ajouté avant l’envoi.',
+    remove: 'Retirer {{name}}',
+    more: 'Ajouter d’autres photos',
+    refused_one: '{{count}} photo n’a pas pu être ajoutée. Son carré dit pourquoi.',
+    refused_other: '{{count}} photos n’ont pas pu être ajoutées. Leurs carrés disent pourquoi.',
+    retry: 'Réessayer',
+    state: {
+      waiting: 'En attente',
+      going: '{{percent}} % envoyé',
+      done: 'Ajoutée',
+      failed: 'Pas ajoutée',
+      tooLarge: 'Trop lourde pour l’envoi',
+      unsupported: 'Format non pris en charge',
+      unreadable: 'Illisible',
+    },
     progress: 'Ajout des photos : {{done}} sur {{total}}',
     done_one: '{{count}} photo ajoutée',
     done_other: '{{count}} photos ajoutées',

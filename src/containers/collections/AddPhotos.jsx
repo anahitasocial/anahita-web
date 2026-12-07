@@ -22,8 +22,9 @@ export const canAddPhotos = (viewer, album) => {
 
 // Add photos (roadmap row 66): a + in an album's header, as adding to a
 // list that grows long is, its words in the tooltip and the accessible
-// name. It picks many photos at once, which go in in the order picked
-// (useAlbumUpload, on the album's page).
+// name. It picks many photos at once, which open a dialog where they are
+// put in order before they go in (useAlbumUpload and AddPhotosDialog, on
+// the album's page).
 const AddPhotos = ({ album }) => {
   const picker = useRef(null);
   const label = i18n.t('albums:upload.add');

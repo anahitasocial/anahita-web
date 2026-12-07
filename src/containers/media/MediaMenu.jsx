@@ -37,6 +37,7 @@ import useRemoveFromCollection from '../collections/useRemoveFromCollection';
 import DialogConfirm from '../../components/DialogConfirm';
 import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
+import useRemovePhotos from '../collections/useRemovePhotos';
 import useCollectionPin from '../collections/useCollectionPin';
 import PhotoFilesDialog from './PhotoFilesDialog';
 import TagPeopleDialog from './TagPeopleDialog';
@@ -109,6 +110,8 @@ const MediaMenu = ({
   const locate = useAddLocation(viewer, medium);
   // A collection's posts dragged into a new order.
   const arrange = useArrange(viewer, medium);
+  // An album's photos, many taken out at once.
+  const removePhotos = useRemovePhotos(viewer, medium);
   // A collection pinned first in its profile's Collections tab.
   const collectionPin = useCollectionPin(viewer, medium);
   // A photo post's images are changed in a dialog of their own: their
@@ -174,6 +177,17 @@ const MediaMenu = ({
           >
             <MenuItemLabel icon={arrange.icon}>
               {i18n.t('collections:arrange.menu')}
+            </MenuItemLabel>
+          </MenuItem>}
+        {removePhotos.canRemovePhotos &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              removePhotos.open();
+            }}
+          >
+            <MenuItemLabel icon={removePhotos.icon}>
+              {i18n.t('albums:removeMany.menu')}
             </MenuItemLabel>
           </MenuItem>}
         {canEditPhotos &&
@@ -346,6 +360,7 @@ const MediaMenu = ({
       {toAlbum.dialog}
       {locate.dialog}
       {arrange.dialog}
+      {removePhotos.dialog}
       {mute.dialog}
       <PostActivity
         post={medium}

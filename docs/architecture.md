@@ -662,7 +662,13 @@ turned upright, and an iPhone's HEIC made a JPEG where the browser can read
 one (Safari). photo-service takes JPEG, PNG, WebP, HEIC and AVIF (roadmap
 row 135), and keeps each as a JPEG or a PNG: a WebP or an AVIF no larger than
 is kept is sent as it is, and a HEIC this browser cannot draw is sent as it
-is and shown by the size the server made of it (the upload's `urls`). It is
+is and shown by the size the server made of it (the upload's `urls`). One
+still heavier than the 10 MB photo-service takes (`MAX_PHOTO_BYTES`), as a
+busy PNG, is drawn again as a JPEG, smaller each time (`LIGHTER`), until it
+is light enough; one this browser cannot read and too heavy as it is is
+refused there, said as too large, and not sent (`fitPhoto`; the user,
+2026-12-07). The gateway's own 413 carries no CORS headers, so a browser
+would see only a failure. It is
 then uploaded at once, in a request of its own
 (`api.photos.upload`), with its progress on it, and "Try again" if it fails.
 The Post button waits until all of them are stored, and the post itself is
@@ -1881,21 +1887,39 @@ posts again, and the count beside the collection's date follows
 An album's header has a + (Add photos), for whoever may change it, on an
 album made here (`containers/collections/AddPhotos.jsx`); on a desktop,
 photos can be dropped on its page too. Many are picked at once, and they
-go in in the order picked, one after another (`useAlbumUpload.js`):
+open a dialog first (`AddPhotosDialog.jsx`; the user, 2026-12-07): each a
+square, dragged anywhere on it into the order they go in, with a finger, a
+mouse or the keyboard, as Arrange is, × to take one out, and a + after
+them for more. Nothing is sent until Upload. Then they go in in that
+order, one after another (`useAlbumUpload.js`), each with its own bar:
 
-1. Each is made ready as the composer makes a photo
-   (`utils/preparePhoto`, `utils/photoCamera`) and uploaded for the
-   album's profile (`POST /photos/:owner_id/uploads`).
+1. Each is made ready as the composer makes a photo, lighter still where
+   it is too heavy to send (`utils/preparePhoto`'s `fitPhoto`,
+   `utils/photoCamera`), and uploaded for the album's profile
+   (`POST /photos/:owner_id/uploads`).
 2. It becomes a photo post of its own on that profile, with the album's
    audience, made quiet (`POST /photos/:owner_id/` with `quiet`): in the profile's
    Photos tab, in search and in the album, in no feed, and nobody here or
    on other servers is told of it. The album is what people see.
 3. It is put at the album's end (`PUT /albums/:id/items/:post_id`).
 
-A bar under the header shows how many are in; the album is read again
-every four photos and at the end (`ITEMS_CHANGED`). The alert says how
-many went in, or how many did not. Too many at once (429) or a full album
-stops it there. An empty album says where to add, by the + on a mobile,
+The dialog may be closed while they go: a bar under the header shows how
+many are in; the album is read again every four photos and at the end
+(`ITEMS_CHANGED`). When all went in, the dialog closes itself and the
+alert says how many. One that failed keeps its square, marked, with why
+under it where trying again would not change it: too large to send, a
+kind not taken, or unreadable (`reasonOf`). Try again sends the others
+again; with none of those, the dialog has Close alone. A failure is said
+in the dialog while it is open, in the alert once it is closed. Too many
+at once (429) or a full album stops it there, and the alert says why.
+
+"Remove photos" in an album's menu, after Arrange, for whoever may arrange
+it, opens a dialog of its pictures as squares, pressed to choose those to
+take out, then Remove, once for all (`RemovePhotosDialog.jsx`,
+`useRemovePhotos.jsx`). A post of several photos is chosen whole, all its
+squares with it, as it is the post that leaves; the line over them counts
+the photos chosen and says that they are not deleted and stay where they
+were posted (`DELETE /albums/:id/items/:post_id`, one after another). An empty album says where to add, by the + on a mobile,
 by the + or a drop on a desktop.
 
 ### Arranging a collection

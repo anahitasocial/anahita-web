@@ -57,6 +57,18 @@ export default {
     message_other: 'Alle {{count}} Fotos dieses Beitrags gehen mit. Sie werden nicht gelöscht und bleiben, wo sie veröffentlicht wurden.',
     confirm: 'Entfernen',
   },
+  // Mehrere Fotos auf einmal entfernen, aus dem Menü des Albums.
+  removeMany: {
+    menu: 'Fotos entfernen',
+    title: 'Fotos entfernen',
+    explain: 'Wähl die Fotos, die aus dem Album sollen. Sie werden nicht gelöscht und bleiben, wo sie gepostet wurden.',
+    chosen_one: '{{count}} Foto gewählt. Es wird nicht gelöscht und bleibt, wo es gepostet wurde.',
+    chosen_other: '{{count}} Fotos gewählt. Sie werden nicht gelöscht und bleiben, wo sie gepostet wurden.',
+    confirm: 'Entfernen',
+    removed_one: '{{count}} Foto aus dem Album entfernt',
+    removed_other: '{{count}} Fotos aus dem Album entfernt',
+    failed: 'Einige wurden nicht entfernt. Versuch es noch einmal.',
+  },
   items: {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Foto',
@@ -66,6 +78,21 @@ export default {
   // header, the bar while they go in, and what was done.
   upload: {
     add: 'Fotos hinzufügen',
+    explain: 'Zieh sie in die Reihenfolge, in der sie hinein sollen. Nichts wird hinzugefügt, bevor du hochlädst.',
+    remove: '{{name}} entfernen',
+    more: 'Weitere Fotos hinzufügen',
+    refused_one: '{{count}} Foto konnte nicht hinzugefügt werden. Sein Quadrat sagt, warum.',
+    refused_other: '{{count}} Fotos konnten nicht hinzugefügt werden. Ihre Quadrate sagen, warum.',
+    retry: 'Noch einmal',
+    state: {
+      waiting: 'Wartet',
+      going: '{{percent}} % gesendet',
+      done: 'Hinzugefügt',
+      failed: 'Nicht hinzugefügt',
+      tooLarge: 'Zu groß zum Senden',
+      unsupported: 'Format nicht unterstützt',
+      unreadable: 'Nicht lesbar',
+    },
     progress: 'Fotos werden hinzugefügt: {{done}} von {{total}}',
     done_one: '{{count}} Foto hinzugefügt',
     done_other: '{{count}} Fotos hinzugefügt',

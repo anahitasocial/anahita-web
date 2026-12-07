@@ -5,7 +5,7 @@ import api from '../api';
 import i18n from '../languages';
 import photoFiles from '../utils/photoFiles';
 import photoCamera from '../utils/photoCamera';
-import { PHOTO_TYPES, preparePhoto } from '../utils/preparePhoto';
+import { fitPhoto, PHOTO_TYPES } from '../utils/preparePhoto';
 
 const { STATUS } = photoFiles;
 
@@ -90,14 +90,16 @@ const usePhotoUploads = ({
   const originals = useRef({});
 
   // A photo made ready (utils/preparePhoto: no larger than is kept, upright,
-  // a JPEG or a PNG), then sent, saying how far it has got. Its preview is
+  // a JPEG or a PNG), lighter still where it is too heavy to send, or
+  // refused here as too large where it cannot be (fitPhoto), then sent,
+  // saying how far it has got. Its preview is
   // the one made ready, which every browser can show, an iPhone's HEIC
   // included.
   const send = (key, file) => {
     onChange((current) => {
       return photoFiles.update(current, key, { status: STATUS.UPLOADING, progress: 0, error: '' });
     });
-    preparePhoto(file).then((prepared) => {
+    fitPhoto(file).then((prepared) => {
       // Drawn again, it has lost how it was taken: read from the original
       // and sent beside it. One sent as it is says so itself.
       if (prepared === file) {

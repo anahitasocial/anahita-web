@@ -57,6 +57,18 @@ export default {
     message_other: 'All {{count}} photos of this post go with it. They aren’t deleted, and stay where they were posted.',
     confirm: 'Remove',
   },
+  // Many photos taken out at once, from the album's menu.
+  removeMany: {
+    menu: 'Remove photos',
+    title: 'Remove photos',
+    explain: 'Choose the photos to take out of the album. They aren’t deleted, and stay where they were posted.',
+    chosen_one: '{{count}} photo chosen. It isn’t deleted, and stays where it was posted.',
+    chosen_other: '{{count}} photos chosen. They aren’t deleted, and stay where they were posted.',
+    confirm: 'Remove',
+    removed_one: '{{count}} photo removed from the album',
+    removed_other: '{{count}} photos removed from the album',
+    failed: 'Some didn’t come out. Try again.',
+  },
   items: {
     // A photo with no description and no title, as it is called in the list.
     photo: 'Photo',
@@ -66,6 +78,21 @@ export default {
   // header, the bar while they go in, and what was done.
   upload: {
     add: 'Add photos',
+    explain: 'Drag them into the order they go in. Nothing is added until you upload.',
+    remove: 'Remove {{name}}',
+    more: 'Add more photos',
+    refused_one: '{{count}} photo couldn’t go in. Its square says why.',
+    refused_other: '{{count}} photos couldn’t go in. Their squares say why.',
+    retry: 'Try again',
+    state: {
+      waiting: 'Waiting',
+      going: '{{percent}}% sent',
+      done: 'Added',
+      failed: 'Didn’t go in',
+      tooLarge: 'Too large to send',
+      unsupported: 'Not a photo it takes',
+      unreadable: 'Can’t be read',
+    },
     progress: 'Adding photos: {{done}} of {{total}}',
     done_one: '{{count}} photo added',
     done_other: '{{count}} photos added',
