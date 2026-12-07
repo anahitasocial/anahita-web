@@ -9,7 +9,7 @@ import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
 
-import RemoveIcon from '@mui/icons-material/Remove';
+import RemoveIcon from '@mui/icons-material/Close';
 
 import Add from './Add';
 import ActorAvatar from '../../../../components/ActorAvatar';
@@ -96,6 +96,7 @@ const ActorsSettingsAdminsBrowse = ({
                   onClick={() => {
                     handleRemove(admin);
                   }}
+                  aria-label={i18n.t('actions:remove')}
                   size="large"
                 >
                   <RemoveIcon />

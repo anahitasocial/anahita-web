@@ -57,6 +57,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 3. **Add location is in a profile's and a post's menu,** and the
    Locations card shows only when there is a location, here and as a tab
    in the lightbox, rather than an empty card with its button.
+4. **Every location's row is as tall as the next,** its address on one
+   line, cut short, and **×** takes it away, as it does an admin.
 
 ### Fixed
 

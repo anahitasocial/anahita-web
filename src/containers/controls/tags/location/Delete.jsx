@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 
 import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
-import RemoveIcon from '@mui/icons-material/Remove';
+import RemoveIcon from '@mui/icons-material/Close';
 
 import TagType from '../../../../proptypes/Location';
 import NodeType from '../../../../proptypes/Node';
@@ -24,7 +24,8 @@ const ControlsTagsLocationDelete = React.forwardRef((props, ref) => {
   return (
     <IconButton
       edge="end"
-      aria-label={i18n.t('actions:delete')}
+      // Untied, not deleted: the location stays for everybody else.
+      aria-label={i18n.t('actions:remove')}
       ref={ref}
       onClick={() => {
         setIsWaiting(true);

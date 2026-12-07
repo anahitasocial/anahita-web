@@ -14,6 +14,13 @@ import LocationType from '../../../proptypes/Location';
 
 const { getAddress } = utils.node;
 
+const ONE_LINE = {
+  display: 'block',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+};
+
 const LocationsListItem = ({
   location,
   actions = null,
@@ -36,18 +43,27 @@ const LocationsListItem = ({
             <LocationIcon />
           </Avatar>
         </ListItemAvatar>
+        {/* One line each, cut short, so that every row is as tall as the
+            next (the user, 2026-12-07); the whole address is its title. */}
         <ListItemText
           primary={location.name}
           secondary={detail ?
             <>
-              <Box component="span" sx={{ display: 'block' }}>
+              <Box component="span" sx={ONE_LINE}>
                 {getAddress(location)}
               </Box>
-              <Box component="span" sx={{ display: 'block' }}>
+              <Box component="span" sx={ONE_LINE}>
                 {detail}
               </Box>
             </> :
-            getAddress(location)}
+            // An empty line where there is no address, so that a row is as
+            // tall without one.
+            (getAddress(location) || '\u00a0')}
+          title={getAddress(location)}
+          slotProps={{
+            primary: { noWrap: true },
+            secondary: { noWrap: !detail },
+          }}
         />
       </ListItemButton>
     </ListItem>
