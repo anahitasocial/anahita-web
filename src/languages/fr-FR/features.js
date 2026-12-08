@@ -42,7 +42,7 @@ export default {
       like: 'Qui peut aimer ?',
     },
   },
-  anthology: {
+  curation: {
     title: 'Collections',
     description: 'Des publications rassemblées et mises en ordre.',
     addPermissions: {

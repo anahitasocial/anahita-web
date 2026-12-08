@@ -74,7 +74,7 @@ describe('the kinds of post', () => {
     expect(kinds.forComposer('long', takes)).toEqual(['article']);
     expect(kinds.forComposer('collection', takes)).toEqual(['collection']);
     expect(kinds.byNamespace('collections')).toMatchObject({ titled: true, withCover: true, federates: true });
-    expect(kinds.isLong({ type: 'node.medium.anthology-service.collection.v1' })).toBe(false);
+    expect(kinds.isLong({ type: 'node.medium.curation-service.collection.v1' })).toBe(false);
   });
 
   it("gives a long kind its words, and an article's to one without", () => {

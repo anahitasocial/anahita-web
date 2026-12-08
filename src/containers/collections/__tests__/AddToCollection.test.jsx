@@ -44,7 +44,7 @@ describe('who may add a post to a collection', () => {
     expect(canCollect(naomi, note, withCollections)).toBe(true);
     expect(canCollect({}, note, withCollections)).toBe(false);
     expect(canCollect(naomi, { ...note, rootId: 3 }, withCollections)).toBe(false);
-    expect(canCollect(naomi, { id: 9, type: 'node.medium.anthology-service.collection.v1' }, withCollections)).toBe(false);
+    expect(canCollect(naomi, { id: 9, type: 'node.medium.curation-service.collection.v1' }, withCollections)).toBe(false);
     expect(canCollect(naomi, naomi, withCollections)).toBe(false);
   });
 

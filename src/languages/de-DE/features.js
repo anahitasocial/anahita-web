@@ -42,7 +42,7 @@ export default {
       like: 'Wer kann mit „Gefällt mir“ markieren?',
     },
   },
-  anthology: {
+  curation: {
     title: 'Sammlungen',
     description: 'Beiträge, gesammelt und geordnet.',
     addPermissions: {

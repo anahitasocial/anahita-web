@@ -38,7 +38,7 @@ vi.mock('../../../actions', () => {
 const amos = { id: 5, alias: 'amos', type: 'node.actor.person-service.person.v1', name: 'Amos Burton' };
 const holodeck = {
   id: 40,
-  type: 'node.medium.anthology-service.collection.v1',
+  type: 'node.medium.curation-service.collection.v1',
   owner: amos,
   author: amos,
   authorized: { edit: true },

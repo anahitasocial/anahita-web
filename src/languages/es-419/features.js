@@ -42,7 +42,7 @@ export default {
       like: '¿Quién puede dar Me gusta?',
     },
   },
-  anthology: {
+  curation: {
     title: 'Colecciones',
     description: 'Publicaciones reunidas y puestas en orden.',
     addPermissions: {

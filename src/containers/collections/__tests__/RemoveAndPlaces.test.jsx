@@ -40,7 +40,7 @@ describe('whose collections Add to collection lists', () => {
 });
 
 describe('who may take a post out of a collection', () => {
-  const collection = { id: 50, type: 'node.medium.anthology-service.collection.v1', authorized: { edit: true } };
+  const collection = { id: 50, type: 'node.medium.curation-service.collection.v1', authorized: { edit: true } };
   const photo = { id: 60, author: { id: 99 } };
 
   it('is whoever may change the collection, or the post’s author', () => {

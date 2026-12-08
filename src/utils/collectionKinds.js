@@ -1,5 +1,5 @@
 // The kinds of collection (roadmap row 66), each a node type of its own
-// served at its own address by anthology-service: what each is called, the
+// served at its own address by curation-service: what each is called, the
 // namespace of its address, its strings and what it may hold. The parts
 // every kind shares (Add to, Arrange, pins, the posts in it) read this
 // table rather than naming a kind.
@@ -28,10 +28,10 @@ const isKind = (namespace) => {
 };
 
 // A node's kind of collection, read from its type
-// (node.medium.anthology-service.collection.v1), or null.
+// (node.medium.curation-service.collection.v1), or null.
 const of = (node) => {
   const parts = typeOf(node).split('.');
-  if (parts[2] !== 'anthology-service') {
+  if (parts[2] !== 'curation-service') {
     return null;
   }
   return KINDS.find((kind) => { return kind.name === parts[3]; }) || null;

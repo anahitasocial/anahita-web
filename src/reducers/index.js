@@ -33,7 +33,7 @@ const namespaces = {
   ],
   media: [
     'articles',
-    // Posts gathered, in order (roadmap row 66): anthology-service's,
+    // Posts gathered, in order (roadmap row 66): curation-service's,
     // in its kinds (utils/collectionKinds).
     'collections',
     'notes',

@@ -12,7 +12,7 @@ vi.mock('../../../actions', () => {
 
 const holodeck = {
   id: 40,
-  type: 'node.medium.anthology-service.collection.v1',
+  type: 'node.medium.curation-service.collection.v1',
   owner: { id: 5 },
   authorized: { pin: true },
 };

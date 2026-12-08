@@ -171,7 +171,7 @@ describe('getActorFeatureTabs', () => {
       service: 'video-service', enabled: false, ordering: 4, nodeTypes: ['video'],
     },
     {
-      service: 'anthology-service', enabled: true, ordering: 5, nodeTypes: ['collection'],
+      service: 'curation-service', enabled: true, ordering: 5, nodeTypes: ['collection'],
     },
   ];
 

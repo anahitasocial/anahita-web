@@ -42,7 +42,7 @@ export default {
       like: 'Quem pode curtir?',
     },
   },
-  anthology: {
+  curation: {
     title: 'Coleções',
     description: 'Publicações reunidas e postas em ordem.',
     addPermissions: {

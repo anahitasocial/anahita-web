@@ -42,7 +42,7 @@ export default {
       like: 'Who can like?',
     },
   },
-  anthology: {
+  curation: {
     title: 'Collections',
     description: 'Posts gathered and put in order.',
     addPermissions: {
