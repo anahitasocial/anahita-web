@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.4.1 Birth, 2026-12-08
+
+Works with Anahita Services v1.13.0 or later; v1.13.2 for Download in
+search, a hashtag's and a location's lists.
+
 ### Changed
 
 1. **Download is in a post's menu, wherever it is**: in a feed, a
@@ -16,8 +21,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    lightbox and the post's own page, for a photo, a video or a sound its
    author lets people download. A post of several photos lists each. It
    was a button on the post's own page alone; a visitor, who has no
-   menu, still has the button there. Needs Anahita Services v1.13.2 for
-   search, hashtags and locations.
+   menu, still has the button there.
 2. **A collection's posts are on the left**, side by side, and its
    replies, Locations and Cited by on the right, as a post's own page
    has them.
