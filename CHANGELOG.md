@@ -18,6 +18,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    was a button on the post's own page alone; a visitor, who has no
    menu, still has the button there. Needs Anahita Services v1.13.2 for
    search, hashtags and locations.
+2. **A collection's posts are on the left**, side by side, and its
+   replies, Locations and Cited by on the right, as a post's own page
+   has them.
 
 ## v1.4.0 Birth, 2026-12-08
 

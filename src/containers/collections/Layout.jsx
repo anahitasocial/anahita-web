@@ -17,11 +17,14 @@ import CitedByTab from '../media/Read/CitedByTab';
 // posts, or its posts alone, in three columns (a column fewer on a screen
 // not so wide).
 //
-// Beside, its details are half the page, in view as the posts scroll: its
-// Locations and Cited by, each only when it has something, then its replies,
-// last, as they grow the most, with room to be read. Its posts are the other
-// half, in one column (the user, 2026-12-07). On a narrow screen everything
-// is one column: the collection, its details, its posts, its replies.
+// Beside, its posts are the left half, in one column, read first, as they
+// are what it is; its details are the right half, in view as the posts
+// scroll: its Locations and Cited by, each only when it has something, then
+// its replies, last, as they grow the most, with room to be read (the user,
+// 2026-12-07; the posts on the left since 2026-12-08, as a post's own page
+// has its Locations and Cited by on the right). On a narrow screen
+// everything is one column: the collection, its details, its posts, its
+// replies.
 const CollectionLayout = ({
   medium,
   post,
@@ -81,6 +84,9 @@ const CollectionLayout = ({
             alignItems: 'start',
           }}
         >
+          <Box sx={{ minWidth: 0 }}>
+            {React.cloneElement(items, { columns: 1 })}
+          </Box>
           <Stack
             ref={detailsRef}
             spacing={2}
@@ -90,9 +96,6 @@ const CollectionLayout = ({
             {details}
             {replies}
           </Stack>
-          <Box sx={{ minWidth: 0 }}>
-            {React.cloneElement(items, { columns: 1 })}
-          </Box>
         </Box>
       </Stack>
     </PageColumn>
