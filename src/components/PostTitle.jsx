@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 // The title of an article, a topic or a photo on a card in a list: one size
 // everywhere, a pixel larger than the text under it and semibold, so that
 // it reads as a title (the user, 2026-12-08: at 500 it looked like the
-// text, Helvetica having no medium weight), and not so large as to look
-// heavy in narrow columns (the user, 2026-12-07: 20 pixels at 600 was
+// text, Helvetica having no medium weight; Inter since), and not so large
+// as to look heavy in narrow columns (the user, 2026-12-07: 20 pixels at 600 was
 // chunky in three columns), in the text's own colour, and a link to the
 // post, not underlined: the card's title and text open the post when
 // clicked (utils/openOnClick.js).

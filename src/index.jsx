@@ -1,5 +1,10 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+// Inter, the app's typeface, served from this server, not a font service:
+// every weight, and the optical sizes that tighten large headings
+// (assets/default/styles/index.js).
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/inter/opsz-italic.css';
 import { BrowserRouter } from 'react-router-dom';
 import JavascriptTimeAgo from 'javascript-time-ago';
 import en from 'javascript-time-ago/locale/en';

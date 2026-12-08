@@ -2627,9 +2627,8 @@ hashtags, places, saved, a profile's tabs) and the feed's
 (`feed/components/Default.jsx`), are drawn alike:
 
 1. **A title** (an article's, a topic's, a photo's) through
-   `components/PostTitle.jsx`: one size, 17 pixels, semibold (600, as
-   Helvetica has no medium), a pixel above the text and light enough for
-   narrow columns, in the text's colour, a link with no underline.
+   `components/PostTitle.jsx`: one size, 17 pixels, semibold (600), a
+   pixel above the text and light enough for narrow columns, in the text's colour, a link with no underline.
 2. **The title and the text open the post** when clicked
    (`utils/openOnClick.js`), unless text is being selected, so it can still
    be copied, or the click was on a link or a button in it: a hashtag, a
@@ -2756,6 +2755,12 @@ provided in `src/containers/Root.jsx`. Under the theme's options,
 `src/styles/index.js` puts back a few Material-UI 4 defaults, such as the
 breakpoint widths and the background colours, so that the app kept its look
 through the upgrade; a theme can override any of them.
+
+The typeface is Inter, the variable font from `@fontsource-variable/inter`,
+loaded in `src/index.jsx` (its optical sizes, upright and italic) and served
+with the app's own files, not from a font service; the default theme names
+it first in `typography.fontFamily`, before Helvetica and Arial. A theme
+may name another.
 
 Components style themselves in one of two ways:
 
