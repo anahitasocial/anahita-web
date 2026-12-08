@@ -134,7 +134,9 @@ const MediaReadView = ({
       isAuthenticated && !isReply && (
         <ControlRepost parent={medium} key={`medium-repost-${medium.id}`} />
       ),
-      <DownloadAction node={medium} key={`medium-download-${medium.id}`} />,
+      // Download is in the menu of whoever is signed in; a visitor, who has
+      // no menu, has it here.
+      !isAuthenticated && <DownloadAction node={medium} key={`medium-download-${medium.id}`} />,
       // Share is last, after whatever else there is.
       isAuthenticated && (
         <ShareAction what={ofNode(medium)} key={`medium-share-${medium.id}`} />

@@ -27,7 +27,7 @@ import ControlPin from '../controls/medium/Pin';
 import useMute from '../controls/useMute';
 import ControlBlockFromOwner from '../controls/BlockFromOwner';
 import ControlSave from '../controls/medium/Save';
-import { DownloadSwitchMenuItem } from '../controls/medium/Download';
+import { DownloadMenuItem, DownloadSwitchMenuItem } from '../controls/medium/Download';
 import ControlAudioCover from '../controls/medium/AudioCover';
 import PostActivity from '../activity/PostActivity';
 import useReport from '../reports/useReport';
@@ -201,6 +201,11 @@ const MediaMenu = ({
           medium={medium}
           onDone={handleClose}
           key={`post-save-${medium.id}`}
+        />
+        <DownloadMenuItem
+          node={medium}
+          onDone={handleClose}
+          key={`medium-download-${medium.id}`}
         />
         {collect.canAdd &&
           <MenuItem

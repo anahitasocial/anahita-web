@@ -7,6 +7,18 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Changed
+
+1. **Download is in a post's menu, wherever it is**: in a feed, a
+   profile's lists, search, a hashtag's or a location's list, the
+   lightbox and the post's own page, for a photo, a video or a sound its
+   author lets people download. A post of several photos lists each. It
+   was a button on the post's own page alone; a visitor, who has no
+   menu, still has the button there. Needs Anahita Services v1.13.2 for
+   search, hashtags and locations.
+
 ## v1.4.0 Birth, 2026-12-08
 
 Works with Anahita Services v1.13.0 or later.

@@ -18,6 +18,7 @@ import ControlNotificationSub from '../controls/medium/NotificationSub';
 import ControlDelete from '../controls/Delete';
 import ControlPin from '../controls/medium/Pin';
 import ControlSave from '../controls/medium/Save';
+import { DownloadMenuItem } from '../controls/medium/Download';
 import PostActivity from '../activity/PostActivity';
 import ControlFollow from '../controls/Follow';
 import ControlBlockFromOwner from '../controls/BlockFromOwner';
@@ -128,6 +129,11 @@ const FeedItemMenu = ({
           medium={node}
           onDone={handleClose}
           key={`post-save-${node.id}`}
+        />
+        <DownloadMenuItem
+          node={node}
+          onDone={handleClose}
+          key={`feed-download-${node.id}`}
         />
         {collect.canAdd &&
           <MenuItem

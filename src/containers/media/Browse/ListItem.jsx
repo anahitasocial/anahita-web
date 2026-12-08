@@ -77,7 +77,7 @@ const MediaListItem = ({
       stats={
         <LikesStats node={medium} />
       }
-      // The same as a post in a feed: Download only on the post's own page.
+      // The same as a post in a feed: Download is in its menu.
       actions={!isAuthenticated ? postCounts(medium) : [
         like || <Like node={medium} key={`medium-like-${medium.id}`} />,
         <FeedReplyButton post={medium} key={`medium-reply-${medium.id}`} />,

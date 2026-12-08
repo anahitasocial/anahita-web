@@ -80,9 +80,9 @@ const FeedItems = ({
               parent={node.parent}
             />,
             // Share is last, after whatever else there is: it is the one
-            // that leads away from the post. Downloading is on the post's
-            // own page and not here: a card in a list is narrow, and one
-            // more button did not fit on a mobile.
+            // that leads away from the post. Download is in the post's
+            // menu: a card in a list is narrow, and one more button did
+            // not fit on a mobile.
             <ShareAction
               key={`node-share-${node.id}`}
               what={ofNode(node.parent)}

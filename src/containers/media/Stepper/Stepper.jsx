@@ -202,8 +202,8 @@ const MediaStepperView = ({
             handleEdit={handleEdit}
             key={`${namespace}-menu-${medium.id}`}
           />}
-        // As on the post's own page, without Download, which has no room
-        // beside the picture. No Reply: the Replies tab below has the box.
+        // As on the post's own page; Download is in the menu. No Reply:
+        // the Replies tab below has the box.
         actions={!isAuthenticated ? postCounts(medium, { replies: false }) : [
           Like && <Like node={medium} key={`like-${medium.id}`} />,
           // A reply is not passed on without its thread.

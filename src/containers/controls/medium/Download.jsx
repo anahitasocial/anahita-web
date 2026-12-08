@@ -16,9 +16,10 @@ import i18n from '../../../languages';
 import downloads from '../../../utils/downloads';
 import utils from '../../../utils';
 
-// Download, in the row of buttons under a photo or a video, drawn as the
-// others there are. Shown only where the server said this viewer may: the
-// post's author allowed it, or the viewer is the author.
+// Download, in the row of buttons under a photo or a video on its own
+// page, for a visitor, who has no menu (DownloadMenuItem is in the menu of
+// whoever is signed in). Shown only where the server said this viewer may:
+// the post's author allowed it, or the viewer is the author.
 //
 // A post with several images opens a short list, one for each; anything
 // else downloads at the press. The file comes from the API, which sends
@@ -84,6 +85,80 @@ const DownloadAction = ({ node }) => {
 
 DownloadAction.propTypes = {
   node: NodeType.isRequired,
+};
+
+// Download, in a post's menu, wherever the post is shown: in a feed, a
+// profile's lists, search, a hashtag's or a location's, the lightbox and
+// its own page (the user, 2026-12-08). Shown only where the server said
+// this viewer may. A post with several images opens a short list beside
+// it, one for each; anything else downloads at the press.
+const DownloadMenuItem = React.forwardRef(({ node, onDone = null }, ref) => {
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  if (!downloads.canDownload(node)) {
+    return null;
+  }
+
+  const parts = downloads.partsOf(node);
+  const done = () => {
+    setAnchorEl(null);
+    if (onDone) {
+      onDone();
+    }
+  };
+
+  return (
+    <>
+      <MenuItem
+        ref={ref}
+        onClick={(event) => {
+          if (parts.length > 1) {
+            setAnchorEl(event.currentTarget);
+          } else {
+            downloads.start(downloads.urlOf(node, parts[0]));
+            done();
+          }
+        }}
+        aria-haspopup={parts.length > 1 ? 'menu' : undefined}
+        aria-expanded={anchorEl ? 'true' : undefined}
+      >
+        <MenuItemLabel icon={<DownloadIcon fontSize="small" />}>
+          {i18n.t('actions:download')}
+        </MenuItemLabel>
+      </MenuItem>
+      {parts.length > 1 &&
+        <Menu
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
+          onClose={done}
+          anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        >
+          {parts.map((part) => {
+            return (
+              <MenuItem
+                key={`download-${node.id}-${part.key}`}
+                onClick={() => {
+                  downloads.start(downloads.urlOf(node, part));
+                  done();
+                }}
+              >
+                <MenuItemLabel icon={<DownloadIcon fontSize="small" />}>
+                  {i18n.t('media:download.photo', { number: part.number, count: parts.length })}
+                </MenuItemLabel>
+              </MenuItem>
+            );
+          })}
+        </Menu>}
+    </>
+  );
+});
+
+DownloadMenuItem.propTypes = {
+  node: NodeType.isRequired,
+  // Called when the download has begun, or the list was closed: to close
+  // the post's menu.
+  onDone: PropTypes.func,
 };
 
 // "Allow download" and "Do not allow download", in the menu of a photo or
@@ -158,4 +233,4 @@ const DownloadSwitchMenuItem = connect(
   { forwardRef: true },
 )(DownloadSwitchMenuItemBase);
 
-export { DownloadAction, DownloadSwitchMenuItem };
+export { DownloadAction, DownloadMenuItem, DownloadSwitchMenuItem };

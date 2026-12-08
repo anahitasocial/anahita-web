@@ -1251,11 +1251,16 @@ own, because a video is too big to be sent with the post (the services'
 
 ### Downloading
 
-A photo, a video or an audio post has a Download button in the row under it on its own
-page, where the server said this viewer may download it
-(`authorized.download`; `utils/downloads.js`). Whoever posted it decides,
-and it is off until they say otherwise. It is not on a post's card in a
-feed or a list: a card is narrow, and one more button does not fit on a
+A photo, a video or an audio post has Download in its menu wherever it
+is shown: a feed, a profile's lists, search, a hashtag's or a location's
+list, the lightbox and its own page (`DownloadMenuItem`, in
+`MediaMenu.jsx` and `feed/Menu.jsx`; the user, 2026-12-08), where the
+server said this viewer may download it (`authorized.download`, sent in
+every list since Anahita Services v1.13.2; `utils/downloads.js`). A post
+with several images opens a list beside it, one for each. A visitor, who
+has no menu, has a Download button in the row under the post on its own
+page. Whoever posted it decides, and it is off until they say otherwise.
+It is not a button in a card's row, where one more did not fit on a
 mobile.
 
 1. **When posting**, the photo and video composers have a download button
