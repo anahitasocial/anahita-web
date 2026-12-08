@@ -249,7 +249,11 @@ const MediaPane = ({
         </div>}
       {fileCount > 1 && !isZoomed && !immersive &&
         <span
-          className={clsx(classes.fileCount, alone && handleClose && classes.fileCountAlone, fading)}
+          className={clsx(
+            classes.fileCount,
+            alone && handleClose && classes.fileCountAlone,
+            fading,
+          )}
           aria-live="polite"
         >
           {i18n.t('photos:slides.position', {

@@ -95,29 +95,27 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 5. **The cards beside a profile or a post have an icon before their
    title,** small and grey, the one the app shows for that thing
    elsewhere: About, Admins, Photos, Locations and Cited by.
-6. **A post's title on its card is lighter,** a step above its text in
-   size, not heavy in narrow columns.
-7. **Remove from collection asks first,** saying that the post is not
+6. **Remove from collection asks first,** saying that the post is not
    deleted.
-8. **Cited by says what kind of post each is,** before who wrote it:
+7. **Cited by says what kind of post each is,** before who wrote it:
    "Photo · Rastin Mehr @rastin".
-9. **A photo too heavy to send is made lighter in the browser** in the
+8. **A photo too heavy to send is made lighter in the browser** in the
    composer; one that cannot be, as a HEIC the browser cannot read, is
    said to be too large and not sent.
-10. **A photo post's pictures are final once posted.** Edit shows them
-    with the words, where what each shows and where its subject is can be
-    changed, but none added, taken out or moved, and they are shown there
-    alone, not over the form as well; for other pictures, the post is
-    deleted and posted again.
-11. **A post with nothing beside it is in the middle of its page,** on a
+9. **A photo post's pictures are final once posted.** Edit shows them
+   with the words, where what each shows and where its subject is can be
+   changed, but none added, taken out or moved, and they are shown there
+   alone, not over the form as well; for other pictures, the post is
+   deleted and posted again.
+10. **A post with nothing beside it is in the middle of its page,** on a
     wide screen, in place of two thirds at the left; the column at the
     right is there only for its Locations or Cited by.
-12. **A post's title on a card stands apart from its text**: 18 pixels
+11. **A post's title on a card stands apart from its text**: 18 pixels
     and semibold, over text of 15, at one size on a desktop and a mobile.
-13. **Inter is the app's typeface,** in place of Helvetica: calm and
+12. **Inter is the app's typeface,** in place of Helvetica: calm and
     readable when small, with weights between regular and bold, and
     served from the server itself, not a font service.
-14. **Photos laid out in Masonry or Grid have round corners,** as cards
+13. **Photos laid out in Masonry or Grid have round corners,** as cards
     do, with one even gutter between them and around them.
 
 ### Removed

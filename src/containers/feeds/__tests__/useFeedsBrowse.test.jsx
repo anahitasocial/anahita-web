@@ -25,7 +25,8 @@ vi.mock('../../../api', () => {
 const feed = (id) => { return { id, name: `Feed ${id}` }; };
 // As the API's client hands an answer on: every key camelCased.
 const answer = (data, pagination) => {
-  return Promise.resolve({ data: apiUtils.camelCaseKeys(pagination ? { data, pagination } : { data }) });
+  const body = pagination ? { data, pagination } : { data };
+  return Promise.resolve({ data: apiUtils.camelCaseKeys(body) });
 };
 
 describe('useFeedsBrowse', () => {
