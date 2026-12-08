@@ -269,7 +269,8 @@ with several kinds of post to choose between, is a plain function
 | An app, in settings | `settings/OAuthClients/useOAuthClientForm.js` | `OAuthClientForm.jsx` |
 
 **The kinds of post** are one table, `utils/postKinds.js`: for each (note,
-photo, video, audio, article, topic, collection), which composer writes it, its
+photo, video, audio, article, topic, collection), which composer writes it
+(none for a collection, curated from Add to collection), its
 namespace, whether the server may have it off, its placeholders, and what
 its page and editor do (a title, a card for a link, a cover, pictures among
 its words). The composers, the compose button and a post's page read it

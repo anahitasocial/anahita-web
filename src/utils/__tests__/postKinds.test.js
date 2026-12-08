@@ -68,11 +68,11 @@ describe('the kinds of post', () => {
   });
 
   // Made in its own editor, not in either composer (roadmap row 66).
-  it('gives a collection its own editor, a title, a cover and the fediverse', () => {
+  it('makes a collection in no composer, with a title, a cover and the fediverse', () => {
     const takes = ['note', 'article', 'collection'];
     expect(kinds.forComposer('short', takes)).toEqual(['note']);
     expect(kinds.forComposer('long', takes)).toEqual(['article']);
-    expect(kinds.forComposer('collection', takes)).toEqual(['collection']);
+    expect(kinds.of('collection').composer).toBe('');
     expect(kinds.byNamespace('collections')).toMatchObject({ titled: true, withCover: true, federates: true });
     expect(kinds.isLong({ type: 'node.medium.curation-service.collection.v1' })).toBe(false);
   });

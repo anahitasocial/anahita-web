@@ -14,8 +14,9 @@ import videos from './videos';
 //
 //   composer           'short', the one box (Composer/Short.jsx), 'long',
 //                      the extended composer (Composer/Long.jsx), or
-//                      'collection', its own full-screen editor, for
-//                      every kind of collection
+//                      none: a collection is curated, not made there, from
+//                      Add to collection and a Collections tab's Drafts
+//                      (AGENTS.md, principle 7)
 //   namespace          its place in `actions` and `api`, and the namespace
 //                      its page is read from; a sound is read as a video is
 //   uploaded           sent by the app as a file (Video/SharedVideoUpload),
@@ -89,7 +90,7 @@ const KINDS = {
   // Posts gathered, in order (roadmap row 66): a title, a description and
   // a cover, and the posts in it, which are arranged on its own page.
   collection: {
-    composer: 'collection',
+    composer: '',
     namespace: 'collections',
     federates: true,
     titled: true,
