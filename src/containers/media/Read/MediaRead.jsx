@@ -27,6 +27,7 @@ import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
+import PublishDraft, { DraftChip } from '../../collections/PublishDraft';
 import useLocations from '../../locations/useLocations';
 
 const { getPortraitURL, getCoverURL } = utils.node;
@@ -70,11 +71,19 @@ const MediaReadView = ({
   ) : null;
 
   const kind = kinds.byNamespace(namespace);
+  const isDraft = collectionKinds.isKind(namespace) && Boolean(medium.draft);
 
   const mediumProps = {
     medium,
     handleView: portrait ? handleView : null,
-    access: canEdit && medium.access && <Access medium={medium} />,
+    access: (
+      <>
+        {/* A draft collection, said so (roadmap row 66, decision 50). */}
+        {isDraft && <DraftChip medium={medium} />}
+        {canEdit && medium.access && <Access medium={medium} />}
+      </>
+    ),
+    publish: isDraft && canEdit ? <PublishDraft medium={medium} /> : null,
     editing: isEditing,
     // An article's and a collection's cover, chosen by its author.
     cover: kind.withCover ? (

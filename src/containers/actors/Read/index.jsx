@@ -322,6 +322,7 @@ const ActorsRead = (props) => {
         <MediaFeature
           key={`medium-browse-${tab}`}
           queryFilters={ownLibrary ? { oid: actor.id, library: 1 } : { oid: actor.id }}
+          owner={actor}
         />
       );
     }

@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
+import Box from '@mui/material/Box';
+
 import actions from '../../../actions';
 
 import MediumStepper from '../Stepper';
@@ -9,6 +11,7 @@ import MediaList from './List';
 import useBrowse from '../../browse/useBrowse';
 import collectionKinds from '../../../utils/collectionKinds';
 import usePins from '../../collections/usePins';
+import DraftsCard from '../../collections/DraftsCard';
 
 // A profile's notes, photos, articles or topics, by `namespace`: the list
 // through useBrowse, drawn by MediaList, and a post opened over it in the
@@ -16,7 +19,9 @@ import usePins from '../../collections/usePins';
 //
 // No alert on an error: the list stays as it was, and does not call itself
 // empty (`isEmpty` below).
-const MediaBrowse = ({ namespace, queryFilters, tab = '' }) => {
+const MediaBrowse = ({
+  namespace, queryFilters, tab = '', owner = null,
+}) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const error = useSelector((state) => { return state[namespace].error || ''; });
 
@@ -74,6 +79,11 @@ const MediaBrowse = ({ namespace, queryFilters, tab = '' }) => {
           handleClose={handleClose}
         />
       )}
+      {/* The viewer's drafts, first, for them alone (roadmap row 66). */}
+      {pinsHere && owner &&
+        <Box sx={{ mb: 2 }}>
+          <DraftsCard ns={namespace} owner={owner} viewer={viewer} />
+        </Box>}
       <MediaList
         items={items}
         pinned={pinsHere ? pinned : []}
@@ -101,6 +111,9 @@ MediaBrowse.propTypes = {
   // The profile's tab it is listed in, where it is not the namespace's:
   // `audio`, in `videos`.
   tab: PropTypes.string,
+  // The profile itself, where it is read: for whether the viewer may make
+  // a collection there.
+  owner: PropTypes.object,
 };
 
 // One component for each namespace, made once: callers ask for it while

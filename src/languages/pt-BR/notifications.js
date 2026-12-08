@@ -30,6 +30,11 @@ export default {
   quoteAdd: '<0>{{subject}}</0> citou a sua publicação em uma <1>nota</1>',
   // A post of the reader's put in a collection (roadmap row 66).
   collectionItemAdd: '<0>{{subject}}</0> adicionou a sua <2>publicação</2> a <1>{{object}}</1>',
+  // Several of the reader's posts put in one collection (decision 50).
+  collectionItemAddSeveral_one: '<0>{{subject}}</0> adicionou {{count}} das suas publicações a <1>{{object}}</1>',
+  collectionItemAddSeveral_other: '<0>{{subject}}</0> adicionou {{count}} das suas publicações a <1>{{object}}</1>',
+  collectionItemAddOthers_one: '<0>{{subject}}</0> e mais {{count}} pessoa adicionaram suas publicações a <1>{{object}}</1>',
+  collectionItemAddOthers_other: '<0>{{subject}}</0> e mais {{count}} pessoas adicionaram suas publicações a <1>{{object}}</1>',
   videoAdd: '<0>{{subject}}</0> publicou um <1>vídeo</1>',
   audioAdd: '<0>{{subject}}</0> publicou um <1>áudio</1>',
   // Turning off a profile's new posts from a notification of one

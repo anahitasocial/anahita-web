@@ -30,6 +30,13 @@ const collections = (ns) => {
     return axios.get(`/${ns}/for/${postId}`, { params: ownerId ? { owner_id: ownerId } : {} });
   };
 
+  // At most three of a profile's collections that suit a post, the best
+  // first, none holding it already: the viewer's own unless ownerId names
+  // another. { data: [ids] }, the best first.
+  const suggested = (postId, ownerId = null) => {
+    return axios.get(`/${ns}/suggested/${postId}`, { params: ownerId ? { owner_id: ownerId } : {} });
+  };
+
   // A profile's pinned collections, first in its Collections tab, in its
   // order, as the viewer may see them; and the whole list set at once, which
   // pins, unpins and orders alike: too_many_pins past six.
@@ -47,6 +54,7 @@ const collections = (ns) => {
     deleteItemFrom,
     editOrder,
     holders,
+    suggested,
     pins,
     editPins,
   };

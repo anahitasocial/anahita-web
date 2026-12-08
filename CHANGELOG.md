@@ -70,6 +70,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     carousel, Masonry or Grid, chosen at the foot of the post and kept
     for every photo post, and a Slide show of them over the whole
     screen. A photo pressed opens the lightbox at that photo.
+14. **Draft collections**: a new collection, made in Add to collection
+    with who can see it, or from the + of Drafts in a Collections tab, is
+    a draft that only its maker sees, until **Publish** on its page.
+    Add to collection marks the drafts, and lists first the collections
+    that suit the post, marked **Suggested**.
+15. **Take a post of yours out of a collection from Cited by**: a
+    collection's row there has a ⋮ with Remove from collection.
+16. **Several posts put in one collection, told once**: "Worf added 3 of
+    your posts to Mornings aboard".
 
 ### Changed
 

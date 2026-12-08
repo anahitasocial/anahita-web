@@ -1881,16 +1881,36 @@ the top chooses between that profile, first, and the viewer's own; elsewhere
 it is the viewer's own (`placesFor`). Each item has a checkbox: ticked when the post is
 in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
 out at once (`PUT` and `DELETE /collections/:id/items/:post_id`); there is
-no Save. "New collection" at the top turns into a title field: Enter makes
-the collection on the chosen profile, with its default audience, and puts the post in it,
-first in the list and ticked; Escape backs out. A search field appears past
-six collections. A full collection (100 posts) and too many added in an hour
+no Save. Up to three that suit the post come first, marked **Suggested**, in
+the server's order (`GET /collections/suggested/:post_id`); then the
+viewer's drafts there, marked **Draft** (`?drafts=1`); then the rest
+(`orderOf`). "New collection" at the top turns into a title field with the
+audience button beside it, which starts where the composer would
+(`audience.defaultFor`) and opens the same access dialog: Enter makes the
+collection on the chosen profile as a draft, and puts the post in it, first
+in the list and ticked; Escape backs out (`useNewCollection.js`). A search
+field appears past six collections. A full collection (100 posts) and too many added in an hour
 (200) each say so in the dialog (`containers/collections/AddToCollectionDialog.jsx`).
 
 The item is there for a signed-in viewer, on a post that is not a reply and
 not a collection itself, when the server offers collections
 (`useAddToCollection.jsx`, a hook as `useReport` is), in a post's own menu and
 in the feed's.
+
+### Drafts and Publish
+
+A collection is made a draft, from Add to collection or from the + of the
+**Drafts** card, which comes first in a profile's Collections tab for
+whoever may make a collection there, their own drafts in it, each a row to
+its page (`collections/DraftsCard.jsx`; the + opens a small dialog of a
+title and who can see it). Nobody else sees a draft, and nothing is sent
+until it is published. Its page has a **Draft** chip beside its date and,
+in place of a post's buttons, a line saying only its maker sees it and
+**Publish**, full width, which publishes it (`POST
+/collections/:id/publish`) and reads it again (`collections/PublishDraft.jsx`;
+roadmap row 66, decisions 49 to 51). The authors of the posts in it are told
+then, of a collection once, "Worf added 3 of your posts to Mornings
+aboard" (`collectionItemAddSeveral` in `NotificationMessage.jsx`).
 
 ### Taking a post out of a collection
 
@@ -1903,6 +1923,11 @@ Then it is out
 (`DELETE /collections/:id/items/:post_id`); the page reads the
 posts again, and the count beside the collection's date follows
 (`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
+
+The post's author may take it out from the post's own page too: in its Cited
+by, a collection's row has a ⋮ for them with the same Remove from collection,
+asked the same way; then the row goes (`collections/CitedByRemove.jsx`;
+decision 54).
 
 ### Arranging a collection
 

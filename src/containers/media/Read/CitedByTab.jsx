@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import { useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import List from '@mui/material/List';
@@ -11,6 +12,7 @@ import { PostRow } from '../../../components/Citations';
 import api from '../../../api';
 import i18n from '../../../languages';
 import GadgetHeader from '../../../components/GadgetHeader';
+import CitedByRemove, { canTakeOut } from '../../collections/CitedByRemove';
 
 const LIMIT = 20;
 
@@ -55,6 +57,7 @@ const CitedByTab = ({
   const [posts, setPosts] = useState([]);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const viewer = useSelector((state) => { return state.session.viewer; });
 
   const load = (start) => {
     return api.citations.citedBy(medium, { start, limit: LIMIT }).then((result) => {
@@ -100,7 +103,21 @@ const CitedByTab = ({
         >
           <List>
             {posts.map((post) => {
-              return <PostRow key={`cited-by-${post.id}`} post={post} />;
+              // A collection holding the viewer's own post: a ⋮ to
+              // take it out (decision 54).
+              const menu = canTakeOut(viewer, post, medium) ? (
+                <CitedByRemove
+                  collection={post}
+                  post={medium}
+                  onRemoved={(gone) => {
+                    setPosts((before) => {
+                      return before.filter((each) => { return each.id !== gone.id; });
+                    });
+                    setTotal((before) => { return Math.max(0, before - 1); });
+                  }}
+                />
+              ) : null;
+              return <PostRow key={`cited-by-${post.id}`} post={post} menu={menu} />;
             })}
           </List>
         </InfiniteScroll>}

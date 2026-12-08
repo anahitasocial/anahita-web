@@ -8,7 +8,7 @@ import { vi } from 'vitest';
 
 import apis from '../../../api';
 import i18n from '../../../languages';
-import AddToCollectionDialog, { failureOf } from '../AddToCollectionDialog';
+import AddToCollectionDialog, { failureOf, orderOf } from '../AddToCollectionDialog';
 import { canCollect } from '../useAddToCollection';
 
 // The server, played by the test.
@@ -18,6 +18,7 @@ vi.mock('../../../api', () => {
       collections: {
         browse: vi.fn(),
         holders: vi.fn(),
+        suggested: vi.fn(),
         putItem: vi.fn(),
         deleteItemFrom: vi.fn(),
         add: vi.fn(),
@@ -50,6 +51,20 @@ describe('who may add a post to a collection', () => {
 
   it('is nobody on a server without collections', () => {
     expect(canCollect(naomi, note, { offers: { posts: ['note'] } })).toBe(false);
+  });
+});
+
+// THE RULE THIS GUARDS: those that suit the post first, in the server's
+// order, then the drafts, then the rest; each once (decisions 49, 52).
+describe('the order of the list', () => {
+  it('puts the suggested first, then the drafts, then the rest', () => {
+    const walks = { id: 11, title: 'Walks' };
+    const books = { id: 12, title: 'Books' };
+    const ships = { id: 13, title: 'Ships', draft: true };
+    const moons = { id: 14, title: 'Moons', draft: true };
+    expect(orderOf([walks, books], [ships, moons], [12, 14]).map((each) => { return each.id; }))
+      .toEqual([12, 14, 13, 11]);
+    expect(orderOf([walks], [], []).map((each) => { return each.id; })).toEqual([11]);
   });
 });
 
@@ -102,9 +117,13 @@ describe('Add to collection', () => {
     box = document.createElement('div');
     document.body.appendChild(box);
     root = createRoot(box);
-    apis.collections.browse.mockResolvedValue({
-      data: { data: [{ id: 11, title: 'Walks' }, { id: 12, title: 'Books' }] },
+    // The published ones, then, asked with drafts=1, the drafts: none.
+    apis.collections.browse.mockImplementation((params) => {
+      return Promise.resolve({
+        data: { data: params.drafts ? [] : [{ id: 11, title: 'Walks' }, { id: 12, title: 'Books' }] },
+      });
     });
+    apis.collections.suggested.mockResolvedValue({ data: { data: [] } });
     apis.collections.holders.mockResolvedValue({ data: { data: [12] } });
     apis.collections.putItem.mockResolvedValue({});
     apis.collections.deleteItemFrom.mockResolvedValue({});
@@ -150,7 +169,10 @@ describe('Add to collection', () => {
     });
     await settle();
 
-    expect(apis.collections.add).toHaveBeenCalledWith(expect.objectContaining({ title: 'Ships' }), naomi);
+    expect(apis.collections.add).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Ships', draft: true }),
+      naomi,
+    );
     expect(apis.collections.putItem).toHaveBeenCalledWith(13, 70);
     const titles = [...document.querySelectorAll('.MuiListItemText-primary')].map((each) => { return each.textContent; });
     expect(titles).toEqual([i18n.t('collections:add.new'), 'Ships', 'Walks', 'Books']);

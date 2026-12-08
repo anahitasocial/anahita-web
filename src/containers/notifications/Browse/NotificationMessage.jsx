@@ -49,16 +49,26 @@ const NotificationMessage = ({ notification }) => {
   // others liked your post", the others counted.
   const others = (notification.others || []).length + (notification.othersCount || 0);
   const kind = `notifications:${_.camelCase(notification.type)}`;
-  const known = others > 0 && i18n.exists(`${kind}Others_other`) ? `${kind}Others` : kind;
+  // Several of one's posts put in one collection by one person, each a row
+  // of the group: "Worf added 3 of your posts to Mornings aboard".
+  const several = others === 0 && (notification.ids || []).length > 1 &&
+    i18n.exists(`${kind}Several_other`) ? notification.ids.length : 0;
+  let known = kind;
+  if (others > 0 && i18n.exists(`${kind}Others_other`)) {
+    known = `${kind}Others`;
+  } else if (several > 0) {
+    known = `${kind}Several`;
+  }
   const i18nKey = notification.type && (i18n.exists(known) || i18n.exists(`${known}_other`)) ?
     known :
     'notifications:other';
+  const count = others > 0 ? others : several || undefined;
 
   return (
     <Typography variant="body1" component="span">
       <Trans
         i18nKey={i18nKey}
-        count={others > 0 ? others : undefined}
+        count={count}
         values={{
           subject: subjectName,
           object: objectName,

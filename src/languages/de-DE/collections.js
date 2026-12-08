@@ -18,6 +18,8 @@ export default {
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
     full: 'Diese Sammlung enthält schon 100 Beiträge',
     tooMany: 'Viel hinzugefügt in einer Stunde. Versuch es später noch einmal.',
+    // Marked on those likely to suit the post (decision 52).
+    suggested: 'Vorgeschlagen',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {
@@ -53,6 +55,21 @@ export default {
     title: 'Aus der Sammlung entfernen?',
     message: 'Der Beitrag wird nicht gelöscht. Er bleibt, wo er veröffentlicht wurde.',
     confirm: 'Entfernen',
+  },
+  // A draft collection's page: the chip beside its time, what a draft
+  // is, and Publish (decision 50).
+  draft: {
+    chip: 'Entwurf',
+    explain: 'Nur du siehst sie, bis du sie veröffentlichst.',
+    publish: 'Veröffentlichen',
+    published: 'Veröffentlicht',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
+  // The viewer's drafts, first in a profile's Collections tab, and its +.
+  drafts: {
+    title: 'Entwürfe',
+    explain: 'Nur du siehst sie, bis du sie veröffentlichst.',
+    make: 'Erstellen',
   },
   items: {
     empty: 'Noch keine Beiträge darin',

@@ -72,6 +72,7 @@ const MediumReadDefault = ({
   // place of the picture alone.
   cover = null,
   isLocated = false,
+  publish = null,
 }) => {
   // Opened over a list, it is the post and its replies alone, in one
   // column: its places and what cites it are on its own page.
@@ -262,7 +263,8 @@ const MediumReadDefault = ({
           </CardContent>
         </WarningCover>
       </>}
-      {!editing && <PostActionsRow actions={actions} stats={stats} />}
+      {!editing && !publish && <PostActionsRow actions={actions} stats={stats} />}
+      {!editing && publish}
       {slideshow &&
       <PhotoSlideshow medium={medium} onClose={() => { setSlideshow(false); }} />}
     </Card>
@@ -368,6 +370,8 @@ MediumReadDefault.propTypes = {
   cover: PropTypes.node,
   // Whether it is tied to a location, whose card is beside it.
   isLocated: PropTypes.bool,
+  // A draft collection's Publish, in place of a post's actions.
+  publish: PropTypes.node,
 };
 
 export default withStyles(MediumReadDefault, styles);

@@ -18,6 +18,8 @@ export default {
     failed: 'That didn’t work. Try again.',
     full: 'That collection holds 100 posts already',
     tooMany: 'That’s a lot added in an hour. Try again later.',
+    // Marked on those likely to suit the post (decision 52).
+    suggested: 'Suggested',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {
@@ -53,6 +55,21 @@ export default {
     title: 'Remove from the collection?',
     message: 'The post isn’t deleted. It stays where it was posted.',
     confirm: 'Remove',
+  },
+  // A draft collection's page: the chip beside its time, what a draft
+  // is, and Publish (decision 50).
+  draft: {
+    chip: 'Draft',
+    explain: 'Only you can see it until you publish it.',
+    publish: 'Publish',
+    published: 'Published',
+    failed: 'That didn’t work. Try again.',
+  },
+  // The viewer's drafts, first in a profile's Collections tab, and its +.
+  drafts: {
+    title: 'Drafts',
+    explain: 'Seen by you alone until you publish them.',
+    make: 'Create',
   },
   items: {
     empty: 'No posts in it yet',

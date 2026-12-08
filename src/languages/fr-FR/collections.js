@@ -18,6 +18,8 @@ export default {
     failed: 'Cela n’a pas fonctionné. Réessayez.',
     full: 'Cette collection contient déjà 100 publications',
     tooMany: 'Beaucoup d’ajouts en une heure. Réessayez plus tard.',
+    // Marked on those likely to suit the post (decision 52).
+    suggested: 'Suggérée',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {
@@ -53,6 +55,21 @@ export default {
     title: 'Retirer de la collection ?',
     message: 'La publication n’est pas supprimée. Elle reste là où elle a été publiée.',
     confirm: 'Retirer',
+  },
+  // A draft collection's page: the chip beside its time, what a draft
+  // is, and Publish (decision 50).
+  draft: {
+    chip: 'Brouillon',
+    explain: 'Vous seul la voyez jusqu’à ce que vous la publiiez.',
+    publish: 'Publier',
+    published: 'Publiée',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+  },
+  // The viewer's drafts, first in a profile's Collections tab, and its +.
+  drafts: {
+    title: 'Brouillons',
+    explain: 'Vous seul les voyez jusqu’à ce que vous les publiiez.',
+    make: 'Créer',
   },
   items: {
     empty: 'Aucune publication pour l’instant',

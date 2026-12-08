@@ -41,6 +41,7 @@ const CitationRow = ({
   primary,
   secondary = '',
   loading = false,
+  menu = null,
 }) => {
   const outbound = !to;
   // The whole row is the link, an easy target for a finger (the user,
@@ -57,7 +58,7 @@ const CitationRow = ({
     { component: RouterLink, to };
 
   return (
-    <ListItem disablePadding>
+    <ListItem disablePadding secondaryAction={menu}>
       <ListItemButton {...link} alignItems="flex-start" sx={{ borderRadius: 1 }}>
         <ListItemAvatar>
           {loading ? <Skeleton variant="circular" width={40} height={40} /> : avatar}
@@ -87,6 +88,8 @@ CitationRow.propTypes = {
   secondary: PropTypes.node,
   // Still being read: its place is kept, the same height.
   loading: PropTypes.bool,
+  // A ⋮ at its end, of what may be done with it.
+  menu: PropTypes.node,
 };
 
 // Who somebody is, in a word: their name and their handle.
@@ -192,7 +195,7 @@ export const kindOf = (post) => {
 // A post that cites one, in Cited by: what it is called or opens with, and
 // under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
 // @rastin" (the user, 2026-12-07).
-const PostRow = ({ post }) => {
+const PostRow = ({ post, menu = null }) => {
   const author = getAuthor(post);
   return (
     <CitationRow
@@ -201,12 +204,16 @@ const PostRow = ({ post }) => {
       avatar={author && <ActorAvatar actor={author} />}
       primary={post.title || excerptOf(post.content, 160)}
       secondary={[kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
+      menu={menu}
     />
   );
 };
 
 PostRow.propTypes = {
   post: PropTypes.object.isRequired,
+  // A ⋮ at the row's end: Remove from collection, for the cited post's
+  // author (Read/CitedByTab).
+  menu: PropTypes.node,
 };
 
 // The addresses a text cites, each once, in the order they come: every

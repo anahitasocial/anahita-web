@@ -18,6 +18,8 @@ export default {
     failed: 'No funcionó. Inténtalo de nuevo.',
     full: 'Esa colección ya tiene 100 publicaciones',
     tooMany: 'Agregaste mucho en una hora. Inténtalo más tarde.',
+    // Marked on those likely to suit the post (decision 52).
+    suggested: 'Sugerida',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {
@@ -53,6 +55,21 @@ export default {
     title: '¿Quitar de la colección?',
     message: 'La publicación no se elimina. Se queda donde se publicó.',
     confirm: 'Quitar',
+  },
+  // A draft collection's page: the chip beside its time, what a draft
+  // is, and Publish (decision 50).
+  draft: {
+    chip: 'Borrador',
+    explain: 'Solo tú la ves hasta que la publiques.',
+    publish: 'Publicar',
+    published: 'Publicada',
+    failed: 'No funcionó. Inténtalo de nuevo.',
+  },
+  // The viewer's drafts, first in a profile's Collections tab, and its +.
+  drafts: {
+    title: 'Borradores',
+    explain: 'Solo tú los ves hasta que los publiques.',
+    make: 'Crear',
   },
   items: {
     empty: 'Todavía no tiene publicaciones',

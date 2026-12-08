@@ -21,17 +21,28 @@ import SearchIcon from '@mui/icons-material/Search';
 
 import actions from '../../actions';
 import apis from '../../api';
-import audience from '../../utils/audience';
 import collectionKinds from '../../utils/collectionKinds';
 import utils from '../../utils';
 import i18n from '../../languages';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import Progress from '../../components/Progress';
+import AudienceButton from '../../components/AudienceButton';
+import useNewCollection, { TITLE_MAX } from './useNewCollection';
 
 // More than this many, and a search finds one among them.
 const SEARCH_FROM = 6;
-// The longest title a collection may have (anahita-services).
-const TITLE_MAX = 100;
+
+// The list as it is shown: those suggested for the post first, in the
+// server's order, then the drafts, then the rest as the server lists them.
+export const orderOf = (published, drafts, suggested) => {
+  const all = [...drafts, ...published.filter((each) => {
+    return !drafts.some((draft) => { return draft.id === each.id; });
+  })];
+  const first = suggested
+    .map((id) => { return all.find((each) => { return each.id === id; }); })
+    .filter(Boolean);
+  return [...first, ...all.filter((each) => { return !suggested.includes(each.id); })];
+};
 
 // What the server's refusal means, in words.
 export const failureOf = (error, ns = 'collections') => {
@@ -58,10 +69,12 @@ export const placesFor = (viewer, owner, kindName) => {
 // Add to collection (roadmap row 66), by `ns`, the kind's
 // address and words: the collections of that kind of the profile chosen
 // at the top, where there is a choice (placesFor), a tick
-// beside each that holds the post, ticked and unticked at once; New
-// collection at the top, made with the post in it; and a search, where
-// there are enough to need one. A list, so full screen on a mobile and
-// closed with the X, with no row of buttons at its foot.
+// beside each that holds the post, ticked and unticked at once; those that
+// suit the post first, marked Suggested, and the viewer's drafts marked
+// Draft (decisions 49, 52); New collection at the top, a title and who can
+// see it, made a draft with the post in it; and a search, where there are
+// enough to need one. A list, so full screen on a mobile and closed with
+// the X, with no row of buttons at its foot.
 const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const dispatch = useDispatch();
@@ -76,12 +89,12 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   const place = places && (places.find((each) => { return each.id === placeId; }) || places[0]);
   const placeKey = place ? place.id : null;
   const [collections, setCollections] = useState(null);
+  const [suggested, setSuggested] = useState([]);
   const [holding, setHolding] = useState(new Set());
   const [waiting, setWaiting] = useState(new Set());
   const [q, setQ] = useState('');
   const [naming, setNaming] = useState(false);
-  const [title, setTitle] = useState('');
-  const [making, setMaking] = useState(false);
+  const fresh = useNewCollection(ns, place, viewer);
 
   const alertError = (key) => {
     dispatch(actions.app.alert.error(i18n.t(key)));
@@ -110,12 +123,18 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
     }
     let current = true;
     setCollections(null);
+    const owner = placeKey === viewer.id ? null : placeKey;
     Promise.all([
       apis[ns].browse({ oid: placeKey, limit: 100 }),
-      apis[ns].holders(post.id, placeKey === viewer.id ? null : placeKey),
-    ]).then(([list, held]) => {
+      apis[ns].browse({ oid: placeKey, limit: 100, drafts: 1 }),
+      apis[ns].holders(post.id, owner),
+      // A suggestion is a help, not a need: the list goes on without it.
+      apis[ns].suggested(post.id, owner).catch(() => { return { data: { data: [] } }; }),
+    ]).then(([list, drafts, held, suits]) => {
       if (current) {
-        setCollections(list.data.data || []);
+        const ids = suits.data.data || [];
+        setSuggested(ids);
+        setCollections(orderOf(list.data.data || [], drafts.data.data || [], ids));
         setHolding(new Set(held.data.data || []));
       }
     }).catch(() => {
@@ -161,29 +180,27 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
     });
   };
 
-  // A new one, with the post in it, at the top of the list, ticked.
+  // A new one, a draft, with the post in it, at the top of the list,
+  // ticked.
   const make = () => {
-    const words = title.trim();
-    if (!words || making) {
+    if (!fresh.canMake) {
       return;
     }
-    setMaking(true);
-    apis[ns].add({ title: words, access: audience.defaultFor(place, viewer) }, place)
-      .then(({ data }) => {
-        return apis[ns].putItem(data.id, post.id).then(() => { return data; });
+    fresh.make()
+      .then((made) => {
+        return apis[ns].putItem(made.id, post.id).then(() => {
+          return { ...made, draft: true };
+        });
       })
       .then((made) => {
         setCollections((before) => { return [made, ...(before || [])]; });
         setHolding((before) => { return new Set(before).add(made.id); });
-        setTitle('');
+        fresh.reset();
         setNaming(false);
         setQ('');
       })
       .catch((error) => {
         alertError(failureOf(error, ns));
-      })
-      .finally(() => {
-        setMaking(false);
       });
   };
 
@@ -253,14 +270,14 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
             {/* The same height as a name, so that nothing moves as one
                 turns into the other. */}
             {naming ?
-              <ListItem sx={{ minHeight: 56 }}>
+              <ListItem sx={{ minHeight: 56, gap: 1 }}>
                 <TextField
                   fullWidth
                   size="small"
                   autoFocus
-                  value={title}
-                  disabled={making}
-                  onChange={(event) => { setTitle(event.target.value); }}
+                  value={fresh.title}
+                  disabled={fresh.making}
+                  onChange={(event) => { fresh.setTitle(event.target.value); }}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') {
                       event.preventDefault();
@@ -269,7 +286,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
                     if (event.key === 'Escape') {
                       event.stopPropagation();
                       setNaming(false);
-                      setTitle('');
+                      fresh.reset();
                     }
                   }}
                   placeholder={i18n.t(`${ns}:add.newPlaceholder`)}
@@ -281,6 +298,15 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
                     },
                   }}
                 />
+                {/* Who can see it, chosen as a post's audience is. */}
+                <AudienceButton
+                  actor={place}
+                  viewer={viewer}
+                  options={fresh.options}
+                  value={fresh.access}
+                  onChange={fresh.setAccess}
+                  disabled={fresh.making}
+                />
               </ListItem> :
               <ListItemButton sx={{ minHeight: 56 }} onClick={() => { setNaming(true); }}>
                 <ListItemIcon><AddIcon /></ListItemIcon>
@@ -289,6 +315,10 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
             {shown.map((collection) => {
               const held = holding.has(collection.id);
               const labelId = `add-to-collection-${post.id}-${collection.id}`;
+              const marks = [
+                suggested.includes(collection.id) && i18n.t(`${ns}:add.suggested`),
+                collection.draft && i18n.t(`${ns}:draft.chip`),
+              ].filter(Boolean).join(' · ');
               return (
                 <ListItemButton
                   key={collection.id}
@@ -299,6 +329,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
                   <ListItemText
                     id={labelId}
                     primary={collection.title}
+                    secondary={marks || null}
                     slotProps={{ primary: { noWrap: true } }}
                     sx={{ minWidth: 0 }}
                   />
