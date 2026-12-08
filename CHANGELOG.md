@@ -112,10 +112,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     right is there only for its Locations or Cited by.
 11. **A post's title on a card stands apart from its text**: 18 pixels
     and semibold, over text of 15, at one size on a desktop and a mobile.
-12. **Inter is the app's typeface,** in place of Helvetica: calm and
-    readable when small, with weights between regular and bold, and
-    served from the server itself, not a font service.
-13. **Photos laid out in Masonry or Grid have round corners,** as cards
+12. **Roboto is the app's typeface,** Material UI's own, in place of
+    Helvetica: with weights between regular and bold, and served from
+    the server itself, not a font service.
+13. **A post's title in the lightbox is semibold,** beside its picture as
+    on its own page, not large and light, and over it on a mobile.
+14. **Photos laid out in Masonry or Grid have round corners,** as cards
     do, with one even gutter between them and around them.
 
 ### Removed

@@ -4,8 +4,8 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 // The title of an article, a topic or a photo on a card in a list: one size
-// everywhere, 18 pixels, semibold and drawn a little tighter, as Inter is
-// meant to be at a heading's size, over text of 15 (NodeBody's TEXT_SIZE),
+// everywhere, 18 pixels, semibold and drawn a little tighter, as a
+// heading's size wants, over text of 15 (NodeBody's TEXT_SIZE),
 // so that it stands apart from it (the user, 2026-12-08: at 17 over 16 it
 // looked like the text), and not so large as to look heavy in narrow
 // columns (2026-12-07), in the text's own colour, and a link to the post,

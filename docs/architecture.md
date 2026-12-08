@@ -2761,11 +2761,12 @@ provided in `src/containers/Root.jsx`. Under the theme's options,
 breakpoint widths and the background colours, so that the app kept its look
 through the upgrade; a theme can override any of them.
 
-The typeface is Inter, the variable font from `@fontsource-variable/inter`,
-loaded in `src/index.jsx` (its optical sizes, upright and italic) and served
-with the app's own files, not from a font service; the default theme names
-it first in `typography.fontFamily`, before Helvetica and Arial. A theme
-may name another.
+The typeface is Roboto, Material UI's own, the variable font from
+`@fontsource-variable/roboto`, loaded in `src/index.jsx` (every weight,
+upright and italic) and served with the app's own files, not from a font
+service; the default theme names it first in `typography.fontFamily`,
+before Helvetica and Arial, as Material UI's own theme does. A theme may
+name another.
 
 Components style themselves in one of two ways:
 

@@ -8,10 +8,11 @@ const global = (params) => {
 
   return {
     typography: {
-      // Inter, chosen on 2026-12-08 over Helvetica, Roboto and IBM Plex
-      // Sans: calm and readable when small, and with every weight, so that
-      // 500 and 600 are drawn as they are asked for (index.jsx loads it).
-      fontFamily: '"Inter Variable", "Helvetica", "Arial", sans-serif',
+      // Roboto, Material UI's own typeface, chosen on 2026-12-08 over
+      // Helvetica, Inter and IBM Plex Sans: what MUI's components are
+      // drawn for, with every weight, so that 500 and 600 are drawn as
+      // they are asked for (index.jsx loads it).
+      fontFamily: '"Roboto Variable", "Roboto", "Helvetica", "Arial", sans-serif',
       fontSize: 14,
       fontWeightLight: 300,
       fontWeightRegular: 400,

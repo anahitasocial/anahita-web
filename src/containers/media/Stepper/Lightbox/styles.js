@@ -200,8 +200,12 @@ export default (theme) => {
       marginRight: 'auto',
       maxWidth: 720,
     },
+    // A post's title beside its picture, as on the post's own page
+    // (media/Read/styles.js): semibold, not MUI's light h2.
     title: {
-      fontSize: 24,
+      fontSize: 22,
+      fontWeight: 600,
+      lineHeight: 1.3,
       marginBottom: theme.spacing(2),
     },
     tabs: {

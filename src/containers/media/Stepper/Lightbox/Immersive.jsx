@@ -438,8 +438,9 @@ const Immersive = ({
                     }),
                   }}
                 >
+                  {/* Semibold, as a post's title is everywhere else. */}
                   {medium.title &&
-                    <Typography variant="subtitle1" component="p">
+                    <Typography variant="subtitle1" component="p" sx={{ fontWeight: 600 }}>
                       {medium.title}
                     </Typography>}
                   {medium.content &&
