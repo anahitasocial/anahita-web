@@ -6,6 +6,7 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
+import { TEXT_SIZE } from './NodeBody';
 import { usePost } from './PostEmbed';
 import postKinds from '../utils/postKinds';
 import summary from '../utils/summary';
@@ -71,7 +72,12 @@ const LongSummary = ({ node, url }) => {
     <Box>
       {opening &&
         // A long address breaks rather than running past the card.
-        <Typography variant="body1" dir="auto" lang={lang} sx={{ overflowWrap: 'anywhere' }}>
+        <Typography
+          variant="body1"
+          dir="auto"
+          lang={lang}
+          sx={{ fontSize: TEXT_SIZE, overflowWrap: 'anywhere' }}
+        >
           {opening}
         </Typography>}
       {inside.length > 0 &&

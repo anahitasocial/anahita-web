@@ -2629,8 +2629,11 @@ hashtags, places, saved, a profile's tabs) and the feed's
 (`feed/components/Default.jsx`), are drawn alike:
 
 1. **A title** (an article's, a topic's, a photo's) through
-   `components/PostTitle.jsx`: one size, 17 pixels, semibold (600), a
-   pixel above the text and light enough for narrow columns, in the text's colour, a link with no underline.
+   `components/PostTitle.jsx`: one size, 18 pixels, semibold (600), a
+   little tighter (-0.01em), over text of 15 pixels (`TEXT_SIZE` in
+   `components/NodeBody.jsx`, which `components/LongSummary.jsx` uses for
+   an article's summary too), and light enough for narrow columns, in the
+   text's colour, a link with no underline.
 2. **The title and the text open the post** when clicked
    (`utils/openOnClick.js`), unless text is being selected, so it can still
    be copied, or the click was on a link or a button in it: a hashtag, a

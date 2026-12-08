@@ -112,8 +112,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 11. **A post with nothing beside it is in the middle of its page,** on a
     wide screen, in place of two thirds at the left; the column at the
     right is there only for its Locations or Cited by.
-12. **A post's title on a card stands apart from its text**: semibold, at
-    one size on a desktop and a mobile.
+12. **A post's title on a card stands apart from its text**: 18 pixels
+    and semibold, over text of 15, at one size on a desktop and a mobile.
 13. **Inter is the app's typeface,** in place of Helvetica: calm and
     readable when small, with weights between regular and bold, and
     served from the server itself, not a font service.

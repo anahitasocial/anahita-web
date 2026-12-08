@@ -119,8 +119,15 @@ Anchor.propTypes = {
 const LINKS = { p: PlainParagraph, a: Anchor };
 const WITH_EMBEDS = { p: Paragraph, a: Anchor };
 
+// What a post says, in a card and on a note's own page: 15 pixels, a pixel
+// under the theme's, so that a card's title stands apart from it (the
+// user, 2026-12-08), as an article's summary on a card is (LongSummary).
+// An article's own page reads larger (reading).
+export const TEXT_SIZE = '0.9375rem';
+
 const useStyles = makeStyles()((theme) => {
-  const { body1, body2 } = theme.typography;
+  const { body2 } = theme.typography;
+  const body1 = { ...theme.typography.body1, fontSize: TEXT_SIZE };
   return {
     root: {
       '& a': {
