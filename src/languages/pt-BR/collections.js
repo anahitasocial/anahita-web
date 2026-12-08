@@ -62,6 +62,5 @@ export default {
   views: {
     beside: 'Lado a lado',
     masonry: 'Mosaico',
-    grid: 'Grade',
   },
 };

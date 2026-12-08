@@ -54,6 +54,19 @@ export default {
     gone_other: 'As {{count}} imagens desta publicação não estão mais disponíveis em {{domain}}.',
     failed: 'Não foi possível buscá-las agora. Tente de novo daqui a pouco.',
   },
+  // How a post of several photos is shown on its own page.
+  views: {
+    carousel: 'Carrossel',
+    stacked: 'Empilhadas',
+    masonry: 'Mosaico',
+    grid: 'Grade',
+  },
+  // Its photos alone, one at a time, over the whole screen.
+  slideshow: {
+    open: 'Apresentação',
+    play: 'Reproduzir',
+    pause: 'Pausar',
+  },
   slides: {
     position: '{{index}} de {{total}}',
     next: 'Próxima foto',

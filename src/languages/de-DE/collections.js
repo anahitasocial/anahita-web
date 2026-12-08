@@ -62,6 +62,5 @@ export default {
   views: {
     beside: 'Nebeneinander',
     masonry: 'Mosaik',
-    grid: 'Raster',
   },
 };

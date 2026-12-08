@@ -16,6 +16,8 @@ import VideoElsewhere from '../../../components/VideoElsewhere';
 import i18n from '../../../languages';
 import photoFiles from '../../../utils/photoFiles';
 import PeopleInPost from '../PeopleInPost';
+import PhotoViews from './PhotoViews';
+import { CAROUSEL } from './usePhotoView';
 
 // The top of a post's own page, above who wrote it: an article's cover, a
 // post's photo or photos, or the poster of a video from elsewhere, and who
@@ -28,6 +30,7 @@ const Pictures = ({
   handleView = null,
   camera = null,
   onIndexChange = null,
+  view = CAROUSEL,
 }) => {
   const {
     portrait,
@@ -37,6 +40,9 @@ const Pictures = ({
     isRemoved,
     isLoaded,
   } = read;
+  // A post of several photos, on its own page, as its viewer chose to see
+  // them; in the carousel everywhere else.
+  const laidOut = hasSlides && view !== CAROUSEL && photoFiles.hasSeveral(medium);
 
   const portraitMedia = (
     <CardMedia
@@ -59,12 +65,15 @@ const Pictures = ({
       />}
       {isRemoved &&
       <RemovedPictures medium={medium} auto />}
-      {hasSlides &&
+      {laidOut &&
+      <PhotoViews medium={medium} view={view} onOpen={handleView} />}
+      {hasSlides && !laidOut &&
       <PhotoSlides
         medium={medium}
         size="large"
-        onOpen={handleView ? () => {
-          handleView();
+        // The light box opens at the photo pressed.
+        onOpen={handleView ? (at) => {
+          handleView(at);
         } : null}
         onIndexChange={onIndexChange}
       />}
@@ -100,7 +109,9 @@ const Pictures = ({
       {/* How the one in view was taken, where its author shares it (roadmap
         row 192), then who is in it (row 103): what is said of the picture,
         right under it. */}
-      {!medium.video && <CameraDetails camera={camera} />}
+      {/* Laid out, every photo is in view at once: how each was taken is
+        in the light box. */}
+      {!medium.video && !laidOut && <CameraDetails camera={camera} />}
       {!medium.video && <PeopleInPost medium={medium} />}
     </>
   );
@@ -114,12 +125,14 @@ Pictures.propTypes = {
   // An article's cover as its author may change it, in place of the
   // picture alone.
   cover: PropTypes.node,
-  // Opens the post in the theatre.
+  // Opens the post in the theatre, at the photo given by its place.
   handleView: PropTypes.func,
   // How the photo in view was taken, as the services answer it.
   camera: PropTypes.object,
   // Told which photo is in view, as the slides change.
   onIndexChange: PropTypes.func,
+  // How a post of several photos is laid out (usePhotoView).
+  view: PropTypes.string,
 };
 
 export default Pictures;

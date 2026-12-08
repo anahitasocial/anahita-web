@@ -39,6 +39,9 @@ import useMediumRead from './useMediumRead';
 import CollectionLayout from '../../collections/Layout';
 import useFeedView, { COLLECTIONS } from '../../feeds/useFeedView';
 import FeedViewToggle from '../../../components/FeedViewToggle';
+import PhotoViewToggle from '../../../components/PhotoViewToggle';
+import PhotoSlideshow from '../../../components/PhotoSlideshow';
+import usePhotoView, { CAROUSEL } from './usePhotoView';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
@@ -115,6 +118,22 @@ const MediumReadDefault = ({
     />
   ) : null;
 
+  // A post of several photos, on its own page: how they are laid out, one
+  // choice for every photo post, and a slide show of them (roadmap row 66;
+  // the user, 2026-12-07). In the theatre over a list, the carousel.
+  const photoView = usePhotoView();
+  const [slideshow, setSlideshow] = useState(false);
+  const hasPhotoViews = !inDialog &&
+    utils.node.getNamespace(medium) === 'photos' &&
+    photoFiles.hasSeveral(medium);
+  const photoSwitcher = hasPhotoViews ? (
+    <PhotoViewToggle
+      view={photoView.view}
+      onChoose={photoView.chooseView}
+      onSlideshow={() => { setSlideshow(true); }}
+    />
+  ) : null;
+
   // Who wrote it.
   const header = (
     <CardHeader
@@ -175,6 +194,7 @@ const MediumReadDefault = ({
           handleView={handleView}
           camera={camera}
           onIndexChange={setInView}
+          view={hasPhotoViews ? photoView.view : CAROUSEL}
         />
       </Top>}
       {header}
@@ -229,14 +249,17 @@ const MediumReadDefault = ({
             <SignInPrompt show={Boolean(medium.truncated)} />
             {/* A collection's views, at the foot of its card, at the
                 right, as a profile's are (the user, 2026-12-07). */}
-            {switcher &&
+            {/* A photo post's, there too. */}
+            {(switcher || photoSwitcher) &&
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
-              {switcher}
+              {switcher || photoSwitcher}
             </Box>}
           </CardContent>
         </WarningCover>
       </>}
       {!editing && <PostActionsRow actions={actions} stats={stats} />}
+      {slideshow &&
+      <PhotoSlideshow medium={medium} onClose={() => { setSlideshow(false); }} />}
     </Card>
   );
 

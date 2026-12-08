@@ -50,6 +50,19 @@ export default {
     gone_other: 'Les {{count}} images de cette publication ne sont plus disponibles sur {{domain}}.',
     failed: 'Elles n’ont pas pu être récupérées pour l’instant. Réessayez dans un moment.',
   },
+  // How a post of several photos is shown on its own page.
+  views: {
+    carousel: 'Carrousel',
+    stacked: 'Empilées',
+    masonry: 'Mosaïque',
+    grid: 'Grille',
+  },
+  // Its photos alone, one at a time, over the whole screen.
+  slideshow: {
+    open: 'Diaporama',
+    play: 'Lecture',
+    pause: 'Pause',
+  },
   slides: {
     position: '{{index}} sur {{total}}',
     next: 'Photo suivante',

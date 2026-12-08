@@ -689,6 +689,22 @@ shape is not the frame's; the whole photo is in the lightbox it opens. In an
 article, where the frame is the first photo's own shape, a photo of another
 shape is shown whole inside it.
 
+**Other views, on its own page.** A post of several photos on its own page
+can be seen in the carousel or laid out (roadmap row 66): Stacked, one under
+another the whole width, each its own shape; Masonry, two across on a mobile
+and three on a wider screen, dealt in turn so they read across each row;
+or Grid, squares three or four across, each cut around its focal point.
+`containers/media/Read/PhotoViews.jsx` draws the three, and the switch at
+the foot of the card (`components/PhotoViewToggle.jsx`) chooses, one choice
+for every photo post, kept in the browser as `photo.view`
+(`usePhotoView.js`); the carousel until one is made. Feeds and the theatre
+over a list keep the carousel. Any photo pressed, in any view, opens the
+lightbox at that photo (`Stepper`'s `startFile`). After the switch, apart,
+**Slide show** (`components/PhotoSlideshow.jsx`) shows the photos alone over
+the whole screen, each fading slowly into the next, with the post's title,
+what the photo shows and when it was taken over its foot; it plays round
+again after the last, and the arrows, Space and a swipe step it by hand.
+
 The lightbox shows a post's images as the same kind of row, swiped the same
 way. It goes through a post's images before it goes on to the next post: the
 arrows and the arrow keys step through them, and a swipe leaves the post only

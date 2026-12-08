@@ -54,6 +54,19 @@ export default {
     gone_other: 'The {{count}} pictures of this post are no longer available on {{domain}}.',
     failed: 'They could not be fetched just now. Try again in a moment.',
   },
+  // How a post of several photos is shown on its own page.
+  views: {
+    carousel: 'Carousel',
+    stacked: 'Stacked',
+    masonry: 'Masonry',
+    grid: 'Grid',
+  },
+  // Its photos alone, one at a time, over the whole screen.
+  slideshow: {
+    open: 'Slide show',
+    play: 'Play',
+    pause: 'Pause',
+  },
   slides: {
     position: '{{index}} of {{total}}',
     next: 'Next photo',

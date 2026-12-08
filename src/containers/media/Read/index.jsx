@@ -70,7 +70,10 @@ const MediaRead = ({
     }
   }, [error, success]);
 
-  const handleView = () => {
+  // Opened at the photo pressed, where a post holds several.
+  const [startFile, setStartFile] = useState(0);
+  const handleView = (at) => {
+    setStartFile(typeof at === 'number' ? at : 0);
     setIsStepperOpen(true);
   };
 
@@ -177,6 +180,7 @@ const MediaRead = ({
       {isStepperOpen &&
         <Stepper
           mediumId={medium.id}
+          startFile={startFile}
           open={isStepperOpen}
           handleClose={handleCloseStepper}
         />}

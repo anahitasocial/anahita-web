@@ -66,6 +66,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     alone, a collection's posts are in three columns. A Locations map is
     wider than tall, by the golden ratio, in place of square. The two
     layouts are called **Side by side** and **Masonry** there.
+13. **A post of several photos, seen in more ways**: on its own page, the
+    carousel, Stacked, Masonry or Grid, chosen at the foot of the post and
+    kept for every photo post, and a Slide show of them over the whole
+    screen. A photo pressed opens the lightbox at that photo.
 
 ### Changed
 
