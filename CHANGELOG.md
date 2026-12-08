@@ -856,6 +856,8 @@ A maintenance release of the web app alone, for Anahita Services v1.2.0.
    it back.
 6. **A video from Bluesky shows as its poster,** with a play button that
    opens it on Bluesky, in place of a bare "▶ bsky.app" link.
+7. **A post's title on a card stands apart from its text**: semibold, at
+   one size on a desktop and a mobile.
 
 ### Removed
 

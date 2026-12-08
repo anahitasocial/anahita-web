@@ -4,11 +4,13 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 // The title of an article, a topic or a photo on a card in a list: one size
-// everywhere, a step larger than the text under it and a little heavier,
-// light enough not to look heavy in narrow columns (the user, 2026-12-07:
-// 20 pixels at 600 was chunky in three columns), in the
-// text's own colour, and a link to the post, not underlined: the card's
-// title and text open the post when clicked (utils/openOnClick.js).
+// everywhere, a pixel larger than the text under it and semibold, so that
+// it reads as a title (the user, 2026-12-08: at 500 it looked like the
+// text, Helvetica having no medium weight), and not so large as to look
+// heavy in narrow columns (the user, 2026-12-07: 20 pixels at 600 was
+// chunky in three columns), in the text's own colour, and a link to the
+// post, not underlined: the card's title and text open the post when
+// clicked (utils/openOnClick.js).
 // It is a heading for screen readers, but drawn to sit with the card, not
 // above it.
 const PostTitle = ({ children, href = '', lang = '' }) => {
@@ -18,8 +20,8 @@ const PostTitle = ({ children, href = '', lang = '' }) => {
       dir="auto"
       lang={lang && lang !== 'und' ? lang : undefined}
       sx={{
-        fontSize: { xs: 17, sm: 18 },
-        fontWeight: 500,
+        fontSize: 17,
+        fontWeight: 600,
         lineHeight: 1.35,
         mb: 1,
         overflowWrap: 'anywhere',
