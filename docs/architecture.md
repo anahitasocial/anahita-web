@@ -2654,6 +2654,15 @@ hashtags, places, saved, a profile's tabs) and the feed's
 6. **A repost says it is one:** its header has the repost icon and
    "Reposted" before when (`feed/components/Repost.jsx`), so somebody's
    repost of their own post is not read as their posting it again.
+7. **The same row under every post:** Like, Reply, Repost or quote, Share
+   and its Interactions (`components/PostActionsRow.jsx`), signed in;
+   signed out, the counts alone. A profile's tabs draw it through
+   `media/Browse/ListItem.jsx`; search and a hashtag's or a location's
+   list through `nodes/MediumNode.jsx`, which draws the same, but keeps
+   the post itself and likes it there, as a reply in its thread is
+   (`replies/useThread.js`), since those lists hold every kind of node,
+   not the post's kind's, and a like through the store would land in
+   its kind's list (until 2026-12-08 they had Interactions alone).
 
 ### Long posts
 

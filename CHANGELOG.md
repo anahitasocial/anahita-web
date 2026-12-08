@@ -136,6 +136,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 3. **A Bluesky handle names that profile**: `@worf.bsky.social` linked to
    whoever here is called worf. It is linked whole now, and Bluesky
    profiles are offered after `@` as the others are.
+4. **A post found by search, or under a hashtag or a location, has its
+   whole row under it**: Like, Reply, Repost or quote, Share and its
+   Interactions, as in any other list of posts; there was only
+   Interactions. A post liked or reposted already shows so, with
+   Anahita Services v1.13.1.
+5. **A post's row fits a narrow card**: in three columns, its last
+   button, Interactions, was cut off at the card's edge.
 
 ## v1.3.15 Birth, 2026-12-05
 

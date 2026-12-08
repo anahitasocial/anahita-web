@@ -79,6 +79,9 @@ const mapDispatchToProps = (namespace) => {
   };
 };
 
+// The button alone, for a list that keeps its posts itself (MediumNode).
+export { LikesActionLike as LikeButton };
+
 export default (namespace) => {
   return connect(
     mapStateToProps(namespace),

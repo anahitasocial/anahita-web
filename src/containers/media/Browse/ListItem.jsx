@@ -29,6 +29,7 @@ const MediaListItem = ({
   isAuthenticated,
   handleView = null,
   pinned = false,
+  like = null,
 }) => {
   const namespace = getNamespace(medium);
 
@@ -78,7 +79,7 @@ const MediaListItem = ({
       }
       // The same as a post in a feed: Download only on the post's own page.
       actions={!isAuthenticated ? postCounts(medium) : [
-        <Like node={medium} key={`medium-like-${medium.id}`} />,
+        like || <Like node={medium} key={`medium-like-${medium.id}`} />,
         <FeedReplyButton post={medium} key={`medium-reply-${medium.id}`} />,
         <ControlRepost parent={medium} key={`medium-repost-${medium.id}`} />,
         <ShareAction what={ofNode(medium)} key={`medium-share-${medium.id}`} />,
@@ -93,6 +94,9 @@ MediaListItem.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   handleView: PropTypes.func,
   pinned: PropTypes.bool,
+  // In place of the Like kept in the store by the post's kind, for a list
+  // that keeps its posts itself (MediumNode).
+  like: PropTypes.node,
 };
 
 const mapStateToProps = (state) => {
