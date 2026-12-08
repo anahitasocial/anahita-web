@@ -42,8 +42,8 @@ Works with Anahita Services v1.13.0 or later.
 4. **Profiles offered while writing**: `@` and a few letters offer the
    people and groups whose handle or name has them, here and on other
    servers, whom one follows first among those alike; one tap or Enter
-   puts the whole handle in. A whole `@name@server` not known here yet is
-   looked up on its server.
+   puts the whole handle in. A whole handle with its server, not known
+   here yet, is looked up on its server.
 5. **A channel, a group or an event mentioned tells its admins**, or an
    event's hosts: "Naomi mentioned Rocinante in a post".
 6. **A picture alone in the window, on a desktop**: ⓘ over a picture in
@@ -119,7 +119,7 @@ Works with Anahita Services v1.13.0 or later.
 6. **Remove from collection asks first,** saying that the post is not
    deleted.
 7. **Cited by says what kind of post each is,** before who wrote it:
-   "Photo · Rastin Mehr @rastin".
+   "Photo · Rastin Mehr".
 8. **A photo too heavy to send is made lighter in the browser** in the
    composer; one that cannot be, as a HEIC the browser cannot read, is
    said to be too large and not sent.
@@ -151,12 +151,13 @@ Works with Anahita Services v1.13.0 or later.
 
 1. **Zoomed into a picture, its buttons stay in their corner** as it is
    panned, rather than scrolling away with it.
-2. **A handle on another server stays a handle in a long post**:
-   `@stux@mstdn.social` became a link to write an email to, as it was
-   typed or when a draft was opened again, and so no mention.
-3. **A Bluesky handle names that profile**: `@worf.bsky.social` linked to
-   whoever here is called worf. It is linked whole now, and Bluesky
-   profiles are offered after `@` as the others are.
+2. **A handle on another server stays a handle in a long post**: with
+   its server after it, it became a link to write an email to, as it
+   was typed or when a draft was opened again, and so no mention.
+3. **A Bluesky handle names that profile**: a handle ending in
+   `.bsky.social` linked to whoever here has the name before its dot.
+   It is linked whole now, and Bluesky profiles are offered while
+   writing, as the others are.
 4. **A post found by search, or under a hashtag or a location, has its
    whole row under it**: Like, Reply, Repost or quote, Share and its
    Interactions, as in any other list of posts; there was only
@@ -172,8 +173,8 @@ Works with Anahita Services v1.10.0 or later.
 ### Fixed
 
 1. **Somebody on another server, mentioned in a post, links to their
-   profile**: `@evan@cosocial.ca` opened an email to evan@cosocial.ca. It
-   now opens their profile here, or, when this server does not know them
+   profile**: a handle with its server opened an email to that
+   address. It now opens their profile here, or, when this server does not know them
    yet, a search that offers to look them up.
 
 ## v1.3.14 Birth, 2026-12-05
@@ -536,9 +537,9 @@ Works with Anahita Services v1.3.4 or later.
 
 ### Fixed
 
-1. **A mention of a channel, a group or an event leads to it:** an @name
-   in a post links to `/@name/`, which finds whichever kind of profile it
-   is. It led to `/people/name/`, a person's page that is not there.
+1. **A mention of a channel, a group or an event leads to it:** a
+   mention in a post links to the profile's own address, which finds
+   whichever kind of profile it is. It led to `/people/name/`, a person's page that is not there.
 
 ## v1.3.4 Birth, 2026-11-16
 
