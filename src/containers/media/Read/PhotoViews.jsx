@@ -31,6 +31,11 @@ const useStyles = makeStyles()(() => {
   };
 });
 
+// The gutter between the photos, and as far in from the card's edges, as
+// its header and text are; none under them, where the header has its own.
+const GUTTER = 2;
+const INSET = { px: GUTTER, pt: GUTTER };
+
 // A picture's own shape, where the server knows it, so that the page keeps
 // its place as the pictures come in.
 const ratioOf = (file) => {
@@ -52,7 +57,9 @@ export const columnsOf = (count, columns) => {
 // 66; the user, 2026-12-07): Masonry, two or three across, each whole in
 // its own shape; or
 // Grid, squares of one size, three or four across, each cut around where
-// its subject is. 8 pixels apart, to the card's edges, as the carousel is.
+// its subject is. Each with the card's own corners, 16 pixels apart and
+// 16 in from the card's edges, one even gutter, in line with the words
+// under them (the user, 2026-12-08).
 // Each opens the light box at that photo. A screen reader is told each
 // one's place in the post, whatever column it is in.
 const PhotoViews = ({ medium, view, onOpen = null }) => {
@@ -77,7 +84,7 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
         role="listitem"
         aria-posinset={at + 1}
         aria-setsize={count}
-        sx={{ position: 'relative', overflow: 'hidden' }}
+        sx={{ position: 'relative', overflow: 'hidden', borderRadius: 1 }}
         // Each its own shape: a style, not a class for every one.
         style={{ aspectRatio: square ? '1' : ratioOf(files[at]) }}
       >
@@ -109,7 +116,8 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
         sx={{
           display: 'grid',
           gridTemplateColumns: `repeat(${isWide ? 4 : 3}, minmax(0, 1fr))`,
-          gap: 1,
+          gap: GUTTER,
+          ...INSET,
         }}
       >
         {files.map((file, at) => { return picture(at, true); })}
@@ -119,7 +127,15 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
 
   // Masonry.
   return (
-    <Box {...list} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+    <Box
+      {...list}
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: GUTTER,
+        ...INSET,
+      }}
+    >
       {columnsOf(count, isWide ? 3 : 2).map((column) => {
         return (
           <Box
@@ -130,7 +146,7 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
               minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
-              gap: 1,
+              gap: GUTTER,
             }}
           >
             {column.map((at) => { return picture(at, false); })}

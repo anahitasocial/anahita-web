@@ -117,6 +117,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 13. **Inter is the app's typeface,** in place of Helvetica: calm and
     readable when small, with weights between regular and bold, and
     served from the server itself, not a font service.
+14. **Photos laid out in Masonry or Grid have round corners,** as cards
+    do, with one even gutter between them and around them.
 
 ### Removed
 

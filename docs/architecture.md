@@ -694,8 +694,10 @@ shape is shown whole inside it.
 can be seen in the carousel or laid out (roadmap row 66): Masonry, two
 across on a mobile and three on a wider screen, each whole, dealt in turn
 so they read across each row; or Grid, squares three or four across, each
-cut around its focal point. One under another, the whole width, was tried
-and left out: a photo was too large to be seen whole on the screen.
+cut around its focal point. In both, each photo has the theme's corners,
+and the gutter between them is 16 pixels, as far as they are from the
+card's edges, in line with its header and text. One under another, the
+whole width, was tried and left out: a photo was too large to be seen whole on the screen.
 `containers/media/Read/PhotoViews.jsx` draws the two, and the switch at
 the foot of the card (`components/PhotoViewToggle.jsx`) chooses, one choice
 for every photo post, kept in the browser as `photo.view`
