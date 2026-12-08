@@ -27,6 +27,7 @@ import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
+import useLocations from '../../locations/useLocations';
 
 const { getPortraitURL, getCoverURL } = utils.node;
 
@@ -51,6 +52,9 @@ const MediaReadView = ({
 }) => {
   const portrait = getPortraitURL(medium, 'large');
   const cover = getCoverURL(medium, 'large');
+  // Its locations, read once: for their card, and for the page to know
+  // whether it has anything beside the post.
+  const located = useLocations(medium);
 
   // A reply opened on its own page. It is shown as the post, with what it
   // answers above it and what was said under it below. The thread it is in
@@ -159,8 +163,10 @@ const MediaReadView = ({
       <LocationsGadget
         node={medium}
         viewer={viewer}
+        locations={located}
       />
     ),
+    isLocated: Boolean(located && located.length > 0),
   };
 
   // Long writing is an article to whatever reads the page's head.

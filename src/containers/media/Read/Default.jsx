@@ -23,7 +23,7 @@ import AudioPlayer from '../../../components/AudioPlayer';
 import linkPreviews from '../../../utils/linkPreviews';
 import EntityBody from '../../../components/NodeBody';
 import Citations from '../../../components/Citations';
-import CitedByTab from './CitedByTab';
+import CitedByTab, { useIsCited } from './CitedByTab';
 import SignInPrompt from '../../../components/SignInPrompt';
 import utils from '../../../utils';
 import WarningCover, { Blurred } from '../../../components/WarningCover';
@@ -71,6 +71,7 @@ const MediumReadDefault = ({
   // An article's cover as its author may change it (containers/cover), in
   // place of the picture alone.
   cover = null,
+  isLocated = false,
 }) => {
   // Opened over a list, it is the post and its replies alone, in one
   // column: its places and what cites it are on its own page.
@@ -78,6 +79,10 @@ const MediumReadDefault = ({
   const isWide = useMediaQuery((theme) => {
     return theme.breakpoints.up('md');
   }) && !inDialog;
+  // Whether anything goes beside it: its locations, or posts citing it.
+  // Asked only where there is a side to put them in.
+  const isCited = useIsCited(medium, isWide && !items);
+  const hasSide = isLocated || Boolean(isCited);
   // Each keeps its place beside the other, however long the other is.
   const [postRef, postTop] = useStickyColumn(isWide, 64);
   const [talkRef, talkTop] = useStickyColumn(isWide, 64);
@@ -299,8 +304,28 @@ const MediumReadDefault = ({
     );
   }
 
+  // With nothing beside it, the post and its replies in the middle, a sixth
+  // of the page on either side, 2:8:2 (the user, 2026-12-07): until
+  // something is known to cite it, and for a post with no location.
+  if (!hasSide) {
+    return (
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr)',
+          columnGap: 2,
+        }}
+      >
+        <Stack spacing={2} sx={{ gridColumn: 2, minWidth: 0 }}>
+          {post}
+          {replies}
+        </Stack>
+      </Box>
+    );
+  }
+
   // Two thirds for the post and its replies, read one after the other, and a
-  // third for what it is tied to.
+  // third for what it is tied to, 8:4.
   return (
     <Box
       sx={{
@@ -341,6 +366,8 @@ MediumReadDefault.propTypes = {
   editing: PropTypes.bool,
   handleView: PropTypes.func,
   cover: PropTypes.node,
+  // Whether it is tied to a location, whose card is beside it.
+  isLocated: PropTypes.bool,
 };
 
 export default withStyles(MediumReadDefault, styles);

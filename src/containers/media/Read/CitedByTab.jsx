@@ -16,13 +16,16 @@ const LIMIT = 20;
 
 // Whether anything here cites a post: null until it is known. Cited by is
 // shown only when something does (the user, 2026-12-07), and its count is
-// no guide, counting people and not posts.
-export const useIsCited = (medium) => {
+// no guide, counting people and not posts. Not asked while not `enabled`.
+export const useIsCited = (medium, enabled = true) => {
   const [cited, setCited] = useState(null);
 
   useEffect(() => {
     let current = true;
     setCited(null);
+    if (!enabled) {
+      return () => { current = false; };
+    }
     api.citations.citedBy(medium, { start: 0, limit: 1 }).then((result) => {
       if (current) {
         setCited(Boolean(result.data && result.data.data && result.data.data.length > 0));
@@ -33,7 +36,7 @@ export const useIsCited = (medium) => {
       }
     });
     return () => { current = false; };
-  }, [medium.id]);
+  }, [medium.id, enabled]);
 
   return cited;
 };

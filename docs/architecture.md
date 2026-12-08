@@ -1511,7 +1511,11 @@ the post and its replies under it in two thirds of the page and, in the last
 third, its Locations and Cited by, each a card, one under the other; each
 only when it has something in it, here and as a tab in the light box
 (`useIsCited` in `media/Read/CitedByTab.jsx`, `locations/useLocations.js`;
-the user, 2026-12-06). Each post in Cited by says what kind it is before
+the user, 2026-12-06). With neither, the post and its replies are in the
+middle, a sixth of the page empty on either side, 2:8:2, and 8:4 only once
+something is known to go beside them (`media/Read/Default.jsx`; the user,
+2026-12-07). `MediaRead.jsx` reads the locations once, for the card and
+for this. Each post in Cited by says what kind it is before
 who wrote it, "Collection · Worf Mogh @worf" (`kindOf` in
 `components/Citations.jsx`, `media:kinds`). A location is added from **Add location** in the
 post's menu, or a profile's, for whoever may tie it to one

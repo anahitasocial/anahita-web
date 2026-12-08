@@ -100,6 +100,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
     changed, but none added, taken out or moved, and they are shown there
     alone, not over the form as well; for other pictures, the post is
     deleted and posted again.
+11. **A post with nothing beside it is in the middle of its page,** on a
+    wide screen, in place of two thirds at the left; the column at the
+    right is there only for its Locations or Cited by.
 
 ### Removed
 
