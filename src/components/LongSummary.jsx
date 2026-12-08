@@ -6,7 +6,6 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
-import { TEXT_SIZE } from './NodeBody';
 import { usePost } from './PostEmbed';
 import postKinds from '../utils/postKinds';
 import summary from '../utils/summary';
@@ -76,7 +75,7 @@ const LongSummary = ({ node, url }) => {
           variant="body1"
           dir="auto"
           lang={lang}
-          sx={{ fontSize: TEXT_SIZE, overflowWrap: 'anywhere' }}
+          sx={{ overflowWrap: 'anywhere' }}
         >
           {opening}
         </Typography>}

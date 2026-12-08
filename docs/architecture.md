@@ -2630,9 +2630,9 @@ hashtags, places, saved, a profile's tabs) and the feed's
 
 1. **A title** (an article's, a topic's, a photo's) through
    `components/PostTitle.jsx`: one size, 18 pixels, semibold (600), a
-   little tighter (-0.01em), over text of 15 pixels (`TEXT_SIZE` in
-   `components/NodeBody.jsx`, which `components/LongSummary.jsx` uses for
-   an article's summary too), and light enough for narrow columns, in the
+   little tighter (-0.01em), over text of 16 pixels, Material UI's own
+   body1 (`components/NodeBody.jsx`, and `components/LongSummary.jsx` for
+   an article's summary), and light enough for narrow columns, in the
    text's colour, a link with no underline.
 2. **The title and the text open the post** when clicked
    (`utils/openOnClick.js`), unless text is being selected, so it can still
