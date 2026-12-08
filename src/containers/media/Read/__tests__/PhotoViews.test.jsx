@@ -6,13 +6,13 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 import PhotoViews, { columnsOf } from '../PhotoViews';
 import usePhotoView, {
-  CAROUSEL, GRID, MASONRY, STACKED,
+  CAROUSEL, GRID, MASONRY,
 } from '../usePhotoView';
 import PhotoViewToggle from '../../../../components/PhotoViewToggle';
 import { slidesOf } from '../../../../components/PhotoSlideshow';
 
 // A post of several photos, on its own page (roadmap row 66; the user,
-// 2026-12-07): the carousel, Stacked, Masonry or Grid, one choice for all,
+// 2026-12-07): the carousel, Masonry or Grid, one choice for all,
 // and a slide show.
 describe('a photo post’s views', () => {
   let box;
@@ -84,8 +84,19 @@ describe('a photo post’s views', () => {
     expect(seen.view).toBe(MASONRY);
   });
 
+  it('shows the carousel to somebody who chose Stacked, now gone', () => {
+    let seen;
+    const Probe = () => {
+      seen = usePhotoView();
+      return null;
+    };
+    window.localStorage.setItem('photo.view', 'stacked');
+    draw(<Probe />);
+    expect(seen.view).toBe(CAROUSEL);
+  });
+
   it('shows every photo in its order, each opening the light box at itself', () => {
-    [STACKED, MASONRY, GRID].forEach((view) => {
+    [MASONRY, GRID].forEach((view) => {
       const onOpen = vi.fn();
       draw(<PhotoViews medium={post} view={view} onOpen={onOpen} />);
       const items = [...box.querySelectorAll('[role="listitem"]')];
@@ -101,7 +112,7 @@ describe('a photo post’s views', () => {
   it('cuts squares in a grid, and keeps each photo’s own shape in the others', () => {
     draw(<PhotoViews medium={post} view={GRID} />);
     expect(box.querySelector('[aria-posinset="2"]').style.aspectRatio).toBe('1');
-    draw(<PhotoViews medium={post} view={STACKED} />);
+    draw(<PhotoViews medium={post} view={MASONRY} />);
     expect(box.querySelector('[aria-posinset="2"]').style.aspectRatio).toBe('1.5');
   });
 
@@ -115,7 +126,7 @@ describe('a photo post’s views', () => {
     expect(onChoose).toHaveBeenCalledWith(GRID);
     act(() => { box.querySelector('[aria-label="Slide show"]').click(); });
     expect(onSlideshow).toHaveBeenCalled();
-    expect(box.querySelectorAll('[role="group"] button')).toHaveLength(4);
+    expect(box.querySelectorAll('[role="group"] button')).toHaveLength(3);
   });
 
   it('shows each photo large in the slide show, with what it shows', () => {

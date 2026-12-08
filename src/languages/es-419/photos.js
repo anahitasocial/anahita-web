@@ -57,7 +57,6 @@ export default {
   // How a post of several photos is shown on its own page.
   views: {
     carousel: 'Carrusel',
-    stacked: 'Apiladas',
     masonry: 'Mosaico',
     grid: 'Cuadrícula',
   },

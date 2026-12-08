@@ -690,11 +690,12 @@ article, where the frame is the first photo's own shape, a photo of another
 shape is shown whole inside it.
 
 **Other views, on its own page.** A post of several photos on its own page
-can be seen in the carousel or laid out (roadmap row 66): Stacked, one under
-another the whole width, each its own shape; Masonry, two across on a mobile
-and three on a wider screen, dealt in turn so they read across each row;
-or Grid, squares three or four across, each cut around its focal point.
-`containers/media/Read/PhotoViews.jsx` draws the three, and the switch at
+can be seen in the carousel or laid out (roadmap row 66): Masonry, two
+across on a mobile and three on a wider screen, each whole, dealt in turn
+so they read across each row; or Grid, squares three or four across, each
+cut around its focal point. One under another, the whole width, was tried
+and left out: a photo was too large to be seen whole on the screen.
+`containers/media/Read/PhotoViews.jsx` draws the two, and the switch at
 the foot of the card (`components/PhotoViewToggle.jsx`) chooses, one choice
 for every photo post, kept in the browser as `photo.view`
 (`usePhotoView.js`); the carousel until one is made. Feeds and the theatre

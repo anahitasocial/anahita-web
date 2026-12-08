@@ -6,7 +6,6 @@ import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 
 import CarouselIcon from '@mui/icons-material/ViewCarouselOutlined';
-import StackedIcon from '@mui/icons-material/ViewAgendaOutlined';
 // Masonry: MUI's Dashboard, tiles of unequal sizes, as a collection's.
 import MasonryIcon from '@mui/icons-material/DashboardOutlined';
 import GridIcon from '@mui/icons-material/GridViewOutlined';
@@ -17,7 +16,6 @@ import {
   CAROUSEL,
   GRID,
   MASONRY,
-  STACKED,
 } from '../containers/media/Read/usePhotoView';
 
 // How a post of several photos is shown on its own page, as a feed's
@@ -54,7 +52,6 @@ const PhotoViewToggle = ({ view, onChoose, onSlideshow = null }) => {
         sx={{ display: 'flex', gap: 1 }}
       >
         {choice(CAROUSEL, i18n.t('photos:views.carousel'), CarouselIcon)}
-        {choice(STACKED, i18n.t('photos:views.stacked'), StackedIcon)}
         {choice(MASONRY, i18n.t('photos:views.masonry'), MasonryIcon)}
         {choice(GRID, i18n.t('photos:views.grid'), GridIcon)}
       </Box>

@@ -11,7 +11,7 @@ import AltBadge from '../../../components/AltBadge';
 import Slide from '../../../components/PhotoSlideImage';
 import i18n from '../../../languages';
 import photoFiles from '../../../utils/photoFiles';
-import { GRID, MASONRY, STACKED } from './usePhotoView';
+import { GRID, MASONRY } from './usePhotoView';
 
 const useStyles = makeStyles()(() => {
   return {
@@ -49,8 +49,8 @@ export const columnsOf = (count, columns) => {
 };
 
 // A post's photos on its own page, other than in the carousel (roadmap row
-// 66; the user, 2026-12-07): Stacked, one under another, the whole width
-// and each its own shape; Masonry, two or three across, each whole; or
+// 66; the user, 2026-12-07): Masonry, two or three across, each whole in
+// its own shape; or
 // Grid, squares of one size, three or four across, each cut around where
 // its subject is. 8 pixels apart, to the card's edges, as the carousel is.
 // Each opens the light box at that photo. A screen reader is told each
@@ -102,14 +102,6 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
     'aria-label': medium.title || i18n.t('photos:mTitle'),
   };
 
-  if (view === STACKED) {
-    return (
-      <Box {...list} sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-        {files.map((file, at) => { return picture(at, false); })}
-      </Box>
-    );
-  }
-
   if (view === GRID) {
     return (
       <Box
@@ -151,7 +143,7 @@ const PhotoViews = ({ medium, view, onOpen = null }) => {
 
 PhotoViews.propTypes = {
   medium: MediumType.isRequired,
-  view: PropTypes.oneOf([STACKED, MASONRY, GRID]).isRequired,
+  view: PropTypes.oneOf([MASONRY, GRID]).isRequired,
   // Opens the light box at a photo, given its place.
   onOpen: PropTypes.func,
 };
