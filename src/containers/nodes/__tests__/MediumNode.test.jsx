@@ -17,7 +17,11 @@ vi.mock('../../../api', async (importOriginal) => {
   return {
     default: {
       ...real,
-      likes: { add: vi.fn(), deleteItem: vi.fn(), browse: vi.fn(() => { return new Promise(() => {}); }) },
+      likes: {
+        add: vi.fn(),
+        deleteItem: vi.fn(),
+        browse: vi.fn(() => { return new Promise(() => {}); }),
+      },
     },
   };
 });
