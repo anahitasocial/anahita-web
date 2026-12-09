@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 
-import apis from '../../api';
 import i18n from '../../languages';
 import tabIcon from '../actors/Read/tabIcons';
 import EmptyList from '../../components/EmptyList';
@@ -15,7 +14,7 @@ import Progress from '../../components/Progress';
 import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import InCollection from './inCollection';
-import { ITEMS_CHANGED, announceItemsChanged, announceItemsCounted } from './itemsChanged';
+import { announceItemsChanged } from './itemsChanged';
 
 // What the light box shows: a post with pictures or a video. A note or an
 // article opens its own page, and is passed over in stepping.
@@ -29,57 +28,31 @@ export const viewable = (items) => {
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
 // who could see it anyway: the server leaves the rest out. A collection
-// holds at most 100, read in one page.
-const CollectionItems = ({ collection, columns = 3 }) => {
+// holds at most 100, read in one page by its page (useCollectionPosts),
+// which gives here those that stay when it is narrowed by the Narrow card
+// under the collection (roadmap row 204).
+const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   // Its kind's address and words: /collections.
   const ns = utils.node.getNamespace(collection);
   const viewer = useSelector((state) => { return state.session.viewer; });
-  const [items, setItems] = useState(null);
-  // Counted up when its posts change here, such as their order, to read
-  // them again.
-  const [changes, setChanges] = useState(0);
-
-  useEffect(() => {
-    const onChanged = (event) => {
-      if (event.detail && event.detail.id === collection.id) {
-        setChanges((n) => { return n + 1; });
-      }
-    };
-    window.addEventListener(ITEMS_CHANGED, onChanged);
-    return () => { window.removeEventListener(ITEMS_CHANGED, onChanged); };
-  }, [collection.id]);
-
-  useEffect(() => {
-    let current = true;
-    apis[ns].browseItems(collection.id).then((response) => {
-      if (current) {
-        const read = response.data.data || [];
-        setItems(read);
-        announceItemsCounted(collection.id, read.length);
-      }
-    }).catch(() => {
-      // Nothing to say where the collection itself is shown: its posts are
-      // left out, as they would be with none.
-      if (current) {
-        setItems([]);
-      }
-    });
-    return () => { current = false; };
-  }, [ns, collection.id, collection.updatedAt, changes]);
+  const items = posts ? posts.items : null;
+  const shown = posts ? posts.shown : [];
 
   // Opened from a card's picture, the light box steps through the
-  // collection's pictures and videos, in its order, whoever posted them.
+  // collection's pictures and videos that stay, in its order, whoever
+  // posted them.
   const [viewing, setViewing] = useState(null);
   const Stepper = useMemo(() => { return MediumStepper(ns); }, [ns]);
   const given = useMemo(() => {
-    const list = viewable(items);
+    const list = viewable(shown);
     return {
       allIds: list.map((item) => { return item.id; }),
       byId: Object.fromEntries(list.map((item) => { return [item.id, item]; })),
     };
-  }, [items]);
+  }, [shown]);
 
-  // A post taken out while the light box shows it closes the light box.
+  // A post taken out, or narrowed away, while the light box shows it closes
+  // the light box.
   useEffect(() => {
     if (viewing && !given.byId[viewing]) {
       setViewing(null);
@@ -113,7 +86,7 @@ const CollectionItems = ({ collection, columns = 3 }) => {
           />}
         <FixedColumns count={columns}>
           <Masonry>
-            {items.map((item) => {
+            {shown.map((item) => {
               return (
                 <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
                   <MediaListItem
@@ -137,6 +110,11 @@ CollectionItems.propTypes = {
     title: PropTypes.string,
     updatedAt: PropTypes.string,
   }).isRequired,
+  // Its posts and those that stay (useCollectionPosts), given by its page.
+  posts: PropTypes.shape({
+    items: PropTypes.arrayOf(PropTypes.object),
+    shown: PropTypes.arrayOf(PropTypes.object).isRequired,
+  }),
   // How many columns, where it is wide enough for more than one.
   columns: PropTypes.number,
 };

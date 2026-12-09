@@ -71,11 +71,31 @@ export default {
     explain: 'Seen by you alone until you publish them.',
     make: 'Create',
   },
+  // The Narrow card above a collection's posts (roadmap row 204).
+  narrow: {
+    title: 'Narrow',
+    clear: 'Clear',
+    more: 'More',
+    hint: 'Choose any to keep only the posts with all of them',
+    stay_one: '{{shown}} of {{count}} post',
+    stay_other: '{{shown}} of {{count}} posts',
+    none: 'No post has all of them',
+    locations: 'Locations',
+    hashtags: 'Hashtags',
+    mentions: 'Mentions',
+  },
   items: {
     empty: 'No posts in it yet',
   },
   // The two ways its page is laid out, at the foot of its card: its
   // details and replies beside its posts, or its posts alone.
+  // A collection's two tabs on a mobile: its posts, and what is said
+  // about it.
+  tabs: {
+    label: 'Posts and replies',
+    posts: 'Posts',
+    replies: 'Replies',
+  },
   views: {
     beside: 'Side by side',
     masonry: 'Masonry',

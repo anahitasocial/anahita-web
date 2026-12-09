@@ -89,11 +89,16 @@ FitBounds.propTypes = {
 
 // Pressing a marker opens the place it stands for. `linked` off is for a
 // point that is no place on the site, such as an event's own address.
+// `onChoose` makes pressing one choose it instead, as narrowing a
+// collection does (roadmap row 204); while any is `chosen`, the rest are
+// paler.
 const AnahitaMap = ({
   locations = [],
   width = '100%',
   height = 400,
   linked = true,
+  onChoose = null,
+  chosen = null,
   ...other
 }) => {
   const navigate = useNavigate();
@@ -125,12 +130,14 @@ const AnahitaMap = ({
             icon={MARKER_ICON}
             title={name}
             alt={name}
-            interactive={linked}
-            eventHandlers={linked ? {
-              click: () => {
-                navigate(getURL(location));
-              },
-            } : {}}
+            interactive={linked || Boolean(onChoose)}
+            opacity={chosen && chosen.length > 0 && !chosen.includes(location.id) ? 0.5 : 1}
+            eventHandlers={(() => {
+              if (onChoose) {
+                return { click: () => { onChoose(location); } };
+              }
+              return linked ? { click: () => { navigate(getURL(location)); } } : {};
+            })()}
           />
         );
       })}
@@ -149,6 +156,9 @@ AnahitaMap.propTypes = {
     PropTypes.number,
   ]),
   linked: PropTypes.bool,
+  onChoose: PropTypes.func,
+  // The ids of the locations chosen.
+  chosen: PropTypes.arrayOf(PropTypes.number),
 };
 
 export default AnahitaMap;

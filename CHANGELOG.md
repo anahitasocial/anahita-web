@@ -9,6 +9,25 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- A collection can be narrowed by its posts' tags. Narrow, a filter
+  icon on the collection's card, opens a dialog that gathers their locations, on a map of their
+  own, their hashtags and the people they name; choosing one or several keeps only the posts
+  that have them all, in the page, and says how many stay. View, in a
+  tag's menu (a long press on a mobile), opens its own page. Needs
+  Anahita Services with `include=tags` on a collection's posts.
+
+### Changed
+
+1. **A collection's two views each do one thing.** Side by side is the
+   collection itself: its posts on the left, its replies first on the
+   right, then Locations and Cited by. Masonry is its posts alone.
+2. **On a mobile, a collection has tabs** right under it: Posts, then
+   Replies, Locations and Cited by, swiped between as on Home, so
+   replying no longer means scrolling past every post.
+3. **Back to top** on a collection's page, as in a feed.
+
 ## v1.4.1 Birth, 2026-12-08
 
 Works with Anahita Services v1.13.0 or later; v1.13.2 for Download in

@@ -184,7 +184,7 @@ empty only then. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
 | A custom feed | `feed/Custom` | `feed/components/Items.jsx` |
 | A profile's posts, replies, reposts, tagged | `feed/Actor` | `feed/components/ActorItems.jsx` |
 | A profile's notes, photos, articles, topics, collections | `media/Browse` | `media/Browse/List.jsx` |
-| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry |
+| A collection's posts, in its order, on its page | `collections/Items.jsx` | each post's card, in a masonry or in one column beside the replies, narrowed by the Narrow dialog (`collections/Narrow.jsx`) |
 | A hashtag's or a location's posts | `inbounds/Browse` | its cards, in a masonry |
 | People, groups and events | `actors/Browse` | its cards, in a masonry |
 | Search | `search/Browse/SearchList.jsx` | its cards, in a masonry |
@@ -303,7 +303,7 @@ history. The main paths:
 | `/groups/:id/settings` | A group's settings |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
-| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) its posts in one column on the left and its Locations, Cited by and replies on the right, or its posts alone in three columns, a column fewer below 1200 pixels; one column on a mobile. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
+| `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) one of two views, each about one thing: Side by side is the collection itself, its posts in one column on the left and on the right its replies first, then its Locations and Cited by; Masonry is its posts alone, in three columns, a column fewer below 1200 pixels. On a mobile, tabs under the collection: Posts first, then Replies, Locations and Cited by, the last two only when they have something, so the reply box is a tap away; a swipe left or right opens the next tab or the one before, as on Home. Narrow, on the collection's card, narrows its posts in both views. Back to top, as in a feed. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). The old `/tags/:alias` sends to `/hashtags/:alias` |
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -1960,10 +1960,47 @@ order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
 On a collection's page, a card's picture opens the light box, which steps
 through the collection's pictures and videos in its order, whoever posted
-them; a note or an article opens its own page, and is passed over
-(`viewable` in `containers/collections/Items.jsx`). The stepper is given
+them, of the posts that stay when it is narrowed; a note or an article
+opens its own page, and is passed over (`viewable` in
+`containers/collections/Items.jsx`). The stepper is given
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
+
+### Narrowing a collection
+
+A collection's posts come with their tags (`include=tags` on
+`GET /collections/:id/items`): each one's hashtags, locations and the
+profiles it names, read by the page (`collections/useCollectionPosts.js`).
+In both views, and on a mobile in the Posts tab, Narrow (a filter icon
+at the foot of the collection's card, left of the view switch, the number
+chosen on it) opens a dialog that keeps only the posts that carry
+the tags chosen, in the page, with no request (roadmap row 204;
+`containers/collections/Narrow.jsx`, worked out in `narrowing.js`). The
+dialog gives the posts the page: full screen on a mobile.
+Narrowing is in the page; filtering asks the server again.
+
+1. **Three parts,** each only when its posts have something: locations,
+   as chips with a pin, and on a map of their own when there are two or
+   more; hashtags; the profiles named, as chips with a person. Each part's
+   chips are the most carried first, the first twelve, then More, which
+   shows the rest in place. No tags, or a single post, and there is no
+   button.
+2. **The map** is wider than tall by the golden ratio, across the
+   dialog above the chips. A pin chooses its place as its chip does, and the map pins only the
+   places of the posts that stay.
+3. **Choosing:** a tap chooses a chip, filled, and another lets it go.
+   Several may be chosen, in any parts; a post stays only if it carries
+   every one. The posts narrow as each is chosen; Clear lets them all go,
+   Done closes the dialog.
+4. **The line** under the chips says what to do, then how many stay ("2 of
+   9 posts"), or that no post has all of them.
+5. **Above the posts,** while they are narrowed, the tags chosen, each
+   let go by its ✕, and the same line: nothing is hidden without a word.
+6. **View,** in a chip's menu (a long press on a touch screen, the context
+   menu elsewhere), goes to the hashtag's, location's or profile's page. A
+   tap never leaves the collection.
+7. **Nothing is kept:** leaving the page lets the choice go; a tag no post
+   carries after the posts are read again is let go too.
 
 ### Pinned collections
 

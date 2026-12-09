@@ -46,6 +46,8 @@ import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
 import useItemCount from '../../collections/useItemCount';
+import useCollectionPosts from '../../collections/useCollectionPosts';
+import { NarrowButton, NarrowDialog } from '../../collections/Narrow';
 
 const { getAuthor } = utils.node;
 
@@ -82,7 +84,8 @@ const MediumReadDefault = ({
   }) && !inDialog;
   // Whether anything goes beside it: its locations, or posts citing it.
   // Asked only where there is a side to put them in.
-  const isCited = useIsCited(medium, isWide && !items);
+  // A collection asks on a mobile too, for its Cited by tab.
+  const isCited = useIsCited(medium, (isWide && !items) || Boolean(items));
   const hasSide = isLocated || Boolean(isCited);
   // Each keeps its place beside the other, however long the other is.
   const [postRef, postTop] = useStickyColumn(isWide, 64);
@@ -116,12 +119,33 @@ const MediumReadDefault = ({
 
   // How a collection's posts are laid out, on a wide screen.
   const showViews = Boolean(items) && collectionView.isWide && !inDialog;
-  const switcher = showViews ? (
-    <FeedViewToggle
-      view={collectionView.view}
-      onChoose={collectionView.chooseView}
-      collection
+  // A collection's posts, read here with their tags, for the Narrow button
+  // on its card and its posts below to share (roadmap row 204), in both
+  // views and on a mobile (the user, 2026-12-08).
+  const collectionPosts = useCollectionPosts(medium, Boolean(items));
+  const [narrowing, setNarrowing] = useState(false);
+  // On a mobile, its Posts or its Replies (collections/Layout.jsx).
+  const [collectionTab, setCollectionTab] = useState('posts');
+  const narrowable = Boolean(items) && collectionPosts.narrowable;
+  const narrowButton = narrowable ? (
+    <NarrowButton
+      count={collectionPosts.chosen.size}
+      onClick={() => {
+        setCollectionTab('posts');
+        setNarrowing(true);
+      }}
     />
+  ) : null;
+  const switcher = showViews || narrowButton ? (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      {narrowButton}
+      {showViews &&
+      <FeedViewToggle
+        view={collectionView.view}
+        onChoose={collectionView.chooseView}
+        collection
+      />}
+    </Box>
   ) : null;
 
   // A post of several photos, on its own page: how they are laid out, one
@@ -288,9 +312,27 @@ const MediumReadDefault = ({
         post={post}
         items={items}
         view={collectionView}
+        posts={collectionPosts}
+        narrowable={narrowable}
+        tab={collectionTab}
+        onTab={setCollectionTab}
         replies={replies}
         locations={locations}
-      />
+        located={isLocated}
+        cited={Boolean(isCited)}
+      >
+        {narrowable &&
+        <NarrowDialog
+          open={narrowing}
+          onClose={() => { setNarrowing(false); }}
+          tags={collectionPosts.tags}
+          chosen={collectionPosts.chosen}
+          onChange={collectionPosts.setChosen}
+          shown={collectionPosts.shown.length}
+          total={collectionPosts.items.length}
+          posts={collectionPosts.shown}
+        />}
+      </CollectionLayout>
     );
   }
 

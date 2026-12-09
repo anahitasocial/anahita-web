@@ -5,8 +5,15 @@ import axios from 'axios';
 // in it, in its order, as the viewer may see them. A collection holds at
 // most 100, so one page is all of it.
 const collections = (ns) => {
-  const browseItems = (id) => {
-    return axios.get(`/${ns}/${id}/items`, { params: { limit: 100 } });
+  // All its posts, up to 100, in one page; with each one's hashtags,
+  // locations and mentions when `include` is 'tags', to narrow it by
+  // (roadmap row 204).
+  const browseItems = (id, { include } = {}) => {
+    const params = { limit: 100 };
+    if (include) {
+      params.include = include;
+    }
+    return axios.get(`/${ns}/${id}/items`, { params });
   };
 
   // A post put at the end of a collection, or taken out of it.

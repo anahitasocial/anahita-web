@@ -71,11 +71,31 @@ export default {
     explain: 'Vous seul les voyez jusqu’à ce que vous les publiiez.',
     make: 'Créer',
   },
+  // The Narrow card above a collection's posts (roadmap row 204).
+  narrow: {
+    title: 'Affiner',
+    clear: 'Effacer',
+    more: 'Plus',
+    hint: 'Choisissez-en pour ne voir que les publications qui les ont toutes',
+    stay_one: '{{shown}} sur {{count}} publication',
+    stay_other: '{{shown}} sur {{count}} publications',
+    none: 'Aucune publication ne les a toutes',
+    locations: 'Lieux',
+    hashtags: 'Hashtags',
+    mentions: 'Mentions',
+  },
   items: {
     empty: 'Aucune publication pour l’instant',
   },
   // The two ways its page is laid out, at the foot of its card: its
   // details and replies beside its posts, or its posts alone.
+  // A collection's two tabs on a mobile: its posts, and what is said
+  // about it.
+  tabs: {
+    label: 'Publications et réponses',
+    posts: 'Publications',
+    replies: 'Réponses',
+  },
   views: {
     beside: 'Côte à côte',
     masonry: 'Mosaïque',

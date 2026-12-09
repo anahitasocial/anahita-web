@@ -31,6 +31,7 @@ const LocationsGadget = ({
   viewer,
   cardProps = {},
   locations: given = undefined,
+  titled = true,
 }) => {
   // Read here, unless the page has read them already to know whether to
   // keep room for the card.
@@ -49,7 +50,10 @@ const LocationsGadget = ({
 
   return (
     <Card {...cardProps}>
-      <GadgetHeader icon={LocationsIcon} title={i18n.t('locations:cTitle')} />
+      {/* Its title, unless it is a tab's, named already (a collection's
+          on a mobile). */}
+      {titled &&
+      <GadgetHeader icon={LocationsIcon} title={i18n.t('locations:cTitle')} />}
       <Box sx={{ aspectRatio: MAP_RATIO }}>
         <AnahitaMap
           locations={locations}
@@ -85,6 +89,7 @@ LocationsGadget.propTypes = {
   cardProps: PropTypes.objectOf(PropTypes.any),
   // The locations, when the page has read them (useLocations).
   locations: PropTypes.arrayOf(PropTypes.object),
+  titled: PropTypes.bool,
 };
 
 export default LocationsGadget;
