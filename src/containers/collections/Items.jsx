@@ -14,6 +14,7 @@ import Progress from '../../components/Progress';
 import utils from '../../utils';
 import collectionKinds from '../../utils/collectionKinds';
 import TimelineList from './TimelineList';
+import TimelineViewer from './TimelineViewer';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
 
@@ -86,7 +87,15 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   return (
     <InCollection.Provider value={collection}>
       <Box component="section" aria-label={collection.title || i18n.t(`${ns}:mTitle`)}>
-        {viewing &&
+        {viewing && dated &&
+          <TimelineViewer
+            title={collection.title || ''}
+            posts={shown}
+            viewing={viewing}
+            onView={(id) => { setViewing(id); }}
+            onClose={() => { setViewing(null); }}
+          />}
+        {viewing && !dated &&
           <Stepper
             mediumId={viewing}
             items={given}

@@ -38,33 +38,38 @@ DatedLabel.propTypes = {
     date: PropTypes.string,
     precision: PropTypes.string,
   }),
-  align: PropTypes.oneOf(['left', 'right']),
+  align: PropTypes.oneOf(['left', 'right', 'center']),
 };
 
 // A post in a timeline, small, so that many are seen at once: its picture
 // in a square beside its caption, as a gallery's wall card beside a work,
 // whole and with its lines; with none, what the post is called, cut short.
 // The picture on the side of the line. Pressed, it opens in the light box,
-// where its own card is; its ⋮, for whoever may change the timeline, at
-// its other end.
+// along the line (TimelineViewer); its ⋮, for whoever may change the
+// timeline, at its other end. With nothing to open, there, it is only read.
 export const TimelineCard = ({
-  post, onOpen, size = 96, flip = false, menu = null,
+  post, onOpen = null, size = 160, flip = false, menu = null, stacked = false,
 }) => {
-  const picture = pictureOf(post);
+  const picture = pictureOf(post, true);
   const caption = post.dated && post.dated.caption;
+  const Area = onOpen ? CardActionArea : Box;
+  let direction = flip ? 'row-reverse' : 'row';
+  if (stacked) {
+    direction = 'column';
+  }
   return (
     <Card
       variant="outlined"
-      sx={{ display: 'flex', flexDirection: flip ? 'row-reverse' : 'row', alignItems: 'stretch' }}
+      sx={{ display: 'flex', flexDirection: direction, alignItems: 'stretch' }}
     >
-      <CardActionArea
-        onClick={() => { onOpen(post.id); }}
+      <Area
+        {...(onOpen ? { onClick: () => { onOpen(post.id); } } : {})}
         sx={{
           display: 'flex',
-          flexDirection: flip ? 'row-reverse' : 'row',
+          flexDirection: direction,
           alignItems: 'stretch',
           justifyContent: 'flex-start',
-          minHeight: size,
+          minHeight: stacked ? 0 : size,
           flex: 1,
           minWidth: 0,
         }}
@@ -75,11 +80,13 @@ export const TimelineCard = ({
             src={picture}
             alt=""
             loading="lazy"
-            sx={{
+            sx={stacked ? {
+              width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block',
+            } : {
               width: size, height: size, objectFit: 'cover', flexShrink: 0, display: 'block',
             }}
           />}
-        <Box sx={{ p: 2, minWidth: 0, alignSelf: 'center' }}>
+        <Box sx={{ p: 2, minWidth: 0, alignSelf: stacked ? 'stretch' : 'center' }}>
           <Typography
             variant="body2"
             dir="auto"
@@ -99,7 +106,7 @@ export const TimelineCard = ({
             {caption || nameOf(post)}
           </Typography>
         </Box>
-      </CardActionArea>
+      </Area>
       {menu &&
         <Box sx={{ p: 0.5, flexShrink: 0 }}>
           {menu}
@@ -111,14 +118,21 @@ export const TimelineCard = ({
 TimelineCard.propTypes = {
   post: PropTypes.shape({
     id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+    dated: PropTypes.shape({
+      caption: PropTypes.string,
+    }),
   }).isRequired,
-  onOpen: PropTypes.func.isRequired,
+  // Opens the post along the line; none, and the card is only read.
+  onOpen: PropTypes.func,
   // The picture's side, in pixels.
   size: PropTypes.number,
   // Its picture on the right: a card on the left of the line.
   flip: PropTypes.bool,
   // Its ⋮.
   menu: PropTypes.node,
+  // Its picture across the whole card, its caption under it: a mobile's,
+  // in the light box.
+  stacked: PropTypes.bool,
 };
 
 // How long a card takes to glide to its new place, in milliseconds.
@@ -180,6 +194,7 @@ const TimelineList = ({
 }) => {
   const isWide = useMediaQuery((theme) => { return theme.breakpoints.up('md'); });
   const alternate = wide && isWide;
+  const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const glide = useGlide(posts);
   // A card's ⋮: Edit, Reset and Remove, as far as the viewer may.
   const menuOf = (post) => {
@@ -205,11 +220,19 @@ const TimelineList = ({
                 <TimelineDot variant="outlined" />
                 {place < posts.length - 1 && <TimelineConnector />}
               </TimelineSeparator>
-              <TimelineContent sx={{ pt: 1, pr: 0, pb: 3, minWidth: 0 }}>
+              <TimelineContent sx={{
+                pt: 1, pr: 0, pb: 3, minWidth: 0,
+              }}
+              >
                 <Box sx={{ mb: 1 }}>
                   <DatedLabel dated={post.dated} />
                 </Box>
-                <TimelineCard post={post} onOpen={onOpen} size={80} menu={menuOf(post)} />
+                <TimelineCard
+                  post={post}
+                  onOpen={onOpen}
+                  size={mobile ? 96 : 120}
+                  menu={menuOf(post)}
+                />
               </TimelineContent>
             </TimelineItem>
           );
@@ -219,7 +242,12 @@ const TimelineList = ({
   }
 
   return (
-    <Timeline position="alternate" sx={{ p: 0, m: 0, mx: 'auto', maxWidth: 1024 }}>
+    <Timeline
+      position="alternate"
+      sx={{
+        p: 0, m: 0, mx: 'auto', maxWidth: 1024,
+      }}
+    >
       {posts.map((post, place) => {
         // The first on the right, then the left, and so on (MUI's
         // alternate): a card on the left has its picture on its right, by

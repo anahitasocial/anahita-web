@@ -1899,9 +1899,26 @@ in a post's menu, opens the same dialog as Add to collection; a post goes
 in at its own date, with no caption. Its page shows the posts down one line
 of dates with MUI's Timeline (`@mui/lab`, `collections/TimelineList.jsx`),
 in the order the server keeps them, each a small card, its picture in a
-square beside its caption, whole and with its lines, or else what the
-post is called, cut at three lines, that opens the post in the light
-box, so that the events are followed at a glance (the user, 2026-12-08).
+square beside its caption (160 pixels in the Timeline view on a wide
+screen, 120 in Side by side, 96 on a mobile, cropped from the photo's medium size, for the
+squares of photos brought from the PHP site are only 100 pixels), whole and with its lines, or else what the
+post is called, cut at three lines, so that the events are followed at
+a glance (the user, 2026-12-08). A card pressed opens the timeline's own
+light box, a carousel (`collections/TimelineViewer.jsx`): on the stage,
+the card on show, its picture at 480 pixels where the window is tall
+enough, else 320, its caption beside it, and on a mobile its picture
+across the card, its caption under it, those before and after it faded
+towards the sides; under it, the
+rail, the line of dates with a thumbnail for each post, the one on show
+in the middle and ringed, on the page's own background, darker than the
+cards. The stage is a row the browser itself scrolls sideways and brings
+to rest on one card for one swipe, as a profile's photos are
+(`SlideRow.jsx`), so that a finger and a trackpad, with its glide, move it
+as they move any list; a mouse drags it, a fifth of the way stepping on.
+The arrow keys, the round buttons beside the stage, a press on a
+neighbour or a thumbnail scroll it smoothly, at once for whoever asks for
+less motion, and the rail follows the row as it moves. Its cards are to be
+read: the post itself is on its own page.
 In its second view, called Timeline, on a wide screen, the cards
 alternate on either side of the line, each picture by the line and each
 date across from its card; in Side by side and on a mobile, the line is

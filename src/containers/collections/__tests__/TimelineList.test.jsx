@@ -1,4 +1,4 @@
-/* global globalThis, KeyboardEvent */
+/* global globalThis, KeyboardEvent, Element */
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
@@ -6,6 +6,7 @@ import { vi } from 'vitest';
 
 import TimelineList from '../TimelineList';
 import TimelineItemDialog from '../TimelineItemDialog';
+import TimelineViewer from '../TimelineViewer';
 import { canTurnOrder } from '../TimelineOrder';
 
 const amos = {
@@ -111,5 +112,59 @@ describe('a post in a timeline, edited', () => {
       field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     });
     expect(onSave).toHaveBeenCalledWith({ date: '2350-03-16', precision: 'day', caption: 'The Cant' });
+  });
+});
+
+describe('a timeline in the light box, as a carousel', () => {
+  let root;
+  let box;
+
+  beforeEach(() => {
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    box = document.createElement('div');
+    document.body.appendChild(box);
+    root = createRoot(box);
+  });
+
+  afterEach(() => {
+    act(() => { root.unmount(); });
+    box.remove();
+  });
+
+  it('scrolls one card along with the arrow keys and to a thumbnail pressed, never past either end', () => {
+    // The browser scrolls the row; jsdom has none, so where it is asked to.
+    const scrolled = vi.fn();
+    const own = Element.prototype.scrollTo;
+    Element.prototype.scrollTo = scrolled;
+    act(() => {
+      root.render(
+        <ThemeProvider theme={createTheme()}>
+          <TimelineViewer
+            title="The Belt"
+            posts={posts}
+            viewing={1}
+            onView={() => {}}
+            onClose={() => {}}
+          />
+        </ThemeProvider>,
+      );
+    });
+    const dialog = document.querySelector('[role=dialog]');
+    expect(dialog.textContent).toContain('1 of 2');
+    act(() => {
+      dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    });
+    expect(scrolled.mock.calls[0][0].left).toBe(0);
+    act(() => {
+      dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    const card = scrolled.mock.calls[1][0].left;
+    expect(card).toBeGreaterThan(0);
+
+    // Its thumbnail, named by its date and what it is called.
+    act(() => { document.querySelector('[aria-label="June 2345, Tycho"]').click(); });
+    expect(scrolled.mock.calls[2][0].left).toBe(card);
+    expect(document.querySelector('[aria-current="true"]').getAttribute('aria-label')).toBe('2340, Ceres');
+    Element.prototype.scrollTo = own;
   });
 });

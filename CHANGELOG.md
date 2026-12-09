@@ -20,8 +20,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   a change, the cards glide to their new places. A profile has a Timelines tab. A timeline's page shows
   each post as a small card,
   alternating on either side of the line on a wide screen, the dates
-  across from them, or down one side on a mobile; a card opens the post
-  in the light box. Oldest first or Newest first, a button on the page
+  across from them, or down one side on a mobile. A card opens the
+  timeline's light box, a carousel: the card on show, its picture large, its neighbours
+  faded at the sides, and under it a line of dates with a thumbnail for
+  each post, moved along with the arrow keys, by swiping or dragging
+  with a finger, a mouse or a trackpad, or by pressing a thumbnail. Oldest first or Newest first, a button on the page
   for whoever may change it, turns the order over. Needs Anahita
   Services with timelines.
 

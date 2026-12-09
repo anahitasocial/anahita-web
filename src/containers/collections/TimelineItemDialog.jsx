@@ -30,7 +30,7 @@ import { pictureOf } from './ArrangeDialog';
 // The post being edited, at the top, so that one knows which it is: its
 // picture, its title and its description, as small as in a card.
 const PostShown = ({ post }) => {
-  const picture = pictureOf(post);
+  const picture = pictureOf(post, true);
   const text = excerptOf(post.content, 160);
   return (
     <Stack direction="row" spacing={2} sx={{ alignItems: 'center', minWidth: 0 }}>

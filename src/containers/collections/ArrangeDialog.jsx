@@ -51,12 +51,16 @@ import { announceItemsChanged } from './itemsChanged';
 const { getAuthor, getCoverURL, getPortraitURL } = utils.node;
 
 // The picture a post is known by in the list: a photo's square, a video's
-// poster, an article's cover; else whoever wrote it.
-export const pictureOf = (post) => {
+// poster, an article's cover; else whoever wrote it. Larger, `wide`, a
+// photo's medium size and an article's medium cover, cropped on the page:
+// photos brought from the PHP site have a square of only 100 pixels, and
+// the server cannot say so, for it gives each size's nominal measure.
+export const pictureOf = (post, wide = false) => {
   if (post.video && post.video.poster) {
     return videos.urlOf(post.video.poster);
   }
-  return getPortraitURL(post, 'square') || getCoverURL(post, 'small') || '';
+  return getPortraitURL(post, wide ? 'medium' : 'square') ||
+    getCoverURL(post, wide ? 'medium' : 'small') || '';
 };
 
 // What a post is called in a row and in what a screen reader is told.
