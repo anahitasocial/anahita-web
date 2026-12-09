@@ -17,23 +17,11 @@ export default {
     tooMany: 'Viel hinzugefügt in einer Stunde. Versuch es später noch einmal.',
     suggested: 'Vorgeschlagen',
   },
-  arrange: {
-    menu: 'Anordnen',
-    title: 'Anordnen',
-    explain: 'Die Beiträge stehen in der Reihenfolge ihrer Daten. Ändere ein Datum und speichere dann.',
-    handle: '{{name}} verschieben',
-    instructions: 'Um einen Beitrag aufzunehmen, drück die Leertaste oder Eingabe. Verschieb ihn mit den Pfeiltasten und drück dann erneut Leertaste oder Eingabe, um ihn abzulegen, oder Escape, um abzubrechen.',
-    picked: '{{name}} aufgenommen.',
-    over: '{{name}} ist jetzt an Platz {{place}}.',
-    dropped: '{{name}} an Platz {{place}} abgelegt.',
-    cancelled: '{{name}} ist wieder an seinem Platz.',
-    saved: 'Gespeichert',
-    changed: 'Die Beiträge haben sich inzwischen geändert. Schließ und versuch es erneut.',
-    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
-    edit: 'Datum von {{name}} ändern',
-  },
-  dated: {
-    title: 'Datum',
+  // A post in it, from the ⋮ on its card: Edit, its date and caption in
+  // one dialog (decision 58), and Reset, back to the post's own date, with
+  // no caption.
+  item: {
+    date: 'Datum',
     precision: 'Wie genau',
     precisions: {
       year: 'Jahr',
@@ -41,23 +29,17 @@ export default {
       day: 'Tag',
       minute: 'Tag und Uhrzeit',
     },
-    date: 'Datum',
     invalid: 'Kein Datum',
-    done: 'Fertig',
-  },
-  // A post's caption in this timeline, as a gallery's wall card beside a
-  // work (decision 58), from the ⋮ on its card.
-  caption: {
-    add: 'Bildtext hinzufügen',
-    edit: 'Bildtext bearbeiten',
-    remove: 'Bildtext entfernen',
-    title: 'Bildtext',
+    // What a visitor reads beside it, as a gallery's wall card beside a work.
+    caption: 'Bildtext',
     placeholder: 'Schreib einen Bildtext',
     help: 'Was Besucher daneben lesen, wie an der Wand einer Galerie. Nur in dieser Zeitleiste: Der Beitrag ändert sich nicht.',
-    saved: 'Bildtext gespeichert',
-    removed: 'Bildtext entfernt',
+    reset: 'Zurücksetzen',
+    resetTitle: 'Zurücksetzen?',
+    resetMessage: 'Zurück zum Datum, an dem er gepostet wurde, ohne Bildtext. Der Beitrag ändert sich nicht.',
+    saved: 'Gespeichert',
+    wasReset: 'Zurückgesetzt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
-    tooLong: 'Höchstens 500 Zeichen',
   },
   pin: {
     pin: 'In Zeitleisten anheften',
@@ -68,7 +50,7 @@ export default {
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
   remove: {
-    menu: 'Aus Zeitleiste entfernen',
+    menu: 'Entfernen',
     removed: 'Aus der Zeitleiste entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
     title: 'Aus der Zeitleiste entfernen?',

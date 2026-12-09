@@ -17,23 +17,11 @@ export default {
     tooMany: 'Beaucoup d’ajouts en une heure. Réessayez plus tard.',
     suggested: 'Suggérée',
   },
-  arrange: {
-    menu: 'Organiser',
-    title: 'Organiser',
-    explain: 'Les publications suivent l’ordre de leurs dates. Changez une date, puis enregistrez.',
-    handle: 'Déplacer {{name}}',
-    instructions: 'Pour prendre une publication, appuyez sur Espace ou Entrée. Déplacez-la avec les flèches, puis appuyez de nouveau sur Espace ou Entrée pour la poser, ou sur Échap pour annuler.',
-    picked: '{{name}} pris.',
-    over: '{{name}} est maintenant à la place {{place}}.',
-    dropped: '{{name}} posé à la place {{place}}.',
-    cancelled: '{{name}} est revenu à sa place.',
-    saved: 'Enregistré',
-    changed: 'Ses publications ont changé entre-temps. Fermez et réessayez.',
-    failed: 'Cela n’a pas fonctionné. Réessayez.',
-    edit: 'Changer la date de {{name}}',
-  },
-  dated: {
-    title: 'Date',
+  // A post in it, from the ⋮ on its card: Edit, its date and caption in
+  // one dialog (decision 58), and Reset, back to the post's own date, with
+  // no caption.
+  item: {
+    date: 'Date',
     precision: 'Précision',
     precisions: {
       year: 'Année',
@@ -41,23 +29,17 @@ export default {
       day: 'Jour',
       minute: 'Jour et heure',
     },
-    date: 'Date',
     invalid: 'Ce n’est pas une date',
-    done: 'OK',
-  },
-  // A post's caption in this timeline, as a gallery's wall card beside a
-  // work (decision 58), from the ⋮ on its card.
-  caption: {
-    add: 'Ajouter un cartel',
-    edit: 'Modifier le cartel',
-    remove: 'Retirer le cartel',
-    title: 'Cartel',
+    // What a visitor reads beside it, as a gallery's wall card beside a work.
+    caption: 'Cartel',
     placeholder: 'Écrivez un cartel',
     help: 'Ce qu’un visiteur lit à côté, comme au mur d’une galerie. Dans cette chronologie seulement : la publication ne change pas.',
-    saved: 'Cartel enregistré',
-    removed: 'Cartel retiré',
+    reset: 'Réinitialiser',
+    resetTitle: 'Réinitialiser ?',
+    resetMessage: 'Retour à la date de publication, sans cartel. La publication ne change pas.',
+    saved: 'Enregistré',
+    wasReset: 'Réinitialisé',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
-    tooLong: '500 lettres au plus',
   },
   pin: {
     pin: 'Épingler aux chronologies',
@@ -68,7 +50,7 @@ export default {
     failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
   remove: {
-    menu: 'Retirer de la chronologie',
+    menu: 'Retirer',
     removed: 'Retirée de la chronologie',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
     title: 'Retirer de la chronologie ?',

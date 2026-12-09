@@ -14,15 +14,21 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - **Timelines:** posts down a line of dates, each with its date as
   precise as it is known, a year, a month, a day or a day and time, and
   a caption of the curator's, as a gallery's wall card. Add to timeline
-  is in a post's menu; a post goes in at its own date, Arrange changes a
-  date, and a card's ⋮ adds, changes or removes its caption, in that
-  timeline alone. A profile has a Timelines tab. A timeline's page shows
+  is in a post's menu; a post goes in at its own date. A card's ⋮ has
+  Edit, for its date and caption together, in that timeline alone;
+  Reset, back to the post's own date with no caption; and Remove. After
+  a change, the cards glide to their new places. A profile has a Timelines tab. A timeline's page shows
   each post as a small card,
   alternating on either side of the line on a wide screen, the dates
   across from them, or down one side on a mobile; a card opens the post
   in the light box. Oldest first or Newest first, a button on the page
   for whoever may change it, turns the order over. Needs Anahita
   Services with timelines.
+
+### Changed
+
+- Remove from collection is now **Remove**, in a post's ⋮ on a
+  collection's page.
 
 ### Fixed
 

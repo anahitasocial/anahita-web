@@ -5,7 +5,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
 
 import TimelineList from '../TimelineList';
-import { CaptionDialog } from '../TimelineCaption';
+import TimelineItemDialog from '../TimelineItemDialog';
 import { canTurnOrder } from '../TimelineOrder';
 
 const amos = {
@@ -69,7 +69,7 @@ describe('a timeline in one column', () => {
   });
 });
 
-describe('a caption, written', () => {
+describe('a post in a timeline, edited', () => {
   let box;
   let root;
 
@@ -85,16 +85,24 @@ describe('a caption, written', () => {
     box.remove();
   });
 
-  it('is saved on Enter, trimmed, and Shift and Enter is a new line', () => {
+  it('saves its date and caption together on Enter, trimmed; Shift and Enter is a new line', () => {
     const onSave = vi.fn();
     act(() => {
       root.render(
         <ThemeProvider theme={createTheme()}>
-          <CaptionDialog caption="  The Cant  " onSave={onSave} onClose={() => {}} />
+          <TimelineItemDialog
+            post={{ id: 3, title: 'The Canterbury', content: '<p>An ice hauler at the rings</p>' }}
+            dated={{ date: '2350-03-16', precision: 'day', caption: '  The Cant  ' }}
+            onSave={onSave}
+            onClose={() => {}}
+          />
         </ThemeProvider>,
       );
     });
-    const field = document.querySelector('textarea[aria-label="Caption"]');
+    // The post, so that one knows which it is.
+    expect(document.querySelector('[role=dialog]').textContent).toContain('The CanterburyAn ice hauler at the rings');
+    expect(document.querySelector('input[type="date"]').value).toBe('2350-03-16');
+    const field = document.querySelector('textarea[dir="auto"]');
     act(() => {
       field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true, bubbles: true }));
     });
@@ -102,6 +110,6 @@ describe('a caption, written', () => {
     act(() => {
       field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     });
-    expect(onSave).toHaveBeenCalledWith('The Cant');
+    expect(onSave).toHaveBeenCalledWith({ date: '2350-03-16', precision: 'day', caption: 'The Cant' });
   });
 });

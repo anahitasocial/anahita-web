@@ -8,8 +8,9 @@ import {
   before,
   datedFrom,
   formatDated,
-  inDateOrder,
   inputValueOf,
+  isEdited,
+  ownDatedOf,
   startOf,
 } from '../timelineDates';
 
@@ -46,17 +47,6 @@ describe('a date in a timeline, as precise as it is known', () => {
     // One with no date goes last.
     expect(before(moon, null)).toBe(true);
     expect(before(null, moon)).toBe(false);
-
-    const posts = [
-      { id: 1, dated: moon },
-      { id: 2, dated: day },
-      { id: 3, dated: year },
-      { id: 4, dated: { date: '1912', precision: YEAR } },
-    ];
-    const ordered = inDateOrder(posts, (post) => { return post.dated; });
-    const ids = ordered.map((post) => { return post.id; });
-    // The two of 1912 as they came, the hand's order.
-    expect(ids).toEqual([3, 4, 2, 1]);
   });
 
   it('goes to and from the browser\'s own inputs', () => {
@@ -75,5 +65,17 @@ describe('a date in a timeline, as precise as it is known', () => {
     expect(minute.precision).toBe(MINUTE);
     expect(moment.parseZone(minute.date).format('YYYY-MM-DDTHH:mm')).toBe('1969-07-20T16:17');
     expect(inputValueOf(minute, MINUTE)).toBe('1969-07-20T16:17');
+  });
+
+  it('knows a post\'s own date, and whether it was changed in the timeline', () => {
+    const post = { id: 1, createdAt: '2350-03-16T09:30:12Z' };
+    const own = ownDatedOf(post);
+    expect(own).toEqual({ date: '2350-03-16T09:30Z', precision: MINUTE });
+    expect(ownDatedOf({ id: 2 })).toBeNull();
+
+    expect(isEdited(own, post)).toBe(false);
+    expect(isEdited({ ...own, caption: 'Eros goes dark' }, post)).toBe(true);
+    expect(isEdited({ date: '2350', precision: YEAR }, post)).toBe(true);
+    expect(isEdited(null, post)).toBe(false);
   });
 });

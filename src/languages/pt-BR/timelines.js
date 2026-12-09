@@ -17,23 +17,11 @@ export default {
     tooMany: 'Você adicionou muito em uma hora. Tente mais tarde.',
     suggested: 'Sugerida',
   },
-  arrange: {
-    menu: 'Organizar',
-    title: 'Organizar',
-    explain: 'As publicações seguem a ordem das datas. Mude uma data e depois salve.',
-    handle: 'Mover {{name}}',
-    instructions: 'Para pegar uma publicação, pressione Espaço ou Enter. Mova com as setas e pressione Espaço ou Enter de novo para soltar, ou Esc para cancelar.',
-    picked: '{{name}} pega.',
-    over: '{{name}} agora está no lugar {{place}}.',
-    dropped: '{{name}} solta no lugar {{place}}.',
-    cancelled: '{{name}} voltou ao lugar.',
-    saved: 'Salvo',
-    changed: 'As publicações mudaram nesse meio-tempo. Feche e tente de novo.',
-    failed: 'Não deu certo. Tente de novo.',
-    edit: 'Mudar a data de {{name}}',
-  },
-  dated: {
-    title: 'Data',
+  // A post in it, from the ⋮ on its card: Edit, its date and caption in
+  // one dialog (decision 58), and Reset, back to the post's own date, with
+  // no caption.
+  item: {
+    date: 'Data',
     precision: 'Precisão',
     precisions: {
       year: 'Ano',
@@ -41,23 +29,17 @@ export default {
       day: 'Dia',
       minute: 'Dia e hora',
     },
-    date: 'Data',
     invalid: 'Não é uma data',
-    done: 'Pronto',
-  },
-  // A post's caption in this timeline, as a gallery's wall card beside a
-  // work (decision 58), from the ⋮ on its card.
-  caption: {
-    add: 'Adicionar legenda',
-    edit: 'Editar legenda',
-    remove: 'Remover legenda',
-    title: 'Legenda',
+    // What a visitor reads beside it, as a gallery's wall card beside a work.
+    caption: 'Legenda',
     placeholder: 'Escreva uma legenda',
     help: 'O que um visitante lê ao lado, como na parede de uma galeria. Só nesta linha do tempo: a publicação não muda.',
-    saved: 'Legenda salva',
-    removed: 'Legenda removida',
+    reset: 'Redefinir',
+    resetTitle: 'Redefinir?',
+    resetMessage: 'Volta à data em que foi publicada, sem legenda. A publicação não muda.',
+    saved: 'Salvo',
+    wasReset: 'Redefinido',
     failed: 'Não deu certo. Tente de novo.',
-    tooLong: 'No máximo 500 letras',
   },
   pin: {
     pin: 'Fixar em Linhas do tempo',
@@ -68,7 +50,7 @@ export default {
     failed: 'Não deu certo. Tente de novo.',
   },
   remove: {
-    menu: 'Remover da linha do tempo',
+    menu: 'Remover',
     removed: 'Removida da linha do tempo',
     failed: 'Não deu certo. Tente de novo.',
     title: 'Remover da linha do tempo?',

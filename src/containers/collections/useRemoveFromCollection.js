@@ -19,7 +19,7 @@ export const canRemove = (viewer, collection, post) => {
   return permissions.canEdit(viewer, collection) || author === viewer.id;
 };
 
-// "Remove from collection", for a post's menu on its collection's page
+// "Remove", for a post's menu on its collection's page
 // (InCollection): asked first, saying that the post is not deleted (the
 // user, 2026-12-07); then out, and the page reads its posts again.
 const useRemoveFromCollection = (viewer, post) => {

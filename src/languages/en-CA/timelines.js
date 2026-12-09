@@ -1,6 +1,6 @@
 // A timeline (roadmap row 66, decisions 27 to 29 and 56 to 57): posts read
 // down a line of dates, each with its date as precise as it is known and a
-// short label. The same parts as a collection's, read by its namespace
+// caption. The same parts as a collection's, read by its namespace
 // (utils/collectionKinds), in a timeline's words.
 export default {
   // How many posts it holds that the viewer may see, beside its date.
@@ -24,27 +24,11 @@ export default {
     tooMany: 'That’s a lot added in an hour. Try again later.',
     suggested: 'Suggested',
   },
-  // Arrange, in a timeline's menu: its posts in the order of their dates,
-  // each date changed there.
-  arrange: {
-    menu: 'Arrange',
-    title: 'Arrange',
-    explain: 'Posts go in the order of their dates. Change a date, then save.',
-    handle: 'Move {{name}}',
-    instructions: 'To pick a post up, press Space or Enter. Move it with the arrow keys, then press Space or Enter again to drop it, or Escape to cancel.',
-    picked: 'Picked up {{name}}.',
-    over: '{{name}} is now at place {{place}}.',
-    dropped: '{{name}} dropped at place {{place}}.',
-    cancelled: '{{name}} is back where it was.',
-    saved: 'Saved',
-    changed: 'Its posts changed meanwhile. Close it and try again.',
-    failed: 'That didn’t work. Try again.',
-    // The button on each row, and its name for a screen reader.
-    edit: 'Change the date of {{name}}',
-  },
-  // A post's date, from Arrange.
-  dated: {
-    title: 'Date',
+  // A post in it, from the ⋮ on its card: Edit, its date and caption in
+  // one dialog (decision 58), and Reset, back to the post's own date, with
+  // no caption.
+  item: {
+    date: 'Date',
     precision: 'How precise',
     precisions: {
       year: 'Year',
@@ -52,23 +36,17 @@ export default {
       day: 'Day',
       minute: 'Day and time',
     },
-    date: 'Date',
     invalid: 'Not a date',
-    done: 'Done',
-  },
-  // A post's caption in this timeline, as a gallery's wall card beside a
-  // work (decision 58), from the ⋮ on its card.
-  caption: {
-    add: 'Add caption',
-    edit: 'Edit caption',
-    remove: 'Remove caption',
-    title: 'Caption',
+    // What a visitor reads beside it, as a gallery's wall card beside a work.
+    caption: 'Caption',
     placeholder: 'Write a caption',
     help: 'What a visitor reads beside it, as on a gallery wall. Only in this timeline: the post doesn’t change.',
-    saved: 'Caption saved',
-    removed: 'Caption removed',
+    reset: 'Reset',
+    resetTitle: 'Reset it?',
+    resetMessage: 'Back to the date it was posted, with no caption. The post doesn’t change.',
+    saved: 'Saved',
+    wasReset: 'Reset',
     failed: 'That didn’t work. Try again.',
-    tooLong: 'At most 500 letters',
   },
   pin: {
     pin: 'Pin to Timelines',
@@ -79,7 +57,7 @@ export default {
     failed: 'That didn’t work. Try again.',
   },
   remove: {
-    menu: 'Remove from timeline',
+    menu: 'Remove',
     removed: 'Removed from the timeline',
     failed: 'That didn’t work. Try again.',
     title: 'Remove from the timeline?',

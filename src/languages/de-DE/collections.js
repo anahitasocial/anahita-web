@@ -48,7 +48,7 @@ export default {
   },
   // Remove from collection, in a post's menu on its page.
   remove: {
-    menu: 'Aus Sammlung entfernen',
+    menu: 'Entfernen',
     removed: 'Aus der Sammlung entfernt',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
     // Asked first: the post is not deleted.

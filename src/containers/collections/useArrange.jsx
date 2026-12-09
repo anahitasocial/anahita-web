@@ -7,11 +7,14 @@ import utils from '../../utils';
 import collectionKinds from '../../utils/collectionKinds';
 import ArrangeDialog from './ArrangeDialog';
 
-// Whether the viewer may put a collection's posts in a new order, of any
-// kind: whoever may change it, on a collection made here.
+// Whether the viewer may put a collection's posts in a new order: whoever
+// may change it, on a collection made here. Never a timeline's, whose
+// dates keep its order: each is changed from the ⋮ on its card
+// (TimelineItemMenu).
 export const canArrange = (viewer, collection) => {
   return Boolean(viewer && viewer.id && collection && collection.id) &&
     collectionKinds.isKind(utils.node.getNamespace(collection)) &&
+    !collectionKinds.of(collection)?.dated &&
     !utils.federation.isRemote(collection) &&
     permissions.canEdit(viewer, collection);
 };

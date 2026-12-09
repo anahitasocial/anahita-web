@@ -35,7 +35,6 @@ import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import DragIcon from '@mui/icons-material/DragIndicator';
-import DateIcon from '@mui/icons-material/EditCalendarOutlined';
 
 import actions from '../../actions';
 import apis from '../../api';
@@ -47,10 +46,7 @@ import { excerptOf } from '../../components/EmbedParts';
 import { whoIs } from '../../components/Citations';
 import EmptyList from '../../components/EmptyList';
 import Progress from '../../components/Progress';
-import collectionKinds from '../../utils/collectionKinds';
-import { formatDated, inDateOrder } from '../../utils/timelineDates';
 import { announceItemsChanged } from './itemsChanged';
-import DatedDialog from './DatedDialog';
 
 const { getAuthor, getCoverURL, getPortraitURL } = utils.node;
 
@@ -76,21 +72,9 @@ export const moved = (ids, activeId, overId) => {
   return arrayMove(ids, ids.indexOf(activeId), ids.indexOf(overId));
 };
 
-// A dated post's date, in a row of Arrange.
-const datedLine = (dated) => {
-  if (!dated) {
-    return ' ';
-  }
-  return formatDated(dated);
-};
-
 // One post, a row of one height, dragged by its handle: the rest of the
-// row is left to scroll the list with, on a touch screen. In a timeline,
-// where the dates keep the order, there is no handle: its date under it
-// instead, and a button at its end to change it.
-const Row = ({
-  post, ns, disabled, dated = null, onDate = null,
-}) => {
+// row is left to scroll the list with, on a touch screen.
+const Row = ({ post, ns, disabled }) => {
   const {
     attributes,
     listeners,
@@ -103,7 +87,6 @@ const Row = ({
   const author = getAuthor(post);
   const picture = pictureOf(post);
   const byWhom = author ? whoIs(author) : ' ';
-  const secondary = onDate ? datedLine(dated) : byWhom;
 
   return (
     <ListItem
@@ -111,8 +94,6 @@ const Row = ({
       disableGutters
       sx={{
         pr: 2,
-        // No handle before it in a timeline: its own room at the start.
-        pl: onDate ? 2 : 0,
         transform: CSS.Translate.toString(transform),
         transition,
         position: 'relative',
@@ -121,7 +102,6 @@ const Row = ({
         borderRadius: 1,
       }}
     >
-      {!onDate &&
       <IconButton
         ref={setActivatorNodeRef}
         {...attributes}
@@ -131,7 +111,7 @@ const Row = ({
         sx={{ touchAction: 'none', cursor: isDragging ? 'grabbing' : 'grab', mr: 1 }}
       >
         <DragIcon />
-      </IconButton>}
+      </IconButton>
       <ListItemAvatar>
         {picture ?
           <Avatar variant="rounded" src={picture} alt="" /> :
@@ -139,23 +119,13 @@ const Row = ({
       </ListItemAvatar>
       <ListItemText
         primary={nameOf(post)}
-        secondary={secondary}
+        secondary={byWhom}
         slotProps={{
           primary: { dir: 'auto', noWrap: true },
           secondary: { dir: 'auto', noWrap: true },
         }}
         sx={{ minWidth: 0 }}
       />
-      {onDate &&
-        <IconButton
-          aria-label={i18n.t(`${ns}:arrange.edit`, { name: nameOf(post) })}
-          title={i18n.t('timelines:dated.title')}
-          disabled={disabled}
-          onClick={onDate}
-          sx={{ ml: 1 }}
-        >
-          <DateIcon />
-        </IconButton>}
     </ListItem>
   );
 };
@@ -164,8 +134,6 @@ Row.propTypes = {
   post: PropTypes.object.isRequired,
   ns: PropTypes.string.isRequired,
   disabled: PropTypes.bool.isRequired,
-  dated: PropTypes.object,
-  onDate: PropTypes.func,
 };
 
 // Why the order was not kept, in words.
@@ -187,11 +155,6 @@ const ArrangeDialog = ({ collection, onClose }) => {
   const [posts, setPosts] = useState(null);
   const [ids, setIds] = useState([]);
   const [saving, setSaving] = useState(false);
-  // A timeline's: each post's date, as changed here, and the
-  // post whose are being changed.
-  const isDated = Boolean(collectionKinds.of(collection)?.dated);
-  const [dates, setDates] = useState({});
-  const [dating, setDating] = useState(null);
 
   useEffect(() => {
     let current = true;
@@ -200,7 +163,6 @@ const ArrangeDialog = ({ collection, onClose }) => {
         const read = response.data.data || [];
         setPosts(read);
         setIds(read.map((post) => { return post.id; }));
-        setDates(Object.fromEntries(read.map((post) => { return [post.id, post.dated || null]; })));
       }
     }).catch(() => {
       if (current) {
@@ -250,42 +212,9 @@ const ArrangeDialog = ({ collection, onClose }) => {
   };
 
   const original = (posts || []).map((post) => { return post.id; });
-  // A timeline's posts whose date changed here.
-  const redated = (posts || []).filter((post) => {
-    return JSON.stringify(dates[post.id] || null) !== JSON.stringify(post.dated || null);
-  });
-  const changed = isDated ?
-    redated.length > 0 :
-    ids.some((id, i) => { return id !== original[i]; });
-
-  // A timeline's posts in the order of their dates as changed here, as the
-  // server will keep them: the newest first, when it is so.
-  const ordered = isDated && posts ?
-    inDateOrder(posts, (post) => { return dates[post.id]; }).map((post) => { return post.id; }) :
-    ids;
-  const shownIds = isDated && collection.newestFirst ? [...ordered].reverse() : ordered;
-
-  const handleSaveDates = () => {
-    setSaving(true);
-    // One after another: each put re-arranges the timeline.
-    redated.reduce((done, post) => {
-      const { date, precision } = dates[post.id];
-      return done.then(() => { return apis[ns].putItem(collection.id, post.id, { date, precision }); });
-    }, Promise.resolve()).then(() => {
-      announceItemsChanged(collection.id);
-      dispatch(actions.app.alert.success(i18n.t(`${ns}:arrange.saved`)));
-      onClose();
-    }).catch((error) => {
-      dispatch(actions.app.alert.error(i18n.t(failureOf(error, ns))));
-      setSaving(false);
-    });
-  };
+  const changed = ids.some((id, i) => { return id !== original[i]; });
 
   const handleSave = () => {
-    if (isDated) {
-      handleSaveDates();
-      return;
-    }
     setSaving(true);
     apis[ns].editOrder(collection.id, ids).then(() => {
       announceItemsChanged(collection.id);
@@ -330,15 +259,13 @@ const ArrangeDialog = ({ collection, onClose }) => {
             >
               <SortableContext items={ids} strategy={verticalListSortingStrategy}>
                 <List component="ol" disablePadding>
-                  {shownIds.map((id) => {
+                  {ids.map((id) => {
                     return (
                       <Row
                         key={id}
                         post={byId[id]}
                         ns={ns}
                         disabled={saving}
-                        dated={dates[id]}
-                        onDate={isDated ? () => { setDating(id); } : null}
                       />
                     );
                   })}
@@ -360,15 +287,6 @@ const ArrangeDialog = ({ collection, onClose }) => {
           {saving ? <CircularProgress size={24} /> : i18n.t('actions:save')}
         </Button>
       </DialogActions>
-      {dating &&
-        <DatedDialog
-          dated={dates[dating]}
-          onClose={() => { setDating(null); }}
-          onDone={(next) => {
-            setDates((before) => { return { ...before, [dating]: next }; });
-            setDating(null);
-          }}
-        />}
     </Dialog>
   );
 };
@@ -377,8 +295,6 @@ ArrangeDialog.propTypes = {
   collection: PropTypes.shape({
     id: PropTypes.number.isRequired,
     type: PropTypes.string,
-    // A timeline's: its newest date at the top.
-    newestFirst: PropTypes.bool,
   }).isRequired,
   onClose: PropTypes.func.isRequired,
 };

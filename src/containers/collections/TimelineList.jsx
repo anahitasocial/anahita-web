@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
@@ -16,7 +16,7 @@ import TimelineSeparator from '@mui/lab/TimelineSeparator';
 
 import { formatDated } from '../../utils/timelineDates';
 import { nameOf, pictureOf } from './ArrangeDialog';
-import TimelineCaption from './TimelineCaption';
+import TimelineItemMenu from './TimelineItemMenu';
 
 // The lines a post's name may take in its card before it is cut short.
 const LINES = 3;
@@ -121,6 +121,53 @@ TimelineCard.propTypes = {
   menu: PropTypes.node,
 };
 
+// How long a card takes to glide to its new place, in milliseconds.
+const GLIDE = 320;
+
+const reducedMotion = () => {
+  return typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+
+// Each card glides from where it was to its new place when the posts come
+// again in another order, after a date is changed or a post taken out
+// (FLIP, with the browser's own animation): where each item is on the
+// page is kept after every render, and on the next one each is moved back
+// there at once, then let go. Not for whoever asks for less motion. A
+// ref callback for each item, by its post's id.
+const useGlide = (posts) => {
+  const nodes = useRef(new Map());
+  const places = useRef(new Map());
+
+  useLayoutEffect(() => {
+    const motion = !reducedMotion();
+    const next = new Map();
+    nodes.current.forEach((node, id) => {
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      next.set(id, top);
+      const before = places.current.get(id);
+      const by = before === undefined ? 0 : before - top;
+      if (motion && Math.abs(by) > 1 && typeof node.animate === 'function') {
+        node.animate(
+          [{ transform: `translateY(${by}px)` }, { transform: 'none' }],
+          { duration: GLIDE, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+        );
+      }
+    });
+    places.current = next;
+  }, [posts]);
+
+  return (id) => {
+    return (node) => {
+      if (node) {
+        nodes.current.set(id, node);
+      } else {
+        nodes.current.delete(id);
+      }
+    };
+  };
+};
+
 // A timeline's posts down one line of dates (roadmap row 66, MUI's
 // Timeline), in the order the server keeps them, oldest or newest first,
 // each a small card, so that the events are followed at a glance (the
@@ -133,9 +180,10 @@ const TimelineList = ({
 }) => {
   const isWide = useMediaQuery((theme) => { return theme.breakpoints.up('md'); });
   const alternate = wide && isWide;
-  // A card's ⋮, its caption's, for whoever may change the timeline.
+  const glide = useGlide(posts);
+  // A card's ⋮: Edit, Reset and Remove, as far as the viewer may.
   const menuOf = (post) => {
-    return timeline ? <TimelineCaption timeline={timeline} post={post} /> : null;
+    return timeline ? <TimelineItemMenu timeline={timeline} post={post} /> : null;
   };
 
   if (!alternate) {
@@ -152,7 +200,7 @@ const TimelineList = ({
       >
         {posts.map((post, place) => {
           return (
-            <TimelineItem key={`timeline-item-${post.id}`}>
+            <TimelineItem key={`timeline-item-${post.id}`} ref={glide(post.id)}>
               <TimelineSeparator>
                 <TimelineDot variant="outlined" />
                 {place < posts.length - 1 && <TimelineConnector />}
@@ -178,7 +226,7 @@ const TimelineList = ({
         // the line.
         const left = place % 2 === 1;
         return (
-          <TimelineItem key={`timeline-item-${post.id}`}>
+          <TimelineItem key={`timeline-item-${post.id}`} ref={glide(post.id)}>
             <TimelineOppositeContent sx={{ m: 'auto 0' }}>
               <DatedLabel dated={post.dated} align={left ? 'left' : 'right'} />
             </TimelineOppositeContent>
@@ -208,7 +256,7 @@ TimelineList.propTypes = {
   wide: PropTypes.bool,
   // Opens a post in the light box.
   onOpen: PropTypes.func.isRequired,
-  // The timeline, given where the viewer may change it: each card's ⋮.
+  // The timeline: each card's ⋮, which shows what the viewer may do.
   timeline: PropTypes.shape({
     id: PropTypes.number.isRequired,
   }),

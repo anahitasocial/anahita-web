@@ -63,26 +63,6 @@ export const before = (a, b) => {
   return RANK[a.precision] < RANK[b.precision];
 };
 
-// Posts in the order of their dates, those the dates do not tell apart in
-// the order given: the order moved by hand. Each post's date is read with
-// `datedOf`.
-export const inDateOrder = (posts, datedOf) => {
-  return posts
-    .map((post, place) => { return { post, place }; })
-    .sort((a, b) => {
-      const da = datedOf(a.post);
-      const db = datedOf(b.post);
-      if (before(da, db)) {
-        return -1;
-      }
-      if (before(db, da)) {
-        return 1;
-      }
-      return a.place - b.place;
-    })
-    .map((each) => { return each.post; });
-};
-
 // A date as it is shown, as precise as it is: 1912, April 1912, 15 April
 // 1912, or 20 July 1969, 20:17, a minute in the viewer's own time, as the
 // times of posts are. In the viewer's language, by moment's.
@@ -152,4 +132,31 @@ export const datedFrom = (value, precision) => {
     dated = { date: text, precision };
   }
   return dated && startOf(dated) ? dated : null;
+};
+
+// The date a post goes in at, its own, as the server gives it: the minute
+// it was posted, in UTC, and no caption.
+export const ownDatedOf = (post) => {
+  const posted = post && post.createdAt ? moment.utc(post.createdAt) : null;
+  if (!posted || !posted.isValid()) {
+    return null;
+  }
+  return { date: posted.format('YYYY-MM-DDTHH:mm[Z]'), precision: MINUTE };
+};
+
+// Whether a post's place in a timeline is other than its own: a date of
+// the curator's, or a caption. What Reset takes away.
+export const isEdited = (dated, post) => {
+  if (!dated) {
+    return false;
+  }
+  if (dated.caption) {
+    return true;
+  }
+  const own = ownDatedOf(post);
+  if (!own) {
+    return false;
+  }
+  const start = startOf(dated);
+  return dated.precision !== MINUTE || !start || !start.isSame(startOf(own));
 };

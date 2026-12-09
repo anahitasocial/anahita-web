@@ -17,23 +17,11 @@ export default {
     tooMany: 'Agregaste mucho en una hora. Inténtalo más tarde.',
     suggested: 'Sugerida',
   },
-  arrange: {
-    menu: 'Ordenar',
-    title: 'Ordenar',
-    explain: 'Las publicaciones siguen el orden de sus fechas. Cambia una fecha y luego guarda.',
-    handle: 'Mover {{name}}',
-    instructions: 'Para tomar una publicación, presiona Espacio o Intro. Muévela con las flechas y presiona de nuevo Espacio o Intro para soltarla, o Escape para cancelar.',
-    picked: '{{name}} tomada.',
-    over: '{{name}} está ahora en el lugar {{place}}.',
-    dropped: '{{name}} soltada en el lugar {{place}}.',
-    cancelled: '{{name}} volvió a su lugar.',
-    saved: 'Guardado',
-    changed: 'Sus publicaciones cambiaron mientras tanto. Cierra e inténtalo de nuevo.',
-    failed: 'No funcionó. Inténtalo de nuevo.',
-    edit: 'Cambiar la fecha de {{name}}',
-  },
-  dated: {
-    title: 'Fecha',
+  // A post in it, from the ⋮ on its card: Edit, its date and caption in
+  // one dialog (decision 58), and Reset, back to the post's own date, with
+  // no caption.
+  item: {
+    date: 'Fecha',
     precision: 'Qué tan precisa',
     precisions: {
       year: 'Año',
@@ -41,23 +29,17 @@ export default {
       day: 'Día',
       minute: 'Día y hora',
     },
-    date: 'Fecha',
     invalid: 'No es una fecha',
-    done: 'Listo',
-  },
-  // A post's caption in this timeline, as a gallery's wall card beside a
-  // work (decision 58), from the ⋮ on its card.
-  caption: {
-    add: 'Agregar cédula',
-    edit: 'Editar cédula',
-    remove: 'Quitar cédula',
-    title: 'Cédula',
+    // What a visitor reads beside it, as a gallery's wall card beside a work.
+    caption: 'Cédula',
     placeholder: 'Escribe una cédula',
     help: 'Lo que un visitante lee al lado, como en el muro de una galería. Solo en esta cronología: la publicación no cambia.',
-    saved: 'Cédula guardada',
-    removed: 'Cédula quitada',
+    reset: 'Restablecer',
+    resetTitle: '¿Restablecer?',
+    resetMessage: 'Vuelve a la fecha en que se publicó, sin cédula. La publicación no cambia.',
+    saved: 'Guardado',
+    wasReset: 'Restablecido',
     failed: 'No funcionó. Inténtalo de nuevo.',
-    tooLong: '500 letras como máximo',
   },
   pin: {
     pin: 'Fijar en Cronologías',
@@ -68,7 +50,7 @@ export default {
     failed: 'No funcionó. Inténtalo de nuevo.',
   },
   remove: {
-    menu: 'Quitar de la cronología',
+    menu: 'Quitar',
     removed: 'Se quitó de la cronología',
     failed: 'No funcionó. Inténtalo de nuevo.',
     title: '¿Quitar de la cronología?',

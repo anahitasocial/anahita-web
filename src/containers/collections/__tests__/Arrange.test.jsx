@@ -18,10 +18,6 @@ vi.mock('../../../api', () => {
         browseItems: vi.fn(),
         editOrder: vi.fn(),
       },
-      timelines: {
-        browseItems: vi.fn(),
-        putItem: vi.fn(),
-      },
     },
   };
 });
@@ -76,6 +72,8 @@ describe('who may arrange', () => {
     expect(canArrange(amos, holodeck)).toBe(true);
     expect(canArrange(null, holodeck)).toBe(false);
     expect(canArrange(amos, { ...holodeck, type: 'node.medium.text-service.note.v1' })).toBe(false);
+    // A timeline's dates keep its order.
+    expect(canArrange(amos, { ...holodeck, type: 'node.medium.curation-service.timeline.v1' })).toBe(false);
   });
 });
 
@@ -131,57 +129,5 @@ describe('Arrange', () => {
       return each.textContent === 'Save';
     });
     expect(save.disabled).toBe(true);
-  });
-});
-
-describe('Arrange, in a timeline', () => {
-  let box;
-  let root;
-
-  const store = createStore(combineReducers({
-    session: () => { return { viewer: amos, isAuthenticated: true }; },
-  }));
-  const belt = { ...holodeck, id: 41, type: 'node.medium.curation-service.timeline.v1' };
-
-  beforeEach(() => {
-    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-    box = document.createElement('div');
-    document.body.appendChild(box);
-    root = createRoot(box);
-    apis.timelines.browseItems.mockResolvedValue({
-      data: {
-        data: [
-          { id: 1, title: 'Ceres', author: amos, dated: { date: '2350', precision: 'year', caption: 'Far ahead' } },
-          { id: 2, title: 'Eros', author: amos, dated: { date: '2351-04', precision: 'month' } },
-        ],
-      },
-    });
-  });
-
-  afterEach(() => {
-    act(() => { root.unmount(); });
-    box.remove();
-    vi.clearAllMocks();
-  });
-
-  it('shows each date, with no handle, and a way to change it', async () => {
-    act(() => {
-      root.render(
-        <ThemeProvider theme={createTheme()}>
-          <Provider store={store}>
-            <ArrangeDialog collection={belt} onClose={() => {}} />
-          </Provider>
-        </ThemeProvider>,
-      );
-    });
-    await act(async () => {
-      await new Promise((resolve) => { setTimeout(resolve, 0); });
-    });
-
-    const rows = [...document.querySelectorAll('li')].map((each) => { return each.textContent; });
-    expect(rows[0]).toContain('Ceres2350');
-    expect(rows[1]).toContain('April 2351');
-    expect(document.querySelectorAll('[aria-roledescription=sortable]').length).toBe(0);
-    expect(document.querySelectorAll('[aria-label^="Change the date of"]').length).toBe(2);
   });
 });

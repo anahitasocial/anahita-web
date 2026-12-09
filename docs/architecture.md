@@ -1881,7 +1881,7 @@ A collection is a type of its own at its own address (anahita-services
 `docs/collections.md`), and the app reads what it is from one table,
 `utils/collectionKinds.js`: each kind's name, its namespace
 (`collections`, `timelines`), what it may hold and whether its posts are
-dated. Add to, Arrange, pins, the posts on its page and the light box read
+dated. Add to, Arrange (a collection's alone), pins, the posts on its page and the light box read
 the kind from the node's namespace and use that kind's address
 (`api/collections.js` makes the same functions for each) and its strings
 (`collections:`, `timelines:`). A profile has a tab for each kind the
@@ -1893,8 +1893,8 @@ A timeline is the second kind (roadmap row 66, decisions 27 to 29 and 56
 to 58): each post in it has a date, as precise as it is known (a year, a
 month, a day, or a day and time), and may have a caption, as a gallery's
 wall card beside a work, of at most 500 letters
-(`utils/timelineDates.js`: how each date is shown, their order, and the
-browser's own input for each precision). **Add to timeline**, its own item
+(`utils/timelineDates.js`: how each date is shown, their order, the
+browser's own input for each precision, and a post's own date). **Add to timeline**, its own item
 in a post's menu, opens the same dialog as Add to collection; a post goes
 in at its own date, with no caption. Its page shows the posts down one line
 of dates with MUI's Timeline (`@mui/lab`, `collections/TimelineList.jsx`),
@@ -1913,13 +1913,24 @@ order it is in (`collections/TimelineOrder.jsx`, `newest_first` sent with
 its title and description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
-A card's ⋮, for whoever may change the timeline, has **Add caption**, or
-**Edit caption** and **Remove caption** (`collections/TimelineCaption.jsx`).
-The caption is written in one field, as a reply is: Enter saves, Shift and
-Enter make a new line. It is sent alone (`PUT
-/timelines/:id/items/:post_id` `{caption}`, empty to remove it), and is
-the timeline's: the post itself does not change, and the same post may have
-another caption in another timeline (decision 58).
+A card's ⋮ has **Edit** and **Reset**, for whoever may change the
+timeline, and **Remove**, for them and for the post's author
+(`collections/TimelineItemMenu.jsx`). Edit opens one dialog for both the
+date and the caption (`collections/TimelineItemDialog.jsx`), the post at
+its top, its picture, title and description, so that one knows which it
+is; then how precise,
+the date in the browser's own input for that precision, and the caption
+in one field, as a reply is, Enter saving and Shift and Enter making a new
+line. Save sends both (`PUT /timelines/:id/items/:post_id`
+`{date, precision, caption}`, an empty caption removing it). Reset, there
+only when the date is not the post's own or there is a caption, asks
+first, then puts back the minute the post was made, with no caption. Both
+are the timeline's: the post itself does not change, and the same post may
+have another date and caption in another timeline (decision 58). The
+server orders the posts again, the page reads them again, and each card
+glides from where it was to its new place, with the browser's own
+animation (`useGlide` in `TimelineList.jsx`), at once for whoever asks for
+less motion. A timeline has no Arrange: its dates keep its order.
 
 ### Adding to a collection
 
@@ -1964,7 +1975,7 @@ aboard" (`collectionItemAddSeveral` in `NotificationMessage.jsx`).
 
 ### Taking a post out of a collection
 
-On a collection's page, a post's ⋮ has "Remove from collection", for
+On a collection's page, a post's ⋮ has **Remove**, for
 whoever may change the collection and for the post's author, as the server allows
 (`useRemoveFromCollection.js`). The page tells its cards and the light box
 which collection they are in (`InCollection`, `inCollection.js`). It asks
@@ -1975,7 +1986,7 @@ posts again, and the count beside the collection's date follows
 (`ITEMS_COUNTED`, `useItemCount.js`). A light box on the post closes.
 
 The post's author may take it out from the post's own page too: in its Cited
-by, a collection's row has a ⋮ for them with the same Remove from collection,
+by, a collection's row has a ⋮ for them with the same Remove,
 asked the same way; then the row goes (`collections/CitedByRemove.jsx`;
 decision 54).
 
@@ -1997,14 +2008,6 @@ Nothing changes until Save, which sends every post in its new order
 again (`ITEMS_CHANGED` in `itemsChanged.js`, which `Items.jsx` listens
 for). If the collection's posts changed meanwhile, the server refuses the
 order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
-
-A timeline's Arrange has no handles: its dates keep the order. Each row
-shows its date under it, and a button at its end opens **Date**
-(`collections/DatedDialog.jsx`): how precise, and the date in the
-browser's own input for that precision; Done puts the row in its new
-place. Save sends each changed post with its date alone
-(`PUT /timelines/:id/items/:post_id` `{date, precision}`), so its caption
-stays, and the server orders them again.
 
 ### A collection in the light box
 
