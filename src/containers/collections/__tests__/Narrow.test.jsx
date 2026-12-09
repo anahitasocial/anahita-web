@@ -212,7 +212,11 @@ describe('the Narrow dialog and what is chosen above the posts', () => {
     });
     const shown = narrow(list, chosen);
     const props = {
-      tags: tagsOf(list), chosen, onChange: setChosen, shown: shown.length, total: list.length, // eslint-disable-line react/prop-types
+      tags: tagsOf(list),
+      chosen,
+      onChange: setChosen,
+      shown: shown.length,
+      total: list.length, // eslint-disable-line react/prop-types
     };
     return (
       <ThemeProvider theme={createTheme()}>
