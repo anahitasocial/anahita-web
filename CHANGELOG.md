@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.5.0 Birth, 2026-12-08
+
+Works with Anahita Services v1.13.4 or later.
+
 ### Added
 
 - A collection can be narrowed by its posts' tags. Narrow, a filter icon
