@@ -43,11 +43,12 @@ export default {
     },
   },
   curation: {
-    title: 'Sammlungen',
+    title: 'Sammlungen und Zeitleisten',
     description: 'Beiträge, gesammelt und geordnet.',
     addPermissions: {
       title: 'Berechtigungen',
       collection: 'Wer kann Sammlungen anlegen und ihnen etwas hinzufügen?',
+      timeline: 'Wer kann Zeitleisten anlegen und ihnen etwas hinzufügen?',
       comment: 'Wer kann antworten?',
       like: 'Wer kann mit „Gefällt mir“ markieren?',
     },

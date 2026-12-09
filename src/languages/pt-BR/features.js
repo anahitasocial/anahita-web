@@ -43,11 +43,12 @@ export default {
     },
   },
   curation: {
-    title: 'Coleções',
+    title: 'Coleções e linhas do tempo',
     description: 'Publicações reunidas e postas em ordem.',
     addPermissions: {
       title: 'Permissões',
       collection: 'Quem pode criar coleções e adicionar a elas?',
+      timeline: 'Quem pode criar linhas do tempo e adicionar a elas?',
       comment: 'Quem pode responder?',
       like: 'Quem pode curtir?',
     },

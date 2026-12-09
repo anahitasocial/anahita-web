@@ -20,6 +20,10 @@ describe('the kinds of post a page draws', () => {
     expect(kinds.byNamespace('photos').wordsOptional).toBe(true);
     expect(kinds.byNamespace('videos').wordsOptional).toBe(true);
     expect(kinds.byNamespace('articles').wordsOptional).toBeFalsy();
+    // A collection of either kind needs its title alone.
+    expect(kinds.byNamespace('collections').bodyOptional).toBe(true);
+    expect(kinds.byNamespace('timelines').bodyOptional).toBe(true);
+    expect(kinds.byNamespace('timelines').wordsOptional).toBeFalsy();
   });
 
   it('edits long writing in its own editor, and gives an article its cover', () => {

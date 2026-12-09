@@ -9,6 +9,21 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- **Timelines:** posts down a line of dates, each with its date as
+  precise as it is known, a year, a month, a day or a day and time, and
+  a short label. Add to timeline is in a post's menu; a post goes in at
+  its own date, and Arrange changes a date or a label. A profile has a
+  Timelines tab; a timeline's page shows its dates across the line from
+  its posts, or above them on a mobile, and its Edit form has Newest
+  first. Needs Anahita Services with timelines.
+
+### Fixed
+
+- A collection's Edit form no longer asks for a description; its title
+  is enough.
+
 ## v1.5.0 Birth, 2026-12-08
 
 Works with Anahita Services v1.13.4 or later.

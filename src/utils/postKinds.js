@@ -35,6 +35,8 @@ import videos from './videos';
 //                      edited, as the composer does (useLinkPreview)
 //   wordsOptional      it may be posted with no title and no words: what it
 //                      shows is its picture or its video
+//   bodyOptional       its title is all it needs: what it says of itself
+//                      is a description, and may be left out
 //   richText           edited in the editor it was written in
 //   withCover          a cover picture its author chooses, put on once the
 //                      post exists
@@ -94,6 +96,17 @@ const KINDS = {
     namespace: 'collections',
     federates: true,
     titled: true,
+    bodyOptional: true,
+    withCover: true,
+  },
+  // Posts each with a date and a label, read down a line of dates: a
+  // collection's kind of its own.
+  timeline: {
+    composer: '',
+    namespace: 'timelines',
+    federates: true,
+    titled: true,
+    bodyOptional: true,
     withCover: true,
   },
 };

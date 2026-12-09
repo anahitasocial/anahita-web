@@ -43,11 +43,12 @@ export default {
     },
   },
   curation: {
-    title: 'Collections',
+    title: 'Collections and timelines',
     description: 'Posts gathered and put in order.',
     addPermissions: {
       title: 'Permissions',
       collection: 'Who can make collections and add to them?',
+      timeline: 'Who can make timelines and add to them?',
       comment: 'Who can reply?',
       like: 'Who can like?',
     },

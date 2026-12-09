@@ -43,6 +43,7 @@ import media from './media';
 import topics from './topics';
 import articles from './articles';
 import collections from './collections';
+import timelines from './timelines';
 import socialgraph from './socialgraph';
 import hashtags from './hashtags';
 import explore from './explore';
@@ -102,6 +103,7 @@ export default {
   topics,
   articles,
   collections,
+  timelines,
   socialgraph,
   hashtags,
   explore,

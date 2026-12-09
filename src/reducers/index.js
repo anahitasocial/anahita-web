@@ -36,6 +36,7 @@ const namespaces = {
     // Posts gathered, in order (roadmap row 66): curation-service's,
     // in its kinds (utils/collectionKinds).
     'collections',
+    'timelines',
     'notes',
     'photos',
     'topics',

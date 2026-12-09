@@ -98,6 +98,8 @@ const MediaMenu = ({
   const report = useReport(viewer, medium);
   // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
+  // Or in one of their timelines, at its own date (decision 57).
+  const toTimeline = useAddToCollection(viewer, medium, 'timeline');
   // Out of the collection whose page it is shown on.
   const takeOut = useRemoveFromCollection(viewer, medium);
   // Tie it to a location; its Locations card shows once it has one.
@@ -207,17 +209,20 @@ const MediaMenu = ({
           onDone={handleClose}
           key={`medium-download-${medium.id}`}
         />
-        {collect.canAdd &&
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              collect.open();
-            }}
-          >
-            <MenuItemLabel icon={collect.icon}>
-              {collect.label}
-            </MenuItemLabel>
-          </MenuItem>}
+        {[collect, toTimeline].map((each) => {
+          return each.canAdd &&
+            <MenuItem
+              key={each.label}
+              onClick={() => {
+                handleClose();
+                each.open();
+              }}
+            >
+              <MenuItemLabel icon={each.icon}>
+                {each.label}
+              </MenuItemLabel>
+            </MenuItem>;
+        })}
         {takeOut.canRemove &&
           <MenuItem
             disabled={takeOut.waiting}
@@ -326,6 +331,7 @@ const MediaMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
+      {toTimeline.dialog}
       {locate.dialog}
       {arrange.dialog}
       {mute.dialog}

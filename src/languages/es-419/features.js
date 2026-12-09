@@ -43,11 +43,12 @@ export default {
     },
   },
   curation: {
-    title: 'Colecciones',
+    title: 'Colecciones y cronologías',
     description: 'Publicaciones reunidas y puestas en orden.',
     addPermissions: {
       title: 'Permisos',
       collection: '¿Quién puede crear colecciones y agregarles publicaciones?',
+      timeline: '¿Quién puede crear cronologías y agregarles publicaciones?',
       comment: '¿Quién puede responder?',
       like: '¿Quién puede dar me gusta?',
     },

@@ -1880,12 +1880,29 @@ handled in `reducers/create.js`).
 A collection is a type of its own at its own address (anahita-services
 `docs/collections.md`), and the app reads what it is from one table,
 `utils/collectionKinds.js`: each kind's name, its namespace
-(`collections`) and what it may hold. Add to, Arrange, pins, the posts on
-its page and the light box read the kind from the node's namespace and use
-that kind's address (`api/collections.js` makes the same functions for
-each) and its strings (`collections:`), so that a timeline, when it is
-built, is a second row. A profile has a tab for each kind the server
-offers.
+(`collections`, `timelines`), what it may hold and whether its posts are
+dated. Add to, Arrange, pins, the posts on its page and the light box read
+the kind from the node's namespace and use that kind's address
+(`api/collections.js` makes the same functions for each) and its strings
+(`collections:`, `timelines:`). A profile has a tab for each kind the
+server offers: Collections and Timelines.
+
+### Timelines
+
+A timeline is the second kind (roadmap row 66, decisions 27 to 29, 56 and
+57): each post in it has a date, as precise as it is known (a year, a
+month, a day, or a day and time), and a short label of at most 40 letters
+(`utils/timelineDates.js`: how each is shown, their order, and the
+browser's own input for each precision). **Add to timeline**, its own item
+in a post's menu, opens the same dialog as Add to collection; a post goes
+in at its own date, with no label. Its page shows the posts down one line
+of dates with MUI's Timeline (`@mui/lab`, `collections/TimelineList.jsx`),
+in the order the server keeps them: where there is room, in its second
+view, called Timeline, each date and label across the line from its card;
+in Side by side and on a mobile, above its card. A minute is shown in the
+viewer's own time. Its Edit form has **Newest first**, a switch
+(`newest_first`), and only the title is needed there, as for a
+collection (`bodyOptional` in `utils/postKinds.js`).
 
 ### Adding to a collection
 
@@ -1963,6 +1980,14 @@ Nothing changes until Save, which sends every post in its new order
 again (`ITEMS_CHANGED` in `itemsChanged.js`, which `Items.jsx` listens
 for). If the collection's posts changed meanwhile, the server refuses the
 order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
+
+A timeline's Arrange has no handles: its dates keep the order. Each row
+shows its date and label under it, and a button at its end opens **Date and
+label** (`collections/DatedDialog.jsx`): how precise, the date in the
+browser's own input for that precision, and the label; Done puts the row
+in its new place. Save sends each changed post with its date
+(`PUT /timelines/:id/items/:post_id` `{date, precision, label}`), and the
+server orders them again.
 
 ### A collection in the light box
 

@@ -18,6 +18,8 @@ export default {
       'node.medium.video-service.audio.v1',
       // Posts gathered, in order (roadmap row 66).
       'node.medium.curation-service.collection.v1',
+      // Posts each with a date, read down a line of dates.
+      'node.medium.curation-service.timeline.v1',
     ],
     FEED: [
       'node.base.feed-service.repost.v1',

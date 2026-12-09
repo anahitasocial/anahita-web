@@ -29,6 +29,7 @@ import Citations from '../../../components/Citations';
 import CitedByTab, { useIsCited } from './CitedByTab';
 import SignInPrompt from '../../../components/SignInPrompt';
 import utils from '../../../utils';
+import collectionKinds from '../../../utils/collectionKinds';
 import WarningCover, { Blurred } from '../../../components/WarningCover';
 import styles from './styles';
 import PageColumn from '../../../components/PageColumn';
@@ -167,6 +168,7 @@ const MediumReadDefault = ({
         view={collectionView.view}
         onChoose={collectionView.chooseView}
         collection
+        dated={Boolean(collectionKinds.of(medium)?.dated)}
       />}
       {stepButton}
     </Box>

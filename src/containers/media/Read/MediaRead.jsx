@@ -111,7 +111,7 @@ const MediaReadView = ({
         onLinkPreviewRemove={linkPreview ? linkPreview.remove : null}
         onBodyPaste={linkPreview ? linkPreview.onPaste : null}
         // A photo or video post needs neither a title nor words.
-        bodyOptional={Boolean(kind.wordsOptional)}
+        bodyOptional={Boolean(kind.wordsOptional || kind.bodyOptional)}
         nameOptional={Boolean(kind.wordsOptional)}
         // Long writing in the editor it was written in.
         richText={Boolean(kind.richText)}

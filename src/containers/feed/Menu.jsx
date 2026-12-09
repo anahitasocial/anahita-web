@@ -71,6 +71,8 @@ const FeedItemMenu = ({
   const report = useReport(viewer, node);
   // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, node);
+  // Or in one of their timelines, at its own date (decision 57).
+  const toTimeline = useAddToCollection(viewer, node, 'timeline');
 
   return (
     <>
@@ -135,17 +137,20 @@ const FeedItemMenu = ({
           onDone={handleClose}
           key={`feed-download-${node.id}`}
         />
-        {collect.canAdd &&
-          <MenuItem
-            onClick={() => {
-              handleClose();
-              collect.open();
-            }}
-          >
-            <MenuItemLabel icon={collect.icon}>
-              {collect.label}
-            </MenuItemLabel>
-          </MenuItem>}
+        {[collect, toTimeline].map((each) => {
+          return each.canAdd &&
+            <MenuItem
+              key={each.label}
+              onClick={() => {
+                handleClose();
+                each.open();
+              }}
+            >
+              <MenuItemLabel icon={each.icon}>
+                {each.label}
+              </MenuItemLabel>
+            </MenuItem>;
+        })}
         {canPin &&
           <ControlPin
             medium={node}
@@ -191,6 +196,7 @@ const FeedItemMenu = ({
       </Menu>
       {report.dialog}
       {collect.dialog}
+      {toTimeline.dialog}
       {mute.dialog}
       <PostActivity
         post={node}

@@ -1,0 +1,154 @@
+import moment from 'moment';
+
+// A post's date in a timeline (roadmap row 66, decisions 16 and 28), as
+// the services keep it (anahita-services anahita-libs/timelines): a date
+// as precise as it is known, and a short label.
+//
+//   { date: '1912', precision: 'year', label: 'Sinking' }
+//   { date: '1912-04' , precision: 'month' }
+//   { date: '1912-04-15', precision: 'day' }
+//   { date: '1969-07-20T20:17Z', precision: 'minute' }   with its zone
+//
+// What is here: how each is shown, in the viewer's language; the order the
+// server keeps them in, for Arrange to show a new date in its place before
+// it is saved; and the browser's own inputs for each precision, as the
+// event form picks its times.
+
+export const YEAR = 'year';
+export const MONTH = 'month';
+export const DAY = 'day';
+export const MINUTE = 'minute';
+export const PRECISIONS = [YEAR, MONTH, DAY, MINUTE];
+
+// The most letters a label has, as the server holds it.
+export const LABEL_MAX = 40;
+
+const RANK = {
+  [YEAR]: 0, [MONTH]: 1, [DAY]: 2, [MINUTE]: 3,
+};
+
+const MINUTE_FORM = 'YYYY-MM-DDTHH:mmZ';
+
+// The first moment a date names, in UTC, or null when it names none.
+export const startOf = (dated) => {
+  if (!dated || !dated.date) {
+    return null;
+  }
+  const { date, precision } = dated;
+  let start = null;
+  if (precision === YEAR && /^\d{1,4}$/.test(date)) {
+    start = moment.utc({ year: Number(date), month: 0, date: 1 });
+  } else if (precision === MONTH && /^\d{4}-\d{2}$/.test(date)) {
+    start = moment.utc(date, 'YYYY-MM', true);
+  } else if (precision === DAY && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    start = moment.utc(date, 'YYYY-MM-DD', true);
+  } else if (precision === MINUTE) {
+    start = moment.parseZone(date, [MINUTE_FORM, moment.ISO_8601], true).utc();
+  }
+  return start && start.isValid() && start.year() >= 1 ? start : null;
+};
+
+// Whether one item comes before another, as the server orders them: the
+// earlier date first, and of two that begin together the less precise.
+export const before = (a, b) => {
+  const startA = startOf(a);
+  const startB = startOf(b);
+  if (!startA || !startB) {
+    return Boolean(startA) && !startB;
+  }
+  if (!startA.isSame(startB)) {
+    return startA.isBefore(startB);
+  }
+  return RANK[a.precision] < RANK[b.precision];
+};
+
+// Posts in the order of their dates, those the dates do not tell apart in
+// the order given: the order moved by hand. Each post's date is read with
+// `datedOf`.
+export const inDateOrder = (posts, datedOf) => {
+  return posts
+    .map((post, place) => { return { post, place }; })
+    .sort((a, b) => {
+      const da = datedOf(a.post);
+      const db = datedOf(b.post);
+      if (before(da, db)) {
+        return -1;
+      }
+      if (before(db, da)) {
+        return 1;
+      }
+      return a.place - b.place;
+    })
+    .map((each) => { return each.post; });
+};
+
+// A date as it is shown, as precise as it is: 1912, April 1912, 15 April
+// 1912, or 20 July 1969, 20:17, a minute in the viewer's own time, as the
+// times of posts are. In the viewer's language, by moment's.
+export const formatDated = (dated) => {
+  const start = startOf(dated);
+  if (!start) {
+    return '';
+  }
+  switch (dated.precision) {
+    case YEAR:
+      return String(start.year());
+    case MONTH:
+      return start.format('MMMM YYYY');
+    case DAY:
+      return start.format('LL');
+    default:
+      // In the viewer's own time, as every other time is shown.
+      return start.clone().local().format('LLL');
+  }
+};
+
+// What the browser's own input shows for a date, at a precision: a year
+// as a number, then `month`, `date` and `datetime-local`, a minute in the
+// viewer's own zone.
+export const inputValueOf = (dated, precision) => {
+  const start = startOf(dated);
+  if (!start) {
+    return '';
+  }
+  const local = dated.precision === MINUTE ? start.clone().local() : start;
+  switch (precision) {
+    case YEAR:
+      return String(local.year());
+    case MONTH:
+      return local.format('YYYY-MM');
+    case DAY:
+      return local.format('YYYY-MM-DD');
+    default:
+      return local.format('YYYY-MM-DDTHH:mm');
+  }
+};
+
+// The input each precision is picked with.
+export const inputTypeOf = (precision) => {
+  return {
+    [YEAR]: 'number', [MONTH]: 'month', [DAY]: 'date', [MINUTE]: 'datetime-local',
+  }[precision] || 'date';
+};
+
+// A date from what an input says, at its precision; a minute taken in the
+// viewer's own zone, and kept with it. Null when it says none.
+export const datedFrom = (value, precision) => {
+  const text = (value || '').trim();
+  if (!text) {
+    return null;
+  }
+  let dated = null;
+  if (precision === YEAR) {
+    const year = Number(text);
+    dated = Number.isInteger(year) && year >= 1 && year <= 9999 ?
+      { date: String(year), precision } :
+      null;
+  } else if (precision === MINUTE) {
+    const local = moment(text, 'YYYY-MM-DDTHH:mm', true);
+    dated = local.isValid() ? { date: local.format(MINUTE_FORM), precision } : null;
+  } else {
+    dated = { date: text, precision };
+  }
+  return dated && startOf(dated) ? dated : null;
+};

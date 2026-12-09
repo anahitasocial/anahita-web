@@ -12,6 +12,8 @@ import MediaListItem from '../media/Browse/ListItem';
 import MediumStepper from '../media/Stepper';
 import Progress from '../../components/Progress';
 import utils from '../../utils';
+import collectionKinds from '../../utils/collectionKinds';
+import TimelineList from './TimelineList';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
 
@@ -20,7 +22,8 @@ import { announceItemsChanged } from './itemsChanged';
 // who could see it anyway: the server leaves the rest out. A collection
 // holds at most 100, read in one page by its page (useCollectionPosts),
 // which gives here those that stay when it is narrowed by the Narrow card
-// under the collection (roadmap row 204).
+// under the collection (roadmap row 204). A timeline's are down a line
+// of dates instead (TimelineList).
 const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   // Its kind's address and words: /collections.
   const ns = utils.node.getNamespace(collection);
@@ -52,6 +55,22 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
     }
   }, [viewing, given]);
 
+  // A post's own card, opening the light box.
+  const card = (item) => {
+    return (
+      <MediaListItem
+        medium={item}
+        viewer={viewer}
+        handleView={(id) => { setViewing(id); }}
+        // Its words open the light box too, not the post's page: a
+        // collection is read one post after another.
+        opensInView
+      />
+    );
+  };
+  // A timeline's posts down its line of dates; a collection's in masonry.
+  const dated = Boolean(collectionKinds.of(collection)?.dated);
+
   if (!items) {
     return <Progress />;
   }
@@ -77,24 +96,20 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             open
             handleClose={() => { setViewing(null); }}
           />}
-        <FixedColumns count={columns}>
-          <Masonry>
-            {shown.map((item) => {
-              return (
-                <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
-                  <MediaListItem
-                    medium={item}
-                    viewer={viewer}
-                    handleView={(id) => { setViewing(id); }}
-                    // Its words open the light box too, not the post's
-                    // page: a collection is read one post after another.
-                    opensInView
-                  />
-                </Box>
-              );
-            })}
-          </Masonry>
-        </FixedColumns>
+        {dated &&
+          <TimelineList posts={shown} wide={columns > 1} renderPost={card} />}
+        {!dated &&
+          <FixedColumns count={columns}>
+            <Masonry>
+              {shown.map((item) => {
+                return (
+                  <Box key={`collection-${collection.id}-item-${item.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
+                    {card(item)}
+                  </Box>
+                );
+              })}
+            </Masonry>
+          </FixedColumns>}
       </Box>
     </InCollection.Provider>
   );
@@ -103,6 +118,7 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
 CollectionItems.propTypes = {
   collection: PropTypes.shape({
     id: PropTypes.number.isRequired,
+    type: PropTypes.string,
     title: PropTypes.string,
     updatedAt: PropTypes.string,
   }).isRequired,

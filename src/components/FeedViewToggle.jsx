@@ -9,6 +9,7 @@ import StreamIcon from '@mui/icons-material/ViewStreamOutlined';
 import BesideIcon from '@mui/icons-material/VerticalSplitOutlined';
 // Masonry: MUI's Dashboard, tiles of unequal sizes.
 import MasonryIcon from '@mui/icons-material/DashboardOutlined';
+import TimelineIcon from '@mui/icons-material/TimelineOutlined';
 
 import i18n from '../languages';
 import { COLUMNS, STREAM } from '../containers/feeds/useFeedView';
@@ -18,11 +19,13 @@ import { COLUMNS, STREAM } from '../containers/feeds/useFeedView';
 // Outlined, beside the tabs' own line, they were one line too many (the
 // user, 2026-11-21). A collection's are named for what they are there
 // (`collection`): Side by side, its details beside its posts, and Masonry,
-// its posts alone (the user, 2026-12-07).
+// its posts alone (the user, 2026-12-07); a timeline's second is
+// Timeline, its posts alone down its line of dates (`dated`).
 const FeedViewToggle = ({
   view = '',
   onChoose = () => {},
   collection = false,
+  dated = false,
   sx = null,
 }) => {
   const choice = (value, label, Icon) => {
@@ -57,8 +60,11 @@ const FeedViewToggle = ({
       {collection ?
         choice(STREAM, i18n.t('collections:views.beside'), BesideIcon) :
         choice(STREAM, i18n.t('customFeeds:home.viewStream'), StreamIcon)}
-      {collection ?
-        choice(COLUMNS, i18n.t('collections:views.masonry'), MasonryIcon) :
+      {collection && dated &&
+        choice(COLUMNS, i18n.t('timelines:views.line'), TimelineIcon)}
+      {collection && !dated &&
+        choice(COLUMNS, i18n.t('collections:views.masonry'), MasonryIcon)}
+      {!collection &&
         choice(COLUMNS, i18n.t('customFeeds:home.viewColumns'), ColumnsIcon)}
     </Box>
   );
@@ -69,6 +75,8 @@ FeedViewToggle.propTypes = {
   onChoose: PropTypes.func,
   // A collection's page: Side by side and Masonry.
   collection: PropTypes.bool,
+  // A timeline's page: Side by side and Timeline.
+  dated: PropTypes.bool,
   sx: PropTypes.object,
 };
 
