@@ -759,7 +759,9 @@ to close, a double tap or a pinch to zoom; and it takes a step in the
 browser's history, so that the back gesture closes it, and the replies
 take another, so that it closes them first. Its locations and what cites
 it are on the post's page. Being edited, it is the post with its form, as on
-a wider screen. The bars are dark whatever the reader's mode, in the
+a wider screen; a post with no picture or video, words alone, is a card to
+read, with the bar above to close it, swiped left and right to the next
+post and the one before (`Lightbox/hasPicture.js`). The bars are dark whatever the reader's mode, in the
 reader's own colours: the theme keeps the palette and corners it was made
 from (`theme.anahita`), and the lightbox makes them again in dark.
 
@@ -1958,11 +1960,16 @@ order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
 ### A collection in the light box
 
-On a collection's page, a card's picture opens the light box, which steps
-through the collection's pictures and videos in its order, whoever posted
-them, of the posts that stay when it is narrowed; a note or an article
-opens its own page, and is passed over (`viewable` in
-`containers/collections/Items.jsx`). The stepper is given
+On a collection's page, a card's picture, its title or its words open the
+light box (`opensInView` on `MediumCard`), as does Open in the lightbox on
+the collection's card, at the first post; it steps through every post that
+stays when it is narrowed, of every kind, in the collection's order,
+whoever posted them (the user, 2026-12-08). Which post is open is the
+page's (`useCollectionPosts`). Words alone are read as on the post's page:
+long writing in larger type, with its embeds and what it cites, a link's
+card and the post it quotes (`Lightbox/Details.jsx`). A Ctrl-, ⌘- or
+middle click on the title still opens the post's page in a new tab. The
+stepper is given
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
 

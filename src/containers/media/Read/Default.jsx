@@ -6,11 +6,13 @@ import { withStyles } from 'tss-react/mui';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import StepperIcon from '@mui/icons-material/ViewCarouselOutlined';
 import PostActionsRow from '../../../components/PostActionsRow';
 import MediumType from '../../../proptypes/Medium';
 import ActorTitle from '../../../components/ActorTitle';
@@ -136,8 +138,22 @@ const MediumReadDefault = ({
       }}
     />
   ) : null;
-  const switcher = showViews || narrowButton ? (
+  // Its posts one after another in the light box, from the first that
+  // stays (the user, 2026-12-08), as a card's picture or words open it.
+  const firstShown = items && collectionPosts.shown.length > 0 ? collectionPosts.shown[0] : null;
+  const stepButton = firstShown ? (
+    <IconButton
+      size="small"
+      aria-label={i18n.t('media:stepper.open')}
+      title={i18n.t('media:stepper.open')}
+      onClick={() => { collectionPosts.setViewing(firstShown.id); }}
+    >
+      <StepperIcon fontSize="small" />
+    </IconButton>
+  ) : null;
+  const switcher = showViews || narrowButton || stepButton ? (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      {stepButton}
       {narrowButton}
       {showViews &&
       <FeedViewToggle

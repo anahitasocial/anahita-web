@@ -13,7 +13,12 @@ import Typography from '@mui/material/Typography';
 // (utils/openOnClick.js).
 // It is a heading for screen readers, but drawn to sit with the card, not
 // above it.
-const PostTitle = ({ children, href = '', lang = '' }) => {
+// Given `onOpen`, a plain click opens the post there instead (a
+// collection's light box); a Ctrl-, ⌘- or middle click still opens its
+// page in a new tab, as a link does.
+const PostTitle = ({
+  children, href = '', lang = '', onOpen = null,
+}) => {
   return (
     <Typography
       variant="h2"
@@ -29,7 +34,18 @@ const PostTitle = ({ children, href = '', lang = '' }) => {
       }}
     >
       {href ?
-        <Link href={href} color="inherit" underline="none">
+        <Link
+          href={href}
+          color="inherit"
+          underline="none"
+          onClick={onOpen ? (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+              return;
+            }
+            event.preventDefault();
+            onOpen();
+          } : undefined}
+        >
           {children}
         </Link> :
         children}
@@ -43,6 +59,8 @@ PostTitle.propTypes = {
   href: PropTypes.string,
   // The post's language.
   lang: PropTypes.string,
+  // Opens the post somewhere other than its page.
+  onOpen: PropTypes.func,
 };
 
 export default PostTitle;

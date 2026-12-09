@@ -80,6 +80,8 @@ const useCollectionPosts = (collection, enabled = true) => {
     });
   }, [tags]);
   const shown = useMemo(() => { return narrow(items, chosen); }, [items, chosen]);
+  // The post open in the light box, if any.
+  const [viewing, setViewing] = useState(null);
 
   return {
     items,
@@ -87,6 +89,8 @@ const useCollectionPosts = (collection, enabled = true) => {
     tags,
     chosen,
     setChosen,
+    viewing,
+    setViewing,
     // Whether there is anything to narrow: more than one post, and a tag.
     narrowable: Boolean(items) && items.length > 1 && hasTags(tags),
   };

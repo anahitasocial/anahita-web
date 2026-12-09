@@ -19,6 +19,11 @@ import CardHeaderOwner from '../../../../components/MediumOwnerCardHeader';
 import CitedByTab, { useIsCited } from '../../Read/CitedByTab';
 import AudioPlayer from '../../../../components/AudioPlayer';
 import EntityBody from '../../../../components/NodeBody';
+import Citations from '../../../../components/Citations';
+import LinkPreviewCard from '../../../../components/LinkPreviewCard';
+import QuoteEmbed from '../../../../components/QuoteEmbed';
+import linkPreviews from '../../../../utils/linkPreviews';
+import kinds from '../../../../utils/postKinds';
 import i18n from '../../../../languages';
 import utils from '../../../../utils';
 import PeopleInPost from '../../PeopleInPost';
@@ -73,6 +78,7 @@ const Details = ({
   const shown = (tab === TABS.LOCATIONS && !isLocated) ? TABS.REPLIES : tab;
   const url = getURL(medium);
   const author = getAuthor(medium);
+  const isLong = kinds.isLong(medium);
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
 
   return (
@@ -125,11 +131,29 @@ const Details = ({
                 <Typography
                   variant="h2"
                   className={classes.title}
+                  // Read on its own, with no picture beside it, at its own
+                  // page's size, a step above the headings in its text.
+                  sx={hasPicture ? null : { fontSize: { sm: 26 } }}
                 >
                   {medium.title}
                 </Typography>}
-                {medium.content &&
-                <EntityBody>
+                {/* As on its own page: long writing in larger type, an
+                    address on a line of its own as what it is to, and
+                    what it cites at the end; then its link's card and
+                    the post it quotes, so that a post read here, in a
+                    collection one after another, is all there. */}
+                {medium.content && isLong &&
+                <EntityBody
+                  contentFilter
+                  size="reading"
+                  lang={medium.language}
+                  embeds
+                  cards={medium.linkPreviews || []}
+                >
+                  {medium.content}
+                </EntityBody>}
+                {medium.content && !isLong &&
+                <EntityBody lang={medium.language}>
                   {utils.contentfilter({
                     text: medium.content,
                     filters: [
@@ -139,6 +163,11 @@ const Details = ({
                     ],
                   })}
                 </EntityBody>}
+                {isLong && medium.content &&
+                <Citations text={medium.content} cards={medium.linkPreviews || []} />}
+                {linkPreviews.isShown(medium.linkPreview) &&
+                <LinkPreviewCard preview={medium.linkPreview} />}
+                <QuoteEmbed quote={medium.quote} />
               </CardContent>
             </Blurred>
             <PostActionsRow actions={actions} stats={stats} />

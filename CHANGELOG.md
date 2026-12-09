@@ -29,6 +29,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    Replies, Locations and Cited by, swiped between as on Home, so
    replying no longer means scrolling past every post.
 3. **Back to top** on a collection's page, as in a feed.
+4. **A collection is read in the lightbox, every post of it:** a card's
+   picture, title or words open it, and so does a new button on the
+   collection's card, at the first post. Notes and articles are no longer
+   passed over. In the lightbox, a post with words alone shows its link's
+   card, the post it quotes and, for long writing, the larger type and
+   citations of its own page; on a mobile it is a card to read, swiped
+   to the next post.
 
 ## v1.4.1 Birth, 2026-12-08
 

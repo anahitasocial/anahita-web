@@ -28,6 +28,7 @@ const MediaListItem = ({
   viewer,
   isAuthenticated,
   handleView = null,
+  opensInView = false,
   pinned = false,
   like = null,
 }) => {
@@ -51,6 +52,7 @@ const MediaListItem = ({
       <MediumCard
         medium={medium}
         handleView={handleView}
+        opensInView={opensInView}
         menu={<MediumMenu medium={medium} viewer={viewer} inline />}
         access={
           <Typography component="span" variant="body2" color="textSecondary">
@@ -66,6 +68,7 @@ const MediaListItem = ({
     <MediumCard
       medium={medium}
       handleView={handleView}
+      opensInView={opensInView}
       pinned={pinned}
       menu={isAuthenticated &&
         <MediumMenu
@@ -93,6 +96,8 @@ MediaListItem.propTypes = {
   viewer: PersonType.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   handleView: PropTypes.func,
+  // Its title and words open it with handleView too (a collection).
+  opensInView: PropTypes.bool,
   pinned: PropTypes.bool,
   // In place of the Like kept in the store by the post's kind, for a list
   // that keeps its posts itself (MediumNode).

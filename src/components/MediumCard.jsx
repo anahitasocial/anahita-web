@@ -70,12 +70,16 @@ const MediumCard = ({
   access = null,
   menu = null,
   handleView = null,
+  opensInView = false,
   pinned = false,
   cardProps = {
     component: 'section',
   },
 }) => {
   const navigate = useNavigate();
+  // Where its title and words lead: its page, or, in a list read one post
+  // after another (a collection), the light box, as its picture does.
+  const inView = opensInView && handleView ? () => { handleView(medium.id); } : null;
   const portrait = getPortraitURL(medium);
   // An audio post's cover is in its player, not across the top (row 184).
   const cover = medium.audio ? '' : getCoverURL(medium);
@@ -266,10 +270,10 @@ const MediumCard = ({
         <CardContent
           component="article"
           className={classes.content}
-          {...openOnClick.handlersFor(url, navigate)}
+          {...openOnClick.handlersFor(url, inView || navigate)}
         >
           {medium.title &&
-          <PostTitle href={url} lang={medium.language}>
+          <PostTitle href={url} lang={medium.language} onOpen={inView}>
             {medium.title}
           </PostTitle>}
           {medium.content && isLong(medium) && <LongSummary node={medium} url={url} />}
@@ -298,6 +302,8 @@ MediumCard.propTypes = {
   menu: PropTypes.node,
   medium: MediumType.isRequired,
   handleView: PropTypes.func,
+  // Its title and words open it with handleView too, not only its picture.
+  opensInView: PropTypes.bool,
   // Pinned where it is listed, as a collection in its profile's
   // Collections tab, apart from the profile's one pinned post.
   pinned: PropTypes.bool,

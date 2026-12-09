@@ -28,6 +28,7 @@ import ControlRepost from '../../controls/Repost';
 import { ShareAction, ofNode } from '../../controls/Share';
 import Lightbox from './Lightbox';
 import useAlone from './Lightbox/useAlone';
+import hasPicture from './Lightbox/hasPicture';
 import MediumForm from '../EditForm';
 
 import i18n from '../../../languages';
@@ -99,8 +100,8 @@ const MediaStepperView = ({
   const url = getURL(medium);
   const title = getTitle(medium);
   // On a mobile the lightbox has the whole screen, its own bars over the
-  // picture (Lightbox/Immersive.jsx); this bar is for a wider screen, or
-  // the post being edited.
+  // picture (Lightbox/Immersive.jsx); this bar is for a wider screen, the
+  // post being edited, or a post with no picture, read as a card.
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
   // The picture alone in the window has no bar either (row 202).
   const {
@@ -109,7 +110,7 @@ const MediaStepperView = ({
     toggleAlone,
     closeWith,
   } = useAlone({ medium, editing: isEditing });
-  const hasBar = (!isStacked || isEditing) && !alone;
+  const hasBar = (!isStacked || isEditing || !hasPicture(medium)) && !alone;
 
   return (
     <Dialog

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -11,19 +11,9 @@ import Masonry, { FixedColumns } from '../../components/BreakpointMasonry';
 import MediaListItem from '../media/Browse/ListItem';
 import MediumStepper from '../media/Stepper';
 import Progress from '../../components/Progress';
-import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
-
-// What the light box shows: a post with pictures or a video. A note or an
-// article opens its own page, and is passed over in stepping.
-export const viewable = (items) => {
-  return (items || []).filter((item) => {
-    return photoFiles.countOf(item) > 0 || Boolean(item.video) ||
-      Boolean(utils.node.getPortraitURL(item));
-  });
-};
 
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
@@ -38,13 +28,16 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   const items = posts ? posts.items : null;
   const shown = posts ? posts.shown : [];
 
-  // Opened from a card's picture, the light box steps through the
-  // collection's pictures and videos that stay, in its order, whoever
-  // posted them.
-  const [viewing, setViewing] = useState(null);
+  // Opened from a card, its picture or its words, or from the collection's
+  // card (Open in the lightbox), the light box steps through every post
+  // that stays, of every kind, in the collection's order, whoever posted
+  // them (the user, 2026-12-08). Which is open is the page's
+  // (useCollectionPosts), so that the collection's card can open it.
+  const viewing = posts ? posts.viewing : null;
+  const setViewing = posts ? posts.setViewing : () => {};
   const Stepper = useMemo(() => { return MediumStepper(ns); }, [ns]);
   const given = useMemo(() => {
-    const list = viewable(shown);
+    const list = shown;
     return {
       allIds: list.map((item) => { return item.id; }),
       byId: Object.fromEntries(list.map((item) => { return [item.id, item]; })),
@@ -93,6 +86,9 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
                     medium={item}
                     viewer={viewer}
                     handleView={(id) => { setViewing(id); }}
+                    // Its words open the light box too, not the post's
+                    // page: a collection is read one post after another.
+                    opensInView
                   />
                 </Box>
               );
@@ -114,6 +110,8 @@ CollectionItems.propTypes = {
   posts: PropTypes.shape({
     items: PropTypes.arrayOf(PropTypes.object),
     shown: PropTypes.arrayOf(PropTypes.object).isRequired,
+    viewing: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    setViewing: PropTypes.func,
   }),
   // How many columns, where it is wide enough for more than one.
   columns: PropTypes.number,

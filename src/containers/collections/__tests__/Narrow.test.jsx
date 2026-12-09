@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
 
-import { viewable } from '../Items';
 import Narrow, { FIRST, NarrowDialog, Narrowed } from '../Narrow';
 import {
   hasTags,
@@ -95,11 +94,6 @@ describe('narrowing a collection by its tags', () => {
     const stay = narrow(posts, new Set([keyOf('mentions', naomi)]));
     expect(ids(pinsOf(stay, new Set(), all))).toEqual([20]);
     expect(ids(pinsOf([], new Set([keyOf('locations', ceres)]), all))).toEqual([21]);
-  });
-
-  it('steps the light box through the pictures that stay', () => {
-    const stay = narrow(posts, new Set([keyOf('locations', ceres)]));
-    expect(ids(viewable(stay))).toEqual([2]);
   });
 
   it('leads to each tag\'s own page', () => {

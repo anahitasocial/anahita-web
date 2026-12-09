@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { withStyles } from 'tss-react/mui';
 
@@ -15,6 +15,8 @@ import MediaPane from './MediaPane';
 import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
+import hasPictureOf from './hasPicture';
+import { listenForSwipes } from '../../../../utils/swipe';
 
 // What scrolls, for Cited by's infinite scroll: the side panel beside the
 // picture, or the whole lightbox where the two are stacked.
@@ -72,9 +74,28 @@ const MediumStepperLightboxDefault = ({
   const { hasPortrait } = picture;
   const hasPicture = hasPortrait || Boolean(medium && medium.video);
 
+  // A post with no picture, words alone, is swiped through on a mobile as
+  // a picture is: left for the next, right for the one before. Kept in a
+  // ref, so that the listener, added once, steps from the post as it is.
+  const rootRef = useRef(null);
+  const swiped = useRef(null);
+  swiped.current = (direction) => {
+    if (direction > 0 && hasNext) handleNext();
+    if (direction < 0 && hasPrev) handlePrev();
+  };
+  const reads = isStacked && !editing && !hasPictureOf(medium);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!reads || !root) {
+      return undefined;
+    }
+    return listenForSwipes(root, (direction) => { swiped.current(direction); });
+  }, [reads]);
+
   // On a mobile, the whole screen is the picture's (Immersive.jsx); being
-  // edited, it is the post with its form, as here.
-  if (isStacked && !editing && handleClose) {
+  // edited, it is the post with its form, as here, and so is a post with no
+  // picture: words to read, in a card, with the bar above to close it.
+  if (isStacked && !editing && handleClose && hasPictureOf(medium)) {
     return (
       <Immersive
         medium={medium}
@@ -94,7 +115,7 @@ const MediumStepperLightboxDefault = ({
   }
 
   return (
-    <div className={classes.root} id={ROOT_ID}>
+    <div className={classes.root} id={ROOT_ID} ref={rootRef}>
       <Grid container>
         <MediaPane
           classes={classes}
