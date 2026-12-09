@@ -52,6 +52,7 @@ import photoFiles from '../../../utils/photoFiles';
 import i18n from '../../../languages';
 import useItemCount from '../../collections/useItemCount';
 import useCollectionPosts from '../../collections/useCollectionPosts';
+import WaitingRequests, { seesWaiting } from '../../collections/WaitingRequests';
 import { NarrowButton, NarrowDialog } from '../../collections/Narrow';
 import TimelineOrder, { canTurnOrder } from '../../collections/TimelineOrder';
 
@@ -166,8 +167,14 @@ const MediumReadDefault = ({
   const orderButton = items && !inDialog && canTurnOrder(viewer, medium) ?
     <TimelineOrder timeline={medium} /> :
     null;
-  const switcher = narrowButton || ways || orderButton ? (
+  // What followers asked to put in it, for whoever may change it, before
+  // everything else (decision 60): nothing shows while nothing waits.
+  const waitingButton = items && !inDialog && seesWaiting(viewer, medium) ?
+    <WaitingRequests collection={medium} /> :
+    null;
+  const switcher = narrowButton || ways || orderButton || waitingButton ? (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      {waitingButton}
       {orderButton}
       {narrowButton}
       {narrowButton && ways &&

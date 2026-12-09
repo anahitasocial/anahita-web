@@ -45,8 +45,26 @@ const collections = (ns) => {
     return axios.patch(`/${ns}/${id}/items`, { order });
   };
 
+  // The posts waiting to go in a collection (anahita-services decision
+  // 60), the newest asked first, each with who asked (addedBy): every one,
+  // to whoever may change it; their own, to anybody else.
+  const browseRequests = (id) => {
+    return axios.get(`/${ns}/${id}/requests`);
+  };
+
+  // A waiting post put in, as put in by whoever asked; or declined, or
+  // withdrawn by whoever asked.
+  const approveRequest = (id, postId) => {
+    return axios.post(`/${ns}/${id}/requests/${postId}/approve`);
+  };
+
+  const deleteRequest = (id, postId) => {
+    return axios.delete(`/${ns}/${id}/requests/${postId}`);
+  };
+
   // Which of a profile's collections hold a post, of those the viewer may
-  // see: the viewer's own unless ownerId names another. { data: [ids] }.
+  // see: the viewer's own unless ownerId names another. { data: [ids],
+  // waiting: [ids] }, waiting where the viewer asked for it to go in.
   const holders = (postId, ownerId = null) => {
     return axios.get(`/${ns}/for/${postId}`, { params: ownerId ? { owner_id: ownerId } : {} });
   };
@@ -74,6 +92,9 @@ const collections = (ns) => {
     putItem,
     deleteItemFrom,
     editOrder,
+    browseRequests,
+    approveRequest,
+    deleteRequest,
     holders,
     suggested,
     pins,

@@ -32,6 +32,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - Remove from collection is now **Remove**, in a post's ⋮ on a
   collection's page.
+- Nothing goes in a profile's collections and timelines without its
+  consent: only the profile and its admins make and fill them. In
+  Settings › Permissions, a profile may let its followers add posts,
+  each approved first. A follower's post shows **Waiting for approval**
+  in Add to collection; whoever looks after the collection is told, and
+  sees **3 waiting** on its page, with Decline and Approve on each, as
+  in the notification. An approved post says **Added by** and their
+  name, and they may take it out.
+- A timeline's icon is a line of events, no longer a rising chart.
 
 ### Fixed
 

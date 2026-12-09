@@ -47,8 +47,8 @@ export default {
     description: 'Beiträge, gesammelt und geordnet.',
     addPermissions: {
       title: 'Berechtigungen',
-      collection: 'Wer kann Sammlungen anlegen und ihnen etwas hinzufügen?',
-      timeline: 'Wer kann Zeitleisten anlegen und ihnen etwas hinzufügen?',
+      collection: 'Wer kann Sammlungen etwas hinzufügen?',
+      timeline: 'Wer kann Zeitleisten etwas hinzufügen?',
       comment: 'Wer kann antworten?',
       like: 'Wer kann mit „Gefällt mir“ markieren?',
     },

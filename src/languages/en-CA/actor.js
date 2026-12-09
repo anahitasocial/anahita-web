@@ -105,6 +105,16 @@ export default {
         choices: { admins: 'Nobody' },
         descriptions: { admins: 'Nobody but you.' },
       },
+      // Who may add to a profile's collections and timelines
+      // (anahita-services decision 60): a follower's post approved first.
+      collection: {
+        choices: { approve: 'Followers, approved first' },
+        descriptions: { approve: 'A follower’s post goes in once it is approved.' },
+      },
+      timeline: {
+        choices: { approve: 'Followers, approved first' },
+        descriptions: { approve: 'A follower’s post goes in once it is approved.' },
+      },
       tag: {
         choices: {
           registered: 'Anyone signed in',

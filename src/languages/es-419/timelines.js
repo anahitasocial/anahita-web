@@ -3,6 +3,19 @@ export default {
   count_other: '{{count}} publicaciones',
   cTitle: 'Cronologías',
   mTitle: 'Cronologías',
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} en espera',
+    button_other: '{{count}} en espera',
+    title: 'Esperando aprobación',
+    from: 'De {{name}}',
+    decline: 'Rechazar',
+    approve: 'Aprobar',
+    approved: 'Aprobada, y en la cronología',
+    declined: 'Rechazada',
+    failed: 'No funcionó. Inténtalo de nuevo.',
+  },
   add: {
     menu: 'Agregar a una cronología',
     title: 'Agregar a una cronología',
@@ -16,6 +29,11 @@ export default {
     full: 'Esa cronología ya tiene 100 publicaciones',
     tooMany: 'Agregaste mucho en una hora. Inténtalo más tarde.',
     suggested: 'Sugerida',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Esperando aprobación',
+    asks: 'Cada publicación que agregues espera aprobación.',
+    waitingFull: 'Esa cronología ya tiene 100 publicaciones esperando',
   },
   // A post in it, from the ⋮ on its card: Edit, its date and caption in
   // one dialog (decision 58), and Reset, back to the post's own date, with

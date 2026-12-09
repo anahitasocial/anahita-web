@@ -1,6 +1,7 @@
 export default {
   // Before the name of the admin who wrote a channel's post, which only
   // the channel's admins see.
+  addedBy: 'Hinzugefügt von',
   writtenBy: 'Geschrieben von',
   // What an article or a topic holds, under its opening in a list.
   summary: {

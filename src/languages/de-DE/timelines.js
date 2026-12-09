@@ -3,6 +3,19 @@ export default {
   count_other: '{{count}} Beiträge',
   cTitle: 'Zeitleisten',
   mTitle: 'Zeitleisten',
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} wartet',
+    button_other: '{{count}} warten',
+    title: 'Wartet auf Freigabe',
+    from: 'Von {{name}}',
+    decline: 'Ablehnen',
+    approve: 'Freigeben',
+    approved: 'Freigegeben und in der Zeitleiste',
+    declined: 'Abgelehnt',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   add: {
     menu: 'Zur Zeitleiste hinzufügen',
     title: 'Zur Zeitleiste hinzufügen',
@@ -16,6 +29,11 @@ export default {
     full: 'Diese Zeitleiste enthält schon 100 Beiträge',
     tooMany: 'Viel hinzugefügt in einer Stunde. Versuch es später noch einmal.',
     suggested: 'Vorgeschlagen',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Wartet auf Freigabe',
+    asks: 'Jeder Beitrag, den du hinzufügst, wartet auf Freigabe.',
+    waitingFull: 'In dieser Zeitleiste warten schon 100 Beiträge',
   },
   // A post in it, from the ⋮ on its card: Edit, its date and caption in
   // one dialog (decision 58), and Reset, back to the post's own date, with

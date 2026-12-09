@@ -16,6 +16,9 @@ const KINDS = [
   'quote_add',
   // The reader's post put in somebody's collection (roadmap row 66).
   'collection_item_add',
+  // A follower asked to put a post in a collection the reader looks after,
+  // waiting for approval (decision 60).
+  'collection_item_request',
   'repost_add',
   'voteup',
   'actor_mention',

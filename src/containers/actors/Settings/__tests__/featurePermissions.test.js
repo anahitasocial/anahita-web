@@ -269,3 +269,31 @@ describe('toFeatures', () => {
     ]);
   });
 });
+
+describe('who may add to collections and timelines', () => {
+  const curation = [{
+    service: 'curation-service',
+    composers: ['collection', 'timeline'],
+    enabled: true,
+    ordering: 9,
+    addPermissions: [
+      { entity: 'collection', access: 'followers' },
+      { entity: 'timeline', access: 'admins' },
+    ],
+  }];
+
+  it('offers only me, or followers approved first', () => {
+    expect(choicesFor('collection', { isPerson: true })).toEqual(['admins', 'approve']);
+    expect(choicesFor('timeline', { isPerson: false })).toEqual(['admins', 'approve']);
+  });
+
+  it('shows followers, saved before approval, as approved first, and sends it so', () => {
+    const [group] = getPermissionGroups(curation, { isPerson: true, access: 'public' });
+    expect(group.rows.find((row) => { return row.entity === 'collection'; }).access).toBe('approve');
+    const [sent] = toFeatures(curation, {});
+    expect(sent.addPermissions).toEqual([
+      { entity: 'collection', access: 'approve' },
+      { entity: 'timeline', access: 'admins' },
+    ]);
+  });
+});

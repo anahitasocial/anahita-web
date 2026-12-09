@@ -47,8 +47,8 @@ export default {
     description: 'Des publications rassemblées et mises en ordre.',
     addPermissions: {
       title: 'Autorisations',
-      collection: 'Qui peut créer des collections et y ajouter ?',
-      timeline: 'Qui peut créer des chronologies et y ajouter ?',
+      collection: 'Qui peut ajouter aux collections ?',
+      timeline: 'Qui peut ajouter aux chronologies ?',
       comment: 'Qui peut répondre ?',
       like: 'Qui peut aimer ?',
     },

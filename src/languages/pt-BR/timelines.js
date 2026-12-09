@@ -3,6 +3,19 @@ export default {
   count_other: '{{count}} publicações',
   cTitle: 'Linhas do tempo',
   mTitle: 'Linhas do tempo',
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} aguardando',
+    button_other: '{{count}} aguardando',
+    title: 'Aguardando aprovação',
+    from: 'De {{name}}',
+    decline: 'Recusar',
+    approve: 'Aprovar',
+    approved: 'Aprovada, e na linha do tempo',
+    declined: 'Recusada',
+    failed: 'Não deu certo. Tente de novo.',
+  },
   add: {
     menu: 'Adicionar à linha do tempo',
     title: 'Adicionar à linha do tempo',
@@ -16,6 +29,11 @@ export default {
     full: 'Essa linha do tempo já tem 100 publicações',
     tooMany: 'Você adicionou muito em uma hora. Tente mais tarde.',
     suggested: 'Sugerida',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Aguardando aprovação',
+    asks: 'Cada publicação que você adicionar aguarda aprovação.',
+    waitingFull: 'Essa linha do tempo já tem 100 publicações aguardando',
   },
   // A post in it, from the ⋮ on its card: Edit, its date and caption in
   // one dialog (decision 58), and Reset, back to the post's own date, with

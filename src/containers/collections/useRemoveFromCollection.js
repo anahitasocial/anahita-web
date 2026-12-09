@@ -9,14 +9,22 @@ import utils from '../../utils';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
 
+// Whether the viewer put a post in a collection, as the server says
+// (added_by, decision 60): sent only when it was somebody other than the
+// profile or whoever made the collection, who may change it anyway.
+export const putIn = (viewer, post) => {
+  return Boolean(viewer && viewer.id && post && post.addedBy && post.addedBy.id === viewer.id);
+};
+
 // Whether the viewer may take a post out of a collection: whoever may
-// change the collection, or whoever wrote the post (the server's own rule).
+// change the collection, whoever put it in, or whoever wrote the post (the
+// server's own rule).
 export const canRemove = (viewer, collection, post) => {
   if (!viewer || !viewer.id || !collection || !post || !post.id) {
     return false;
   }
   const author = post.author && post.author.id;
-  return permissions.canEdit(viewer, collection) || author === viewer.id;
+  return permissions.canEdit(viewer, collection) || putIn(viewer, post) || author === viewer.id;
 };
 
 // "Remove", for a post's menu on its collection's page

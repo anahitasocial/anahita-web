@@ -26,7 +26,8 @@ import useRemoveFromCollection from './useRemoveFromCollection';
 // place of Arrange: Edit, its date and caption in one dialog; Reset, back
 // to the post's own date and no caption, asked first; and Remove from
 // timeline. Edit and Reset for whoever may change the timeline; Remove for
-// them and for the post's author, as the server allows.
+// them, for whoever put the post in and for its author, as the server
+// allows.
 const TimelineItemMenu = ({ timeline, post }) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });

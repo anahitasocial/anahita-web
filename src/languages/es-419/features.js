@@ -47,8 +47,8 @@ export default {
     description: 'Publicaciones reunidas y puestas en orden.',
     addPermissions: {
       title: 'Permisos',
-      collection: '¿Quién puede crear colecciones y agregarles publicaciones?',
-      timeline: '¿Quién puede crear cronologías y agregarles publicaciones?',
+      collection: '¿Quién puede agregar a las colecciones?',
+      timeline: '¿Quién puede agregar a las cronologías?',
       comment: '¿Quién puede responder?',
       like: '¿Quién puede dar me gusta?',
     },

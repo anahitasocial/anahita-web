@@ -1931,8 +1931,8 @@ its title and description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
 A card's ⋮ has **Edit** and **Reset**, for whoever may change the
-timeline, and **Remove**, for them and for the post's author
-(`collections/TimelineItemMenu.jsx`). Edit opens one dialog for both the
+timeline, and **Remove**, for them, for whoever put the post in and for
+the post's author (`collections/TimelineItemMenu.jsx`). Edit opens one dialog for both the
 date and the caption (`collections/TimelineItemDialog.jsx`), the post at
 its top, its picture, title and description, so that one knows which it
 is; then how precise,
@@ -1953,8 +1953,9 @@ less motion. A timeline has no Arrange: its dates keep its order.
 
 "Add to collection" in a post's menu, after Save, opens a dialog listing
 the collections of one profile, each with a checkbox. On a post on another
-profile where the viewer may post that kind (`authorized.composers` on the
-profile, as a group's admins, or its followers by its setting), a select at
+profile where the viewer may add to that kind (`authorized.composers`, the
+profile and its admins) or ask to (`authorized.asks`, a follower where the
+profile lets them; `asksOn`), a select at
 the top chooses between that profile, first, and the viewer's own; elsewhere
 it is the viewer's own (`placesFor`). Each item has a checkbox: ticked when the post is
 in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
@@ -1969,6 +1970,28 @@ collection on the chosen profile as a draft, and puts the post in it, first
 in the list and ticked; Escape backs out (`useNewCollection.js`). A search
 field appears past six collections. A full collection (100 posts) and too many added in an hour
 (200) each say so in the dialog (`containers/collections/AddToCollectionDialog.jsx`).
+
+Nothing goes in a profile's collections and timelines without its
+consent (anahita-services decision 60). They are made and filled by the
+profile and its admins; its **Settings › Permissions** has a row for each,
+"Who can add to collections?", Only me (Admins on a group or an event) or
+**Followers, approved first** (`approve`; a `followers` saved before is
+shown and sent as `approve`, `featurePermissions.js`). Where the viewer
+only asks, Add to collection says that each post waits for approval
+under the select, offers no new collection there, and a post asked for is
+marked **Waiting for approval**, its checkbox half-ticked; a tap withdraws
+it (`PUT` answers `202`; `waiting` from `GET /collections/for/:post_id`).
+Whoever may change the collection sees **3 waiting** among its page's
+controls while any wait, which opens the list of them, each with its
+picture, title, "From" and who asked, in a timeline the date asked for,
+and **Decline** and **Approve** (`collections/WaitingRequests.jsx`); the
+notification of each (`collection_item_request`) has the same two while
+it waits (`notifications/Browse/Actions.jsx`). Approved, a post goes in as
+put in by whoever asked, and says **Added by** and their name, under its
+time on a post's card and under the caption on a timeline's (`AddedBy` in
+`components/WrittenBy.jsx`, from `added_by`); they may take it out
+(`putIn` in `collections/useRemoveFromCollection.js`), and its date and
+caption are the profile's.
 
 The item is there for a signed-in viewer, on a post that is not a reply and
 not a collection itself, when the server offers collections

@@ -36,6 +36,8 @@ export default {
   collectionItemAddSeveral_other: '<0>{{subject}}</0> agregó {{count}} de tus publicaciones a <1>{{object}}</1>',
   collectionItemAddOthers_one: '<0>{{subject}}</0> y {{count}} persona más agregaron tus publicaciones a <1>{{object}}</1>',
   collectionItemAddOthers_other: '<0>{{subject}}</0> y {{count}} personas más agregaron tus publicaciones a <1>{{object}}</1>',
+  // A follower's post waiting for the reader's approval (decision 60).
+  collectionItemRequest: '<0>{{subject}}</0> pidió agregar una <2>publicación</2> a <1>{{object}}</1>',
   videoAdd: '<0>{{subject}}</0> publicó un <1>video</1>',
   audioAdd: '<0>{{subject}}</0> publicó un <1>audio</1>',
   // Turning off a profile's new posts from a notification of one
@@ -78,8 +80,10 @@ export default {
   actorFollowOthers_other: '<0>{{subject}}</0> y {{count}} personas más siguen a <2>{{target}}</2>',
   accept: 'Aceptar',
   decline: 'Rechazar',
+  approve: 'Aprobar',
   accepted: 'Aceptada',
   declined: 'Rechazada',
+  approved: 'Aprobada',
   answerFailed: 'No se pudo responder. Inténtalo de nuevo.',
   markAllRead: 'Marcar todo como leído',
   allMarkedRead: 'Todo marcado como leído',

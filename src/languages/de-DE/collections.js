@@ -5,6 +5,19 @@ export default {
   cTitle: 'Sammlungen',
   mTitle: 'Sammlungen',
   // Add to collection, in a post's menu.
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} wartet',
+    button_other: '{{count}} warten',
+    title: 'Wartet auf Freigabe',
+    from: 'Von {{name}}',
+    decline: 'Ablehnen',
+    approve: 'Freigeben',
+    approved: 'Freigegeben und in der Sammlung',
+    declined: 'Abgelehnt',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   add: {
     menu: 'Zur Sammlung hinzufügen',
     title: 'Zur Sammlung hinzufügen',
@@ -20,6 +33,11 @@ export default {
     tooMany: 'Viel hinzugefügt in einer Stunde. Versuch es später noch einmal.',
     // Marked on those likely to suit the post (decision 52).
     suggested: 'Vorgeschlagen',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Wartet auf Freigabe',
+    asks: 'Jeder Beitrag, den du hinzufügst, wartet auf Freigabe.',
+    waitingFull: 'In dieser Sammlung warten schon 100 Beiträge',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {

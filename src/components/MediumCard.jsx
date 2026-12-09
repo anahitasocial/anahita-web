@@ -41,7 +41,7 @@ import RemovedPictures from './RemovedPictures';
 import WarningCover, { Blurred, HiddenLine, useWarning } from './WarningCover';
 import warnings from '../utils/warnings';
 import timeAgo from '../utils/timeAgo';
-import WrittenBy from './WrittenBy';
+import WrittenBy, { AddedBy } from './WrittenBy';
 import SubheaderRow from './SubheaderRow';
 
 const {
@@ -178,6 +178,7 @@ const MediumCard = ({
             </Link>
             {access}
             <WrittenBy node={medium} />
+            <AddedBy node={medium} />
           </SubheaderRow>
         }
         action={menu}

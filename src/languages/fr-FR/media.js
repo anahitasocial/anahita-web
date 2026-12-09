@@ -1,6 +1,7 @@
 export default {
   // Before the name of the admin who wrote a channel's post, which only
   // the channel's admins see.
+  addedBy: 'Ajouté par',
   writtenBy: 'Écrit par',
   summary: {
     photos_one: '{{count}} photo',

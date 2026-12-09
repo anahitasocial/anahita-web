@@ -5,6 +5,19 @@ export default {
   cTitle: 'Collections',
   mTitle: 'Collections',
   // Add to collection, in a post's menu.
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} waiting',
+    button_other: '{{count}} waiting',
+    title: 'Waiting for approval',
+    from: 'From {{name}}',
+    decline: 'Decline',
+    approve: 'Approve',
+    approved: 'Approved, and in the collection',
+    declined: 'Declined',
+    failed: 'That didn’t work. Try again.',
+  },
   add: {
     menu: 'Add to collection',
     title: 'Add to collection',
@@ -20,6 +33,11 @@ export default {
     tooMany: 'That’s a lot added in an hour. Try again later.',
     // Marked on those likely to suit the post (decision 52).
     suggested: 'Suggested',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Waiting for approval',
+    asks: 'Each post you add waits for approval.',
+    waitingFull: 'That collection has 100 posts waiting already',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {

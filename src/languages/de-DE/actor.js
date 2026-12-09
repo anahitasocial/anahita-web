@@ -104,6 +104,16 @@ export default {
         choices: { admins: 'Niemand' },
         descriptions: { admins: 'Niemand außer dir.' },
       },
+      // Who may add to a profile's collections and timelines
+      // (anahita-services decision 60): a follower's post approved first.
+      collection: {
+        choices: { approve: 'Follower, nach Freigabe' },
+        descriptions: { approve: 'Der Beitrag eines Followers kommt hinein, sobald er freigegeben ist.' },
+      },
+      timeline: {
+        choices: { approve: 'Follower, nach Freigabe' },
+        descriptions: { approve: 'Der Beitrag eines Followers kommt hinein, sobald er freigegeben ist.' },
+      },
       tag: {
         choices: {
           registered: 'Alle Angemeldeten',

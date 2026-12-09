@@ -16,6 +16,7 @@ import TimelineSeparator from '@mui/lab/TimelineSeparator';
 
 import { formatDated } from '../../utils/timelineDates';
 import { nameOf, pictureOf } from './ArrangeDialog';
+import { AddedBy } from '../../components/WrittenBy';
 import TimelineItemMenu from './TimelineItemMenu';
 
 // The lines a post's name may take in its card before it is cut short.
@@ -105,6 +106,10 @@ export const TimelineCard = ({
           >
             {caption || nameOf(post)}
           </Typography>
+          {post.addedBy &&
+            <Box sx={{ mt: 1 }}>
+              <AddedBy node={post} linked={!onOpen} align={flip ? 'right' : 'left'} />
+            </Box>}
         </Box>
       </Area>
       {menu &&
@@ -120,6 +125,10 @@ TimelineCard.propTypes = {
     id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
     dated: PropTypes.shape({
       caption: PropTypes.string,
+    }),
+    // Who put it in, when somebody else did (decision 60).
+    addedBy: PropTypes.shape({
+      id: PropTypes.number,
     }),
   }).isRequired,
   // Opens the post along the line; none, and the card is only read.

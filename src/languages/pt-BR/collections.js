@@ -5,6 +5,19 @@ export default {
   cTitle: 'Coleções',
   mTitle: 'Coleções',
   // Add to collection, in a post's menu.
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} aguardando',
+    button_other: '{{count}} aguardando',
+    title: 'Aguardando aprovação',
+    from: 'De {{name}}',
+    decline: 'Recusar',
+    approve: 'Aprovar',
+    approved: 'Aprovada, e na coleção',
+    declined: 'Recusada',
+    failed: 'Não deu certo. Tente de novo.',
+  },
   add: {
     menu: 'Adicionar à coleção',
     title: 'Adicionar à coleção',
@@ -20,6 +33,11 @@ export default {
     tooMany: 'Você adicionou muito em uma hora. Tente mais tarde.',
     // Marked on those likely to suit the post (decision 52).
     suggested: 'Sugerida',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Aguardando aprovação',
+    asks: 'Cada publicação que você adicionar aguarda aprovação.',
+    waitingFull: 'Essa coleção já tem 100 publicações aguardando',
   },
   // Arrange, in a collection's menu: its posts dragged into order.
   arrange: {

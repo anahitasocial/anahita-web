@@ -32,7 +32,21 @@ const CHOICES = {
     like: ['registered', 'followers', 'admins'],
     content: ['followers', 'admins'],
     invite: ['followers', 'admins'],
+    collection: ['admins', 'approve'],
+    timeline: ['admins', 'approve'],
   },
+};
+// Who may add to a profile's collections and timelines: its admins ("Only
+// me" on a person), or its followers too, each post approved first
+// (anahita-services decision 60). `followers`, saved before approval
+// existed, is what the server reads as `approve`, and shown as it.
+CHOICES.person.collection = CHOICES.group.collection;
+CHOICES.person.timeline = CHOICES.group.timeline;
+const ITEMS = ['collection', 'timeline'];
+const shownAccess = (permission) => {
+  return ITEMS.includes(permission.entity) && permission.access === 'followers' ?
+    'approve' :
+    permission.access;
 };
 
 // Who could add somebody else as a follower. The server no longer reads it:
@@ -126,7 +140,8 @@ export const getPermissionGroups = (features = [], { isPerson, access }) => {
       }
 
       const rows = offered
-        .map((permission) => {
+        .map((saved) => {
+          const permission = { ...saved, access: shownAccess(saved) };
           const choices = choicesFor(permission.entity, { isPerson });
 
           return {
@@ -178,7 +193,7 @@ export const toFeatures = (features = [], values = {}) => {
     const addPermissions = (feature.addPermissions || []).map((permission) => {
       return {
         entity: permission.entity,
-        access: edited[permission.entity] || permission.access,
+        access: edited[permission.entity] || shownAccess(permission),
       };
     });
 

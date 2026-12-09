@@ -93,6 +93,16 @@ export default {
         choices: { admins: 'Personne' },
         descriptions: { admins: 'Personne d’autre que vous.' },
       },
+      // Who may add to a profile's collections and timelines
+      // (anahita-services decision 60): a follower's post approved first.
+      collection: {
+        choices: { approve: 'Abonnés, après approbation' },
+        descriptions: { approve: 'La publication d’un abonné entre une fois approuvée.' },
+      },
+      timeline: {
+        choices: { approve: 'Abonnés, après approbation' },
+        descriptions: { approve: 'La publication d’un abonné entre une fois approuvée.' },
+      },
       tag: {
         choices: {
           registered: 'Toute personne connectée',

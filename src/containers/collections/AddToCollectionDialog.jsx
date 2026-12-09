@@ -53,16 +53,29 @@ export const failureOf = (error, ns = 'collections') => {
   if (response && response.data && response.data.error === 'collection_full') {
     return `${ns}:add.full`;
   }
+  if (response && response.data && response.data.error === 'requests_full') {
+    return `${ns}:add.waitingFull`;
+  }
   return `${ns}:add.failed`;
+};
+
+// Whether the viewer may only ask to add to a profile's collections of a
+// kind, each post approved first (`authorized.asks`, anahita-services
+// decision 60), not add to them at once.
+export const asksOn = (place, kindName) => {
+  const asks = place && place.authorized && place.authorized.asks;
+  return Array.isArray(asks) && asks.includes(kindName) &&
+    !utils.node.getComposers(place).includes(kindName);
 };
 
 // The profiles whose collections of a kind the viewer may add a post to:
 // the profile the post is on, first, where the viewer may post that kind
-// there (`authorized.composers`, as a group's admins, or its followers by
-// its setting), and the viewer's own. Never every profile the viewer runs.
+// there (`authorized.composers`, as its admins) or ask to, a follower
+// where it lets them (asksOn); and the viewer's own. Never every profile
+// the viewer runs.
 export const placesFor = (viewer, owner, kindName) => {
   const elsewhere = owner && owner.id && owner.id !== viewer.id &&
-    utils.node.getComposers(owner).includes(kindName);
+    (utils.node.getComposers(owner).includes(kindName) || asksOn(owner, kindName));
   return elsewhere ? [owner, viewer] : [viewer];
 };
 
@@ -91,6 +104,10 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   const [collections, setCollections] = useState(null);
   const [suggested, setSuggested] = useState([]);
   const [holding, setHolding] = useState(new Set());
+  // Where the viewer asked for the post to go in, and it waits.
+  const [asked, setAsked] = useState(new Set());
+  // On a profile where the viewer only asks: no new collection there.
+  const asking = Boolean(place) && place.id !== viewer.id && asksOn(place, kind.name);
   const [waiting, setWaiting] = useState(new Set());
   const [q, setQ] = useState('');
   const [naming, setNaming] = useState(false);
@@ -105,7 +122,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
       return undefined;
     }
     let current = true;
-    apis[utils.node.getNamespace(postOwner)].read(postOwner.id).then(({ data }) => {
+    apis[utils.node.getNamespace(postOwner)].read(utils.node.readKeyOf(postOwner)).then(({ data }) => {
       if (current) {
         setPlaces(placesFor(viewer, data, kind.name));
       }
@@ -136,6 +153,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
         setSuggested(ids);
         setCollections(orderOf(list.data.data || [], drafts.data.data || [], ids));
         setHolding(new Set(held.data.data || []));
+        setAsked(new Set(held.data.waiting || []));
       }
     }).catch(() => {
       if (current) {
@@ -153,30 +171,46 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
     });
   }, [collections, q]);
 
+  const mark = (setter, id, on) => {
+    setter((before) => {
+      const after = new Set(before);
+      if (on) {
+        after.add(id);
+      } else {
+        after.delete(id);
+      }
+      return after;
+    });
+  };
+
+  // A tap puts the post in or takes it out; where the viewer only asks, it
+  // asks, and the post waits (202), or takes back what waits.
   const toggle = (collection) => {
     const held = holding.has(collection.id);
+    const waits = asked.has(collection.id);
     setWaiting((before) => { return new Set(before).add(collection.id); });
-    const asked = held ?
-      apis[ns].deleteItemFrom(collection.id, post.id) :
-      apis[ns].putItem(collection.id, post.id);
-    asked.then(() => {
-      setHolding((before) => {
-        const after = new Set(before);
-        if (held) {
-          after.delete(collection.id);
-        } else {
-          after.add(collection.id);
-        }
-        return after;
-      });
+    let request;
+    if (waits) {
+      request = apis[ns].deleteRequest(collection.id, post.id);
+    } else if (held) {
+      request = apis[ns].deleteItemFrom(collection.id, post.id);
+    } else {
+      request = apis[ns].putItem(collection.id, post.id);
+    }
+    request.then((response) => {
+      if (waits) {
+        mark(setAsked, collection.id, false);
+      } else if (held) {
+        mark(setHolding, collection.id, false);
+      } else if (response && response.status === 202) {
+        mark(setAsked, collection.id, true);
+      } else {
+        mark(setHolding, collection.id, true);
+      }
     }).catch((error) => {
       alertError(failureOf(error, ns));
     }).finally(() => {
-      setWaiting((before) => {
-        const after = new Set(before);
-        after.delete(collection.id);
-        return after;
-      });
+      mark(setWaiting, collection.id, false);
     });
   };
 
@@ -232,6 +266,9 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
               setQ('');
               setNaming(false);
             }}
+            // Where the viewer only asks, what that means; the line kept
+            // either way, so that nothing moves.
+            helperText={asking ? i18n.t(`${ns}:add.asks`) : ' '}
             slotProps={{ htmlInput: { 'aria-label': i18n.t(`${ns}:add.whose`) } }}
           >
             {places.map((each) => {
@@ -308,14 +345,17 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
                   disabled={fresh.making}
                 />
               </ListItem> :
+              !asking &&
               <ListItemButton sx={{ minHeight: 56 }} onClick={() => { setNaming(true); }}>
                 <ListItemIcon><AddIcon /></ListItemIcon>
                 <ListItemText primary={i18n.t(`${ns}:add.new`)} />
               </ListItemButton>}
             {shown.map((collection) => {
               const held = holding.has(collection.id);
+              const waits = asked.has(collection.id);
               const labelId = `add-to-collection-${post.id}-${collection.id}`;
               const marks = [
+                waits && i18n.t(`${ns}:add.waiting`),
                 suggested.includes(collection.id) && i18n.t(`${ns}:add.suggested`),
                 collection.draft && i18n.t(`${ns}:draft.chip`),
               ].filter(Boolean).join(' · ');
@@ -336,6 +376,8 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
                   <Checkbox
                     edge="end"
                     checked={held}
+                    // Asked for, and waiting for approval.
+                    indeterminate={waits}
                     tabIndex={-1}
                     disableRipple
                     slotProps={{ input: { 'aria-labelledby': labelId } }}

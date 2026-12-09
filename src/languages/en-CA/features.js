@@ -47,8 +47,8 @@ export default {
     description: 'Posts gathered and put in order.',
     addPermissions: {
       title: 'Permissions',
-      collection: 'Who can make collections and add to them?',
-      timeline: 'Who can make timelines and add to them?',
+      collection: 'Who can add to collections?',
+      timeline: 'Who can add to timelines?',
       comment: 'Who can reply?',
       like: 'Who can like?',
     },

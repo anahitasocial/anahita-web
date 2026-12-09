@@ -17,7 +17,8 @@ import utils from '../../../utils';
 
 // What a reader can do from a notification (roadmap row 97, part 2), as the
 // server says it is still to be done (`actions`): accept or decline a
-// request to follow, + Follow whoever followed, or reply. Using any of them
+// request to follow, being tagged, or a post waiting to go in a collection;
+// + Follow whoever followed, or reply. Using any of them
 // reads it (`onActed`). Reply leads to the post, to be read before it is
 // answered, and not to a box here (the user, 2026-11-22).
 const NotificationActions = ({
@@ -57,6 +58,26 @@ const NotificationActions = ({
     (accept ? api.peopleTags.approve(viewer, post) : api.peopleTags.deleteItem(viewer, post))
       .then(() => {
         setAnswered(accept ? 'accepted' : 'declined');
+        onActed(item);
+      }).catch(() => {
+        alertError(i18n.t('notifications:answerFailed'));
+      }).finally(() => {
+        setWaiting(false);
+      });
+  };
+
+  // A follower's post waiting to go in a collection the viewer looks
+  // after (decision 60): in it, or not.
+  const answerItem = (approve) => {
+    const collection = item.object || {};
+    const post = item.target || {};
+    const ns = utils.node.getNamespace(collection);
+    setWaiting(true);
+    (approve ?
+      api[ns].approveRequest(collection.id, post.id) :
+      api[ns].deleteRequest(collection.id, post.id))
+      .then(() => {
+        setAnswered(approve ? 'approved' : 'declined');
         onActed(item);
       }).catch(() => {
         alertError(i18n.t('notifications:answerFailed'));
@@ -118,6 +139,32 @@ const NotificationActions = ({
             }}
           >
             {i18n.t('notifications:accept')}
+          </Button>
+        </Stack>)}
+      {can.includes('answer_item') && (answered ?
+        <Typography variant="body2" color="textSecondary" component="span">
+          {i18n.t(`notifications:${answered}`)}
+        </Typography> :
+        <Stack direction="row" spacing={1} sx={{ maxWidth: 320 }}>
+          <Button
+            fullWidth
+            variant="outlined"
+            disabled={waiting}
+            onClick={() => {
+              answerItem(false);
+            }}
+          >
+            {i18n.t('notifications:decline')}
+          </Button>
+          <Button
+            fullWidth
+            variant="contained"
+            disabled={waiting}
+            onClick={() => {
+              answerItem(true);
+            }}
+          >
+            {i18n.t('notifications:approve')}
           </Button>
         </Stack>)}
       {can.includes('follow') &&

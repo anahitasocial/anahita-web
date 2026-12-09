@@ -104,6 +104,16 @@ export default {
         choices: { admins: 'Ninguém' },
         descriptions: { admins: 'Ninguém além de você.' },
       },
+      // Who may add to a profile's collections and timelines
+      // (anahita-services decision 60): a follower's post approved first.
+      collection: {
+        choices: { approve: 'Seguidores, com aprovação' },
+        descriptions: { approve: 'A publicação de um seguidor entra depois de aprovada.' },
+      },
+      timeline: {
+        choices: { approve: 'Seguidores, com aprovação' },
+        descriptions: { approve: 'A publicação de um seguidor entra depois de aprovada.' },
+      },
       tag: {
         choices: {
           registered: 'Qualquer pessoa conectada',

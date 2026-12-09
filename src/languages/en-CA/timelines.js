@@ -9,6 +9,19 @@ export default {
   cTitle: 'Timelines',
   mTitle: 'Timelines',
   // Add to timeline, in a post's menu: it goes in at its own date.
+  // What followers asked to put in it, for whoever may change it
+  // (decision 60).
+  waiting: {
+    button_one: '{{count}} waiting',
+    button_other: '{{count}} waiting',
+    title: 'Waiting for approval',
+    from: 'From {{name}}',
+    decline: 'Decline',
+    approve: 'Approve',
+    approved: 'Approved, and in the timeline',
+    declined: 'Declined',
+    failed: 'That didn’t work. Try again.',
+  },
   add: {
     menu: 'Add to timeline',
     title: 'Add to timeline',
@@ -23,6 +36,11 @@ export default {
     full: 'That timeline holds 100 posts already',
     tooMany: 'That’s a lot added in an hour. Try again later.',
     suggested: 'Suggested',
+    // A post asked for, on a profile where the viewer only asks
+    // (decision 60).
+    waiting: 'Waiting for approval',
+    asks: 'Each post you add waits for approval.',
+    waitingFull: 'That timeline has 100 posts waiting already',
   },
   // A post in it, from the ⋮ on its card: Edit, its date and caption in
   // one dialog (decision 58), and Reset, back to the post's own date, with

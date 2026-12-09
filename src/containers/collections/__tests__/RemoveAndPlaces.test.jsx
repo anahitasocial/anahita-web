@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 
-import { placesFor } from '../AddToCollectionDialog';
-import { canRemove } from '../useRemoveFromCollection';
+import { asksOn, placesFor } from '../AddToCollectionDialog';
+import { canRemove, putIn } from '../useRemoveFromCollection';
 import i18n from '../../../languages';
 
 vi.mock('../../../api', () => {
@@ -37,6 +37,15 @@ describe('whose collections Add to collection lists', () => {
     expect(placesFor(worf, worf, 'collection')).toEqual([worf]);
     expect(placesFor(worf, null, 'collection')).toEqual([worf]);
   });
+
+  it('is the post’s profile too where a follower may only ask, each post approved first', () => {
+    const asked = { ...security, authorized: { composers: ['photo'], asks: ['timeline'] } };
+    expect(placesFor(worf, asked, 'timeline').map((each) => { return each.id; })).toEqual([40, 7]);
+    expect(asksOn(asked, 'timeline')).toBe(true);
+    expect(placesFor(worf, asked, 'collection')).toEqual([worf]);
+    // Where the viewer adds at once, nothing waits.
+    expect(asksOn({ ...asked, authorized: { composers: ['timeline'], asks: ['timeline'] } }, 'timeline')).toBe(false);
+  });
 });
 
 describe('who may take a post out of a collection', () => {
@@ -47,6 +56,13 @@ describe('who may take a post out of a collection', () => {
     expect(canRemove(worf, collection, photo)).toBe(true);
     const own = { ...photo, author: { id: 7 } };
     expect(canRemove(worf, { ...collection, authorized: { edit: false } }, own)).toBe(true);
+  });
+
+  it('is whoever put it in, as the server says (added_by)', () => {
+    const added = { ...photo, addedBy: { id: 7, name: 'Worf' } };
+    expect(canRemove(worf, { ...collection, authorized: { edit: false } }, added)).toBe(true);
+    expect(putIn(worf, added)).toBe(true);
+    expect(putIn(worf, { ...photo, addedBy: { id: 8 } })).toBe(false);
   });
 
   it('is nobody else, and nowhere but a collection’s page', () => {
