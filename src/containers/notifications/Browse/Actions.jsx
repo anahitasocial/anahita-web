@@ -133,6 +133,7 @@ const NotificationActions = ({
           <ControlFollow
             actor={{ ...item.subject, isLeadingViewer: false, isFollowingViewer: true }}
             variant="outlined"
+            size="small"
           />
         </Box>}
       {can.includes('reply') && item.object && item.object.id &&

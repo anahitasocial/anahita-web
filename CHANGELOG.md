@@ -40,6 +40,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 5. **A long address in a post is drawn short:** its site and the start
    of its path, then "…"; the link still goes to the whole address, shown
    when pointed at.
+6. **+ Follow back in a notification is smaller,** in the popup and on
+   the Notifications page.
 
 ### Fixed
 

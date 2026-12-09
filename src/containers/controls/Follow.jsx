@@ -43,6 +43,9 @@ const ControlsFollow = React.forwardRef((props, ref) => {
     // The one thing to do on a profile's header: filled while not
     // following, outlined once following. Overrides `variant`.
     prominent = false,
+    // MUI's size, small where it is one of a few under a line of text (a
+    // notification, the user, 2026-12-08).
+    size = 'medium',
   } = props;
 
   const [leader, setLeader] = useState(actor.isLeadingViewer);
@@ -215,6 +218,7 @@ const ControlsFollow = React.forwardRef((props, ref) => {
         color={color}
         fullWidth={fullWidth}
         variant={drawn}
+        size={size}
         // A plus before Follow, as everywhere; asking has none, as on a
         // profile here.
         startIcon={leader || asks ? null : <AddIcon />}
@@ -239,6 +243,7 @@ ControlsFollow.propTypes = {
   unfollowLabel: PropTypes.string,
   fullWidth: PropTypes.bool,
   variant: PropTypes.oneOf(['text', 'outlined', 'contained']),
+  size: PropTypes.oneOf(['small', 'medium', 'large']),
   prominent: PropTypes.bool,
   viewer: PersonType.isRequired,
 };
