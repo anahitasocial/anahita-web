@@ -6,10 +6,13 @@ const PANE_HEIGHT = `calc(100vh - ${HEADER_HEIGHT}px)`;
 
 export default (theme) => {
   return {
+    // On the page's own neutral ground, as a post's page is, so that its
+    // card stands on it rather than white on white (the user, 2026-12-08).
     root: {
       flex: 1,
       minHeight: 0,
       overflowY: 'auto',
+      backgroundColor: theme.palette.background.default,
       [theme.breakpoints.up('md')]: {
         overflow: 'hidden',
       },
@@ -194,6 +197,11 @@ export default (theme) => {
         height: 'auto',
         overflowY: 'visible',
       },
+    },
+    // A post with no picture, on a wide screen: the left column, the post
+    // in the middle of it with room around.
+    postColumn: {
+      padding: theme.spacing(3),
     },
     detailsInner: {
       marginLeft: 'auto',

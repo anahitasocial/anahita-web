@@ -50,6 +50,11 @@ const TABS = {
 // are stacked: the post, who wrote it and what it says, its buttons, the
 // arrows to step where there is no picture to put them over, and its
 // replies, places and what cites it, a tab each.
+//
+// `part` draws one half alone: `post`, the post and the arrows, or `about`,
+// the tabs. A post with no picture on a wide screen has the two in columns
+// of their own, as a photo has its picture and the rest (the user,
+// 2026-12-08): what is said about a post is always on the right.
 const Details = ({
   classes,
   medium,
@@ -68,7 +73,10 @@ const Details = ({
   handleNext,
   handlePrev,
   scrollableTarget,
+  part = 'all',
 }) => {
+  const showPost = part !== 'about';
+  const showAbout = part !== 'post';
   const [tab, setTab] = useState(TABS.REPLIES);
   // Cited by is a tab only when something cites the post.
   const isCited = useIsCited(medium);
@@ -82,7 +90,8 @@ const Details = ({
   const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
 
   return (
-    <div className={hasPicture ? undefined : classes.detailsInner}>
+    <div className={hasPicture || part === 'about' ? undefined : classes.detailsInner}>
+      {showPost &&
       <Card>
         {medium.owner && medium.owner.type &&
           getNamespace(medium.owner) !== 'people' &&
@@ -172,15 +181,15 @@ const Details = ({
             </Blurred>
             <PostActionsRow actions={actions} stats={stats} />
           </>}
-      </Card>
-      {!hasPortrait && (hasPrev || hasNext) &&
+      </Card>}
+      {showPost && !hasPortrait && (hasPrev || hasNext) &&
         <Box className={classes.footerNav}>
           <StepButton way="prev" onClick={handlePrev} disabled={!hasPrev} />
           <StepButton way="next" onClick={handleNext} disabled={!hasNext} />
         </Box>}
       {/* A reply's pictures (replies/ReplyTheatre) come with no tabs: its
           thread is the post's. */}
-      {(replies || locations) &&
+      {showAbout && (replies || locations) &&
       <Tabs
         className={classes.tabs}
         value={shown}
@@ -197,9 +206,9 @@ const Details = ({
         {isCited &&
         <Tab label={i18n.t('media:citations.citedBy')} value={TABS.CITED_BY} />}
       </Tabs>}
-      {shown === TABS.REPLIES && replies}
-      {shown === TABS.LOCATIONS && locations}
-      {shown === TABS.CITED_BY && isCited && (replies || locations) &&
+      {showAbout && shown === TABS.REPLIES && replies}
+      {showAbout && shown === TABS.LOCATIONS && locations}
+      {showAbout && shown === TABS.CITED_BY && isCited && (replies || locations) &&
         <CitedByTab
           medium={medium}
           scrollableTarget={scrollableTarget}
@@ -210,6 +219,8 @@ const Details = ({
 
 Details.propTypes = {
   classes: PropTypes.object.isRequired,
+  // Which half to draw: the post, what is said about it, or both.
+  part: PropTypes.oneOf(['all', 'post', 'about']),
   medium: MediumType.isRequired,
   // Its content warning, from useWarning.
   warned: PropTypes.object.isRequired,

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import striptags from 'striptags';
 import { Helmet } from 'react-helmet-async';
 import { withStyles } from 'tss-react/mui';
 
@@ -35,6 +34,7 @@ import i18n from '../../../languages';
 import utils from '../../../utils';
 import postCounts from '../../../components/PostCounts';
 import warnings from '../../../utils/warnings';
+import plainText from '../../../utils/plainText';
 
 const { getURL } = utils.node;
 
@@ -68,7 +68,8 @@ const getTitle = (medium) => {
   if (warnings.has(warning)) {
     return warnings.say(warning, i18n.t.bind(i18n));
   }
-  return medium.title || striptags(medium.content || '').substring(0, 60);
+  // Its words, not its Markdown: a link's words, not "[…](https://…)".
+  return medium.title || plainText(medium.content).substring(0, 60);
 };
 
 const MediaStepperView = ({
@@ -123,7 +124,7 @@ const MediaStepperView = ({
         <title>
           {title}
         </title>
-        <meta name="description" content={striptags(medium.content || '')} />
+        <meta name="description" content={plainText(medium.content)} />
       </Helmet>
       {hasBar &&
       <Toolbar className={classes.toolbar} variant="dense">

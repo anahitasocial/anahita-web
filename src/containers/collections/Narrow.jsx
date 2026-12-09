@@ -17,6 +17,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import CloseIcon from '@mui/icons-material/Close';
 import NarrowIcon from '@mui/icons-material/FilterListOutlined';
 import LocationIcon from '@mui/icons-material/LocationOnOutlined';
 import PersonIcon from '@mui/icons-material/PersonOutlineOutlined';
@@ -259,8 +260,22 @@ export const NarrowDialog = ({ open, onClose, ...props }) => {
       aria-labelledby="narrow-title"
       aria-describedby="narrow-about"
     >
-      <DialogTitle id="narrow-title" sx={{ pb: 1 }}>
-        {i18n.t('collections:narrow.title')}
+      <DialogTitle sx={{
+        display: 'flex', alignItems: 'center', gap: 1, pb: 1,
+      }}
+      >
+        <span id="narrow-title" style={{ flexGrow: 1 }}>
+          {i18n.t('collections:narrow.title')}
+        </span>
+        {/* A way out at the top as well, as every dialog has (the user,
+            2026-12-08): Done is at the foot, past the chips. */}
+        <IconButton
+          onClick={onClose}
+          aria-label={i18n.t('actions:close')}
+          edge="end"
+        >
+          <CloseIcon />
+        </IconButton>
       </DialogTitle>
       <Typography
         id="narrow-about"

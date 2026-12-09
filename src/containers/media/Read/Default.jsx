@@ -6,6 +6,7 @@ import { withStyles } from 'tss-react/mui';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import CardContent from '@mui/material/CardContent';
@@ -139,7 +140,8 @@ const MediumReadDefault = ({
     />
   ) : null;
   // Its posts one after another in the light box, from the first that
-  // stays (the user, 2026-12-08), as a card's picture or words open it.
+  // stays (the user, 2026-12-08), as a card's picture or words open it: a
+  // third way to see them, after the two views.
   const firstShown = items && collectionPosts.shown.length > 0 ? collectionPosts.shown[0] : null;
   const stepButton = firstShown ? (
     <IconButton
@@ -151,16 +153,22 @@ const MediumReadDefault = ({
       <StepperIcon fontSize="small" />
     </IconButton>
   ) : null;
-  const switcher = showViews || narrowButton || stepButton ? (
+  // Which posts, then how they are seen (the user, 2026-12-08): Narrow
+  // first, a line, then the two views and the lightbox, the third way, at
+  // the end.
+  const ways = showViews || stepButton;
+  const switcher = narrowButton || ways ? (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-      {stepButton}
       {narrowButton}
+      {narrowButton && ways &&
+      <Divider orientation="vertical" flexItem sx={{ my: 1 }} />}
       {showViews &&
       <FeedViewToggle
         view={collectionView.view}
         onChoose={collectionView.chooseView}
         collection
       />}
+      {stepButton}
     </Box>
   ) : null;
 

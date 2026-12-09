@@ -34,8 +34,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    collection's card, at the first post. Notes and articles are no longer
    passed over. In the lightbox, a post with words alone shows its link's
    card, the post it quotes and, for long writing, the larger type and
-   citations of its own page; on a mobile it is a card to read, swiped
-   to the next post.
+   citations of its own page, beside its replies, Locations and Cited by
+   as a photo is; on a mobile it is a card to read, swiped to the next
+   post. The lightbox's bar names a post by its words, not its Markdown.
 
 ## v1.4.1 Birth, 2026-12-08
 

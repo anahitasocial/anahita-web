@@ -761,7 +761,13 @@ take another, so that it closes them first. Its locations and what cites
 it are on the post's page. Being edited, it is the post with its form, as on
 a wider screen; a post with no picture or video, words alone, is a card to
 read, with the bar above to close it, swiped left and right to the next
-post and the one before (`Lightbox/hasPicture.js`). The bars are dark whatever the reader's mode, in the
+post and the one before (`Lightbox/hasPicture.js`). On a wider screen such
+a post is in the left column and its replies, Locations and Cited by in
+the right, as a photo's are (`Details`' `part`; the user, 2026-12-08). The
+bar's title is a post's title, or the start of its words as plain text
+(`utils/plainText.js`), never its Markdown. Under the bar the lightbox is
+on the page's neutral ground (`background.default`), as a post's page is,
+so that its cards stand on it, not white on white. The bars are dark whatever the reader's mode, in the
 reader's own colours: the theme keeps the palette and corners it was made
 from (`theme.anahita`), and the lightbox makes them again in dark.
 
@@ -1962,7 +1968,9 @@ order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
 On a collection's page, a card's picture, its title or its words open the
 light box (`opensInView` on `MediumCard`), as does Open in the lightbox on
-the collection's card, at the first post; it steps through every post that
+the collection's card, at the first post: at the foot of the card, Narrow,
+a line, then Side by side, Masonry and the lightbox, which posts before
+how they are seen; it steps through every post that
 stays when it is narrowed, of every kind, in the collection's order,
 whoever posted them (the user, 2026-12-08). Which post is open is the
 page's (`useCollectionPosts`). Words alone are read as on the post's page:
@@ -1998,7 +2006,7 @@ Narrowing is in the page; filtering asks the server again.
 3. **Choosing:** a tap chooses a chip, filled, and another lets it go.
    Several may be chosen, in any parts; a post stays only if it carries
    every one. The posts narrow as each is chosen; Clear lets them all go,
-   Done closes the dialog.
+   Done, or the ✕ by the title, closes the dialog.
 4. **Under the title,** in fine print that stays as the chips scroll,
    where the tags come from (the posts' own locations, hashtags and the
    people they name); the title, Narrow, says what they are for. **The line** under the chips

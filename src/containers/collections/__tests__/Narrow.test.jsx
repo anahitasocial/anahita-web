@@ -203,6 +203,7 @@ describe('the Narrow choices', () => {
 describe('the Narrow dialog and what is chosen above the posts', () => {
   let box;
   let root;
+  const onClose = vi.fn();
 
   // eslint-disable-next-line react/prop-types
   const Page = ({ list }) => {
@@ -217,7 +218,7 @@ describe('the Narrow dialog and what is chosen above the posts', () => {
       <ThemeProvider theme={createTheme()}>
         <MemoryRouter>
           <Narrowed {...props} />
-          <NarrowDialog open onClose={() => {}} posts={shown} {...props} />
+          <NarrowDialog open onClose={onClose} posts={shown} {...props} />
         </MemoryRouter>
       </ThemeProvider>
     );
@@ -258,5 +259,14 @@ describe('the Narrow dialog and what is chosen above the posts', () => {
     act(() => { buttons('Clear')[0].click(); });
     expect(above()).toEqual([]);
     expect(buttons('Clear')[0].disabled).toBe(true);
+  });
+
+  it('closes by its ✕ at the top, named Narrow alone', () => {
+    act(() => { root.render(<Page list={posts} />); });
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(document.getElementById(dialog.getAttribute('aria-labelledby')).textContent).toBe('Narrow');
+    onClose.mockClear();
+    act(() => { document.querySelector('[role="dialog"] button[aria-label="Close"]').click(); });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

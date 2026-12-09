@@ -22,6 +22,7 @@ import { listenForSwipes } from '../../../../utils/swipe';
 // picture, or the whole lightbox where the two are stacked.
 const ROOT_ID = 'medium-stepper-root';
 const DETAILS_ID = 'medium-stepper-details';
+const POST_ID = 'medium-stepper-post';
 
 // A post in the lightbox: its picture or video in a pane, and the post
 // beside it, or under it on a narrow screen. Where it has neither, the post
@@ -114,6 +115,28 @@ const MediumStepperLightboxDefault = ({
     );
   }
 
+  // Words alone, on a wide screen: two columns.
+  const words = !hasPicture && !isStacked;
+  const detailsProps = {
+    classes,
+    medium,
+    warned,
+    hasPicture,
+    hasPortrait,
+    actions,
+    menu,
+    stats,
+    locations,
+    replies,
+    editing,
+    form,
+    hasNext,
+    hasPrev,
+    handleNext,
+    handlePrev,
+    scrollableTarget: isStacked ? ROOT_ID : DETAILS_ID,
+  };
+
   return (
     <div className={classes.root} id={ROOT_ID} ref={rootRef}>
       <Grid container>
@@ -134,31 +157,25 @@ const MediumStepperLightboxDefault = ({
           toggleAlone={toggleAlone}
           handleClose={handleClose}
         />
+        {/* A post with no picture, on a wide screen: the post in the
+            middle of the left, what is said about it on the right, as a
+            photo's (the user, 2026-12-08). */}
+        {words &&
+        <Grid size={{ xs: 12, md: 8 }}>
+          <div className={`${classes.details} ${classes.postColumn}`} id={POST_ID}>
+            <Details {...detailsProps} part="post" />
+          </div>
+        </Grid>}
         {/* Kept while the picture is alone, so the replies and what was
             typed are there when it is shown again (row 202). */}
         <Grid
-          size={{ xs: 12, md: hasPicture ? 4 : 12 }}
+          size={{ xs: 12, md: hasPicture || words ? 4 : 12 }}
           sx={alone ? { display: 'none' } : undefined}
         >
           <div className={classes.details} id={DETAILS_ID}>
             <Details
-              classes={classes}
-              medium={medium}
-              warned={warned}
-              hasPicture={hasPicture}
-              hasPortrait={hasPortrait}
-              actions={actions}
-              menu={menu}
-              stats={stats}
-              locations={locations}
-              replies={replies}
-              editing={editing}
-              form={form}
-              hasNext={hasNext}
-              hasPrev={hasPrev}
-              handleNext={handleNext}
-              handlePrev={handlePrev}
-              scrollableTarget={isStacked ? ROOT_ID : DETAILS_ID}
+              {...detailsProps}
+              part={words ? 'about' : 'all'}
             />
           </div>
         </Grid>
