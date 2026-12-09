@@ -89,10 +89,13 @@ export default {
   items: {
     empty: 'No posts in it yet',
   },
-  // In its Edit form: the latest at the top, not the earliest.
-  newestFirst: {
-    label: 'Newest first',
-    help: 'Its latest date at the top',
+  // Its order, on its page, turned over by whoever may change it.
+  order: {
+    oldest: 'Oldest first',
+    newest: 'Newest first',
+    toNewest: 'Show the newest first',
+    toOldest: 'Show the oldest first',
+    failed: 'That didn’t work. Try again.',
   },
   // Its two layouts, at the foot of its card: its details and replies
   // beside its posts, or its posts alone down a line of dates.

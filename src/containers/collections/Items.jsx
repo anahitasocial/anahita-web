@@ -97,7 +97,11 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             handleClose={() => { setViewing(null); }}
           />}
         {dated &&
-          <TimelineList posts={shown} wide={columns > 1} renderPost={card} />}
+          <TimelineList
+            posts={shown}
+            wide={columns > 1}
+            onOpen={(id) => { setViewing(id); }}
+          />}
         {!dated &&
           <FixedColumns count={columns}>
             <Masonry>

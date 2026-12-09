@@ -78,9 +78,13 @@ export default {
   items: {
     empty: 'Aucune publication pour l’instant',
   },
-  newestFirst: {
-    label: 'Les plus récentes d’abord',
-    help: 'Sa date la plus récente en haut',
+  // Its order, on its page, turned over by whoever may change it.
+  order: {
+    oldest: 'Plus anciennes d’abord',
+    newest: 'Plus récentes d’abord',
+    toNewest: 'Afficher les plus récentes d’abord',
+    toOldest: 'Afficher les plus anciennes d’abord',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
   views: {
     beside: 'Côte à côte',

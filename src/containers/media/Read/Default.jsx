@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
+import { useSelector } from 'react-redux';
 import { withStyles } from 'tss-react/mui';
 
 import Card from '@mui/material/Card';
@@ -52,6 +53,7 @@ import i18n from '../../../languages';
 import useItemCount from '../../collections/useItemCount';
 import useCollectionPosts from '../../collections/useCollectionPosts';
 import { NarrowButton, NarrowDialog } from '../../collections/Narrow';
+import TimelineOrder, { canTurnOrder } from '../../collections/TimelineOrder';
 
 const { getAuthor } = utils.node;
 
@@ -97,6 +99,7 @@ const MediumReadDefault = ({
 
   // A collection's details beside its posts, or its posts alone.
   const collectionView = useFeedView(COLLECTIONS);
+  const viewer = useSelector((state) => { return state.session.viewer; });
   const itemCount = useItemCount(items ? medium : null);
 
   const read = useMediumRead(medium, cover);
@@ -158,8 +161,14 @@ const MediumReadDefault = ({
   // first, a line, then the two views and the lightbox, the third way, at
   // the end.
   const ways = showViews || stepButton;
-  const switcher = narrowButton || ways ? (
+  // A timeline's order, for whoever may change it, first: which posts and
+  // in what order, then how they are seen.
+  const orderButton = items && !inDialog && canTurnOrder(viewer, medium) ?
+    <TimelineOrder timeline={medium} /> :
+    null;
+  const switcher = narrowButton || ways || orderButton ? (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      {orderButton}
       {narrowButton}
       {narrowButton && ways &&
       <Divider orientation="vertical" flexItem sx={{ my: 1 }} />}

@@ -13,7 +13,6 @@ import Progress from '../../../components/Progress';
 import MediumStepper from '../Stepper';
 import MediaReadView from './MediaRead';
 import kinds from '../../../utils/postKinds';
-import collectionKinds from '../../../utils/collectionKinds';
 import useLinkPreview from '../Composer/useLinkPreview';
 import linkPreviews from '../../../utils/linkPreviews';
 
@@ -40,9 +39,7 @@ const MediaRead = ({
 
   const formFields = useMemo(() => {
     const names = kinds.byNamespace(namespace).titled ? ['title', 'content'] : ['content'];
-    // A timeline's: Newest first (roadmap row 66).
-    const dated = collectionKinds.byNamespace(namespace)?.dated;
-    return utils.form.createFormFields(dated ? [...names, 'newest_first'] : names);
+    return utils.form.createFormFields(names);
   }, [namespace]);
 
   const [isEditing, setIsEditing] = useState(false);
@@ -86,10 +83,7 @@ const MediaRead = ({
 
   const handleEdit = () => {
     setCurrent({ ...medium });
-    setFields(utils.form.dataToFields({
-      ...medium,
-      newest_first: Boolean(medium.newestFirst),
-    }, formFields));
+    setFields(utils.form.dataToFields(medium, formFields));
     setIsEditing(true);
   };
 

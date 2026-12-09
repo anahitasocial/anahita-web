@@ -78,9 +78,13 @@ export default {
   items: {
     empty: 'Ainda não há publicações nela',
   },
-  newestFirst: {
-    label: 'Mais recentes primeiro',
-    help: 'A data mais recente no topo',
+  // Its order, on its page, turned over by whoever may change it.
+  order: {
+    oldest: 'Mais antigas primeiro',
+    newest: 'Mais recentes primeiro',
+    toNewest: 'Mostrar as mais recentes primeiro',
+    toOldest: 'Mostrar as mais antigas primeiro',
+    failed: 'Não deu certo. Tente de novo.',
   },
   views: {
     beside: 'Lado a lado',

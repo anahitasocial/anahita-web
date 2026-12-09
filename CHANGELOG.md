@@ -15,9 +15,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   precise as it is known, a year, a month, a day or a day and time, and
   a short label. Add to timeline is in a post's menu; a post goes in at
   its own date, and Arrange changes a date or a label. A profile has a
-  Timelines tab; a timeline's page shows its dates across the line from
-  its posts, or above them on a mobile, and its Edit form has Newest
-  first. Needs Anahita Services with timelines.
+  Timelines tab. A timeline's page shows each post as a small card,
+  alternating on either side of the line on a wide screen, the dates
+  across from them, or down one side on a mobile; a card opens the post
+  in the light box. Oldest first or Newest first, a button on the page
+  for whoever may change it, turns the order over. Needs Anahita
+  Services with timelines.
 
 ### Fixed
 

@@ -56,7 +56,7 @@ const { getAuthor, getCoverURL, getPortraitURL } = utils.node;
 
 // The picture a post is known by in the list: a photo's square, a video's
 // poster, an article's cover; else whoever wrote it.
-const pictureOf = (post) => {
+export const pictureOf = (post) => {
   if (post.video && post.video.poster) {
     return videos.urlOf(post.video.poster);
   }

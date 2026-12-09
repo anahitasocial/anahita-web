@@ -5,8 +5,6 @@ import { useSelector } from 'react-redux';
 import Button from '@mui/material/Button';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -177,36 +175,6 @@ const MediumFormEdit = (props) => {
             }}
           />}
         {fields.content && !richText && <HashtagSuggestions {...hashtags.overlay} />}
-        {/* A timeline's latest date at the top (roadmap row 66). */}
-        {fields.newest_first &&
-          <>
-            <FormControlLabel
-              sx={{ mt: 1 }}
-              control={
-                <Switch
-                  name="newest_first"
-                  checked={Boolean(fields.newest_first.value)}
-                  disabled={isFetching}
-                  onChange={(event) => {
-                    handleOnChange({
-                      target: {
-                        name: 'newest_first',
-                        value: event.target.checked,
-                        checked: event.target.checked,
-                        type: 'checkbox',
-                        required: false,
-                        willValidate: false,
-                      },
-                    });
-                  }}
-                />
-              }
-              label={i18n.t('timelines:newestFirst.label')}
-            />
-            <Typography variant="body2" color="text.secondary">
-              {i18n.t('timelines:newestFirst.help')}
-            </Typography>
-          </>}
         <LinkPreviewCard
           preview={linkPreview}
           onRemove={isFetching ? null : onLinkPreviewRemove}

@@ -78,9 +78,13 @@ export default {
   items: {
     empty: 'Noch keine Beiträge darin',
   },
-  newestFirst: {
-    label: 'Neueste zuerst',
-    help: 'Das jüngste Datum oben',
+  // Its order, on its page, turned over by whoever may change it.
+  order: {
+    oldest: 'Älteste zuerst',
+    newest: 'Neueste zuerst',
+    toNewest: 'Neueste zuerst zeigen',
+    toOldest: 'Älteste zuerst zeigen',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
   views: {
     beside: 'Nebeneinander',
