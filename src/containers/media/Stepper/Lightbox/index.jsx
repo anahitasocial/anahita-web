@@ -22,6 +22,8 @@ MediumStepperLightbox.propTypes = {
   medium: MediumType.isRequired,
   locations: PropTypes.node,
   replies: PropTypes.node,
+  // Where the post is in the list, for the side it comes in from.
+  index: PropTypes.number,
   hasNext: PropTypes.bool,
   hasPrev: PropTypes.bool,
   handleNext: PropTypes.func,

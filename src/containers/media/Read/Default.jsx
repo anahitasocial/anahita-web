@@ -89,6 +89,9 @@ const MediumReadDefault = ({
   const isWide = useMediaQuery((theme) => {
     return theme.breakpoints.up('md');
   }) && !inDialog;
+  const isMobile = useMediaQuery((theme) => {
+    return theme.breakpoints.down('sm');
+  });
   // Whether anything goes beside it: its locations, or posts citing it.
   // Asked only where there is a side to put them in.
   // A collection asks on a mobile too, for its Cited by tab.
@@ -146,8 +149,11 @@ const MediumReadDefault = ({
   ) : null;
   // Its posts one after another in the light box, from the first that
   // stays (the user, 2026-12-08), as a card's picture or words open it: a
-  // third way to see them, after the two views.
-  const firstShown = items && collectionPosts.shown.length > 0 ? collectionPosts.shown[0] : null;
+  // third way to see them, after the two views. Not on a mobile, where the
+  // posts are read one under another already (the user, 2026-12-09).
+  const firstShown = items && !isMobile && collectionPosts.shown.length > 0 ?
+    collectionPosts.shown[0] :
+    null;
   const stepButton = firstShown ? (
     <IconButton
       size="small"

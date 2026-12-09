@@ -3,15 +3,20 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
+import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
 import AddIcon from '@mui/icons-material/Add';
@@ -22,6 +27,7 @@ import utils from '../../utils';
 import collectionKinds from '../../utils/collectionKinds';
 import customFeeds from '../../utils/customFeeds';
 import AudienceButton from '../../components/AudienceButton';
+import tabIcon from '../actors/Read/tabIcons';
 import { HashtagsField, KindTicks, LocationsField } from '../feeds/TermsFields';
 import useGenerate from './useGenerate';
 import useNewCollection, { DESCRIPTION_MAX, TITLE_MAX } from './useNewCollection';
@@ -147,6 +153,10 @@ export const AddDialog = ({
       <form onSubmit={make}>
         <DialogTitle id="add-collection-title">{i18n.t(`${ns}:add.button`)}</DialogTitle>
         <DialogContent>
+          {/* What it is (the user, 2026-12-09). */}
+          <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
+            {i18n.t(`${ns}:add.intro`)}
+          </Typography>
           <TextField
             autoFocus
             fullWidth
@@ -200,6 +210,10 @@ export const AddDialog = ({
             />}
           {canGenerate && auto &&
             <GenerateFields ns={ns} generate={generate} disabled={fresh.making} />}
+          {/* What Create means, above the buttons (the user, 2026-12-09). */}
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+            {i18n.t(`${ns}:add.draft`)}
+          </Typography>
         </DialogContent>
         <DialogActions>
           <Button fullWidth variant="outlined" onClick={onClose}>
@@ -222,9 +236,9 @@ AddDialog.propTypes = {
 };
 
 // Add collection, or Add timeline, first in a profile's tab of them, for
-// whoever may make one there (roadmap row 66): one button, the way to a
-// new draft, on its own, with no card around it (the user, 2026-12-09).
-// The viewer's drafts are in the list under it, first.
+// whoever may make one there (roadmap row 66): a card of the kind's icon
+// and name, its + the way to a new draft (the user, 2026-12-09). The
+// viewer's drafts are in the list under it, first.
 const AddCollection = ({ ns, owner, viewer }) => {
   const [adding, setAdding] = useState(false);
   const kind = collectionKinds.byNamespace(ns);
@@ -233,16 +247,34 @@ const AddCollection = ({ ns, owner, viewer }) => {
     return null;
   }
 
+  const label = i18n.t(`${ns}:add.button`);
   return (
     <>
-      <Button
-        fullWidth
-        variant="contained"
-        startIcon={<AddIcon />}
-        onClick={() => { setAdding(true); }}
-      >
-        {i18n.t(`${ns}:add.button`)}
-      </Button>
+      {/* The head of the profile's list (the user, 2026-12-09): its
+          kind, and adding as the header's +, as on the other lists that
+          grow. */}
+      <Card>
+        <CardHeader
+          avatar={<Avatar>{tabIcon(ns)}</Avatar>}
+          title={i18n.t(`${ns}:mTitle`)}
+          slotProps={{
+            title: { variant: 'subtitle1', noWrap: true },
+            content: { sx: { minWidth: 0 } },
+          }}
+          action={
+            <Tooltip title={label}>
+              <IconButton
+                color="primary"
+                aria-label={label}
+                onClick={() => { setAdding(true); }}
+                size="large"
+              >
+                <AddIcon />
+              </IconButton>
+            </Tooltip>
+          }
+        />
+      </Card>
       {adding &&
         <AddDialog
           ns={ns}

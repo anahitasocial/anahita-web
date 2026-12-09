@@ -22,6 +22,7 @@ import photoFiles from '../../../utils/photoFiles';
 // Arrow keys belong to whatever the viewer is typing in — a comment box, the
 // edit form — before they belong to the stepper.
 import { isTypingTarget } from './Lightbox/useAlone';
+import { StepGlide, useStepLeaving } from './Lightbox/useStepGlide';
 
 const { getPortraitURL, getNamespace } = utils.node;
 
@@ -84,6 +85,10 @@ const MediaStepper = ({
     (currentIndex > -1 && currentIndex < items.allIds.length - 1);
   const hasPrev = hasPrevFile || currentIndex > 0;
 
+  // Another post is gone to as a photo of the same post is: the one on
+  // show slides away first (Lightbox/useStepGlide.js).
+  const glide = useStepLeaving();
+
   const handleNext = useCallback(() => {
     if (hasNextFile) {
       setFileIndex(fileIndex + 1);
@@ -91,8 +96,10 @@ const MediaStepper = ({
     }
     const nextId = items.allIds[currentIndex + 1];
     if (nextId) {
-      setCurrentId(nextId);
-      setFileIndex(0);
+      glide.leave(1, () => {
+        setCurrentId(nextId);
+        setFileIndex(0);
+      });
     }
   }, [currentIndex, items, fileIndex, hasNextFile]);
 
@@ -105,8 +112,10 @@ const MediaStepper = ({
     if (prevId) {
       // Going back lands on the last image of the post before, so stepping
       // back and forth passes every image in both directions.
-      setCurrentId(prevId);
-      setFileIndex(Math.max(photoFiles.countOf(items.byId[prevId]) - 1, 0));
+      glide.leave(-1, () => {
+        setCurrentId(prevId);
+        setFileIndex(Math.max(photoFiles.countOf(items.byId[prevId]) - 1, 0));
+      });
     }
   }, [currentIndex, items, fileIndex, hasPrevFile]);
 
@@ -199,31 +208,33 @@ const MediaStepper = ({
   if (!medium) return null;
 
   return (
-    <MediaStepperView
-      open={open}
-      handleClose={handleClose}
-      medium={medium}
-      fileIndex={fileIndex}
-      handleFileIndex={setFileIndex}
-      current={current}
-      fields={fields}
-      index={currentIndex}
-      itemCount={items.allIds.length}
-      namespace={namespace}
-      viewer={viewer}
-      isAuthenticated={isAuthenticated}
-      isFetching={isFetching}
-      isEditing={isEditing}
-      hasNext={hasNext}
-      hasPrev={hasPrev}
-      Like={Like}
-      handleNext={handleNext}
-      handlePrev={handlePrev}
-      handleEdit={given && !onEdited ? null : handleEdit}
-      handleCancel={handleCancel}
-      handleOnChange={handleOnChange}
-      handleOnSubmit={handleOnSubmit}
-    />
+    <StepGlide.Provider value={glide}>
+      <MediaStepperView
+        open={open}
+        handleClose={handleClose}
+        medium={medium}
+        fileIndex={fileIndex}
+        handleFileIndex={setFileIndex}
+        current={current}
+        fields={fields}
+        index={currentIndex}
+        itemCount={items.allIds.length}
+        namespace={namespace}
+        viewer={viewer}
+        isAuthenticated={isAuthenticated}
+        isFetching={isFetching}
+        isEditing={isEditing}
+        hasNext={hasNext}
+        hasPrev={hasPrev}
+        Like={Like}
+        handleNext={handleNext}
+        handlePrev={handlePrev}
+        handleEdit={given && !onEdited ? null : handleEdit}
+        handleCancel={handleCancel}
+        handleOnChange={handleOnChange}
+        handleOnSubmit={handleOnSubmit}
+      />
+    </StepGlide.Provider>
   );
 };
 

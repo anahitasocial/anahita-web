@@ -25,6 +25,10 @@ export default {
     whose: 'Wessen Sammlungen',
     new: 'Neue Sammlung',
     button: 'Sammlung hinzufügen',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Eine Sammlung ist eine Reihe von Beiträgen von Ihnen und anderen, in der Reihenfolge, die Sie wählen.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'Die Sammlung bleibt ein Entwurf und ist nur für Sie sichtbar, bis Sie sie veröffentlichen.',
     make: 'Erstellen',
     description: 'Beschreibung',
     newPlaceholder: 'Titel',

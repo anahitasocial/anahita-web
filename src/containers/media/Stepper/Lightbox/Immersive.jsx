@@ -36,6 +36,7 @@ import MediaPane from './MediaPane';
 import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
+import useStepGlide from './useStepGlide';
 
 const {
   getActorName, getAuthor, getURL,
@@ -144,6 +145,7 @@ const useSheet = (postId) => {
 const Immersive = ({
   classes,
   medium,
+  index = 0,
   fileIndex = 0,
   handleFileIndex = null,
   actions = null,
@@ -160,6 +162,12 @@ const Immersive = ({
   const hasRow = fileCount > 1;
   const warned = useWarning(medium);
   const picture = usePortrait({ medium, fileIndex });
+  // Stepped to, the picture glides in and its words fade in under it
+  // (useStepGlide.js).
+  const pictureRef = useRef(null);
+  const wordsRef = useRef(null);
+  useStepGlide(pictureRef, medium.id, index);
+  useStepGlide(wordsRef, medium.id, index, { fade: true });
   const swipe = useSwipe({
     medium,
     fileIndex,
@@ -349,6 +357,7 @@ const Immersive = ({
             {menu}
           </Box>}
           <Box
+            ref={pictureRef}
             sx={{
               position: overlay ? 'absolute' : 'relative',
               inset: overlay ? 0 : undefined,
@@ -384,6 +393,7 @@ const Immersive = ({
           </Box>
           {bars &&
           <Box
+            ref={wordsRef}
             sx={{
               ...bar,
               bottom: 0,
@@ -515,6 +525,8 @@ const Immersive = ({
 Immersive.propTypes = {
   classes: PropTypes.object.isRequired,
   medium: MediumType.isRequired,
+  // Where the post is in the list, for the side it comes in from.
+  index: PropTypes.number,
   fileIndex: PropTypes.number,
   handleFileIndex: PropTypes.func,
   actions: PropTypes.node,

@@ -41,6 +41,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- The light box moves from one post to the next as it moves from one
+  photo to the next: the post slides away and the next one slides in,
+  rather than appearing all at once.
+- Add collection and Add timeline are the + of a card at the head of the
+  profile's list, with the kind's icon and name. Their dialog says what a
+  collection or a timeline is, and, above its buttons, that a new one is a
+  draft only its maker sees until it is published.
+- On a mobile, a collection's page has no button to open its posts in the
+  light box; a card's picture still does.
+
 - A profile's Collections and Timelines tabs begin with **Add collection**
   or **Add timeline**, a button on its own, in place of the Drafts card;
   its dialog asks for a title, a description and who can see it. The

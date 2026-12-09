@@ -258,7 +258,7 @@ with several kinds of post to choose between, is a plain function
 | The long composer and its editor | `useComposer.js`, `useLongComposer.js`, `useLongEditor.js` | `Long.jsx`, `LongEditor.jsx`, `EditorToolbar.jsx` |
 | A thread being written | `media/Composer/useThreadNote.js` | `ThreadParts.jsx`, `ThreadNote.jsx`, `NoteParts.jsx` |
 | A post's page | `media/Read/useMediumRead.js` | `media/Read/Default.jsx`, `Pictures.jsx` |
-| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
+| The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js`, `useStepGlide.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
@@ -726,7 +726,16 @@ or `I`, takes the post's panel and the lightbox's bar away; Close is then at
 the top left, beside "2 of 4", and what is over the picture fades with the
 cursor while the mouse is still, coming back as it moves or a key is
 pressed. It stays so while stepping through, to the next post too, until
-Show details, or `I`, brings the post back. Esc steps back one level at a
+Show details, or `I`, brings the post back.
+
+**Going from post to post moves as going from photo to photo does** (the
+user, 2026-12-09): the post on show slides a little and fades toward the
+side it is left by, then the next comes in from the other side, about
+the pace of the browser's smooth scroll that moves a post's photos
+(`Lightbox/useStepGlide.js`: the stepper's `useStepLeaving` lets each part
+leave, then steps; on a mobile the picture glides and its words fade). By
+the browser's own animation, and not at all for whoever asks their system
+for less motion. Esc steps back one level at a
 time: the picture alone to the post, then out. The panel is kept while it
 is hidden, so the replies and what was typed are there again. A post with
 no picture, one being edited, and a mobile, whose lightbox is the
@@ -2001,8 +2010,9 @@ in the feed's.
 ### Drafts and Publish
 
 A collection is made a draft, from Add to collection or from **Add
-collection** (**Add timeline** in the Timelines tab), one full-width button,
-with no card around it, first in the tab for whoever may make one there; it opens a small dialog of
+collection** (**Add timeline** in the Timelines tab), the + in the header
+of a card first in the tab for whoever may make one there, with the kind's
+icon and its name (the user, 2026-12-09); it opens a small dialog of
 a title, a description and who can see it, and, made, the draft's page
 (`collections/AddCollection.jsx`). The viewer's own drafts come first in
 the tab's list, each card with its **Draft** chip and none of a post's
@@ -2071,7 +2081,9 @@ On a collection's page, a card's picture, its title or its words open the
 light box (`opensInView` on `MediumCard`), as does Open in the lightbox on
 the collection's card, at the first post: at the foot of the card, Narrow,
 a line, then Side by side, Masonry and the lightbox, which posts before
-how they are seen; it steps through every post that
+how they are seen. Not on a mobile, where the posts are read one under
+another already and a card's picture opens the light box (the user,
+2026-12-09). It steps through every post that
 stays when it is narrowed, of every kind, in the collection's order,
 whoever posted them (the user, 2026-12-08). Which post is open is the
 page's (`useCollectionPosts`). Words alone are read as on the post's page:

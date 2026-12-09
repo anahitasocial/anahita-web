@@ -22,6 +22,10 @@ export default {
     whose: 'Les chronologies de qui',
     new: 'Nouvelle chronologie',
     button: 'Ajouter une chronologie',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Une chronologie est un ensemble de publications, les vôtres et celles des autres, placées au fil des dates.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'La chronologie reste un brouillon, visible par vous seul, tant que vous ne l’avez pas publiée.',
     make: 'Créer',
     description: 'Description',
     newPlaceholder: 'Titre',
@@ -88,7 +92,7 @@ export default {
   // An auto-generated timeline (roadmap row 203), from Add timeline.
   generate: {
     label: 'Générer automatiquement',
-    help: 'Rassembler les publications avec ces hashtags ou ces lieux, publiées entre un début et une fin.',
+    help: 'À partir de hashtags et de lieux',
     start: 'Début',
     end: 'Fin',
     narrow: 'Ajoutez un hashtag ou un lieu.',

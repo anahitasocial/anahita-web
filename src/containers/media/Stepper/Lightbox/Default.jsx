@@ -15,6 +15,7 @@ import MediaPane from './MediaPane';
 import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
+import useStepGlide from './useStepGlide';
 import hasPictureOf from './hasPicture';
 import { listenForSwipes } from '../../../../utils/swipe';
 
@@ -33,6 +34,7 @@ const POST_ID = 'medium-stepper-post';
 const MediumStepperLightboxDefault = ({
   classes,
   medium,
+  index = 0,
   fileIndex = 0,
   handleFileIndex = null,
   actions,
@@ -84,6 +86,8 @@ const MediumStepperLightboxDefault = ({
     if (direction > 0 && hasNext) handleNext();
     if (direction < 0 && hasPrev) handlePrev();
   };
+  // Stepped to, it glides in (useStepGlide.js).
+  useStepGlide(rootRef, medium.id, index);
   const reads = isStacked && !editing && !hasPictureOf(medium);
   useEffect(() => {
     const root = rootRef.current;
@@ -100,6 +104,7 @@ const MediumStepperLightboxDefault = ({
     return (
       <Immersive
         medium={medium}
+        index={index}
         fileIndex={fileIndex}
         handleFileIndex={handleFileIndex}
         actions={actions}
@@ -190,6 +195,8 @@ MediumStepperLightboxDefault.propTypes = {
   stats: PropTypes.node,
   menu: PropTypes.node,
   medium: MediumType.isRequired,
+  // Where the post is in the list, for the side it comes in from.
+  index: PropTypes.number,
   // Which image of a post with several is on show.
   fileIndex: PropTypes.number,
   // Told which image has been swiped to.

@@ -29,6 +29,10 @@ export default {
     whose: 'Whose timelines',
     new: 'New timeline',
     button: 'Add timeline',
+    // Under the title of the Add dialog: what it is.
+    intro: 'A timeline is a set of posts from you and others, placed along a line of dates.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'The timeline stays in draft mode and is only visible to you until you publish it.',
     make: 'Create',
     description: 'Description',
     newPlaceholder: 'Title',
@@ -95,7 +99,7 @@ export default {
   // An auto-generated timeline (roadmap row 203), from Add timeline.
   generate: {
     label: 'Auto-generate',
-    help: 'Gather the posts with these hashtags or locations, posted between a start and an end.',
+    help: 'From hashtags and locations',
     start: 'Start',
     end: 'End',
     narrow: 'Add a hashtag or a location.',

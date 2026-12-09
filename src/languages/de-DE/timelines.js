@@ -22,6 +22,10 @@ export default {
     whose: 'Wessen Zeitleisten',
     new: 'Neue Zeitleiste',
     button: 'Zeitleiste hinzufügen',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Eine Zeitleiste ist eine Reihe von Beiträgen von Ihnen und anderen, entlang von Daten angeordnet.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'Die Zeitleiste bleibt ein Entwurf und ist nur für Sie sichtbar, bis Sie sie veröffentlichen.',
     make: 'Erstellen',
     description: 'Beschreibung',
     newPlaceholder: 'Titel',
@@ -88,7 +92,7 @@ export default {
   // An auto-generated timeline (roadmap row 203), from Add timeline.
   generate: {
     label: 'Automatisch erstellen',
-    help: 'Sammelt die Beiträge mit diesen Hashtags oder Orten, die zwischen einem Beginn und einem Ende gepostet wurden.',
+    help: 'Aus Hashtags und Orten',
     start: 'Beginn',
     end: 'Ende',
     narrow: 'Füge einen Hashtag oder einen Ort hinzu.',

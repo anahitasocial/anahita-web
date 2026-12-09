@@ -22,6 +22,10 @@ export default {
     whose: 'Linhas do tempo de quem',
     new: 'Nova linha do tempo',
     button: 'Adicionar linha do tempo',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Uma linha do tempo é um conjunto de publicações suas e de outros, dispostas ao longo das datas.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'A linha do tempo fica como rascunho e só você a vê até publicá-la.',
     make: 'Criar',
     description: 'Descrição',
     newPlaceholder: 'Título',
@@ -88,7 +92,7 @@ export default {
   // An auto-generated timeline (roadmap row 203), from Add timeline.
   generate: {
     label: 'Gerar automaticamente',
-    help: 'Reúne as publicações com essas hashtags ou localizações, publicadas entre um início e um fim.',
+    help: 'A partir de hashtags e localizações',
     start: 'Início',
     end: 'Fim',
     narrow: 'Adicione uma hashtag ou uma localização.',

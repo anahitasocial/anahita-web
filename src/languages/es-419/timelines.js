@@ -22,6 +22,10 @@ export default {
     whose: 'Cronologías de quién',
     new: 'Nueva cronología',
     button: 'Agregar cronología',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Una cronología es un conjunto de publicaciones tuyas y de otros, ubicadas a lo largo de fechas.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'La cronología queda como borrador y solo tú la ves hasta que la publiques.',
     make: 'Crear',
     description: 'Descripción',
     newPlaceholder: 'Título',
@@ -88,7 +92,7 @@ export default {
   // An auto-generated timeline (roadmap row 203), from Add timeline.
   generate: {
     label: 'Generar automáticamente',
-    help: 'Reúne las publicaciones con estos hashtags o ubicaciones, publicadas entre un inicio y un fin.',
+    help: 'A partir de hashtags y ubicaciones',
     start: 'Inicio',
     end: 'Fin',
     narrow: 'Agrega un hashtag o una ubicación.',

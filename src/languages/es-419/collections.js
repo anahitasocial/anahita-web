@@ -25,6 +25,10 @@ export default {
     whose: 'Colecciones de quién',
     new: 'Nueva colección',
     button: 'Agregar colección',
+    // Under the title of the Add dialog: what it is.
+    intro: 'Una colección es un conjunto de publicaciones tuyas y de otros, en el orden que elijas.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'La colección queda como borrador y solo tú la ves hasta que la publiques.',
     make: 'Crear',
     description: 'Descripción',
     newPlaceholder: 'Título',

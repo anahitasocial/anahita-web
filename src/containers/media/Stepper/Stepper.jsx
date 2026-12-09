@@ -183,6 +183,7 @@ const MediaStepperView = ({
         handleClose={handleClose}
         alone={alone}
         toggleAlone={canAlone ? toggleAlone : null}
+        index={index}
         fileIndex={fileIndex}
         handleFileIndex={handleFileIndex}
         editing={isEditing}

@@ -25,6 +25,10 @@ export default {
     whose: 'Whose collections',
     new: 'New collection',
     button: 'Add collection',
+    // Under the title of the Add dialog: what it is.
+    intro: 'A collection is a set of posts from you and others, in the order you choose.',
+    // Above its buttons: a new one is a draft (decision 49).
+    draft: 'The collection stays in draft mode and is only visible to you until you publish it.',
     make: 'Create',
     description: 'Description',
     newPlaceholder: 'Title',
