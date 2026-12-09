@@ -447,10 +447,12 @@ const getEnabledNodeTypes = (actor) => {
 // was posted, their notes, and their photos, which is what a post of
 // theirs with pictures is here. Their articles and videos are not taken in
 // from there, so those lists would be empty for ever and say that the
-// person has none. Each comes back here when it is taken in.
+// person has none. Each comes back here when it is taken in. Their
+// collections and timelines are, from the fediverse, and are a tab when
+// some are kept here (`kept`, useKeptTabs).
 const REMOTE_TABS = ['feed', 'notes', 'photos'];
 
-const getActorFeatureTabs = (actor) => {
+const getActorFeatureTabs = (actor, kept = []) => {
   if (!actor.features) return [];
 
   const remote = federation.isRemote(actor);
@@ -478,7 +480,7 @@ const getActorFeatureTabs = (actor) => {
       });
     })
     .filter((tab) => {
-      return !remote || REMOTE_TABS.includes(tab);
+      return !remote || REMOTE_TABS.includes(tab) || kept.includes(tab);
     });
 };
 

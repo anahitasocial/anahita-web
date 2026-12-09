@@ -190,6 +190,16 @@ describe('getActorFeatureTabs', () => {
 
     expect(tabs).toEqual(['feed', 'notes', 'photos']);
   });
+
+  it('gives them their collections when some are kept here', () => {
+    const tabs = node.getActorFeatureTabs({
+      type: 'node.actor.activitypub-service.person.v1',
+      uri: 'https://tycho.example/users/naomi',
+      features,
+    }, ['collections']);
+
+    expect(tabs).toEqual(['feed', 'notes', 'photos', 'collections']);
+  });
 });
 
 describe('where something is read', () => {

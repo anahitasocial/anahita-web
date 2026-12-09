@@ -11,6 +11,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- Collections and timelines from other servers: on the profile of
+  somebody on the fediverse, a Collections tab and a Timelines tab when
+  some of theirs are kept here, each read-only, as their server has it.
+  Needs Anahita Services that receives them.
+
 - Auto-generated timelines: Add timeline's **Auto-generate** gathers into
   a new draft timeline the posts with the hashtags or locations chosen,
   of the kinds chosen, posted between a start and an end, counted as the

@@ -36,6 +36,7 @@ import FeedViewToggle from '../../../components/FeedViewToggle';
 import useFeedView, { PROFILES } from '../../feeds/useFeedView';
 import LocationsGadget from '../../locations/Gadget';
 import useLocations from '../../locations/useLocations';
+import useKeptTabs from './useKeptTabs';
 import MediaBrowse from '../../media/Browse';
 import Progress from '../../../components/Progress';
 import FeedActorBrowse from '../../feed/Actor';
@@ -202,6 +203,9 @@ const ActorsRead = (props) => {
     };
   }, [mayPost, actor.id, actor.authorized]);
 
+  // Collections and timelines kept from a profile's server (roadmap row 66).
+  const keptTabs = useKeptTabs(actor);
+
   if (!actor.id || !isAsked) {
     if (isFetching || (actor.id && !error)) {
       return (
@@ -283,7 +287,7 @@ const ActorsRead = (props) => {
   // A website is public and followed outright: nobody asks.
   const showFollowRequests = isAuthenticated && canAdminister && namespace !== 'channels';
   const FollowRequests = ActorsFollowRequests(namespace);
-  const featureTabs = getActorFeatureTabs(actor);
+  const featureTabs = getActorFeatureTabs(actor, keptTabs);
 
   const tabPanels = {};
 
@@ -435,6 +439,7 @@ const ActorsRead = (props) => {
         viewer={viewer}
         selectedTab={tab}
         tabPanels={tabPanels}
+        keptTabs={keptTabs}
         admins={actor.administrators &&
         <Admins actor={actor} />}
         onTabChange={(newTab) => {

@@ -62,6 +62,7 @@ const ActorBody = ({
   mentions = null,
   selectedTab = null,
   feedView,
+  keptTabs = [],
 }) => {
   const namespace = getNamespace(actor);
   // A group's or an event's rules, for its About card (roadmap row 102).
@@ -81,7 +82,7 @@ const ActorBody = ({
   // profile, what they liked: theirs alone, as on Bluesky (the user,
   // 2026-11-18).
   const hasOwnWords = utils.node.isPerson(actor) && !utils.federation.isRemote(actor);
-  const featureList = getActorFeatureTabs(actor);
+  const featureList = getActorFeatureTabs(actor, keptTabs);
   const ownTabs = hasOwnWords && featureList.includes('feed') ?
     [
       ...featureList.flatMap((tab) => { return tab === 'feed' ? ['feed', 'reposts'] : [tab]; }),
@@ -102,9 +103,11 @@ const ActorBody = ({
   // The tab is in the address, so it can be linked to and survives a
   // reload. Going back or forward changes the address without this
   // component being made again.
+  // Nor are the tabs of collections kept from another server there at
+  // first (useKeptTabs): a link to one is opened when they come.
   useEffect(() => {
     setValue(known(selectedTab));
-  }, [selectedTab, actor.id]);
+  }, [selectedTab, actor.id, featureTabs.join()]);
 
   const [listRef, startList] = useTabbedList();
 
@@ -299,6 +302,8 @@ ActorBody.propTypes = {
     columns: PropTypes.bool.isRequired,
     sideTabs: PropTypes.bool.isRequired,
   }).isRequired,
+  // Collections and timelines kept from a profile's server (useKeptTabs).
+  keptTabs: PropTypes.arrayOf(PropTypes.string),
 };
 
 export default withStyles(ActorBody, styles);

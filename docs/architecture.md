@@ -2584,13 +2584,15 @@ draws nothing (`utils/federation.js#isAbsent`).
    (`routes/index.js#HashtagMoved`). It is the address other servers are
    given for a hashtag's page, where Mastodon has its own, because some of
    the apps people read with know a hashtag's link by that shape.
-6. **A profile from another server has three lists,** what was posted,
+6. **A profile from another server has three lists, or five,** what was posted,
    Notes and Photos (`utils/node.js#getActorFeatureTabs`, `REMOTE_TABS`): a
    post of theirs that came with pictures is a photo post here. Articles
    and videos are not taken in from other servers, so those lists would be
    empty for ever and say the person has none; each comes back when it is
-   taken in. Their replies and reposts are in what was posted, not in lists
-   of their own. Its locations are the server's administrators' to add,
+   taken in. Their collections and timelines are, from the fediverse: a
+   Collections and a Timelines tab are there when some are kept here
+   (`containers/actors/Read/useKeptTabs.js`), read-only. Their replies and
+   reposts are in what was posted, not in lists of their own. Its locations are the server's administrators' to add,
    from its menu, as for any profile here, to say where an organisation on
    another server is; its Locations card shows once there is one, as every
    profile's does.
