@@ -79,9 +79,11 @@ const MediaBrowse = ({
           handleClose={handleClose}
         />
       )}
-      {/* The viewer's drafts, first, for them alone (roadmap row 66). */}
+      {/* The viewer's drafts, first, for them alone (roadmap row 66). On a
+          mobile it meets the first card at a line, as every card there
+          does (the user, 2026-12-08); apart on a wider screen. */}
       {pinsHere && owner &&
-        <Box sx={{ mb: 2 }}>
+        <Box sx={{ mb: { xs: 0, sm: 2 } }}>
           <DraftsCard ns={namespace} owner={owner} viewer={viewer} />
         </Box>}
       <MediaList
