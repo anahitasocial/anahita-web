@@ -166,7 +166,7 @@ describe('the Narrow choices', () => {
 
   it('narrows by several chosen together, says how many stay, and clears', () => {
     act(() => { root.render(<Harness list={posts} />); });
-    expect(line()).toBe('Choose any to keep only the posts with all of them');
+    expect(line()).toBe('\u00a0');
 
     act(() => { chip('#belter').click(); });
     expect(chip('#belter').getAttribute('aria-pressed')).toBe('true');
@@ -202,7 +202,7 @@ describe('the Narrow choices', () => {
     });
     const view = [...document.querySelectorAll('[role="menuitem"]')].find((each) => { return each.textContent === 'View'; });
     expect(view).toBeDefined();
-    expect(line()).toBe('Choose any to keep only the posts with all of them');
+    expect(line()).toBe('\u00a0');
   });
 });
 
@@ -251,6 +251,10 @@ describe('the Narrow dialog and what is chosen above the posts', () => {
       return [...box.querySelectorAll('.MuiChip-root')].map((each) => { return each.textContent; });
     };
     expect(above()).toEqual(['Tycho Station', '#belter']);
+    // Under the dialog's title, where the tags come from.
+    const about = document.getElementById('narrow-about');
+    expect(about.textContent).toBe('The locations, hashtags and people named in this collection\'s posts.');
+    expect(document.querySelector('[role="dialog"]').getAttribute('aria-describedby')).toBe('narrow-about');
     expect(box.querySelector('p').textContent).toBe('1 of 4 posts');
 
     act(() => { box.querySelector('.MuiChip-deleteIcon').dispatchEvent(new MouseEvent('click', { bubbles: true })); });

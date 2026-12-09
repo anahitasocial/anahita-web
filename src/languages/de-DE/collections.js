@@ -76,7 +76,8 @@ export default {
     title: 'Eingrenzen',
     clear: 'Zurücksetzen',
     more: 'Mehr',
-    hint: 'Wähle welche, um nur die Beiträge zu sehen, die sie alle haben',
+    // Under the dialog's title: where the tags come from.
+    about: 'Die Orte, Hashtags und genannten Personen aus den Beiträgen dieser Sammlung.',
     stay_one: '{{shown}} von {{count}} Beitrag',
     stay_other: '{{shown}} von {{count}} Beiträgen',
     none: 'Kein Beitrag hat sie alle',

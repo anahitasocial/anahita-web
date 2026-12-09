@@ -76,7 +76,8 @@ export default {
     title: 'Acotar',
     clear: 'Borrar',
     more: 'Más',
-    hint: 'Elige alguno para ver solo las publicaciones que los tienen todos',
+    // Under the dialog's title: where the tags come from.
+    about: 'Los lugares, hashtags y personas nombradas en las publicaciones de esta colección.',
     stay_one: '{{shown}} de {{count}} publicación',
     stay_other: '{{shown}} de {{count}} publicaciones',
     none: 'Ninguna publicación los tiene todos',

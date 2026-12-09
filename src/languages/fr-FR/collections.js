@@ -76,7 +76,8 @@ export default {
     title: 'Affiner',
     clear: 'Effacer',
     more: 'Plus',
-    hint: 'Choisissez-en pour ne voir que les publications qui les ont toutes',
+    // Under the dialog's title: where the tags come from.
+    about: 'Les lieux, hashtags et personnes nommées dans les publications de cette collection.',
     stay_one: '{{shown}} sur {{count}} publication',
     stay_other: '{{shown}} sur {{count}} publications',
     none: 'Aucune publication ne les a toutes',

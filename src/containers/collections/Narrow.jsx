@@ -126,10 +126,11 @@ TagChip.propTypes = {
   onMenu: PropTypes.func.isRequired,
 };
 
-// How many posts stay, of how many, or what to do when none is chosen.
+// How many posts stay, of how many; with none chosen, nothing, its room
+// kept so that nothing moves when the first is chosen.
 const lineOf = (chosen, shown, total) => {
   if (chosen.size === 0) {
-    return i18n.t('collections:narrow.hint');
+    return '\u00a0';
   }
   return shown === 0 ?
     i18n.t('collections:narrow.none') :
@@ -242,8 +243,9 @@ const Narrow = ({
 
 // The choices in a dialog of their own, opened from the collection's card,
 // so the posts keep the page (the user, 2026-12-08): full screen on a
-// mobile. The posts narrow as each is chosen; Clear lets them all go, Done
-// closes it.
+// mobile. Under its title, in fine print that stays as the chips scroll,
+// where the tags come from; the title says what they are for. The posts narrow as each
+// is chosen; Clear lets them all go, Done closes it.
 export const NarrowDialog = ({ open, onClose, ...props }) => {
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const { chosen, onChange } = props;
@@ -255,10 +257,19 @@ export const NarrowDialog = ({ open, onClose, ...props }) => {
       fullWidth
       maxWidth="sm"
       aria-labelledby="narrow-title"
+      aria-describedby="narrow-about"
     >
-      <DialogTitle id="narrow-title">
+      <DialogTitle id="narrow-title" sx={{ pb: 1 }}>
         {i18n.t('collections:narrow.title')}
       </DialogTitle>
+      <Typography
+        id="narrow-about"
+        variant="body2"
+        color="text.secondary"
+        sx={{ px: 3, pb: 2 }}
+      >
+        {i18n.t('collections:narrow.about')}
+      </Typography>
       <DialogContent dividers>
         <Narrow {...props} />
       </DialogContent>

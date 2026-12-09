@@ -76,7 +76,8 @@ export default {
     title: 'Narrow',
     clear: 'Clear',
     more: 'More',
-    hint: 'Choose any to keep only the posts with all of them',
+    // Under the dialog's title: where the tags come from.
+    about: 'The locations, hashtags and people named in this collection\'s posts.',
     stay_one: '{{shown}} of {{count}} post',
     stay_other: '{{shown}} of {{count}} posts',
     none: 'No post has all of them',

@@ -76,7 +76,8 @@ export default {
     title: 'Refinar',
     clear: 'Limpar',
     more: 'Mais',
-    hint: 'Escolha algum para ver só as publicações que têm todos',
+    // Under the dialog's title: where the tags come from.
+    about: 'Os locais, hashtags e pessoas citadas nas publicações desta coleção.',
     stay_one: '{{shown}} de {{count}} publicação',
     stay_other: '{{shown}} de {{count}} publicações',
     none: 'Nenhuma publicação tem todos',

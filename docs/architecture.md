@@ -1992,8 +1992,11 @@ Narrowing is in the page; filtering asks the server again.
    Several may be chosen, in any parts; a post stays only if it carries
    every one. The posts narrow as each is chosen; Clear lets them all go,
    Done closes the dialog.
-4. **The line** under the chips says what to do, then how many stay ("2 of
-   9 posts"), or that no post has all of them.
+4. **Under the title,** in fine print that stays as the chips scroll,
+   where the tags come from (the posts' own locations, hashtags and the
+   people they name); the title, Narrow, says what they are for. **The line** under the chips
+   says how many stay ("2 of 9 posts"), or that no post has all of them;
+   with none chosen it is empty, its room kept.
 5. **Above the posts,** while they are narrowed, the tags chosen, each
    let go by its ✕, and the same line: nothing is hidden without a word.
 6. **View,** in a chip's menu (a long press on a touch screen, the context

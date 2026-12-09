@@ -11,12 +11,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
-- A collection can be narrowed by its posts' tags. Narrow, a filter
-  icon on the collection's card, opens a dialog that gathers their locations, on a map of their
-  own, their hashtags and the people they name; choosing one or several keeps only the posts
-  that have them all, in the page, and says how many stay. View, in a
-  tag's menu (a long press on a mobile), opens its own page. Needs
-  Anahita Services with `include=tags` on a collection's posts.
+- A collection can be narrowed by its posts' tags. Narrow, a filter icon
+  on the collection's card, opens a dialog that gathers their locations,
+  on a map of their own, their hashtags and the people they name;
+  choosing one or several keeps only the posts that have them all, in
+  the page, and says how many stay; a line under its title says where
+  the tags come from. View, in a tag's menu (a long press on a mobile),
+  opens its own page. Needs Anahita Services with `include=tags` on a
+  collection's posts.
 
 ### Changed
 
