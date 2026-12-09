@@ -24,6 +24,8 @@ export default {
     // The profile whose collections the list is, where the post is on another.
     whose: 'Les collections de qui',
     new: 'Nouvelle collection',
+    button: 'Ajouter une collection',
+    make: 'Créer',
     newPlaceholder: 'Titre',
     newLabel: 'Titre de la nouvelle collection',
     search: 'Chercher dans vos collections',
@@ -82,12 +84,6 @@ export default {
     publish: 'Publier',
     published: 'Publiée',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
-  },
-  // The viewer's drafts, first in a profile's Collections tab, and its +.
-  drafts: {
-    title: 'Brouillons',
-    explain: 'Vous seul les voyez jusqu’à ce que vous les publiiez.',
-    make: 'Créer',
   },
   // The Narrow card above a collection's posts (roadmap row 204).
   narrow: {

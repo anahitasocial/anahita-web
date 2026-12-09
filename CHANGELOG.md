@@ -11,6 +11,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- Auto-generated timelines: Add timeline's **Auto-generate** gathers into
+  a new draft timeline the posts with the hashtags or locations chosen,
+  of the kinds chosen, posted between a start and an end, counted as the
+  terms change, at most 100. Its fields are the custom feed form's own.
+  Needs Anahita Services with auto-generated timelines.
+
 - **Timelines:** posts down a line of dates, each with its date as
   precise as it is known, a year, a month, a day or a day and time, and
   a caption of the curator's, as a gallery's wall card. Add to timeline
@@ -29,6 +35,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   Services with timelines.
 
 ### Changed
+
+- A profile's Collections and Timelines tabs begin with **Add collection**
+  or **Add timeline**, one button, in place of the Drafts card; the
+  viewer's drafts are first in the list, each with its Draft chip, and a
+  new one opens its page.
 
 - Remove from collection is now **Remove**, in a post's ⋮ on a
   collection's page.

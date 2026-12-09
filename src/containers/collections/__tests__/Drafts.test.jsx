@@ -2,7 +2,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { combineReducers, legacy_createStore as createStore } from 'redux';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
@@ -10,7 +10,7 @@ import { vi } from 'vitest';
 import actions from '../../../actions';
 import apis from '../../../api';
 import i18n from '../../../languages';
-import DraftsCard, { mayMake } from '../DraftsCard';
+import AddCollection, { mayMake } from '../AddCollection';
 import PublishDraft, { DraftChip } from '../PublishDraft';
 
 // The server, played by the test.
@@ -21,6 +21,11 @@ vi.mock('../../../api', () => {
         browse: vi.fn(),
         add: vi.fn(),
         publish: vi.fn(),
+      },
+      timelines: {
+        add: vi.fn(),
+        addGenerated: vi.fn(),
+        previewGenerate: vi.fn(),
       },
     },
   };
@@ -100,7 +105,7 @@ describe('the Draft chip', () => {
   });
 });
 
-describe('the Drafts card and Publish', () => {
+describe('Add collection, Add timeline and Publish', () => {
   let box;
   let root;
   let dispatched;
@@ -127,6 +132,14 @@ describe('the Drafts card and Publish', () => {
           </Provider>
         </ThemeProvider>,
       );
+    });
+  };
+
+  const type = (field, text) => {
+    const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    act(() => {
+      setValue.call(field, text);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
     });
   };
 
@@ -158,39 +171,30 @@ describe('the Drafts card and Publish', () => {
     vi.clearAllMocks();
   });
 
-  it('draws nothing, and asks nothing, where the viewer may not make one', async () => {
-    draw(<DraftsCard ns="collections" owner={holden} viewer={naomi} />);
+  it('draws nothing where the viewer may not make one', async () => {
+    draw(<AddCollection ns="collections" owner={holden} viewer={naomi} />);
     await settle();
     expect(box.textContent).toBe('');
-    expect(apis.collections.browse).not.toHaveBeenCalled();
   });
 
-  it('lists the viewer\'s own drafts there, each leading to its page', async () => {
-    draw(<DraftsCard ns="collections" owner={naomi} viewer={naomi} />);
-    await settle();
-    expect(apis.collections.browse).toHaveBeenCalledWith(
-      expect.objectContaining({ oid: 5, drafts: 1 }),
-    );
-    const row = [...box.querySelectorAll('a')].find((each) => { return each.textContent === 'Ships we flew'; });
-    expect(row).toBeTruthy();
-    expect(row.getAttribute('href')).toContain('21');
-  });
-
-  it('makes a new one, empty, as a draft with its audience, at the top', async () => {
+  it('makes a new one, empty, as a draft with its audience, and opens it', async () => {
     apis.collections.add.mockResolvedValue({ data: { id: 22, type: COLLECTION, title: 'Stations' } });
-    draw(<DraftsCard ns="collections" owner={naomi} viewer={naomi} />);
+    draw(
+      <Routes>
+        <Route path="/" element={<AddCollection ns="collections" owner={naomi} viewer={naomi} />} />
+        <Route path="*" element={<p>opened</p>} />
+      </Routes>,
+    );
     await settle();
 
-    act(() => { buttonNamed(i18n.t('collections:add.new')).click(); });
-    const create = buttonNamed(i18n.t('collections:drafts.make'));
+    act(() => { buttonNamed(i18n.t('collections:add.button')).click(); });
+    // A collection is made empty: nothing is gathered into it.
+    expect(document.querySelector('[role=dialog]').textContent)
+      .not.toContain(i18n.t('timelines:generate.label'));
+    const create = buttonNamed(i18n.t('collections:add.make'));
     expect(create.disabled).toBe(true);
 
-    const field = document.querySelector('[role=dialog] input[type=text]');
-    const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    act(() => {
-      setValue.call(field, '  Stations ');
-      field.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    type(document.querySelector('[role=dialog] input[type=text]'), '  Stations ');
     expect(create.disabled).toBe(false);
     act(() => { create.click(); });
     await settle();
@@ -201,8 +205,24 @@ describe('the Drafts card and Publish', () => {
     );
     expect(apis.collections.add.mock.calls[0][0].access).not.toBe('');
     expect(document.querySelector('[role=dialog]')).toBeNull();
-    const titles = [...box.querySelectorAll('a')].map((each) => { return each.textContent; });
-    expect(titles).toEqual(['Stations', 'Ships we flew']);
+    expect(box.textContent).toBe('opened');
+  });
+
+  it('auto-generates a timeline only once its terms and times are sound', async () => {
+    draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
+    await settle();
+
+    act(() => { buttonNamed(i18n.t('timelines:add.button')).click(); });
+    type(document.querySelector('[role=dialog] input[type=text]'), 'Ceres Station 2026');
+    expect(buttonNamed(i18n.t('timelines:add.make')).disabled).toBe(false);
+
+    const auto = [...document.querySelectorAll('[role=dialog] input[type=checkbox]')][0];
+    act(() => { auto.click(); });
+    const generate = buttonNamed(i18n.t('timelines:generate.make'));
+    expect(generate.disabled).toBe(true);
+    expect(document.querySelector('[role=status]').textContent)
+      .toBe(i18n.t('timelines:generate.narrow'));
+    expect(apis.timelines.previewGenerate).not.toHaveBeenCalled();
   });
 
   it('publishes a draft, then reads it again', async () => {

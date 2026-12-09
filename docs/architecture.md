@@ -2000,11 +2000,13 @@ in the feed's.
 
 ### Drafts and Publish
 
-A collection is made a draft, from Add to collection or from the + of the
-**Drafts** card, which comes first in a profile's Collections tab for
-whoever may make a collection there, their own drafts in it, each a row to
-its page (`collections/DraftsCard.jsx`; the + opens a small dialog of a
-title and who can see it). Nobody else sees a draft, and nothing is sent
+A collection is made a draft, from Add to collection or from **Add
+collection** (**Add timeline** in the Timelines tab), one full-width button
+first in the tab for whoever may make one there; it opens a small dialog of
+a title and who can see it, and, made, the draft's page
+(`collections/AddCollection.jsx`). The viewer's own drafts come first in
+the tab's list, each card with its **Draft** chip and none of a post's
+buttons (`collections/useDrafts.js`, `media/Browse/ListItem.jsx`). Nobody else sees a draft, and nothing is sent
 until it is published. Its page has a **Draft** chip beside its date and,
 in place of a post's buttons, a line saying only its maker sees it and
 **Publish**, full width, which publishes it (`POST
@@ -2012,6 +2014,18 @@ in place of a post's buttons, a line saying only its maker sees it and
 roadmap row 66, decisions 49 to 51). The authors of the posts in it are told
 then, of a collection once, "Worf added 3 of your posts to Mornings
 aboard" (`collectionItemAddSeveral` in `NotificationMessage.jsx`).
+
+### Auto-generated timelines
+
+Add timeline's dialog has **Auto-generate** (roadmap row 203): ticked, it
+asks for a start and an end, hashtags, locations and kinds of post, counts
+the posts they would gather as they change (`POST
+/timelines/generate/preview`), and **Generate** makes the draft with them
+in it (`collections/useGenerate.js`, `api/collections.js`
+`previewGenerate` and `addGenerated`, sent as JSON). The fields are the
+custom feed form's own (`feeds/TermsFields.jsx`, used by `FormFilters.jsx`
+too), and the terms a feed's definition made by `utils/customFeeds`, so a
+change to a feed's terms is a change to both. A collection is made empty.
 
 ### Taking a post out of a collection
 

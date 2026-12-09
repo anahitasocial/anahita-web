@@ -21,6 +21,8 @@ export default {
     title: 'Agregar a una cronología',
     whose: 'Cronologías de quién',
     new: 'Nueva cronología',
+    button: 'Agregar cronología',
+    make: 'Crear',
     newPlaceholder: 'Título',
     newLabel: 'Título de la nueva cronología',
     search: 'Buscar en tus cronologías',
@@ -82,10 +84,20 @@ export default {
     published: 'Publicada',
     failed: 'No funcionó. Inténtalo de nuevo.',
   },
-  drafts: {
-    title: 'Borradores',
-    explain: 'Solo tú los ves hasta que los publiques.',
-    make: 'Crear',
+  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  generate: {
+    label: 'Generar automáticamente',
+    help: 'Reúne las publicaciones con estos hashtags o ubicaciones, publicadas entre un inicio y un fin.',
+    start: 'Inicio',
+    end: 'Fin',
+    narrow: 'Agrega un hashtag o una ubicación.',
+    times: 'Elige un inicio y un fin posterior. El inicio no puede estar en el futuro.',
+    counting: 'Contando publicaciones…',
+    count_one: 'Se reunirá {{count}} publicación.',
+    count_other: 'Se reunirán {{count}} publicaciones.',
+    count_zero: 'Todavía no coincide ninguna publicación.',
+    tooMany: 'Más de 100 publicaciones. Acota los hashtags, las ubicaciones o las fechas.',
+    make: 'Generar',
   },
   items: {
     empty: 'Todavía no tiene publicaciones',

@@ -87,8 +87,23 @@ const collections = (ns) => {
     return axios.put(`/${ns}/${ownerId}/pins`, { ids });
   };
 
+  // How many posts an auto-generated timeline would gather (roadmap row
+  // 203): `generate` is a custom feed's definition, a start and an end.
+  // { count, tooMany }, counted up to 100.
+  const previewGenerate = (generate) => {
+    return axios.post(`/${ns}/generate/preview`, { generate });
+  };
+
+  // A new timeline on a profile, auto-generated: as `add` makes one, but
+  // sent as JSON, which the terms need. A draft, with its posts in it.
+  const addGenerated = (fields, owner) => {
+    return axios.post(`/${ns}/${owner.id}/`, fields);
+  };
+
   return {
     browseItems,
+    previewGenerate,
+    addGenerated,
     putItem,
     deleteItemFrom,
     editOrder,

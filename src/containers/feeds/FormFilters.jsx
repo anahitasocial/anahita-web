@@ -5,7 +5,6 @@ import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import FormGroup from '@mui/material/FormGroup';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormLabel from '@mui/material/FormLabel';
 import MenuItem from '@mui/material/MenuItem';
@@ -15,11 +14,11 @@ import Slider from '@mui/material/Slider';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import NodesField from '../../components/NodesField';
 import WordsField from '../../components/WordsField';
 import i18n from '../../languages';
 import customFeeds from '../../utils/customFeeds';
 import postLanguage from '../../utils/postLanguage';
+import { HashtagsField, KindTicks, LocationsField } from './TermsFields';
 import {
   NEAR_FIXED, NEAR_LIVE, NEAR_NONE, RADII,
 } from './useFeedForm';
@@ -28,52 +27,6 @@ const { LIMITS } = customFeeds;
 
 // A choice of a radio group with a line under it that says what it means.
 const RADIO_WITH_HELP = { alignItems: 'flex-start', '& .MuiRadio-root': { pt: 0.5 } };
-
-// A row of tick boxes for the kinds a feed may be narrowed to: the kinds of
-// post, or the kinds of profile they were posted on.
-const KindTicks = ({
-  form,
-  list,
-  kinds,
-}) => {
-  const { definition, isSaving, tickFilter } = form;
-
-  return (
-    <FormControl component="fieldset" disabled={isSaving}>
-      <FormLabel component="legend">
-        {i18n.t(`customFeeds:form.${list}`)}
-      </FormLabel>
-      <FormGroup row>
-        {kinds.map((kind) => {
-          return (
-            <FormControlLabel
-              key={kind}
-              control={
-                <Checkbox
-                  checked={definition.filters[list].includes(kind)}
-                  onChange={(event) => {
-                    tickFilter(list, kind, event.target.checked);
-                  }}
-                />
-              }
-              label={i18n.t(`customFeeds:kinds.${kind}`)}
-            />
-          );
-        })}
-      </FormGroup>
-      <FormHelperText sx={{ ml: 0 }}>
-        {i18n.t(`customFeeds:form.${list}Help`)}
-      </FormHelperText>
-    </FormControl>
-  );
-};
-
-KindTicks.propTypes = {
-  form: PropTypes.object.isRequired,
-  // Which of the definition's filters: `mediaTypes` or `actorTypes`.
-  list: PropTypes.string.isRequired,
-  kinds: PropTypes.arrayOf(PropTypes.string).isRequired,
-};
 
 // An area: around where the person is, as far as they choose (the user,
 // 2026-10-17: "a near me feed, and set the radius").
@@ -185,6 +138,7 @@ const FormFilters = ({ form }) => {
     isSaving,
     onlyPicked,
     setFilters,
+    tickFilter,
     locations,
     pickLocations,
     setMatch,
@@ -197,15 +151,23 @@ const FormFilters = ({ form }) => {
       <Typography variant="subtitle1" component="h2">
         {i18n.t('customFeeds:form.filters')}
       </Typography>
-      <KindTicks form={form} list="mediaTypes" kinds={customFeeds.MEDIA_TYPES} />
+      <KindTicks
+        list="mediaTypes"
+        kinds={customFeeds.MEDIA_TYPES}
+        value={definition.filters.mediaTypes}
+        disabled={isSaving}
+        onTick={(kind, isOn) => { tickFilter('mediaTypes', kind, isOn); }}
+      />
       {!onlyPicked &&
-        <KindTicks form={form} list="actorTypes" kinds={customFeeds.ACTOR_TYPES} />}
-      <WordsField
-        label={i18n.t('customFeeds:form.hashtags')}
-        helperText={i18n.t('customFeeds:form.hashtagsHelp', { max: LIMITS.hashtags })}
+        <KindTicks
+          list="actorTypes"
+          kinds={customFeeds.ACTOR_TYPES}
+          value={definition.filters.actorTypes}
+          disabled={isSaving}
+          onTick={(kind, isOn) => { tickFilter('actorTypes', kind, isOn); }}
+        />}
+      <HashtagsField
         value={definition.filters.hashtagsAny}
-        clean={customFeeds.cleanHashtag}
-        max={LIMITS.hashtags}
         disabled={isSaving}
         onChange={(words) => {
           setFilters({ hashtagsAny: words });
@@ -222,15 +184,7 @@ const FormFilters = ({ form }) => {
           setFilters({ keywordsAny: words });
         }}
       />
-      <NodesField
-        label={i18n.t('customFeeds:form.locations')}
-        helperText={i18n.t('customFeeds:form.locationsHelp', { max: LIMITS.locations })}
-        namespaces={['locations']}
-        value={locations}
-        max={LIMITS.locations}
-        disabled={isSaving}
-        onChange={pickLocations}
-      />
+      <LocationsField value={locations} disabled={isSaving} onChange={pickLocations} />
       <NearField form={form} />
       {/* Any or all (anahita-services roadmap row 149), once two kinds
           of thing are asked for: from these profiles, these hashtags,

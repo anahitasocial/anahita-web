@@ -21,6 +21,8 @@ export default {
     title: 'Ajouter à une chronologie',
     whose: 'Les chronologies de qui',
     new: 'Nouvelle chronologie',
+    button: 'Ajouter une chronologie',
+    make: 'Créer',
     newPlaceholder: 'Titre',
     newLabel: 'Titre de la nouvelle chronologie',
     search: 'Chercher dans vos chronologies',
@@ -82,10 +84,20 @@ export default {
     published: 'Publiée',
     failed: 'Cela n’a pas fonctionné. Réessayez.',
   },
-  drafts: {
-    title: 'Brouillons',
-    explain: 'Vous seul les voyez jusqu’à ce que vous les publiiez.',
-    make: 'Créer',
+  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  generate: {
+    label: 'Générer automatiquement',
+    help: 'Rassembler les publications avec ces hashtags ou ces lieux, publiées entre un début et une fin.',
+    start: 'Début',
+    end: 'Fin',
+    narrow: 'Ajoutez un hashtag ou un lieu.',
+    times: 'Choisissez un début et une fin plus tardive. Le début ne peut pas être dans le futur.',
+    counting: 'Décompte des publications…',
+    count_one: '{{count}} publication sera rassemblée.',
+    count_other: '{{count}} publications seront rassemblées.',
+    count_zero: 'Aucune publication ne correspond pour l’instant.',
+    tooMany: 'Plus de 100 publications. Précisez les hashtags, les lieux ou les dates.',
+    make: 'Générer',
   },
   items: {
     empty: 'Aucune publication pour l’instant',

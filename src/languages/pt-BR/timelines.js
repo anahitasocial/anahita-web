@@ -21,6 +21,8 @@ export default {
     title: 'Adicionar à linha do tempo',
     whose: 'Linhas do tempo de quem',
     new: 'Nova linha do tempo',
+    button: 'Adicionar linha do tempo',
+    make: 'Criar',
     newPlaceholder: 'Título',
     newLabel: 'Título da nova linha do tempo',
     search: 'Buscar nas suas linhas do tempo',
@@ -82,10 +84,20 @@ export default {
     published: 'Publicada',
     failed: 'Não deu certo. Tente de novo.',
   },
-  drafts: {
-    title: 'Rascunhos',
-    explain: 'Só você os vê até publicá-los.',
-    make: 'Criar',
+  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  generate: {
+    label: 'Gerar automaticamente',
+    help: 'Reúne as publicações com essas hashtags ou localizações, publicadas entre um início e um fim.',
+    start: 'Início',
+    end: 'Fim',
+    narrow: 'Adicione uma hashtag ou uma localização.',
+    times: 'Escolha um início e um fim posterior. O início não pode estar no futuro.',
+    counting: 'Contando publicações…',
+    count_one: '{{count}} publicação será reunida.',
+    count_other: '{{count}} publicações serão reunidas.',
+    count_zero: 'Nenhuma publicação corresponde ainda.',
+    tooMany: 'Mais de 100 publicações. Restrinja as hashtags, as localizações ou as datas.',
+    make: 'Gerar',
   },
   items: {
     empty: 'Ainda não há publicações nela',

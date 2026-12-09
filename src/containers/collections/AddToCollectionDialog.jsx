@@ -122,7 +122,8 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
       return undefined;
     }
     let current = true;
-    apis[utils.node.getNamespace(postOwner)].read(utils.node.readKeyOf(postOwner)).then(({ data }) => {
+    const ownerApi = apis[utils.node.getNamespace(postOwner)];
+    ownerApi.read(utils.node.readKeyOf(postOwner)).then(({ data }) => {
       if (current) {
         setPlaces(placesFor(viewer, data, kind.name));
       }

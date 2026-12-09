@@ -24,6 +24,8 @@ export default {
     // The profile whose collections the list is, where the post is on another.
     whose: 'Whose collections',
     new: 'New collection',
+    button: 'Add collection',
+    make: 'Create',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new collection',
     search: 'Search your collections',
@@ -82,12 +84,6 @@ export default {
     publish: 'Publish',
     published: 'Published',
     failed: 'That didn’t work. Try again.',
-  },
-  // The viewer's drafts, first in a profile's Collections tab, and its +.
-  drafts: {
-    title: 'Drafts',
-    explain: 'Seen by you alone until you publish them.',
-    make: 'Create',
   },
   // The Narrow card above a collection's posts (roadmap row 204).
   narrow: {

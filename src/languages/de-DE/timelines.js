@@ -21,6 +21,8 @@ export default {
     title: 'Zur Zeitleiste hinzufügen',
     whose: 'Wessen Zeitleisten',
     new: 'Neue Zeitleiste',
+    button: 'Zeitleiste hinzufügen',
+    make: 'Erstellen',
     newPlaceholder: 'Titel',
     newLabel: 'Titel der neuen Zeitleiste',
     search: 'In deinen Zeitleisten suchen',
@@ -82,9 +84,19 @@ export default {
     published: 'Veröffentlicht',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
   },
-  drafts: {
-    title: 'Entwürfe',
-    explain: 'Nur du siehst sie, bis du sie veröffentlichst.',
+  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  generate: {
+    label: 'Automatisch erstellen',
+    help: 'Sammelt die Beiträge mit diesen Hashtags oder Orten, die zwischen einem Beginn und einem Ende gepostet wurden.',
+    start: 'Beginn',
+    end: 'Ende',
+    narrow: 'Füge einen Hashtag oder einen Ort hinzu.',
+    times: 'Wähle einen Beginn und ein späteres Ende. Der Beginn darf nicht in der Zukunft liegen.',
+    counting: 'Beiträge werden gezählt …',
+    count_one: '{{count}} Beitrag wird gesammelt.',
+    count_other: '{{count}} Beiträge werden gesammelt.',
+    count_zero: 'Noch passen keine Beiträge.',
+    tooMany: 'Mehr als 100 Beiträge. Grenze die Hashtags, Orte oder Daten ein.',
     make: 'Erstellen',
   },
   items: {

@@ -28,6 +28,7 @@ const useStyles = makeStyles()((theme) => {
 const MediaList = ({
   items,
   pinned = [],
+  drafts = [],
   namespace,
   tab = '',
   viewer,
@@ -52,6 +53,8 @@ const MediaList = ({
   const pinnedIds = pinned.map((node) => { return node.id; });
   const rest = items.allIds.filter((id) => { return !pinnedIds.includes(id); });
   const cards = [
+    // The viewer's drafts, first: in no list but theirs.
+    ...drafts.map((node) => { return { node, isPinned: false }; }),
     // As the store has it once the list has read it too, so a like or an
     // edit shows on it.
     ...pinned.map((node) => { return { node: items.byId[node.id] || node, isPinned: true }; }),
@@ -92,6 +95,8 @@ MediaList.propTypes = {
   // Shown first and marked, as a profile's pinned collections are; null
   // while they are read.
   pinned: PropTypes.arrayOf(PropTypes.object),
+  // The viewer's own drafts, first of all, each with its Draft chip.
+  drafts: PropTypes.arrayOf(PropTypes.object),
   namespace: PropTypes.string.isRequired,
   // The profile's tab, where it is not the namespace's (`audio`).
   tab: PropTypes.string,

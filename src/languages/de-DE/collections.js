@@ -24,6 +24,8 @@ export default {
     // The profile whose collections the list is, where the post is on another.
     whose: 'Wessen Sammlungen',
     new: 'Neue Sammlung',
+    button: 'Sammlung hinzufügen',
+    make: 'Erstellen',
     newPlaceholder: 'Titel',
     newLabel: 'Titel der neuen Sammlung',
     search: 'In deinen Sammlungen suchen',
@@ -82,12 +84,6 @@ export default {
     publish: 'Veröffentlichen',
     published: 'Veröffentlicht',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
-  },
-  // The viewer's drafts, first in a profile's Collections tab, and its +.
-  drafts: {
-    title: 'Entwürfe',
-    explain: 'Nur du siehst sie, bis du sie veröffentlichst.',
-    make: 'Erstellen',
   },
   // The Narrow card above a collection's posts (roadmap row 204).
   narrow: {

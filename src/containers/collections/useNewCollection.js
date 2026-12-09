@@ -13,6 +13,7 @@ export const TITLE_MAX = 100;
 //
 //   const fresh = useNewCollection(ns, place, viewer);
 //   fresh.make().then((made) => { … });
+//   fresh.make(generate.sent)   // a timeline, auto-generated
 const useNewCollection = (ns, place, viewer) => {
   const [title, setTitle] = useState('');
   const [access, setAccess] = useState(() => {
@@ -33,13 +34,19 @@ const useNewCollection = (ns, place, viewer) => {
   };
 
   // The draft made, as the server answers it; refused, the promise is too.
-  const make = () => {
+  // A timeline given `generate` (useGenerate's `sent`) gathers its posts as
+  // it is made (roadmap row 203).
+  const make = (generate = null) => {
     const words = title.trim();
     if (!words || making || !place) {
       return Promise.resolve(null);
     }
     setMaking(true);
-    return apis[ns].add({ title: words, access, draft: true }, place)
+    const fields = { title: words, access, draft: true };
+    const call = generate ?
+      apis[ns].addGenerated({ ...fields, generate }, place) :
+      apis[ns].add(fields, place);
+    return call
       .then(({ data }) => {
         return data;
       })

@@ -1,0 +1,256 @@
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import Checkbox from '@mui/material/Checkbox';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+
+import AddIcon from '@mui/icons-material/Add';
+
+import actions from '../../actions';
+import i18n from '../../languages';
+import utils from '../../utils';
+import collectionKinds from '../../utils/collectionKinds';
+import customFeeds from '../../utils/customFeeds';
+import AudienceButton from '../../components/AudienceButton';
+import { HashtagsField, KindTicks, LocationsField } from '../feeds/TermsFields';
+import useGenerate from './useGenerate';
+import useNewCollection, { TITLE_MAX } from './useNewCollection';
+
+// Whether the viewer may make a collection of a kind on a profile: their
+// own, or one where they may post that kind (`authorized.composers`).
+export const mayMake = (viewer, owner, kindName = 'collection') => {
+  if (!viewer || !viewer.id || !owner || !owner.id) {
+    return false;
+  }
+  return owner.id === viewer.id || utils.node.getComposers(owner).includes(kindName);
+};
+
+// What to say under the terms: how many posts they gather, or why none.
+const countLine = (ns, generate) => {
+  if (generate.problem === 'too_broad') {
+    return i18n.t(`${ns}:generate.narrow`);
+  }
+  if (generate.problem) {
+    return i18n.t(`${ns}:generate.times`);
+  }
+  if (generate.counting || !generate.found) {
+    return i18n.t(`${ns}:generate.counting`);
+  }
+  if (generate.found.tooMany) {
+    return i18n.t(`${ns}:generate.tooMany`);
+  }
+  return i18n.t(`${ns}:generate.count`, { count: generate.found.count });
+};
+
+// What an auto-generated timeline gathers: a start and an end, then the
+// custom feeds' own fields for its terms (feeds/TermsFields.jsx), and how
+// many posts they gather.
+const GenerateFields = ({ ns, generate, disabled }) => {
+  return (
+    <Stack spacing={2} sx={{ mt: 2 }}>
+      {/* Side by side where they fit whole; one above the other on a
+          mobile, where a date and a time are cut off beside another. */}
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <TextField
+          fullWidth
+          type="datetime-local"
+          label={i18n.t(`${ns}:generate.start`)}
+          value={generate.start}
+          disabled={disabled}
+          onChange={(event) => { generate.setStart(event.target.value); }}
+          slotProps={{ inputLabel: { shrink: true } }}
+        />
+        <TextField
+          fullWidth
+          type="datetime-local"
+          label={i18n.t(`${ns}:generate.end`)}
+          value={generate.end}
+          disabled={disabled}
+          onChange={(event) => { generate.setEnd(event.target.value); }}
+          slotProps={{ inputLabel: { shrink: true } }}
+        />
+      </Stack>
+      <HashtagsField
+        value={generate.hashtags}
+        onChange={generate.setHashtags}
+        disabled={disabled}
+      />
+      <LocationsField
+        value={generate.locations}
+        onChange={generate.setLocations}
+        disabled={disabled}
+      />
+      <KindTicks
+        list="mediaTypes"
+        kinds={customFeeds.MEDIA_TYPES}
+        value={generate.mediaTypes}
+        onTick={generate.tickMediaType}
+        disabled={disabled}
+      />
+      <Typography variant="body2" color="textSecondary" role="status">
+        {countLine(ns, generate)}
+      </Typography>
+    </Stack>
+  );
+};
+
+GenerateFields.propTypes = {
+  ns: PropTypes.string.isRequired,
+  generate: PropTypes.object.isRequired,
+  disabled: PropTypes.bool.isRequired,
+};
+
+// Add collection, or Add timeline: a title and who can see it, made an
+// empty draft (decision 49). A timeline may be auto-generated instead
+// (roadmap row 203): Auto-generate ticked, it gathers the posts its terms
+// find between a start and an end as it is made, still a draft. Made, its
+// page opens, where it is published.
+export const AddDialog = ({
+  ns, owner, viewer, onClose,
+}) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const fresh = useNewCollection(ns, owner, viewer);
+  const kind = collectionKinds.byNamespace(ns);
+  const canGenerate = Boolean(kind && kind.dated);
+  const [auto, setAuto] = useState(false);
+  const generate = useGenerate(ns, canGenerate && auto);
+  const canMake = fresh.canMake && (!auto || generate.ready);
+
+  const make = (event) => {
+    event.preventDefault();
+    if (!canMake) {
+      return;
+    }
+    fresh.make(auto ? generate.sent : null).then((made) => {
+      if (made) {
+        onClose();
+        navigate(utils.node.getURL(made));
+      }
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t(`${ns}:add.failed`)));
+    });
+  };
+
+  return (
+    <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="add-collection-title">
+      <form onSubmit={make}>
+        <DialogTitle id="add-collection-title">{i18n.t(`${ns}:add.button`)}</DialogTitle>
+        <DialogContent>
+          <TextField
+            autoFocus
+            fullWidth
+            margin="dense"
+            label={i18n.t(`${ns}:add.newPlaceholder`)}
+            value={fresh.title}
+            disabled={fresh.making}
+            onChange={(event) => { fresh.setTitle(event.target.value); }}
+            slotProps={{ htmlInput: { maxLength: TITLE_MAX, enterKeyHint: 'done' } }}
+          />
+          <AudienceButton
+            actor={owner}
+            viewer={viewer}
+            options={fresh.options}
+            value={fresh.access}
+            onChange={fresh.setAccess}
+            disabled={fresh.making}
+            row
+          />
+          {canGenerate &&
+            <FormControlLabel
+              sx={{ alignItems: 'flex-start', mt: 1, '& .MuiCheckbox-root': { pt: 0.5 } }}
+              control={
+                <Checkbox
+                  checked={auto}
+                  disabled={fresh.making}
+                  onChange={(event) => { setAuto(event.target.checked); }}
+                />
+              }
+              label={
+                <>
+                  <Typography variant="body1">{i18n.t(`${ns}:generate.label`)}</Typography>
+                  <Typography variant="body2" color="textSecondary">
+                    {i18n.t(`${ns}:generate.help`)}
+                  </Typography>
+                </>
+              }
+            />}
+          {canGenerate && auto &&
+            <GenerateFields ns={ns} generate={generate} disabled={fresh.making} />}
+        </DialogContent>
+        <DialogActions>
+          <Button fullWidth variant="outlined" onClick={onClose}>
+            {i18n.t('actions:cancel')}
+          </Button>
+          <Button fullWidth type="submit" variant="contained" disabled={!canMake}>
+            {i18n.t(auto ? `${ns}:generate.make` : `${ns}:add.make`)}
+          </Button>
+        </DialogActions>
+      </form>
+    </Dialog>
+  );
+};
+
+AddDialog.propTypes = {
+  ns: PropTypes.string.isRequired,
+  owner: PropTypes.object.isRequired,
+  viewer: PropTypes.object.isRequired,
+  onClose: PropTypes.func.isRequired,
+};
+
+// Add collection, or Add timeline, first in a profile's tab of them, for
+// whoever may make one there (roadmap row 66): one button, the way to a
+// new draft. The viewer's drafts are in the list under it, first.
+const AddCollection = ({ ns, owner, viewer }) => {
+  const [adding, setAdding] = useState(false);
+  const kind = collectionKinds.byNamespace(ns);
+
+  if (!kind || !mayMake(viewer, owner, kind.name)) {
+    return null;
+  }
+
+  return (
+    <Card>
+      <CardActions>
+        <Button
+          fullWidth
+          variant="contained"
+          startIcon={<AddIcon />}
+          onClick={() => { setAdding(true); }}
+        >
+          {i18n.t(`${ns}:add.button`)}
+        </Button>
+      </CardActions>
+      {adding &&
+        <AddDialog
+          ns={ns}
+          owner={owner}
+          viewer={viewer}
+          onClose={() => { setAdding(false); }}
+        />}
+    </Card>
+  );
+};
+
+AddCollection.propTypes = {
+  ns: PropTypes.string.isRequired,
+  // The profile whose tab it is in.
+  owner: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+  }).isRequired,
+  viewer: PropTypes.object,
+};
+
+export default AddCollection;

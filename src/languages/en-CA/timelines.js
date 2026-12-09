@@ -28,6 +28,8 @@ export default {
     // The profile whose timelines the list is, where the post is on another.
     whose: 'Whose timelines',
     new: 'New timeline',
+    button: 'Add timeline',
+    make: 'Create',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new timeline',
     search: 'Search your timelines',
@@ -89,10 +91,20 @@ export default {
     published: 'Published',
     failed: 'That didn’t work. Try again.',
   },
-  drafts: {
-    title: 'Drafts',
-    explain: 'Seen by you alone until you publish them.',
-    make: 'Create',
+  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  generate: {
+    label: 'Auto-generate',
+    help: 'Gather the posts with these hashtags or locations, posted between a start and an end.',
+    start: 'Start',
+    end: 'End',
+    narrow: 'Add a hashtag or a location.',
+    times: 'Choose a start and a later end. The start can’t be in the future.',
+    counting: 'Counting posts…',
+    count_one: '{{count}} post will be gathered.',
+    count_other: '{{count}} posts will be gathered.',
+    count_zero: 'No posts match yet.',
+    tooMany: 'More than 100 posts. Narrow the hashtags, locations or dates.',
+    make: 'Generate',
   },
   items: {
     empty: 'No posts in it yet',

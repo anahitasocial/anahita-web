@@ -11,7 +11,8 @@ import MediaList from './List';
 import useBrowse from '../../browse/useBrowse';
 import collectionKinds from '../../../utils/collectionKinds';
 import usePins from '../../collections/usePins';
-import DraftsCard from '../../collections/DraftsCard';
+import AddCollection, { mayMake } from '../../collections/AddCollection';
+import useDrafts from '../../collections/useDrafts';
 
 // A profile's notes, photos, articles or topics, by `namespace`: the list
 // through useBrowse, drawn by MediaList, and a post opened over it in the
@@ -52,6 +53,10 @@ const MediaBrowse = ({
   // A profile's pinned collections of this tab's kind, first in it.
   const pinsHere = collectionKinds.isKind(namespace);
   const pinned = usePins(namespace, queryFilters.oid, pinsHere);
+  // The viewer's own drafts, first, for them alone.
+  const kind = collectionKinds.byNamespace(namespace);
+  const makes = Boolean(pinsHere && owner && mayMake(viewer, owner, kind.name));
+  const drafts = useDrafts(namespace, queryFilters.oid, makes);
 
   const [currentId, setCurrentId] = useState(null);
   const [stepperOpen, setStepperOpen] = useState(false);
@@ -79,23 +84,24 @@ const MediaBrowse = ({
           handleClose={handleClose}
         />
       )}
-      {/* The viewer's drafts, first, for them alone (roadmap row 66). On a
-          mobile it meets the first card at a line, as every card there
-          does (the user, 2026-12-08); apart on a wider screen. */}
-      {pinsHere && owner &&
+      {/* Add collection, or Add timeline (roadmap row 66). On a mobile it
+          meets the first card at a line, as every card there does (the
+          user, 2026-12-08); apart on a wider screen. */}
+      {makes &&
         <Box sx={{ mb: { xs: 0, sm: 2 } }}>
-          <DraftsCard ns={namespace} owner={owner} viewer={viewer} />
+          <AddCollection ns={namespace} owner={owner} viewer={viewer} />
         </Box>}
       <MediaList
         items={items}
         pinned={pinsHere ? pinned : []}
+        drafts={drafts}
         namespace={namespace}
         tab={tab}
         viewer={viewer}
         total={total}
         fetchList={next}
         handleView={handleView}
-        isEmpty={answered && !error && total === 0}
+        isEmpty={answered && !error && total === 0 && drafts.length === 0}
       />
     </>
   );

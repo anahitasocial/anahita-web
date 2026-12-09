@@ -20,6 +20,8 @@ import utils from '../../../utils';
 import perms from '../../../permissions';
 import postCounts from '../../../components/PostCounts';
 import i18n from '../../../languages';
+import collectionKinds from '../../../utils/collectionKinds';
+import { DraftChip } from '../../collections/PublishDraft';
 
 const { getNamespace } = utils.node;
 
@@ -58,6 +60,27 @@ const MediaListItem = ({
           <Typography component="span" variant="body2" color="textSecondary">
             {` · ${i18n.t('composer:library.only')}`}
           </Typography>
+        }
+        actions={[]}
+      />
+    );
+  }
+
+  // A draft collection, in its maker's list alone (roadmap row 66): said
+  // so beside its audience, and with nothing to like, answer, repost or
+  // share, which nobody else could see.
+  if (medium.draft && collectionKinds.isKind(namespace)) {
+    return (
+      <MediumCard
+        medium={medium}
+        handleView={handleView}
+        opensInView={opensInView}
+        menu={<MediumMenu medium={medium} viewer={viewer} inline />}
+        access={
+          <>
+            <DraftChip medium={medium} />
+            {canEditMedium && medium.access && <Access medium={medium} />}
+          </>
         }
         actions={[]}
       />

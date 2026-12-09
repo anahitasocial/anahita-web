@@ -24,6 +24,8 @@ export default {
     // The profile whose collections the list is, where the post is on another.
     whose: 'Colecciones de quién',
     new: 'Nueva colección',
+    button: 'Agregar colección',
+    make: 'Crear',
     newPlaceholder: 'Título',
     newLabel: 'Título de la nueva colección',
     search: 'Buscar en tus colecciones',
@@ -82,12 +84,6 @@ export default {
     publish: 'Publicar',
     published: 'Publicada',
     failed: 'No funcionó. Inténtalo de nuevo.',
-  },
-  // The viewer's drafts, first in a profile's Collections tab, and its +.
-  drafts: {
-    title: 'Borradores',
-    explain: 'Solo tú los ves hasta que los publiques.',
-    make: 'Crear',
   },
   // The Narrow card above a collection's posts (roadmap row 204).
   narrow: {
