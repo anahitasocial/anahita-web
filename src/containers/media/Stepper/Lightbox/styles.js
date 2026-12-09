@@ -13,8 +13,15 @@ export default (theme) => {
       minHeight: 0,
       overflowY: 'auto',
       backgroundColor: theme.palette.background.default,
+      // Its scrollbar's room kept, there or not, so that stepping from a
+      // long post to a short one moves nothing sideways (the user,
+      // 2026-12-08): a scrollbar that takes room, on a Mac with a mouse,
+      // moved a centred card by half its width.
+      scrollbarGutter: 'stable',
       [theme.breakpoints.up('md')]: {
         overflow: 'hidden',
+        // Its columns scroll there, each keeping its own room.
+        scrollbarGutter: 'auto',
       },
     },
     mediaPane: {
@@ -193,6 +200,8 @@ export default (theme) => {
     details: {
       height: PANE_HEIGHT,
       overflowY: 'auto',
+      // As the root's: the same width, scrolling or not.
+      scrollbarGutter: 'stable',
       [theme.breakpoints.down('md')]: {
         height: 'auto',
         overflowY: 'visible',

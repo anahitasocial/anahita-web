@@ -38,6 +38,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    as a photo is; on a mobile it is a card to read, swiped to the next
    post. The lightbox's bar names a post by its words, not its Markdown.
 
+### Fixed
+
+- **The lightbox no longer shifts sideways** stepping from a long post
+  to a short one, where scrollbars take room (a Mac with a mouse).
+- **The lightbox's left edge is no longer cut off** on a narrow screen:
+  its bar's Home button stood 4 pixels past the edge.
+
 ## v1.4.1 Birth, 2026-12-08
 
 Works with Anahita Services v1.13.0 or later; v1.13.2 for Download in

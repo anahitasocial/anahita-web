@@ -40,10 +40,13 @@ const { getURL } = utils.node;
 
 const styles = (theme) => {
   return {
+    // Room for its first and last buttons' `edge`, which take 12 pixels
+    // of it: with 8, Home stood 4 pixels past the screen's edge, and the
+    // lightbox scrolled sideways by as much, cut off on the left.
     toolbar: {
       flexShrink: 0,
-      paddingLeft: theme.spacing(1),
-      paddingRight: theme.spacing(1),
+      paddingLeft: theme.spacing(2),
+      paddingRight: theme.spacing(2),
     },
     title: {
       flexGrow: 1,
