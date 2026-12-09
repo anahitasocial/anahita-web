@@ -23,6 +23,7 @@ export default {
     new: 'Neue Zeitleiste',
     button: 'Zeitleiste hinzufügen',
     make: 'Erstellen',
+    description: 'Beschreibung',
     newPlaceholder: 'Titel',
     newLabel: 'Titel der neuen Zeitleiste',
     search: 'In deinen Zeitleisten suchen',

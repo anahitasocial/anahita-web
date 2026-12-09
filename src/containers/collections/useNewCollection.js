@@ -5,6 +5,8 @@ import audience from '../../utils/audience';
 
 // The longest title a collection may have (anahita-services).
 export const TITLE_MAX = 100;
+// The longest description (anahita-services, `content`).
+export const DESCRIPTION_MAX = 8000;
 
 // A new collection on a profile, `place`, as a draft (roadmap row 66,
 // decision 49): its title, and who can see it, chosen as a post's audience
@@ -16,6 +18,9 @@ export const TITLE_MAX = 100;
 //   fresh.make(generate.sent)   // a timeline, auto-generated
 const useNewCollection = (ns, place, viewer) => {
   const [title, setTitle] = useState('');
+  // What it gathers, if it says, as Markdown: asked for where it is made
+  // from a profile's tab, not in Add to collection.
+  const [description, setDescription] = useState('');
   const [access, setAccess] = useState(() => {
     return place ? audience.defaultFor(place, viewer) : '';
   });
@@ -31,6 +36,7 @@ const useNewCollection = (ns, place, viewer) => {
 
   const reset = () => {
     setTitle('');
+    setDescription('');
   };
 
   // The draft made, as the server answers it; refused, the promise is too.
@@ -43,8 +49,12 @@ const useNewCollection = (ns, place, viewer) => {
     }
     setMaking(true);
     const fields = { title: words, access, draft: true };
+    if (description.trim()) {
+      fields.content = description.trim();
+    }
     const call = generate ?
-      apis[ns].addGenerated({ ...fields, generate }, place) :
+      // What happened last first, as in a feed (the user, 2026-12-09).
+      apis[ns].addGenerated({ ...fields, newestFirst: true, generate }, place) :
       apis[ns].add(fields, place);
     return call
       .then(({ data }) => {
@@ -58,6 +68,8 @@ const useNewCollection = (ns, place, viewer) => {
   return {
     title,
     setTitle,
+    description,
+    setDescription,
     access,
     setAccess,
     options: place ? audience.optionsFor(place, viewer) : [],

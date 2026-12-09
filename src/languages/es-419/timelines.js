@@ -23,6 +23,7 @@ export default {
     new: 'Nueva cronología',
     button: 'Agregar cronología',
     make: 'Crear',
+    description: 'Descripción',
     newPlaceholder: 'Título',
     newLabel: 'Título de la nueva cronología',
     search: 'Buscar en tus cronologías',

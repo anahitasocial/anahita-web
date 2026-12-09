@@ -2001,13 +2001,15 @@ in the feed's.
 ### Drafts and Publish
 
 A collection is made a draft, from Add to collection or from **Add
-collection** (**Add timeline** in the Timelines tab), one full-width button
-first in the tab for whoever may make one there; it opens a small dialog of
-a title and who can see it, and, made, the draft's page
+collection** (**Add timeline** in the Timelines tab), one full-width button,
+with no card around it, first in the tab for whoever may make one there; it opens a small dialog of
+a title, a description and who can see it, and, made, the draft's page
 (`collections/AddCollection.jsx`). The viewer's own drafts come first in
 the tab's list, each card with its **Draft** chip and none of a post's
 buttons (`collections/useDrafts.js`, `media/Browse/ListItem.jsx`). Nobody else sees a draft, and nothing is sent
-until it is published. Its page has a **Draft** chip beside its date and,
+until it is published. Its page has a **Draft** chip beside its date,
+filled amber, the colour a draft is commonly marked with and not
+Anahita's red, and,
 in place of a post's buttons, a line saying only its maker sees it and
 **Publish**, full width, which publishes it (`POST
 /collections/:id/publish`) and reads it again (`collections/PublishDraft.jsx`;
@@ -2021,7 +2023,7 @@ Add timeline's dialog has **Auto-generate** (roadmap row 203): ticked, it
 asks for a start and an end, hashtags, locations and kinds of post, counts
 the posts they would gather as they change (`POST
 /timelines/generate/preview`), and **Generate** makes the draft with them
-in it (`collections/useGenerate.js`, `api/collections.js`
+in it, newest first (`collections/useGenerate.js`, `api/collections.js`
 `previewGenerate` and `addGenerated`, sent as JSON). The fields are the
 custom feed form's own (`feeds/TermsFields.jsx`, used by `FormFilters.jsx`
 too), and the terms a feed's definition made by `utils/customFeeds`, so a

@@ -26,6 +26,7 @@ export default {
     new: 'Neue Sammlung',
     button: 'Sammlung hinzufügen',
     make: 'Erstellen',
+    description: 'Beschreibung',
     newPlaceholder: 'Titel',
     newLabel: 'Titel der neuen Sammlung',
     search: 'In deinen Sammlungen suchen',

@@ -4,8 +4,6 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -26,7 +24,7 @@ import customFeeds from '../../utils/customFeeds';
 import AudienceButton from '../../components/AudienceButton';
 import { HashtagsField, KindTicks, LocationsField } from '../feeds/TermsFields';
 import useGenerate from './useGenerate';
-import useNewCollection, { TITLE_MAX } from './useNewCollection';
+import useNewCollection, { DESCRIPTION_MAX, TITLE_MAX } from './useNewCollection';
 
 // Whether the viewer may make a collection of a kind on a profile: their
 // own, or one where they may post that kind (`authorized.composers`).
@@ -159,6 +157,19 @@ export const AddDialog = ({
             onChange={(event) => { fresh.setTitle(event.target.value); }}
             slotProps={{ htmlInput: { maxLength: TITLE_MAX, enterKeyHint: 'done' } }}
           />
+          {/* Three lines high whatever is written: it scrolls rather than
+              moves what is under it. */}
+          <TextField
+            fullWidth
+            multiline
+            rows={3}
+            margin="dense"
+            label={i18n.t(`${ns}:add.description`)}
+            value={fresh.description}
+            disabled={fresh.making}
+            onChange={(event) => { fresh.setDescription(event.target.value); }}
+            slotProps={{ htmlInput: { maxLength: DESCRIPTION_MAX } }}
+          />
           <AudienceButton
             actor={owner}
             viewer={viewer}
@@ -212,7 +223,8 @@ AddDialog.propTypes = {
 
 // Add collection, or Add timeline, first in a profile's tab of them, for
 // whoever may make one there (roadmap row 66): one button, the way to a
-// new draft. The viewer's drafts are in the list under it, first.
+// new draft, on its own, with no card around it (the user, 2026-12-09).
+// The viewer's drafts are in the list under it, first.
 const AddCollection = ({ ns, owner, viewer }) => {
   const [adding, setAdding] = useState(false);
   const kind = collectionKinds.byNamespace(ns);
@@ -222,17 +234,15 @@ const AddCollection = ({ ns, owner, viewer }) => {
   }
 
   return (
-    <Card>
-      <CardActions>
-        <Button
-          fullWidth
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={() => { setAdding(true); }}
-        >
-          {i18n.t(`${ns}:add.button`)}
-        </Button>
-      </CardActions>
+    <>
+      <Button
+        fullWidth
+        variant="contained"
+        startIcon={<AddIcon />}
+        onClick={() => { setAdding(true); }}
+      >
+        {i18n.t(`${ns}:add.button`)}
+      </Button>
       {adding &&
         <AddDialog
           ns={ns}
@@ -240,7 +250,7 @@ const AddCollection = ({ ns, owner, viewer }) => {
           viewer={viewer}
           onClose={() => { setAdding(false); }}
         />}
-    </Card>
+    </>
   );
 };
 

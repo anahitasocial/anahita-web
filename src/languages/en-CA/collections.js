@@ -26,6 +26,7 @@ export default {
     new: 'New collection',
     button: 'Add collection',
     make: 'Create',
+    description: 'Description',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new collection',
     search: 'Search your collections',

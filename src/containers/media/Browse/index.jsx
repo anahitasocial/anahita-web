@@ -84,11 +84,11 @@ const MediaBrowse = ({
           handleClose={handleClose}
         />
       )}
-      {/* Add collection, or Add timeline (roadmap row 66). On a mobile it
-          meets the first card at a line, as every card there does (the
-          user, 2026-12-08); apart on a wider screen. */}
+      {/* Add collection, or Add timeline (roadmap row 66), a button on
+          its own: on a mobile, where the cards meet the screen's edges,
+          a step in from them. */}
       {makes &&
-        <Box sx={{ mb: { xs: 0, sm: 2 } }}>
+        <Box sx={{ p: { xs: 2, sm: 0 }, mb: { sm: 2 } }}>
           <AddCollection ns={namespace} owner={owner} viewer={viewer} />
         </Box>}
       <MediaList

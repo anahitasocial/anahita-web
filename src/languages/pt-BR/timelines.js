@@ -23,6 +23,7 @@ export default {
     new: 'Nova linha do tempo',
     button: 'Adicionar linha do tempo',
     make: 'Criar',
+    description: 'Descrição',
     newPlaceholder: 'Título',
     newLabel: 'Título da nova linha do tempo',
     search: 'Buscar nas suas linhas do tempo',

@@ -30,6 +30,7 @@ export default {
     new: 'New timeline',
     button: 'Add timeline',
     make: 'Create',
+    description: 'Description',
     newPlaceholder: 'Title',
     newLabel: 'Title of the new timeline',
     search: 'Search your timelines',

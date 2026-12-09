@@ -143,6 +143,14 @@ describe('Add collection, Add timeline and Publish', () => {
     });
   };
 
+  const typeArea = (field, text) => {
+    const setValue = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+    act(() => {
+      setValue.call(field, text);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  };
+
   const buttonNamed = (name) => {
     return [...document.querySelectorAll('button')].find((each) => {
       return each.textContent.trim() === name || each.getAttribute('aria-label') === name;
@@ -196,11 +204,14 @@ describe('Add collection, Add timeline and Publish', () => {
 
     type(document.querySelector('[role=dialog] input[type=text]'), '  Stations ');
     expect(create.disabled).toBe(false);
+    typeArea(document.querySelector('[role=dialog] textarea:not([aria-hidden])'), ' Every one we docked at. ');
     act(() => { create.click(); });
     await settle();
 
     expect(apis.collections.add).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Stations', draft: true, access: expect.any(String) }),
+      expect.objectContaining({
+        title: 'Stations', content: 'Every one we docked at.', draft: true, access: expect.any(String),
+      }),
       naomi,
     );
     expect(apis.collections.add.mock.calls[0][0].access).not.toBe('');
