@@ -3,7 +3,7 @@ import React from 'react';
 import ArticleIcon from '@mui/icons-material/ArticleOutlined';
 import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
 import CollectionIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
-import TimelineIcon from '@mui/icons-material/TimelineOutlined';
+import TimelineIcon from '@mui/icons-material/ViewTimelineOutlined';
 import EventIcon from '@mui/icons-material/EventOutlined';
 import FollowersIcon from '@mui/icons-material/PeopleOutlined';
 import GroupsIcon from '@mui/icons-material/GroupWorkOutlined';

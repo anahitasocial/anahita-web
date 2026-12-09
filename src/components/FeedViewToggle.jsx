@@ -9,7 +9,7 @@ import StreamIcon from '@mui/icons-material/ViewStreamOutlined';
 import BesideIcon from '@mui/icons-material/VerticalSplitOutlined';
 // Masonry: MUI's Dashboard, tiles of unequal sizes.
 import MasonryIcon from '@mui/icons-material/DashboardOutlined';
-import TimelineIcon from '@mui/icons-material/TimelineOutlined';
+import TimelineIcon from '@mui/icons-material/ViewTimelineOutlined';
 
 import i18n from '../languages';
 import { COLUMNS, STREAM } from '../containers/feeds/useFeedView';
