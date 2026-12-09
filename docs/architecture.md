@@ -1889,20 +1889,22 @@ server offers: Collections and Timelines.
 
 ### Timelines
 
-A timeline is the second kind (roadmap row 66, decisions 27 to 29, 56 and
-57): each post in it has a date, as precise as it is known (a year, a
-month, a day, or a day and time), and a short label of at most 40 letters
-(`utils/timelineDates.js`: how each is shown, their order, and the
+A timeline is the second kind (roadmap row 66, decisions 27 to 29 and 56
+to 58): each post in it has a date, as precise as it is known (a year, a
+month, a day, or a day and time), and may have a caption, as a gallery's
+wall card beside a work, of at most 500 letters
+(`utils/timelineDates.js`: how each date is shown, their order, and the
 browser's own input for each precision). **Add to timeline**, its own item
 in a post's menu, opens the same dialog as Add to collection; a post goes
-in at its own date, with no label. Its page shows the posts down one line
+in at its own date, with no caption. Its page shows the posts down one line
 of dates with MUI's Timeline (`@mui/lab`, `collections/TimelineList.jsx`),
 in the order the server keeps them, each a small card, its picture in a
-square beside what it is called, that opens the post in the light box,
-so that the events are followed at a glance (the user, 2026-12-08). In
-its second view, called Timeline, on a wide screen, the cards alternate
-on either side of the line, each picture by the line and each date and
-label across from its card; in Side by side and on a mobile, the line is
+square beside its caption, whole and with its lines, or else what the
+post is called, cut at three lines, that opens the post in the light
+box, so that the events are followed at a glance (the user, 2026-12-08).
+In its second view, called Timeline, on a wide screen, the cards
+alternate on either side of the line, each picture by the line and each
+date across from its card; in Side by side and on a mobile, the line is
 at the left and each date above its card. A minute is shown in the
 viewer's own time. Oldest first or newest first is the timeline's own
 setting, so that everybody reads it in the same order: whoever may change
@@ -1910,6 +1912,14 @@ it turns it over with the button among the page's views, which says the
 order it is in (`collections/TimelineOrder.jsx`, `newest_first` sent with
 its title and description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
+
+A card's ⋮, for whoever may change the timeline, has **Add caption**, or
+**Edit caption** and **Remove caption** (`collections/TimelineCaption.jsx`).
+The caption is written in one field, as a reply is: Enter saves, Shift and
+Enter make a new line. It is sent alone (`PUT
+/timelines/:id/items/:post_id` `{caption}`, empty to remove it), and is
+the timeline's: the post itself does not change, and the same post may have
+another caption in another timeline (decision 58).
 
 ### Adding to a collection
 
@@ -1989,12 +1999,12 @@ for). If the collection's posts changed meanwhile, the server refuses the
 order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 
 A timeline's Arrange has no handles: its dates keep the order. Each row
-shows its date and label under it, and a button at its end opens **Date and
-label** (`collections/DatedDialog.jsx`): how precise, the date in the
-browser's own input for that precision, and the label; Done puts the row
-in its new place. Save sends each changed post with its date
-(`PUT /timelines/:id/items/:post_id` `{date, precision, label}`), and the
-server orders them again.
+shows its date under it, and a button at its end opens **Date**
+(`collections/DatedDialog.jsx`): how precise, and the date in the
+browser's own input for that precision; Done puts the row in its new
+place. Save sends each changed post with its date alone
+(`PUT /timelines/:id/items/:post_id` `{date, precision}`), so its caption
+stays, and the server orders them again.
 
 ### A collection in the light box
 

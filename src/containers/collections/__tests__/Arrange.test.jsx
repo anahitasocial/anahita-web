@@ -151,7 +151,7 @@ describe('Arrange, in a timeline', () => {
     apis.timelines.browseItems.mockResolvedValue({
       data: {
         data: [
-          { id: 1, title: 'Ceres', author: amos, dated: { date: '2350', precision: 'year', label: 'Far ahead' } },
+          { id: 1, title: 'Ceres', author: amos, dated: { date: '2350', precision: 'year', caption: 'Far ahead' } },
           { id: 2, title: 'Eros', author: amos, dated: { date: '2351-04', precision: 'month' } },
         ],
       },
@@ -164,7 +164,7 @@ describe('Arrange, in a timeline', () => {
     vi.clearAllMocks();
   });
 
-  it('shows each date and label, with no handle, and a way to change them', async () => {
+  it('shows each date, with no handle, and a way to change it', async () => {
     act(() => {
       root.render(
         <ThemeProvider theme={createTheme()}>
@@ -179,7 +179,7 @@ describe('Arrange, in a timeline', () => {
     });
 
     const rows = [...document.querySelectorAll('li')].map((each) => { return each.textContent; });
-    expect(rows[0]).toContain('2350 · Far ahead');
+    expect(rows[0]).toContain('Ceres2350');
     expect(rows[1]).toContain('April 2351');
     expect(document.querySelectorAll('[aria-roledescription=sortable]').length).toBe(0);
     expect(document.querySelectorAll('[aria-label^="Change the date of"]').length).toBe(2);

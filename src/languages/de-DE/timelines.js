@@ -20,7 +20,7 @@ export default {
   arrange: {
     menu: 'Anordnen',
     title: 'Anordnen',
-    explain: 'Die Beiträge stehen in der Reihenfolge ihrer Daten. Ändere ein Datum oder eine Beschriftung und speichere dann.',
+    explain: 'Die Beiträge stehen in der Reihenfolge ihrer Daten. Ändere ein Datum und speichere dann.',
     handle: '{{name}} verschieben',
     instructions: 'Um einen Beitrag aufzunehmen, drück die Leertaste oder Eingabe. Verschieb ihn mit den Pfeiltasten und drück dann erneut Leertaste oder Eingabe, um ihn abzulegen, oder Escape, um abzubrechen.',
     picked: '{{name}} aufgenommen.',
@@ -33,7 +33,7 @@ export default {
     edit: 'Datum von {{name}} ändern',
   },
   dated: {
-    title: 'Datum und Beschriftung',
+    title: 'Datum',
     precision: 'Wie genau',
     precisions: {
       year: 'Jahr',
@@ -43,9 +43,21 @@ export default {
     },
     date: 'Datum',
     invalid: 'Kein Datum',
-    label: 'Beschriftung',
-    labelHelp: 'Ein paar Worte, etwa „Start“',
     done: 'Fertig',
+  },
+  // A post's caption in this timeline, as a gallery's wall card beside a
+  // work (decision 58), from the ⋮ on its card.
+  caption: {
+    add: 'Bildtext hinzufügen',
+    edit: 'Bildtext bearbeiten',
+    remove: 'Bildtext entfernen',
+    title: 'Bildtext',
+    placeholder: 'Schreib einen Bildtext',
+    help: 'Was Besucher daneben lesen, wie an der Wand einer Galerie. Nur in dieser Zeitleiste: Der Beitrag ändert sich nicht.',
+    saved: 'Bildtext gespeichert',
+    removed: 'Bildtext entfernt',
+    failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+    tooLong: 'Höchstens 500 Zeichen',
   },
   pin: {
     pin: 'In Zeitleisten anheften',

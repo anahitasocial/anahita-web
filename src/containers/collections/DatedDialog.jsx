@@ -13,21 +13,19 @@ import TextField from '@mui/material/TextField';
 import i18n from '../../languages';
 import {
   DAY,
-  LABEL_MAX,
   PRECISIONS,
   datedFrom,
   inputTypeOf,
   inputValueOf,
 } from '../../utils/timelineDates';
 
-// A post's date in a timeline and its label, from Arrange (roadmap row 66,
+// A post's date in a timeline, from Arrange (roadmap row 66,
 // decision 57): how precise the date is, the date in the browser's own
-// input for that precision, and a few words. Nothing is saved here: Done
-// gives them back to Arrange, which saves them with the rest.
+// input for that precision. Nothing is saved here: Done gives it back to
+// Arrange, which saves it with the rest.
 const DatedDialog = ({ dated = null, onDone, onClose }) => {
   const [precision, setPrecision] = useState((dated && dated.precision) || DAY);
   const [value, setValue] = useState(inputValueOf(dated, precision));
-  const [label, setLabel] = useState((dated && dated.label) || '');
   const [touched, setTouched] = useState(false);
 
   const read = datedFrom(value, precision);
@@ -43,7 +41,8 @@ const DatedDialog = ({ dated = null, onDone, onClose }) => {
   const handleDone = () => {
     setTouched(true);
     if (read) {
-      onDone({ ...read, label: label.trim() });
+      // Its caption stays as it is.
+      onDone({ ...dated, ...read });
     }
   };
 
@@ -84,13 +83,6 @@ const DatedDialog = ({ dated = null, onDone, onClose }) => {
               htmlInput: precision === 'year' ? { min: 1, max: 9999, step: 1 } : {},
             }}
           />
-          <TextField
-            label={i18n.t('timelines:dated.label')}
-            value={label}
-            onChange={(event) => { setLabel(event.target.value.slice(0, LABEL_MAX)); }}
-            helperText={i18n.t('timelines:dated.labelHelp')}
-            slotProps={{ htmlInput: { maxLength: LABEL_MAX, dir: 'auto' } }}
-          />
         </Stack>
       </DialogContent>
       <DialogActions>
@@ -109,9 +101,9 @@ DatedDialog.propTypes = {
   dated: PropTypes.shape({
     date: PropTypes.string,
     precision: PropTypes.string,
-    label: PropTypes.string,
+    caption: PropTypes.string,
   }),
-  // Given the new date and label.
+  // Given the new date.
   onDone: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
 };

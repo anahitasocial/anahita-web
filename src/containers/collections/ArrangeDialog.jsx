@@ -76,18 +76,18 @@ export const moved = (ids, activeId, overId) => {
   return arrayMove(ids, ids.indexOf(activeId), ids.indexOf(overId));
 };
 
-// A dated post's date and label, in a row of Arrange.
+// A dated post's date, in a row of Arrange.
 const datedLine = (dated) => {
   if (!dated) {
     return ' ';
   }
-  return [formatDated(dated), dated.label].filter(Boolean).join(' · ');
+  return formatDated(dated);
 };
 
 // One post, a row of one height, dragged by its handle: the rest of the
 // row is left to scroll the list with, on a touch screen. In a timeline,
-// where the dates keep the order, there is no handle: its date and label
-// under it instead, and a button at its end to change them.
+// where the dates keep the order, there is no handle: its date under it
+// instead, and a button at its end to change it.
 const Row = ({
   post, ns, disabled, dated = null, onDate = null,
 }) => {
@@ -187,7 +187,7 @@ const ArrangeDialog = ({ collection, onClose }) => {
   const [posts, setPosts] = useState(null);
   const [ids, setIds] = useState([]);
   const [saving, setSaving] = useState(false);
-  // A timeline's: each post's date and label, as changed here, and the
+  // A timeline's: each post's date, as changed here, and the
   // post whose are being changed.
   const isDated = Boolean(collectionKinds.of(collection)?.dated);
   const [dates, setDates] = useState({});
@@ -250,7 +250,7 @@ const ArrangeDialog = ({ collection, onClose }) => {
   };
 
   const original = (posts || []).map((post) => { return post.id; });
-  // A timeline's posts whose date or label changed here.
+  // A timeline's posts whose date changed here.
   const redated = (posts || []).filter((post) => {
     return JSON.stringify(dates[post.id] || null) !== JSON.stringify(post.dated || null);
   });
@@ -269,7 +269,8 @@ const ArrangeDialog = ({ collection, onClose }) => {
     setSaving(true);
     // One after another: each put re-arranges the timeline.
     redated.reduce((done, post) => {
-      return done.then(() => { return apis[ns].putItem(collection.id, post.id, dates[post.id]); });
+      const { date, precision } = dates[post.id];
+      return done.then(() => { return apis[ns].putItem(collection.id, post.id, { date, precision }); });
     }, Promise.resolve()).then(() => {
       announceItemsChanged(collection.id);
       dispatch(actions.app.alert.success(i18n.t(`${ns}:arrange.saved`)));

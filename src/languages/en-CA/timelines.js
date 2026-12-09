@@ -25,11 +25,11 @@ export default {
     suggested: 'Suggested',
   },
   // Arrange, in a timeline's menu: its posts in the order of their dates,
-  // each date and label edited there.
+  // each date changed there.
   arrange: {
     menu: 'Arrange',
     title: 'Arrange',
-    explain: 'Posts go in the order of their dates. Change a date or a label, then save.',
+    explain: 'Posts go in the order of their dates. Change a date, then save.',
     handle: 'Move {{name}}',
     instructions: 'To pick a post up, press Space or Enter. Move it with the arrow keys, then press Space or Enter again to drop it, or Escape to cancel.',
     picked: 'Picked up {{name}}.',
@@ -42,9 +42,9 @@ export default {
     // The button on each row, and its name for a screen reader.
     edit: 'Change the date of {{name}}',
   },
-  // A post's date and label, from Arrange.
+  // A post's date, from Arrange.
   dated: {
-    title: 'Date and label',
+    title: 'Date',
     precision: 'How precise',
     precisions: {
       year: 'Year',
@@ -54,9 +54,21 @@ export default {
     },
     date: 'Date',
     invalid: 'Not a date',
-    label: 'Label',
-    labelHelp: 'A few words, as “Launch”',
     done: 'Done',
+  },
+  // A post's caption in this timeline, as a gallery's wall card beside a
+  // work (decision 58), from the ⋮ on its card.
+  caption: {
+    add: 'Add caption',
+    edit: 'Edit caption',
+    remove: 'Remove caption',
+    title: 'Caption',
+    placeholder: 'Write a caption',
+    help: 'What a visitor reads beside it, as on a gallery wall. Only in this timeline: the post doesn’t change.',
+    saved: 'Caption saved',
+    removed: 'Caption removed',
+    failed: 'That didn’t work. Try again.',
+    tooLong: 'At most 500 letters',
   },
   pin: {
     pin: 'Pin to Timelines',

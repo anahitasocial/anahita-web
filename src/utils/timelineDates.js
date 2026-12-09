@@ -2,9 +2,10 @@ import moment from 'moment';
 
 // A post's date in a timeline (roadmap row 66, decisions 16 and 28), as
 // the services keep it (anahita-services anahita-libs/timelines): a date
-// as precise as it is known, and a short label.
+// as precise as it is known, and a caption of the curator's, as a
+// gallery's wall card (decision 58).
 //
-//   { date: '1912', precision: 'year', label: 'Sinking' }
+//   { date: '1912', precision: 'year', caption: 'The Titanic sails' }
 //   { date: '1912-04' , precision: 'month' }
 //   { date: '1912-04-15', precision: 'day' }
 //   { date: '1969-07-20T20:17Z', precision: 'minute' }   with its zone
@@ -20,8 +21,8 @@ export const DAY = 'day';
 export const MINUTE = 'minute';
 export const PRECISIONS = [YEAR, MONTH, DAY, MINUTE];
 
-// The most letters a label has, as the server holds it.
-export const LABEL_MAX = 40;
+// The most letters a caption has, as the server holds it.
+export const CAPTION_MAX = 500;
 
 const RANK = {
   [YEAR]: 0, [MONTH]: 1, [DAY]: 2, [MINUTE]: 3,

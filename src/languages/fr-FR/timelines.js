@@ -20,7 +20,7 @@ export default {
   arrange: {
     menu: 'Organiser',
     title: 'Organiser',
-    explain: 'Les publications suivent l’ordre de leurs dates. Changez une date ou un libellé, puis enregistrez.',
+    explain: 'Les publications suivent l’ordre de leurs dates. Changez une date, puis enregistrez.',
     handle: 'Déplacer {{name}}',
     instructions: 'Pour prendre une publication, appuyez sur Espace ou Entrée. Déplacez-la avec les flèches, puis appuyez de nouveau sur Espace ou Entrée pour la poser, ou sur Échap pour annuler.',
     picked: '{{name}} pris.',
@@ -33,7 +33,7 @@ export default {
     edit: 'Changer la date de {{name}}',
   },
   dated: {
-    title: 'Date et libellé',
+    title: 'Date',
     precision: 'Précision',
     precisions: {
       year: 'Année',
@@ -43,9 +43,21 @@ export default {
     },
     date: 'Date',
     invalid: 'Ce n’est pas une date',
-    label: 'Libellé',
-    labelHelp: 'Quelques mots, comme « Lancement »',
     done: 'OK',
+  },
+  // A post's caption in this timeline, as a gallery's wall card beside a
+  // work (decision 58), from the ⋮ on its card.
+  caption: {
+    add: 'Ajouter un cartel',
+    edit: 'Modifier le cartel',
+    remove: 'Retirer le cartel',
+    title: 'Cartel',
+    placeholder: 'Écrivez un cartel',
+    help: 'Ce qu’un visiteur lit à côté, comme au mur d’une galerie. Dans cette chronologie seulement : la publication ne change pas.',
+    saved: 'Cartel enregistré',
+    removed: 'Cartel retiré',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+    tooLong: '500 lettres au plus',
   },
   pin: {
     pin: 'Épingler aux chronologies',

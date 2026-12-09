@@ -20,7 +20,7 @@ export default {
   arrange: {
     menu: 'Ordenar',
     title: 'Ordenar',
-    explain: 'Las publicaciones siguen el orden de sus fechas. Cambia una fecha o una etiqueta y luego guarda.',
+    explain: 'Las publicaciones siguen el orden de sus fechas. Cambia una fecha y luego guarda.',
     handle: 'Mover {{name}}',
     instructions: 'Para tomar una publicación, presiona Espacio o Intro. Muévela con las flechas y presiona de nuevo Espacio o Intro para soltarla, o Escape para cancelar.',
     picked: '{{name}} tomada.',
@@ -33,7 +33,7 @@ export default {
     edit: 'Cambiar la fecha de {{name}}',
   },
   dated: {
-    title: 'Fecha y etiqueta',
+    title: 'Fecha',
     precision: 'Qué tan precisa',
     precisions: {
       year: 'Año',
@@ -43,9 +43,21 @@ export default {
     },
     date: 'Fecha',
     invalid: 'No es una fecha',
-    label: 'Etiqueta',
-    labelHelp: 'Unas pocas palabras, como “Lanzamiento”',
     done: 'Listo',
+  },
+  // A post's caption in this timeline, as a gallery's wall card beside a
+  // work (decision 58), from the ⋮ on its card.
+  caption: {
+    add: 'Agregar cédula',
+    edit: 'Editar cédula',
+    remove: 'Quitar cédula',
+    title: 'Cédula',
+    placeholder: 'Escribe una cédula',
+    help: 'Lo que un visitante lee al lado, como en el muro de una galería. Solo en esta cronología: la publicación no cambia.',
+    saved: 'Cédula guardada',
+    removed: 'Cédula quitada',
+    failed: 'No funcionó. Inténtalo de nuevo.',
+    tooLong: '500 letras como máximo',
   },
   pin: {
     pin: 'Fijar en Cronologías',

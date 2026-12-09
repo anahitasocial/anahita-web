@@ -20,7 +20,7 @@ export default {
   arrange: {
     menu: 'Organizar',
     title: 'Organizar',
-    explain: 'As publicações seguem a ordem das datas. Mude uma data ou um rótulo e depois salve.',
+    explain: 'As publicações seguem a ordem das datas. Mude uma data e depois salve.',
     handle: 'Mover {{name}}',
     instructions: 'Para pegar uma publicação, pressione Espaço ou Enter. Mova com as setas e pressione Espaço ou Enter de novo para soltar, ou Esc para cancelar.',
     picked: '{{name}} pega.',
@@ -33,7 +33,7 @@ export default {
     edit: 'Mudar a data de {{name}}',
   },
   dated: {
-    title: 'Data e rótulo',
+    title: 'Data',
     precision: 'Precisão',
     precisions: {
       year: 'Ano',
@@ -43,9 +43,21 @@ export default {
     },
     date: 'Data',
     invalid: 'Não é uma data',
-    label: 'Rótulo',
-    labelHelp: 'Poucas palavras, como “Lançamento”',
     done: 'Pronto',
+  },
+  // A post's caption in this timeline, as a gallery's wall card beside a
+  // work (decision 58), from the ⋮ on its card.
+  caption: {
+    add: 'Adicionar legenda',
+    edit: 'Editar legenda',
+    remove: 'Remover legenda',
+    title: 'Legenda',
+    placeholder: 'Escreva uma legenda',
+    help: 'O que um visitante lê ao lado, como na parede de uma galeria. Só nesta linha do tempo: a publicação não muda.',
+    saved: 'Legenda salva',
+    removed: 'Legenda removida',
+    failed: 'Não deu certo. Tente de novo.',
+    tooLong: 'No máximo 500 letras',
   },
   pin: {
     pin: 'Fixar em Linhas do tempo',

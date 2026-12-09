@@ -17,14 +17,22 @@ const collections = (ns) => {
   };
 
   // A post put at the end of a collection, or taken out of it. In a
-  // timeline, `dated` gives its date, precision and label; left out, a
-  // post goes in at its own date, and one in already keeps its own.
+  // timeline, `dated` gives its date and precision, its caption, or both;
+  // what is left out stays as it is, and a post goes in at its own date.
+  // An empty caption takes it away.
   const putItem = (id, postId, dated = null) => {
-    return axios.put(`/${ns}/${id}/items/${postId}`, dated ? {
-      date: dated.date,
-      precision: dated.precision,
-      label: dated.label || '',
-    } : undefined);
+    if (!dated) {
+      return axios.put(`/${ns}/${id}/items/${postId}`);
+    }
+    const body = {};
+    if (dated.date) {
+      body.date = dated.date;
+      body.precision = dated.precision;
+    }
+    if (dated.caption !== undefined) {
+      body.caption = dated.caption;
+    }
+    return axios.put(`/${ns}/${id}/items/${postId}`, body);
   };
 
   const deleteItemFrom = (id, postId) => {

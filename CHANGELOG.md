@@ -13,9 +13,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - **Timelines:** posts down a line of dates, each with its date as
   precise as it is known, a year, a month, a day or a day and time, and
-  a short label. Add to timeline is in a post's menu; a post goes in at
-  its own date, and Arrange changes a date or a label. A profile has a
-  Timelines tab. A timeline's page shows each post as a small card,
+  a caption of the curator's, as a gallery's wall card. Add to timeline
+  is in a post's menu; a post goes in at its own date, Arrange changes a
+  date, and a card's ⋮ adds, changes or removes its caption, in that
+  timeline alone. A profile has a Timelines tab. A timeline's page shows
+  each post as a small card,
   alternating on either side of the line on a wide screen, the dates
   across from them, or down one side on a mobile; a card opens the post
   in the light box. Oldest first or Newest first, a button on the page

@@ -14,6 +14,7 @@ import Progress from '../../components/Progress';
 import utils from '../../utils';
 import collectionKinds from '../../utils/collectionKinds';
 import TimelineList from './TimelineList';
+import { canArrange } from './useArrange';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
 
@@ -101,6 +102,8 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             posts={shown}
             wide={columns > 1}
             onOpen={(id) => { setViewing(id); }}
+            // Each card's ⋮ and its caption, for whoever may change it.
+            timeline={canArrange(viewer, collection) ? collection : null}
           />}
         {!dated &&
           <FixedColumns count={columns}>
