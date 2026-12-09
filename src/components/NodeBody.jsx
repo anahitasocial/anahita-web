@@ -10,6 +10,7 @@ import PostEmbed from './PostEmbed';
 import SmartLink from './SmartLink';
 import utils from '../utils';
 import embedsOf, { withoutEndingSpaces } from '../utils/embeds';
+import shortAddress from '../utils/shortAddress';
 
 // The words of a link, as it reads.
 const textOf = (node) => {
@@ -102,11 +103,17 @@ const Paragraph = ({ node, children, ...rest }) => {
 };
 
 // A link in what was written: within Anahita in the same tab, to another
-// site in a new one, marked (SmartLink).
+// site in a new one, marked (SmartLink). A bare address is drawn short,
+// its host and the start of its path, the whole of it in its tooltip
+// (utils/shortAddress.js).
 // `node` is the Markdown's own, and not passed on.
 const Anchor = ({
-  node, href = '', children = null, ...rest
+  node = null, href = '', children = null, ...rest
 }) => {
+  const short = shortAddress(textOf(node), href);
+  if (short) {
+    return <SmartLink href={href} {...rest} title={href}>{short}</SmartLink>;
+  }
   return <SmartLink href={href} {...rest}>{children}</SmartLink>;
 };
 

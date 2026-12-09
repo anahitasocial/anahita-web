@@ -2699,6 +2699,11 @@ hashtags, places, saved, a profile's tabs) and the feed's
    be copied, or the click was on a link or a button in it: a hashtag, a
    mention, an address. Ctrl-, ⌘- or a middle click opens it in a new tab.
    The title stays a real link for the keyboard and screen readers.
+   An address written bare in a post is drawn short, wherever a post's
+   words are: its host and the start of its path, without `https://` and
+   `www.`, 30 letters at most with "…", the whole address in its tooltip
+   and its link (`utils/shortAddress.js`, in `NodeBody`'s links; the
+   user, 2026-12-08). A link with words of its own keeps them.
 3. **Where it was posted,** a group or somebody else's profile, in the
    author's own line: "Rastin Mehr ▸ Sarah Noble", in place of the author's
    handle (`components/PostedOn.jsx`; the user, 2026-11-21). A row of its

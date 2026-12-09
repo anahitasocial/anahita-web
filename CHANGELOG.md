@@ -37,6 +37,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
    citations of its own page, beside its replies, Locations and Cited by
    as a photo is; on a mobile it is a card to read, swiped to the next
    post. The lightbox's bar names a post by its words, not its Markdown.
+5. **A long address in a post is drawn short:** its site and the start
+   of its path, then "…"; the link still goes to the whole address, shown
+   when pointed at.
 
 ### Fixed
 
