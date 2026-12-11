@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- Add to timeline, in a post's menu, has the icon the Timelines tab has.
+
 ## v1.6.0 Birth, 2026-12-09
 
 Works with Anahita Services v1.14.0 or later.

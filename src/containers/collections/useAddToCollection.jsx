@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import CollectIcon from '@mui/icons-material/LibraryAddOutlined';
-import DateAddIcon from '@mui/icons-material/MoreTimeOutlined';
+import TimelineIcon from '@mui/icons-material/ViewTimelineOutlined';
 
 import i18n from '../../languages';
 import collectionKinds from '../../utils/collectionKinds';
@@ -14,7 +14,7 @@ import AddToCollectionDialog from './AddToCollectionDialog';
 // The icon of each kind's "Add to" in a post's menu.
 const ICONS = {
   collections: CollectIcon,
-  timelines: DateAddIcon,
+  timelines: TimelineIcon,
 };
 
 // Whether a post may be put in a collection of a kind by this viewer:
