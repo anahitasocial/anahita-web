@@ -5,13 +5,13 @@ import { Search as SEARCH } from '../../../constants';
 
 const SCOPES = Object.values(SEARCH.SCOPE);
 
-// How many each tab of the search page finds, for the counts beside the
-// tabs and for the words when the open one finds nothing. One request for
-// all of them (GET /search/counts): one for each tab, five searches at
-// once, were what made a search fail on a busy server (2026-12-11). Asked
-// again when the words or the distance change, not when the order does,
-// which changes no count. Until they come, and when they fail, no tab has
-// a count.
+// How many each scope finds (all, posts, media, actors, feeds), for what a
+// search that found nothing offers instead (NothingFound). One request for
+// all of them (GET /search/counts), and only then: the page had tabs with
+// a count beside each, a search of their own for each, and five searches
+// at once for one were what made a search fail on a busy server
+// (2026-12-11). Asked again when the words or the distance change. Until
+// they come, and when they fail, nothing is offered.
 const useScopeCounts = (term, params = {}) => {
   const [counts, setCounts] = useState({});
   const key = JSON.stringify(params);

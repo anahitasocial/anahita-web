@@ -1797,7 +1797,7 @@ are about, what to leave out. The server's side is in the services'
 9. **Finding shared feeds:** the Feeds page, the server's search, and the
    Feeds tab of Recommendations (see *Suggestions*). In search a feed that matches is a
    result like any other, among the profiles and posts under **All**, and by
-   itself under a **Feeds** tab (`scope=feeds`). Search sends it as a node
+   itself under **Feeds** (`scope=feeds`). Search sends it as a node
    with a `feed` block; `containers/feeds/SearchCard.jsx` draws it as a card
    (`components/CustomFeedCard.jsx`) in the same columns, with the button
    that adds it to the home page. Feeds kept to their owners are never found.
@@ -2252,8 +2252,7 @@ the order, Latest or Oldest (`?dir=asc`), a small menu at its end, its icon
 alone on a mobile (roadmap row 183). A new search or order reads every list
 again; a page that comes back for an earlier one is dropped. The dialog keeps
 one height on a desktop, so that it stays put as a search narrows the list.
-Each tab's count is in grey after its name, as on the search
-page. Whoever looks after the profile can remove a follower there: a
+Each tab's count is in grey after its name. Whoever looks after the profile can remove a follower there: a
 person their own, a group's administrators the group's (roadmap row 150),
 after a confirmation that says it is not a block. The row leaves the list
 and the profile is read again for its counts (`onChanged`, through
@@ -2755,8 +2754,8 @@ draws nothing (`utils/federation.js#isAbsent`).
    Back in place of the menu; the logo comes back when the search page is
    left.
 2. **Recent searches** (`utils/recentSearches.js`): focused while empty,
-   the box lists the last ten searches, newest first, each with the tab it
-   was run under; typing narrows them; each can be forgotten, or all at
+   the box lists the last ten searches, newest first, each with what it
+   was run among; typing narrows them; each can be forgotten, or all at
    once. The search page lists them too when nothing has been typed
    (`search/Browse/RecentSearches.jsx`). They are kept **in this browser
    only**, under a key with the person's id, and cleared when they sign
@@ -2765,11 +2764,22 @@ draws nothing (`utils/federation.js#isAbsent`).
    when it is run, however it was reached. Each stays on one line, a long
    handle cut short with its whole on hover.
 3. **The controls are in one dialog** (`search/Browse/OptionsDialog.jsx`,
-   roadmap row 164): above the tabs, one button says how the search is set,
-   "Most relevant · Anywhere", and opens it, full screen on a mobile. In it,
-   the order as two choices, the two choices below as switches, Adjust, and
-   the distance as a slider (25 to 100 km, or anywhere). Nothing changes
-   until Done; Cancel leaves the search as it was. Adjust is a step of its
+   roadmap row 164): above the results, one button says how the search is
+   set, "Most relevant · Anywhere", or "Media · Most relevant · Anywhere"
+   when it is not among everything, and opens it, full screen on a mobile.
+   **On a desktop, Show, Sort by and the distance are in the bar** itself:
+   two selects and a small slider, which searches again when it is let go
+   (the user, 2026-12-11). The button there says **More options**, and is
+   shown only to somebody signed in, with "Most relevant": the dialog then
+   holds only the two choices below and Adjust ranking algorithm. At the
+   bar's end, **how many the search finds** ("45 found"), on a mobile too,
+   from the total its first page brings for the pages after it. In the
+   dialog on a mobile, what to show as a select, the order as two choices,
+   the two choices below as switches, Adjust ranking algorithm, and the
+   distance as a slider (25 to 100 km, or anywhere;
+   `search/Browse/DistanceSlider.jsx`, the bar's too). Nothing changes
+   until Done; Cancel leaves the search as it was. Adjust ranking
+   algorithm is a step of its
    own, the weights (`search/Browse/WeightsDialog.jsx`) in the dialog's
    place, and back to it after.
 4. **Two choices for "Most relevant"** (`utils/searchChoices.js`), switches
@@ -2782,21 +2792,19 @@ draws nothing (`utils/federation.js#isAbsent`).
 5. **The page keeps its place in its address** (`utils/searchAddress.js`):
    `?q=seeds&scope=feeds&sort=recent&km=50`. Reloading, going back and a
    link sent to somebody open it as it was. What is as it comes is left
-   out. Changing the tab, the order or the distance replaces the address
+   out. Changing what is shown, the order or the distance replaces the address
    rather than adding to the history.
-6. **The tabs are All, Posts, Media, Profiles and Feeds** (`scope` `all`,
-   `posts`, `media`, `actors`, `feeds`). Posts is every kind of post; Media
-   is photos and videos alone, as other networks mean it (the user,
-   2026-10-20).
-7. **Each tab says how many it finds,** in grey after its name and short
-   however large (`utils/shortCount.js`: 515, 1.2K, 48K, 3.1M, as the
-   reader's language writes them). One request for each tab, asking for a
-   single result and reading the total (`search/Browse/useScopeCounts.js`),
-   again when the words or the distance change but not the order. **A tab
-   that finds nothing is not drawn,** except All and the open one.
-8. **A search that finds nothing** says so (`search/Browse/NothingFound.jsx`),
-   and offers the other tabs that would find something, from the same
-   counts. A handle from another server is left to the lookup card instead.
+6. **Show: All, Posts, Media, Profiles or Feeds** (`scope` `all`,
+   `posts`, `media`, `actors`, `feeds`), a select in the dialog and not
+   tabs over the results (the user, 2026-12-11): the tabs showed how many
+   each found, a search of their own for each, and on a busy server so
+   many at once failed. Posts is every kind of post; Media is photos and
+   videos alone, as other networks mean it (the user, 2026-10-20).
+7. **A search that finds nothing** says so (`search/Browse/NothingFound.jsx`),
+   and offers the others that would find something, with how many. Only
+   then are they counted, all in one request (`GET /search/counts`,
+   `search/Browse/useScopeCounts.js`). A handle from another server is left
+   to the lookup card instead.
 9. **A distance needs a place.** The server leaves the distance out when
    it is not told where the searcher is, so when the browser cannot say or
    was not allowed to, the page says that the search is not limited by

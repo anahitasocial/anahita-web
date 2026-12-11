@@ -8,23 +8,26 @@ import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 
 import i18n from '../../../languages';
+import useScopeCounts from './useScopeCounts';
 import { Search as SEARCH } from '../../../constants';
 
 const { SCOPE } = SEARCH;
 
-// The tabs below All, each of which may find what the open one did not.
+// The scopes below All, each of which may find what the chosen one did not.
 const NARROW = [SCOPE.POSTS, SCOPE.MEDIA, SCOPE.ACTORS, SCOPE.FEEDS];
 
-// A search that found nothing under its tab says so, and offers the other
-// tabs that would have something, with how much: the counts the tabs show
-// (useScopeCounts). Under All there is nothing to offer: All is the others
-// together.
+// A search that found nothing among what was chosen says so, and offers the
+// others that would have something, with how much. The counts are asked
+// for here, once, and only then (useScopeCounts): a search that finds
+// something needs none. Under All there is nothing to offer: All is the
+// others together.
 const NothingFound = ({
   term,
   scope,
-  counts = {},
+  geo = {},
   onScope,
 }) => {
+  const counts = useScopeCounts(scope === SCOPE.ALL ? '' : term, geo);
   const offers = scope === SCOPE.ALL ? [] : NARROW.filter((other) => {
     return other !== scope && counts[other] > 0;
   });
@@ -64,8 +67,8 @@ const NothingFound = ({
 NothingFound.propTypes = {
   term: PropTypes.string.isRequired,
   scope: PropTypes.string.isRequired,
-  // How many each tab finds.
-  counts: PropTypes.objectOf(PropTypes.number),
+  // The distance, as GET /search/counts takes it.
+  geo: PropTypes.objectOf(PropTypes.number),
   onScope: PropTypes.func.isRequired,
 };
 

@@ -2,6 +2,11 @@ export default {
   cTitle: 'Search',
   mTitle: 'Search',
   sort: 'Sort by',
+  // What is searched among, in the search's options.
+  show: 'Show',
+  // How many a search finds, in its bar.
+  found_one: '{{ shown }} found',
+  found_other: '{{ shown }} found',
   sortOptions: {
     relevant: 'Most relevant',
     recent: 'Most recent',
@@ -26,8 +31,6 @@ export default {
     unavailable: 'This browser cannot say where you are, so this search is not limited by distance.',
     refused: 'Your browser did not share where you are, so this search is not limited by distance. Allow this site to know your location to search nearby.',
   },
-  countLabel_one: '{{ count }} found',
-  countLabel_other: '{{ count }} found',
   distanceLabel: 'Distance',
   anywhere: 'Anywhere',
   within: 'Within {{ radius }} km',
@@ -37,6 +40,7 @@ export default {
   options: {
     title: 'Search options',
     open: 'Search options: {{summary}}',
+    more: 'More options',
     cancel: 'Cancel',
     done: 'Done',
   },
@@ -55,7 +59,7 @@ export default {
       'Who and what you follow, and what is posted on them, get a boost.',
       'Your sliders multiply this server\'s own weights for you: Off ignores a sign, Much more doubles it. They change only what you see.',
     ],
-    open: 'Adjust',
+    open: 'Adjust ranking algorithm',
     openHelp: 'How much each sign that something was found useful counts for you',
     title: 'Adjust “Most relevant”',
     help: 'Results that match your words come first. Among them, these decide which come before the others. They change only what you see.',

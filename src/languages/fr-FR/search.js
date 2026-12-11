@@ -2,6 +2,11 @@ export default {
   cTitle: 'Recherche',
   mTitle: 'Recherche',
   sort: 'Trier par',
+  // What is searched among, in the search's options.
+  show: 'Afficher',
+  // How many a search finds, in its bar.
+  found_one: '{{ shown }} trouvé',
+  found_other: '{{ shown }} trouvés',
   sortOptions: {
     relevant: 'Les plus pertinents',
     recent: 'Les plus récents',
@@ -25,8 +30,6 @@ export default {
     unavailable: 'Ce navigateur ne peut pas indiquer où vous êtes : cette recherche n’est donc pas limitée par la distance.',
     refused: 'Votre navigateur n’a pas indiqué où vous êtes : cette recherche n’est donc pas limitée par la distance. Autorisez ce site à connaître votre position pour chercher à proximité.',
   },
-  countLabel_one: '{{ count }} trouvé',
-  countLabel_other: '{{ count }} trouvés',
   distanceLabel: 'Distance',
   anywhere: 'Partout',
   within: 'À moins de {{ radius }} km',
@@ -36,6 +39,7 @@ export default {
   options: {
     title: 'Options de recherche',
     open: 'Options de recherche : {{summary}}',
+    more: "Plus d'options",
     cancel: 'Annuler',
     done: 'Terminé',
   },
@@ -53,7 +57,7 @@ export default {
       'Ce que vous suivez, et ce qui y est publié, est mis en avant.',
       'Vos curseurs multiplient pour vous les poids de ce serveur : Désactivé ignore un signe, Beaucoup plus le double. Ils ne changent que ce que vous voyez.',
     ],
-    open: 'Ajuster',
+    open: "Ajuster l'algorithme de classement",
     openHelp: 'Le poids, pour vous, de chaque signe que quelque chose a été jugé utile',
     title: 'Ajuster « Les plus pertinents »',
     help: 'Les résultats qui correspondent à vos mots viennent d’abord. Parmi eux, ces réglages décident de l’ordre. Ils ne changent que ce que vous voyez.',

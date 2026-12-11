@@ -9,16 +9,17 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
+import MenuItem from '@mui/material/MenuItem';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import TuneIcon from '@mui/icons-material/Tune';
 
+import DistanceSlider from './DistanceSlider';
 import SearchList from './SearchList';
 import RecentSearches from './RecentSearches';
-import useScopeCounts from './useScopeCounts';
 import SearchOptionsDialog from './OptionsDialog';
-import shortCount from '../../../utils/shortCount';
 import RemoteLookup from '../RemoteLookup';
 import Progress from '../../../components/Progress';
 import { Search as SEARCH } from '../../../constants';
@@ -30,6 +31,13 @@ import searchAddress from '../../../utils/searchAddress';
 
 const { SCOPE, SORTING } = SEARCH;
 
+// What may be searched among, and the orders, as the bar offers them.
+const SCOPES = [SCOPE.ALL, SCOPE.POSTS, SCOPE.MEDIA, SCOPE.ACTORS, SCOPE.FEEDS];
+const SORTS = [SORTING.RELEVANT, SORTING.RECENT];
+const sortName = (value) => {
+  return i18n.t(`search:sortOptions.${value === SORTING.RECENT ? 'recent' : 'relevant'}`);
+};
+
 const useStyles = makeStyles()((theme) => {
   return {
     root: {
@@ -38,7 +46,7 @@ const useStyles = makeStyles()((theme) => {
       top: 8 * 7,
       zIndex: 8,
       width: '100%',
-      // On a mobile the results start right under the tabs.
+      // On a mobile the results start right under the bar.
       [theme.breakpoints.down('sm')]: {
         marginBottom: 0,
       },
@@ -46,8 +54,12 @@ const useStyles = makeStyles()((theme) => {
   };
 });
 
-const Search = ({ viewerId }) => {
+const Search = ({ viewerId, total }) => {
   const { classes } = useStyles();
+  // On a desktop Show, Sort by and the distance are in the bar, and the
+  // dialog keeps the choices for "Most relevant"; on a mobile all of it is
+  // in the dialog.
+  const desktop = useMediaQuery((theme) => { return theme.breakpoints.up('sm'); });
   const {
     coords,
     isGeolocationAvailable,
@@ -75,7 +87,7 @@ const Search = ({ viewerId }) => {
   let coordLong = 0.0;
   let coordLat = 0.0;
 
-  // A change of tab, order or distance replaces the address rather than
+  // A change of what is searched among, the order or the distance replaces the address rather than
   // adding to the history: Back leaves the search, as it did.
   const change = (what) => {
     navigate(searchAddress.of({
@@ -87,9 +99,12 @@ const Search = ({ viewerId }) => {
     }), { replace: true });
   };
 
-  const changeScope = (event, value) => {
-    change({ scope: value });
-  };
+  // The distance as the bar's slider is dragged: the search changes only
+  // when it is let go.
+  const [dragged, setDragged] = useState(searchRange);
+  useEffect(() => {
+    setDragged(searchRange);
+  }, [searchRange]);
 
   // Remembered in this browser when it is run, however it was reached:
   // from the box, from a link, from the list of recent searches.
@@ -117,8 +132,12 @@ const Search = ({ viewerId }) => {
   // each.
   const [isChoosing, setIsChoosing] = useState(false);
   const [weighed, setWeighed] = useState(0);
+  // What the dialog holds, said on its button on a mobile: what is
+  // searched among, when it is not everything, the order and the distance.
+  // On a desktop those are in the bar, and the button says "More options".
   const optionsSummary = [
-    i18n.t(`search:sortOptions.${sort === SORTING.RECENT ? 'recent' : 'relevant'}`),
+    ...(scope === SCOPE.ALL ? [] : [i18n.t(`search:filterNodeTypes.${scope}`)]),
+    sortName(sort),
     searchRange === searchAddress.ANYWHERE ?
       i18n.t('search:anywhere') :
       i18n.t('search:km', { radius: searchRange }),
@@ -153,43 +172,18 @@ const Search = ({ viewerId }) => {
   }
   const waitingForPlace = near && !located && !noPlace;
 
-  // How many each tab finds, beside its name, short however large.
+  // The distance, as the counts offered when nothing is found are asked
+  // for (NothingFound).
   const geo = near && located ?
     { search_range: searchRange * 1000, coord_lng: coordLong, coord_lat: coordLat } :
     {};
-  const counts = useScopeCounts(waitingForPlace ? '' : q, geo);
-  // A tab that finds nothing is not drawn, once its count says so. All is
-  // always drawn, and so is the open tab even when it finds nothing (it
-  // may have come from a link), so that the tabs never point at one that
-  // is not there.
-  const shown = (kind) => {
-    return kind === SCOPE.ALL || kind === scope || counts[kind] !== 0;
-  };
-  const tabLabel = (kind) => {
-    const name = i18n.t(`search:filterNodeTypes.${kind}`);
-    if (counts[kind] === undefined) {
-      return name;
-    }
-    return (
-      <span>
-        {name}
-        <Box
-          component="span"
-          sx={{ ml: 1, color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}
-          aria-label={i18n.t('search:countLabel', { count: counts[kind] })}
-        >
-          {shortCount(counts[kind], i18n.language)}
-        </Box>
-      </span>
-    );
-  };
 
   const list = useMemo(() => {
     return (
       <SearchList
         key={`${q}-${sort}-${scope}-${searchRange}-${choices.followedFirst}-${choices.recentFirst}-${weighed}`}
         lead={found}
-        counts={counts}
+        geo={geo}
         onScope={(value) => {
           change({ scope: value });
         }}
@@ -212,7 +206,6 @@ const Search = ({ viewerId }) => {
     coordLong,
     coordLat,
     found,
-    counts,
     choices,
     weighed,
   ]);
@@ -227,14 +220,73 @@ const Search = ({ viewerId }) => {
       >
         {/* One button that says how the search is set, and opens the
             dialog to change it: the order, the choices for "Most
-            relevant" and the distance (roadmap row 164). */}
-        <Box sx={{ px: 1, pt: 1 }}>
+            relevant", the distance, and what is searched among (roadmap
+            row 164; no tabs since 2026-12-11). */}
+        <Box sx={{
+          px: 1, py: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1,
+        }}
+        >
+          {desktop &&
+            <TextField
+              select
+              id="search-bar-scope"
+              size="small"
+              label={i18n.t('search:show')}
+              value={scope}
+              onChange={(event) => {
+                change({ scope: event.target.value });
+              }}
+              sx={{ width: 160, flexShrink: 0 }}
+            >
+              {SCOPES.map((value) => {
+                return (
+                  <MenuItem key={value} value={value}>
+                    {i18n.t(`search:filterNodeTypes.${value}`)}
+                  </MenuItem>
+                );
+              })}
+            </TextField>}
+          {desktop &&
+            <TextField
+              select
+              id="search-bar-sort"
+              size="small"
+              label={i18n.t('search:sort')}
+              value={sort}
+              onChange={(event) => {
+                change({ sort: event.target.value });
+              }}
+              sx={{ width: 184, flexShrink: 0 }}
+            >
+              {SORTS.map((value) => {
+                return (
+                  <MenuItem key={value} value={value}>
+                    {sortName(value)}
+                  </MenuItem>
+                );
+              })}
+            </TextField>}
+          {desktop &&
+            <DistanceSlider
+              id="search-bar-range"
+              compact
+              value={dragged}
+              onChange={setDragged}
+              onChangeCommitted={(value) => {
+                change({ km: value });
+              }}
+            />}
+          {/* On a desktop the dialog holds only the choices for "Most
+              relevant", which only somebody signed in has. */}
+          {(!desktop || (viewerId > 0 && sort === SORTING.RELEVANT)) &&
           <Button
             color="inherit"
             size="small"
             startIcon={<TuneIcon />}
             aria-haspopup="dialog"
-            aria-label={i18n.t('search:options.open', { summary: optionsSummary })}
+            aria-label={desktop ?
+              undefined :
+              i18n.t('search:options.open', { summary: optionsSummary })}
             onClick={() => {
               setIsChoosing(true);
             }}
@@ -247,13 +299,28 @@ const Search = ({ viewerId }) => {
             }}
           >
             <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {optionsSummary}
+              {desktop ? i18n.t('search:options.more') : optionsSummary}
             </Box>
-          </Button>
+          </Button>}
+          {/* How many it finds, as the results' first page said; the
+              number is had already, for the pages after it. */}
+          {q && total > 0 &&
+            <Typography
+              variant="body2"
+              color="textSecondary"
+              sx={{ ml: 'auto', pr: 1, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}
+            >
+              {i18n.t('search:found', {
+                count: total,
+                shown: new Intl.NumberFormat(i18n.language).format(total),
+              })}
+            </Typography>}
         </Box>
         <SearchOptionsDialog
           open={isChoosing}
           signedIn={viewerId > 0}
+          inBar={desktop}
+          scope={scope}
           sort={sort}
           km={searchRange}
           choices={choices}
@@ -265,46 +332,14 @@ const Search = ({ viewerId }) => {
             if (viewerId > 0) {
               setChoices(searchChoices.write(viewerId, { ...choices, ...chosen.choices }));
             }
-            if (chosen.sort !== sort || chosen.km !== searchRange) {
-              change({ sort: chosen.sort, km: chosen.km });
+            if (chosen.scope !== scope || chosen.sort !== sort || chosen.km !== searchRange) {
+              change({ scope: chosen.scope, sort: chosen.sort, km: chosen.km });
             }
           }}
           onWeighed={() => {
             setWeighed(weighed + 1);
           }}
         />
-        <Tabs
-          value={scope}
-          onChange={changeScope}
-          variant="scrollable"
-          indicatorColor="primary"
-          textColor="primary"
-        >
-          <Tab
-            label={tabLabel(SCOPE.ALL)}
-            value={SCOPE.ALL}
-          />
-          {shown(SCOPE.POSTS) &&
-            <Tab
-              label={tabLabel(SCOPE.POSTS)}
-              value={SCOPE.POSTS}
-            />}
-          {shown(SCOPE.MEDIA) &&
-            <Tab
-              label={tabLabel(SCOPE.MEDIA)}
-              value={SCOPE.MEDIA}
-            />}
-          {shown(SCOPE.ACTORS) &&
-            <Tab
-              label={tabLabel(SCOPE.ACTORS)}
-              value={SCOPE.ACTORS}
-            />}
-          {shown(SCOPE.FEEDS) &&
-            <Tab
-              label={tabLabel(SCOPE.FEEDS)}
-              value={SCOPE.FEEDS}
-            />}
-        </Tabs>
       </AppBar>
       {noPlace &&
         <Alert severity="info" sx={{ mb: 2 }}>
@@ -323,6 +358,8 @@ const Search = ({ viewerId }) => {
 Search.propTypes = {
   // 0 for a visitor who is not signed in, who has no recent searches.
   viewerId: PropTypes.number.isRequired,
+  // How many the search finds, as its first page said: 0 until it has.
+  total: PropTypes.number.isRequired,
 };
 
 const mapStateToProps = (state) => {
@@ -330,6 +367,7 @@ const mapStateToProps = (state) => {
 
   return {
     viewerId: isAuthenticated && viewer ? viewer.id : 0,
+    total: state.search.total || 0,
   };
 };
 

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -11,39 +10,44 @@ import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormLabel from '@mui/material/FormLabel';
 import List from '@mui/material/List';
+import MenuItem from '@mui/material/MenuItem';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
-import Slider from '@mui/material/Slider';
 import Switch from '@mui/material/Switch';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-import AllInclusiveIcon from '@mui/icons-material/AllInclusive';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
+import DistanceSlider from './DistanceSlider';
 import SearchWeightsDialog from './WeightsDialog';
 import { Search as SEARCH } from '../../../constants';
 import i18n from '../../../languages';
-import searchAddress from '../../../utils/searchAddress';
 
-const { SORTING } = SEARCH;
+const { SCOPE, SORTING } = SEARCH;
 
-const marks = [25, 50, 75, 100].map((radius) => {
-  return { value: radius, label: i18n.t('search:km', { radius }) };
-}).concat([{ value: searchAddress.ANYWHERE, label: <AllInclusiveIcon fontSize="small" /> }]);
+// What may be searched among, in the order they are offered.
+const SCOPES = [SCOPE.ALL, SCOPE.POSTS, SCOPE.MEDIA, SCOPE.ACTORS, SCOPE.FEEDS];
 
-// Everything a search may be set to besides its words and its tab, in one
-// dialog that the bar's one button opens (roadmap row 164): on a mobile they
-// took a third of the screen above the results. Full screen on a mobile. What
-// is changed here is the search only on Done; Cancel leaves it as it was.
-// "Adjust" is a step of its own, the weights (WeightsDialog), in this
+// Everything a search may be set to besides its words, in one dialog that
+// the bar's one button opens (roadmap row 164): on a mobile they took a
+// third of the screen above the results. Full screen on a mobile. What is
+// changed here is the search only on Done; Cancel leaves it as it was. What
+// is searched among is here too, a select, and not tabs over the results,
+// whose counts cost a search of their own for each (the user, 2026-12-11).
+// On a desktop the bar has Show, Sort by and the distance, and this dialog,
+// "More options", only the choices for "Most relevant".
+// "Adjust ranking algorithm" is a step of its own, the weights (WeightsDialog), in this
 // dialog's place, and back to it after.
 const SearchOptionsDialog = ({
   open,
   signedIn,
+  inBar = false,
+  scope,
   sort,
   km,
   choices,
@@ -55,10 +59,10 @@ const SearchOptionsDialog = ({
 
   // What is being chosen, from what the search is set to each time the
   // dialog opens.
-  const [draft, setDraft] = useState({ sort, km, ...choices });
+  const [draft, setDraft] = useState({ scope, sort, km, ...choices });
   useEffect(() => {
     if (open) {
-      setDraft({ sort, km, ...choices });
+      setDraft({ scope, sort, km, ...choices });
     }
   }, [open]);
   const [isWeighing, setIsWeighing] = useState(false);
@@ -79,6 +83,29 @@ const SearchOptionsDialog = ({
           {i18n.t('search:options.title')}
         </DialogTitle>
         <DialogContent dividers>
+          {!inBar &&
+          <TextField
+            select
+            id="search-scope"
+            variant="outlined"
+            size="small"
+            label={i18n.t('search:show')}
+            value={draft.scope}
+            onChange={(event) => {
+              setDraft({ ...draft, scope: event.target.value });
+            }}
+            sx={{ mt: 1, mb: 2 }}
+            fullWidth
+          >
+            {SCOPES.map((value) => {
+              return (
+                <MenuItem key={value} value={value}>
+                  {i18n.t(`search:filterNodeTypes.${value}`)}
+                </MenuItem>
+              );
+            })}
+          </TextField>}
+          {!inBar &&
           <FormControl component="fieldset" sx={{ display: 'block' }}>
             <FormLabel component="legend">
               <Typography variant="caption" color="textSecondary">
@@ -102,7 +129,7 @@ const SearchOptionsDialog = ({
                 );
               })}
             </RadioGroup>
-          </FormControl>
+          </FormControl>}
           {/* The searcher's own choices for "Most relevant", for somebody
               signed in: a visitor follows nobody, and has nowhere to keep
               them. */}
@@ -151,37 +178,14 @@ const SearchOptionsDialog = ({
                 <ChevronRightIcon color="action" />
               </ListItemButton>
             </List>}
-          {/* Padded so that the marks at the slider's ends are not cut
-              off. */}
-          <Box sx={{ mt: 2 }}>
-            <Typography
-              id="search-range-label"
-              variant="caption"
-              color="textSecondary"
-              component="div"
-            >
-              {i18n.t('search:distanceLabel')}
-            </Typography>
-            <Box sx={{ px: 2 }}>
-              <Slider
-                value={draft.km}
-                getAriaValueText={(value) => {
-                  return value === searchAddress.ANYWHERE ?
-                    i18n.t('search:anywhere') :
-                    i18n.t('search:within', { radius: value });
-                }}
-                onChange={(event, value) => {
-                  setDraft({ ...draft, km: value });
-                }}
-                aria-labelledby="search-range-label"
-                min={25}
-                max={searchAddress.ANYWHERE}
-                step={25}
-                marks={marks}
-                size="small"
-              />
-            </Box>
-          </Box>
+          {!inBar &&
+            <DistanceSlider
+              id="search-range"
+              value={draft.km}
+              onChange={(value) => {
+                setDraft({ ...draft, km: value });
+              }}
+            />}
         </DialogContent>
         <DialogActions>
           <Button fullWidth onClick={onCancel}>
@@ -192,6 +196,7 @@ const SearchOptionsDialog = ({
             variant="contained"
             onClick={() => {
               onDone({
+                scope: draft.scope,
                 sort: draft.sort,
                 km: draft.km,
                 choices: {
@@ -223,13 +228,18 @@ SearchOptionsDialog.propTypes = {
   open: PropTypes.bool.isRequired,
   // Somebody signed in, who has choices of their own for "Most relevant".
   signedIn: PropTypes.bool.isRequired,
+  // Show, Sort by and the distance are in the search's bar, on a desktop,
+  // and not here.
+  inBar: PropTypes.bool,
+  // What is searched among: all, posts, media, actors or feeds.
+  scope: PropTypes.string.isRequired,
   sort: PropTypes.string.isRequired,
   km: PropTypes.number.isRequired,
   choices: PropTypes.shape({
     followedFirst: PropTypes.bool,
     recentFirst: PropTypes.bool,
   }).isRequired,
-  // Done: { sort, km, choices }, the search as it is to be.
+  // Done: { scope, sort, km, choices }, the search as it is to be.
   onDone: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
   // The weights saved: the results are read again.

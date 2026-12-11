@@ -21,6 +21,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 ### Changed
 
 - Add to timeline, in a post's menu, has the icon the Timelines tab has.
+- Search has no tabs: what to show (All, Posts, Media, Profiles or Feeds)
+  is a select in its options, and a search makes one request, not six. One
+  that finds nothing offers the others that would, with how many. On a
+  desktop, Show, Sort by and the distance are in the search's bar, with
+  More options beside them; and the bar says how many the search finds.
+  Adjust, in the search options, is "Adjust ranking algorithm".
 - The app says the fediverse and ActivityPub servers where it said
   Mastodon: the Federated tab is "Fediverse (ActivityPub servers)", Share
   offers "Post on the fediverse", and examples use `social.example`.
@@ -28,8 +34,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 ### Fixed
 
 - A search failed now and then on a busy server and asked to be tried
-  again. The counts beside the search page's tabs come in one request, not
-  five. Needs Anahita Services with `GET /search/counts`.
+  again. Needs Anahita Services with `GET /search/counts`.
 
 ## v1.6.0 Birth, 2026-12-09
 

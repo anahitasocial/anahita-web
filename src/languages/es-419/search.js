@@ -2,6 +2,11 @@ export default {
   cTitle: 'Buscar',
   mTitle: 'Buscar',
   sort: 'Ordenar por',
+  // What is searched among, in the search's options.
+  show: 'Mostrar',
+  // How many a search finds, in its bar.
+  found_one: '{{ shown }} resultado',
+  found_other: '{{ shown }} resultados',
   sortOptions: {
     relevant: 'Más relevantes',
     recent: 'Más recientes',
@@ -25,8 +30,6 @@ export default {
     unavailable: 'Este navegador no puede decir dónde estás, así que esta búsqueda no se limita por distancia.',
     refused: 'Tu navegador no compartió dónde estás, así que esta búsqueda no se limita por distancia. Permite que este sitio conozca tu ubicación para buscar cerca.',
   },
-  countLabel_one: '{{ count }} resultado',
-  countLabel_other: '{{ count }} resultados',
   distanceLabel: 'Distancia',
   anywhere: 'En cualquier lugar',
   within: 'A menos de {{ radius }} km',
@@ -36,6 +39,7 @@ export default {
   options: {
     title: 'Opciones de búsqueda',
     open: 'Opciones de búsqueda: {{summary}}',
+    more: 'Más opciones',
     cancel: 'Cancelar',
     done: 'Listo',
   },
@@ -54,7 +58,7 @@ export default {
       'Quién y qué sigues, y lo que se publica en ello, reciben un impulso.',
       'Tus controles multiplican para ti los pesos propios de este servidor: «No» ignora una señal, «Mucho más» la duplica. Solo cambian lo que ves tú.',
     ],
-    open: 'Ajustar',
+    open: 'Ajustar el algoritmo de clasificación',
     openHelp: 'Cuánto cuenta para ti cada señal de que algo resultó útil',
     title: 'Ajustar «Más relevantes»',
     help: 'Primero van los resultados que coinciden con tus palabras. Entre ellos, esto decide cuáles van antes que otros. Solo cambia lo que ves tú.',

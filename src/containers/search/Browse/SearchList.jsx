@@ -55,7 +55,7 @@ const select = (state) => {
 const SearchList = ({
   onScope,
   lead = null,
-  counts = {},
+  geo = {},
   queryParams: {
     sort,
     q,
@@ -125,7 +125,7 @@ const SearchList = ({
         term={q}
         scope={scope}
         onScope={onScope}
-        counts={counts}
+        geo={geo}
       />
     );
   }
@@ -180,12 +180,14 @@ SearchList.propTypes = {
       recentFirst: PropTypes.bool,
     }),
   }).isRequired,
-  // Opens another tab, from the words for a search that found nothing.
+  // Searches among something else, from the words for a search that
+  // found nothing.
   onScope: PropTypes.func.isRequired,
   // Somebody looked up on another server, drawn first.
   lead: PropTypes.objectOf(PropTypes.any),
-  // How many each tab finds.
-  counts: PropTypes.objectOf(PropTypes.number),
+  // The distance, as GET /search/counts takes it: for what NothingFound
+  // offers.
+  geo: PropTypes.objectOf(PropTypes.number),
 };
 
 export default SearchList;

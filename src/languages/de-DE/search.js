@@ -2,6 +2,11 @@ export default {
   cTitle: 'Suche',
   mTitle: 'Suche',
   sort: 'Sortieren nach',
+  // What is searched among, in the search's options.
+  show: 'Anzeigen',
+  // How many a search finds, in its bar.
+  found_one: '{{ shown }} gefunden',
+  found_other: '{{ shown }} gefunden',
   sortOptions: {
     relevant: 'Relevanteste',
     recent: 'Neueste',
@@ -25,8 +30,6 @@ export default {
     unavailable: 'Dieser Browser kann nicht sagen, wo du bist, daher ist diese Suche nicht nach Entfernung begrenzt.',
     refused: 'Dein Browser hat nicht mitgeteilt, wo du bist, daher ist diese Suche nicht nach Entfernung begrenzt. Erlaube dieser Website, deinen Standort zu kennen, um in der Nähe zu suchen.',
   },
-  countLabel_one: '{{ count }} gefunden',
-  countLabel_other: '{{ count }} gefunden',
   distanceLabel: 'Entfernung',
   anywhere: 'Überall',
   within: 'Im Umkreis von {{ radius }} km',
@@ -36,6 +39,7 @@ export default {
   options: {
     title: 'Suchoptionen',
     open: 'Suchoptionen: {{summary}}',
+    more: 'Weitere Optionen',
     cancel: 'Abbrechen',
     done: 'Fertig',
   },
@@ -54,7 +58,7 @@ export default {
       'Wem und was du folgst und was dort veröffentlicht wird, bekommt einen Schub.',
       'Deine Regler multiplizieren für dich die Gewichte dieses Servers: Aus ignoriert ein Signal, Viel mehr verdoppelt es. Sie ändern nur, was du siehst.',
     ],
-    open: 'Anpassen',
+    open: 'Ranking-Algorithmus anpassen',
     openHelp: 'Wie viel jedes Zeichen, dass etwas nützlich war, für dich zählt',
     title: '„Relevanteste“ anpassen',
     help: 'Ergebnisse, die zu deinen Wörtern passen, kommen zuerst. Unter ihnen entscheiden diese, welche vor den anderen kommen. Sie ändern nur, was du siehst.',
