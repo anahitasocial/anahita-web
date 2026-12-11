@@ -48,7 +48,7 @@ export default {
   },
   dataImport: {
     title: 'Deine Listen mitbringen',
-    about: 'Wem du folgst, wen du blockierst und stummschaltest und was du gespeichert hast, aus dem Download eines anderen Anahita oder einer Datei von Mastodon oder Misskey. Nichts, was du jetzt hast, wird entfernt.',
+    about: 'Wem du folgst, wen du blockierst und stummschaltest und was du gespeichert hast, aus dem Download eines anderen Anahita oder einer Datei eines anderen Fediverse-Servers. Nichts, was du jetzt hast, wird entfernt.',
     import: 'Importieren',
     whatKind: 'Was enthält diese Datei?',
     kindOf: {
@@ -123,7 +123,7 @@ export default {
       import: 'Importieren',
       download: 'Herunterladen',
       format: {
-        intro: 'Eine CSV-Datei, wie Mastodon die Server exportiert, die es sperrt, oder eine Textdatei mit einem Servernamen je Zeile. Höchstens 10.000 Zeilen und 1 MB. Die erste Zeile einer CSV nennt ihre Spalten, in beliebiger Reihenfolge; diese werden gelesen, die übrigen übergangen:',
+        intro: 'Eine CSV-Datei gesperrter Server, wie Fediverse-Server sie exportieren, oder eine Textdatei mit einem Servernamen je Zeile. Höchstens 10.000 Zeilen und 1 MB. Die erste Zeile einer CSV nennt ihre Spalten, in beliebiger Reihenfolge; diese werden gelesen, die übrigen übergangen:',
         domain: 'Der Name des Servers. Die einzige, die nötig ist.',
         severity: 'suspend, oder nichts, lehnt ihn ab; silence und noop bleiben außen vor.',
         public_comment: 'Warum, als Grund behalten.',
@@ -136,8 +136,8 @@ export default {
       some: 'Etwa {{ names }}.',
       already: '{{ count }} wird schon abgelehnt und bleibt, wie er ist.',
       already_other: '{{ count }} werden schon abgelehnt und bleiben, wie sie sind.',
-      severity: '{{ count }} bleibt außen vor: Mastodons silence und noop sind hier keine Ablehnung.',
-      severity_other: '{{ count }} bleiben außen vor: Mastodons silence und noop sind hier keine Ablehnung.',
+      severity: '{{ count }} bleibt außen vor: ein nur eingeschränkter (silence) oder vermerkter (noop) Server wird hier nicht abgelehnt.',
+      severity_other: '{{ count }} bleiben außen vor: ein nur eingeschränkter (silence) oder vermerkter (noop) Server wird hier nicht abgelehnt.',
       unreadable: '{{ count }} ist kein Servername oder dieser Server selbst.',
       unreadable_other: '{{ count }} sind keine Servernamen oder dieser Server selbst.',
       reason: 'Jeder behält den Kommentar der Datei als Grund, sonst den Dateinamen und das heutige Datum.',

@@ -48,7 +48,7 @@ export default {
   },
   dataImport: {
     title: 'Traga suas listas',
-    about: 'Quem você segue, bloqueia e silencia, e o que você salvou, a partir do download de outro Anahita ou de um arquivo do Mastodon ou do Misskey. Nada do que você tem é removido.',
+    about: 'Quem você segue, bloqueia e silencia, e o que você salvou, a partir do download de outro Anahita ou de um arquivo de outro servidor do fediverso. Nada do que você tem é removido.',
     import: 'Importar',
     whatKind: 'O que este arquivo lista?',
     kindOf: {
@@ -123,7 +123,7 @@ export default {
       import: 'Importar',
       download: 'Baixar',
       format: {
-        intro: 'Um arquivo CSV, como o Mastodon exporta os servidores que bloqueia, ou um arquivo de texto com o nome de um servidor por linha. No máximo 10.000 linhas e 1 MB. A primeira linha de um CSV nomeia suas colunas, em qualquer ordem; estas são lidas, e as demais ignoradas:',
+        intro: 'Um arquivo CSV de servidores bloqueados, como os servidores do fediverso os exportam, ou um arquivo de texto com o nome de um servidor por linha. No máximo 10.000 linhas e 1 MB. A primeira linha de um CSV nomeia suas colunas, em qualquer ordem; estas são lidas, e as demais ignoradas:',
         domain: 'O nome do servidor. A única necessária.',
         severity: 'suspend, ou nada, o recusa; silence e noop ficam de fora.',
         public_comment: 'Por quê, guardado como motivo.',
@@ -136,8 +136,8 @@ export default {
       some: 'Por exemplo {{ names }}.',
       already: '{{ count }} já está recusado e fica como está.',
       already_other: '{{ count }} já estão recusados e ficam como estão.',
-      severity: '{{ count }} fica de fora: silence e noop do Mastodon não são recusas aqui.',
-      severity_other: '{{ count }} ficam de fora: silence e noop do Mastodon não são recusas aqui.',
+      severity: '{{ count }} fica de fora: um servidor só limitado (silence) ou anotado (noop) não é recusado aqui.',
+      severity_other: '{{ count }} ficam de fora: um servidor só limitado (silence) ou anotado (noop) não é recusado aqui.',
       unreadable: '{{ count }} não é nome de servidor, ou é este servidor.',
       unreadable_other: '{{ count }} não são nomes de servidores, ou são este servidor.',
       reason: 'Cada um guarda o comentário do arquivo como motivo, ou o nome do arquivo e a data de hoje.',

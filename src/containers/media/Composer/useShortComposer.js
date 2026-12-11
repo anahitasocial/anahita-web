@@ -105,11 +105,11 @@ const useShortComposer = ({
     body, setBody, moreParts, setMoreParts, limit: noteLimit, canThread,
   });
   // What other networks will show of it, said before it is posted (roadmap
-  // row 100): the first four pictures on Mastodon and Bluesky, with a link
+  // row 100): the first four pictures on most of the fediverse and Bluesky, with a link
   // to the post here for the rest.
   const morePictures = photoItems.length > LIMITS.PICTURES_SHOWN_MAX && (
     (goesOut && goesToBluesky && 'federation:composer.morePictures') ||
-    (goesOut && 'federation:composer.morePicturesMastodon') ||
+    (goesOut && 'federation:composer.morePicturesFediverse') ||
     (goesToBluesky && 'federation:composer.morePicturesBluesky'));
 
   // Opened, it opens on the words.

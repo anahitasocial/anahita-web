@@ -117,7 +117,7 @@ const FromElsewhere = ({ node, profile = null, kind }) => {
               fullWidth
               margin="dense"
               label={i18n.t('federation:interaction.handle')}
-              placeholder="@name@mastodon.social"
+              placeholder="@name@social.example"
               value={handle}
               onChange={(event) => { setHandle(event.target.value); }}
               error={Boolean(said.error) && said.error !== 'none'}

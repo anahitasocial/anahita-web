@@ -103,7 +103,7 @@ export default {
     // it on, as a person's is.
     fediverseCard: {
       enable: 'Let people on other servers find and follow it',
-      help: 'People on Mastodon and other servers of the fediverse can then find the channel by its handle and follow it, and its notes are sent to them.',
+      help: 'People on ActivityPub servers across the fediverse can then find the channel by its handle and follow it, and its notes are sent to them.',
       handle: 'Its handle',
       leavesWhenPrivate: 'If the channel is switched off or deleted, it leaves the fediverse as well, as if you had turned this off.',
       leave: {

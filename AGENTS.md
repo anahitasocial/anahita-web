@@ -187,6 +187,12 @@ The same in anahita-services' AGENTS.md.
     location", the cookie notice) and in code and settings
     (`SITE_READ_ACCESS`). The computer it runs on is the **machine** or
     the **VM**; Kubernetes' are **nodes**.
+11. **The fediverse** or **ActivityPub servers**, never "Mastodon", where
+    any server that speaks ActivityPub is meant (the user, 2026-12-11): "Post
+    on the fediverse", "people on ActivityPub servers across the
+    fediverse". Mastodon is named only for what is its own: its CSV, its
+    API, how it shows something. Example handles and servers are
+    `social.example` and the like, never a real server.
 
 ## Naming in code
 

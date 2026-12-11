@@ -15,7 +15,7 @@ Changing the code, as a person or with an agent: begin with
 People use it to keep a profile, follow people, groups and events, post
 notes, articles, topics, photos and videos, reply, like, repost and quote,
 build their own feeds, and run their account. They follow and answer
-people on Mastodon and Bluesky from the same place. Site administrators
+people on the fediverse and Bluesky from the same place. Site administrators
 use it to run the installation.
 
 ## Part of the fediverse
@@ -24,7 +24,7 @@ An Anahita site is not an island. It speaks to the two open social networks,
 each in its own protocol, and people take part in both without leaving the
 site they are on.
 
-| | Mastodon and the fediverse | Bluesky |
+| | The fediverse | Bluesky |
 | --- | --- | --- |
 | **Protocol** | ActivityPub | AT Protocol |
 | **Follow and read** | Yes | Yes |
@@ -33,12 +33,12 @@ site they are on.
 | **Replies, likes and reposts** | Both ways | Both ways |
 | **Who you are there** | `@name@your-site.example` | The Bluesky account you connect |
 
-### Mastodon and the fediverse
+### The fediverse
 
 Anahita is a server of the fediverse in its own right.
 
 - **Found by a handle.** Each person chooses whether to be found, and is then
-  `@name@your-site.example` to every Mastodon, GoToSocial or Pixelfed server.
+  `@name@your-site.example` to every ActivityPub server.
 - **Two-way.** Following, posts with their pictures, replies, likes and
   reposts cross both ways, and each is taken back when it is taken back here.
 - **Private by design.** Pictures from other servers are copied into the
@@ -56,7 +56,7 @@ Anahita is a server of the fediverse in its own right.
 
 ### One feed for all of it
 
-A post from Mastodon, a post from Bluesky and a post written here sit in the
+A post from the fediverse, a post from Bluesky and a post written here sit in the
 same feed, newest first, and are liked, answered and reposted the same way.
 The feeds people build for themselves, the hashtags, the recommendations and
 the blocks apply to all three.

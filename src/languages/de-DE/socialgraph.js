@@ -26,7 +26,7 @@ export default {
     count_other: '{{count}} Server',
     none: 'Du hast keinen Server blockiert.',
     add: 'Server blockieren',
-    placeholder: 'mastodon.example',
+    placeholder: 'server.example',
     block: 'Blockieren',
     invalid: 'Kein Servername.',
     bluesky: 'Server auf Bluesky lassen sich nicht unterscheiden. Blockiere Konten dort einzeln.',

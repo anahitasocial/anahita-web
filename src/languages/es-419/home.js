@@ -28,11 +28,11 @@ export default {
       networks: {
         both: {
           title: 'En servidores federados',
-          body: 'Sigue a personas de Mastodon, Bluesky y otros servidores federados, y deja que te sigan y te respondan, sin salir de este servidor. Habla ambos protocolos: ActivityPub, el del fediverso, y AT Protocol, el de Bluesky.',
+          body: 'Sigue a personas del fediverso y de Bluesky, y deja que te sigan y te respondan, sin salir de este servidor. Habla ambos protocolos: ActivityPub, el del fediverso, y AT Protocol, el de Bluesky.',
         },
         activitypub: {
           title: 'Parte del fediverso',
-          body: 'Sigue a personas de Mastodon y de los otros servidores del fediverso, y deja que te sigan y te respondan, sin salir de este servidor. Habla su protocolo, ActivityPub.',
+          body: 'Sigue a personas de los servidores ActivityPub del fediverso, y deja que te sigan y te respondan, sin salir de este servidor. Habla su protocolo, ActivityPub.',
         },
         atproto: {
           title: 'Conectado a Bluesky',

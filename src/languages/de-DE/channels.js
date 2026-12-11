@@ -102,7 +102,7 @@ export default {
     // it on, as a person's is.
     fediverseCard: {
       enable: 'Leute auf anderen Servern sie finden und ihr folgen lassen',
-      help: 'Leute auf Mastodon und anderen Servern des Fediverse können den Kanal dann über sein Handle finden und ihm folgen, und seine Notizen werden an sie geschickt.',
+      help: 'Leute auf ActivityPub-Servern im Fediverse können den Kanal dann über sein Handle finden und ihm folgen, und seine Notizen werden an sie geschickt.',
       handle: 'Ihr Handle',
       leavesWhenPrivate: 'Wird der Kanal ausgeschaltet oder gelöscht, verlässt er auch das Fediverse, als hättest du das hier ausgeschaltet.',
       leave: {

@@ -21,6 +21,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 ### Changed
 
 - Add to timeline, in a post's menu, has the icon the Timelines tab has.
+- The app says the fediverse and ActivityPub servers where it said
+  Mastodon: the Federated tab is "Fediverse (ActivityPub servers)", Share
+  offers "Post on the fediverse", and examples use `social.example`.
 
 ## v1.6.0 Birth, 2026-12-09
 

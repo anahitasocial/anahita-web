@@ -17,7 +17,7 @@ something that is there is what this item is about.
 - **Reading it.** It is the `alt` of the image wherever a photo is drawn
   (`utils/photoFiles.js#altOf`), so a screen reader says it. Somebody who
   can see the photo has no way to read it.
-- **Other networks.** It goes to Mastodon and Bluesky with the photo, and
+- **Other networks.** It goes to the fediverse and Bluesky with the photo, and
   arrives with photos from both.
 
 ## What to build

@@ -56,7 +56,7 @@ Part A (link previews in notes) is in anahita-services' `docs/plans/done/link-pr
    
    Everything is HTML-escaped.
 5. **Images must be stable public URLs,** never the 15-minute presigned ones, because crawlers cache OG images for days. This uses item 8's media proxy (phase 0.4) or item 9's public endpoint, which makes it a hard dependency. A missing image falls back to `statics/media/ogimage.jpg`.
-6. **Caching:** an in-memory LRU of per-route tags with a 60 s TTL, plus `Cache-Control: public, max-age=60` on HTML. That's enough for the traffic when a post federates: every Mastodon server that receives a post fetches its link.
+6. **Caching:** an in-memory LRU of per-route tags with a 60 s TTL, plus `Cache-Control: public, max-age=60` on HTML. That's enough for the traffic when a post federates: every fediverse server that receives a post fetches its link.
 7. **Web app changes:**
    - Keep `HeaderMeta` for in-app tab titles, but fix `og:site` to `og:url`.
    - Remove the `%REACT_APP_*%` OG tags from `public/index.html`, or leave them as markers the shell replaces.

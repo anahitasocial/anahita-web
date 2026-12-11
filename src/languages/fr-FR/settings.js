@@ -48,7 +48,7 @@ export default {
   },
   dataImport: {
     title: 'Importer vos listes',
-    about: 'Les personnes que vous suivez, bloquez et mettez en sourdine, et ce que vous avez enregistré, depuis le téléchargement d\'un autre Anahita ou un fichier de Mastodon ou de Misskey. Rien de ce que vous avez n\'est retiré.',
+    about: 'Les personnes que vous suivez, bloquez et mettez en sourdine, et ce que vous avez enregistré, depuis le téléchargement d\'un autre Anahita ou un fichier d’un autre serveur du fédivers. Rien de ce que vous avez n\'est retiré.',
     import: 'Importer',
     whatKind: 'Que contient ce fichier ?',
     kindOf: {
@@ -123,7 +123,7 @@ export default {
       import: 'Importer',
       download: 'Télécharger',
       format: {
-        intro: 'Un fichier CSV, comme Mastodon exporte les serveurs qu’il bloque, ou un fichier texte avec un nom de serveur par ligne. Au plus 10 000 lignes et 1 Mo. La première ligne d’un CSV nomme ses colonnes, dans n’importe quel ordre ; celles-ci sont lues, les autres ignorées :',
+        intro: 'Un fichier CSV de serveurs bloqués, comme les serveurs du fédivers les exportent, ou un fichier texte avec un nom de serveur par ligne. Au plus 10 000 lignes et 1 Mo. La première ligne d’un CSV nomme ses colonnes, dans n’importe quel ordre ; celles-ci sont lues, les autres ignorées :',
         domain: 'Le nom du serveur. La seule nécessaire.',
         severity: 'suspend, ou rien, le refuse ; silence et noop sont laissés de côté.',
         public_comment: 'Pourquoi, gardé comme raison.',
@@ -136,8 +136,8 @@ export default {
       some: 'Par exemple {{ names }}.',
       already: '{{ count }} est déjà refusé et reste tel quel.',
       already_other: '{{ count }} sont déjà refusés et restent tels quels.',
-      severity: '{{ count }} est laissé de côté : silence et noop, chez Mastodon, ne sont pas des refus ici.',
-      severity_other: '{{ count }} sont laissés de côté : silence et noop, chez Mastodon, ne sont pas des refus ici.',
+      severity: '{{ count }} est laissé de côté : un serveur seulement limité (silence) ou noté (noop) n’est pas refusé ici.',
+      severity_other: '{{ count }} sont laissés de côté : un serveur seulement limité (silence) ou noté (noop) n’est pas refusé ici.',
       unreadable: '{{ count }} n’est pas un nom de serveur, ou est ce serveur-ci.',
       unreadable_other: '{{ count }} ne sont pas des noms de serveurs, ou sont ce serveur-ci.',
       reason: 'Chacun garde le commentaire du fichier comme raison, ou le nom du fichier et la date du jour.',

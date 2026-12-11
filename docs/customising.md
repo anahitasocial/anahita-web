@@ -133,7 +133,7 @@ and `make web` builds it.
 
    This server is for the people of our library: its readers, its staff and
    its friends. You need an invitation to join; anybody may follow its
-   public profiles from Mastodon or Bluesky.
+   public profiles from the fediverse or Bluesky.
 
    ---
 

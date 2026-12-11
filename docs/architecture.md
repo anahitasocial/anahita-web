@@ -287,7 +287,7 @@ history. The main paths:
 | --- | --- |
 | `/` | The landing page when signed out. Signed in, home: `containers/feeds`, with the feed and the + button to post. `/dashboard` leads here |
 | `/auth`, `/oauth/callback` | Signing in |
-| `/@:alias`, `/@:alias/:tab` | A profile of any kind at its alias, as it is known on the fediverse: a person (`/@rastin`), somebody on another server by their whole handle (`/@alice@mastodon.example`, `/@alice.bsky.social`), a group (`/@anahita-atrium`) or an event. `containers/actors/ByHandle.jsx` asks the API which profile the alias is (`api.handles`, `GET /actors/:alias`) and draws its page, its tabs under `/@:alias`. Somebody on another server whom this server does not know yet goes to a search for their handle, which offers to look them up; a mention in a post links to them this way (`utils/contentfilter/mention.js`). `utils/node.getURL` gives every profile this address; `getKindURL` gives the one by kind, under which settings are |
+| `/@:alias`, `/@:alias/:tab` | A profile of any kind at its alias, as it is known on the fediverse: a person (`/@rastin`), somebody on another server by their whole handle (`/@alice@social.example`, `/@alice.bsky.social`), a group (`/@anahita-atrium`) or an event. `containers/actors/ByHandle.jsx` asks the API which profile the alias is (`api.handles`, `GET /actors/:alias`) and draws its page, its tabs under `/@:alias`. Somebody on another server whom this server does not know yet goes to a search for their handle, which offers to look them up; a mention in a post links to them this way (`utils/contentfilter/mention.js`). `utils/node.getURL` gives every profile this address; `getKindURL` gives the one by kind, under which settings are |
 | `/people`, `/people/:id` | People. A person's old address, `/people/:id` and its tabs, sends to `/@:id` |
 | `/people/:id/:tab`, `/groups/:id/:tab` | A group's page opened on one of its tabs at its address by kind, which still works; for a person, sent to `/@:id/:tab` |
 | `/saved` | The posts the viewer saved. Signed in only; in the left menu |
@@ -496,7 +496,7 @@ the server's). A case names the rule and whose it is, and "Breaks a rule" is
 one of the reasons to filter by.
 
 Under the words, for a post or a profile from another server on the
-fediverse, the dialog has a tick, "Also tell mastodon.social", with the
+fediverse, the dialog has a tick, "Also tell social.example", with the
 line "Its moderators get your reason and words, not your name." It is off
 until ticked, and shown or not from the moment the dialog opens, so
 nothing moves as somebody types. Ticked, the report is sent with `forward`,
@@ -2526,7 +2526,7 @@ hashtags and About. That it runs on Anahita is one line at the foot. A members-o
 
 ### The fediverse
 
-People on other servers (Mastodon and the like), and what they post. The
+People on other ActivityPub servers, and what they post. The
 server's side is `activitypub-service`, described in the services'
 `docs/federation.md`. It is optional: where there is none, everything here
 draws nothing (`utils/federation.js#isAbsent`).
@@ -2579,7 +2579,7 @@ draws nothing (`utils/federation.js#isAbsent`).
    "Undo" puts them back while the first note is as the split left it.
 3. **What other servers will show** of a public post on the viewer's own
    profile is said in a line under it (roadmap row 100, `Composer/ShortWords.jsx`):
-   with more than four photos, that Mastodon, Bluesky or both show the first
+   with more than four photos, that the fediverse, Bluesky or both show the first
    four with a link to all of them (`PICTURES_SHOWN_MAX` in
    `constants/limits.js`). Words are never cut for Bluesky any more: a note
    going there holds 300 (above). The count is of what is typed, Markdown's
@@ -2674,7 +2674,7 @@ draws nothing (`utils/federation.js#isAbsent`).
    else's profile is warned the same way.
 10. **Somebody from another server is a person like any other** to the app:
     their type ends in `person`, so they are opened at `/people/<handle>`,
-    where the handle is whole, `alice@mastodon.example`, and the same page
+    where the handle is whole, `alice@social.example`, and the same page
     draws them. What differs is told by `utils/federation.js`:
     - their handle is drawn whole (`displayHandle`), where a username here
       is made safe first;
@@ -2698,7 +2698,7 @@ draws nothing (`utils/federation.js#isAbsent`).
     search page's results, with their card and its Follow button. It asks at once,
     without the button, when somebody signed in typed an unmistakable
     handle into the search box and pressed Enter (`isClearHandle`:
-    `@alice@mastodon.example`, a Bluesky DID, a Bluesky handle written
+    `@alice@social.example`, a Bluesky DID, a Bluesky handle written
     with `@` or on `bsky.social`, or the address of a profile,
     `https://pixelfed.social/dansup`, which is what Pixelfed and others show
     people). The box says so in the router's state; a
@@ -2718,7 +2718,7 @@ draws nothing (`utils/federation.js#isAbsent`).
     somebody on Bluesky is somebody from another server like any other.
     What differs is in `utils/federation.js`:
     - **which service a lookup asks** is told by how the handle is written
-      (`lookupKind`): `@alice@mastodon.example` has its server after a
+      (`lookupKind`): `@alice@social.example` has its server after a
       second `@`; `alice.bsky.social`, a `did:plc:…` or an address under
       `bsky.app/profile/` is Bluesky. `api/federation.js#lookup` sends it to
       `/activitypub/lookup` or `/atproto/lookup`, and the card goes for the

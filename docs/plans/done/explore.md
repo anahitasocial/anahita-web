@@ -122,7 +122,7 @@ everybody who chose to be discovered.
 3. **Bluesky:** it has no such flag, so a Bluesky profile is in Remote
    unless its owner asked Bluesky not to show it to people who are not
    signed in, the `!no-unauthenticated` label (the user, 2026-11-30).
-4. Each from elsewhere is labelled with its server, `@ana@mastodon.social`,
+4. Each from elsewhere is labelled with its server, `@ana@social.example`,
    so that nobody takes it for somebody here.
 
 ## Phases

@@ -68,9 +68,10 @@ There are two ways to put the app on the web.
 anahita-services has a small server for the app, `web-shell`. It sends the
 build's files, and for every page it sends `index.html` with that page's
 own title, description and picture written in. That is what makes a link to
-a profile or a post show as itself when it is pasted into Mastodon,
-Bluesky, Slack or a message: those sites read the page's tags and run no
-JavaScript, so on a plain static host every link to the app looks the same.
+a profile or a post show as itself when it is pasted into a post on the
+fediverse or Bluesky, into Slack or a message: those sites read the page's
+tags and run no JavaScript, so on a plain static host every link to the app
+looks the same.
 
 Build the app, then give the shell the `build/` folder:
 

@@ -48,7 +48,7 @@ export default {
   },
   dataImport: {
     title: 'Bring your lists in',
-    about: 'Who you follow, block and mute, and what you saved, from another Anahita\'s download or a file from Mastodon or Misskey. Nothing you have now is removed.',
+    about: 'Who you follow, block and mute, and what you saved, from another Anahita\'s download or a file from another fediverse server. Nothing you have now is removed.',
     import: 'Import',
     whatKind: 'What does this file list?',
     kindOf: {
@@ -123,7 +123,7 @@ export default {
       import: 'Import',
       download: 'Download',
       format: {
-        intro: 'A CSV file, as Mastodon exports the servers it blocks, or a text file with one server’s name a line. At most 10,000 lines and 1 MB. A CSV’s first line names its columns, in any order; these are read, and the rest passed over:',
+        intro: 'A CSV file of blocked servers, as fediverse servers export them, or a text file with one server’s name a line. At most 10,000 lines and 1 MB. A CSV’s first line names its columns, in any order; these are read, and the rest passed over:',
         domain: 'The server’s name. The only one needed.',
         severity: 'suspend, or nothing, refuses it; silence and noop are left out.',
         public_comment: 'Why, kept as its reason.',
@@ -136,8 +136,8 @@ export default {
       some: 'Such as {{ names }}.',
       already: '{{ count }} is refused already and stays as it is.',
       already_other: '{{ count }} are refused already and stay as they are.',
-      severity: '{{ count }} is left out: Mastodon’s silence and noop are not refusals here.',
-      severity_other: '{{ count }} are left out: Mastodon’s silence and noop are not refusals here.',
+      severity: '{{ count }} is left out: a server only limited (silence) or noted (noop) is not refused here.',
+      severity_other: '{{ count }} are left out: a server only limited (silence) or noted (noop) is not refused here.',
       unreadable: '{{ count }} is not a server’s name, or is this server.',
       unreadable_other: '{{ count }} are not servers’ names, or are this server.',
       reason: 'Each keeps the file’s comment as its reason, or the file’s name and today’s date.',

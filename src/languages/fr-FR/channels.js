@@ -99,7 +99,7 @@ export default {
     fediverse: 'Fédéré',
     fediverseCard: {
       enable: 'Laisser les gens d’autres serveurs le trouver et le suivre',
-      help: 'Les gens sur Mastodon et d’autres serveurs du fédivers peuvent alors trouver la chaîne par son identifiant et la suivre, et ses notes leur sont envoyées.',
+      help: 'Les gens sur les serveurs ActivityPub du fédivers peuvent alors trouver la chaîne par son identifiant et la suivre, et ses notes leur sont envoyées.',
       handle: 'Son identifiant',
       leavesWhenPrivate: 'Si la chaîne est désactivée ou supprimée, elle quitte aussi le fédivers, comme si vous aviez désactivé ceci.',
       leave: {

@@ -102,7 +102,7 @@ export default {
     // it on, as a person's is.
     fediverseCard: {
       enable: 'Permitir que personas de otros servidores lo encuentren y lo sigan',
-      help: 'Así, las personas de Mastodon y de otros servidores del fediverso pueden encontrar el canal por su identificador y seguirlo, y les llegan sus notas.',
+      help: 'Así, las personas de los servidores ActivityPub del fediverso pueden encontrar el canal por su identificador y seguirlo, y les llegan sus notas.',
       handle: 'Su identificador',
       leavesWhenPrivate: 'Si el canal se desactiva o se elimina, también sale del fediverso, como si hubieras desactivado esto.',
       leave: {

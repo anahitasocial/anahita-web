@@ -27,11 +27,11 @@ export default {
       networks: {
         both: {
           title: 'Sur les serveurs fédérés',
-          body: 'Suivez des personnes sur Mastodon, Bluesky et d’autres serveurs fédérés, et soyez suivi et lu par elles, sans quitter ce serveur. Il parle les deux protocoles : ActivityPub, celui du fédivers, et le protocole AT, celui de Bluesky.',
+          body: 'Suivez des personnes sur le fédivers et Bluesky, et soyez suivi et lu par elles, sans quitter ce serveur. Il parle les deux protocoles : ActivityPub, celui du fédivers, et le protocole AT, celui de Bluesky.',
         },
         activitypub: {
           title: 'Fait partie du fédivers',
-          body: 'Suivez des personnes sur Mastodon et les autres serveurs du fédivers, et soyez suivi et lu par elles, sans quitter ce serveur. Il parle leur protocole, ActivityPub.',
+          body: 'Suivez des personnes sur les serveurs ActivityPub du fédivers, et soyez suivi et lu par elles, sans quitter ce serveur. Il parle leur protocole, ActivityPub.',
         },
         atproto: {
           title: 'Relié à Bluesky',

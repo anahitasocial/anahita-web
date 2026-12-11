@@ -174,7 +174,7 @@ const ShareDialog = ({
                   <MastodonIcon />
                 </ListItemIcon>
                 <ListItemText
-                  primary={i18n.t('share:mastodon')}
+                  primary={i18n.t('share:fediverse')}
                   secondary={server && !isAskingServer ? server : undefined}
                 />
               </ListItemButton>
@@ -184,8 +184,8 @@ const ShareDialog = ({
                     fullWidth
                     autoFocus
                     size="small"
-                    label={i18n.t('share:mastodonServer')}
-                    placeholder="mastodon.social"
+                    label={i18n.t('share:fediverseServer')}
+                    placeholder="social.example"
                     value={server}
                     onChange={(event) => {
                       setServer(event.target.value);
