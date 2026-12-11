@@ -245,4 +245,10 @@ namespaces.nodes.forEach((ns) => {
   apis[ns] = createApi(ns);
 });
 
+// How many each tab of the search page finds, all five in one request:
+// { all, actors, posts, media, feeds }.
+apis.search.counts = (params) => {
+  return axios.get('/search/counts', { params });
+};
+
 export default apis;

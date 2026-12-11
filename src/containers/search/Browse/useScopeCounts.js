@@ -7,10 +7,11 @@ const SCOPES = Object.values(SEARCH.SCOPE);
 
 // How many each tab of the search page finds, for the counts beside the
 // tabs and for the words when the open one finds nothing. One request for
-// each tab, asking for a single result and reading the total; asked again
-// when the words or the distance change, not when the order does, which
-// changes no count. Until they come, and when one fails, that tab has no
-// count.
+// all of them (GET /search/counts): one for each tab, five searches at
+// once, were what made a search fail on a busy server (2026-12-11). Asked
+// again when the words or the distance change, not when the order does,
+// which changes no count. Until they come, and when they fail, no tab has
+// a count.
 const useScopeCounts = (term, params = {}) => {
   const [counts, setCounts] = useState({});
   const key = JSON.stringify(params);
@@ -23,23 +24,19 @@ const useScopeCounts = (term, params = {}) => {
       return undefined;
     }
 
-    SCOPES.forEach((scope) => {
-      api.search.browse({
-        ...params,
-        term,
-        scope,
-        start: 0,
-        limit: 1,
-      }).then(({ data }) => {
-        const total = (data && data.pagination && data.pagination.total) || 0;
-        if (current) {
-          setCounts((known) => {
-            return { ...known, [scope]: total };
-          });
+    api.search.counts({ ...params, term }).then(({ data }) => {
+      if (!current || !data) {
+        return;
+      }
+      const known = {};
+      SCOPES.forEach((scope) => {
+        if (typeof data[scope] === 'number') {
+          known[scope] = data[scope];
         }
-      }).catch(() => {
-        // No count for that tab.
       });
+      setCounts(known);
+    }).catch(() => {
+      // No counts.
     });
 
     return () => {

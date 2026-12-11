@@ -25,6 +25,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   Mastodon: the Federated tab is "Fediverse (ActivityPub servers)", Share
   offers "Post on the fediverse", and examples use `social.example`.
 
+### Fixed
+
+- A search failed now and then on a busy server and asked to be tried
+  again. The counts beside the search page's tabs come in one request, not
+  five. Needs Anahita Services with `GET /search/counts`.
+
 ## v1.6.0 Birth, 2026-12-09
 
 Works with Anahita Services v1.14.0 or later.
