@@ -26,6 +26,24 @@ export default {
     permissions: 'Permissions',
     rules: 'Rules',
     reports: 'Reports',
+    fediverse: 'Federated',
+    fediverseCard: {
+      enable: 'Let people on other servers find and follow it',
+      help: 'People on other servers of the fediverse can then find the group by its handle, follow it and post in it. What is posted in it by people on the fediverse goes to their followers there, and the group shares it with its own.',
+      stays: 'What is posted by people who are not on the fediverse themselves stays here, as do topics, collections and timelines.',
+      handle: 'Its handle',
+      leavesWhenPrivate: 'If the group is made private, switched off or deleted, it leaves the fediverse as well, as if you had turned this off.',
+      leave: {
+        title: 'Take the group off the fediverse?',
+        body: 'Every server that knows the group will be told to remove it, its posts and its followers there. This cannot be undone from here: if you turn this on again later, servers that removed it may not take it back, and nobody who followed it will be following it.',
+        confirm: 'Take it off',
+      },
+      unavailable: {
+        site_private: 'This server keeps what is on it to its members, so no group on it is on the fediverse.',
+        site_unreachable: 'This server has no address other servers can reach, so no group on it is on the fediverse.',
+        profile_not_public: 'While the group is not public, or is switched off or deleted, it cannot be on the fediverse.',
+      },
+    },
     access: 'Privacy',
     // Deletion copy, namespace-specific. The shared actor:delete strings told
     // group administrators to "sign in to restore", which a group cannot do,

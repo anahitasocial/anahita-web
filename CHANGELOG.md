@@ -9,6 +9,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Groups on the fediverse: a group's settings have a Federated tab, where
+  its admins let people on other servers find, follow and post in it,
+  with what goes out and what stays here said beside the switch. A group
+  from another server has a group's page, its posts under their authors,
+  and its followers post in it from there. Needs Anahita Services that
+  federates groups.
+
 ### Changed
 
 - Add to timeline, in a post's menu, has the icon the Timelines tab has.

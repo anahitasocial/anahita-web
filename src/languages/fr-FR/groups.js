@@ -26,6 +26,24 @@ export default {
     permissions: 'Autorisations',
     rules: 'Règles',
     reports: 'Signalements',
+    fediverse: 'Fédéré',
+    fediverseCard: {
+      enable: 'Laisser les gens d’autres serveurs le trouver et le suivre',
+      help: 'Les gens d’autres serveurs du fédivers peuvent alors trouver le groupe par son identifiant, s’y abonner et y publier. Ce qu’y publient les gens présents sur le fédivers va à leurs abonnés là-bas, et le groupe le partage avec les siens.',
+      stays: 'Ce que publient les gens qui ne sont pas eux-mêmes sur le fédivers reste ici, tout comme les sujets, les collections et les fils.',
+      handle: 'Son identifiant',
+      leavesWhenPrivate: 'Si le groupe devient privé, est désactivé ou supprimé, il quitte aussi le fédivers, comme si vous aviez désactivé ceci.',
+      leave: {
+        title: 'Retirer le groupe du fédivers ?',
+        body: 'Chaque serveur qui connaît le groupe sera prié de le retirer, avec ses publications et ses abonnés là-bas. Cela ne peut pas être annulé d’ici : si vous réactivez ceci plus tard, les serveurs qui l’ont retiré pourraient ne pas le reprendre, et personne de ceux qui y étaient abonnés ne le sera plus.',
+        confirm: 'Le retirer',
+      },
+      unavailable: {
+        site_private: 'Ce serveur réserve ce qu’il contient à ses membres : aucun groupe n’y est sur le fédivers.',
+        site_unreachable: 'Ce serveur n’a pas d’adresse que d’autres serveurs puissent joindre : aucun groupe n’y est sur le fédivers.',
+        profile_not_public: 'Tant que le groupe n’est pas public, ou qu’il est désactivé ou supprimé, il ne peut pas être sur le fédivers.',
+      },
+    },
     access: 'Confidentialité',
     delete: 'Supprimer',
     // The card title. Its text is in the accounts namespace, shared with

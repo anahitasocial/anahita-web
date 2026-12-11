@@ -120,6 +120,7 @@ const useActorSettings = (namespace, selectedTab = ITEMS.INFO) => {
     isAdmin,
     canCancel,
     isChannel,
+    isEvent,
   });
 
   return {

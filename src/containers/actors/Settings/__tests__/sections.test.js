@@ -126,6 +126,19 @@ describe('settings tabs and panels agree', () => {
     expect(tabs).not.toContain(ITEMS.DELETE);
   });
 
+  // A group goes on the fediverse from its Federated tab (anahita-services
+  // roadmap row 73); an event does not go there.
+  it('a group has a Federated tab, an event none', () => {
+    const keys = (isEvent) => {
+      return getGroupTabs({ canDelete: true, isAdmin: true, isEvent }).map((t) => {
+        return t.key;
+      });
+    };
+
+    expect(keys(false)).toContain(ITEMS.FEDIVERSE);
+    expect(keys(true)).not.toContain(ITEMS.FEDIVERSE);
+  });
+
   it('the Danger zone holds disable, archive and delete in that order', () => {
     const items = getGroupDangerItems({ canDelete: true, isAdmin: true }).map((i) => {
       return i.key;

@@ -440,7 +440,8 @@ const ActorsRead = (props) => {
         selectedTab={tab}
         tabPanels={tabPanels}
         keptTabs={keptTabs}
-        admins={actor.administrators &&
+        // A group of another server names none here: no card then.
+        admins={actor.administrators && actor.administrators.length > 0 &&
         <Admins actor={actor} />}
         onTabChange={(newTab) => {
           navigate(newTab ? `${base}/${newTab}` : base, { state: { keepPlace: true } });

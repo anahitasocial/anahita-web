@@ -40,8 +40,9 @@ import { rememberOnFediverse } from '../../media/Composer/useOnFediverse';
 // back when they turned it on again. On an installation with no fediverse service
 // nothing is drawn.
 //
-// A website (`profile`) is the same, off until one of its administrators
-// turns it on, and said in a website's words.
+// A website or a group (`profile`) is the same, off until one of its
+// administrators turns it on, and said in its own words. A group's say
+// what goes out of it and what stays here.
 const ActorsSettingsFediverse = ({ profile = null, alertSuccess, alertError }) => {
   const [settings, setSettings] = useState(null);
   const [isAbsent, setIsAbsent] = useState(false);
@@ -60,8 +61,12 @@ const ActorsSettingsFediverse = ({ profile = null, alertSuccess, alertError }) =
     return null;
   }
 
-  // A person's words, or a website's.
-  const words = profile ? 'channels:settings.fediverseCard' : 'federation:settings';
+  // A person's words, a group's or a website's.
+  const isGroup = Boolean(profile && typeof profile.type === 'string' && profile.type.includes('.group.'));
+  let words = 'federation:settings';
+  if (profile) {
+    words = isGroup ? 'groups:settings.fediverseCard' : 'channels:settings.fediverseCard';
+  }
 
   const save = (enabled) => {
     setIsSaving(true);
@@ -131,6 +136,10 @@ const ActorsSettingsFediverse = ({ profile = null, alertSuccess, alertError }) =
         <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
           {i18n.t(`${words}.help`)}
         </Typography>
+        {isGroup &&
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
+            {i18n.t(`${words}.stays`)}
+          </Typography>}
         {settings.handle &&
           <Typography variant="body2" sx={{ mt: 2 }}>
             {i18n.t(`${words}.handle`)}

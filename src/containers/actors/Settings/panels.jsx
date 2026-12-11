@@ -262,12 +262,12 @@ export const panelsOfGroup = ({
     ),
     [ITEMS.RULES]: <ActorRules actor={actor} />,
     [ITEMS.REPORTS]: <ActorReports actor={actor} />,
-    // Whether it is on the fediverse, and its own Bluesky account, as a
-    // person's tab holds both.
+    // Whether it is on the fediverse, and a channel's own Bluesky account,
+    // as a person's tab holds both. A group is not on Bluesky.
     [ITEMS.FEDIVERSE]: (
       <Stack spacing={2}>
         <ActorFediverse profile={actor} />
-        <ActorBluesky profile={actor} />
+        {isChannel && <ActorBluesky profile={actor} />}
       </Stack>
     ),
     // Who can do what in the group, and with what is posted in it: whether

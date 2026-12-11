@@ -26,6 +26,24 @@ export default {
     permissions: 'Permissões',
     rules: 'Regras',
     reports: 'Denúncias',
+    fediverse: 'Federado',
+    fediverseCard: {
+      enable: 'Deixar que pessoas de outros servidores o encontrem e sigam',
+      help: 'Assim, pessoas em outros servidores do fediverso podem encontrar o grupo pelo identificador, segui-lo e publicar nele. O que pessoas do fediverso publicam nele vai para os seguidores delas lá, e o grupo compartilha com os seus.',
+      stays: 'O que é publicado por pessoas que não estão no fediverso fica aqui, assim como os tópicos, as coleções e as linhas do tempo.',
+      handle: 'O identificador dele',
+      leavesWhenPrivate: 'Se o grupo ficar privado, for desativado ou excluído, ele também sai do fediverso, como se você tivesse desligado esta opção.',
+      leave: {
+        title: 'Tirar o grupo do fediverso?',
+        body: 'Todo servidor que conhece o grupo será avisado para remover ele, as publicações dele e os seguidores dele por lá. Isso não pode ser desfeito daqui: se você ligar esta opção de novo mais tarde, os servidores que o removeram podem não aceitá-lo de volta, e ninguém que o seguia continuará seguindo.',
+        confirm: 'Tirar',
+      },
+      unavailable: {
+        site_private: 'Este servidor reserva o que tem para os membros, então nenhum grupo dele está no fediverso.',
+        site_unreachable: 'Este servidor não tem um endereço que outros servidores consigam alcançar, então nenhum grupo dele está no fediverso.',
+        profile_not_public: 'Enquanto o grupo não for público, ou estiver desativado ou excluído, ele não pode estar no fediverso.',
+      },
+    },
     access: 'Privacidade',
     // Deletion copy, namespace-specific. The shared actor:delete strings told
     // group administrators to "sign in to restore", which a group cannot do,

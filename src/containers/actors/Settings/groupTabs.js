@@ -29,6 +29,9 @@ const GROUP_TABS = [
   // What was reported against those rules, for its administrators to act
   // on where it is.
   { key: ITEMS.REPORTS, bare: true },
+  // Whether it is on the fediverse, as a channel's tab says (anahita-services
+  // roadmap row 73, phase 5). A group's alone: an event is not on it.
+  { key: ITEMS.FEDIVERSE, bare: false, notEvent: true },
   // ONE Danger zone tab holding the three lifecycle actions, rather than
   // three tabs of their own.
   //
@@ -87,13 +90,14 @@ export const getGroupTabs = ({
   isAdmin,
   canCancel = false,
   isChannel = false,
+  isEvent = false,
 }) => {
   const tabs = isChannel ? CHANNEL_TABS : GROUP_TABS;
   const hasDanger = canDelete || isAdmin || (!isChannel && canCancel);
 
   return tabs
     .filter((item) => {
-      return !item.requiresDanger || hasDanger;
+      return (!item.requiresDanger || hasDanger) && !(item.notEvent && isEvent);
     })
     .map((item) => {
       return { ...item };

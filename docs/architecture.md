@@ -300,7 +300,7 @@ history. The main paths:
 | `/people/:id/settings/password` | The old address of the password form, linked from older emails. Sends to Security |
 | `/people/:id/settings/:section` | A person's settings, grouped into sections |
 | `/groups`, `/groups/:id` | Groups, and a group. `:id` is `<id>-<slug>` |
-| `/groups/:id/settings` | A group's settings |
+| `/groups/:id/settings` | A group's settings, for its admins: Info, Admins, Privacy, Permissions, Rules, Reports, Federated (whether it is on the fediverse), Danger zone. An event's have no Federated tab |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
 | `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) one of two views, each about one thing: Side by side is the collection itself, its posts in one column on the left and on the right its replies first, then its Locations and Cited by; Masonry is its posts alone, in three columns, a column fewer below 1200 pixels. On a mobile, tabs under the collection: Posts first, then Replies, Locations and Cited by, the last two only when they have something, so the reply box is a tap away; a swipe left or right opens the next tab or the one before, as on Home. Narrow, on the collection's card, narrows its posts in both views. Back to top, as in a feed. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
@@ -2607,7 +2607,14 @@ draws nothing (`utils/federation.js#isAbsent`).
    reposts are in what was posted, not in lists of their own. Its locations are the server's administrators' to add,
    from its menu, as for any profile here, to say where an organisation on
    another server is; its Locations card shows once there is one, as every
-   profile's does.
+   profile's does. **A group from another server** is drawn as a group, at
+   `/@name@server` (the API's `GET /actors/:alias` answers `groups` for one),
+   with + Follow, its About card saying which server it is on, and no Admins
+   card, since its admins are not known here. Its posts are shown under
+   their authors. A follower who is on the fediverse posts in it from its
+   page with the +, as in a group here; the API offers only what goes to
+   other servers (notes, photos, videos, audio and articles) and only for
+   everybody (`authorized.composers` and `audiences`).
 7. **What the server refuses** is in Server settings, under Federated
    (`settings/Fediverse.jsx`), in three tabs. **Refused servers**
    (`settings/FediverseServers.jsx`), for super administrators as every tab
@@ -2650,7 +2657,14 @@ draws nothing (`utils/federation.js#isAbsent`).
    and **Moving away**, a new account's handle and Move, confirmed and then
    behind step-up (`auth/StepUp`), as the download is. Once moved, the card
    says where to and when, with Come back; a profile that moved shows
-   "Moved to" as one from elsewhere does.
+   "Moved to" as one from elsewhere does. A group's settings have the same
+   card under their Federated tab, for its admins (`groupTabs.js`; an
+   event's have none), in its own words (`groups:settings.fediverseCard`):
+   "Let people on other servers find and follow it", and beside it what goes
+   out, the posts in it by people on the fediverse, which the group shares
+   with its followers there, and what stays here, the posts of people who
+   are not, its topics, collections and timelines (anahita-services
+   roadmap row 73).
 9. **Closing a profile is the one way to leave by accident,** so the card
    where a profile's audience is chosen (`actors/Settings/Access.jsx`) asks
    whether the person is on the fediverse, warns beside the choice as soon
