@@ -299,7 +299,7 @@ history. The main paths:
 | `/people/add`, `/groups/add` | Making a person (administrators) or a group |
 | `/people/:id/settings/password` | The old address of the password form, linked from older emails. Sends to Security |
 | `/people/:id/settings/:section` | A person's settings, grouped into sections |
-| `/groups`, `/groups/:id` | Groups, and a group. `:id` is `<id>-<slug>`. A group's page has an Events tab where the server offers events; a group from another server has none, since events do not come from other servers yet (roadmap row 200) |
+| `/groups`, `/groups/:id` | Groups, and a group. `:id` is `<id>-<slug>`. A group's page has an Events tab where the server offers events; a group from another server has none: an event from elsewhere is hosted by its organiser (roadmap row 200) |
 | `/groups/:id/settings` | A group's settings, for its admins: Info, Admins, Privacy, Permissions, Rules, Reports, Federated (whether it is on the fediverse), Danger zone. An event's have no Federated tab |
 | `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
@@ -2390,7 +2390,7 @@ administrators, its access. What only an event has is in `containers/events`.
 | --- | --- |
 | **Events** in the left menu, `/events`, for everybody | Tabs: **Discover**, what is on (`events/Discover.jsx`), then the viewer's own: Upcoming, Invited, Hosting, Past (`events/index.jsx`, `?list=`). A visitor has Discover alone, without the tabs. Its + follows the installation's `eventsFrom` (`permissions/actor.js`), a setting apart from the one for groups |
 | `/events/add`, `/events/add?host=<group id>` | The form (`events/Form.jsx`). With a host it is the group's event |
-| `/events/:id` | The actor page with `events/Panel.jsx` above the tabs: when it is, who hosts it, how many are going, Going and Maybe, Add to calendar. Its administrators change it from its settings |
+| `/events/:id` | The actor page with `events/Panel.jsx` above the tabs: when it is, who hosts it, how many are going, Going and Maybe, Add to calendar. Its administrators change it from its settings. One from another server (roadmap row 200) has no tabs: its About card leads to its page there, and its Hosts card names its organiser (`getActorFeatureTabs`, `Read/Body.jsx`) |
 | Info under its settings | The same form, to change it. The old address `/events/:id/edit` sends there; calling an event off is in the Danger zone |
 | A group's **Events** tab | What the group hosts, upcoming or past, with Add event for its administrators (`events/Hosted.jsx`) |
 
