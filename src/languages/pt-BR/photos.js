@@ -32,6 +32,8 @@ export default {
     undescribed_other: '{{count}} fotos ainda não têm descrição da imagem.',
     uploading: 'Enviando',
     failed: 'Esta foto não foi enviada.',
+    notFollowing: 'Você não segue mais este grupo.',
+    forbidden: 'Você não pode mais publicar aqui.',
     retry: 'Tentar de novo',
     unsupported: 'Só é possível enviar fotos JPEG e PNG.',
     tooLarge: 'Esta foto é grande demais. O limite é 10 MB.',

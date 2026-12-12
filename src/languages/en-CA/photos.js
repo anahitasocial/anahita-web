@@ -32,6 +32,8 @@ export default {
     undescribed_other: '{{count}} photos have no alt description yet.',
     uploading: 'Uploading',
     failed: 'This photo was not uploaded.',
+    notFollowing: 'You don’t follow this group any more.',
+    forbidden: 'You can’t post here any more.',
     retry: 'Try again',
     unsupported: 'Only JPEG and PNG photos can be uploaded.',
     tooLarge: 'This photo is too large. The limit is 10 MB.',

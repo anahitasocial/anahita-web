@@ -198,4 +198,12 @@ describe('the files and the failures', () => {
     expect(failureText({ response: { status: 413 } })).toBe(i18n.t('photos:editor.tooLarge'));
     expect(failureText(new Error('offline'))).toBe(i18n.t('photos:editor.failed'));
   });
+
+  it('says a group elsewhere no longer takes the post', () => {
+    const refused = { response: { status: 403 } };
+    const group = { id: 240890, type: 'node.actor.activitypub-service.group.v1' };
+    const person = { id: 5, type: 'node.actor.person-service.person.v1' };
+    expect(failureText(refused, group)).toBe(i18n.t('photos:editor.notFollowing'));
+    expect(failureText(refused, person)).toBe(i18n.t('photos:editor.forbidden'));
+  });
 });

@@ -32,6 +32,8 @@ export default {
     undescribed_other: '{{count}} fotos todavía no tienen texto alternativo.',
     uploading: 'Subiendo',
     failed: 'Esta foto no se subió.',
+    notFollowing: 'Ya no sigues a este grupo.',
+    forbidden: 'Ya no puedes publicar aquí.',
     retry: 'Reintentar',
     unsupported: 'Solo se pueden subir fotos JPEG y PNG.',
     tooLarge: 'Esta foto es demasiado grande. El límite es de 10 MB.',

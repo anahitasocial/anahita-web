@@ -32,6 +32,8 @@ export default {
     undescribed_other: '{{count}} Fotos haben noch keine Bildbeschreibung.',
     uploading: 'Wird hochgeladen',
     failed: 'Dieses Foto wurde nicht hochgeladen.',
+    notFollowing: 'Du folgst dieser Gruppe nicht mehr.',
+    forbidden: 'Du kannst hier nicht mehr posten.',
     retry: 'Noch einmal',
     unsupported: 'Nur JPEG- und PNG-Fotos können hochgeladen werden.',
     tooLarge: 'Dieses Foto ist zu groß. Das Limit liegt bei 10 MB.',

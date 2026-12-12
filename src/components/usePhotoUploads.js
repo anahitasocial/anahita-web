@@ -3,15 +3,24 @@ import { useDropzone } from 'react-dropzone';
 
 import api from '../api';
 import i18n from '../languages';
+import utils from '../utils';
 import photoFiles from '../utils/photoFiles';
 import photoCamera from '../utils/photoCamera';
 import { fitPhoto, PHOTO_TYPES } from '../utils/preparePhoto';
 
 const { STATUS } = photoFiles;
 
-// Why an upload was refused, in words. The server sends a short code.
-const failureText = (error) => {
+// Why an upload was refused, in words. The server sends a short code, or,
+// where the person may not post on the owner's profile, a bare 403: on a
+// group of another server, that is somebody whose follow it took away, or
+// never accepted, while the composer was open.
+const failureText = (error, owner = null) => {
   const response = (error && error.response) || {};
+  if (response.status === 403) {
+    const remoteGroup = owner && utils.federation.isRemote(owner) &&
+      utils.node.getNamespace(owner) === 'groups';
+    return i18n.t(remoteGroup ? 'photos:editor.notFollowing' : 'photos:editor.forbidden');
+  }
   // Too large for the gateway is refused there, before the photo service
   // sees it, with the status and no code.
   const code = (response.data && response.data.error) ||
@@ -139,7 +148,7 @@ const usePhotoUploads = ({
         onChange((current) => {
           return photoFiles.update(current, key, {
             status: STATUS.FAILED,
-            error: failureText(error),
+            error: failureText(error, owner),
           });
         });
       });

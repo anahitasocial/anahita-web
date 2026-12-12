@@ -31,6 +31,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   names (`?lightbox=183125`, with `&photo=2` for a later photo), and
   opening it, stepping and closing it change the address, so a link sent
   on opens on that post.
+- A profile on another server that says no to your follow tells you, in
+  your notifications ("Photography didn’t accept your follow"). Needs
+  Anahita Services that sends `actor_follow_request_decline`.
 
 ### Changed
 
@@ -58,6 +61,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- A photo refused because you may no longer post where it goes says so:
+  "You don’t follow this group any more" in a group on another server,
+  "You can’t post here any more" elsewhere, not "This photo was not
+  uploaded".
 - A group from another server has no Events tab, where it said the
   events could not be loaded: events do not come from other servers yet.
 - A search failed now and then on a busy server and asked to be tried
