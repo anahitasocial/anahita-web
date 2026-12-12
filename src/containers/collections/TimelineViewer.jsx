@@ -2,6 +2,7 @@ import React, {
   useCallback, useEffect, useLayoutEffect, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
+import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -13,9 +14,11 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import CloseIcon from '@mui/icons-material/Close';
+import LinkIcon from '@mui/icons-material/Link';
 import TextIcon from '@mui/icons-material/NotesOutlined';
 
 import i18n from '../../languages';
+import utils from '../../utils';
 import { formatDated } from '../../utils/timelineDates';
 import { isStill } from '../../components/useSlideRow';
 import StepButton from '../media/Stepper/Lightbox/StepButton';
@@ -60,6 +63,18 @@ const SIDE = {
   bgcolor: 'background.paper',
   border: 1,
   borderColor: 'divider',
+};
+
+// The link to a post's page, on top of its card, in its top corner: the
+// card's own padding, then 8 more.
+const ON_CARD = {
+  position: 'absolute',
+  top: 24,
+  right: 16,
+  bgcolor: 'background.paper',
+  border: 1,
+  borderColor: 'divider',
+  '&:hover': { bgcolor: 'background.paper' },
 };
 
 // The stage's places and the picture in each, for the window as it is.
@@ -186,8 +201,9 @@ Thumb.propTypes = {
 // and none of that is ours to get wrong. The arrow keys, the buttons beside
 // it and the thumbnails scroll it; a mouse, which cannot swipe, drags it.
 // The rail follows where the row is, as it moves. The cards are to be read:
-// the post itself is on its own page. Which post is on show is the page's,
-// as the light box's is (useCollectionPosts), told once the row is at rest.
+// the post itself is on its own page, a step away by the link on top of its
+// card (the user, 2026-12-12). Which post is on show is the page's, as the
+// light box's is (useCollectionPosts), told once the row is at rest.
 const TimelineViewer = ({
   title = '', posts, viewing, onView, onClose,
 }) => {
@@ -425,6 +441,7 @@ const TimelineViewer = ({
                     aria-hidden={!current}
                     onClick={current ? undefined : () => { show(index); }}
                     sx={{
+                      position: 'relative',
                       flex: '0 0 auto',
                       width: stage,
                       px: 1,
@@ -439,6 +456,24 @@ const TimelineViewer = ({
                     }}
                   >
                     <TimelineCard post={post} size={picture} stacked={!picture} />
+                    {/* The post on its own page: on top of its card, in
+                        its corner, on its own round surface so that a
+                        picture under it does not hide it (the user,
+                        2026-12-12). Only the card on show's is pressed. */}
+                    <Tooltip title={i18n.t('media:stepper.permalink')}>
+                      <IconButton
+                        aria-label={i18n.t('media:stepper.permalink')}
+                        component={RouterLink}
+                        to={utils.node.getURL(post)}
+                        tabIndex={current ? 0 : -1}
+                        sx={{
+                          ...ON_CARD,
+                          pointerEvents: current ? 'auto' : 'none',
+                        }}
+                      >
+                        <LinkIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
                   </Box>
                 );
               })}

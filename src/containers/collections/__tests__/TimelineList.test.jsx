@@ -2,6 +2,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 
 import TimelineList from '../TimelineList';
@@ -19,9 +20,14 @@ const belt = {
   author: amos,
   authorized: { edit: true },
 };
+const note = 'node.medium.text-service.note.v1';
 const posts = [
-  { id: 1, title: 'Ceres', dated: { date: '2340', precision: 'year', caption: 'Before the riots.\nWater was short.' } },
-  { id: 2, title: 'Tycho', dated: { date: '2345-06', precision: 'month' } },
+  {
+    id: 1, type: note, alias: 'ceres', title: 'Ceres', dated: { date: '2340', precision: 'year', caption: 'Before the riots.\nWater was short.' },
+  },
+  {
+    id: 2, type: note, alias: 'tycho', title: 'Tycho', dated: { date: '2345-06', precision: 'month' },
+  },
 ];
 
 describe('who may turn a timeline over', () => {
@@ -138,15 +144,17 @@ describe('a timeline in the light box, as a carousel', () => {
     Element.prototype.scrollTo = scrolled;
     act(() => {
       root.render(
-        <ThemeProvider theme={createTheme()}>
-          <TimelineViewer
-            title="The Belt"
-            posts={posts}
-            viewing={1}
-            onView={() => {}}
-            onClose={() => {}}
-          />
-        </ThemeProvider>,
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>
+            <TimelineViewer
+              title="The Belt"
+              posts={posts}
+              viewing={1}
+              onView={() => {}}
+              onClose={() => {}}
+            />
+          </ThemeProvider>
+        </MemoryRouter>,
       );
     });
     const dialog = document.querySelector('[role=dialog]');
@@ -166,5 +174,31 @@ describe('a timeline in the light box, as a carousel', () => {
     expect(scrolled.mock.calls[2][0].left).toBe(card);
     expect(document.querySelector('[aria-current="true"]').getAttribute('aria-label')).toBe('2340, Ceres');
     Element.prototype.scrollTo = own;
+  });
+
+  // The light box had no way to the post on show (the user, 2026-12-12):
+  // a link on top of each card, to the post's own page; only the card on
+  // show's is reached from the keyboard.
+  it('links each card to its post, on its own page', () => {
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>
+            <TimelineViewer
+              title="The Belt"
+              posts={posts}
+              viewing={2}
+              onView={() => {}}
+              onClose={() => {}}
+            />
+          </ThemeProvider>
+        </MemoryRouter>,
+      );
+    });
+    const links = [...document.querySelectorAll('[aria-roledescription=slide] a[aria-label="Open permalink"]')];
+    expect(links.map((link) => { return link.getAttribute('href'); })).toEqual(['/notes/1-ceres/', '/notes/2-tycho/']);
+    expect(links.map((link) => { return link.getAttribute('tabindex'); })).toEqual(['-1', '0']);
+    // None in the bar any more.
+    expect(document.querySelector('[role=dialog] .MuiToolbar-root a')).toBeNull();
   });
 });

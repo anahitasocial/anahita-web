@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- A timeline's light box has a link on top of each post, in its corner,
+  to the post's own page.
+
 ## v1.8.0 Birth, 2026-12-12
 
 Works with Anahita Services v1.16.0 or later.

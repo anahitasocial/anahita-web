@@ -1958,7 +1958,8 @@ as they move any list; a mouse drags it, a fifth of the way stepping on.
 The arrow keys, the round buttons beside the stage, a press on a
 neighbour or a thumbnail scroll it smoothly, at once for whoever asks for
 less motion, and the rail follows the row as it moves. Its cards are to be
-read: the post itself is on its own page.
+read: the post itself is on its own page, opened by the link on top of
+each card, in its top corner ("Open permalink").
 In its second view, called Timeline, on a wide screen, the cards
 alternate on either side of the line, each picture by the line and each
 date across from its card; in Side by side and on a mobile, the line is
