@@ -436,8 +436,12 @@ const ActorsRead = (props) => {
       <ActorBody
         actor={actor}
         feedView={feedView}
-        // A group's events, and a channel's (roadmap row 147, phase 5).
+        // A group's events, and a channel's (roadmap row 147, phase 5). Not
+        // a group's from another server: events do not come from there yet
+        // (roadmap row 200), so there would never be any (the user,
+        // 2026-12-11).
         events={['groups', 'channels'].includes(namespace) && actor.id && offersEvents &&
+        !utils.federation.isRemote(actor) &&
         <EventsHosted
           group={actor}
           canAdd={isAuthenticated && canAdminister}

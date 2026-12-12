@@ -58,6 +58,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- A group from another server has no Events tab, where it said the
+  events could not be loaded: events do not come from other servers yet.
 - A search failed now and then on a busy server and asked to be tried
   again. Needs Anahita Services with `GET /search/counts`.
 - On a desktop, the top of search's bar, Show and Sort by, was under the
