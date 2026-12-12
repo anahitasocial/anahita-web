@@ -226,8 +226,10 @@ const Search = ({ viewerId, total }) => {
             dialog to change it: the order, the choices for "Most
             relevant", the distance, and what is searched among (roadmap
             row 164; no tabs since 2026-12-11). */}
+        {/* On a desktop 8 more above, for the labels of Show and Sort by,
+            which sit over their fields' top edge (the user, 2026-12-11). */}
         <Box sx={{
-          px: 1, py: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1,
+          px: 1, pt: { xs: 1, sm: 2 }, pb: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1,
         }}
         >
           {desktop &&
