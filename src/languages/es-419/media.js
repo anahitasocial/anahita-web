@@ -48,7 +48,7 @@ export default {
     previous: 'Publicación anterior',
     permalink: 'Abrir el enlace permanente',
     home: 'Ir al inicio',
-    open: 'Abrir en el visor',
+    open: 'Visor',
     zoomIn: 'Ampliar a tamaño completo',
     zoomOut: 'Reducir para ajustar',
     fullScreen: 'Pantalla completa',

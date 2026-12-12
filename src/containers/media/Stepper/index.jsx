@@ -45,6 +45,7 @@ const MediaStepper = ({
   given = false,
   startFile = 0,
   onEdited = null,
+  onStep = null,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -71,6 +72,12 @@ const MediaStepper = ({
     setCurrentId(mediumId);
     setFileIndex(startFile);
   }, [mediumId, startFile]);
+
+  // Where it has stepped to, the post and its photo, for the address
+  // (useLightboxParam.js).
+  useEffect(() => {
+    if (onStep && currentId) onStep(currentId, fileIndex);
+  }, [currentId, fileIndex]);
 
   useEffect(() => {
     if (error) alertError('Something went wrong!');
@@ -261,6 +268,8 @@ MediaStepper.propTypes = {
   // Told when a given post was edited here, to read the list again. Edit
   // is offered on given posts only where there is one.
   onEdited: PropTypes.func,
+  // Told the post on show, and which of its photos, as it steps.
+  onStep: PropTypes.func,
 };
 
 const mapStateToProps = (namespace) => {

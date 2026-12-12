@@ -724,6 +724,17 @@ none, the address being the page's. The words are what the switch says:
 | A timeline | `side-by-side`, `timeline` |
 | A post of several photos | `carousel`, `masonry`, `grid` |
 
+**The lightbox in the address.** The post open in the lightbox is in the
+address too, `?lightbox=<post id>`, with `&photo=<n>` where it shows a
+photo after the post's first, counted from 1: opened with one, a post's
+page, a profile's list of posts, a collection or a timeline opens the
+lightbox there, once that post is among those read; opening it, stepping
+and closing it change the address the same way, without a step in the
+history (`containers/media/useLightboxParam.js`, `Stepper`'s `onStep`).
+A collection in a dialog keeps it to itself. The pictures of a post shown
+in a reply or an embed open over the page as before, with nothing in the
+address.
+
 The lightbox shows a post's images as the same kind of row, swiped the same
 way. It goes through a post's images before it goes on to the next post: the
 arrows and the arrow keys step through them, and a swipe leaves the post only
@@ -2096,7 +2107,7 @@ order (`order_mismatch`) and the dialog says so. Full screen on a mobile.
 ### A collection in the light box
 
 On a collection's page, a card's picture, its title or its words open the
-light box (`opensInView` on `MediumCard`), as does Open in the lightbox on
+light box (`opensInView` on `MediumCard`), as does Lightbox on
 the collection's card, at the first post: at the foot of the card, Narrow,
 a line, then Side by side, Masonry and the lightbox, which posts before
 how they are seen. Not on a mobile, where the posts are read one under

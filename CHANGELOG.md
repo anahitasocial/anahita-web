@@ -22,6 +22,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   post of several photos opens in the view its address names
   (`?view=columns`, `?view=timeline`, `?view=grid`), and choosing a view
   puts it there, so a link sent on opens as its sender saw it.
+- The lightbox in the address: a post's page, a profile's posts, a
+  collection or a timeline opens the lightbox on the post its address
+  names (`?lightbox=183125`, with `&photo=2` for a later photo), and
+  opening it, stepping and closing it change the address, so a link sent
+  on opens on that post.
 
 ### Changed
 
@@ -43,6 +48,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   offers "Post on the fediverse", and examples use `social.example`.
 - People's header has no line under its title; its tabs say whose list
   each is.
+- "Open in the lightbox" is "Lightbox".
 
 ### Fixed
 

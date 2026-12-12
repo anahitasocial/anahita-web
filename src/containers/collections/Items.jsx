@@ -33,11 +33,12 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   const shown = posts ? posts.shown : [];
 
   // Opened from a card, its picture or its words, or from the collection's
-  // card (Open in the lightbox), the light box steps through every post
+  // card (Lightbox), the light box steps through every post
   // that stays, of every kind, in the collection's order, whoever posted
   // them (the user, 2026-12-08). Which is open is the page's
   // (useCollectionPosts), so that the collection's card can open it.
   const viewing = posts ? posts.viewing : null;
+  const viewingPhoto = posts ? posts.viewingPhoto : 0;
   const setViewing = posts ? posts.setViewing : () => {};
   const Stepper = useMemo(() => { return MediumStepper(ns); }, [ns]);
   const given = useMemo(() => {
@@ -49,12 +50,13 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   }, [shown]);
 
   // A post taken out, or narrowed away, while the light box shows it closes
-  // the light box.
+  // the light box; not before the posts are read, for an address that
+  // opens it on one.
   useEffect(() => {
-    if (viewing && !given.byId[viewing]) {
+    if (items && viewing && !given.byId[viewing]) {
       setViewing(null);
     }
-  }, [viewing, given]);
+  }, [items, viewing, given]);
 
   // A post's own card, opening the light box.
   const card = (item) => {
@@ -87,7 +89,7 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   return (
     <InCollection.Provider value={collection}>
       <Box component="section" aria-label={collection.title || i18n.t(`${ns}:mTitle`)}>
-        {viewing && dated &&
+        {viewing && given.byId[viewing] && dated &&
           <TimelineViewer
             title={collection.title || ''}
             posts={shown}
@@ -95,9 +97,11 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             onView={(id) => { setViewing(id); }}
             onClose={() => { setViewing(null); }}
           />}
-        {viewing && !dated &&
+        {viewing && given.byId[viewing] && !dated &&
           <Stepper
             mediumId={viewing}
+            startFile={viewingPhoto}
+            onStep={(id, at) => { setViewing(id, at); }}
             items={given}
             // Edit in its ⋮ saves the post through its own kind, then the
             // collection's posts are read again.

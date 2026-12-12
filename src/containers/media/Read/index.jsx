@@ -20,6 +20,7 @@ import actions from '../../../actions';
 import utils from '../../../utils';
 import i18n from '../../../languages';
 import perms from '../../../permissions';
+import useLightboxParam from '../useLightboxParam';
 
 const MediaRead = ({
   namespace,
@@ -43,7 +44,6 @@ const MediaRead = ({
   }, [namespace]);
 
   const [isEditing, setIsEditing] = useState(false);
-  const [isStepperOpen, setIsStepperOpen] = useState(false);
   const [fields, setFields] = useState(formFields);
 
   // Same lightbox the browse list opens. Here the slice holds only the medium
@@ -70,15 +70,11 @@ const MediaRead = ({
     }
   }, [error, success]);
 
-  // Opened at the photo pressed, where a post holds several.
-  const [startFile, setStartFile] = useState(0);
+  // The lightbox, open in the address (`?lightbox=<id>&photo=<n>`), at the
+  // photo pressed where a post holds several.
+  const lightbox = useLightboxParam();
   const handleView = (at) => {
-    setStartFile(typeof at === 'number' ? at : 0);
-    setIsStepperOpen(true);
-  };
-
-  const handleCloseStepper = () => {
-    setIsStepperOpen(false);
+    lightbox.open(medium.id, typeof at === 'number' ? at : 0);
   };
 
   const handleEdit = () => {
@@ -109,7 +105,11 @@ const MediaRead = ({
     if (perms.medium.canEdit(viewer, medium)) {
       handleEdit();
     }
-    setSearchParams({}, { replace: true });
+    setSearchParams((params) => {
+      const next = new URLSearchParams(params);
+      next.delete('edit');
+      return next;
+    }, { replace: true });
   }, [wantsEdit, loadedId, id]);
 
   const handleOnChange = (event) => {
@@ -177,12 +177,13 @@ const MediaRead = ({
 
   return (
     <>
-      {isStepperOpen &&
+      {String(lightbox.id) === String(medium.id) &&
         <Stepper
           mediumId={medium.id}
-          startFile={startFile}
-          open={isStepperOpen}
-          handleClose={handleCloseStepper}
+          startFile={lightbox.photo}
+          open
+          handleClose={lightbox.close}
+          onStep={(postId, at) => { lightbox.open(postId, at); }}
         />}
       <MediaReadView
         medium={medium}

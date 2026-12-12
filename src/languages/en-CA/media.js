@@ -48,7 +48,7 @@ export default {
     previous: 'Previous post',
     permalink: 'Open permalink',
     home: 'Go home',
-    open: 'Open in the lightbox',
+    open: 'Lightbox',
     zoomIn: 'Zoom in to full size',
     zoomOut: 'Zoom out to fit',
     fullScreen: 'Full screen',

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -13,6 +13,7 @@ import collectionKinds from '../../../utils/collectionKinds';
 import usePins from '../../collections/usePins';
 import AddCollection, { mayMake } from '../../collections/AddCollection';
 import useDrafts from '../../collections/useDrafts';
+import useLightboxParam from '../useLightboxParam';
 
 // A profile's notes, photos, articles or topics, by `namespace`: the list
 // through useBrowse, drawn by MediaList, and a post opened over it in the
@@ -58,30 +59,28 @@ const MediaBrowse = ({
   const makes = Boolean(pinsHere && owner && mayMake(viewer, owner, kind.name));
   const drafts = useDrafts(namespace, queryFilters.oid, makes);
 
-  const [currentId, setCurrentId] = useState(null);
-  const [stepperOpen, setStepperOpen] = useState(false);
+  // The post open in the lightbox, in the address (`?lightbox=<id>`), once
+  // it is among those read.
+  const lightbox = useLightboxParam();
+  const currentId = lightbox.id && items.byId[lightbox.id] ? lightbox.id : null;
 
   const Stepper = useMemo(() => {
     return MediumStepper(namespace);
   }, [namespace]);
 
-  const handleClose = () => {
-    setStepperOpen(false);
-    setCurrentId(null);
-  };
-
   const handleView = (mediumId) => {
-    setCurrentId(mediumId);
-    setStepperOpen(true);
+    lightbox.open(mediumId);
   };
 
   return (
     <>
-      {stepperOpen && currentId && (
+      {currentId && (
         <Stepper
           mediumId={currentId}
-          open={stepperOpen}
-          handleClose={handleClose}
+          startFile={lightbox.photo}
+          open
+          handleClose={lightbox.close}
+          onStep={(postId, at) => { lightbox.open(postId, at); }}
         />
       )}
       {/* Add collection, or Add timeline (roadmap row 66), the + of a

@@ -48,7 +48,7 @@ export default {
     previous: 'Vorheriger Beitrag',
     permalink: 'Permalink öffnen',
     home: 'Zur Startseite',
-    open: 'In der Großansicht öffnen',
+    open: 'Großansicht',
     zoomIn: 'Auf volle Größe vergrößern',
     zoomOut: 'Auf Fenstergröße verkleinern',
     fullScreen: 'Vollbild',

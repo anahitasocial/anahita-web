@@ -7,6 +7,7 @@ import {
 import apis from '../../api';
 import utils from '../../utils';
 import { ITEMS_CHANGED, announceItemsCounted } from './itemsChanged';
+import useLightboxParam from '../media/useLightboxParam';
 import {
   KINDS,
   hasTags,
@@ -24,7 +25,10 @@ import {
 // `items` is every post, null while they are first read; `shown` those
 // that stay, carrying every tag chosen. Nothing is kept: leaving the page
 // lets the choice go.
-const useCollectionPosts = (collection, enabled = true) => {
+//
+// The post open in the lightbox is in the address (`?lightbox=<id>`), but
+// in a dialog (`inAddress` false), whose address is the page's.
+const useCollectionPosts = (collection, enabled = true, inAddress = true) => {
   // Its kind's address: /collections.
   const ns = utils.node.getNamespace(collection);
   const [items, setItems] = useState(null);
@@ -80,8 +84,16 @@ const useCollectionPosts = (collection, enabled = true) => {
     });
   }, [tags]);
   const shown = useMemo(() => { return narrow(items, chosen); }, [items, chosen]);
-  // The post open in the light box, if any.
-  const [viewing, setViewing] = useState(null);
+  // The post open in the light box, if any, and which of its photos.
+  const lightbox = useLightboxParam(enabled && inAddress);
+  const viewing = enabled ? lightbox.id : null;
+  const setViewing = (id, at = 0) => {
+    if (id) {
+      lightbox.open(id, at);
+    } else {
+      lightbox.close();
+    }
+  };
 
   return {
     items,
@@ -90,6 +102,7 @@ const useCollectionPosts = (collection, enabled = true) => {
     chosen,
     setChosen,
     viewing,
+    viewingPhoto: lightbox.photo,
     setViewing,
     // Whether there is anything to narrow: more than one post, and a tag.
     narrowable: Boolean(items) && items.length > 1 && hasTags(tags),
