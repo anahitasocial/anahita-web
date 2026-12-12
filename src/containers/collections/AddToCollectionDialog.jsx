@@ -26,6 +26,7 @@ import utils from '../../utils';
 import i18n from '../../languages';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import Progress from '../../components/Progress';
+import ActorAvatar from '../../components/ActorAvatar';
 import AudienceButton from '../../components/AudienceButton';
 import useNewCollection, { TITLE_MAX } from './useNewCollection';
 
@@ -71,12 +72,56 @@ export const asksOn = (place, kindName) => {
 // The profiles whose collections of a kind the viewer may add a post to:
 // the profile the post is on, first, where the viewer may post that kind
 // there (`authorized.composers`, as its admins) or ask to, a follower
-// where it lets them (asksOn); and the viewer's own. Never every profile
-// the viewer runs.
-export const placesFor = (viewer, owner, kindName) => {
+// where it lets them (asksOn); the viewer's own; then the channels,
+// groups and events the viewer looks after, by name, where they may make
+// that kind (the user, 2026-12-12: a timeline on a channel was out of
+// reach, and the one list shown could have been anybody's). Each once.
+export const placesFor = (viewer, owner, kindName, administered = []) => {
   const elsewhere = owner && owner.id && owner.id !== viewer.id &&
     (utils.node.getComposers(owner).includes(kindName) || asksOn(owner, kindName));
-  return elsewhere ? [owner, viewer] : [viewer];
+  const first = elsewhere ? [owner, viewer] : [viewer];
+  const rest = administered
+    .filter((each) => {
+      return utils.node.getComposers(each).includes(kindName) &&
+        !first.some((place) => { return place.id === each.id; });
+    })
+    .sort((a, b) => { return (a.name || '').localeCompare(b.name || ''); });
+  return [...first, ...rest];
+};
+
+// The profiles somebody looks after, of each kind that holds collections:
+// the channels and groups they are an admin of, and the events they host
+// (the user, 2026-12-12: any profile the viewer is an admin of). The
+// first 50 of each, few for anybody.
+const LOOKED_AFTER = [
+  {
+    namespace: 'channels',
+    list: (viewer) => { return apis.channels.browse({ oid: viewer.id, filter: 'administering', limit: 50 }); },
+  },
+  {
+    namespace: 'groups',
+    list: (viewer) => { return apis.groups.browse({ oid: viewer.id, filter: 'administering', limit: 50 }); },
+  },
+  {
+    namespace: 'events',
+    list: () => { return apis.eventDetails.mine({ filter: 'hosting', limit: 50 }); },
+  },
+];
+
+// Those profiles, each read whole, for what the viewer may post there
+// (`authorized.composers`), which a list does not carry.
+const administeredBy = (viewer) => {
+  return Promise.all(LOOKED_AFTER.map(({ namespace, list }) => {
+    return list(viewer)
+      .then(({ data }) => {
+        return Promise.all((data.data || []).map((each) => {
+          return apis[namespace].read(utils.node.readKeyOf(each))
+            .then((read) => { return read.data; })
+            .catch(() => { return null; });
+        }));
+      })
+      .catch(() => { return []; });
+  })).then((lists) => { return lists.flat().filter(Boolean); });
 };
 
 // Add to collection (roadmap row 66), by `ns`, the kind's
@@ -97,7 +142,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
   // Where the post is, read for whether the viewer may add there; until
   // it is known, the list waits, so that nothing moves.
   const postOwner = post.owner && post.owner.id && post.owner.id !== viewer.id ? post.owner : null;
-  const [places, setPlaces] = useState(postOwner ? null : [viewer]);
+  const [places, setPlaces] = useState(null);
   const [placeId, setPlaceId] = useState(null);
   const place = places && (places.find((each) => { return each.id === placeId; }) || places[0]);
   const placeKey = place ? place.id : null;
@@ -117,19 +162,19 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
     dispatch(actions.app.alert.error(i18n.t(key)));
   };
 
+  // Where the post may go: its own profile, read whole, and the channels
+  // and groups the viewer looks after, all known before the list shows, so
+  // that nothing moves.
   useEffect(() => {
-    if (!postOwner) {
-      return undefined;
-    }
     let current = true;
-    const ownerApi = apis[utils.node.getNamespace(postOwner)];
-    ownerApi.read(utils.node.readKeyOf(postOwner)).then(({ data }) => {
+    const owner = postOwner ?
+      apis[utils.node.getNamespace(postOwner)].read(utils.node.readKeyOf(postOwner))
+        .then(({ data }) => { return data; })
+        .catch(() => { return null; }) :
+      Promise.resolve(null);
+    Promise.all([owner, administeredBy(viewer)]).then(([read, administered]) => {
       if (current) {
-        setPlaces(placesFor(viewer, data, kind.name));
-      }
-    }).catch(() => {
-      if (current) {
-        setPlaces([viewer]);
+        setPlaces(placesFor(viewer, read, kind.name, administered));
       }
     });
     return () => { current = false; };
@@ -272,8 +317,22 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
             helperText={asking ? i18n.t(`${ns}:add.asks`) : ' '}
             slotProps={{ htmlInput: { 'aria-label': i18n.t(`${ns}:add.whose`) } }}
           >
+            {/* Each with its photo, so that whose list it is shows at a
+                glance. */}
             {places.map((each) => {
-              return <MenuItem key={each.id} value={each.id}>{each.name}</MenuItem>;
+              return (
+                <MenuItem key={each.id} value={each.id}>
+                  <Box sx={{
+                    display: 'flex', alignItems: 'center', gap: 1, minWidth: 0,
+                  }}
+                  >
+                    <ActorAvatar actor={each} size="small" />
+                    <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {each.name}
+                    </Box>
+                  </Box>
+                </MenuItem>
+              );
             })}
           </TextField>
         </Box>}

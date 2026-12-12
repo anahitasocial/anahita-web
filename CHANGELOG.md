@@ -13,6 +13,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - A timeline's light box has a link on top of each post, in its corner,
   to the post's own page.
+- Add to collection and Add to timeline offer every channel, group and
+  event you are an admin of, beside your own profile, each with its photo
+  (an event, its date) and name in the select at the top.
+
+### Fixed
+
+- The Administering tab of Groups and Channels lists only what you look
+  after. It listed every group or channel. Needs Anahita Services v1.16.2.
 
 ## v1.8.0 Birth, 2026-12-12
 

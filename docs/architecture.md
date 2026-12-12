@@ -2001,9 +2001,14 @@ less motion. A timeline has no Arrange: its dates keep its order.
 the collections of one profile, each with a checkbox. On a post on another
 profile where the viewer may add to that kind (`authorized.composers`, the
 profile and its admins) or ask to (`authorized.asks`, a follower where the
-profile lets them; `asksOn`), a select at
-the top chooses between that profile, first, and the viewer's own; elsewhere
-it is the viewer's own (`placesFor`). Each item has a checkbox: ticked when the post is
+profile lets them; `asksOn`), that profile comes first, then the viewer's
+own, then every profile the viewer is an admin of where they may make
+that kind, by name: channels and groups (`GET /channels/` and `/groups/`
+with `?oid=<viewer>&filter=administering`) and the events they host
+(`GET /events/mine?filter=hosting`), each read whole for its
+`authorized.composers` (the user, 2026-12-12). Where there is more than one,
+a select at the top chooses among them, each with its profile photo and
+name (`placesFor`). Each item has a checkbox: ticked when the post is
 in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
 out at once (`PUT` and `DELETE /collections/:id/items/:post_id`); there is
 no Save. Up to three that suit the post come first, marked **Suggested**, in

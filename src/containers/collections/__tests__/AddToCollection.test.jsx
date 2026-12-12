@@ -23,6 +23,10 @@ vi.mock('../../../api', () => {
         deleteItemFrom: vi.fn(),
         add: vi.fn(),
       },
+      channels: { browse: vi.fn(), read: vi.fn() },
+      groups: { browse: vi.fn(), read: vi.fn() },
+      events: { read: vi.fn() },
+      eventDetails: { mine: vi.fn() },
     },
   };
 });
@@ -127,6 +131,10 @@ describe('Add to collection', () => {
     apis.collections.holders.mockResolvedValue({ data: { data: [12] } });
     apis.collections.putItem.mockResolvedValue({});
     apis.collections.deleteItemFrom.mockResolvedValue({});
+    // Naomi looks after nothing, unless a test says.
+    apis.channels.browse.mockResolvedValue({ data: { data: [] } });
+    apis.groups.browse.mockResolvedValue({ data: { data: [] } });
+    apis.eventDetails.mine.mockResolvedValue({ data: { data: [] } });
   });
 
   afterEach(() => {
@@ -176,5 +184,46 @@ describe('Add to collection', () => {
     expect(apis.collections.putItem).toHaveBeenCalledWith(13, 70);
     const titles = [...document.querySelectorAll('.MuiListItemText-primary')].map((each) => { return each.textContent; });
     expect(titles).toEqual([i18n.t('collections:add.new'), 'Ships', 'Walks', 'Books']);
+  });
+
+  // A channel Naomi looks after was out of reach, and the one list shown
+  // could have been anybody's (the user, 2026-12-12): the choice is at the
+  // top, each with its photo and name, and the list is the one chosen.
+  it('offers the channels, groups and events the viewer looks after, and lists the one chosen', async () => {
+    const tycho = {
+      id: 60, name: 'Tycho Station Notices', type: 'node.actor.actor-service.channel.v1',
+    };
+    const ceres = {
+      id: 61, name: 'Ceres Station', type: 'node.actor.group-service.group.v1',
+    };
+    const openDay = {
+      id: 62, name: 'Open day', type: 'node.actor.actor-service.event.v1', startsAt: '2350-04-02T10:00:00Z',
+    };
+    apis.channels.browse.mockResolvedValue({ data: { data: [tycho] } });
+    apis.channels.read.mockResolvedValue({ data: { ...tycho, authorized: { composers: ['collection'] } } });
+    apis.groups.browse.mockResolvedValue({ data: { data: [ceres] } });
+    apis.groups.read.mockResolvedValue({ data: { ...ceres, authorized: { composers: ['collection'] } } });
+    apis.eventDetails.mine.mockResolvedValue({ data: { data: [openDay] } });
+    apis.events.read.mockResolvedValue({ data: { ...openDay, authorized: { composers: ['collection'] } } });
+    draw();
+    await settle();
+
+    expect(apis.channels.browse).toHaveBeenCalledWith(expect.objectContaining({ oid: 5, filter: 'administering' }));
+    expect(apis.groups.browse).toHaveBeenCalledWith(expect.objectContaining({ oid: 5, filter: 'administering' }));
+    expect(apis.eventDetails.mine).toHaveBeenCalledWith(expect.objectContaining({ filter: 'hosting' }));
+    const choice = document.querySelector('[role=combobox]');
+    expect(choice).not.toBeNull();
+    act(() => {
+      choice.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    });
+    const options = [...document.querySelectorAll('[role=option]')];
+    // Naomi first, then the rest by name, each with its photo (initials
+    // here), an event with its date.
+    expect(options.map((each) => { return each.textContent; }).slice(1))
+      .toEqual([expect.stringContaining('Ceres Station'), expect.stringContaining('Open day'), expect.stringContaining('Tycho Station Notices')]);
+    expect(options[3].querySelector('.MuiAvatar-root')).not.toBeNull();
+    act(() => { options[3].click(); });
+    await settle();
+    expect(apis.collections.browse).toHaveBeenLastCalledWith(expect.objectContaining({ oid: 60, drafts: 1 }));
   });
 });

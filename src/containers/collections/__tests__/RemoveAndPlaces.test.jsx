@@ -38,6 +38,29 @@ describe('whose collections Add to collection lists', () => {
     expect(placesFor(worf, null, 'collection')).toEqual([worf]);
   });
 
+  // The channels and groups the viewer looks after were out of reach: a
+  // timeline on a channel could not be added to (the user, 2026-12-12).
+  it('is then the channels, groups and events the viewer looks after, by name, where they may make that kind', () => {
+    const tycho = {
+      id: 60, name: 'Tycho Station Notices', type: 'node.actor.actor-service.channel.v1', authorized: { composers: ['timeline'] },
+    };
+    const ceres = {
+      id: 61, name: 'Ceres Station', type: 'node.actor.group-service.group.v1', authorized: { composers: ['timeline', 'note'] },
+    };
+    const quiet = {
+      id: 62, name: 'Anderson Station', type: 'node.actor.group-service.group.v1', authorized: { composers: ['note'] },
+    };
+    const timelines = { ...security, authorized: { composers: ['timeline'] } };
+    const ids = (places) => { return places.map((each) => { return each.id; }); };
+    const openDay = {
+      id: 63, name: 'Open day', type: 'node.actor.actor-service.event.v1', authorized: { composers: ['timeline'] },
+    };
+    expect(ids(placesFor(worf, null, 'timeline', [tycho, quiet, ceres, openDay]))).toEqual([7, 61, 63, 60]);
+    // The post's profile, looked after too, is first, and once.
+    expect(ids(placesFor(worf, timelines, 'timeline', [timelines, tycho]))).toEqual([40, 7, 60]);
+    expect(ids(placesFor(worf, null, 'collection', [tycho, ceres]))).toEqual([7]);
+  });
+
   it('is the post’s profile too where a follower may only ask, each post approved first', () => {
     const asked = { ...security, authorized: { composers: ['photo'], asks: ['timeline'] } };
     expect(placesFor(worf, asked, 'timeline').map((each) => { return each.id; })).toEqual([40, 7]);
