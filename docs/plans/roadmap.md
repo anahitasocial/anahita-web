@@ -214,6 +214,9 @@ Each milestone ends in a shippable state.
 | 206 | ⬜ | Recording a timeline, row 203's phase 2 (the user, 2026-12-09): an auto-generated timeline gathered again by a scheduled job, every hour or every 24 hours as the server's administrators allow, until it stops by itself after a limit, a number of runs or a duration under a constant (3 days, 10 days, a conference's length). Not a listener on every post. Later, once 203 has been tried | [generated-timelines.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/generated-timelines.md), decision 8 | services + web | 2 | 203 |
 | 207 | ✅ | A person's feeds on their profile, asked for by the user on 2026-12-11 ("since it is a node that is owned, shared, and displayed in results, recommendations and explore, then perhaps it should be a tab on people profiles", as Bluesky has): a **Feeds** tab on every person here, as their Collections and Timelines tabs are, the feeds they made that the viewer may see, newest first, all of them on one's own profile, under a card whose + adds a feed and whose **Arrange your home** puts Home's feeds in order by dragging (decided by the user the same day); the form a dialog, full screen on a mobile (the user); the Feeds page and Feeds in the menu gone, their addresses leading to one's Feeds tab; Home and its feeds under Home in the menu as they were. `oid` in `GET /feeds/discover`, tested. **Done 2026-12-11** | anahita-services' [`docs/feeds.md`](https://github.com/anahitasocial/anahita-services/blob/main/docs/feeds.md#discover) | services + web | 1 | 125 |
 | 208 | ⬜ | Topics in federated groups, asked for by the user on 2026-12-12, row 73 having left them "for when somebody asks": a topic in a group goes to other servers as a `Page`, its title as `name`, the post Lemmy, PieFed and NodeBB make their threads of, its changes and deletion followed as a note's; the composer offers Topic in a group from another server, as it offers notes, photos, videos, sounds and articles; and a titled `Page` or `Article` posted in a group from elsewhere is kept as a topic, not a note with its title as its first line, so a thread from Lemmy or NodeBB reads as one here. A topic on a person's own profile still stays here (the user, 2026-10-17). Tried in the lab against Lemmy, NodeBB and Pixelfed, whose groups are made of photos and may not show a `Page` | [federated-groups.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/federated-groups.md), settled rule 6 | services + web | 1–2 | 73 |
+| 209 | ⬜ | Federating only with chosen servers, an allowlist, raised by the user on 2026-12-12 from FediDB's list ("Allowlist federation"): a server setting, off by default, by which this server federates only with the servers on a list a super administrator keeps, for a school or an organisation that wants a closed circle. Beside refused servers (108). Not planned yet. | | services + web | | 108 |
+| 210 | ⬜ | Limiting servers, raised by the user on 2026-12-12 from FediDB's list ("Limit servers"), kept for later on 2026-11-22 for sites of thousands: between allowing a server and refusing it, its posts reach only those who follow its profiles, and a follow from it waits for approval. With 209. Not planned yet. | | services + web | | 108 |
+| 211 | ⬜ | Word filters, raised by the user on 2026-12-12 from FediDB's list ("Word filters"), until then among Mastodon's features kept for later: each person's own words and phrases that hide a post in their feeds, or show it folded with the word that matched. Not planned yet. | | services + web | | |
 | 94 | ⬜ | 77 · An actor's own position, with consent, asked for by the user on 2026-10-18 as a plan of its own, for later: a profile that posts where it is, such as a device or an animal tracker, only with the consent of the person, or of the administrators of the profile. Everything row 82 left out belongs here: reading positions from posts, check-ins (`Arrive`), sending positions out, and the decisions row 82 listed on 2026-10-17 (whose positions, devices as accounts, consent per post, the operator's switch, precision and delays, who may see a trail and how long it is kept, readers hiding positions). Not planned yet | — | services + web | not estimated | 82 |
 | 61 | ✅ | 52 · Hashtags doubled by case: a hashtag arriving from another server in other capitals ("Anahita") is made anew beside the one there is ("anahita"), so its page and counts are split. Should find the existing one whatever its case, and the 14 doubles made on 2026-10-13 be merged. Found 2026-10-14 **Done 2026-10-14:** hashtags are matched whatever their capitals and their address kept in lower case; a migration merged the seven doubles that had an original and put the other seven's addresses in lower case | — | services | ½ | 25 |
 | 83 | ⬜ | 66 · More of a custom feed, **put off by the user on 2026-10-17** (not yet enough traffic for orders such as most cited or trending, and keywords already find mentions; nothing more for the feed builder for now), asked for by the user on 2026-10-17, from what was built that day: **orders** besides newest first (most cited; trending, by how many people engaged lately; the key `order` is there for them), and **filters**: posts that mention me, posts cited by people I follow, and posts that cite a given post. Each a value in the definition (`anahita-libs/feeds`), checked when saved and read again by the graph, and a choice in the builder | — | services + web | 1 | 80 |
@@ -324,6 +327,10 @@ first thing"):
 8. **131,** Content Credentials.
 9. **71,** licences on posts.
 10. **132,** deleting one's old posts.
+11. **62,** translating posts; placed here for now on 2026-12-12, with
+    the three below, until the user settles where they go.
+12. **211,** word filters.
+13. **209** and **210,** an allowlist of servers, and limiting servers.
 
 **Settled on 2026-11-22, before the rest of the list** (the user, "your
 list is good"): small work that a site of 10 to 100 people uses first.
@@ -353,13 +360,13 @@ list is good"): small work that a site of 10 to 100 people uses first.
 22. **117,** Anahita AI.
 
 Left out on 2026-11-22: lists, which custom feeds are already, and unlisted
-posts. Kept for later, for sites of thousands: limiting servers, signed
+posts. Kept for later, for sites of thousands: limiting servers (row 210 since 2026-12-12), signed
 fetches (157), a full moderation log, appeals (158) and a timeline of
 everything from everywhere.
 
 **Mastodon's features kept for later,** not planned:
 1. fetching the replies a conversation from elsewhere is missing;
-2. word filters;
+2. word filters (row 211 since 2026-12-12);
 3. a Mastodon-compatible API, so that Mastodon's apps work with Anahita.
 
 **Total: about 472–622 hours, roughly 116–156 sessions** at about 4 h per session. Shared pieces built once save a few percent:
