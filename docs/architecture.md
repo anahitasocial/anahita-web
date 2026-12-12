@@ -1968,8 +1968,9 @@ setting, so that everybody reads it in the same order. It is chosen as
 the timeline is made, in Add timeline's **Order**, Newest first unless
 changed, for a story told from its start (`collections/useNewCollection.js`,
 the user, 2026-12-11); a new timeline made from Add to collection is newest
-first too. Whoever may change it turns it over later with the button among
-the page's views, which says the order it is in
+first too. While it is a draft, its Edit form asks it again (`orderable`
+on `media/EditForm.jsx`, sent as `newest_first`). Whoever may change it
+turns it over later with the button among the page's views, which says the order it is in
 (`collections/TimelineOrder.jsx`, `newest_first` sent with its title and
 description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).

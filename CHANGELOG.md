@@ -24,8 +24,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   puts it there, so a link sent on opens as its sender saw it.
 - Add timeline asks its order, Newest first unless Oldest first is
   chosen, for a story told from its start; a timeline made from Add to
-  collection is newest first too. Its page's order button still turns it
-  over.
+  collection is newest first too. A draft timeline's Edit form asks it
+  again, and its page's order button still turns it over.
 - The lightbox in the address: a post's page, a profile's posts, a
   collection or a timeline opens the lightbox on the post its address
   names (`?lightbox=183125`, with `&photo=2` for a later photo), and

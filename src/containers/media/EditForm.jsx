@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import Button from '@mui/material/Button';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
+import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -44,6 +45,7 @@ const MediumFormEdit = (props) => {
     nameOptional = false,
     richText = false,
     withMedia = false,
+    orderable = false,
   } = props;
 
   // Long writing is changed in the editor it was written in. It is not a
@@ -175,6 +177,34 @@ const MediumFormEdit = (props) => {
             }}
           />}
         {fields.content && !richText && <HashtagSuggestions {...hashtags.overlay} />}
+        {/* A draft timeline's order, as Add timeline asks it; once
+            published, the button among its views turns it over (the
+            user, 2026-12-11). */}
+        {orderable &&
+          <TextField
+            variant="standard"
+            select
+            name="newestFirst"
+            fullWidth
+            margin="normal"
+            label={i18n.t('timelines:order.label')}
+            value={medium.newestFirst ? 'newest' : 'oldest'}
+            disabled={isFetching}
+            onChange={(event) => {
+              handleOnChange({
+                target: {
+                  name: 'newestFirst',
+                  value: event.target.value === 'newest',
+                  type: 'select',
+                  required: false,
+                  willValidate: false,
+                },
+              });
+            }}
+          >
+            <MenuItem value="newest">{i18n.t('timelines:order.newest')}</MenuItem>
+            <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
+          </TextField>}
         <LinkPreviewCard
           preview={linkPreview}
           onRemove={isFetching ? null : onLinkPreviewRemove}
@@ -229,6 +259,8 @@ MediumFormEdit.propTypes = {
   richText: PropTypes.bool,
   // Its media library too: an article, not a topic.
   withMedia: PropTypes.bool,
+  // A draft timeline: its order, newest or oldest first, chosen here.
+  orderable: PropTypes.bool,
 };
 
 export default MediumFormEdit;

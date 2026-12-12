@@ -116,6 +116,7 @@ const MediaReadView = ({
         // Long writing in the editor it was written in.
         richText={Boolean(kind.richText)}
         withMedia={Boolean(kind.withMedia)}
+        orderable={isDraft && Boolean(collectionKinds.byNamespace(namespace)?.dated)}
       />
     ),
     menu: isAuthenticated && (

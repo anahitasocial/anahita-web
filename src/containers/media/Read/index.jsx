@@ -13,6 +13,7 @@ import Progress from '../../../components/Progress';
 import MediumStepper from '../Stepper';
 import MediaReadView from './MediaRead';
 import kinds from '../../../utils/postKinds';
+import collectionKinds from '../../../utils/collectionKinds';
 import useLinkPreview from '../Composer/useLinkPreview';
 import linkPreviews from '../../../utils/linkPreviews';
 
@@ -114,6 +115,13 @@ const MediaRead = ({
 
   const handleOnChange = (event) => {
     const { name, value } = event.target;
+    // A draft timeline's order: no field to check, sent as it is.
+    if (name === 'newestFirst') {
+      setCurrent((prev) => {
+        return { ...prev, newestFirst: value };
+      });
+      return;
+    }
     const newFields = utils.form.validateField(event.target, fields);
     setCurrent((prev) => {
       return { ...prev, [name]: value };
@@ -142,9 +150,13 @@ const MediaRead = ({
 
     if (utils.form.isValid(newFields)) {
       const formData = utils.form.fieldsToData(newFields);
+      // A draft timeline's order, from its form (the user, 2026-12-11).
+      const ordered = Boolean(current.draft) &&
+        Boolean(collectionKinds.byNamespace(namespace)?.dated);
       editItem({
         id: current.id,
         ...formData,
+        ...(ordered ? { newest_first: Boolean(current.newestFirst) } : {}),
         // Which link the card is for, or that the card was taken off. What
         // the card says is the server's.
         ...(linkPreview.url ? { link_preview_url: linkPreview.url } : {}),
