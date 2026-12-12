@@ -4,13 +4,6 @@ export default {
   // Under the title of the list of people: whose list it is.
   browse: {
     title: 'Personen',
-    local: 'Personen auf {{ site }}.',
-    localUnnamed: 'Personen auf diesem Server.',
-    elsewhere: {
-      both: 'Um jemanden auf einem anderen Server zu finden, such nach dem Handle.',
-      activitypub: 'Um jemanden im Fediverse zu finden, such nach dem Handle.',
-      atproto: 'Um jemanden auf Bluesky zu finden, such nach dem Handle.',
-    },
   },
   add: {
     cTitle: 'Person hinzufügen',

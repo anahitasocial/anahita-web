@@ -41,6 +41,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - The app says the fediverse and ActivityPub servers where it said
   Mastodon: the Federated tab is "Fediverse (ActivityPub servers)", Share
   offers "Post on the fediverse", and examples use `social.example`.
+- People's header has no line under its title; its tabs say whose list
+  each is.
 
 ### Fixed
 

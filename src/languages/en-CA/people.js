@@ -1,16 +1,8 @@
 export default {
   cTitle: 'People',
   mTitle: 'People',
-  // Under the title of the list of people: whose list it is.
   browse: {
     title: 'People',
-    local: 'Local people on {{ site }}.',
-    localUnnamed: 'Local people on this server.',
-    elsewhere: {
-      both: 'To find somebody on another server, search for their handle.',
-      activitypub: 'To find somebody on the fediverse, search for their handle.',
-      atproto: 'To find somebody on Bluesky, search for their handle.',
-    },
   },
   add: {
     cTitle: 'Add person',

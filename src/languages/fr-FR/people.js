@@ -3,13 +3,6 @@ export default {
   mTitle: 'Personnes',
   browse: {
     title: 'Personnes',
-    local: 'Les personnes locales de {{ site }}.',
-    localUnnamed: 'Les personnes locales de ce serveur.',
-    elsewhere: {
-      both: 'Pour trouver quelqu’un sur un autre serveur, cherchez son identifiant.',
-      activitypub: 'Pour trouver quelqu’un sur le fédivers, cherchez son identifiant.',
-      atproto: 'Pour trouver quelqu’un sur Bluesky, cherchez son identifiant.',
-    },
   },
   add: {
     cTitle: 'Ajouter une personne',
