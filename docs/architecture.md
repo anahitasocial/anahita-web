@@ -265,7 +265,7 @@ with several kinds of post to choose between, is a plain function
 | A profile's settings | `actors/Settings/useActorSettings.js`, `useSaveSetting.js` (a choice saved as it is made); what each kind of profile has, `sections.js`, `items.js`, `groupTabs.js` | `index.jsx`, `panels.jsx` |
 | Accounts, in the administration | `admin/Accounts/useAccounts.js` | `index.jsx`, `Filters.jsx`, `AccountItem.jsx` |
 | A report's case | `admin/Reports/useCase.js` | `Case.jsx`, `CaseTarget.jsx`, `CaseRecord.jsx` |
-| Custom feeds, and the form | `feeds/useFeedsBrowse.js`, `useFeedForm.js` | `Browse.jsx`, `FeedRow.jsx`, `Form.jsx`, `FormFilters.jsx` |
+| Custom feeds, and the form | `feeds/useFeedsBrowse.js`, `useFeedForm.js` | `ProfileFeeds.jsx`, `FeedRow.jsx`, `FeedDialog.jsx`, `Form.jsx`, `FormFilters.jsx`, `ArrangeHomeDialog.jsx` |
 | An app, in settings | `settings/OAuthClients/useOAuthClientForm.js` | `OAuthClientForm.jsx` |
 
 **The kinds of post** are one table, `utils/postKinds.js`: for each (note,
@@ -293,7 +293,7 @@ history. The main paths:
 | `/saved` | The posts the viewer saved. Signed in only; in the left menu |
 | `/recommendations` | People, groups, events and channels the viewer might follow, and feeds people have shared, a tab each (`?kind=`). Signed in only; reached from Who to follow on Home, and from the left menu where the installation has the recommendation service. `/suggestions`, its first address, leads to it |
 | `/authorize_interaction` | Where a page of another server sends somebody from here to follow or answer something (`?uri=`, an address or a handle; anahita-services roadmap row 134): looked up, kept and opened; signed out, they sign in first and are brought back (`utils/afterSignIn.js`). An address of this site is opened as it is (`containers/federation/AuthorizeInteraction.jsx`) |
-| `/feeds`, `/feeds/add`, `/feeds/:id/edit` | The viewer's custom feeds, making one, changing one. Signed in only |
+| `/feeds`, `/feeds/add`, `/feeds/:id/edit` | Where the Feeds page and its pages were (`containers/feeds/FeedsMoved.jsx`): `/feeds` leads to the viewer's Feeds tab, `/feeds/add` there with the form open, `/feeds/:id/edit` to the feed with its form open (roadmap row 207) |
 | `/feeds/:id` | A custom feed's own page, at `/feeds/12-arts-design`: its id, then its name as the server makes it readable (`slug`; `customFeeds.urlOf`). Only the id is read (`customFeeds.idOf`), so `/feeds/12` and an old name still open it, and the page puts its own address in their place (roadmap row 176). Read without signing in when the feed is public |
 | `/events`, `/events/add`, `/events/:id` | The viewer's own events, making one, an event's page. `/events/:id/edit` sends to the event's settings. See *Events* |
 | `/people/add`, `/groups/add` | Making a person (administrators) or a group |
@@ -1768,44 +1768,47 @@ are about, what to leave out. The server's side is in the services'
    keeps each list's cursor and reports a page to the store in the store's
    terms (`feed_custom`, beside `feed_leaders` and `feed_actor`).
 6. **Under Home in the left menu** are the feeds on the viewer's home page, in
-   their order, each opening Home on that feed. The list page is an entry of
-   its own below them, **Feeds**, like Saved. A feed is made from the + on the Feeds page. A feed is put on its maker's home page when it is made, so it
-   appears there at once. The menu and the tabs read the same list
+   their order, each opening Home on that feed. A feed is put on its
+   maker's home page when it is made, so it appears there at once. The
+   menu and the tabs read the same list
    (`containers/feeds/usePinnedFeeds.js`), again whenever a feed is made,
    changed, deleted or moved: `api/customFeeds.js` tells whoever asked
    (`onChange`).
-7. **The list page** (`containers/feeds/Browse.jsx`, reached from "Feeds" in
-   the menu; roadmap row 125): every feed the viewer may see, in one list,
-   newest first and never ranked, with one select, Show, kept in the
-   address (`?show=`): **Everyone**, the default, their own among them;
-   **People you follow**; **Yours**; and **On your home**, the feeds on their
-   home page in their order there, with the arrows that move them. The
-   first three are `GET /feeds/discover` with `whose` (`api.customFeeds.discover`),
-   a page at a time as one scrolls; the last is `GET /feeds/pinned`. A line
-   under the select leads to Search › Feeds, where a feed is found by its
-   words. Both are in the page's header card, under its title
-   (`components/BrowseHeader.jsx`, its children), side by side, or one
-   above the other on a mobile. The column is as wide as a post's page.
-8. **Rows of one height.** A feed's row in the list is its name, who can
-   see it and when it was made, and one line cut short: what it is for, or
-   what it shows when it does not say. Beside it, the house that adds it to
-   the home page or takes it off, and a menu (⋮) with Edit and Delete for
-   one's own, then Share for one that is shared, so that the name keeps its
-   room on a mobile. Pressing the name opens the feed in full in a dialog
-   (`containers/feeds/DetailsDialog.jsx`): its description and every
-   setting it has, one line each, with a button on to the feed.
-9. **Finding shared feeds:** the Feeds page, the server's search, and the
-   Feeds tab of Recommendations (see *Suggestions*). In search a feed that matches is a
+7. **A person's Feeds tab** (`containers/feeds/ProfileFeeds.jsx`, roadmap
+   row 207), as their Collections and Timelines tabs are: on the profile of
+   every person on this server, after those, the feeds they made that the
+   viewer may see, newest first and never ranked, a page at a time as one
+   scrolls (`GET /feeds/discover` with `oid`, `api.customFeeds.discover`
+   with `owner`). On one's own profile all of them, under a card, as Add
+   collection's is, whose **+** opens the form and whose **Arrange your
+   home** opens the feeds on one's home page in a dialog, to be dragged
+   into order and saved (`ArrangeHomeDialog.jsx`, as a collection's posts
+   are arranged; `PUT /feeds/pins`). There is no Feeds page and no Feeds
+   in the menu: making, changing and ordering are there, as for
+   collections. People on other servers have no Feeds tab.
+8. **Rows of one height.** A feed's row in the tab is its name, who can
+   see it, for its owner, and when it was made, and one line cut short:
+   what it is for, or what it shows when it does not say. Whose it is goes
+   without saying, the profile's. Beside it, for somebody signed in, the
+   house that adds it to their home page or takes it off, and a menu (⋮)
+   with Edit and Delete for one's own, then Share for one that is shared,
+   so that the name keeps its room on a mobile. Pressing the name opens
+   the feed in full in a dialog (`containers/feeds/DetailsDialog.jsx`):
+   its description and every setting it has, one line each, with a button
+   on to the feed.
+9. **Finding shared feeds:** the Feeds tab of each person's profile, the
+   server's search, and the Feeds tab of Recommendations (see *Suggestions*). In search a feed that matches is a
    result like any other, among the profiles and posts under **All**, and by
    itself under **Feeds** (`scope=feeds`). Search sends it as a node
    with a `feed` block; `containers/feeds/SearchCard.jsx` draws it as a card
    (`components/CustomFeedCard.jsx`) in the same columns, with the button
    that adds it to the home page. Feeds kept to their owners are never found.
-10. **The editor** (`containers/feeds/Form.jsx`) is a form in the page, as
-    wide as the list's, so each row of its choices fits one line, for a
-    new feed at `/feeds/add` (`Add.jsx`) and for changing one at
-    `/feeds/:id/edit` (`Edit.jsx`). Both are reached from the list of feeds:
-    the + in its header, and the pencil on a feed's card. Hashtags and keywords
+10. **The editor** (`containers/feeds/Form.jsx`) is a dialog, full screen
+    on a mobile and as wide as a post's page elsewhere, so each row of its
+    choices fits one line (roadmap row 207). A new feed's opens from the +
+    of one's Feeds tab; one being changed (`FeedDialog.jsx`, which reads
+    the feed first) from Edit in a feed's menu there, or on the feed's own
+    page, and a copy opens with it, to be made one's own. Hashtags and keywords
     are typed as chips (`components/WordsField.jsx`); profiles and places are
     searched for and picked (`components/NodesField.jsx`). People on other
     servers are found there too, through the server's search, if anybody here
@@ -1821,9 +1824,9 @@ are about, what to leave out. The server's side is in the services'
     (`useFeedForm.setDefinition`; anahita-services roadmap rows 149 and
     173; `customFeeds.matchingKinds`). Under
     the fields is what the feed shows, in a sentence, with "or" between
-    what a post may match when it is any. There is no preview: saving opens the
-    feed, Home on its tab when it is kept there. Everything done to a feed is
-    done from the list page. Home has only the way to it.
+    what a post may match when it is any. There is no preview: saving a new
+    feed opens it, Home on its tab when it is kept there; saving one changed
+    leaves it where it was, read again.
 11. **A feed's icon** is one of sixteen, chosen in the editor from a list that
     names each, on the same line as the feed's name, and kept by name
     (`icon` on the feed; the server's `feeds.Icons`). `components/CustomFeedIcon`
@@ -1842,9 +1845,9 @@ are about, what to leave out. The server's side is in the services'
     at its foot, Add to home (On your home once it is) and Edit for its
     owner, Copy for anybody else; Copy for the owner and Delete in the menu
     (⋮) at its head, beside Share (AGENTS.md, rule 2). Copying makes a feed of the viewer's own, seen
-    by them alone, and opens it in the editor.
+    by them alone, and opens it with the editor's dialog.
 16. **Share** is on a shared feed's card (in search and in Recommendations ›
-    Feeds), in the list of feeds and on the feed's page.
+    Feeds), in a person's Feeds tab and on the feed's page.
     See [Sharing](#sharing). Not on a feed kept to its owner.
 17. **Following a hashtag or a place** (`containers/feeds/FollowHashtag.jsx`
     and `FollowLocation.jsx`, on the hashtag's and the place's page; both are

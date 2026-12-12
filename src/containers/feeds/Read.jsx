@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Helmet } from 'react-helmet-async';
-import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
+import {
+  Link as RouterLink, useLocation, useNavigate, useParams,
+} from 'react-router-dom';
 
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
@@ -25,6 +27,7 @@ import UnpinIcon from '@mui/icons-material/HomeOutlined';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 
 import FeedCustomBrowse from '../feed/Custom';
+import FeedDialog from './FeedDialog';
 import useFeed from './useFeed';
 import { ShareButton } from '../controls/Share';
 import DialogConfirm from '../../components/DialogConfirm';
@@ -44,7 +47,9 @@ const { getActorName, getURL } = utils.node;
 // a sentence, and then the posts.
 //
 // Anybody who can see the feed can add it to their home page and copy it.
-// Its owner can change and delete it. The posts are the reader's own view of
+// Its owner can change it, in the form's dialog, and delete it. A copy opens
+// with its form, to be made one's own; so does the feed reached by the old
+// address of its edit page (FeedsMoved.jsx). The posts are the reader's own view of
 // it: a feed of somebody else's shows only what the reader could see anyway.
 const CustomFeedRead = ({
   viewer,
@@ -53,12 +58,19 @@ const CustomFeedRead = ({
 }) => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { feed, isMissing, reload } = useFeed(customFeeds.idOf(id));
+  // The feed whose form is open, or 0.
+  const [editingId, setEditingId] = useState(location.state && location.state.edit ?
+    customFeeds.idOf(id) :
+    0);
 
   // Reached by an older address, or by its id alone: shown at its own, as
   // it is shared and as search engines are told (roadmap row 176).
+  // Only once the feed read is the one asked for: just after a copy is
+  // opened, the one copied is still here for a moment, and would lead back.
   useEffect(() => {
-    if (feed && `/feeds/${id}` !== customFeeds.urlOf(feed)) {
+    if (feed && feed.id === customFeeds.idOf(id) && `/feeds/${id}` !== customFeeds.urlOf(feed)) {
       navigate(customFeeds.urlOf(feed), { replace: true });
     }
   }, [feed, id]);
@@ -107,7 +119,8 @@ const CustomFeedRead = ({
 
     api.customFeeds.copy(feed, name).then((result) => {
       alertSuccess(i18n.t('customFeeds:prompts.copied'));
-      navigate(`${customFeeds.urlOf(result.data)}/edit`);
+      setEditingId(result.data.id);
+      navigate(customFeeds.urlOf(result.data));
     }).catch(failed).finally(() => {
       setWaiting(false);
     });
@@ -125,7 +138,7 @@ const CustomFeedRead = ({
     setWaiting(true);
     api.customFeeds.deleteItem(feed).then(() => {
       alertSuccess(i18n.t('customFeeds:prompts.deleted'));
-      navigate('/feeds');
+      navigate(`${getURL(viewer)}feeds`);
     }).catch((response) => {
       failed(response);
       setWaiting(false);
@@ -206,8 +219,8 @@ const CustomFeedRead = ({
               fullWidth
               color="inherit"
               startIcon={<EditIcon />}
-              component={RouterLink}
-              to={`${customFeeds.urlOf(feed)}/edit`}
+              aria-haspopup="dialog"
+              onClick={() => { setEditingId(feed.id); }}
             >
               {i18n.t('customFeeds:actions.edit')}
             </Button>}
@@ -262,8 +275,19 @@ const CustomFeedRead = ({
             dismiss={i18n.t('customFeeds:delete.dismiss')}
           />
         </Card>
-        <FeedCustomBrowse feed={feed} />
+        {/* Keyed by when it was last changed, so that a feed just edited
+            is read again from the top. */}
+        <FeedCustomBrowse key={`feed-${feed.id}-${feed.updatedAt}`} feed={feed} />
       </PageColumn>
+      {editingId > 0 && editingId === feed.id && authorized.edit &&
+        <FeedDialog
+          feedId={feed.id}
+          onClose={() => { setEditingId(0); }}
+          onSaved={() => {
+            setEditingId(0);
+            reload();
+          }}
+        />}
     </>
   );
 };

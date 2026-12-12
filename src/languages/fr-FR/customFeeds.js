@@ -2,35 +2,36 @@ export default {
   copyOf: 'Copie de {{ name }}',
   made: 'Créé le {{ date }}',
   cTitle: 'Fils',
-  menu: {
-    feeds: 'Fils',
-  },
   home: {
     following: 'Abonnements',
     view: 'Disposition',
     viewStream: 'Une colonne',
     viewColumns: 'Colonnes',
   },
+  // One person's feeds, their profile's Feeds tab (roadmap row 207).
   list: {
-    subheader: 'Vos fils : vos sources, vos sujets, plus récents d’abord.',
-    create: 'Créer un fil personnalisé',
     by: 'par {{ name }}',
-    show: 'Afficher',
-    whose: {
-      everyone: 'Tout le monde',
-      following: 'Les personnes que vous suivez',
-      mine: 'Les vôtres',
-      home: 'Sur votre accueil',
-    },
-    findOne: 'Vous cherchez un fil par ses mots ?',
-    searchFeeds: 'Rechercher des fils',
+    add: 'Ajouter un fil',
     none: {
-      everyone: 'Aucun fil n’a encore été partagé.',
-      following: 'Les personnes que vous suivez n’ont pas encore partagé de fil.',
-      mine: 'Vous n’avez pas encore de fil personnalisé.',
-      home: 'Rien n’est encore sur votre page d’accueil. Le bouton maison d’un fil l’y ajoute.',
+      own: 'Vous n’avez pas encore de fil. Le + en crée un.',
+      other: 'Aucun fil partagé pour l’instant.',
     },
     loadFailed: 'Les fils n’ont pas pu être chargés. Veuillez réessayer.',
+  },
+  // Putting the feeds on one's home page in order.
+  arrange: {
+    menu: 'Organiser votre accueil',
+    title: 'Organiser votre accueil',
+    explain: 'Faites glisser un fil par sa poignée jusqu’à la place de son onglet sur votre page d’accueil. Rien ne change avant d’enregistrer.',
+    empty: 'Rien n’est encore sur votre page d’accueil. Le bouton maison d’un fil l’y ajoute.',
+    handle: 'Déplacer {{name}}',
+    instructions: 'Pour prendre un fil, appuyez sur Espace ou Entrée. Déplacez-le avec les flèches, puis appuyez de nouveau sur Espace ou Entrée pour le poser, ou sur Échap pour annuler.',
+    picked: '{{name}} pris.',
+    over: '{{name}} est maintenant à la place {{place}}.',
+    dropped: '{{name}} posé à la place {{place}}.',
+    cancelled: '{{name}} est revenu à sa place.',
+    save: 'Enregistrer',
+    saved: 'Ordre enregistré',
   },
   details: {
     created: 'Créé le',
@@ -58,8 +59,6 @@ export default {
     copy: 'Copier',
     delete: 'Supprimer',
     open: 'Ouvrir',
-    moveUp: 'Monter',
-    moveDown: 'Descendre',
   },
   prompts: {
     pinned: 'Ajouté à votre page d’accueil.',

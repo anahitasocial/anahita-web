@@ -2,35 +2,36 @@ export default {
   copyOf: 'Kopie von {{ name }}',
   made: 'Erstellt am {{ date }}',
   cTitle: 'Feeds',
-  menu: {
-    feeds: 'Feeds',
-  },
   home: {
     following: 'Gefolgt',
     view: 'Ansicht',
     viewStream: 'Eine Spalte',
     viewColumns: 'Spalten',
   },
+  // One person's feeds, their profile's Feeds tab (roadmap row 207).
   list: {
-    subheader: 'Deine Feeds: deine Quellen, deine Themen, Neuestes zuerst.',
-    create: 'Eigenen Feed erstellen',
     by: 'von {{ name }}',
-    show: 'Anzeigen',
-    whose: {
-      everyone: 'Alle',
-      following: 'Leute, denen du folgst',
-      mine: 'Deine',
-      home: 'Auf deiner Startseite',
-    },
-    findOne: 'Suchst du einen Feed nach seinen Wörtern?',
-    searchFeeds: 'Feeds suchen',
+    add: 'Feed hinzufügen',
     none: {
-      everyone: 'Es wurden noch keine Feeds geteilt.',
-      following: 'Die Leute, denen du folgst, haben noch keinen Feed geteilt.',
-      mine: 'Du hast noch keine eigenen Feeds.',
-      home: 'Auf deiner Startseite ist noch nichts. Der Haus-Knopf eines Feeds fügt ihn dort hinzu.',
+      own: 'Du hast noch keine Feeds. Das + erstellt einen.',
+      other: 'Noch keine Feeds geteilt.',
     },
     loadFailed: 'Die Feeds konnten nicht geladen werden. Bitte versuch es noch einmal.',
+  },
+  // Putting the feeds on one's home page in order.
+  arrange: {
+    menu: 'Startseite anordnen',
+    title: 'Startseite anordnen',
+    explain: 'Zieh einen Feed am Griff dorthin, wo sein Tab auf deiner Startseite stehen soll. Nichts ändert sich, bevor du speicherst.',
+    empty: 'Auf deiner Startseite ist noch nichts. Der Haus-Knopf eines Feeds fügt ihn dort hinzu.',
+    handle: '{{name}} verschieben',
+    instructions: 'Um einen Feed aufzunehmen, drück die Leertaste oder Eingabe. Verschieb ihn mit den Pfeiltasten und drück dann erneut Leertaste oder Eingabe, um ihn abzulegen, oder Escape, um abzubrechen.',
+    picked: '{{name}} aufgenommen.',
+    over: '{{name}} ist jetzt an Platz {{place}}.',
+    dropped: '{{name}} an Platz {{place}} abgelegt.',
+    cancelled: '{{name}} ist wieder an seinem Platz.',
+    save: 'Speichern',
+    saved: 'Reihenfolge gespeichert',
   },
   details: {
     created: 'Erstellt',
@@ -58,8 +59,6 @@ export default {
     copy: 'Kopieren',
     delete: 'Löschen',
     open: 'Öffnen',
-    moveUp: 'Nach oben',
-    moveDown: 'Nach unten',
   },
   prompts: {
     pinned: 'Zu deiner Startseite hinzugefügt.',

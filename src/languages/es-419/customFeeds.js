@@ -2,35 +2,36 @@ export default {
   copyOf: 'Copia de {{ name }}',
   made: 'Creado el {{ date }}',
   cTitle: 'Feeds',
-  menu: {
-    feeds: 'Feeds',
-  },
   home: {
     following: 'Seguidos',
     view: 'Diseño',
     viewStream: 'Una columna',
     viewColumns: 'Columnas',
   },
+  // One person's feeds, their profile's Feeds tab (roadmap row 207).
   list: {
-    subheader: 'Tus feeds: tus fuentes y temas, lo nuevo primero.',
-    create: 'Crear un feed personalizado',
     by: 'de {{ name }}',
-    show: 'Mostrar',
-    whose: {
-      everyone: 'Todos',
-      following: 'Personas que sigues',
-      mine: 'Tuyos',
-      home: 'En tu inicio',
-    },
-    findOne: '¿Buscas un feed por sus palabras?',
-    searchFeeds: 'Buscar feeds',
+    add: 'Agregar feed',
     none: {
-      everyone: 'Todavía nadie ha compartido un feed.',
-      following: 'Las personas que sigues todavía no han compartido un feed.',
-      mine: 'Todavía no tienes feeds personalizados.',
-      home: 'Todavía no hay nada en tu página de inicio. El botón de casa de un feed lo agrega ahí.',
+      own: 'Todavía no tienes feeds. El + crea uno.',
+      other: 'Todavía no hay feeds compartidos.',
     },
     loadFailed: 'No se pudieron cargar los feeds. Inténtalo de nuevo.',
+  },
+  // Putting the feeds on one's home page in order.
+  arrange: {
+    menu: 'Ordenar tu inicio',
+    title: 'Ordenar tu inicio',
+    explain: 'Arrastra un feed por su asa hasta donde va su pestaña en tu página de inicio. Nada cambia hasta que guardes.',
+    empty: 'Todavía no hay nada en tu página de inicio. El botón de casa de un feed lo agrega ahí.',
+    handle: 'Mover {{name}}',
+    instructions: 'Para tomar un feed, presiona Espacio o Intro. Muévelo con las flechas y presiona de nuevo Espacio o Intro para soltarlo, o Escape para cancelar.',
+    picked: '{{name}} tomado.',
+    over: '{{name}} está ahora en el lugar {{place}}.',
+    dropped: '{{name}} soltado en el lugar {{place}}.',
+    cancelled: '{{name}} volvió a su lugar.',
+    save: 'Guardar',
+    saved: 'Orden guardado',
   },
   details: {
     created: 'Creado',
@@ -58,8 +59,6 @@ export default {
     copy: 'Copiar',
     delete: 'Eliminar',
     open: 'Abrir',
-    moveUp: 'Subir',
-    moveDown: 'Bajar',
   },
   prompts: {
     pinned: 'Se agregó a tu página de inicio.',

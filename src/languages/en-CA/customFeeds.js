@@ -2,35 +2,36 @@ export default {
   copyOf: 'Copy of {{ name }}',
   made: 'Created {{ date }}',
   cTitle: 'Feeds',
-  menu: {
-    feeds: 'Feeds',
-  },
   home: {
     following: 'Following',
     view: 'Layout',
     viewStream: 'One column',
     viewColumns: 'Columns',
   },
+  // One person's feeds, their profile's Feeds tab (roadmap row 207).
   list: {
-    subheader: 'Feeds you build: your sources, your topics, newest first.',
-    create: 'Create a custom feed',
     by: 'by {{ name }}',
-    show: 'Show',
-    whose: {
-      everyone: 'Everyone',
-      following: 'People you follow',
-      mine: 'Yours',
-      home: 'On your home',
-    },
-    findOne: 'Looking for a feed by its words?',
-    searchFeeds: 'Search feeds',
+    add: 'Add feed',
     none: {
-      everyone: 'No feeds have been shared yet.',
-      following: 'The people you follow have not shared a feed yet.',
-      mine: 'You have no custom feeds yet.',
-      home: 'Nothing is on your home page yet. A feed’s house button adds it there.',
+      own: 'You have no feeds yet. The + makes one.',
+      other: 'No feeds shared yet.',
     },
     loadFailed: 'The feeds could not be loaded. Please try again.',
+  },
+  // Putting the feeds on one's home page in order.
+  arrange: {
+    menu: 'Arrange your home',
+    title: 'Arrange your home',
+    explain: 'Drag a feed by its handle to where its tab goes on your home page. Nothing changes until you save.',
+    empty: 'Nothing is on your home page yet. A feed’s house button adds it there.',
+    handle: 'Move {{name}}',
+    instructions: 'To pick a feed up, press Space or Enter. Move it with the arrow keys, then press Space or Enter again to drop it, or Escape to cancel.',
+    picked: 'Picked up {{name}}.',
+    over: '{{name}} is now at place {{place}}.',
+    dropped: '{{name}} dropped at place {{place}}.',
+    cancelled: '{{name}} is back where it was.',
+    save: 'Save',
+    saved: 'Order saved',
   },
   details: {
     created: 'Created',
@@ -58,8 +59,6 @@ export default {
     copy: 'Copy',
     delete: 'Delete',
     open: 'Open',
-    moveUp: 'Move up',
-    moveDown: 'Move down',
   },
   prompts: {
     pinned: 'Added to your home page.',

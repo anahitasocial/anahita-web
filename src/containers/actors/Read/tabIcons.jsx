@@ -5,6 +5,7 @@ import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
 import CollectionIcon from '@mui/icons-material/CollectionsBookmarkOutlined';
 import TimelineIcon from '@mui/icons-material/ViewTimelineOutlined';
 import EventIcon from '@mui/icons-material/EventOutlined';
+import FeedsIcon from '@mui/icons-material/DynamicFeedOutlined';
 import FollowersIcon from '@mui/icons-material/PeopleOutlined';
 import GroupsIcon from '@mui/icons-material/GroupWorkOutlined';
 import LikeIcon from '@mui/icons-material/FavoriteBorder';
@@ -27,6 +28,7 @@ const ICONS = {
   timelines: TimelineIcon,
   events: EventIcon,
   feed: PostIcon,
+  feeds: FeedsIcon,
   groups: GroupsIcon,
   likes: LikeIcon,
   notes: NoteIcon,

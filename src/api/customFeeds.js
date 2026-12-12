@@ -60,12 +60,12 @@ const mine = () => {
 
 // The feeds the viewer keeps on their home page, in order.
 // Feeds people have shared, newest first, each as the viewer may see it.
-// With `whose`, the Feeds page's list: 'everyone' (theirs among them),
-// 'following' or 'mine'.
-const discover = ({ start = 0, limit = 20, whose = '' } = {}) => {
+// With `owner`, one person's, their Feeds tab (roadmap row 207): all of
+// them for that person.
+const discover = ({ start = 0, limit = 20, owner = 0 } = {}) => {
   const params = { start, limit };
-  if (whose) {
-    params.whose = whose;
+  if (owner) {
+    params.oid = owner;
   }
   return axios.get('/feeds/discover', { params });
 };

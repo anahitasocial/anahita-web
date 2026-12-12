@@ -86,6 +86,9 @@ const ActorBody = ({
   const ownTabs = hasOwnWords && featureList.includes('feed') ?
     [
       ...featureList.flatMap((tab) => { return tab === 'feed' ? ['feed', 'reposts'] : [tab]; }),
+      // The feeds they made, after their collections and timelines
+      // (roadmap row 207).
+      'feeds',
       'replies',
       'tagged',
       ...(likes && actor.id === viewer.id ? ['likes'] : []),
@@ -125,6 +128,9 @@ const ActorBody = ({
     }
     if (['replies', 'reposts', 'tagged', 'likes'].includes(tab)) {
       return i18n.t(`replies:tabs.${tab}`);
+    }
+    if (tab === 'feeds') {
+      return i18n.t('customFeeds:cTitle');
     }
     return i18n.t(`${tab}:mTitle`);
   };

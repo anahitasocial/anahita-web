@@ -8,6 +8,9 @@ import api from '../../../api';
 import useFeedsBrowse from '../useFeedsBrowse';
 import apiUtils from '../../../utils/api';
 
+// Whoever is told when a feed changes, as the API's client tells them.
+let told = [];
+
 vi.mock('../../../api', () => {
   return {
     default: {
@@ -15,8 +18,8 @@ vi.mock('../../../api', () => {
         pinned: vi.fn(),
         discover: vi.fn(),
         setPinned: vi.fn(),
-        setPins: vi.fn(),
         deleteItem: vi.fn(),
+        onChange: vi.fn(),
       },
     },
   };
@@ -39,12 +42,14 @@ describe('useFeedsBrowse', () => {
   const alertSuccess = (message) => { alerts.push(['success', message]); };
   const alertError = (message) => { alerts.push(['error', message]); };
 
-  const List = ({ whose }) => {
-    result = useFeedsBrowse({ whose, alertSuccess, alertError });
+  const List = ({ ownerId, signedIn }) => {
+    result = useFeedsBrowse({
+      ownerId, signedIn, alertSuccess, alertError,
+    });
     return null;
   };
 
-  List.propTypes = { whose: PropTypes.string.isRequired };
+  List.propTypes = { ownerId: PropTypes.number.isRequired, signedIn: PropTypes.bool.isRequired };
 
   const settled = async () => {
     await act(async () => {
@@ -52,9 +57,9 @@ describe('useFeedsBrowse', () => {
     });
   };
 
-  const draw = async (whose = 'everyone') => {
+  const draw = async (ownerId = 7, signedIn = true) => {
     act(() => {
-      root.render(<List whose={whose} />);
+      root.render(<List ownerId={ownerId} signedIn={signedIn} />);
     });
     await settled();
   };
@@ -62,7 +67,12 @@ describe('useFeedsBrowse', () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     alerts = [];
+    told = [];
     vi.clearAllMocks();
+    api.customFeeds.onChange.mockImplementation((listener) => {
+      told.push(listener);
+      return () => { told = told.filter((each) => { return each !== listener; }); };
+    });
     api.customFeeds.pinned.mockImplementation(() => { return answer([feed(2), feed(3)]); });
     api.customFeeds.discover.mockImplementation(() => {
       return answer([feed(1), feed(2)], { next_start: 20, has_more: true });
@@ -75,24 +85,25 @@ describe('useFeedsBrowse', () => {
     act(() => { root.unmount(); });
   });
 
-  it('reads the first page of the chosen list, and the feeds on the home page', async () => {
-    await draw('mine');
+  it("reads the first page of the person's feeds, and the feeds on the home page", async () => {
+    await draw(7);
 
     expect(api.customFeeds.discover.mock.calls[0][0])
-      .toEqual({ whose: 'mine', start: 0, limit: 20 });
+      .toEqual({ owner: 7, start: 0, limit: 20 });
     expect(result.shown.map((each) => { return each.id; })).toEqual([1, 2]);
     expect(result.hasMore).toBe(true);
     expect(result.isLoading).toBe(false);
+    expect(result.pinned.map((each) => { return each.id; })).toEqual([2, 3]);
     expect(result.placeOf(feed(2))).toBe(0);
     expect(result.placeOf(feed(1))).toBe(-1);
   });
 
-  it('shows the feeds on the home page alone, without asking for a list', async () => {
-    await draw('home');
+  it('asks a visitor for no home page', async () => {
+    await draw(7, false);
 
-    expect(api.customFeeds.discover).not.toHaveBeenCalled();
-    expect(result.shown.map((each) => { return each.id; })).toEqual([2, 3]);
-    expect(result.pinnedCount).toBe(2);
+    expect(api.customFeeds.pinned).not.toHaveBeenCalled();
+    expect(result.shown.map((each) => { return each.id; })).toEqual([1, 2]);
+    expect(result.hasFailed).toBe(false);
   });
 
   it('adds the next page where the server says it starts', async () => {
@@ -116,7 +127,21 @@ describe('useFeedsBrowse', () => {
     expect(result.hasFailed).toBe(true);
   });
 
-  it('puts a feed on the home page, and reads the home page again', async () => {
+  it('reads everything again when a feed changes anywhere, and stops listening when gone', async () => {
+    await draw();
+    expect(told).toHaveLength(1);
+
+    api.customFeeds.discover.mockImplementation(() => { return answer([feed(5)], {}); });
+    await act(async () => { told[0](); });
+    await settled();
+    expect(result.shown.map((each) => { return each.id; })).toEqual([5]);
+
+    act(() => { root.unmount(); });
+    expect(told).toHaveLength(0);
+    root = createRoot(box);
+  });
+
+  it('puts a feed on the home page, holding the buttons while it does', async () => {
     api.customFeeds.setPinned.mockImplementation(() => { return Promise.resolve({}); });
     await draw();
 
@@ -125,32 +150,17 @@ describe('useFeedsBrowse', () => {
     await settled();
 
     expect(api.customFeeds.setPinned.mock.calls[0]).toEqual([feed(1), true]);
-    expect(api.customFeeds.pinned).toHaveBeenCalledTimes(2);
     expect(alerts[0][0]).toBe('success');
     expect(result.waiting).toBe(false);
   });
 
-  it('moves a feed one place on the home page, and not past either end', async () => {
-    api.customFeeds.setPins.mockImplementation(() => { return answer([feed(3), feed(2)]); });
-    await draw('home');
-
-    act(() => { result.move(feed(2), -1); });
-    expect(api.customFeeds.setPins).not.toHaveBeenCalled();
-
-    act(() => { result.move(feed(2), 1); });
-    await settled();
-
-    expect(api.customFeeds.setPins.mock.calls[0][0]).toEqual([3, 2]);
-    expect(result.placeOf(feed(3))).toBe(0);
-  });
-
-  it('takes a deleted feed out of the list, and says why one was refused', async () => {
+  it('says why a delete was refused', async () => {
     api.customFeeds.deleteItem.mockImplementation(() => { return Promise.resolve({}); });
     await draw();
 
     act(() => { result.deleteItem(feed(1)); });
     await settled();
-    expect(result.shown.map((each) => { return each.id; })).toEqual([2]);
+    expect(alerts[0][0]).toBe('success');
 
     api.customFeeds.deleteItem.mockImplementation(() => { return Promise.reject(new Error('down')); });
     act(() => { result.deleteItem(feed(2)); });

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Link as RouterLink } from 'react-router-dom';
 
 import Avatar from '@mui/material/Avatar';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -14,12 +13,10 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
-import DownIcon from '@mui/icons-material/ArrowDownward';
 import EditIcon from '@mui/icons-material/EditOutlined';
 import MoreIcon from '@mui/icons-material/MoreVert';
 import PinIcon from '@mui/icons-material/AddHomeOutlined';
 import UnpinIcon from '@mui/icons-material/Home';
-import UpIcon from '@mui/icons-material/ArrowUpward';
 
 import { ShareMenuItem } from '../controls/Share';
 import MenuItemLabel from '../../components/MenuItemLabel';
@@ -27,14 +24,13 @@ import CustomFeedIcon from '../../components/CustomFeedIcon';
 import DialogConfirm from '../../components/DialogConfirm';
 import i18n from '../../languages';
 import customFeeds from '../../utils/customFeeds';
-import utils from '../../utils';
-
-const { getActorName } = utils.node;
 
 // What else can be done with a feed, in a menu, so that its row keeps room
 // for its name on a mobile: Edit, Delete, then Share, last as everywhere.
 // Kept mounted, so that Delete's question stays when the menu is closed.
-const FeedMenu = ({ feed, waiting, onDelete }) => {
+const FeedMenu = ({
+  feed, waiting, onEdit, onDelete,
+}) => {
   const [anchor, setAnchor] = useState(null);
   const close = () => {
     setAnchor(null);
@@ -59,7 +55,12 @@ const FeedMenu = ({ feed, waiting, onDelete }) => {
       </IconButton>
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={close} keepMounted>
         {canEdit &&
-          <MenuItem component={RouterLink} to={`${customFeeds.urlOf(feed)}/edit`} onClick={close}>
+          <MenuItem
+            onClick={() => {
+              close();
+              onEdit(feed);
+            }}
+          >
             <MenuItemLabel icon={<EditIcon fontSize="small" />}>
               {i18n.t('customFeeds:actions.edit')}
             </MenuItemLabel>
@@ -93,6 +94,7 @@ const FeedMenu = ({ feed, waiting, onDelete }) => {
 FeedMenu.propTypes = {
   feed: PropTypes.object.isRequired,
   waiting: PropTypes.bool.isRequired,
+  onEdit: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
 };
 
@@ -115,25 +117,25 @@ TipButton.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
-// One feed in the list: its picture and name, which opens what it shows in a
-// dialog; whose it is or who may see it, and when it was made; one line of
-// what it is for. Then the house that puts it on the home page or takes it
-// off, the arrows that move it there, and the menu.
+// One feed in a profile's Feeds tab (roadmap row 207): its picture and
+// name, which opens what it shows in a dialog; who may see it, for its
+// owner, and when it was made; one line of what it is for. Then the house
+// that puts it on the viewer's home page or takes it off, for somebody
+// signed in, and the menu. Whose it is goes without saying: the profile's.
 //
 // A feed on the home page has a filled house; pressing it takes it off.
 const FeedRow = ({
   feed,
   viewer,
   place,
-  pinnedCount,
-  canMove,
   waiting,
   onDetails,
   onPin,
-  onMove,
+  onEdit,
   onDelete,
 }) => {
   const isPinned = place >= 0;
+  const signedIn = Boolean(viewer && viewer.id);
   const isOwn = Boolean(feed.owner) && feed.owner.id === viewer.id;
   const pinLabel = i18n.t(isPinned ? 'customFeeds:actions.unpin' : 'customFeeds:actions.pin');
 
@@ -173,12 +175,12 @@ const FeedRow = ({
               noWrap
               sx={{ display: 'block' }}
             >
-              {isOwn ?
-                i18n.t(`customFeeds:access.${feed.access}`) :
-                i18n.t('customFeeds:list.by', { name: getActorName(feed.owner || {}) })}
-              {/* When it was made, to tell one from another like it. */}
-              {customFeeds.madeOn(feed, i18n.language) &&
-                ` · ${i18n.t('customFeeds:made', { date: customFeeds.madeOn(feed, i18n.language) })}`}
+              {[
+                isOwn && i18n.t(`customFeeds:access.${feed.access}`),
+                // When it was made, to tell one from another like it.
+                customFeeds.madeOn(feed, i18n.language) &&
+                  i18n.t('customFeeds:made', { date: customFeeds.madeOn(feed, i18n.language) }),
+              ].filter(Boolean).join(' · ')}
             </Typography>
             {/* One line, cut short: what it is for, or what it shows when
                 it does not say. The whole of it is in the dialog its
@@ -196,27 +198,7 @@ const FeedRow = ({
         }
         action={
           <Stack direction="row">
-            {isPinned && canMove &&
-              <>
-                <TipButton
-                  label={i18n.t('customFeeds:actions.moveUp')}
-                  disabled={waiting || place === 0}
-                  onClick={() => {
-                    onMove(feed, -1);
-                  }}
-                >
-                  <UpIcon />
-                </TipButton>
-                <TipButton
-                  label={i18n.t('customFeeds:actions.moveDown')}
-                  disabled={waiting || place === pinnedCount - 1}
-                  onClick={() => {
-                    onMove(feed, 1);
-                  }}
-                >
-                  <DownIcon />
-                </TipButton>
-              </>}
+            {signedIn &&
             <TipButton
               label={pinLabel}
               color={isPinned ? 'primary' : 'default'}
@@ -227,8 +209,8 @@ const FeedRow = ({
               }}
             >
               {isPinned ? <UnpinIcon /> : <PinIcon />}
-            </TipButton>
-            <FeedMenu feed={feed} waiting={waiting} onDelete={onDelete} />
+            </TipButton>}
+            <FeedMenu feed={feed} waiting={waiting} onEdit={onEdit} onDelete={onDelete} />
           </Stack>
         }
         slotProps={{
@@ -247,15 +229,12 @@ const FeedRow = ({
 FeedRow.propTypes = {
   feed: PropTypes.object.isRequired,
   viewer: PropTypes.object.isRequired,
-  // Its place on the home page, or -1.
+  // Its place on the viewer's home page, or -1.
   place: PropTypes.number.isRequired,
-  pinnedCount: PropTypes.number.isRequired,
-  // Whether the arrows that move it are shown: on "On your home" only.
-  canMove: PropTypes.bool.isRequired,
   waiting: PropTypes.bool.isRequired,
   onDetails: PropTypes.func.isRequired,
   onPin: PropTypes.func.isRequired,
-  onMove: PropTypes.func.isRequired,
+  onEdit: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
 };
 

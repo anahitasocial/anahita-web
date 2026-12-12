@@ -3,11 +3,11 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
-import CardHeader from '@mui/material/CardHeader';
 import Checkbox from '@mui/material/Checkbox';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
@@ -18,6 +18,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import NodesField from '../../components/NodesField';
 import WordsField from '../../components/WordsField';
@@ -34,7 +35,10 @@ const { LIMITS } = customFeeds;
 // The form's id, for the button outside it that sends it.
 const FORM = 'custom-feed-editor-form';
 
-// Making a custom feed, or changing one, in the page.
+// Making a custom feed, or changing one, in a dialog (roadmap row 207):
+// from the + of the Feeds tab on one's profile, and from Edit wherever a
+// feed is. Full screen on a mobile; as wide as a post's page elsewhere, the
+// form's choices side by side.
 //
 // A feed is where its posts come from, narrowed by what they are about, less
 // what is left out. Under the fields is the same thing in a sentence, which
@@ -52,6 +56,7 @@ const CustomFeedForm = ({
   alertSuccess,
   alertError,
 }) => {
+  const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const form = useFeedForm({
     feed, onSaved, alertSuccess, alertError,
   });
@@ -65,12 +70,18 @@ const CustomFeedForm = ({
   } = form;
 
   return (
-    <Card>
-      <CardHeader
-        title={i18n.t(isNew ? 'customFeeds:form.titleAdd' : 'customFeeds:form.titleEdit')}
-        slotProps={{ title: { variant: 'h5', component: 'h1' } }}
-      />
-      <CardContent>
+    <Dialog
+      open
+      onClose={isSaving ? undefined : onClose}
+      fullScreen={mobile}
+      fullWidth
+      maxWidth="md"
+      aria-labelledby="custom-feed-editor-title"
+    >
+      <DialogTitle id="custom-feed-editor-title">
+        {i18n.t(isNew ? 'customFeeds:form.titleAdd' : 'customFeeds:form.titleEdit')}
+      </DialogTitle>
+      <DialogContent dividers>
         <form id={FORM} onSubmit={form.save} noValidate>
           <Stack spacing={2}>
             {/* Its picture, then its name, on one line: they are shown
@@ -263,10 +274,10 @@ const CustomFeedForm = ({
           <Typography variant="body2" color="error" role="alert" sx={{ pt: 2 }}>
             {i18n.t(`customFeeds:form.errors.${error}`)}
           </Typography>}
-      </CardContent>
+      </DialogContent>
       {/* Outside the form; Save names it (`form`). Side by side, each half
           the width: Cancel, then the one that saves. */}
-      <CardActions sx={{ justifyContent: 'flex-end' }}>
+      <DialogActions>
         <Button
           fullWidth
           disabled={isSaving}
@@ -284,8 +295,8 @@ const CustomFeedForm = ({
         >
           {i18n.t(isNew ? 'customFeeds:form.create' : 'customFeeds:form.save')}
         </Button>
-      </CardActions>
-    </Card>
+      </DialogActions>
+    </Dialog>
   );
 };
 

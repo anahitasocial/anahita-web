@@ -2,35 +2,36 @@ export default {
   copyOf: 'Cópia de {{ name }}',
   made: 'Criado em {{ date }}',
   cTitle: 'Feeds',
-  menu: {
-    feeds: 'Feeds',
-  },
   home: {
     following: 'Seguindo',
     view: 'Layout',
     viewStream: 'Uma coluna',
     viewColumns: 'Colunas',
   },
+  // One person's feeds, their profile's Feeds tab (roadmap row 207).
   list: {
-    subheader: 'Seus feeds: suas fontes e temas, novos primeiro.',
-    create: 'Criar um feed personalizado',
     by: 'por {{ name }}',
-    show: 'Mostrar',
-    whose: {
-      everyone: 'Todos',
-      following: 'Pessoas que você segue',
-      mine: 'Os seus',
-      home: 'No seu início',
-    },
-    findOne: 'Procurando um feed pelas palavras dele?',
-    searchFeeds: 'Buscar feeds',
+    add: 'Adicionar feed',
     none: {
-      everyone: 'Ninguém compartilhou um feed ainda.',
-      following: 'As pessoas que você segue ainda não compartilharam um feed.',
-      mine: 'Você ainda não tem feeds personalizados.',
-      home: 'Ainda não há nada na sua página inicial. O botão de casa de um feed o adiciona lá.',
+      own: 'Você ainda não tem feeds. O + cria um.',
+      other: 'Nenhum feed compartilhado ainda.',
     },
     loadFailed: 'Não foi possível carregar os feeds. Tente de novo.',
+  },
+  // Putting the feeds on one's home page in order.
+  arrange: {
+    menu: 'Organizar seu início',
+    title: 'Organizar seu início',
+    explain: 'Arraste um feed pela alça até onde a aba dele fica na sua página inicial. Nada muda até você salvar.',
+    empty: 'Ainda não há nada na sua página inicial. O botão de casa de um feed o adiciona lá.',
+    handle: 'Mover {{name}}',
+    instructions: 'Para pegar um feed, pressione Espaço ou Enter. Mova com as setas e pressione Espaço ou Enter de novo para soltar, ou Esc para cancelar.',
+    picked: '{{name}} pego.',
+    over: '{{name}} agora está no lugar {{place}}.',
+    dropped: '{{name}} solto no lugar {{place}}.',
+    cancelled: '{{name}} voltou ao lugar.',
+    save: 'Salvar',
+    saved: 'Ordem salva',
   },
   details: {
     created: 'Criado em',
@@ -58,8 +59,6 @@ export default {
     copy: 'Copiar',
     delete: 'Excluir',
     open: 'Abrir',
-    moveUp: 'Mover para cima',
-    moveDown: 'Mover para baixo',
   },
   prompts: {
     pinned: 'Adicionado à sua página inicial.',

@@ -11,7 +11,6 @@ import ListItemText from '@mui/material/ListItemText';
 
 import HomeIcon from '@mui/icons-material/Home';
 import SavedIcon from '@mui/icons-material/Bookmark';
-import FeedsIcon from '@mui/icons-material/DynamicFeed';
 import RecommendationsIcon from '@mui/icons-material/Explore';
 import ExploreIcon from '@mui/icons-material/TravelExplore';
 import EventsIcon from '@mui/icons-material/Event';
@@ -80,7 +79,7 @@ const LeftMenu = ({
   const inviteSettings = (nodeInfo && nodeInfo.metadata) || {};
 
   // The menu is one flat list in groups, a line between each (the user,
-  // 2026-11-29): what is the viewer's (Home, feeds, Saved); what there is
+  // 2026-11-29): what is the viewer's (Home, its feeds, Saved); what there is
   // to find (Explore, Recommendations, People and the rest); the site's
   // administration; about the site; and the viewer's colours and Sign
   // out, last, where nobody presses it by mistake. A group with nothing in
@@ -127,20 +126,6 @@ const LeftMenu = ({
             );
           })}
         </List>}
-      {/* The page of feeds: where they are made, changed and put in order.
-          An entry of its own, like Saved, and not one of the feeds under
-          Home, which it looked like when it was listed with them. */}
-      {isAuthenticated &&
-        <ListItemButton
-          component={Link}
-          to="/feeds"
-          selected={pathname === '/feeds' || pathname.startsWith('/feeds/')}
-        >
-          <ListItemIcon>
-            <FeedsIcon />
-          </ListItemIcon>
-          <ListItemText primary={i18n.t('customFeeds:menu.feeds')} />
-        </ListItemButton>}
       {/* What the viewer saved: theirs, so it is here beside Home and not
           on their profile, which is what other people look at. */}
       {isAuthenticated &&

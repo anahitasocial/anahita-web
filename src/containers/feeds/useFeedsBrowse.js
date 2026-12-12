@@ -6,21 +6,21 @@ import reasonOf, { isExplained } from './reasonOf';
 
 const PAGE = 20;
 
-// Whose feeds the list shows: everyone's, theirs among them, the default;
-// the feeds of the people they follow; theirs alone; or the ones on their
-// home page, in their order there.
-export const WHOSE = ['everyone', 'following', 'mine', 'home'];
-
-// The list of feeds, apart from how it is drawn (roadmap row 125): a page of
-// the chosen list at a time, and the feeds on the viewer's home page, which
-// every row says whether it is among and which "On your home" lists.
+// One person's feeds, their profile's Feeds tab (roadmap row 207), apart
+// from how it is drawn: a page at a time, newest first, the ones the viewer
+// may see, all of them for the person themselves; and, for somebody signed
+// in, the feeds on their home page, which every row says whether it is
+// among, and which Arrange puts in order.
 //
 // It gives what to show (`shown`), whether it is loading or failed, whether
-// there is more and `more()` for it; and, for a row, its place on the home
-// page (`placeOf(feed)`, -1 when it is not there), `pin(feed, isPinned)`,
-// `move(feed, by)` and `deleteItem(feed)`. While one of those is on its way,
-// `waiting` is true.
-const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
+// there is more and `more()` for it; the feeds on the home page (`pinned`);
+// and, for a row, its place on the home page (`placeOf(feed)`, -1 when it
+// is not there), `pin(feed, isPinned)` and `deleteItem(feed)`. While one of
+// those is on its way, `waiting` is true. A feed made, changed or deleted
+// anywhere, or the home page put in order, reads it all again.
+const useFeedsBrowse = ({
+  ownerId, signedIn, alertSuccess, alertError,
+}) => {
   const [list, setList] = useState([]);
   const [next, setNext] = useState(0);
   const [hasMore, setHasMore] = useState(false);
@@ -29,17 +29,19 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
   const [hasFailed, setHasFailed] = useState(false);
   const [waiting, setWaiting] = useState(false);
 
-  // The feeds on the home page: the list of "On your home", and the house
-  // on every row.
+  // The feeds on the viewer's home page; a visitor has none.
   const loadPinned = () => {
+    if (!signedIn) {
+      return Promise.resolve();
+    }
     return api.customFeeds.pinned().then((result) => {
       setPinned(result.data.data || []);
     });
   };
 
-  // A page of the chosen list, after `start`; the first page anew.
+  // A page of the person's feeds, after `start`; the first page anew.
   const loadPage = (start) => {
-    return api.customFeeds.discover({ whose, start, limit: PAGE }).then((result) => {
+    return api.customFeeds.discover({ owner: ownerId, start, limit: PAGE }).then((result) => {
       const page = result.data.data || [];
       const pagination = result.data.pagination || {};
       setList((before) => {
@@ -52,8 +54,7 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
   };
 
   const load = () => {
-    setIsLoading(true);
-    return Promise.all([loadPinned(), whose === 'home' ? Promise.resolve() : loadPage(0)]).then(() => {
+    return Promise.all([loadPinned(), loadPage(0)]).then(() => {
       setHasFailed(false);
     }).catch(() => {
       setHasFailed(true);
@@ -65,8 +66,10 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
   useEffect(() => {
     setList([]);
     setHasMore(false);
+    setIsLoading(true);
     load();
-  }, [whose]);
+    return api.customFeeds.onChange(load);
+  }, [ownerId, signedIn]);
 
   const failed = (response) => {
     const reason = reasonOf(response);
@@ -77,7 +80,8 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
   };
 
   // Runs a change to the feeds, holding the buttons still while it is on
-  // its way, and saying so when it fails.
+  // its way, and saying so when it fails. What changed is read again when
+  // the API's client says so (`onChange`).
   const change = (request) => {
     setWaiting(true);
     request().catch(failed).finally(() => {
@@ -93,7 +97,6 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
     change(() => {
       return api.customFeeds.setPinned(feed, isPinned).then(() => {
         alertSuccess(i18n.t(isPinned ? 'customFeeds:prompts.pinned' : 'customFeeds:prompts.unpinned'));
-        return loadPinned();
       });
     });
   };
@@ -102,38 +105,12 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
     change(() => {
       return api.customFeeds.deleteItem(feed).then(() => {
         alertSuccess(i18n.t('customFeeds:prompts.deleted'));
-        setList((before) => {
-          return before.filter((each) => {
-            return each.id !== feed.id;
-          });
-        });
-        return loadPinned();
-      });
-    });
-  };
-
-  // Moves a feed one place among the tabs of the home page.
-  const move = (feed, by) => {
-    const from = pinnedIds.indexOf(feed.id);
-    const to = from + by;
-
-    if (from < 0 || to < 0 || to >= pinnedIds.length) {
-      return;
-    }
-
-    const ids = [...pinnedIds];
-    ids.splice(from, 1);
-    ids.splice(to, 0, feed.id);
-
-    change(() => {
-      return api.customFeeds.setPins(ids).then((result) => {
-        setPinned(result.data.data || []);
       });
     });
   };
 
   return {
-    shown: whose === 'home' ? pinned : list,
+    shown: list,
     isLoading,
     hasFailed,
     hasMore,
@@ -143,12 +120,11 @@ const useFeedsBrowse = ({ whose, alertSuccess, alertError }) => {
       });
     },
     waiting,
-    pinnedCount: pinnedIds.length,
+    pinned,
     placeOf: (feed) => {
       return pinnedIds.indexOf(feed.id);
     },
     pin,
-    move,
     deleteItem,
   };
 };

@@ -20,6 +20,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A person's feeds are a Feeds tab on their profile, as their collections
+  and timelines are: the feeds they made that you may see, and all of
+  yours on your own, where the + adds one and Arrange your home puts
+  Home's feeds in order. The form is a dialog. The Feeds page and Feeds in
+  the menu are gone; their addresses lead to your Feeds tab. Needs Anahita
+  Services with `oid` in `GET /feeds/discover`.
 - Add to timeline, in a post's menu, has the icon the Timelines tab has.
 - Search has no tabs: what to show (All, Posts, Media, Profiles or Feeds)
   is a select in its options, and a search makes one request, not six. One

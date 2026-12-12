@@ -52,9 +52,7 @@ const People = lazy(() => { return import('../containers/people/Browse'); });
 // What there is on the site (roadmap row 185).
 const Explore = lazy(() => { return import('../containers/explore'); });
 const PeopleAdd = lazy(() => { return import('../containers/people/Add'); });
-const CustomFeedsBrowse = lazy(() => { return import('../containers/feeds/Browse'); });
-const CustomFeedAdd = lazy(() => { return import('../containers/feeds/Add'); });
-const CustomFeedEdit = lazy(() => { return import('../containers/feeds/Edit'); });
+const FeedsMoved = lazy(() => { return import('../containers/feeds/FeedsMoved'); });
 const CustomFeedRead = lazy(() => { return import('../containers/feeds/Read'); });
 const RecommendationsPage = lazy(() => { return import('../containers/recommendations'); });
 const SavedPage = lazy(() => { return import('../containers/saved'); });
@@ -385,35 +383,33 @@ const AppRoutes = () => {
               <Route path="/groups/:id/:tab" element={<GroupsRead />} />
               <Route path="/groups/:id" element={<GroupsRead />} />
 
-              {/* Custom feeds: the viewer's list, making one, and a feed's own
-            page. A public feed is read without signing in. Static paths
-            before the parameterized one. */}
+              {/* Custom feeds: a feed's own page, read without signing in
+            when it is public. Made, changed and listed in its owner's
+            Feeds tab (roadmap row 207); where the Feeds page and its
+            pages were leads there. Static paths before the parameterized
+            one. */}
               <Route
                 path="/feeds"
                 element={
                   <AuthenticatedRoute>
-                    <CustomFeedsBrowse />
+                    <FeedsMoved />
                   </AuthenticatedRoute>
           }
               />
-              {/* Where adding a feed was before it was called adding. */}
-              <Route path="/feeds/new" element={<Navigate to="/feeds/add" replace />} />
-              <Route
-                path="/feeds/add"
-                element={
-                  <AuthenticatedRoute>
-                    <CustomFeedAdd />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/feeds/:id/edit"
-                element={
-                  <AuthenticatedRoute>
-                    <CustomFeedEdit />
-                  </AuthenticatedRoute>
-          }
-              />
+              {['/feeds/add', '/feeds/new'].map((path) => {
+                return (
+                  <Route
+                    key={path}
+                    path={path}
+                    element={
+                      <AuthenticatedRoute>
+                        <FeedsMoved adding />
+                      </AuthenticatedRoute>
+                    }
+                  />
+                );
+              })}
+              <Route path="/feeds/:id/edit" element={<FeedsMoved />} />
               <Route path="/feeds/:id" element={<CustomFeedRead />} />
 
               {/* People and groups the viewer might follow. Reached from the

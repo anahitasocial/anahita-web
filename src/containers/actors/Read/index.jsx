@@ -34,6 +34,7 @@ import LimitedActorCard from '../../../components/LimitedActorCard';
 import BackToTop from '../../../components/BackToTop';
 import FeedViewToggle from '../../../components/FeedViewToggle';
 import useFeedView, { PROFILES } from '../../feeds/useFeedView';
+import ProfileFeeds from '../../feeds/ProfileFeeds';
 import LocationsGadget from '../../locations/Gadget';
 import useLocations from '../../locations/useLocations';
 import useKeptTabs from './useKeptTabs';
@@ -331,6 +332,12 @@ const ActorsRead = (props) => {
       );
     }
   });
+
+  // A person's feeds, here (roadmap row 207); Body puts its tab among the
+  // others of somebody who posts here.
+  if (utils.node.isPerson(actor) && !utils.federation.isRemote(actor)) {
+    tabPanels.feeds = <ProfileFeeds key="profile-feeds" owner={actor} />;
+  }
 
   return (
     <>
