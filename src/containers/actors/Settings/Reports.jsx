@@ -99,7 +99,6 @@ const ActorReports = ({ actor }) => {
                     <Button component={RouterLink} to={url} size="small">
                       {i18n.t('rules:reports.view')}
                     </Button>}
-                  sx={{ pr: 12 }}
                 >
                   <ListItemText
                     disableTypography

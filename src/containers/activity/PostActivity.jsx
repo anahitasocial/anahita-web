@@ -212,6 +212,7 @@ const PostActivity = ({
                       primary={getActorName(actor)}
                       secondary={note ? (row.excerpt || i18n.t('media:activity.open')) : null}
                       slotProps={{
+                        primary: { noWrap: true },
                         secondary: { dir: 'auto', sx: { overflowWrap: 'anywhere' } },
                       }}
                     />

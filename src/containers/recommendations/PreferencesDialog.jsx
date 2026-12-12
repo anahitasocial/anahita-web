@@ -167,7 +167,6 @@ const SuggestionPreferencesDialog = ({
                   <ListItemText
                     primary={getActorName(actor)}
                     slotProps={{ primary: { noWrap: true } }}
-                    sx={{ pr: 12 }}
                   />
                 </ListItem>
               );

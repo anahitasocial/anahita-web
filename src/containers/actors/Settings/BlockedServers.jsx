@@ -186,7 +186,6 @@ const BlockedServersDialog = ({
                     <ListItemText
                       primary={row.domain}
                       slotProps={{ primary: { noWrap: true } }}
-                      sx={{ pr: 8 }}
                     />
                   </ListItem>
                 );

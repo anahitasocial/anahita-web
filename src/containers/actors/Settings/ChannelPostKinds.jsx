@@ -63,8 +63,6 @@ const ActorsSettingsPostKinds = ({
           return (
             <ListItem
               key={kind}
-              // Room for the switch: its words wrap before it, not under it.
-              sx={{ pr: 10 }}
               secondaryAction={
                 <Switch
                   edge="end"

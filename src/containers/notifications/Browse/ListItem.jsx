@@ -142,7 +142,6 @@ const NotificationListItem = ({
             </Menu>
           </>
       }
-        sx={{ pr: 13 }}
       >
         {/* Smaller on a mobile, where the words need the room (the user,
           2026-10-19): 32 pixels, not 48. */}

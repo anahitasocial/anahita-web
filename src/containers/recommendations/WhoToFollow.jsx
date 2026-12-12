@@ -117,9 +117,6 @@ const WhoToFollow = ({ alertSuccess, alertError, columns = false }) => {
             {!onCard && dismissButton(actor)}
           </Stack>
         }
-        // Room for the buttons, so a long name is cut short before it runs
-        // under them.
-        sx={{ pr: onCard ? 16 : 22 }}
       >
         <ListItemAvatar>
           <ActorAvatar actor={actor} linked />

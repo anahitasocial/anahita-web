@@ -21,6 +21,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - The Administering tab of Groups and Channels lists only what you look
   after. It listed every group or channel. Needs Anahita Services v1.16.2.
+- In every list, a long name is cut short before the buttons at the end
+  of its row (Follow, Unblock, Undo), in any language. It could run under
+  them, as in a post's Interactions.
 
 ## v1.8.0 Birth, 2026-12-12
 

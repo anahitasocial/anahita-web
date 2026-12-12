@@ -1,5 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 import { colors } from '@mui/material';
+import { listItemButtonClasses } from '@mui/material/ListItemButton';
+import { listItemSecondaryActionClasses } from '@mui/material/ListItemSecondaryAction';
 import assets from '../assets';
 import { CORNER_RADII } from '../utils/corners';
 import NEUTRALS from './neutrals';
@@ -140,6 +142,37 @@ const v4Look = (prefersDarkMode) => {
       },
       MuiLink: {
         defaultProps: { underline: 'hover' },
+      },
+      // A list item's action (Follow, Unblock, a switch) in the row's flow,
+      // at its end, not over it: MUI places it absolutely and leaves 48
+      // pixels for it, room for an icon but not for "Follow", let alone
+      // "Request to follow" or its words in another language. In the flow,
+      // the name beside it takes what is left and is cut short before it.
+      MuiListItem: {
+        styleOverrides: {
+          root: ({ ownerState, theme }) => {
+            if (!ownerState.secondaryAction) {
+              return {};
+            }
+            const inset = !ownerState.disablePadding && !ownerState.disableGutters;
+            return {
+              paddingRight: inset ? theme.spacing(2) : 0,
+              [`& > .${listItemButtonClasses.root}`]: {
+                paddingRight: theme.spacing(2),
+              },
+              [`& > .${listItemSecondaryActionClasses.root}`]: {
+                position: 'static',
+                transform: 'none',
+                flexShrink: 0,
+                alignSelf: 'center',
+                marginLeft: ownerState.disablePadding ? 0 : theme.spacing(1),
+                marginRight: ownerState.disablePadding && !ownerState.disableGutters ?
+                  theme.spacing(2) :
+                  0,
+              },
+            };
+          },
+        },
       },
       MuiPaper: {
         styleOverrides: { root: { backgroundImage: 'unset' } },

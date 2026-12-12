@@ -145,7 +145,6 @@ const Scheduled = ({ alertError }) => {
                 </ListItemAvatar>
                 <ListItemText
                   disableTypography
-                  sx={{ pr: 10 }}
                   primary={
                     <Typography variant="subtitle1">
                       <MuiLink

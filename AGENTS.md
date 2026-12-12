@@ -66,7 +66,9 @@ tone made specific; where they are silent, follow it.
    to ("rule 4"); three or fewer are not (`utils/lists.js`).
 5. Nothing overlaps, and nothing is said twice. A status chip sits beside a
    title that wraps (`minWidth: 0` on the text), and a title made from a
-   post's opening is not followed by the same text.
+   post's opening is not followed by the same text. A list item's
+   `secondaryAction` is in the row's flow, by the theme (`MuiListItem`):
+   no padding kept for it by hand.
 6. Type stays small inside cards: `subtitle1` for a card's title, `body2` for
    what explains it; `h6` only for a section's heading.
 7. Spacing (margins, paddings, gaps) in whole 8-pixel steps.

@@ -310,8 +310,6 @@ const BlockedDialog = ({
                         primary: { noWrap: true },
                         secondary: { noWrap: true },
                       }}
-                      // Room for the button beside it.
-                      sx={{ pr: 8 }}
                     />
                   </ListItem>
                 );
