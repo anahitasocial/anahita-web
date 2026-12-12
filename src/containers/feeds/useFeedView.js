@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import useViewParam from './useViewParam';
 
 // How a feed is laid out on a wide screen: one post under another, or in
 // columns. The choice is the viewer's, kept in their browser, one for the
@@ -7,6 +8,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // one (the user, 2026-11-09). Each starts as the site's choice,
 // REACT_APP_FEED_VIEW (`stream` or `columns`), one column when it has made
 // none (roadmap row 139). On a narrow screen there is one column either way.
+// An address may ask for one (useViewParam), and choosing one puts it there.
 export const STREAM = 'stream';
 export const COLUMNS = 'columns';
 export const FEEDS = 'feeds';
@@ -49,12 +51,25 @@ const rememberView = (key, view) => {
   }
 };
 
-// `place` is FEEDS, PROFILES or COLLECTIONS.
-const useFeedView = (place = FEEDS) => {
+// Each view's word in the address (useViewParam), as its button names it:
+// a collection's columns are its masonry, a timeline's its line of dates.
+const wordsOf = (place, dated) => {
+  if (place === COLLECTIONS) {
+    return { [STREAM]: 'side-by-side', [COLUMNS]: dated ? 'timeline' : 'masonry' };
+  }
+  return { [STREAM]: 'one-column', [COLUMNS]: 'columns' };
+};
+
+// `place` is FEEDS, PROFILES or COLLECTIONS; `dated`, for a collection,
+// whether it is a timeline; `inAddress`, false in a dialog over a page. A
+// view asked for in the address comes first.
+const useFeedView = (place = FEEDS, { dated = false, inAddress = true } = {}) => {
   const key = VIEW_KEYS[place] || VIEW_KEYS[FEEDS];
-  const [view, setView] = useState(() => {
+  const [kept, setView] = useState(() => {
     return rememberedView(key, FIRST_VIEWS[place]);
   });
+  const address = useViewParam(wordsOf(place, dated), inAddress);
+  const view = address.asked || kept;
   const isWide = useMediaQuery((theme) => {
     return theme.breakpoints.up('md');
   });
@@ -68,6 +83,7 @@ const useFeedView = (place = FEEDS) => {
     chooseView: (chosen) => {
       setView(chosen);
       rememberView(key, chosen);
+      address.show(chosen);
     },
   };
 };

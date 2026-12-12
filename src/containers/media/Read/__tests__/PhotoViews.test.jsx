@@ -3,6 +3,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { vi } from 'vitest';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { MemoryRouter } from 'react-router-dom';
 
 import PhotoViews, { columnsOf } from '../PhotoViews';
 import usePhotoView, {
@@ -34,7 +35,11 @@ describe('a photo post’s views', () => {
 
   const draw = (element) => {
     act(() => {
-      root.render(<ThemeProvider theme={createTheme()}>{element}</ThemeProvider>);
+      root.render(
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>{element}</ThemeProvider>
+        </MemoryRouter>,
+      );
     });
   };
 

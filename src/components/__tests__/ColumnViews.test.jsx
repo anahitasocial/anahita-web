@@ -3,22 +3,43 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { vi } from 'vitest';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 
 import EmptyList from '../EmptyList';
 import Masonry, { FixedColumns } from '../BreakpointMasonry';
 import { useTabbedList } from '../SideTabs';
 import useFeedView, {
-  COLUMNS, STREAM, PROFILES,
+  COLUMNS, STREAM, PROFILES, COLLECTIONS,
 } from '../../containers/feeds/useFeedView';
+import usePhotoView, { CAROUSEL, GRID } from '../../containers/media/Read/usePhotoView';
 
 describe('the views of a feed', () => {
   let box;
   let root;
 
-  const draw = (element) => {
+  // At an address, `/` unless the test says; `routed` false for an element
+  // that brings its own.
+  const draw = (element, at = '/', routed = true) => {
     act(() => {
-      root.render(<ThemeProvider theme={createTheme()}>{element}</ThemeProvider>);
+      root.render(
+        <ThemeProvider theme={createTheme()}>
+          {routed ? <MemoryRouter initialEntries={[at]}>{element}</MemoryRouter> : element}
+        </ThemeProvider>,
+      );
     });
+  };
+
+  // Drawn anew: a router keeps the address it was first given.
+  const fresh = () => {
+    act(() => { root.unmount(); });
+    root = createRoot(box);
+  };
+
+  // Where the page is now.
+  let where;
+  const Where = () => {
+    where = useLocation();
+    return null;
   };
 
   // A window as wide as the test asks.
@@ -102,22 +123,78 @@ describe('the views of a feed', () => {
         profile = useFeedView(PROFILES);
         return null;
       };
+      // Each on a page of its own, as they are.
       const both = (
         <>
-          <Probe />
-          <Profile />
+          <MemoryRouter><Probe /></MemoryRouter>
+          <MemoryRouter><Profile /></MemoryRouter>
         </>
       );
-      draw(both);
+      draw(both, '/', false);
       act(() => { seen.chooseView(COLUMNS); });
       expect(seen.columns).toBe(true);
       expect(profile.columns).toBe(false);
 
       act(() => { root.unmount(); });
       root = createRoot(box);
-      draw(both);
+      draw(both, '/', false);
       expect(seen.columns).toBe(true);
       expect(profile.view).toBe(STREAM);
+    });
+
+    it('opens in the view its address asks for, and keeps the viewer\'s own', () => {
+      wide(true);
+      window.localStorage.setItem('home.feedView', STREAM);
+      draw(<Probe />, '/?view=columns');
+      expect(seen.columns).toBe(true);
+      expect(window.localStorage.getItem('home.feedView')).toBe(STREAM);
+    });
+
+    it('puts the view chosen in the address, to be sent on', () => {
+      wide(true);
+      draw(
+        <>
+          <Probe />
+          <Where />
+        </>,
+        '/?feed=12',
+      );
+      act(() => { seen.chooseView(COLUMNS); });
+      expect(where.search).toBe('?feed=12&view=columns');
+      act(() => { seen.chooseView(STREAM); });
+      expect(where.search).toBe('?feed=12&view=one-column');
+    });
+
+    it('reads a collection\'s and a timeline\'s own words, not a feed\'s', () => {
+      wide(true);
+      let view;
+      const Collection = () => {
+        view = useFeedView(COLLECTIONS).view;
+        return null;
+      };
+      const Timeline = () => {
+        view = useFeedView(COLLECTIONS, { dated: true }).view;
+        return null;
+      };
+      draw(<Collection />, '/?view=masonry');
+      expect(view).toBe(COLUMNS);
+      fresh();
+      draw(<Timeline />, '/?view=timeline');
+      expect(view).toBe(COLUMNS);
+      fresh();
+      draw(<Collection />, '/?view=columns');
+      expect(view).toBe(STREAM);
+    });
+
+    it('leaves the address alone in a dialog over a page', () => {
+      wide(true);
+      let view;
+      const InDialog = () => {
+        view = useFeedView(COLLECTIONS, { inAddress: false }).view;
+        return null;
+      };
+      draw(<InDialog />, '/?view=masonry');
+      expect(view).toBe(STREAM);
     });
 
     it('has neither on a narrow screen, whatever was chosen', () => {
@@ -126,6 +203,33 @@ describe('the views of a feed', () => {
       draw(<Probe />);
       expect(seen.columns).toBe(false);
       expect(seen.sideTabs).toBe(false);
+    });
+  });
+
+  describe('usePhotoView', () => {
+    let photo;
+    const Photo = () => {
+      photo = usePhotoView();
+      return null;
+    };
+
+    it('opens a photo post in the view its address asks for', () => {
+      draw(<Photo />, '/?view=grid');
+      expect(photo.view).toBe(GRID);
+      expect(window.localStorage.getItem('photo.view')).toBe(null);
+    });
+
+    it('puts the view chosen in the address', () => {
+      draw(
+        <>
+          <Photo />
+          <Where />
+        </>,
+      );
+      expect(photo.view).toBe(CAROUSEL);
+      act(() => { photo.chooseView(GRID); });
+      expect(where.search).toBe('?view=grid');
+      expect(window.localStorage.getItem('photo.view')).toBe(GRID);
     });
   });
 

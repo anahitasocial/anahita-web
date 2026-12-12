@@ -102,7 +102,10 @@ const MediumReadDefault = ({
   const [talkRef, talkTop] = useStickyColumn(isWide, 64);
 
   // A collection's details beside its posts, or its posts alone.
-  const collectionView = useFeedView(COLLECTIONS);
+  const collectionView = useFeedView(COLLECTIONS, {
+    dated: Boolean(collectionKinds.of(medium)?.dated),
+    inAddress: !inDialog,
+  });
   const viewer = useSelector((state) => { return state.session.viewer; });
   const itemCount = useItemCount(items ? medium : null);
 
@@ -199,7 +202,7 @@ const MediumReadDefault = ({
   // A post of several photos, on its own page: how they are laid out, one
   // choice for every photo post, and a slide show of them (roadmap row 66;
   // the user, 2026-12-07). In the theatre over a list, the carousel.
-  const photoView = usePhotoView();
+  const photoView = usePhotoView(!inDialog);
   const [slideshow, setSlideshow] = useState(false);
   const hasPhotoViews = !inDialog &&
     utils.node.getNamespace(medium) === 'photos' &&
