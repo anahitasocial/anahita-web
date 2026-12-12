@@ -16,6 +16,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Add to collection and Add to timeline offer every channel, group and
   event you are an admin of, beside your own profile, each with its photo
   (an event, its date) and name in the select at the top.
+- The Bluesky card has **Import followers**: whoever follows your Bluesky
+  account, or a channel's, becomes a follower here too, the 1,000 who
+  followed most recently, without a notification for each. **Import
+  following** is the follows import as before, now a button of its own
+  beside them, and Disconnect is the first of the three. While an import
+  runs, the card shows how far it has got ("312 of 626"), also after you
+  leave the page and come back, and you get a notification when it ends.
+  Needs Anahita Services v1.16.2.
 
 ### Fixed
 

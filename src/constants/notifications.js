@@ -54,6 +54,11 @@ const KINDS = [
   // The reader's profile, or one they look after, is no longer verified:
   // its domain's record has been missing a week (anahita-services row 63).
   'domain_lapsed',
+  // An import from Bluesky the reader asked for ended: their account's
+  // followers there follow here too, or they follow here whom they follow
+  // there.
+  'bluesky_followers_imported',
+  'bluesky_follows_imported',
 ];
 
 export default {

@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 
 import Alert from '@mui/material/Alert';
 import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
@@ -15,13 +16,9 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormLabel from '@mui/material/FormLabel';
 import LinearProgress from '@mui/material/LinearProgress';
 import Link from '@mui/material/Link';
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
+import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
@@ -32,6 +29,7 @@ import i18n from '../../../languages';
 import federation from '../../../utils/federation';
 import { rememberOnBluesky } from '../../media/Composer/useOnFediverse';
 import PasswordField from '../../../components/PasswordField';
+import useImportProgress from './useImportProgress';
 
 // How many accounts may be followed here in one go: a few, to see what it
 // is like, before many.
@@ -53,6 +51,150 @@ const importChoices = (preview) => {
   return following <= most ? [...fewer, following] : fewer;
 };
 
+// What a run says on the card while it goes, or after it stopped early:
+// the words, and how far along, 0 to 100, or null when the count is not
+// known.
+export const progressLine = (part, progress) => {
+  if (!progress || (progress.state !== 'running' && progress.state !== 'stopped')) {
+    return null;
+  }
+  const done = progress.done || 0;
+  const total = progress.total || 0;
+  const numbers = {
+    done: done.toLocaleString(i18n.language),
+    total: total.toLocaleString(i18n.language),
+  };
+  if (progress.state === 'stopped') {
+    return { text: i18n.t('federation:bluesky.import.stopped', numbers), value: null, stopped: true };
+  }
+  const key = part === FOLLOWERS ? 'followersRunning' : 'followsRunning';
+  return {
+    text: i18n.t(`federation:bluesky.import.${total > 0 ? key : `${key}Started`}`, numbers),
+    value: total > 0 ? Math.min(100, Math.round((done / total) * 100)) : null,
+    stopped: false,
+  };
+};
+
+// What is said when a run ends while the card is open: how many came.
+export const endedMessage = (part, progress) => {
+  const added = (progress && progress.added) || 0;
+  if (part === FOLLOWERS) {
+    return added > 0 ?
+      i18n.t('federation:bluesky.import.followersDone', { count: added, formatted: added.toLocaleString(i18n.language) }) :
+      i18n.t('federation:bluesky.import.followersNone');
+  }
+  return added > 0 ?
+    i18n.t('federation:bluesky.import.followsDone', { count: added, formatted: added.toLocaleString(i18n.language) }) :
+    i18n.t('federation:bluesky.import.followsNone');
+};
+
+// What each import is: the account's followers, made followers here, or,
+// for a person, the accounts they follow, followed here.
+export const FOLLOWERS = 'followers';
+export const FOLLOWS = 'follows';
+
+const formatted = (count) => {
+  return { count, formatted: count.toLocaleString(i18n.language) };
+};
+
+// Whether there is anything to bring here.
+export const canImport = (part, preview, howMany) => {
+  if (!preview) {
+    return false;
+  }
+  if (part === FOLLOWERS) {
+    return preview.followers > 0;
+  }
+  return preview.following > 0 && howMany > 0;
+};
+
+// What one import would do, before it is done: how many there are, and
+// for the accounts followed, how many of them, in a select. A dialog's
+// content, one import at a time, so that each button says what it does.
+export const ImportChoices = ({
+  part,
+  preview,
+  isChannel,
+  howMany,
+  onHowMany,
+}) => {
+  if (part === FOLLOWERS) {
+    const followers = preview.followers || 0;
+    if (followers === 0) {
+      return (
+        <DialogContentText>
+          {i18n.t('federation:bluesky.import.nothing')}
+        </DialogContentText>
+      );
+    }
+    return (
+      <>
+        <DialogContentText>
+          {i18n.t(
+            isChannel ? 'federation:bluesky.import.followersChannel' : 'federation:bluesky.import.followers',
+            formatted(followers),
+          )}
+        </DialogContentText>
+        <DialogContentText sx={{ mt: 2 }}>
+          {i18n.t('federation:bluesky.import.followersWhat')}
+          {preview.most > 0 && followers > preview.most &&
+            ` ${i18n.t('federation:bluesky.import.followersMost', formatted(preview.most))}`}
+        </DialogContentText>
+      </>
+    );
+  }
+
+  const following = preview.following || 0;
+  if (following === 0) {
+    return (
+      <DialogContentText>
+        {i18n.t('federation:bluesky.import.nothing')}
+      </DialogContentText>
+    );
+  }
+  return (
+    <>
+      <DialogContentText>
+        {i18n.t('federation:bluesky.import.following', formatted(following))}
+      </DialogContentText>
+      <TextField
+        select
+        fullWidth
+        label={i18n.t('federation:bluesky.import.howMany')}
+        value={String(howMany)}
+        onChange={(event) => { onHowMany(Number(event.target.value)); }}
+        sx={{ mt: 3 }}
+      >
+        {importChoices(preview).map((choice) => {
+          return (
+            <MenuItem key={choice} value={String(choice)}>
+              {choice >= following ?
+                i18n.t('federation:bluesky.import.all', { count: choice }) :
+                i18n.t('federation:bluesky.import.latest', { count: choice })}
+            </MenuItem>
+          );
+        })}
+      </TextField>
+      <DialogContentText sx={{ mt: 2 }}>
+        {i18n.t('federation:bluesky.import.what', { posts: preview.posts_of_each || 20 })}
+      </DialogContentText>
+    </>
+  );
+};
+
+ImportChoices.propTypes = {
+  part: PropTypes.oneOf([FOLLOWERS, FOLLOWS]).isRequired,
+  preview: PropTypes.shape({
+    followers: PropTypes.number,
+    following: PropTypes.number,
+    most: PropTypes.number,
+    posts_of_each: PropTypes.number,
+  }).isRequired,
+  isChannel: PropTypes.bool.isRequired,
+  howMany: PropTypes.number.isRequired,
+  onHowMany: PropTypes.func.isRequired,
+};
+
 // The viewer's own Bluesky account, connected or not.
 //
 // Anybody here can follow accounts on Bluesky and read them. Somebody who
@@ -71,7 +213,8 @@ const importChoices = (preview) => {
 // its administrators: its notes are posted there too, so that people on
 // Bluesky follow it there (docs/channels.md). A channel follows nobody, and
 // answers from here only as itself, so there is no following to bring here
-// and nothing for the viewer's own reply box to say.
+// and nothing for the viewer's own reply box to say; but it has followers
+// there, and they are brought here as anybody's are.
 const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => {
   const profileId = profile ? profile.id : 0;
   const [settings, setSettings] = useState(null);
@@ -80,10 +223,20 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
   const [password, setPassword] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
-  const [isImported, setIsImported] = useState(false);
-  const [isChoosing, setIsChoosing] = useState(false);
+  // The import whose dialog is open, FOLLOWERS or FOLLOWS.
+  const [importing, setImporting] = useState(null);
   const [preview, setPreview] = useState(null);
   const [howMany, setHowMany] = useState(0);
+
+  const isWorking = Boolean(settings && settings.connected && !settings.broken);
+  // How far each import has got, kept by the server: a run still going
+  // shows when the page is opened again, and whoever asked is told when it
+  // ends, here if the card is open, and by a notification wherever they are.
+  const { progress, refresh } = useImportProgress(profileId, isWorking, (part, ended) => {
+    if (ended.state === 'done') {
+      alertSuccess(endedMessage(part, ended));
+    }
+  });
 
   useEffect(() => {
     api.federation.blueskySettings(profileId).then((result) => {
@@ -142,31 +295,38 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
     });
   };
 
-  // Asked about before it is done: it follows many accounts at once, and
-  // is not undone in one step. The dialog says how many there are and
-  // lets a number be chosen.
-  const openImport = () => {
+  // Asked about before it is done: it brings many at once, and is not
+  // undone in one step. The dialog says how many there are, and, for the
+  // accounts followed, lets a number of them be chosen.
+  const openImport = (part) => {
     setPreview(null);
-    setIsChoosing(true);
+    setImporting(part);
 
-    api.federation.previewBlueskyFollows().then((result) => {
+    const asked = part === FOLLOWERS ?
+      api.federation.previewBlueskyFollowers(profileId) :
+      api.federation.previewBlueskyFollows();
+    asked.then((result) => {
       const found = result.data || {};
       setPreview(found);
       setHowMany(Math.min(IMPORT_CHOICES[0], found.following || 0));
     }).catch(() => {
-      setIsChoosing(false);
+      setImporting(null);
       alertError(i18n.t('federation:bluesky.errors.bluesky_failed'));
     });
   };
 
   // Begun once: the server carries on with it after it has answered.
   const handleImport = () => {
-    setIsChoosing(false);
+    const part = importing;
+    setImporting(null);
     setIsSaving(true);
 
-    api.federation.importBlueskyFollows(howMany).then(() => {
-      setIsImported(true);
-      alertSuccess(i18n.t('federation:bluesky.import.started'));
+    const begun = part === FOLLOWERS ?
+      api.federation.importBlueskyFollowers(profileId) :
+      api.federation.importBlueskyFollows(howMany);
+    begun.then(() => {
+      // The card shows how far it gets from here on.
+      refresh();
     }).catch((error) => {
       const reason = federation.reasonOf(error);
       alertError(i18n.t(i18n.exists(`federation:bluesky.errors.${reason}`) ?
@@ -177,7 +337,13 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
     });
   };
 
-  const works = settings.connected && !settings.broken;
+  const works = isWorking;
+  const runningPart = (part) => {
+    return Boolean(progress && progress[part] && progress[part].state === 'running');
+  };
+  const lines = [FOLLOWERS, FOLLOWS].map((part) => {
+    return { part, line: progressLine(part, progress && progress[part]) };
+  }).filter((each) => { return each.line; });
 
   return (
     <Card component={works ? 'div' : 'form'} onSubmit={works ? undefined : handleConnect}>
@@ -198,10 +364,29 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             <strong>{`@${settings.handle}`}</strong>
           </Typography>}
 
-        {works && !profile &&
+        {works &&
           <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
-            {i18n.t('federation:bluesky.import.help')}
+            {i18n.t(profile ? 'federation:bluesky.import.helpChannel' : 'federation:bluesky.import.help')}
           </Typography>}
+
+        {/* Each run going, with how far it has got; or one that stopped
+            early, with how to bring the rest. */}
+        {works && lines.map(({ part, line }) => {
+          return (
+            <Box key={part} sx={{ mt: 2 }} role="status">
+              <Typography variant="body2" color={line.stopped ? 'textSecondary' : 'textPrimary'}>
+                {line.text}
+              </Typography>
+              {!line.stopped &&
+                <LinearProgress
+                  variant={line.value === null ? 'indeterminate' : 'determinate'}
+                  value={line.value === null ? undefined : line.value}
+                  aria-label={line.text}
+                  sx={{ mt: 1 }}
+                />}
+            </Box>
+          );
+        })}
 
         {settings.broken &&
           <Alert severity="warning" sx={{ mt: 2 }}>
@@ -242,27 +427,49 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             />
           </>}
       </CardContent>
-      <CardActions sx={{ justifyContent: 'flex-end' }}>
+      <CardActions
+        disableSpacing={works}
+        // Three in a row on a wide screen; on a mobile, Disconnect on a
+        // line of its own above the two imports, which would not fit
+        // beside it.
+        sx={works ?
+          { justifyContent: 'flex-end', flexWrap: { xs: 'wrap', sm: 'nowrap' }, gap: 1 } :
+          { justifyContent: 'flex-end' }}
+      >
         {works ?
           <>
+            {/* Disconnect, then each import, saying what it brings: two
+                of them, rather than one that does both, and three buttons
+                in the row (the user, 2026-12-12). A website follows
+                nobody. */}
             <Button
               fullWidth
               variant="outlined"
               color="error"
               disabled={isSaving}
               onClick={() => { setIsLeaving(true); }}
+              sx={{ flex: { xs: '1 1 100%', sm: '1 1 0' } }}
             >
               {i18n.t('federation:bluesky.disconnect')}
+            </Button>
+            <Button
+              fullWidth
+              variant="outlined"
+              disabled={isSaving || runningPart(FOLLOWERS)}
+              onClick={() => { openImport(FOLLOWERS); }}
+              sx={{ flex: '1 1 0', whiteSpace: 'nowrap' }}
+            >
+              {i18n.t('federation:bluesky.import.followersAction')}
             </Button>
             {!profile &&
               <Button
                 fullWidth
-                variant="contained"
-                color="secondary"
-                disabled={isSaving || isImported}
-                onClick={openImport}
+                variant="outlined"
+                disabled={isSaving || runningPart(FOLLOWS)}
+                onClick={() => { openImport(FOLLOWS); }}
+                sx={{ flex: '1 1 0', whiteSpace: 'nowrap' }}
               >
-                {i18n.t('federation:bluesky.import.action')}
+                {i18n.t('federation:bluesky.import.followsAction')}
               </Button>}
           </> :
           <>
@@ -288,68 +495,40 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
           </>}
       </CardActions>
       <Dialog
-        open={isChoosing}
-        onClose={() => { setIsChoosing(false); }}
+        open={Boolean(importing)}
+        onClose={() => { setImporting(null); }}
         fullWidth
         maxWidth="sm"
         aria-labelledby="bluesky-import-title"
       >
         <DialogTitle id="bluesky-import-title">
-          {i18n.t('federation:bluesky.import.title')}
+          {i18n.t(importing === FOLLOWS ?
+            'federation:bluesky.import.followsTitle' :
+            'federation:bluesky.import.followersTitle')}
         </DialogTitle>
         <DialogContent>
           {!preview && <LinearProgress />}
-          {preview &&
-            <>
-              <DialogContentText>
-                {i18n.t('federation:bluesky.import.following', {
-                  count: preview.following || 0,
-                  formatted: (preview.following || 0).toLocaleString(i18n.language),
-                })}
-              </DialogContentText>
-              {preview.following > 0 &&
-                <>
-                  <FormControl sx={{ mt: 2 }}>
-                    <FormLabel id="bluesky-import-how-many">
-                      {i18n.t('federation:bluesky.import.howMany')}
-                    </FormLabel>
-                    <RadioGroup
-                      aria-labelledby="bluesky-import-how-many"
-                      value={String(howMany)}
-                      onChange={(event) => { setHowMany(Number(event.target.value)); }}
-                    >
-                      {importChoices(preview).map((choice) => {
-                        return (
-                          <FormControlLabel
-                            key={choice}
-                            value={String(choice)}
-                            control={<Radio />}
-                            label={choice >= preview.following ?
-                              i18n.t('federation:bluesky.import.all', { count: choice }) :
-                              i18n.t('federation:bluesky.import.latest', { count: choice })}
-                          />
-                        );
-                      })}
-                    </RadioGroup>
-                  </FormControl>
-                  <DialogContentText sx={{ mt: 2 }}>
-                    {i18n.t('federation:bluesky.import.what', { posts: preview.posts_of_each || 20 })}
-                  </DialogContentText>
-                </>}
-            </>}
+          {preview && importing &&
+            <ImportChoices
+              part={importing}
+              preview={preview}
+              isChannel={Boolean(profile)}
+              howMany={howMany}
+              onHowMany={setHowMany}
+            />}
         </DialogContent>
         <DialogActions>
-          <Button fullWidth variant="outlined" onClick={() => { setIsChoosing(false); }}>
+          <Button fullWidth variant="outlined" onClick={() => { setImporting(null); }}>
             {i18n.t('actions:cancel')}
           </Button>
           <Button
             fullWidth
             variant="contained"
             color="secondary"
-            disabled={!preview || !howMany}
+            disabled={!canImport(importing, preview, howMany)}
             onClick={handleImport}
           >
-            {i18n.t('federation:bluesky.import.confirm', { count: howMany })}
+            {i18n.t('federation:bluesky.import.confirm')}
           </Button>
         </DialogActions>
       </Dialog>

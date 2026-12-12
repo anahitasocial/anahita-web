@@ -50,6 +50,8 @@ export default {
   adminAdd: '<0>{{subject}}</0> fait désormais partie des admins de <2>{{target}}</2>',
   mediumWarned: 'Les administrateurs ont donné un avertissement à votre <1>publication</1>',
   domainLapsed: '<2>{{target}}</2> n’est plus vérifié : l’enregistrement du domaine manque depuis une semaine',
+  blueskyFollowersImported: 'Les abonnés de Bluesky suivent maintenant <2>{{target}}</2> ici aussi',
+  blueskyFollowsImported: 'Vous suivez maintenant ici les comptes que vous suivez sur Bluesky',
   other: 'Du nouveau de <0>{{subject}}</0>',
   bell_one: 'Notifications, {{count}} non lue',
   bell_other: 'Notifications, {{count}} non lues',

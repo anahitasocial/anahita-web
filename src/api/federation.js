@@ -80,6 +80,25 @@ const previewBlueskyFollows = () => {
   return axios.get('/atproto/settings/import-follows');
 };
 
+// Makes whoever follows the Bluesky account a follower here, as they are
+// there: the viewer's, or a website's they look after. Begun and not
+// waited for; nobody is told of each one.
+const importBlueskyFollowers = (profileId = 0) => {
+  return axios.post('/atproto/settings/import-followers', {}, forProfile(profileId));
+};
+
+// How far each import from Bluesky has got, the viewer's or a website's:
+// `{ followers, follows }`, each `{ state, done, total, added }` or null.
+const blueskyImportProgress = (profileId = 0) => {
+  return axios.get('/atproto/settings/import-progress', forProfile(profileId));
+};
+
+// How many follow that account on Bluesky, and the most brought here in
+// one go.
+const previewBlueskyFollowers = (profileId = 0) => {
+  return axios.get('/atproto/settings/import-followers', forProfile(profileId));
+};
+
 // The pictures of a post from another server, copied here again after
 // they were removed for its age. Asked of whichever service the post came
 // through, which is told by its address.
@@ -219,6 +238,9 @@ export default {
   disconnectBluesky,
   importBlueskyFollows,
   previewBlueskyFollows,
+  importBlueskyFollowers,
+  previewBlueskyFollowers,
+  blueskyImportProgress,
   blocks,
   addBlock,
   deleteBlock,
