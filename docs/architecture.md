@@ -1964,10 +1964,14 @@ alternate on either side of the line, each picture by the line and each
 date across from its card; in Side by side and on a mobile, the line is
 at the left and each date above its card. A minute is shown in the
 viewer's own time. Oldest first or newest first is the timeline's own
-setting, so that everybody reads it in the same order: whoever may change
-it turns it over with the button among the page's views, which says the
-order it is in (`collections/TimelineOrder.jsx`, `newest_first` sent with
-its title and description). Its Edit form needs only the title, as a
+setting, so that everybody reads it in the same order. It is chosen as
+the timeline is made, in Add timeline's **Order**, Newest first unless
+changed, for a story told from its start (`collections/useNewCollection.js`,
+the user, 2026-12-11); a new timeline made from Add to collection is newest
+first too. Whoever may change it turns it over later with the button among
+the page's views, which says the order it is in
+(`collections/TimelineOrder.jsx`, `newest_first` sent with its title and
+description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
 A card's ⋮ has **Edit** and **Reset**, for whoever may change the

@@ -14,6 +14,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
+import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
@@ -189,6 +190,21 @@ export const AddDialog = ({
             disabled={fresh.making}
             row
           />
+          {/* A timeline's order, newest first unless it is told from its
+              start (the user, 2026-12-11). */}
+          {fresh.dated &&
+            <TextField
+              select
+              fullWidth
+              margin="dense"
+              label={i18n.t('timelines:order.label')}
+              value={fresh.newestFirst ? 'newest' : 'oldest'}
+              disabled={fresh.making}
+              onChange={(event) => { fresh.setNewestFirst(event.target.value === 'newest'); }}
+            >
+              <MenuItem value="newest">{i18n.t('timelines:order.newest')}</MenuItem>
+              <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
+            </TextField>}
           {canGenerate &&
             <FormControlLabel
               sx={{ alignItems: 'flex-start', mt: 1, '& .MuiCheckbox-root': { pt: 0.5 } }}

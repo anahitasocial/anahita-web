@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import apis from '../../api';
 import audience from '../../utils/audience';
+import collectionKinds from '../../utils/collectionKinds';
 
 // The longest title a collection may have (anahita-services).
 export const TITLE_MAX = 100;
@@ -24,6 +25,11 @@ const useNewCollection = (ns, place, viewer) => {
   const [access, setAccess] = useState(() => {
     return place ? audience.defaultFor(place, viewer) : '';
   });
+  // A timeline's order: what happened last first, as in a feed, unless
+  // it is told as a story is, from its start (the user, 2026-12-11). Turned
+  // over later on its page (TimelineOrder.jsx).
+  const dated = Boolean(collectionKinds.byNamespace(ns)?.dated);
+  const [newestFirst, setNewestFirst] = useState(true);
   const [making, setMaking] = useState(false);
   const placeKey = place ? place.id : null;
 
@@ -37,6 +43,7 @@ const useNewCollection = (ns, place, viewer) => {
   const reset = () => {
     setTitle('');
     setDescription('');
+    setNewestFirst(true);
   };
 
   // The draft made, as the server answers it; refused, the promise is too.
@@ -52,9 +59,11 @@ const useNewCollection = (ns, place, viewer) => {
     if (description.trim()) {
       fields.content = description.trim();
     }
+    if (dated) {
+      fields.newestFirst = newestFirst;
+    }
     const call = generate ?
-      // What happened last first, as in a feed (the user, 2026-12-09).
-      apis[ns].addGenerated({ ...fields, newestFirst: true, generate }, place) :
+      apis[ns].addGenerated({ ...fields, generate }, place) :
       apis[ns].add(fields, place);
     return call
       .then(({ data }) => {
@@ -72,6 +81,9 @@ const useNewCollection = (ns, place, viewer) => {
     setDescription,
     access,
     setAccess,
+    dated,
+    newestFirst,
+    setNewestFirst,
     options: place ? audience.optionsFor(place, viewer) : [],
     making,
     canMake: Boolean(title.trim()) && !making && Boolean(place),

@@ -215,8 +215,49 @@ describe('Add collection, Add timeline and Publish', () => {
       naomi,
     );
     expect(apis.collections.add.mock.calls[0][0].access).not.toBe('');
+    // A collection has no order of dates to choose.
+    expect(apis.collections.add.mock.calls[0][0]).not.toHaveProperty('newestFirst');
     expect(document.querySelector('[role=dialog]')).toBeNull();
     expect(box.textContent).toBe('opened');
+  });
+
+  it('makes a timeline newest first, unless oldest first is chosen', async () => {
+    apis.timelines.add.mockResolvedValue({ data: { id: 23, type: 'com.anahita.medium.timeline', title: 'Ceres' } });
+    draw(
+      <Routes>
+        <Route path="/" element={<AddCollection ns="timelines" owner={naomi} viewer={naomi} />} />
+        <Route path="*" element={<p>opened</p>} />
+      </Routes>,
+    );
+    await settle();
+
+    act(() => { buttonNamed(i18n.t('timelines:add.button')).click(); });
+    const dialog = document.querySelector('[role=dialog]');
+    expect(dialog.textContent).toContain(i18n.t('timelines:order.label'));
+    expect(dialog.textContent).toContain(i18n.t('timelines:order.newest'));
+    type(dialog.querySelector('input[type=text]'), 'Ceres Station 2026');
+    act(() => { buttonNamed(i18n.t('timelines:add.make')).click(); });
+    await settle();
+    expect(apis.timelines.add.mock.calls[0][0].newestFirst).toBe(true);
+
+    act(() => { root.unmount(); });
+    root = createRoot(box);
+    draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
+    await settle();
+    act(() => { buttonNamed(i18n.t('timelines:add.button')).click(); });
+    // Oldest first, chosen from the select's list.
+    const select = [...document.querySelectorAll('[role=dialog] [role=combobox]')].find((each) => {
+      return each.textContent === i18n.t('timelines:order.newest');
+    });
+    act(() => { select.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true })); });
+    const oldest = [...document.querySelectorAll('[role=option]')].find((each) => {
+      return each.textContent === i18n.t('timelines:order.oldest');
+    });
+    act(() => { oldest.click(); });
+    type(document.querySelector('[role=dialog] input[type=text]'), 'Tycho, from the start');
+    act(() => { buttonNamed(i18n.t('timelines:add.make')).click(); });
+    await settle();
+    expect(apis.timelines.add.mock.calls[1][0].newestFirst).toBe(false);
   });
 
   it('auto-generates a timeline only once its terms and times are sound', async () => {

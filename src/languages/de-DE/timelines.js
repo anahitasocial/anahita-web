@@ -109,6 +109,7 @@ export default {
   },
   // Its order, on its page, turned over by whoever may change it.
   order: {
+    label: 'Reihenfolge',
     oldest: 'Älteste zuerst',
     newest: 'Neueste zuerst',
     toNewest: 'Neueste zuerst zeigen',
