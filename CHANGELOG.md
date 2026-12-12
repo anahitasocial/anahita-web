@@ -46,6 +46,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - A search failed now and then on a busy server and asked to be tried
   again. Needs Anahita Services with `GET /search/counts`.
+- On a desktop, the top of search's bar, Show and Sort by, was under the
+  app bar once the page scrolled.
 
 ## v1.6.0 Birth, 2026-12-09
 

@@ -43,12 +43,16 @@ const useStyles = makeStyles()((theme) => {
     root: {
       marginBottom: 8 * 2,
       position: 'sticky',
-      top: 8 * 7,
+      // Under the app bar, which is 64 high from `sm` up and 56 below it
+      // (MUI's Toolbar): at 56 everywhere, the top of the bar, Show and Sort
+      // by, was under it on a desktop (the user, 2026-12-11).
+      top: 8 * 8,
       zIndex: 8,
       width: '100%',
       // On a mobile the results start right under the bar.
       [theme.breakpoints.down('sm')]: {
         marginBottom: 0,
+        top: 8 * 7,
       },
     },
   };
@@ -308,7 +312,9 @@ const Search = ({ viewerId, total }) => {
             <Typography
               variant="body2"
               color="textSecondary"
-              sx={{ ml: 'auto', pr: 1, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}
+              sx={{
+                ml: 'auto', pr: 1, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums',
+              }}
             >
               {i18n.t('search:found', {
                 count: total,
