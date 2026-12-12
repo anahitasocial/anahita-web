@@ -92,7 +92,7 @@ export default {
       howMany: 'How many to follow here',
       latest: 'The {{ count }} you followed most recently',
       all: 'All {{ count }}',
-      what: 'Each one becomes somebody you follow here, with their picture and their last {{ posts }} posts copied in, and their posts in your feed from then on. Nothing changes on Bluesky. There is no undoing it in one step: you would unfollow them here one at a time.',
+      what: 'You follow each one here, with their last {{ posts }} posts copied in. To undo, unfollow them one at a time.',
       nothing: 'There is nobody to bring here yet.',
       confirm: 'Import',
       followersRunning: 'Bringing your followers here: {{ done }} of {{ total }}',

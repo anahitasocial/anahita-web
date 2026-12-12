@@ -92,7 +92,7 @@ export default {
       howMany: 'Wie vielen du hier folgen willst',
       latest: 'Den {{ count }}, denen du zuletzt gefolgt bist',
       all: 'Allen {{ count }}',
-      what: 'Jedem davon folgst du dann hier: Bild und die letzten {{ posts }} Beiträge werden übernommen, und ab dann sind die Beiträge in deinem Feed. Auf Bluesky ändert sich nichts. Das lässt sich nicht in einem Schritt rückgängig machen: Du müsstest hier allen einzeln entfolgen.',
+      what: 'Du folgst jedem hier, mit seinen letzten {{ posts }} Beiträgen. Rückgängig nur, indem du einzeln entfolgst.',
       nothing: 'Es gibt noch niemanden, den du hierher holen kannst.',
       confirm: 'Importieren',
       followersRunning: 'Deine Follower kommen hierher: {{ done }} von {{ total }}',

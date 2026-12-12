@@ -92,7 +92,7 @@ export default {
       howMany: 'Cuántas seguir aquí',
       latest: 'Las {{ count }} que seguiste más recientemente',
       all: 'Las {{ count }}',
-      what: 'Cada una pasa a ser alguien a quien sigues aquí, con su foto y sus últimas {{ posts }} publicaciones copiadas, y sus publicaciones en tu feed desde entonces. Nada cambia en Bluesky. No se puede deshacer en un solo paso: tendrías que dejar de seguirlas aquí una por una.',
+      what: 'Sigues a cada uno aquí, con sus últimas {{ posts }} publicaciones copiadas. Para deshacerlo, deja de seguirlos uno por uno.',
       nothing: 'Todavía no hay nadie que traer aquí.',
       confirm: 'Importar',
       followersRunning: 'Tus seguidores están llegando: {{ done }} de {{ total }}',
