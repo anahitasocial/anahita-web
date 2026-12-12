@@ -9,6 +9,19 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Events from other servers: one kept from the fediverse has an event's
+  page, its organiser as its host and its server under About, leading to
+  its page there, which says where it is held. It has no tabs, since
+  nothing is posted on it here. Needs Anahita Services that federates
+  events.
+
+### Fixed
+
+- A profile in a list said "@name· Follows you", with no space before the
+  dot.
+
 ## v1.7.0 Birth, 2026-12-11
 
 Works with Anahita Services v1.15.0 or later.

@@ -57,7 +57,9 @@ const ProfileRow = ({
                 </Box>}
               {followsYou &&
                 <Box component="span" sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
-                  {actor.alias ? ` · ${i18n.t('socialgraph:followsYou')}` : i18n.t('socialgraph:followsYou')}
+                  {/* A space at the start of a flex item is dropped: this one does not break. */}
+                  {actor.alias && <>&nbsp;· </>}
+                  {i18n.t('socialgraph:followsYou')}
                 </Box>}
             </Box>
             {children}

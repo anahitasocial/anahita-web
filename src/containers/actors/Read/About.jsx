@@ -161,7 +161,11 @@ const ActorBodyAbout = (props) => {
                   primary={onBluesky ?
                     i18n.t('federation:remote.onBluesky') :
                     i18n.t('federation:remote.on', { domain })}
-                  secondary={i18n.t('federation:remote.shared')}
+                  // An event from there keeps no address here: its page
+                  // there says where it is held (roadmap row 200).
+                  secondary={i18n.t(events.isEvent(actor) ?
+                    'federation:remote.eventShared' :
+                    'federation:remote.shared')}
                 /> :
                 <ListItemText
                   primary={i18n.t('actor:website')}

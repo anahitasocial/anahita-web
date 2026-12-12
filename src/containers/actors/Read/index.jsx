@@ -368,7 +368,7 @@ const ActorsRead = (props) => {
         // A cover, or the band to put one in for whoever may: the picture
         // overlaps either, so putting one up or taking it down moves nothing.
         hasCover={Boolean(utils.node.getCoverURL(actor)) || canEdit}
-        viewToggle={feedView.isWide && !isBlocked &&
+        viewToggle={feedView.isWide && !isBlocked && featureTabs.length > 0 &&
           <FeedViewToggle view={feedView.view} onChoose={feedView.chooseView} />}
         // /people/ana/socialgraph/leaders was a tab of the profile. It now
         // opens the profile with that list showing.
@@ -451,9 +451,11 @@ const ActorsRead = (props) => {
         selectedTab={tab}
         tabPanels={tabPanels}
         keptTabs={keptTabs}
-        // A group of another server names none here: no card then.
-        admins={actor.administrators && actor.administrators.length > 0 &&
-        <Admins actor={actor} />}
+        // A group of another server names none here: no card then. An
+        // event of another server names its organiser as its host.
+        admins={((actor.administrators && actor.administrators.length > 0) ||
+          Boolean(isEvent && actor.event && actor.event.host && actor.event.host.id)) &&
+          <Admins actor={actor} />}
         onTabChange={(newTab) => {
           navigate(newTab ? `${base}/${newTab}` : base, { state: { keepPlace: true } });
         }}

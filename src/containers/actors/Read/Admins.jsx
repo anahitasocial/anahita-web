@@ -24,9 +24,11 @@ const ActorBodyAdmins = (props) => {
   // An event's administrators are its hosts, and the card says so; a group
   // putting it on is the first of them.
   const host = actor.event && actor.event.host && actor.event.host.id ? actor.event.host : null;
+  // One from another server has its organiser alone.
+  const administrators = actor.administrators || [];
   const admins = host ?
-    [host, ...actor.administrators.filter((admin) => { return admin.id !== host.id; })] :
-    actor.administrators;
+    [host, ...administrators.filter((admin) => { return admin.id !== host.id; })] :
+    administrators;
 
   return (
     <Card>

@@ -47,6 +47,7 @@ export default {
     on: 'Auf {{ domain }}',
     onBluesky: 'Auf Bluesky',
     shared: 'Was du hier siehst, ist das, was ihr eigener Server mit allen teilt. Ihre Seite dort zeigt den Rest.',
+    eventShared: 'Wo sie stattfindet, und den Rest, zeigt ihre Seite dort.',
     replyThere: 'Auf {{ domain }} antworten',
   },
   bluesky: {

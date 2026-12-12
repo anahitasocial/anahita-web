@@ -200,6 +200,17 @@ describe('getActorFeatureTabs', () => {
 
     expect(tabs).toEqual(['feed', 'notes', 'photos', 'collections']);
   });
+
+  // Nothing is posted on an event from another server here.
+  it('gives an event from another server none', () => {
+    const tabs = node.getActorFeatureTabs({
+      type: 'node.actor.activitypub-service.event.v1',
+      uri: 'https://friendica.example/objects/1',
+      features,
+    });
+
+    expect(tabs).toEqual([]);
+  });
 });
 
 describe('where something is read', () => {

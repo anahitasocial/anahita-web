@@ -457,6 +457,12 @@ const getActorFeatureTabs = (actor, kept = []) => {
 
   const remote = federation.isRemote(actor);
 
+  // An event from another server has none: nothing is posted on it here,
+  // and what is posted on it there stays there (roadmap row 200).
+  if (remote && typeof actor.type === 'string' && actor.type.includes('.event.')) {
+    return [];
+  }
+
   // Who follows whom has no tab: it opens from the number of followers
   // under the profile's name. See actors/Read/SocialgraphMeta.
   const directMappings = {

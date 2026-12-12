@@ -219,6 +219,24 @@ const ActorBody = ({
     </Stack>
   );
 
+  // Nothing to list (an event from another server): what it says about
+  // itself alone, side by side where there is room, with no tabs.
+  if (featureTabs.length === 0 && !events) {
+    return (
+      <Box
+        className={classes.root}
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+          gap: { xs: 0, sm: 2 },
+          alignItems: 'start',
+        }}
+      >
+        {details}
+      </Box>
+    );
+  }
+
   // One post under another: the details, the feed, and the tabs beside it.
   // The feed's column is 600 wide on the widest page there is. On a narrower
   // one the details give way first, down to a width they can still be read at.
