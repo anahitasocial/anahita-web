@@ -49,10 +49,21 @@ describe('importing from Bluesky', () => {
   });
 
   it('says when only the latest of them come', () => {
-    show({ part: FOLLOWERS, preview: { followers: 36143942, most: 1000 } });
-    expect(container.textContent).toContain(
-      i18n.t('federation:bluesky.import.followersMost', { count: 1000, formatted: (1000).toLocaleString(i18n.language) }),
-    );
+    const most = { count: 1000, formatted: (1000).toLocaleString(i18n.language) };
+    show({ part: FOLLOWERS, preview: { followers: 1000, more: true, counted: 36143942, most: 1000 } });
+    const text = container.textContent;
+    expect(text).toContain(i18n.t('federation:bluesky.import.followersMore', most));
+    expect(text).toContain(i18n.t('federation:bluesky.import.followersMost', most));
+    expect(text).not.toContain(i18n.t('federation:bluesky.import.followersCounted', { count: 36143942, formatted: (36143942).toLocaleString(i18n.language) }));
+  });
+
+  // Bluesky counts accounts it no longer lists: the number said is who
+  // can come, with its count beside it (the user, 2026-12-12).
+  it('says the active followers, and Bluesky\'s own count beside them', () => {
+    show({ part: FOLLOWERS, preview: { followers: 315, counted: 626, most: 1000 } });
+    const text = container.textContent;
+    expect(text).toContain(i18n.t('federation:bluesky.import.followers', { count: 315, formatted: '315' }));
+    expect(text).toContain(i18n.t('federation:bluesky.import.followersCounted', { count: 626, formatted: '626' }));
   });
 
   it('says a channel\'s followers are its own', () => {

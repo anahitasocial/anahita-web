@@ -127,17 +127,24 @@ export const ImportChoices = ({
         </DialogContentText>
       );
     }
+    // The active followers Bluesky lists, which is who can come; its own
+    // count, often far more, takes in accounts it no longer lists, and is
+    // said beside it, so that the two numbers agree with what people see
+    // on Bluesky.
+    const key = isChannel ? 'followersChannel' : 'followers';
+    const counted = preview.counted || 0;
     return (
       <>
         <DialogContentText>
-          {i18n.t(
-            isChannel ? 'federation:bluesky.import.followersChannel' : 'federation:bluesky.import.followers',
-            formatted(followers),
-          )}
+          {preview.more ?
+            i18n.t(`federation:bluesky.import.${key}More`, formatted(preview.most)) :
+            i18n.t(`federation:bluesky.import.${key}`, formatted(followers))}
+          {!preview.more && counted > followers &&
+            ` ${i18n.t('federation:bluesky.import.followersCounted', formatted(counted))}`}
         </DialogContentText>
         <DialogContentText sx={{ mt: 2 }}>
           {i18n.t('federation:bluesky.import.followersWhat')}
-          {preview.most > 0 && followers > preview.most &&
+          {preview.more &&
             ` ${i18n.t('federation:bluesky.import.followersMost', formatted(preview.most))}`}
         </DialogContentText>
       </>
@@ -186,6 +193,8 @@ ImportChoices.propTypes = {
   part: PropTypes.oneOf([FOLLOWERS, FOLLOWS]).isRequired,
   preview: PropTypes.shape({
     followers: PropTypes.number,
+    more: PropTypes.bool,
+    counted: PropTypes.number,
     following: PropTypes.number,
     most: PropTypes.number,
     posts_of_each: PropTypes.number,
@@ -364,29 +373,40 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             <strong>{`@${settings.handle}`}</strong>
           </Typography>}
 
+        {/* What the imports do; while one runs, or after one stopped
+            early, how far it got, in the same place: both are laid in one
+            cell of a grid, the one not shown kept hidden, so that the
+            card keeps its height as a run begins and ends; at least one
+            line and its bar high, for a help that fits on one line. */}
         {works &&
-          <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
-            {i18n.t(profile ? 'federation:bluesky.import.helpChannel' : 'federation:bluesky.import.help')}
-          </Typography>}
-
-        {/* Each run going, with how far it has got; or one that stopped
-            early, with how to bring the rest. */}
-        {works && lines.map(({ part, line }) => {
-          return (
-            <Box key={part} sx={{ mt: 2 }} role="status">
-              <Typography variant="body2" color={line.stopped ? 'textSecondary' : 'textPrimary'}>
-                {line.text}
-              </Typography>
-              {!line.stopped &&
-                <LinearProgress
-                  variant={line.value === null ? 'indeterminate' : 'determinate'}
-                  value={line.value === null ? undefined : line.value}
-                  aria-label={line.text}
-                  sx={{ mt: 1 }}
-                />}
+          <Box sx={{ mt: 2, display: 'grid', minHeight: 32 }}>
+            <Typography
+              variant="body2"
+              color="textSecondary"
+              aria-hidden={lines.length > 0}
+              sx={{ gridArea: '1 / 1', visibility: lines.length > 0 ? 'hidden' : 'visible' }}
+            >
+              {i18n.t(profile ? 'federation:bluesky.import.helpChannel' : 'federation:bluesky.import.help')}
+            </Typography>
+            <Box role="status" sx={{ gridArea: '1 / 1', display: 'flex', flexDirection: 'column', gap: 1 }}>
+              {lines.map(({ part, line }) => {
+                return (
+                  <Box key={part}>
+                    <Typography variant="body2" color={line.stopped ? 'textSecondary' : 'textPrimary'}>
+                      {line.text}
+                    </Typography>
+                    {!line.stopped &&
+                      <LinearProgress
+                        variant={line.value === null ? 'indeterminate' : 'determinate'}
+                        value={line.value === null ? undefined : line.value}
+                        aria-label={line.text}
+                        sx={{ mt: 1 }}
+                      />}
+                  </Box>
+                );
+              })}
             </Box>
-          );
-        })}
+          </Box>}
 
         {settings.broken &&
           <Alert severity="warning" sx={{ mt: 2 }}>
