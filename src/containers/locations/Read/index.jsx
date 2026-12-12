@@ -208,11 +208,13 @@ const LocationsRead = ({
             locations={[location]}
             height={MAP_HEIGHT}
           />}
-        <CardContent>
-          <Typography variant="caption">
-            {getAddress(location)}
-          </Typography>
-        </CardContent>
+        {/* No room kept for an address there is not. */}
+        {getAddress(location) &&
+          <CardContent>
+            <Typography variant="caption">
+              {getAddress(location)}
+            </Typography>
+          </CardContent>}
         {/* Following a place is keeping a feed of it on the home page. */}
         {viewer.id > 0 && location.id > 0 && !isEditing &&
           <CardActions sx={{ justifyContent: 'flex-end' }}>

@@ -20,12 +20,19 @@ const {
 const useStyles = makeStyles()((theme) => {
   return {
     root: {
+      // On a wider screen 16 from the card above, as between cards, and
+      // with a card's corners (the user, 2026-12-11).
+      marginTop: theme.spacing(2),
+      borderRadius: theme.shape.borderRadius,
+      overflow: 'hidden',
       marginBottom: 8 * 2,
       position: 'sticky',
       top: 8 * 7,
       zIndex: 8,
       // On a mobile the posts start right under the tabs.
       [theme.breakpoints.down('sm')]: {
+        marginTop: 0,
+        borderRadius: 0,
         marginBottom: 0,
       },
     },

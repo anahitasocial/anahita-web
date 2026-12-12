@@ -41,6 +41,12 @@ import i18n from '../languages';
 const drawerWidth = 240;
 const { LeftMenu } = assets.navs;
 
+// The card at the very top of a page: its first child, or its first
+// child's first child, down to four levels.
+const FIRST_CARD = [0, 1, 2, 3, 4].map((depth) => {
+  return `&${' > :first-of-type'.repeat(depth)} > .MuiPaper-root:first-of-type`;
+}).join(', ');
+
 // Apply some reset
 const useStyles = makeStyles()((theme) => {
   return {
@@ -110,7 +116,15 @@ const useStyles = makeStyles()((theme) => {
     },
     // Below lg the page runs edge to edge; from lg up the Container's own
     // maxWidth and gutters take over.
+    // The card a page begins with meets the app bar, and its top corners
+    // are square, however round the corners are chosen, so the bar does
+    // not cut them (the user, 2026-12-11). The card is the page's first
+    // child, or the first child of its first child, a few levels down.
     container: {
+      [FIRST_CARD]: {
+        borderTopLeftRadius: 0,
+        borderTopRightRadius: 0,
+      },
       [theme.breakpoints.down('lg')]: {
         paddingLeft: 0,
         paddingRight: 0,

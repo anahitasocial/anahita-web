@@ -48,6 +48,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   again. Needs Anahita Services with `GET /search/counts`.
 - On a desktop, the top of search's bar, Show and Sort by, was under the
   app bar once the page scrolled.
+- A page's first card, a profile's cover among them, meets the app bar
+  with square top corners, so the bar no longer cuts them however round
+  the corners are.
+- A hashtag's and a location's tabs, Most recent and Most relevant, stand
+  16 under the card above them on a desktop, with its corners, and a
+  location with no address keeps no empty room for one.
 
 ## v1.6.0 Birth, 2026-12-09
 
