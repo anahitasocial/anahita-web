@@ -709,9 +709,11 @@ the whole screen, each fading slowly into the next, with the post's title,
 what the photo shows and when it was taken over its foot; it plays round
 again after the last, and the arrows, Space and a swipe step it by hand.
 
-**A view in the address.** Every page with a switch of views says the view
-in its address, so that an address sent to somebody opens the page as its
-sender saw it (the user, 2026-12-11). Opened with one, a page is in that
+**A view in the address.** Every page with a switch of views whose address
+can be shared says the view in its address, so that an address sent to
+somebody opens the page as its sender saw it (the user, 2026-12-11). Home is
+the viewer's own, and nobody else sees it: its view is kept in the browser
+alone, as before, and an address says nothing of it. Opened with one, a page is in that
 view first, and the reader's own choice is kept as it was; choosing a view
 puts it in the address, in place of the one there, without a step in the
 history (`containers/feeds/useViewParam.js`). A dialog over a page reads
@@ -719,7 +721,7 @@ none, the address being the page's. The words are what the switch says:
 
 | Page | `?view=` |
 | --- | --- |
-| Home, a profile | `one-column`, `columns` |
+| A profile | `one-column`, `columns` |
 | A collection | `side-by-side`, `masonry` |
 | A timeline | `side-by-side`, `timeline` |
 | A post of several photos | `carousel`, `masonry`, `grid` |

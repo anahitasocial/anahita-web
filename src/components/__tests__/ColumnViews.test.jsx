@@ -142,27 +142,56 @@ describe('the views of a feed', () => {
       expect(profile.view).toBe(STREAM);
     });
 
-    it('opens in the view its address asks for, and keeps the viewer\'s own', () => {
+    it('opens a profile in the view its address asks for, and keeps the viewer\'s own', () => {
       wide(true);
-      window.localStorage.setItem('home.feedView', STREAM);
-      draw(<Probe />, '/?view=columns');
-      expect(seen.columns).toBe(true);
-      expect(window.localStorage.getItem('home.feedView')).toBe(STREAM);
+      let profile;
+      const Profile = () => {
+        profile = useFeedView(PROFILES);
+        return null;
+      };
+      window.localStorage.setItem('profile.feedView', STREAM);
+      draw(<Profile />, '/?view=columns');
+      expect(profile.columns).toBe(true);
+      expect(window.localStorage.getItem('profile.feedView')).toBe(STREAM);
     });
 
-    it('puts the view chosen in the address, to be sent on', () => {
+    it('puts a profile\'s view chosen in the address, to be sent on', () => {
       wide(true);
+      let profile;
+      const Profile = () => {
+        profile = useFeedView(PROFILES);
+        return null;
+      };
+      draw(
+        <>
+          <Profile />
+          <Where />
+        </>,
+        '/?tab=feed',
+      );
+      act(() => { profile.chooseView(COLUMNS); });
+      expect(where.search).toBe('?tab=feed&view=columns');
+      act(() => { profile.chooseView(STREAM); });
+      expect(where.search).toBe('?tab=feed&view=one-column');
+    });
+
+    it('keeps Home\'s view out of the address: nobody else sees Home', () => {
+      wide(true);
+      window.localStorage.setItem('home.feedView', STREAM);
       draw(
         <>
           <Probe />
           <Where />
         </>,
-        '/?feed=12',
+        '/?feed=12&view=columns',
       );
+      expect(seen.columns).toBe(false);
       act(() => { seen.chooseView(COLUMNS); });
+      expect(seen.columns).toBe(true);
       expect(where.search).toBe('?feed=12&view=columns');
       act(() => { seen.chooseView(STREAM); });
-      expect(where.search).toBe('?feed=12&view=one-column');
+      expect(where.search).toBe('?feed=12&view=columns');
+      expect(window.localStorage.getItem('home.feedView')).toBe(STREAM);
     });
 
     it('reads a collection\'s and a timeline\'s own words, not a feed\'s', () => {

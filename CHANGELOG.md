@@ -18,8 +18,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   and its followers post in it from there. Needs Anahita Services that
   federates groups.
 
-- A view in the address: a profile, Home, a collection, a timeline or a
-  post of several photos opens in the view its address names
+- A view in the address: a profile, a collection, a timeline or a post
+  of several photos opens in the view its address names
   (`?view=columns`, `?view=timeline`, `?view=grid`), and choosing a view
   puts it there, so a link sent on opens as its sender saw it.
 - The lightbox in the address: a post's page, a profile's posts, a

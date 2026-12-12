@@ -62,13 +62,15 @@ const wordsOf = (place, dated) => {
 
 // `place` is FEEDS, PROFILES or COLLECTIONS; `dated`, for a collection,
 // whether it is a timeline; `inAddress`, false in a dialog over a page. A
-// view asked for in the address comes first.
+// view asked for in the address comes first. Only a page whose address can
+// be shared says its view there: Home is the viewer's own, and its view is
+// kept in this browser alone (the user, 2026-12-11).
 const useFeedView = (place = FEEDS, { dated = false, inAddress = true } = {}) => {
   const key = VIEW_KEYS[place] || VIEW_KEYS[FEEDS];
   const [kept, setView] = useState(() => {
     return rememberedView(key, FIRST_VIEWS[place]);
   });
-  const address = useViewParam(wordsOf(place, dated), inAddress);
+  const address = useViewParam(wordsOf(place, dated), inAddress && place !== FEEDS);
   const view = address.asked || kept;
   const isWide = useMediaQuery((theme) => {
     return theme.breakpoints.up('md');
