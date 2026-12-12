@@ -136,7 +136,7 @@ const MediumReadDefault = ({
   // A collection's posts, read here with their tags, for the Narrow button
   // on its card and its posts below to share (roadmap row 204), in both
   // views and on a mobile (the user, 2026-12-08).
-  const collectionPosts = useCollectionPosts(medium, Boolean(items));
+  const collectionPosts = useCollectionPosts(medium, Boolean(items), !inDialog);
   const [narrowing, setNarrowing] = useState(false);
   // On a mobile, its Posts or its Replies (collections/Layout.jsx).
   const [collectionTab, setCollectionTab] = useState('posts');
@@ -387,15 +387,26 @@ const MediumReadDefault = ({
     );
   }
 
+  // A post's page stands 16 below the app bar on a wider screen, every
+  // corner of its cards round, where other pages meet the bar (App.jsx's
+  // `data-apart`; the user, 2026-12-11). Not in a dialog.
+  const apart = (page) => {
+    return inDialog ? page : (
+      <Box data-apart sx={{ pt: { xs: 0, sm: 2 } }}>
+        {page}
+      </Box>
+    );
+  };
+
   if (!isWide) {
-    return (
+    return apart(
       <PageColumn width={800}>
         <Stack spacing={2}>
           {post}
           {replies}
           {!inDialog && about}
         </Stack>
-      </PageColumn>
+      </PageColumn>,
     );
   }
 
@@ -403,7 +414,7 @@ const MediumReadDefault = ({
   // of the page on either side, 2:8:2 (the user, 2026-12-07): until
   // something is known to cite it, and for a post with no location.
   if (!hasSide) {
-    return (
+    return apart(
       <Box
         sx={{
           display: 'grid',
@@ -415,13 +426,13 @@ const MediumReadDefault = ({
           {post}
           {replies}
         </Stack>
-      </Box>
+      </Box>,
     );
   }
 
   // Two thirds for the post and its replies, read one after the other, and a
   // third for what it is tied to, 8:4.
-  return (
+  return apart(
     <Box
       sx={{
         display: 'grid',
@@ -437,7 +448,7 @@ const MediumReadDefault = ({
       <Stack ref={talkRef} spacing={2} sx={{ position: 'sticky', top: talkTop, minWidth: 0 }}>
         {about}
       </Stack>
-    </Box>
+    </Box>,
   );
 };
 

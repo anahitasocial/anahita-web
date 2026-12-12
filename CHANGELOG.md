@@ -49,6 +49,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - People's header has no line under its title; its tabs say whose list
   each is.
 - "Open in the lightbox" is "Lightbox".
+- A post's page stands 16 below the app bar on a desktop, its cards with
+  every corner round, where other pages meet the bar.
 
 ### Fixed
 

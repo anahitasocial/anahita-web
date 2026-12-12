@@ -42,9 +42,13 @@ const drawerWidth = 240;
 const { LeftMenu } = assets.navs;
 
 // The card at the very top of a page: its first child, or its first
-// child's first child, down to four levels.
+// child's first child, down to four levels. `:not(* + *)` is the first
+// child, said in a way Emotion does not warn of. A page that stands apart
+// from the app bar, with every corner round, marks its top with
+// `data-apart` (a post's page; the user, 2026-12-11).
+const FIRST = ':not(* + *):not([data-apart])';
 const FIRST_CARD = [0, 1, 2, 3, 4].map((depth) => {
-  return `&${' > :first-of-type'.repeat(depth)} > .MuiPaper-root:first-of-type`;
+  return `&${` > ${FIRST}`.repeat(depth)} > .MuiPaper-root${FIRST}`;
 }).join(', ');
 
 // Apply some reset
