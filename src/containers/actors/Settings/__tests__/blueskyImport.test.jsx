@@ -54,7 +54,7 @@ describe('importing from Bluesky', () => {
     const text = container.textContent;
     expect(text).toContain(i18n.t('federation:bluesky.import.followersMore', most));
     expect(text).toContain(i18n.t('federation:bluesky.import.followersMost', most));
-    expect(text).not.toContain(i18n.t('federation:bluesky.import.followersCounted', { count: 36143942, formatted: (36143942).toLocaleString(i18n.language) }));
+    expect(text).not.toContain('36');
   });
 
   // Bluesky counts accounts it no longer lists: the number said is who
@@ -62,8 +62,8 @@ describe('importing from Bluesky', () => {
   it('says the active followers, and Bluesky\'s own count beside them', () => {
     show({ part: FOLLOWERS, preview: { followers: 315, counted: 626, most: 1000 } });
     const text = container.textContent;
-    expect(text).toContain(i18n.t('federation:bluesky.import.followers', { count: 315, formatted: '315' }));
-    expect(text).toContain(i18n.t('federation:bluesky.import.followersCounted', { count: 626, formatted: '626' }));
+    expect(text).toContain(i18n.t('federation:bluesky.import.followersActive', { count: 315, formatted: '315', counted: '626' }));
+    expect(text).toContain('315 of your 626 followers on Bluesky are active.');
   });
 
   it('says a channel\'s followers are its own', () => {

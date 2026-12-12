@@ -127,20 +127,24 @@ export const ImportChoices = ({
         </DialogContentText>
       );
     }
-    // The active followers Bluesky lists, which is who can come; its own
-    // count, often far more, takes in accounts it no longer lists, and is
-    // said beside it, so that the two numbers agree with what people see
-    // on Bluesky.
+    // The active followers Bluesky lists, which is who can come, out of
+    // its own count, often far more, which takes in deactivated, deleted
+    // and suspended accounts (the user, 2026-12-12).
     const key = isChannel ? 'followersChannel' : 'followers';
     const counted = preview.counted || 0;
+    let says = i18n.t(`federation:bluesky.import.${key}`, formatted(followers));
+    if (preview.more) {
+      says = i18n.t(`federation:bluesky.import.${key}More`, formatted(preview.most));
+    } else if (counted > followers) {
+      says = i18n.t(`federation:bluesky.import.${key}Active`, {
+        ...formatted(followers),
+        counted: counted.toLocaleString(i18n.language),
+      });
+    }
     return (
       <>
         <DialogContentText>
-          {preview.more ?
-            i18n.t(`federation:bluesky.import.${key}More`, formatted(preview.most)) :
-            i18n.t(`federation:bluesky.import.${key}`, formatted(followers))}
-          {!preview.more && counted > followers &&
-            ` ${i18n.t('federation:bluesky.import.followersCounted', formatted(counted))}`}
+          {says}
         </DialogContentText>
         <DialogContentText sx={{ mt: 2 }}>
           {i18n.t('federation:bluesky.import.followersWhat')}
