@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.7.0 Birth, 2026-12-11
+
+Works with Anahita Services v1.15.0 or later.
+
 ### Added
 
 - Groups on the fediverse: a group's settings have a Federated tab, where
@@ -17,7 +21,6 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   from another server has a group's page, its posts under their authors,
   and its followers post in it from there. Needs Anahita Services that
   federates groups.
-
 - A view in the address: a profile, a collection, a timeline or a post
   of several photos opens in the view its address names
   (`?view=columns`, `?view=timeline`, `?view=grid`), and choosing a view
@@ -33,7 +36,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   on opens on that post.
 - A profile on another server that says no to your follow tells you, in
   your notifications ("Photography didn’t accept your follow"). Needs
-  Anahita Services that sends `actor_follow_request_decline`.
+  Anahita Services v1.15.1 or later.
 
 ### Changed
 
