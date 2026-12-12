@@ -10,6 +10,7 @@ export default {
   actorFollow: '<0>{{subject}}</0> sigue a <2>{{target}}</2>',
   actorFollowRequest: '<0>{{subject}}</0> pidió seguir a <2>{{target}}</2>',
   actorFollowRequestAccept: '<0>{{subject}}</0> aceptó tu solicitud de seguimiento',
+  actorFollowRequestDecline: '<0>{{subject}}</0> no aceptó tu solicitud de seguimiento',
   actorMoved: '<0>{{subject}}</0> se mudó a <2>{{target}}</2>. Ahora sigues ese perfil',
   actorMovedAsked: '<0>{{subject}}</0> se mudó a <2>{{target}}</2>. Pediste seguir ese perfil',
   actorInvite: '<0>{{subject}}</0> te invitó a seguir a <2>{{target}}</2>',
