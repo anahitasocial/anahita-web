@@ -90,7 +90,7 @@ export default {
       following: 'Você segue {{ formatted }} conta no Bluesky.',
       following_other: 'Você segue {{ formatted }} contas no Bluesky.',
       howMany: 'Quantas seguir aqui',
-      latest: 'As {{ count }} que você seguiu mais recentemente',
+      latest: 'As {{ count }} mais recentes',
       all: 'Todas as {{ count }}',
       what: 'Você segue cada um aqui, com as últimas {{ posts }} publicações copiadas. Para desfazer, deixe de seguir um por um.',
       nothing: 'Ainda não há ninguém para trazer para cá.',
