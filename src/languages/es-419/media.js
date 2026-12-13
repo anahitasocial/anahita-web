@@ -46,7 +46,7 @@ export default {
     position: '{{index}} de {{total}}',
     next: 'Publicación siguiente',
     previous: 'Publicación anterior',
-    permalink: 'Abrir el enlace permanente',
+    viewPost: 'Ver publicación',
     home: 'Ir al inicio',
     open: 'Visor',
     zoomIn: 'Ampliar a tamaño completo',

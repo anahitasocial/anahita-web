@@ -5,6 +5,7 @@ import { withStyles } from 'tss-react/mui';
 
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
@@ -14,7 +15,6 @@ import { useTheme } from '@mui/material/styles';
 
 import CloseIcon from '@mui/icons-material/Close';
 import HomeIcon from '@mui/icons-material/Home';
-import LinkIcon from '@mui/icons-material/Link';
 
 import PersonType from '../../../proptypes/Person';
 import MediumType from '../../../proptypes/Medium';
@@ -155,16 +155,16 @@ const MediaStepperView = ({
               total: itemCount,
             })}
           </Typography>}
-        <Tooltip title={i18n.t('media:stepper.permalink')}>
-          <IconButton
-            aria-label={i18n.t('media:stepper.permalink')}
-            component="a"
-            href={url}
-            size="large"
-          >
-            <LinkIcon />
-          </IconButton>
-        </Tooltip>
+        {/* In plain words: "permalink" is a word few people know. */}
+        <Button
+          component="a"
+          href={url}
+          variant="outlined"
+          size="small"
+          sx={{ flexShrink: 0, whiteSpace: 'nowrap', mx: 1 }}
+        >
+          {i18n.t('media:stepper.viewPost')}
+        </Button>
         <Tooltip title={i18n.t('media:stepper.home')}>
           <IconButton
             aria-label={i18n.t('media:stepper.home')}

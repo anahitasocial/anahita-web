@@ -4,6 +4,7 @@ import striptags from 'striptags';
 
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
@@ -12,7 +13,6 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 
 import CloseIcon from '@mui/icons-material/Close';
-import LinkIcon from '@mui/icons-material/Link';
 
 import Lightbox from './Stepper/Lightbox';
 import i18n from '../../languages';
@@ -96,17 +96,17 @@ const Theatre = ({
         >
           {title}
         </Typography>
-        <Tooltip title={i18n.t('media:stepper.permalink')}>
-          <IconButton
-            aria-label={i18n.t('media:stepper.permalink')}
-            component="a"
-            href={getURL(post)}
-            edge="end"
-            size="large"
-          >
-            <LinkIcon />
-          </IconButton>
-        </Tooltip>
+        {/* The post on its own page, said in plain words: "permalink" is
+            a word few people know (the user, 2026-12-12). */}
+        <Button
+          component="a"
+          href={getURL(post)}
+          variant="outlined"
+          size="small"
+          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
+        >
+          {i18n.t('media:stepper.viewPost')}
+        </Button>
       </Toolbar>}
       {hasBar && <Divider />}
       <Lightbox

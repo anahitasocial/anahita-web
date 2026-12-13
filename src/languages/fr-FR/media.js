@@ -43,7 +43,7 @@ export default {
     position: '{{index}} sur {{total}}',
     next: 'Publication suivante',
     previous: 'Publication précédente',
-    permalink: 'Ouvrir le lien permanent',
+    viewPost: 'Voir la publication',
     home: 'Aller à l\'accueil',
     open: 'Visionneuse',
     zoomIn: 'Zoomer à la taille réelle',

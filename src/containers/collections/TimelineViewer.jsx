@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
@@ -14,7 +15,6 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import CloseIcon from '@mui/icons-material/Close';
-import LinkIcon from '@mui/icons-material/Link';
 import TextIcon from '@mui/icons-material/NotesOutlined';
 
 import i18n from '../../languages';
@@ -459,21 +459,22 @@ const TimelineViewer = ({
                     {/* The post on its own page: on top of its card, in
                         its corner, on its own round surface so that a
                         picture under it does not hide it (the user,
-                        2026-12-12). Only the card on show's is pressed. */}
-                    <Tooltip title={i18n.t('media:stepper.permalink')}>
-                      <IconButton
-                        aria-label={i18n.t('media:stepper.permalink')}
-                        component={RouterLink}
-                        to={utils.node.getURL(post)}
-                        tabIndex={current ? 0 : -1}
-                        sx={{
-                          ...ON_CARD,
-                          pointerEvents: current ? 'auto' : 'none',
-                        }}
-                      >
-                        <LinkIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
+                        2026-12-12), in plain words, not a link icon.
+                        Only the card on show's is pressed. */}
+                    <Button
+                      component={RouterLink}
+                      to={utils.node.getURL(post)}
+                      tabIndex={current ? 0 : -1}
+                      variant="outlined"
+                      size="small"
+                      sx={{
+                        ...ON_CARD,
+                        whiteSpace: 'nowrap',
+                        pointerEvents: current ? 'auto' : 'none',
+                      }}
+                    >
+                      {i18n.t('media:stepper.viewPost')}
+                    </Button>
                   </Box>
                 );
               })}

@@ -42,6 +42,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   of its row (Follow, Unblock, Undo), in any language. It could run under
   them, as in a post's Interactions.
 
+### Changed
+
+- The link icon that opened a post on its own page, in the photo theatre,
+  a collection's viewer and a timeline's light box, is a **View post**
+  button. Copy link is in Share.
+
 ## v1.8.0 Birth, 2026-12-12
 
 Works with Anahita Services v1.16.0 or later.
