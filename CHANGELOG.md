@@ -18,13 +18,17 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - **Related posts and similar profiles:** beside a post, three related
   posts, found in the same collections, cited by the same
   articles, or with the same rare hashtags or location; on a profile,
-  similar people, groups, events or channels, of its own kind. Each says
-  why, from what people did here, with no model and nothing tracked.
+  three similar people, groups, events or channels, of its own kind,
+  each with its handle, a Follow button and an ✕ that turns it down for
+  good; See all opens every one as cards in a dialog. A related post
+  says why, from what people did here, with no model and nothing
+  tracked.
   Related photos are a grid of up to nine pictures, with up to three
   other posts under it, each row its text alone. See all
   steps through every one, up to a hundred, by how related they are, in
   the light box a collection opens in. Needs Anahita
-  Services v1.16.2.
+  Services v1.16.2; the Follow buttons, the ✕ and See all on similar
+  profiles, the next release.
 - **What counts in related posts:** a Tune button on Related posts opens
   sliders for why posts go together, in the same collections, cited
   together, citing the same posts, the same rare hashtags, the same

@@ -39,16 +39,18 @@ const setDismissed = (actor, isDismissed) => {
     axios.delete(`/recommendations/dismissals/${actor.id}`);
 };
 
-// The posts related to a post, of any kind, and the profiles similar to a
-// profile, of its own kind (roadmap row 215): up to six, each with why.
-// A page of them, nine unless asked otherwise, best first; `kind: 'photo'`
-// for the photo posts among them alone. `total` counts every kind.
+// The posts related to a post, of any kind (roadmap row 215), each with
+// why. A page of them, nine unless asked otherwise, best first;
+// `kind: 'photo'` for the photo posts among them alone. `total` counts
+// every kind.
 const relatedPosts = (post, { start = 0, limit = 9, kind } = {}) => {
   return axios.get(`/recommendations/related/posts/${post.id}`, { params: { start, limit, kind } });
 };
 
-const similarProfiles = (actor) => {
-  return axios.get(`/recommendations/similar/profiles/${actor.id}`);
+// A profile's similar profiles: three to a page unless asked otherwise, a
+// hundred in all, with their `total`.
+const similarProfiles = (actor, { start = 0, limit = 3 } = {}) => {
+  return axios.get(`/recommendations/similar/profiles/${actor.id}`, { params: { start, limit } });
 };
 
 export default {

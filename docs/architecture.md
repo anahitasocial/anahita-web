@@ -1227,9 +1227,27 @@ a request that fails as it does without the service
    the window (`RELATED_WEIGHTS_CHANGED`) and the card reads again,
    keeping what it shows until the new answer comes (roadmap row 216). Both cards are
    marked by two circles that overlap, what two things share. **Similar people**, **groups**, **events** or
-   **channels**, of the profile's own kind, are its last card, three of
-   them on a mobile, above its posts. Rows as Cited by has them
-   (`components/Citations.jsx`, `CitationRow` and `PostRow`); for visitors
+   **channels**, of the profile's own kind, are its last card, the best
+   three, above its posts on a mobile. Related posts are rows as Cited by
+   has them (`components/Citations.jsx`, `PostRow`). A similar profile's
+   row is its photo, its name and its handle, with no reason: who to
+   follow needs no case made for them (the user, 2026-12-13). For somebody
+   signed in, under the handle is its Follow button (`controls/Follow.jsx`,
+   small and outlined), + Follow, + Follow back or Following, from the
+   viewer's follow state the answer carries, none for an event, as on
+   Recommendations; and at the row's end an ✕, Remove, that turns it down
+   for good, here and on Recommendations
+   (`POST /recommendations/dismissals`): the card reads its three again,
+   and the next takes its place. Follow is under the handle, not beside
+   it, for the column beside a profile's posts is narrow and the name
+   keeps the row's width. See all, when there are more, opens every one,
+   a hundred at most, as cards in a dialog
+   (`recommendations/SimilarProfilesDialog.jsx`, full screen on a mobile,
+   twelve read at a time as it scrolls): each card with its ✕ in the
+   corner and Follow along its foot, as on Recommendations. Not the light
+   box related posts open in: these are profiles to follow, not posts to
+   read one by one (the user, 2026-12-13). Turning one down there reads
+   the card again too (`SIMILAR_DISMISSED`, said on the window). For visitors
    too, and nothing at all, not even while it is asked, when there is
    nothing.
 

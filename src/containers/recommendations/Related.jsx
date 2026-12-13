@@ -3,6 +3,7 @@ import React, {
 } from 'react';
 import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
+import slugify from 'slugify';
 
 import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
@@ -10,9 +11,12 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
+import Link from '@mui/material/Link';
 import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
-import useMediaQuery from '@mui/material/useMediaQuery';
 // Two circles that overlap: what two things have in common (the user,
 // 2026-12-13: not the hub, which reads as the fediverse's).
 import RelatedIcon from '@mui/icons-material/JoinInnerOutlined';
@@ -20,10 +24,14 @@ import TuneIcon from '@mui/icons-material/TuneOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import GadgetHeader from '../../components/GadgetHeader';
-import { CitationRow, PostRow } from '../../components/Citations';
+import { PostRow } from '../../components/Citations';
 import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
 import WeightsDialog from './WeightsDialog';
+import ControlFollow from '../controls/Follow';
+import SimilarProfilesDialog, {
+  DismissButton, SIMILAR_DISMISSED, useDismissSimilar,
+} from './SimilarProfilesDialog';
 import api from '../../api';
 import i18n from '../../languages';
 import focal from '../../utils/focal';
@@ -386,19 +394,33 @@ export const kindOfProfile = (actor) => {
   }) || '';
 };
 
-// On a mobile, where the card is above the profile's posts, three: the
-// posts are what the page is for.
-const ON_A_MOBILE = 3;
+const readSimilar = (actor) => {
+  return api.recommendations.similarProfiles(actor);
+};
 
+// A profile's similar profiles: three, the best, as rows of photo, name and
+// handle, no reason (who to follow needs no case made for them), each with
+// its Follow button and an ✕ to turn it down for good (the user,
+// 2026-12-13); See all, when there are more, opens every one as cards in a
+// dialog. Read again when one is turned down, here or there, so that the
+// next takes its place.
 export const SimilarProfiles = ({ actor }) => {
   const kind = kindOfProfile(actor);
-  const answer = useAnswer(api.recommendations.similarProfiles, actor, Boolean(kind));
-  const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
+  const answer = useAnswer(readSimilar, actor, Boolean(kind), SIMILAR_DISMISSED);
+  const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
+  const dismissSimilar = useDismissSimilar();
+  const [all, setAll] = useState(false);
+  const actorId = actor && actor.id;
+
+  // Going to another profile closes the dialog See all opened.
+  useEffect(() => {
+    setAll(false);
+  }, [actorId]);
 
   if (!hasRelated(answer)) {
     return null;
   }
-  const items = isMobile ? answer.items.slice(0, ON_A_MOBILE) : answer.items;
+  const items = answer.items.filter((item) => { return item.actor; });
 
   return (
     <Card>
@@ -406,18 +428,62 @@ export const SimilarProfiles = ({ actor }) => {
       <List>
         {items.map((item) => {
           const profile = item.actor;
-          return profile && (
-            <CitationRow
+          return (
+            // The ✕ alone at the end of the row, and Follow under the
+            // handle: beside a profile's posts the column is narrow, and
+            // the name keeps the row's width.
+            <ListItem
               key={`similar-${item.actorId}`}
-              url={getURL(profile)}
-              to={getURL(profile)}
-              avatar={<ActorAvatar actor={profile} />}
-              primary={getActorName(profile)}
-              secondary={recommendations.similarReasonText(item, answer.related, i18n.t, kind)}
-            />
+              component="div"
+              sx={{ alignItems: 'flex-start' }}
+              secondaryAction={isAuthenticated &&
+                <DismissButton onClick={() => { dismissSimilar(profile).catch(() => {}); }} />}
+            >
+              <ListItemAvatar>
+                <ActorAvatar actor={profile} linked />
+              </ListItemAvatar>
+              <ListItemText
+                primary={
+                  <Link component={RouterLink} to={getURL(profile)} color="inherit" underline="hover">
+                    {getActorName(profile)}
+                  </Link>
+                }
+                secondary={
+                  <>
+                    <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }} dir="ltr">
+                      {utils.federation.displayHandle(profile, slugify)}
+                    </Box>
+                    {/* An event is answered on its own page, as on
+                        Recommendations. */}
+                    {isAuthenticated && kind !== 'event' &&
+                      <Box component="span" sx={{ display: 'block', mt: 1 }}>
+                        <ControlFollow actor={profile} size="small" variant="outlined" />
+                      </Box>}
+                  </>
+                }
+                slotProps={{
+                  primary: { noWrap: true },
+                  secondary: { component: 'div' },
+                }}
+              />
+            </ListItem>
           );
         })}
       </List>
+      {(answer.total || 0) > items.length &&
+        <>
+          <CardActions>
+            <Button fullWidth onClick={() => { setAll(true); }}>
+              {i18n.t('recommendations:similar.seeAll')}
+            </Button>
+          </CardActions>
+          <SimilarProfilesDialog
+            actor={actor}
+            kind={kind}
+            open={all}
+            onClose={() => { setAll(false); }}
+          />
+        </>}
     </Card>
   );
 };
