@@ -705,9 +705,13 @@ for every photo post, kept in the browser as `photo.view`
 over a list keep the carousel. Any photo pressed, in any view, opens the
 lightbox at that photo (`Stepper`'s `startFile`). After the switch, apart,
 **Slide show** (`components/PhotoSlideshow.jsx`) shows the photos alone over
-the whole screen, each fading slowly into the next, with the post's title,
-what the photo shows and when it was taken over its foot; it plays round
-again after the last, and the arrows, Space and a swipe step it by hand.
+the whole screen, each sliding in from the side as on the carousel (the
+same scroll-snapped row, `SlideRow.jsx`), with the post's title, what the
+photo shows and when it was taken over its foot; it plays round again
+after the last, a copy of the first following it, and the arrows, Space
+and a swipe step it by hand. It is in the address, `?slideshow=3` at the
+post's third photo (`containers/media/useSlideshowParam.js`), as the
+lightbox is.
 
 **A view in the address.** Every page with a switch of views whose address
 can be shared says the view in its address, so that an address sent to

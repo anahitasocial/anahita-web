@@ -46,6 +46,7 @@ import useFeedView, { COLLECTIONS } from '../../feeds/useFeedView';
 import FeedViewToggle from '../../../components/FeedViewToggle';
 import PhotoViewToggle from '../../../components/PhotoViewToggle';
 import PhotoSlideshow from '../../../components/PhotoSlideshow';
+import useSlideshowParam from '../useSlideshowParam';
 import usePhotoView, { CAROUSEL } from './usePhotoView';
 import cameraDetails from '../../../utils/cameraDetails';
 import photoFiles from '../../../utils/photoFiles';
@@ -203,7 +204,8 @@ const MediumReadDefault = ({
   // choice for every photo post, and a slide show of them (roadmap row 66;
   // the user, 2026-12-07). In the theatre over a list, the carousel.
   const photoView = usePhotoView(!inDialog);
-  const [slideshow, setSlideshow] = useState(false);
+  // In the address, `?slideshow=<photo>` (useSlideshowParam.js).
+  const slideshow = useSlideshowParam();
   const hasPhotoViews = !inDialog &&
     utils.node.getNamespace(medium) === 'photos' &&
     photoFiles.hasSeveral(medium);
@@ -211,7 +213,7 @@ const MediumReadDefault = ({
     <PhotoViewToggle
       view={photoView.view}
       onChoose={photoView.chooseView}
-      onSlideshow={() => { setSlideshow(true); }}
+      onSlideshow={() => { slideshow.open(0); }}
     />
   ) : null;
 
@@ -340,8 +342,13 @@ const MediumReadDefault = ({
       </>}
       {!editing && !publish && <PostActionsRow actions={actions} stats={stats} />}
       {!editing && publish}
-      {slideshow &&
-      <PhotoSlideshow medium={medium} onClose={() => { setSlideshow(false); }} />}
+      {hasPhotoViews && slideshow.isOpen &&
+      <PhotoSlideshow
+        medium={medium}
+        start={slideshow.photo}
+        onStep={slideshow.step}
+        onClose={slideshow.close}
+      />}
     </Card>
   );
 

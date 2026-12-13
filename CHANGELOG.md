@@ -49,6 +49,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   more: closing them shows the post. Copy link is in Share.
 - A collection's viewer has no Home button in its bar any more: Close
   leads back, and the app's own menu is a step away.
+- A photo post's **Slide show** slides each photo in from the side, as
+  its carousel does, in place of a slow fade, and a finger or a trackpad
+  moves it too. It is in the address (`?slideshow=3`), so an address sent
+  opens it at that photo.
 
 ## v1.8.0 Birth, 2026-12-12
 

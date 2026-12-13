@@ -13,7 +13,6 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { keyframes } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 import FullScreenIcon from '@mui/icons-material/Fullscreen';
 import FullScreenExitIcon from '@mui/icons-material/FullscreenExit';
@@ -27,26 +26,15 @@ import i18n from '../languages';
 import cameraDetails from '../utils/cameraDetails';
 import photoFiles from '../utils/photoFiles';
 import utils from '../utils';
+import { rowStyles, slideStyles } from './SlideRow';
+import { scrollRow } from './useSlideRow';
 import useFullScreen, { tooltipInFullScreen } from '../containers/media/Stepper/Lightbox/useFullScreen';
 
-// How long each picture stays, and how long one takes to fade into the
-// next: slow, so that it is calm.
+// How long each picture stays before the next slides in: slow, so that
+// it is calm.
 export const SLIDE_MS = 7000;
-export const FADE_MS = 1600;
 // How long the buttons stay after the mouse or a finger last moved.
 const AWAKE_MS = 2500;
-const SWIPE = 50;
-
-const fadeIn = keyframes`
-  from { opacity: 0; }
-  to { opacity: 1; }
-`;
-
-// The picture drifts closer, a little, while it is shown.
-const drift = keyframes`
-  from { transform: scale(1); }
-  to { transform: scale(1.05); }
-`;
 
 // Every photo of the post, in order, as large as there is, with what is
 // said over it: the post's title, what its author said the photo shows,
@@ -66,32 +54,25 @@ export const slidesOf = (medium) => {
   }).filter((slide) => { return slide.src; });
 };
 
-// One picture and its words, laid over the one before as it fades in.
-// The one going keeps drifting, under, and its words go first.
-const Slide = ({
-  slide, leaving, still, mobile,
-}) => {
-  const fade = still ? 400 : FADE_MS;
+// One picture and its words, as wide as the row.
+const Slide = ({ slide, mobile, hidden }) => {
   const hasWords = Boolean(slide.title || slide.description || slide.date);
   return (
     <Box
-      sx={{
-        position: 'absolute',
-        inset: 0,
-        animation: `${fadeIn} ${fade}ms ease-in-out both`,
-      }}
+      aria-hidden={hidden || undefined}
+      sx={{ ...slideStyles(), position: 'relative', height: '100%' }}
     >
       <Box
         component="img"
         src={slide.src}
         alt={slide.alt || slide.title || ''}
+        draggable={false}
         sx={{
           position: 'absolute',
           inset: 0,
           width: '100%',
           height: '100%',
           objectFit: 'contain',
-          animation: still ? 'none' : `${drift} ${SLIDE_MS + (2 * FADE_MS)}ms linear both`,
         }}
       />
       {hasWords &&
@@ -106,9 +87,6 @@ const Slide = ({
             pb: mobile ? 'calc(24px + env(safe-area-inset-bottom))' : 6,
             color: 'common.white',
             background: 'linear-gradient(to top, rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0))',
-            opacity: leaving ? 0 : 1,
-            transition: `opacity ${fade / 2}ms ease-in-out`,
-            animation: leaving ? 'none' : `${fadeIn} ${fade}ms ease-in-out ${fade / 2}ms both`,
           }}
         >
           <Box sx={{ maxWidth: '60ch' }}>
@@ -148,41 +126,88 @@ Slide.propTypes = {
     description: PropTypes.string,
     date: PropTypes.string,
   }).isRequired,
-  leaving: PropTypes.bool.isRequired,
-  still: PropTypes.bool.isRequired,
   mobile: PropTypes.bool.isRequired,
+  // The copy of the first photo after the last, for going round.
+  hidden: PropTypes.bool,
 };
 
 // A photo post's slide show (roadmap row 66; the user, 2026-12-07): its
 // photos alone, one at a time, over the whole screen where the browser
-// allows it and the whole window otherwise. Each fades slowly into the
-// next and drifts a little closer while it is shown; over its foot are the
-// post's title, what the photo shows and its date, where there are any. It
-// plays from the start, round again after the last. The buttons fade
-// away while nothing moves: Previous, Pause, Next, Full screen and Close.
-// The arrows, Space and a swipe step it by hand; Esc closes it. Where the
-// viewer asks for less motion, nothing drifts and the fades are short.
-const PhotoSlideshow = ({ medium, onClose }) => {
+// allows it and the whole window otherwise. Each slides in from the side
+// as on a post's carousel (the user, 2026-12-12): the same row the
+// browser scrolls and brings to rest on one photo (SlideRow.jsx), so a
+// finger or a trackpad moves it too. Over each photo's foot are the post's
+// title, what the photo shows and its date, where there are any. It plays
+// from the photo it is opened on, round again after the last: a copy of
+// the first follows the last, and once it is reached the row is put back
+// at the first without a slide, so it goes on to the right. The buttons
+// fade away while nothing moves: Previous, Pause, Next, Full screen and
+// Close. The arrows and Space step it by hand; Esc closes it. Where the
+// viewer asks for less motion, a step is a jump. `onStep` is told which
+// photo is on show, for the address.
+const PhotoSlideshow = ({
+  medium, onClose, start = 0, onStep = null,
+}) => {
   const slides = useMemo(() => { return slidesOf(medium); }, [medium]);
   const label = medium.title || i18n.t('photos:mTitle');
   const total = slides.length;
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
-  const still = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
-  const [index, setIndex] = useState(0);
-  const [previous, setPrevious] = useState(null);
+  const first = Math.min(Math.max(start, 0), Math.max(total - 1, 0));
+  const [index, setIndex] = useState(first);
   const [playing, setPlaying] = useState(true);
   const [awake, setAwake] = useState(true);
   const paneRef = useRef(null);
+  const rowRef = useRef(null);
   const sleepRef = useRef(null);
-  const touchRef = useRef(null);
   const { canFullScreen, isFullScreen, toggleFullScreen } = useFullScreen(paneRef);
+  const goesRound = total > 1;
+
+  // Opened at its photo, without a slide, as soon as the row is there:
+  // the dialog puts it in the page after this has drawn.
+  const placed = useRef(false);
+  const setRow = useCallback((row) => {
+    rowRef.current = row;
+    if (row && !placed.current) {
+      placed.current = true;
+      scrollRow(row, first, false);
+    }
+  }, []);
+
+  // Where it is, for the address.
+  useEffect(() => {
+    if (onStep) {
+      onStep(index);
+    }
+  }, [index]);
+
+  // Which photo is on show, from where the row has been scrolled to,
+  // whoever scrolled it. At rest on the copy of the first, it is put back
+  // on the first itself.
+  const handleScroll = () => {
+    const row = rowRef.current;
+    if (!row || !row.clientWidth) return;
+    const at = Math.round(Math.abs(row.scrollLeft) / row.clientWidth);
+    if (goesRound && at >= total) {
+      if (Math.abs(Math.abs(row.scrollLeft) - (total * row.clientWidth)) < 1) {
+        scrollRow(row, 0, false);
+        setIndex(0);
+      }
+      return;
+    }
+    setIndex(at);
+  };
 
   const go = useCallback((to) => {
-    if (total < 2) return;
-    const next = (to + total) % total;
-    setPrevious(index);
-    setIndex(next);
-  }, [index, total]);
+    const row = rowRef.current;
+    if (!row || total < 2) return;
+    if (to < 0) {
+      // Before the first is the last, at once.
+      scrollRow(row, total - 1, false);
+      return;
+    }
+    // After the last, the copy of the first slides in.
+    scrollRow(row, Math.min(to, total));
+  }, [total]);
 
   // On by itself, round again after the last.
   useEffect(() => {
@@ -190,13 +215,6 @@ const PhotoSlideshow = ({ medium, onClose }) => {
     const timer = window.setTimeout(() => { go(index + 1); }, SLIDE_MS);
     return () => { window.clearTimeout(timer); };
   }, [playing, index, total, go]);
-
-  // The one before is let go once the new one has faded in over it.
-  useEffect(() => {
-    if (previous === null) return undefined;
-    const timer = window.setTimeout(() => { setPrevious(null); }, still ? 400 : FADE_MS);
-    return () => { window.clearTimeout(timer); };
-  }, [previous, still]);
 
   // The next picture fetched while this one is shown.
   useEffect(() => {
@@ -226,8 +244,8 @@ const PhotoSlideshow = ({ medium, onClose }) => {
   }, [wake]);
 
   const onKeyDown = (event) => {
-    if (event.key === 'ArrowRight') { go(index + 1); wake(); }
-    if (event.key === 'ArrowLeft') { go(index - 1); wake(); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); wake(); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); wake(); }
     if (event.key === ' ') {
       event.preventDefault();
       setPlaying((before) => { return !before; });
@@ -249,8 +267,6 @@ const PhotoSlideshow = ({ medium, onClose }) => {
     );
   };
 
-  const layers = [previous, index].filter((at) => { return at !== null && at !== undefined; });
-
   return (
     <Dialog
       open
@@ -265,18 +281,7 @@ const PhotoSlideshow = ({ medium, onClose }) => {
         role="region"
         aria-roledescription={i18n.t('photos:slideshow.open')}
         onPointerMove={wake}
-        onTouchStart={(event) => {
-          touchRef.current = event.touches[0].clientX;
-          wake();
-        }}
-        onTouchEnd={(event) => {
-          const from = touchRef.current;
-          touchRef.current = null;
-          if (from === null) return;
-          const moved = event.changedTouches[0].clientX - from;
-          if (moved < -SWIPE) go(index + 1);
-          if (moved > SWIPE) go(index - 1);
-        }}
+        onTouchStart={wake}
         sx={{
           position: 'relative',
           width: '100%',
@@ -286,17 +291,17 @@ const PhotoSlideshow = ({ medium, onClose }) => {
           cursor: awake ? 'default' : 'none',
         }}
       >
-        {layers.map((at) => {
-          return (
-            <Slide
-              key={slides[at].key}
-              slide={slides[at]}
-              leaving={at !== index}
-              still={still}
-              mobile={mobile}
-            />
-          );
-        })}
+        <Box
+          ref={setRow}
+          onScroll={handleScroll}
+          sx={{ ...rowStyles(), height: '100%' }}
+        >
+          {slides.map((slide) => {
+            return <Slide key={slide.key} slide={slide} mobile={mobile} />;
+          })}
+          {goesRound &&
+            <Slide key={`${slides[0].key}-again`} slide={slides[0]} mobile={mobile} hidden />}
+        </Box>
         <Box
           sx={{
             position: 'absolute',
@@ -335,6 +340,10 @@ const PhotoSlideshow = ({ medium, onClose }) => {
 PhotoSlideshow.propTypes = {
   medium: MediumType.isRequired,
   onClose: PropTypes.func.isRequired,
+  // The photo it opens on, counted from 0.
+  start: PropTypes.number,
+  // Told which photo is on show.
+  onStep: PropTypes.func,
 };
 
 export default PhotoSlideshow;
