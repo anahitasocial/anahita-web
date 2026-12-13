@@ -19,8 +19,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - See all on Related posts turns into a spinner while every related post
   is read, until the light box opens.
-- Profile photos in notifications are one size on every screen, MUI's
-  own 40 pixels, in place of 32 on a mobile and 48 on a wider one.
+- Profile photos in notifications are 48 pixels on the Notifications
+  page and 40, MUI's own size, in the bell's popup, on every screen.
+- Every notification is as high as the next: + Follow back and Reply are
+  a small button at the row's end, after the time on a mobile, and the
+  words two lines at most.
 
 ## v1.9.0 Birth, 2026-12-12
 

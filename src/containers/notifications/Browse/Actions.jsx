@@ -21,15 +21,24 @@ import utils from '../../../utils';
 // + Follow whoever followed, or reply. Using any of them
 // reads it (`onActed`). Reply leads to the post, to be read before it is
 // answered, and not to a box here (the user, 2026-11-22).
+//
+// Where: a pair to answer with, Decline and Accept, `under` the words; a
+// single button, + Follow back or Reply, small, at the row's `end`, so
+// that the row is as high as one with none (the user, 2026-12-13).
+const PAIRS = ['answer_request', 'answer_tag', 'answer_item'];
+const SINGLES = ['follow', 'reply'];
+
 const NotificationActions = ({
   item,
   viewer,
   onActed,
   alertError,
+  at = 'under',
 }) => {
   const [answered, setAnswered] = useState('');
   const [waiting, setWaiting] = useState(false);
-  const can = item.actions || [];
+  const here = at === 'end' ? SINGLES : PAIRS;
+  const can = (item.actions || []).filter((each) => { return here.includes(each); });
 
   if (can.length === 0) {
     return null;
@@ -85,6 +94,41 @@ const NotificationActions = ({
         setWaiting(false);
       });
   };
+
+  if (at === 'end') {
+    return (
+      <>
+        {can.includes('follow') &&
+          // Any press reads it; the button says the rest.
+          <Box
+            component="span"
+            sx={{ display: 'inline-block' }}
+            onClickCapture={() => {
+              onActed(item);
+            }}
+          >
+            {/* They follow the viewer, so: + Follow back. */}
+            <ControlFollow
+              actor={{ ...item.subject, isLeadingViewer: false, isFollowingViewer: true }}
+              size="small"
+            />
+          </Box>}
+        {can.includes('reply') && item.object && item.object.id &&
+          // To the post a reply, a mention or a quote is in: read first.
+          <Button
+            component={RouterLink}
+            to={utils.node.getURL(item.object)}
+            size="small"
+            startIcon={<ReplyIcon />}
+            onClick={() => {
+              onActed(item);
+            }}
+          >
+            {i18n.t('replies:reply')}
+          </Button>}
+      </>
+    );
+  }
 
   return (
     <Box component="span" sx={{ display: 'block', pt: 1 }}>
@@ -167,34 +211,6 @@ const NotificationActions = ({
             {i18n.t('notifications:approve')}
           </Button>
         </Stack>)}
-      {can.includes('follow') &&
-        // Any press reads it; the button says the rest.
-        <Box
-          component="span"
-          sx={{ display: 'inline-block' }}
-          onClickCapture={() => {
-            onActed(item);
-          }}
-        >
-          {/* They follow the viewer, so: + Follow back. */}
-          <ControlFollow
-            actor={{ ...item.subject, isLeadingViewer: false, isFollowingViewer: true }}
-            variant="outlined"
-            size="small"
-          />
-        </Box>}
-      {can.includes('reply') && item.object && item.object.id &&
-        // To the post a reply, a mention or a quote is in: read first.
-        <Button
-          component={RouterLink}
-          to={utils.node.getURL(item.object)}
-          startIcon={<ReplyIcon />}
-          onClick={() => {
-            onActed(item);
-          }}
-        >
-          {i18n.t('replies:reply')}
-        </Button>}
     </Box>
   );
 };
@@ -204,6 +220,8 @@ NotificationActions.propTypes = {
   viewer: PropTypes.object.isRequired,
   onActed: PropTypes.func.isRequired,
   alertError: PropTypes.func.isRequired,
+  // The pairs under the words, or the single button at the row's end.
+  at: PropTypes.oneOf(['under', 'end']),
 };
 
 const mapStateToProps = (state) => {

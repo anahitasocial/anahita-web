@@ -1844,6 +1844,15 @@ emailed.
    roadmap row 103), **+ Follow** whoever followed, and Reply, which leads
    to the post, to be read before it is answered: no reply form under the
    notification (the user, 2026-11-22). Using one reads the notification.
+   A pair, Decline and Accept, is under the words; + Follow back and Reply,
+   one small button, are at the row's end, before the unread dot and the
+   ⋮, and the words are cut to two lines, so that every row is as high as
+   the next (the user, 2026-12-13). On a mobile the button is after the
+   time, on its line, where there is room, and the words keep the row's
+   width; it goes under the time only where the two do not fit, as in a
+   language of longer words. A row's photo is 48 pixels on the
+   Notifications page, as elsewhere in the main column, and 40, MUI's own
+   Avatar size, in the bell's popup (`compact`).
 10. **Mark all read**, in the page's header (the icon alone on a mobile),
     marks every one read (`PATCH /notifications/read-all`), the list and the
     bell with them.

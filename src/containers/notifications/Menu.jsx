@@ -177,6 +177,7 @@ const NotificationsMenu = ({
                 <NotificationItem
                   key={`menu-notification-${item.id}`}
                   item={item}
+                  compact
                   handleEdit={(each) => { read(each); }}
                   handleDelete={remove}
                   handleOpen={(each) => { read(each, true); }}

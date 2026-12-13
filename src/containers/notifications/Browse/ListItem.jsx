@@ -11,6 +11,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import Snackbar from '@mui/material/Snackbar';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 import MarkReadIcon from '@mui/icons-material/DoneAll';
@@ -43,8 +44,13 @@ const NotificationListItem = ({
   handleEdit,
   handleDelete,
   handleOpen,
+  compact = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
+  // On a mobile, + Follow back and Reply are on the line of its time, where
+  // there is room, and not at the row's end, which leaves the words two or
+  // three to a line (the user, 2026-12-13).
+  const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const subject = item.subject || {};
   const target = item.target || {};
   // Turn off, on news of a post on a profile the reader is told of (roadmap
@@ -83,12 +89,15 @@ const NotificationListItem = ({
           }
         }}
         secondaryAction={
-          <>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
+            {/* + Follow back or Reply, small, at the row's end, so that
+                the row is as high as one with no button (the user,
+                2026-12-13). */}
+            {!mobile && <NotificationActions item={item} onActed={handleOpen} at="end" />}
             <Badge
               color="primary"
               variant="dot"
               invisible={item.isRead}
-              sx={{ mr: 2 }}
             />
             <IconButton
               edge="end"
@@ -140,18 +149,19 @@ const NotificationListItem = ({
                 </MenuItemLabel>
               </MenuItem>
             </Menu>
-          </>
+          </Box>
       }
       >
-        {/* 40 pixels, MUI's own Avatar size, on every screen, as in a
-          similar profile's row (the user, 2026-12-13). */}
+        {/* In the popup, 40 pixels, MUI's own Avatar size, as in a card
+          or a dialog; on the Notifications page, in the main column, 48,
+          as a profile's photo is elsewhere there (the user, 2026-12-13). */}
         <ListItemAvatar
           sx={{
-            minWidth: 56,
+            minWidth: compact ? 56 : 64,
             '& > .MuiAvatar-root, & > a > .MuiAvatar-root': {
-              width: 40,
-              height: 40,
-              fontSize: 16,
+              width: compact ? 40 : 48,
+              height: compact ? 40 : 48,
+              fontSize: compact ? 16 : 20,
             },
           }}
         >
@@ -194,19 +204,44 @@ const NotificationListItem = ({
         }
           secondary={
             <>
-              {timeAgo(item.createdAt)}
+              {mobile ?
+                <Box
+                  component="span"
+                  sx={{
+                    display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1,
+                  }}
+                >
+                  {timeAgo(item.createdAt)}
+                  {/* Its words' height, so the line is no higher for it. */}
+                  <Box component="span" sx={{ display: 'inline-flex', my: -1 }}>
+                    <NotificationActions item={item} onActed={handleOpen} at="end" />
+                  </Box>
+                </Box> :
+                timeAgo(item.createdAt)}
               {/* An invitation is answered from where it is read. */}
               {item.type === 'actor_invite' && target.id &&
               <Box component="span" sx={{ display: 'block', pt: 1, maxWidth: 320 }}>
                 <ControlInviteAnswer actor={target} />
               </Box>}
-              {/* And what else is still to be done from it. */}
+              {/* A pair to answer with, under the words. */}
               <NotificationActions item={item} onActed={handleOpen} />
             </>
         }
         // The buttons are not text, so the line that holds them is not a
         // paragraph.
-          slotProps={{ secondary: { component: 'div' } }}
+          slotProps={{
+            // Two lines at most, so that a long one is as high as the
+            // rest (the user, 2026-12-13).
+            primary: {
+              sx: {
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              },
+            },
+            secondary: { component: 'div' },
+          }}
         />
       </ListItem>
       {/* Outside the row, which would hold it in its corner. */}
@@ -232,6 +267,8 @@ NotificationListItem.propTypes = {
   handleEdit: PropTypes.func.isRequired,
   handleDelete: PropTypes.func.isRequired,
   handleOpen: PropTypes.func.isRequired,
+  // In the popup: a smaller photo.
+  compact: PropTypes.bool,
 };
 
 export default NotificationListItem;
