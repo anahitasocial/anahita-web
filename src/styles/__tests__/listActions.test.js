@@ -1,4 +1,7 @@
 /* eslint-env jest */
+import React from 'react';
+import IconButton from '@mui/material/IconButton';
+
 import styles from '..';
 
 // A list item's action is in the row's flow, at its end, so a long name is
@@ -23,6 +26,11 @@ describe('a list item\'s action', () => {
   it('leaves the row its gutter, not 48 pixels', () => {
     expect(rowOf({ secondaryAction: 'Follow' }).paddingRight).toBe('16px');
     expect(rowOf({ secondaryAction: 'Follow', disableGutters: true }).paddingRight).toBe(0);
+  });
+
+  it('leaves an icon alone where MUI puts it, over the end of the row', () => {
+    const icon = React.createElement(IconButton);
+    expect(rowOf({ secondaryAction: icon, disablePadding: true })).toEqual({});
   });
 
   it('changes nothing in a row without one', () => {

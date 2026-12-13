@@ -1,5 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 import { colors } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
 import { listItemButtonClasses } from '@mui/material/ListItemButton';
 import { listItemSecondaryActionClasses } from '@mui/material/ListItemSecondaryAction';
 import assets from '../assets';
@@ -148,10 +149,14 @@ const v4Look = (prefersDarkMode) => {
       // pixels for it, room for an icon but not for "Follow", let alone
       // "Request to follow" or its words in another language. In the flow,
       // the name beside it takes what is left and is cut short before it.
+      // An icon alone (Delete, Forget) keeps MUI's own place, over the end
+      // of the row, so that a row's button, and its hover, reach the edge
+      // of the card as MUI's lists do.
       MuiListItem: {
         styleOverrides: {
           root: ({ ownerState, theme }) => {
-            if (!ownerState.secondaryAction) {
+            const action = ownerState.secondaryAction;
+            if (!action || action.type === IconButton) {
               return {};
             }
             const inset = !ownerState.disablePadding && !ownerState.disableGutters;
