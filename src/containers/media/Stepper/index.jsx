@@ -46,7 +46,7 @@ const MediaStepper = ({
   startFile = 0,
   onEdited = null,
   onStep = null,
-  origin = '',
+  origin = null,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -273,7 +273,7 @@ MediaStepper.propTypes = {
   // Told the post on show, and which of its photos, as it steps.
   onStep: PropTypes.func,
   // Where the posts come from, atop it (Stepper.jsx).
-  origin: PropTypes.string,
+  origin: PropTypes.node,
 };
 
 const mapStateToProps = (namespace) => {

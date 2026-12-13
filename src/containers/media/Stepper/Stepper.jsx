@@ -95,7 +95,7 @@ const MediaStepperView = ({
   handleCancel,
   handleOnChange,
   handleOnSubmit,
-  origin = '',
+  origin = null,
 }) => {
   const title = getTitle(medium);
   // On a mobile the lightbox has the whole screen, its own bars over the
@@ -246,7 +246,7 @@ MediaStepperView.propTypes = {
   handleOnSubmit: PropTypes.func.isRequired,
   // Where the posts stepped through come from, atop it: a collection's
   // title, "Related to …". The post's own title when there is none.
-  origin: PropTypes.string,
+  origin: PropTypes.node,
 };
 
 export default withStyles(MediaStepperView, styles);

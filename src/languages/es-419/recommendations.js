@@ -61,7 +61,7 @@ export default {
   similar: {
     seeAll: 'Ver todas',
     // Atop the light box See all opens, what its posts are related to.
-    relatedTo: 'Relacionado con {{title}}',
+    relatedTo: 'Relacionado con:',
     posts: 'Publicaciones relacionadas',
     person: 'Personas similares',
     group: 'Grupos similares',
@@ -124,6 +124,24 @@ export default {
       days1825: 'En los últimos 5 años',
       days0: 'En cualquier momento',
     },
+  },
+  // Lo que cuenta en las publicaciones relacionadas de cada persona (hoja
+  // de ruta, fila 216).
+  relatedWeights: {
+    howItWorks: [
+      'Las publicaciones relacionadas se calculan aquí, a partir de lo que la gente hizo con las publicaciones en este servidor: reunirlas en colecciones, citarlas, etiquetarlas. No hay ningún modelo.',
+      'Cada razón suma puntos a una publicación, hasta un límite. Estar en las mismas colecciones o citadas juntas cuenta más; citar las mismas publicaciones, hashtags poco comunes y la misma ubicación cuentan menos. Las publicaciones de la misma persona solo desempatan.',
+      'Los controles cambian cuántos puntos vale cada razón para ti, y Desactivado deja una fuera. Solo cambian las publicaciones relacionadas que ves.',
+    ],
+    action: 'Ajustar publicaciones relacionadas',
+    title: 'Lo que cuenta en las publicaciones relacionadas',
+    help: 'Desliza cada razón hacia arriba para que cuente más, o hasta cero para dejarla fuera. Solo cambia las publicaciones relacionadas que ves. Deja al menos una activa.',
+    saved: 'Guardado. Tus publicaciones relacionadas lo siguen desde ahora.',
+    collectedTogether: 'En las mismas colecciones',
+    citedTogether: 'Citadas juntas',
+    citesTheSame: 'Citan las mismas publicaciones',
+    sharesHashtags: 'Los mismos hashtags poco comunes',
+    sameLocation: 'La misma ubicación',
   },
   preferences: {
     title: 'Lo que se te recomienda',

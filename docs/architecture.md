@@ -1211,7 +1211,13 @@ a request that fails as it does without the service
    one of them, a hundred at most, by how related they are, whatever their
    kind, in the light box a collection's posts open in (`media/Stepper`,
    given the posts), from the most related, its bar saying "Related to"
-   the post; no new kind of view (the user, 2026-12-13). Both cards are
+   the post; no new kind of view (the user, 2026-12-13). For somebody
+   signed in, a Tune button in its header opens the dialog of item 4
+   (`WeightsDialog.jsx`, `set="related"`) with the related posts' own five
+   reasons and no "last here" slider; Save is off while every reason is
+   Off, which would leave no card to open it from. Saved, it is said on
+   the window (`RELATED_WEIGHTS_CHANGED`) and the card reads again,
+   keeping what it shows until the new answer comes (roadmap row 216). Both cards are
    marked by two circles that overlap, what two things share. **Similar people**, **groups**, **events** or
    **channels**, of the profile's own kind, are its last card, three of
    them on a mobile, above its posts. Rows as Cited by has them
@@ -2190,7 +2196,8 @@ stepper is given
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
 Its bar says where the posts come from (`origin`): the collection's title,
-or "Related to An Unquiet Mind" for a post's related posts, in place of
+or "Related to:", quieter, then the post's title, for a post's related
+posts, so that the label is not read as part of the title, in place of
 the post's own title, which is beside it already, and on a mobile over the
 picture (`Lightbox/Immersive.jsx`); with no origin, as on a profile's
 posts, the post's title (the user, 2026-12-13).

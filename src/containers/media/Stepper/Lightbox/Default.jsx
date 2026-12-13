@@ -51,7 +51,7 @@ const MediumStepperLightboxDefault = ({
   handleClose = null,
   alone = false,
   toggleAlone = null,
-  origin = '',
+  origin = null,
 }) => {
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
   const fileCount = photoFiles.countOf(medium);
@@ -218,7 +218,7 @@ MediumStepperLightboxDefault.propTypes = {
   // way there and back; null where it cannot be (useAlone.js, row 202).
   alone: PropTypes.bool,
   toggleAlone: PropTypes.func,
-  origin: PropTypes.string,
+  origin: PropTypes.node,
 };
 
 export default withStyles(MediumStepperLightboxDefault, styles);

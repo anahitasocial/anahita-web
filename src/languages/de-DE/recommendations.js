@@ -61,7 +61,7 @@ export default {
   similar: {
     seeAll: 'Alle ansehen',
     // Atop the light box See all opens, what its posts are related to.
-    relatedTo: 'Verwandt mit {{title}}',
+    relatedTo: 'Verwandt mit:',
     posts: 'Verwandte Beiträge',
     person: 'Ähnliche Personen',
     group: 'Ähnliche Gruppen',
@@ -124,6 +124,23 @@ export default {
       days1825: 'In den letzten 5 Jahren',
       days0: 'Jederzeit',
     },
+  },
+  // Was in den verwandten Beiträgen jeder Person zählt (Roadmap, Zeile 216).
+  relatedWeights: {
+    howItWorks: [
+      'Verwandte Beiträge werden hier berechnet, aus dem, was Menschen auf diesem Server mit Beiträgen getan haben: sie gesammelt, zitiert, mit Hashtags versehen. Es gibt kein Modell.',
+      'Jeder Grund gibt einem Beitrag Punkte, bis zu einer Grenze. Gemeinsam gesammelt oder gemeinsam zitiert zu werden zählt am meisten; dieselben Beiträge zu zitieren, seltene Hashtags und derselbe Ort zählen weniger. Beiträge derselben Person entscheiden nur bei Gleichstand.',
+      'Die Schieberegler ändern, wie viele Punkte jeder Grund für dich wert ist, und Aus lässt einen weg. Sie ändern nur die verwandten Beiträge, die du siehst.',
+    ],
+    action: 'Verwandte Beiträge anpassen',
+    title: 'Was bei verwandten Beiträgen zählt',
+    help: 'Schiebe einen Grund nach oben, damit er mehr zählt, oder auf null, um ihn wegzulassen. Das ändert nur die verwandten Beiträge, die du siehst. Lass mindestens einen an.',
+    saved: 'Gespeichert. Deine verwandten Beiträge richten sich ab jetzt danach.',
+    collectedTogether: 'In denselben Sammlungen',
+    citedTogether: 'Gemeinsam zitiert',
+    citesTheSame: 'Zitieren dieselben Beiträge',
+    sharesHashtags: 'Dieselben seltenen Hashtags',
+    sameLocation: 'Derselbe Ort',
   },
   preferences: {
     title: 'Was dir empfohlen wird',

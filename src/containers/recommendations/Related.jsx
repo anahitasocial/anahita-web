@@ -1,4 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
+import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 
 import { Link as RouterLink } from 'react-router-dom';
@@ -6,21 +9,25 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
+import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
+import Tooltip from '@mui/material/Tooltip';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // Two circles that overlap: what two things have in common (the user,
 // 2026-12-13: not the hub, which reads as the fediverse's).
 import RelatedIcon from '@mui/icons-material/JoinInnerOutlined';
+import TuneIcon from '@mui/icons-material/TuneOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import GadgetHeader from '../../components/GadgetHeader';
 import { CitationRow, PostRow } from '../../components/Citations';
+import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
+import WeightsDialog from './WeightsDialog';
 import api from '../../api';
 import i18n from '../../languages';
 import focal from '../../utils/focal';
 import photoFiles from '../../utils/photoFiles';
-import plainText from '../../utils/plainText';
 import recommendations from '../../utils/recommendations';
 import utils from '../../utils';
 import warnings from '../../utils/warnings';
@@ -36,15 +43,39 @@ const { getActorName, getURL } = utils.node;
 
 const NOTHING = { items: [], related: [], total: 0 };
 
+// Said on the window when the viewer has saved their weights for related
+// posts (roadmap row 216): whatever shows related posts reads them again.
+export const RELATED_WEIGHTS_CHANGED = 'anahita:related-weights-changed';
+
+const announceRelatedWeights = () => {
+  window.dispatchEvent(new CustomEvent(RELATED_WEIGHTS_CHANGED));
+};
+
 // What the service answers for one post or profile: null while it is
-// asked, and nothing where there is no recommendation service.
-const useAnswer = (read, node, enabled) => {
+// asked, and nothing where there is no recommendation service. Read again
+// when `changed` is said on the window, keeping what is shown until the new
+// answer comes, so that nothing jumps.
+const useAnswer = (read, node, enabled, changed = '') => {
   const [answer, setAnswer] = useState(null);
+  const [round, setRound] = useState(0);
   const id = node && node.id;
+  const shownFor = useRef(null);
+
+  useEffect(() => {
+    if (!changed) {
+      return () => {};
+    }
+    const again = () => { setRound((before) => { return before + 1; }); };
+    window.addEventListener(changed, again);
+    return () => { window.removeEventListener(changed, again); };
+  }, [changed]);
 
   useEffect(() => {
     let current = true;
-    setAnswer(null);
+    if (shownFor.current !== id) {
+      setAnswer(null);
+      shownFor.current = id;
+    }
     if (!enabled || !id) {
       return () => { current = false; };
     }
@@ -58,7 +89,7 @@ const useAnswer = (read, node, enabled) => {
       }
     });
     return () => { current = false; };
-  }, [id, enabled]);
+  }, [id, enabled, round]);
 
   return answer;
 };
@@ -97,7 +128,7 @@ const readRelated = (medium) => {
 };
 
 export const useRelatedPosts = (medium, enabled = true) => {
-  return useAnswer(readRelated, medium, enabled);
+  return useAnswer(readRelated, medium, enabled, RELATED_WEIGHTS_CHANGED);
 };
 
 // Whether an answer has anything to show.
@@ -230,9 +261,16 @@ const RelatedPostsStepper = ({ medium, open, onClose }) => {
       mediumId={viewing}
       onStep={(id) => { setViewing(id); }}
       items={posts}
-      origin={i18n.t('recommendations:similar.relatedTo', {
-        title: medium.title || plainText(medium.content).substring(0, 60),
-      })}
+      // "Related to:", quieter, then the post's title (the user, 2026-12-13:
+      // not read as part of the title).
+      origin={(
+        <>
+          <Box component="span" sx={{ opacity: 0.7 }}>
+            {i18n.t('recommendations:similar.relatedTo')}
+          </Box>
+          {` ${medium.title || excerptOf(medium.content, 60)}`}
+        </>
+      )}
       open
       handleClose={onClose}
     />
@@ -250,6 +288,10 @@ RelatedPostsStepper.propTypes = {
 // all steps through every one of them, of every kind, in the light box.
 export const RelatedPosts = ({ answer = null, medium = null }) => {
   const [all, setAll] = useState(false);
+  // What counts in them, the viewer's own (roadmap row 216): for somebody
+  // signed in, who has weights to keep.
+  const [isTuning, setIsTuning] = useState(false);
+  const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
   const mediumId = medium && medium.id;
 
   // Going to another post closes the light box See all opened.
@@ -273,7 +315,28 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
 
   return (
     <Card>
-      <GadgetHeader icon={RelatedIcon} title={i18n.t('recommendations:similar.posts')} />
+      <GadgetHeader
+        icon={RelatedIcon}
+        title={i18n.t('recommendations:similar.posts')}
+        action={isAuthenticated &&
+          <Tooltip title={i18n.t('recommendations:relatedWeights.action')}>
+            <IconButton
+              aria-label={i18n.t('recommendations:relatedWeights.action')}
+              onClick={() => { setIsTuning(true); }}
+            >
+              <TuneIcon />
+            </IconButton>
+          </Tooltip>}
+      />
+      {isTuning &&
+        <WeightsDialog
+          set="related"
+          onClose={() => { setIsTuning(false); }}
+          onSaved={() => {
+            setIsTuning(false);
+            announceRelatedWeights();
+          }}
+        />}
       {pictures.length > 0 && <PictureGrid posts={pictures} />}
       {rows.length > 0 &&
         <List sx={pictures.length > 0 ? { pt: 0 } : {}}>

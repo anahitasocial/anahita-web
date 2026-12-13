@@ -21,8 +21,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   steps through every one, up to a hundred, by how related they are, in
   the light box a collection opens in. Needs Anahita
   Services v1.16.2.
+- **What counts in related posts:** a Tune button on Related posts opens
+  sliders for why posts go together, in the same collections, cited
+  together, citing the same posts, the same rare hashtags, the same
+  location, as What counts does for recommendations. They change only the
+  related posts you see. Needs Anahita Services v1.16.2.
 - The light box says where its posts come from, atop it: a collection's
-  title, or "Related to" the post, in place of the post's own title,
+  title, or "Related to:" and the post's title, in place of the post's own title,
   which is beside it already.
 - **Keyboard and screen readers:** a ring shows where the keyboard is on
   every button, link and tab, and the caret in a field; "Skip to content" comes first on every

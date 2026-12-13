@@ -33,12 +33,36 @@ const STEP = 0.5;
 // These are the viewer's own, and change only what they are suggested.
 // Nothing is saved until Save; Reset puts the sliders back to the
 // installation's own, to be saved or not.
+//
+// The same dialog weighs the viewer's related posts, `set="related"`
+// (roadmap row 216), from the Tune button on Related posts: their own
+// reasons and words, and no "last here" slider, which is about people.
+const SETS = {
+  suggestions: {
+    words: 'recommendations:weights',
+    weights: 'weights',
+    defaults: 'defaultWeights',
+    reasons: (settings) => { return recommendations.adjustable(settings.reasons || []); },
+  },
+  related: {
+    words: 'recommendations:relatedWeights',
+    weights: 'relatedWeights',
+    defaults: 'defaultRelatedWeights',
+    reasons: (settings) => {
+      return (settings.relatedReasons || []).map(recommendations.weightKey);
+    },
+  },
+};
+
 const SuggestionWeightsDialog = ({
   onClose,
   onSaved,
   alertSuccess,
   alertError,
+  set = 'suggestions',
 }) => {
+  const kind = SETS[set] || SETS.suggestions;
+  const related = kind === SETS.related;
   // What the server sent: the reasons in order, the most a weight may be,
   // and its own weights to go back to.
   const [settings, setSettings] = useState(null);
@@ -51,7 +75,7 @@ const SuggestionWeightsDialog = ({
   useEffect(() => {
     api.recommendations.preferences().then((result) => {
       setSettings(result.data);
-      setWeights(result.data.weights || {});
+      setWeights(result.data[kind.weights] || {});
       setActiveWithin(result.data.activeWithinDays);
     }).catch(() => {
       alertError(i18n.t('recommendations:weights.notSaved'));
@@ -59,7 +83,8 @@ const SuggestionWeightsDialog = ({
     });
   }, []);
 
-  const activeChoices = (settings && settings.activeWithinChoices) || [];
+  // How lately people were here is about people: not for related posts.
+  const activeChoices = (!related && settings && settings.activeWithinChoices) || [];
   // Where the slider stands: the place of the choice among the choices.
   const activeIndex = Math.max(activeChoices.indexOf(activeWithin), 0);
   const activeLabel = (days) => {
@@ -70,7 +95,7 @@ const SuggestionWeightsDialog = ({
 
   const handleSave = () => {
     setIsSaving(true);
-    const choices = { weights };
+    const choices = { [kind.weights]: weights };
 
     // Left alone where the server does not know of it.
     if (activeChoices.length > 0) {
@@ -78,7 +103,7 @@ const SuggestionWeightsDialog = ({
     }
 
     api.recommendations.setPreferences(choices).then(() => {
-      alertSuccess(i18n.t('recommendations:weights.saved'));
+      alertSuccess(i18n.t(`${kind.words}.saved`));
       onSaved();
     }).catch(() => {
       alertError(i18n.t('recommendations:weights.notSaved'));
@@ -86,8 +111,13 @@ const SuggestionWeightsDialog = ({
     });
   };
 
-  const reasons = recommendations.adjustable((settings && settings.reasons) || []);
+  const reasons = settings ? kind.reasons(settings) : [];
   const max = (settings && settings.maxWeight) || 10;
+  // Every reason off leaves no related posts anywhere, nor the card whose
+  // button opens this: not saved (roadmap row 216).
+  const allOff = related && reasons.length > 0 && reasons.every((reason) => {
+    return !(Number(weights[reason]) > 0);
+  });
 
   return (
     <Dialog
@@ -99,18 +129,18 @@ const SuggestionWeightsDialog = ({
           onClose();
         }
       }}
-      aria-labelledby="suggestion-weights-title"
+      aria-labelledby={`${set}-weights-title`}
     >
       <DialogTitle
-        id="suggestion-weights-title"
+        id={`${set}-weights-title`}
         sx={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1,
         }}
       >
-        {i18n.t('recommendations:weights.title')}
+        {i18n.t(`${kind.words}.title`)}
         <HowItWorksButton
           open={isExplained}
-          controls="suggestion-weights-how"
+          controls={`${set}-weights-how`}
           onToggle={() => {
             setIsExplained(!isExplained);
           }}
@@ -119,24 +149,24 @@ const SuggestionWeightsDialog = ({
       <DialogContent dividers>
         <HowItWorksPanel
           open={isExplained}
-          id="suggestion-weights-how"
-          points={i18n.t('recommendations:weights.howItWorks', { returnObjects: true })}
+          id={`${set}-weights-how`}
+          points={i18n.t(`${kind.words}.howItWorks`, { returnObjects: true })}
         />
         {!settings && <Progress />}
         {settings &&
           <Stack spacing={2}>
             <Typography variant="body2" color="textSecondary">
-              {i18n.t('recommendations:weights.help')}
+              {i18n.t(`${kind.words}.help`)}
             </Typography>
             {reasons.map((reason) => {
               const value = Number(weights[reason]) || 0;
-              const labelId = `suggestion-weight-${reason}`;
+              const labelId = `${set}-weight-${reason}`;
 
               return (
                 <div key={reason}>
                   <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
                     <Typography id={labelId} variant="body1">
-                      {i18n.t(`recommendations:weights.${reason}`)}
+                      {i18n.t(`${kind.words}.${reason}`)}
                     </Typography>
                     <Typography variant="body2" color="textSecondary" sx={{ flexShrink: 0 }}>
                       {value === 0 ? i18n.t('recommendations:weights.off') : value}
@@ -197,13 +227,15 @@ const SuggestionWeightsDialog = ({
           fullWidth
           disabled={isSaving || !settings}
           onClick={() => {
-            setWeights({ ...(settings.defaultWeights || {}) });
+            setWeights({ ...(settings[kind.defaults] || {}) });
             if (activeChoices.length > 0) {
               setActiveWithin(settings.activeWithinDefault);
             }
             // Everything as it was at the start: Who to follow on the home
             // page too, if it was put away.
-            recommendations.unhide();
+            if (!related) {
+              recommendations.unhide();
+            }
           }}
         >
           {i18n.t('recommendations:weights.reset')}
@@ -211,7 +243,7 @@ const SuggestionWeightsDialog = ({
         <Button
           fullWidth
           variant="contained"
-          disabled={isSaving || !settings}
+          disabled={isSaving || !settings || allOff}
           onClick={handleSave}
         >
           {i18n.t('recommendations:weights.save')}
@@ -227,6 +259,8 @@ SuggestionWeightsDialog.propTypes = {
   onSaved: PropTypes.func.isRequired,
   alertSuccess: PropTypes.func.isRequired,
   alertError: PropTypes.func.isRequired,
+  // Which weights: what the viewer is suggested, or their related posts.
+  set: PropTypes.oneOf(['suggestions', 'related']),
 };
 
 const mapDispatchToProps = (dispatch) => {

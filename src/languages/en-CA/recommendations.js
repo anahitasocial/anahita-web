@@ -60,8 +60,9 @@ export default {
   // (roadmap row 215): each with why, from the graph alone.
   similar: {
     seeAll: 'See all',
-    // Atop the light box See all opens, what its posts are related to.
-    relatedTo: 'Related to {{title}}',
+    // Atop the light box See all opens, quieter, before the title of what
+    // its posts are related to.
+    relatedTo: 'Related to:',
     posts: 'Related posts',
     person: 'Similar people',
     group: 'Similar groups',
@@ -124,6 +125,25 @@ export default {
       days1825: 'In the last 5 years',
       days0: 'At any time',
     },
+  },
+  // What counts in each person's related posts (roadmap row 216): the
+  // dialog the Tune button on Related posts opens. Off, Reset, Save, Cancel
+  // and notSaved are weights'.
+  relatedWeights: {
+    howItWorks: [
+      'Related posts are worked out here, from what people did with posts on this server: collecting them, citing them, tagging them. There is no model.',
+      'Each reason adds points to a post, up to a limit. Being collected together or cited together counts most; citing the same posts, rare hashtags and the same location count less. Posts by the same author only break ties.',
+      'The sliders change how many points each reason is worth for you, and Off leaves one out. They change only the related posts you see.',
+    ],
+    action: 'Adjust related posts',
+    title: 'What counts in related posts',
+    help: 'Slide each reason up to make it count for more, or down to nothing to leave it out. It changes only the related posts you see. Keep at least one on.',
+    saved: 'Saved. Your related posts follow it from now on.',
+    collectedTogether: 'In the same collections',
+    citedTogether: 'Cited together',
+    citesTheSame: 'Cite the same posts',
+    sharesHashtags: 'The same rare hashtags',
+    sameLocation: 'The same location',
   },
   preferences: {
     title: 'What you are recommended',

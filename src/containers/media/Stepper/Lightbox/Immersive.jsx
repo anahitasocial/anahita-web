@@ -157,7 +157,7 @@ const Immersive = ({
   handleNext,
   handlePrev,
   handleClose,
-  origin = '',
+  origin = null,
 }) => {
   const fileCount = photoFiles.countOf(medium);
   const hasRow = fileCount > 1;
@@ -545,7 +545,7 @@ Immersive.propTypes = {
   handleNext: PropTypes.func.isRequired,
   handlePrev: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
-  origin: PropTypes.string,
+  origin: PropTypes.node,
 };
 
 export default withStyles(Immersive, styles);

@@ -61,7 +61,7 @@ export default {
   similar: {
     seeAll: 'Tout voir',
     // Atop the light box See all opens, what its posts are related to.
-    relatedTo: 'En lien avec {{title}}',
+    relatedTo: 'En lien avec :',
     posts: 'Publications liées',
     person: 'Personnes semblables',
     group: 'Groupes semblables',
@@ -123,6 +123,24 @@ export default {
       days1825: 'Au cours des 5 dernières années',
       days0: 'À tout moment',
     },
+  },
+  // Ce qui compte dans les publications liées de chacun (feuille de
+  // route, ligne 216).
+  relatedWeights: {
+    howItWorks: [
+      'Les publications liées sont calculées ici, à partir de ce que les gens ont fait des publications sur ce serveur : les réunir en collections, les citer, les étiqueter. Il n’y a aucun modèle.',
+      'Chaque raison ajoute des points à une publication, jusqu’à une limite. Être réunies dans une collection ou citées ensemble compte le plus ; citer les mêmes publications, des mots-clics rares et le même lieu comptent moins. Les publications du même auteur ne font que départager.',
+      'Les curseurs changent combien de points vaut chaque raison pour vous, et Désactivé en écarte une. Ils ne changent que les publications liées que vous voyez.',
+    ],
+    action: 'Ajuster les publications liées',
+    title: 'Ce qui compte dans les publications liées',
+    help: 'Faites glisser chaque raison vers le haut pour qu’elle compte davantage, ou jusqu’à zéro pour l’écarter. Cela ne change que les publications liées que vous voyez. Gardez-en au moins une.',
+    saved: 'Enregistré. Vos publications liées en tiennent compte désormais.',
+    collectedTogether: 'Dans les mêmes collections',
+    citedTogether: 'Citées ensemble',
+    citesTheSame: 'Citent les mêmes publications',
+    sharesHashtags: 'Les mêmes mots-clics rares',
+    sameLocation: 'Le même lieu',
   },
   preferences: {
     title: 'Ce qui vous est recommandé',
