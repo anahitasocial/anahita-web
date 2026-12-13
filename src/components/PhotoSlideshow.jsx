@@ -28,6 +28,7 @@ import photoFiles from '../utils/photoFiles';
 import utils from '../utils';
 import { rowStyles, slideStyles } from './SlideRow';
 import { scrollRow } from './useSlideRow';
+import useFirstLoaded from './useFirstLoaded';
 import useFullScreen, { tooltipInFullScreen } from '../containers/media/Stepper/Lightbox/useFullScreen';
 
 // How long each picture stays before the next slides in: slow, so that
@@ -42,10 +43,14 @@ const AWAKE_MS = 2500;
 export const slidesOf = (medium) => {
   const files = photoFiles.filesOf(medium);
   return files.map((file, index) => {
+    // Its sizes from 'large' down, each tried in turn, as in the light box:
+    // a photo from before this platform may have no 'large' (the user,
+    // 2026-12-13).
+    const srcs = utils.node.getPortraitURLs(photoFiles.asSingle(medium, index), 'large');
     return {
       key: `${medium.id}-${file.id || index}`,
-      src: photoFiles.urlOf(file, 'large') || photoFiles.urlOf(file, 'medium') ||
-        (index === 0 ? utils.node.getPortraitURL(medium, 'large') : ''),
+      src: srcs[0] || '',
+      srcs,
       alt: photoFiles.altOf(medium, index),
       title: medium.title || '',
       description: photoFiles.descriptionOf(medium, index),
@@ -54,27 +59,30 @@ export const slidesOf = (medium) => {
   }).filter((slide) => { return slide.src; });
 };
 
-// One picture and its words, as wide as the row.
+// One picture and its words, as wide as the row. The picture is the first
+// of its sizes that loads (useFirstLoaded), and nothing until then.
 const Slide = ({ slide, mobile, hidden }) => {
   const hasWords = Boolean(slide.title || slide.description || slide.date);
+  const src = useFirstLoaded(slide.srcs);
   return (
     <Box
       aria-hidden={hidden || undefined}
       sx={{ ...slideStyles(), position: 'relative', height: '100%' }}
     >
-      <Box
-        component="img"
-        src={slide.src}
-        alt={slide.alt || slide.title || ''}
-        draggable={false}
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-        }}
-      />
+      {src &&
+        <Box
+          component="img"
+          src={src}
+          alt={slide.alt || slide.title || ''}
+          draggable={false}
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+          }}
+        />}
       {hasWords &&
         <Box
           sx={{
@@ -121,6 +129,8 @@ const Slide = ({ slide, mobile, hidden }) => {
 Slide.propTypes = {
   slide: PropTypes.shape({
     src: PropTypes.string.isRequired,
+    // Its sizes, from 'large' down, tried in turn.
+    srcs: PropTypes.arrayOf(PropTypes.string).isRequired,
     alt: PropTypes.string,
     title: PropTypes.string,
     description: PropTypes.string,

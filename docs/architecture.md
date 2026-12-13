@@ -719,7 +719,12 @@ photo shows and when it was taken over its foot; it plays round again
 after the last, a copy of the first following it, and the arrows, Space
 and a swipe step it by hand. It is in the address, `?slideshow=3` at the
 post's third photo (`containers/media/useSlideshowParam.js`), as the
-lightbox is.
+lightbox is. Each photo is the first of its sizes that loads, from
+`large` down (`components/useFirstLoaded.js`, which the lightbox's
+`usePortrait.js` uses too): a size the API lists is not always one it
+stored, and a photo from before this platform may have no `large` (the
+user, 2026-12-13). Nothing shows until one has loaded, so a missing size
+is never a broken image.
 
 **A view in the address.** Every page with a switch of views whose address
 can be shared says the view in its address, so that an address sent to

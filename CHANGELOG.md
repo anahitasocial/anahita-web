@@ -27,6 +27,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   a small button at the row's end, after the time on a mobile, and the
   words two lines at most.
 
+### Fixed
+
+- The slide show shows a photo from before this platform, which may have
+  no large copy, at the next size down, as the light box does, and not
+  as a broken image.
+
 ## v1.9.0 Birth, 2026-12-12
 
 Works with Anahita Services v1.16.5 or later.

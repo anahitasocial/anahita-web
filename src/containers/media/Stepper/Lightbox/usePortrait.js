@@ -8,6 +8,7 @@ import {
 
 import utils from '../../../../utils';
 import photoFiles from '../../../../utils/photoFiles';
+import useFirstLoaded from '../../../../components/useFirstLoaded';
 
 const { getPortraitURL, getPortraitURLs } = utils.node;
 
@@ -23,7 +24,6 @@ const DRAG_THRESHOLD = 5;
 // post as if the image on show were its only one, which is all the rest of
 // this needs to know about there being several.
 const usePortrait = ({ medium, fileIndex = 0 }) => {
-  const [resolvedSrc, setResolvedSrc] = useState('');
   const [loadedSrc, setLoadedSrc] = useState('');
   const [isZoomed, setIsZoomed] = useState(false);
   const [isZoomLoading, setIsZoomLoading] = useState(false);
@@ -43,34 +43,9 @@ const usePortrait = ({ medium, fileIndex = 0 }) => {
     return getPortraitURLs(shown, 'large');
   }, [shown]);
 
-  // Probing candidates by pointing the visible <img> at them blanks the pane
-  // once per 404, so a photo whose 'large' was never generated flickers twice
-  // before it appears. Resolve out of band instead and hand the element only a
-  // URL that has already loaded — it then paints from cache, in one step.
-  useEffect(() => {
-    let isCurrent = true;
-    setResolvedSrc('');
-
-    const attempt = (index) => {
-      const candidate = portraits[index];
-      if (!isCurrent || !candidate) return;
-
-      const probe = new window.Image();
-      probe.onload = () => {
-        if (isCurrent) setResolvedSrc(candidate);
-      };
-      probe.onerror = () => {
-        attempt(index + 1);
-      };
-      probe.src = candidate;
-    };
-
-    attempt(0);
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [portraits]);
+  // The first of them that loads (components/useFirstLoaded.js), tried
+  // out of band so that the pane does not flicker once for each missing.
+  const resolvedSrc = useFirstLoaded(portraits);
 
   // The full upload runs to several megabytes, so it is fetched only once
   // someone asks to zoom — never on open, and never by the neighbour prefetch.
