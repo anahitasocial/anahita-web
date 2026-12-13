@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 import AppBar from '@mui/material/AppBar';
@@ -11,10 +11,12 @@ import ExploreIcon from '@mui/icons-material/TravelExplore';
 
 import ActorsBrowse from '../actors/Browse';
 import FeedCustomBrowse from '../feed/Custom';
-import useFeedView from '../feeds/useFeedView';
+import useFeedView, { EXPLORE } from '../feeds/useFeedView';
 import BrowseHeader from '../../components/BrowseHeader';
+import FeedViewToggle from '../../components/FeedViewToggle';
 import PageColumn from '../../components/PageColumn';
 import Progress from '../../components/Progress';
+import { BesideTabs, sideTextTabSx, sideTabsSx } from '../../components/SideTabs';
 import DiscoverEvents from '../events/Discover';
 import { TrendingHashtags } from '../hashtags';
 import { TrendingLocations } from '../locations';
@@ -58,17 +60,22 @@ const PROBES = {
 //
 // Posts is what people who chose to be discovered wrote, here and on other
 // servers, as every feed holds them, once others answered it, newest first
-// and never ranked; with no line to say so (the user, 2026-11-30): one list,
-// laid out as the reader chose for their feeds on Home, in columns or one
-// column, and not chosen here: no buttons for it (the user, 2026-12-01).
+// and never ranked; with no line to say so (the user, 2026-11-30).
+//
+// On a wide screen it is seen in columns, the tabs above, or in one column
+// with the tabs beside it, as Home is: chosen here, and kept apart from
+// Home's choice (the user, 2026-12-12).
 // What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
 // each list's own page.
 const Explore = () => {
   const { tab: asked } = useParams();
   const navigate = useNavigate();
+  const { search } = useLocation();
   const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
   const [found, setFound] = useState(null);
-  const { columns } = useFeedView();
+  const {
+    view, isWide, columns, sideTabs, chooseView,
+  } = useFeedView(EXPLORE);
 
   useEffect(() => {
     let gone = false;
@@ -90,6 +97,63 @@ const Explore = () => {
   const tabs = explore.visible(found || {});
   const tab = explore.chosen(tabs, asked);
 
+  const toggle = isWide && (
+    <FeedViewToggle
+      view={view}
+      onChoose={chooseView}
+      sx={sideTabs ? { mb: 2 } : { mx: 2 }}
+    />
+  );
+
+  const tabsList = tabs.length > 1 && (
+    <Tabs
+      value={tab}
+      // The view stays as it is from one tab to the next.
+      onChange={(event, value) => { navigate(`/explore/${value}${search}`, { replace: true }); }}
+      orientation={sideTabs ? 'vertical' : 'horizontal'}
+      variant="scrollable"
+      scrollButtons="auto"
+      allowScrollButtonsMobile
+      aria-label={i18n.t('explore:title')}
+      sx={sideTabs ? sideTabsSx : { flexGrow: 1, minWidth: 0 }}
+    >
+      {tabs.map((each) => {
+        return (
+          <Tab
+            key={each}
+            value={each}
+            label={i18n.t(`explore:tabs.${each}`)}
+            sx={sideTabs ? sideTextTabSx : null}
+          />
+        );
+      })}
+    </Tabs>
+  );
+
+  // For somebody signed in, Explore is what they have not found yet: nobody
+  // and nothing they follow, and not themselves (the user, 2026-11-30). The
+  // People page and search keep everybody. People and groups from here and
+  // from other servers in one list, those here first; events are in time
+  // order, wherever they are held (the user, 2026-12-12).
+  const list = (
+    <>
+      {tab === 'posts' &&
+        (sideTabs ?
+          <FeedCustomBrowse feed={api.customFeeds.EXPLORE} columns={false} /> :
+          <PageColumn wide={columns}>
+            <FeedCustomBrowse feed={api.customFeeds.EXPLORE} columns={columns} />
+          </PageColumn>)}
+      {tab === 'people' &&
+        <People queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
+      {tab === 'groups' &&
+        <Groups queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
+      {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} explore />}
+      {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
+      {tab === 'hashtags' && <TrendingHashtags />}
+      {tab === 'locations' && <TrendingLocations />}
+    </>
+  );
+
   return (
     <>
       <Box sx={{ mb: { xs: 0, sm: 2 } }}>
@@ -99,48 +163,34 @@ const Explore = () => {
         />
       </Box>
       {!found && <Progress />}
-      {found &&
+      {found && sideTabs &&
+        <BesideTabs
+          side={
+            <>
+              {toggle}
+              {tabsList}
+            </>
+          }
+        >
+          {list}
+        </BesideTabs>}
+      {found && !sideTabs &&
         <>
-          {tabs.length > 1 &&
+          {(tabsList || toggle) &&
             // Where it is, not held at the top as the page scrolls (the
             // user, 2026-11-30).
             <AppBar
               position="static"
               color="inherit"
               elevation={1}
-              sx={{ mb: 2 }}
+              sx={{
+                mb: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end',
+              }}
             >
-              <Tabs
-                value={tab}
-                onChange={(event, value) => { navigate(`/explore/${value}`, { replace: true }); }}
-                variant="scrollable"
-                scrollButtons="auto"
-                allowScrollButtonsMobile
-                aria-label={i18n.t('explore:title')}
-              >
-                {tabs.map((each) => {
-                  return <Tab key={each} value={each} label={i18n.t(`explore:tabs.${each}`)} />;
-                })}
-              </Tabs>
+              {tabsList}
+              {toggle}
             </AppBar>}
-          {/* For somebody signed in, Explore is what they have not found
-              yet: nobody and nothing they follow, and not themselves (the
-              user, 2026-11-30). The People page and search keep everybody. */}
-          {tab === 'posts' &&
-            <PageColumn wide={columns}>
-              <FeedCustomBrowse feed={api.customFeeds.EXPLORE} columns={columns} />
-            </PageColumn>}
-          {/* People and groups from here and from other servers in one
-              list, those here first; events are in time order, wherever
-              they are held (the user, 2026-12-12). */}
-          {tab === 'people' &&
-            <People queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
-          {tab === 'groups' &&
-            <Groups queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
-          {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} explore />}
-          {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
-          {tab === 'hashtags' && <TrendingHashtags />}
-          {tab === 'locations' && <TrendingLocations />}
+          {list}
         </>}
     </>
   );

@@ -4,6 +4,8 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 
+import { FixedColumns } from './BreakpointMasonry';
+
 // How wide the column beside a feed is, and the buttons that choose a feed's
 // view, in that column or at the end of a row of tabs.
 export const sideWidth = 160;
@@ -19,6 +21,10 @@ export const sideTabSx = {
   justifyContent: 'flex-start',
   textAlign: 'left',
 };
+
+// A tab beside a list with its label alone, no icon: lined up on the left
+// too, where MUI centres a label in its column (Explore, Recommendations).
+export const sideTextTabSx = { ...sideTabSx, alignItems: 'flex-start' };
 
 // For a column beside a feed that may be taller than the window: its `top`,
 // so that it scrolls with the page until its foot is in view, and then stays.
@@ -88,6 +94,33 @@ const SideTabs = ({ width = sideWidth, children }) => {
 SideTabs.propTypes = {
   // The whole of its column, where that has more room than the usual width.
   width: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  children: PropTypes.node.isRequired,
+};
+
+// A page in one column with its tabs beside it, as Home is: the list in the
+// middle, 600 pixels at most, its cards one under another, and in the
+// column on the right `side`, the buttons that choose the view and the tabs
+// (Explore, Recommendations).
+export const BesideTabs = ({ side, children }) => {
+  return (
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 600px) minmax(0, 2fr)',
+        columnGap: 2,
+        alignItems: 'start',
+      }}
+    >
+      <Box sx={{ gridColumn: 2, minWidth: 0 }}>
+        <FixedColumns count={1}>{children}</FixedColumns>
+      </Box>
+      <SideTabs width="100%">{side}</SideTabs>
+    </Box>
+  );
+};
+
+BesideTabs.propTypes = {
+  side: PropTypes.node.isRequired,
   children: PropTypes.node.isRequired,
 };
 

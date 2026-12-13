@@ -9,7 +9,7 @@ import EmptyList from '../EmptyList';
 import Masonry, { FixedColumns } from '../BreakpointMasonry';
 import { useTabbedList } from '../SideTabs';
 import useFeedView, {
-  COLUMNS, STREAM, PROFILES, COLLECTIONS,
+  COLUMNS, STREAM, PROFILES, COLLECTIONS, EXPLORE, SUGGESTIONS,
 } from '../../containers/feeds/useFeedView';
 import usePhotoView, { CAROUSEL, GRID } from '../../containers/media/Read/usePhotoView';
 
@@ -213,6 +213,38 @@ describe('the views of a feed', () => {
       fresh();
       draw(<Collection />, '/?view=columns');
       expect(view).toBe(STREAM);
+    });
+
+    it('keeps Explore\'s and Recommendations\' apart from Home\'s, in columns first', () => {
+      wide(true);
+      window.localStorage.setItem('home.feedView', STREAM);
+      let seenHere;
+      const Explore = () => {
+        seenHere = useFeedView(EXPLORE);
+        return null;
+      };
+      const Suggestions = () => {
+        seenHere = useFeedView(SUGGESTIONS);
+        return null;
+      };
+      draw(
+        <>
+          <Explore />
+          <Where />
+        </>,
+      );
+      expect(seenHere.columns).toBe(true);
+      act(() => { seenHere.chooseView(STREAM); });
+      expect(seenHere.sideTabs).toBe(true);
+      expect(where.search).toBe('?view=one-column');
+      expect(window.localStorage.getItem('explore.feedView')).toBe(STREAM);
+      fresh();
+      draw(<Suggestions />);
+      expect(seenHere.columns).toBe(true);
+      expect(window.localStorage.getItem('suggestions.feedView')).toBe(null);
+      fresh();
+      draw(<Suggestions />, '/?view=one-column');
+      expect(seenHere.sideTabs).toBe(true);
     });
 
     it('leaves the address alone in a dialog over a page', () => {

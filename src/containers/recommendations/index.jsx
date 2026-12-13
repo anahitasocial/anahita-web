@@ -24,8 +24,11 @@ import SuggestionPreferencesDialog from './PreferencesDialog';
 import EventCard from '../events/Card';
 import ActorCard from '../../components/ActorCard';
 import BrowseHeader from '../../components/BrowseHeader';
+import FeedViewToggle from '../../components/FeedViewToggle';
 import Masonry from '../../components/BreakpointMasonry';
 import Progress from '../../components/Progress';
+import { BesideTabs, sideTextTabSx, sideTabsSx } from '../../components/SideTabs';
+import useFeedView, { SUGGESTIONS } from '../feeds/useFeedView';
 import ControlFollow from '../controls/Follow';
 import actions from '../../actions';
 import offers from '../../utils/offers';
@@ -135,6 +138,10 @@ SuggestionsList.propTypes = {
 //
 // The button beside the tabs opens what counts in the choosing, for the
 // viewer to weigh for themselves. Saved, the list is read again.
+//
+// On a wide screen the cards are in columns, the tabs above, or in one
+// column with the tabs beside them, as Home is: chosen here, and kept apart
+// from Home's choice (the user, 2026-12-12).
 const SuggestionsPage = ({ alertSuccess, alertError }) => {
   const [params, setParams] = useSearchParams();
   const asked = params.get('kind');
@@ -156,6 +163,92 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
   const [isChoosing, setIsChoosing] = useState(false);
   // Read again when the weights were changed.
   const [version, setVersion] = useState(0);
+  const {
+    view, isWide, sideTabs, chooseView,
+  } = useFeedView(SUGGESTIONS);
+
+  const toggle = isWide && <FeedViewToggle view={view} onChoose={chooseView} />;
+  // Small beside the view's buttons, as they are.
+  const size = isWide ? 'small' : 'medium';
+  const buttons = (
+    <>
+      <Tooltip title={i18n.t('recommendations:weights.action')}>
+        <IconButton
+          size={size}
+          aria-label={i18n.t('recommendations:weights.action')}
+          onClick={() => {
+            setIsTuning(true);
+          }}
+        >
+          <TuneIcon fontSize={size} />
+        </IconButton>
+      </Tooltip>
+      <Tooltip title={i18n.t('recommendations:preferences.action')}>
+        <IconButton
+          size={size}
+          aria-label={i18n.t('recommendations:preferences.action')}
+          onClick={() => {
+            setIsChoosing(true);
+          }}
+        >
+          <PreferencesIcon fontSize={size} />
+        </IconButton>
+      </Tooltip>
+    </>
+  );
+
+  // The view's buttons, then the weights and the preferences, 8 pixels
+  // apart.
+  const tools = (
+    <Box sx={{ display: 'flex', gap: 1, ...(sideTabs ? { mb: 2 } : { ml: 1 }) }}>
+      {toggle}
+      {buttons}
+    </Box>
+  );
+
+  const tabs = (
+    <Tabs
+      value={kind}
+      orientation={sideTabs ? 'vertical' : 'horizontal'}
+      // On a mobile they slide under a finger, with no arrows to take
+      // their room: the one cut at the edge says there is more.
+      variant={mobile || sideTabs ? 'scrollable' : 'fullWidth'}
+      scrollButtons={false}
+      onChange={(event, chosen) => {
+        // The view stays as it is from one tab to the next.
+        setParams((current) => {
+          const next = new URLSearchParams(current);
+          if (chosen === 'person') {
+            next.delete('kind');
+          } else {
+            next.set('kind', chosen);
+          }
+          return next;
+        });
+      }}
+      sx={sideTabs ? sideTabsSx : { flexGrow: 1, minWidth: 0 }}
+    >
+      {kinds.map((each) => {
+        return (
+          <Tab
+            key={each}
+            value={each}
+            label={i18n.t(`recommendations:kinds.${each}`)}
+            sx={sideTabs ? sideTextTabSx : null}
+          />
+        );
+      })}
+    </Tabs>
+  );
+
+  const list = kind === FEED ?
+    <SharedFeeds /> :
+    <SuggestionsList
+      key={`${kind}-${version}`}
+      kind={kind}
+      alertSuccess={alertSuccess}
+      alertError={alertError}
+    />;
 
   return (
     <>
@@ -168,57 +261,19 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
           title={i18n.t('recommendations:cTitle')}
         />
       </Box>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          borderBottom: 1,
-          borderColor: 'divider',
-          mb: { xs: 0, sm: 2 },
-        }}
-      >
-        <Tabs
-          value={kind}
-          // On a mobile they slide under a finger, with no arrows to take
-          // their room: the one cut at the edge says there is more.
-          variant={mobile ? 'scrollable' : 'fullWidth'}
-          scrollButtons={false}
-          onChange={(event, chosen) => {
-            setParams(chosen === 'person' ? {} : { kind: chosen });
+      {!sideTabs &&
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            borderBottom: 1,
+            borderColor: 'divider',
+            mb: { xs: 0, sm: 2 },
           }}
-          sx={{ flexGrow: 1, minWidth: 0 }}
         >
-          {kinds.map((each) => {
-            return (
-              <Tab
-                key={each}
-                value={each}
-                label={i18n.t(`recommendations:kinds.${each}`)}
-              />
-            );
-          })}
-        </Tabs>
-        <Tooltip title={i18n.t('recommendations:weights.action')}>
-          <IconButton
-            aria-label={i18n.t('recommendations:weights.action')}
-            onClick={() => {
-              setIsTuning(true);
-            }}
-          >
-            <TuneIcon />
-          </IconButton>
-        </Tooltip>
-        <Tooltip title={i18n.t('recommendations:preferences.action')}>
-          <IconButton
-            aria-label={i18n.t('recommendations:preferences.action')}
-            onClick={() => {
-              setIsChoosing(true);
-            }}
-          >
-            <PreferencesIcon />
-          </IconButton>
-        </Tooltip>
-      </Box>
+          {tabs}
+          {tools}
+        </Box>}
       {isChoosing &&
         <SuggestionPreferencesDialog
           onClose={() => {
@@ -238,14 +293,18 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
             setVersion(version + 1);
           }}
         />}
-      {kind === FEED ?
-        <SharedFeeds /> :
-        <SuggestionsList
-          key={`${kind}-${version}`}
-          kind={kind}
-          alertSuccess={alertSuccess}
-          alertError={alertError}
-        />}
+      {sideTabs ?
+        <BesideTabs
+          side={
+            <>
+              {tools}
+              {tabs}
+            </>
+          }
+        >
+          {list}
+        </BesideTabs> :
+        list}
     </>
   );
 };

@@ -16,16 +16,25 @@ export const PROFILES = 'profiles';
 // A collection's page: its details beside its posts, or its posts alone in
 // three columns (the user, 2026-12-07).
 export const COLLECTIONS = 'collections';
+// Explore and Recommendations, each its own (the user, 2026-12-12).
+export const EXPLORE = 'explore';
+export const SUGGESTIONS = 'suggestions';
 // Where each is kept: the feeds' under the name both had before.
 const VIEW_KEYS = {
   [FEEDS]: 'home.feedView',
   [PROFILES]: 'profile.feedView',
   [COLLECTIONS]: 'collection.feedView',
+  [EXPLORE]: 'explore.feedView',
+  [SUGGESTIONS]: 'suggestions.feedView',
 };
 // What each starts as. A collection starts with its details beside its
 // posts, whatever the site chose for feeds.
 const FIRST_VIEWS = {
   [COLLECTIONS]: () => { return STREAM; },
+  // Explore and Recommendations start in columns, as their cards were
+  // before they could be seen in one.
+  [EXPLORE]: () => { return COLUMNS; },
+  [SUGGESTIONS]: () => { return COLUMNS; },
 };
 
 // The site's default, read when a view is first needed, so that a test can
@@ -60,7 +69,7 @@ const wordsOf = (place, dated) => {
   return { [STREAM]: 'one-column', [COLUMNS]: 'columns' };
 };
 
-// `place` is FEEDS, PROFILES or COLLECTIONS; `dated`, for a collection,
+// `place` is FEEDS, PROFILES, COLLECTIONS, EXPLORE or SUGGESTIONS; `dated`, for a collection,
 // whether it is a timeline; `inAddress`, false in a dialog over a page. A
 // view asked for in the address comes first. Only a page whose address can
 // be shared says its view there: Home is the viewer's own, and its view is

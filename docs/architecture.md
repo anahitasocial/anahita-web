@@ -205,17 +205,21 @@ in it: each list is asked for its first one when the page opens, all at
 once (`utils/explore.js`), and People is always there. Each draws what its
 own page draws: `actors/Browse` for people, groups and channels, the
 events' Discover list, and the trending hashtags and locations
-(`TrendingHashtags`, `TrendingLocations`). The tabs are the full width, in
-a bar that scrolls with the page, 16 pixels above what they open.
+(`TrendingHashtags`, `TrendingLocations`). On a wide screen the page has
+two views, as Home has (`useFeedView`'s `EXPLORE`, kept in the browser and
+in the address, `?view=one-column`): in columns, the tabs are the full
+width, in a bar that scrolls with the page, 16 pixels above what they open;
+in one column, the list is 600 pixels at most, its cards one under
+another, with the tabs beside it on the right (`BesideTabs` in
+`components/SideTabs.jsx`). It starts in columns, and is chosen apart from
+Home (the user, 2026-12-12).
 
 Posts, the first tab, is a feed built into the services,
 `GET /feeds/explore/items` (anahita-services `docs/feeds.md`, Explore):
 what people who chose to be discovered wrote, here and on other servers,
 in one list as every feed holds them, once others answered it, newest
 first. It is drawn by `feed/Custom` as any custom feed is
-(`api.customFeeds.EXPLORE`), laid out as the reader chose for their feeds
-on Home (`useFeedView`), in columns or one column; the choice is made on
-Home, not here.
+(`api.customFeeds.EXPLORE`), in columns or one column as the page is.
 
 People and groups, on Explore and on their own pages alike, are one list
 each, those here first and then those from other servers, each of which
@@ -1153,7 +1157,11 @@ a request that fails as it does without the service
 2. **The page** at `/recommendations` (`containers/recommendations/index.jsx`):
    People, Groups, Events and Channels (roadmap rows 111 and 147), the open tab in
    the address (`?kind=group`), as cards with the reason inside each, under
-   the name; on a mobile the tabs slide, never wrap. The onboarding's
+   the name; on a mobile the tabs slide, never wrap. On a wide screen the
+   cards are in columns with the tabs above, or in one column with the
+   tabs beside them, as on Home (`useFeedView`'s `SUGGESTIONS`); the view's
+   buttons, then the weights and the preferences, are at the end of the
+   tabs' row, or above the tabs beside the cards. The onboarding's
    Recommended step offers people, groups and channels. An event is drawn with the event's
    own card and is not followed from here. It is in the left menu as
    **Recommendations**, where the installation has the service
@@ -1639,7 +1647,9 @@ article's or a topic's text there is larger, 18px (`size="reading"` in
 A profile lays itself out.
 
 Home and a profile have two views on a wide screen, chosen by the same pair
-of buttons and kept in the browser (`containers/feeds/useFeedView.js`):
+of buttons and kept in the browser (`containers/feeds/useFeedView.js`);
+Explore and Recommendations have the same two, as Home has them, each kept
+apart (see *Explore* and *Suggestions*):
 
 | View | Home | A profile |
 | --- | --- | --- |
@@ -1833,8 +1843,9 @@ are about, what to leave out. The server's side is in the services'
    vertical tabs on Home and in the header on a profile, lays posts out one
    under another or in columns. The choice is kept in the browser, one for
    the feeds (`home.feedView`) and one for profiles (`profile.feedView`), so
-   that columns on Home leave profiles in one; each starts as the server
-   chose, `REACT_APP_FEED_VIEW`, one column unless it chose columns
+   that columns on Home leave profiles in one; Explore and Recommendations
+   keep theirs too (`explore.feedView`, `suggestions.feedView`), and start
+   in columns. Home's and a profile's start as the server chose, `REACT_APP_FEED_VIEW`, one column unless it chose columns
    (`containers/feeds/useFeedView.js`). On a narrow screen there is one
    column, and no buttons. On a mobile, Home's tabs stay under the top bar
    as the feed is scrolled, and a quick swipe across the feed, left or
