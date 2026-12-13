@@ -20,8 +20,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   articles, or with the same rare hashtags or location; on a profile,
   three similar people, groups, events or channels, of its own kind,
   each with its handle, a Follow button and an ✕ that turns it down for
-  good; See all opens every one as cards in a dialog. A related post
-  says why, from what people did here, with no model and nothing
+  good; See all opens every one, in the same rows, in a dialog. A
+  related post says why, from what people did here, with no model and nothing
   tracked.
   Related photos are a grid of up to nine pictures, with up to three
   other posts under it, each row its text alone. See all

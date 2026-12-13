@@ -1236,22 +1236,22 @@ a request that fails as it does without the service
    between them and none after the last (`dividedRowsSx`): white space
    alone left them apart from the rest of the page (the user,
    2026-12-13). A similar profile's
-   row is its photo, its name and its handle, with no reason: who to
+   row is its photo, small, its name and its handle, with no reason: who to
    follow needs no case made for them; and never one the viewer follows
    already (the user, 2026-12-13). For somebody
-   signed in, under the handle is its Follow button (`controls/Follow.jsx`,
-   small and outlined), + Follow, + Follow back or Following, from the
+   signed in, at the row's end is its Follow button (`controls/Follow.jsx`,
+   small, as text), + Follow, + Follow back or Following, from the
    viewer's follow state the answer carries, none for an event, as on
-   Recommendations; and at the row's end an ✕, Remove, that turns it down
-   for good, here and on Recommendations
+   Recommendations; and after it a small ✕, Remove, that
+   turns it down for good, here and on Recommendations
    (`POST /recommendations/dismissals`): the card reads its three again,
-   and the next takes its place. Follow is under the handle, not beside
-   it, for the column beside a profile's posts is narrow and the name
-   keeps the row's width. See all, when there are more, opens every one,
-   a hundred at most, as cards in a dialog
+   and the next takes its place. The name and the handle are cut short
+   before the two, so the row stays one row in the narrow column beside a
+   profile's posts (the user, 2026-12-13). See all, when there are more,
+   opens every one, a hundred at most, in a dialog
    (`recommendations/SimilarProfilesDialog.jsx`, full screen on a mobile,
-   twelve read at a time as it scrolls): each card with its ✕ in the
-   corner and Follow along its foot, as on Recommendations. Not the light
+   twelve read at a time as it scrolls), in the same rows as the card
+   (`SimilarRow`, the user, 2026-12-13). Not the light
    box related posts open in: these are profiles to follow, not posts to
    read one by one (the user, 2026-12-13). Turning one down there reads
    the card again too (`SIMILAR_DISMISSED`, said on the window). For visitors
