@@ -20,7 +20,6 @@ export default {
     channel: 'Gerade gibt es keine Kanäle vorzuschlagen.',
     feed: 'Noch hat niemand einen Feed geteilt.',
   },
-  subheader: 'Personen, Gruppen, Veranstaltungen, Kanäle und Feeds, die dir gefallen könnten.',
   dismiss: 'Entfernen',
   dismissed: 'Entfernt. Das wird dir nicht wieder empfohlen.',
   failed: 'Das hat nicht geklappt. Bitte versuch es noch einmal.',

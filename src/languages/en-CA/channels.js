@@ -5,8 +5,6 @@
 export default {
   cTitle: 'Channels',
   mTitle: 'Channels',
-  // What a channel is here, where somebody meets the list.
-  description: 'Organizations and projects, posting as themselves for their followers.',
   // Making one without a feed (roadmap row 147, phase 2), as a group is made.
   add: {
     cTitle: 'Create channel',

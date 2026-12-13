@@ -20,7 +20,6 @@ export default {
     channel: 'Aucune chaîne à suggérer pour l’instant.',
     feed: 'Personne n’a encore partagé de fil.',
   },
-  subheader: 'Des personnes, des groupes, des événements, des chaînes et des fils qui pourraient vous plaire.',
   dismiss: 'Retirer',
   dismissed: 'Retiré. Cela ne vous sera plus recommandé.',
   failed: 'Cela n’a pas fonctionné. Veuillez réessayer.',

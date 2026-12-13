@@ -110,8 +110,6 @@ const Actors = ({
         <BrowseHeader
           icon={BROWSE_ICONS[namespace]}
           title={i18n.t(`${namespace}:cTitle`)}
-          // A word most people have not met here: what it is.
-          subheader={namespace === 'channels' ? i18n.t('channels:description') : ''}
           actionTo={add.to}
           actionLabel={add.label}
         />

@@ -66,10 +66,6 @@ const PROBES = {
 const Explore = () => {
   const { tab: asked } = useParams();
   const navigate = useNavigate();
-  const site = useSelector((state) => {
-    return (state.app && state.app.nodeInfo && state.app.nodeInfo.metadata &&
-      state.app.nodeInfo.metadata.nodeName) || process.env.REACT_APP_NAME || '';
-  });
   const isAuthenticated = useSelector((state) => { return state.session.isAuthenticated; });
   const [found, setFound] = useState(null);
   const { columns } = useFeedView();
@@ -100,7 +96,6 @@ const Explore = () => {
         <BrowseHeader
           icon={<ExploreIcon />}
           title={i18n.t('explore:title')}
-          subheader={i18n.t(site ? 'explore:subheader' : 'explore:subheaderUnnamed', { site })}
         />
       </Box>
       {!found && <Progress />}

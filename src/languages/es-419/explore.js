@@ -2,8 +2,6 @@
 // deciding whether to join.
 export default {
   title: 'Explorar',
-  subheader: 'Lo que hay en {{site}}: su gente, sus grupos, sus eventos y de qué se habla.',
-  subheaderUnnamed: 'Lo que hay aquí: la gente, los grupos, los eventos y de qué se habla.',
   tabs: {
     posts: 'Publicaciones',
     people: 'Personas',

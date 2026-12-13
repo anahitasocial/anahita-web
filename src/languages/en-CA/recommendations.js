@@ -20,7 +20,6 @@ export default {
     channel: 'There are no channels to suggest right now.',
     feed: 'Nobody has shared a feed yet.',
   },
-  subheader: 'People, groups, events, channels and feeds you might like.',
   dismiss: 'Remove',
   dismissed: 'Removed. You will not be recommended that again.',
   failed: 'That did not work. Please try again.',

@@ -4,7 +4,6 @@
 export default {
   cTitle: 'Chaînes',
   mTitle: 'Chaînes',
-  description: 'Des organisations et des projets, qui publient en leur nom pour leurs abonnés.',
   // Making one without a feed (roadmap row 147, phase 2), as a group is made.
   add: {
     cTitle: 'Créer une chaîne',

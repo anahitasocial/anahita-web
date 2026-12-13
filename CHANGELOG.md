@@ -46,6 +46,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- Explore, Recommendations and Channels have only their titles at the
+  top, with no line under them.
 - People and groups are one list each, on their pages and on Explore:
   those on this server first, then those from other servers, each with
   its whole handle (`@ana@social.example`). People had Local and Remote

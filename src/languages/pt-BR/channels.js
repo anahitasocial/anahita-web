@@ -4,8 +4,6 @@
 export default {
   cTitle: 'Canais',
   mTitle: 'Canais',
-  // What a website is here, where somebody meets the list.
-  description: 'Organizações e projetos que publicam em nome próprio para seus seguidores.',
   // Making one without a feed (roadmap row 147, phase 2), as a group is made.
   add: {
     cTitle: 'Criar canal',

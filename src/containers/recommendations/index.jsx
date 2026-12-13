@@ -166,7 +166,6 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
         <BrowseHeader
           icon={<RecommendationsIcon />}
           title={i18n.t('recommendations:cTitle')}
-          subheader={i18n.t('recommendations:subheader')}
         />
       </Box>
       <Box
