@@ -1227,7 +1227,9 @@ a request that fails as it does without the service
    one of them, a hundred at most, by how related they are, whatever their
    kind, in the light box a collection's posts open in (`media/Stepper`,
    given the posts), from the most related, its bar saying "Related to"
-   the post; no new kind of view (the user, 2026-12-13). For somebody
+   the post; no new kind of view (the user, 2026-12-13). While they are
+   read, See all is MUI's loading button, a spinner in place of its words
+   (the user, 2026-12-13). For somebody
    signed in, a Tune button in its header opens the dialog of item 4
    (`WeightsDialog.jsx`, `set="related"`) with the related posts' own five
    reasons and no "last here" slider; Save is off while every reason is

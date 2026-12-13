@@ -161,8 +161,11 @@ const readAll = (medium) => {
 // Every post related to a post, of every kind, by how related it is, one
 // at a time in the light box a collection's posts open in (the user,
 // 2026-12-13), from the most related. `open` asks for them; nothing shows
-// until they are read.
-const RelatedPostsStepper = ({ medium, open, onClose }) => {
+// until they are read, and `onRead` says when they are, so that See all
+// can say they are coming meanwhile (the user, 2026-12-13).
+const RelatedPostsStepper = ({
+  medium, open, onClose, onRead = () => {},
+}) => {
   const [posts, setPosts] = useState(null);
   const [viewing, setViewing] = useState(null);
   const Stepper = useMemo(() => {
@@ -177,6 +180,7 @@ const RelatedPostsStepper = ({ medium, open, onClose }) => {
     }
     readAll(medium).then((items) => {
       if (!current) return;
+      onRead();
       if (items.length === 0) {
         onClose();
         return;
@@ -187,7 +191,10 @@ const RelatedPostsStepper = ({ medium, open, onClose }) => {
       });
       setViewing(items[0].post.id);
     }).catch(() => {
-      if (current) onClose();
+      if (current) {
+        onRead();
+        onClose();
+      }
     });
     return () => { current = false; };
   }, [open, medium.id]);
@@ -221,6 +228,8 @@ RelatedPostsStepper.propTypes = {
   medium: PropTypes.object.isRequired,
   open: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
+  // Told when they are read, or failed to be.
+  onRead: PropTypes.func,
 };
 
 // `medium` is the post they are related to. Its related photos as a grid
@@ -228,6 +237,8 @@ RelatedPostsStepper.propTypes = {
 // all steps through every one of them, of every kind, in the light box.
 export const RelatedPosts = ({ answer = null, medium = null }) => {
   const [all, setAll] = useState(false);
+  // See all pressed, and every one still being read.
+  const [reading, setReading] = useState(false);
   // What counts in them, the viewer's own (roadmap row 216): for somebody
   // signed in, who has weights to keep.
   const [isTuning, setIsTuning] = useState(false);
@@ -237,6 +248,7 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
   // Going to another post closes the light box See all opened.
   useEffect(() => {
     setAll(false);
+    setReading(false);
   }, [mediumId]);
 
   if (!hasRelated(answer)) {
@@ -296,11 +308,28 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
       {(answer.total || 0) > shown && medium &&
         <>
           <CardActions>
-            <Button fullWidth onClick={() => { setAll(true); }}>
+            {/* MUI's own loading: a spinner in place of the words, the
+                button the same size, while every one is read. */}
+            <Button
+              fullWidth
+              loading={reading}
+              onClick={() => {
+                setReading(true);
+                setAll(true);
+              }}
+            >
               {i18n.t('recommendations:similar.seeAll')}
             </Button>
           </CardActions>
-          <RelatedPostsStepper medium={medium} open={all} onClose={() => { setAll(false); }} />
+          <RelatedPostsStepper
+            medium={medium}
+            open={all}
+            onRead={() => { setReading(false); }}
+            onClose={() => {
+              setReading(false);
+              setAll(false);
+            }}
+          />
         </>}
     </Card>
   );
