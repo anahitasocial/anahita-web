@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.9.0 Birth, 2026-12-12
+
+Works with Anahita Services v1.16.5 or later.
+
 ### Added
 
 - **One column on Explore and Recommendations:** on a wide screen, the
@@ -28,7 +32,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   steps through every one, up to a hundred, by how related they are, in
   the light box a collection opens in. Needs Anahita
   Services v1.16.2; the Follow buttons, the ✕ and See all on similar
-  profiles, the next release.
+  profiles, v1.16.5.
 - **What counts in related posts:** a Tune button on Related posts opens
   sliders for why posts go together, in the same collections, cited
   together, citing the same posts, the same rare hashtags, the same
