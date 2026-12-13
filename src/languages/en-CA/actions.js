@@ -2,6 +2,8 @@ export default {
   back: 'Back',
   // A notice's link to what it is about: a post just made.
   view: 'View',
+  // The cover photo's own button, for a screen reader: what opens its menu.
+  coverPhoto: 'Cover photo',
   addCover: 'Add a cover photo',
   // Choosing a file for a cover or a profile photo.
   upload: 'Upload',

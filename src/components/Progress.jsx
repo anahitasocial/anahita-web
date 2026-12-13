@@ -3,6 +3,8 @@ import { makeStyles } from 'tss-react/mui';
 import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
 
+import i18n from '../languages';
+
 const useStyles = makeStyles()((theme) => {
   return {
     progress: {
@@ -25,7 +27,13 @@ const Progress = () => {
       }}
     >
       <Grid>
-        <CircularProgress className={classes.progress} />
+        {/* Said to a screen reader as it appears (row 148): MUI's spinner
+            says nothing of itself. */}
+        <CircularProgress
+          className={classes.progress}
+          role="status"
+          aria-label={i18n.t('commons:loading')}
+        />
       </Grid>
     </Grid>
   );

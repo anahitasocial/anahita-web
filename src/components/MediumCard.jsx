@@ -212,6 +212,10 @@ const MediumCard = ({
               width: '100%',
               display: 'inline',
             }}
+            // Named by its alt text, or with none, by the post's title or
+            // "View" (roadmap row 148): a photo with no words is otherwise
+            // a button with no name.
+            aria-label={photoFiles.altOf(medium) ? undefined : (medium.title || i18n.t('actions:view'))}
             // In a list that steps through its photos (a profile's Photos
             // tab), one photo opens there too, as a post with several does;
             // anywhere else it opens its post, as its title does.

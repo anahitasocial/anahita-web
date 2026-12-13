@@ -2,6 +2,8 @@ export default {
   back: 'Zurück',
   // A notice's link to what it is about: a post just made.
   view: 'Ansehen',
+  // The cover photo's own button, for a screen reader: what opens its menu.
+  coverPhoto: 'Titelbild',
   addCover: 'Titelbild hinzufügen',
   // Choosing a file for a cover or a profile photo.
   upload: 'Hochladen',

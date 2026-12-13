@@ -11,6 +11,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- **Keyboard and screen readers:** a ring shows where the keyboard is on
+  every button, link, tab and field; "Skip to content" comes first on every
+  page; a field's error, loading and alerts are said by a screen reader;
+  every button and link has a name, a photo with no description by its
+  post's title. Somebody who asked their device for less motion sees none,
+  and somebody who asked it for more contrast (Increase contrast on macOS
+  and iOS) gets the colours of the palette they chose made readable as
+  text.
 - **Word filters,** in Settings › Content: words and phrases you would
   rather not see, each filter with its name, the places it applies, what
   it does and when it ends. Warn folds a post to one line, "Filtered:

@@ -6,6 +6,7 @@ import { listItemSecondaryActionClasses } from '@mui/material/ListItemSecondaryA
 import assets from '../assets';
 import { CORNER_RADII } from '../utils/corners';
 import NEUTRALS from './neutrals';
+import { readablePalette } from './readable';
 
 const { red } = colors;
 const { styles } = assets;
@@ -138,6 +139,18 @@ const v4Look = (prefersDarkMode) => {
             'input::placeholder, textarea::placeholder': {
               unicodeBidi: 'plaintext',
             },
+            // Somebody who asked their device for less motion gets none
+            // (WCAG 2.3.3, roadmap row 148): what slides, fades or spins
+            // is there at once. The carousels and light boxes ask for
+            // themselves too, for what they move by script.
+            '@media (prefers-reduced-motion: reduce)': {
+              '*, *::before, *::after': {
+                animationDuration: '0.01ms !important',
+                animationIterationCount: '1 !important',
+                transitionDuration: '0.01ms !important',
+                scrollBehavior: 'auto !important',
+              },
+            },
           };
         },
       },
@@ -214,6 +227,13 @@ const v4Look = (prefersDarkMode) => {
       MuiTooltip: {
         defaultProps: { disableInteractive: true },
       },
+      // A field's line under it is said when it changes, an error as it
+      // appears (WCAG 4.1.3, roadmap row 148). The line is there from the
+      // start, a space when empty (AGENTS.md, nothing jumps), so that a
+      // screen reader hears the change and not the line arriving.
+      MuiFormHelperText: {
+        defaultProps: { 'aria-live': 'polite' },
+      },
     },
   };
 };
@@ -245,7 +265,7 @@ const ofCorners = (radius, shape = {}) => {
   };
 };
 
-export default (prefersDarkMode, palette, corners) => {
+export default (prefersDarkMode, palette, corners, moreContrast = false) => {
   const style = styles.global({
     colors: {
       red,
@@ -259,15 +279,27 @@ export default (prefersDarkMode, palette, corners) => {
     components[name] = { ...components[name], ...style.components[name] };
   });
 
+  // Primary and secondary readable as text on the page and on a card,
+  // whichever palette, for somebody who asked their device for more
+  // contrast (styles/readable.js, row 148; the user, 2026-12-12: follow the
+  // OS's setting). One switch there turns it off.
+  const merged = { ...base.palette, ...style.palette, ...ofChosen(palette, prefersDarkMode) };
+  const ground = merged.background || {};
+  const grounds = [ground.default, ground.paper].filter(Boolean);
+
   return createTheme({
+    // A ring on keyboard focus, on every button, link, tab and field, in
+    // the primary colour (roadmap row 148): Material UI's own, from v9.4.
+    // A mouse or a finger shows none.
+    focusVisible: true,
     ...base,
     ...style,
-    palette: { ...base.palette, ...style.palette, ...ofChosen(palette, prefersDarkMode) },
+    palette: moreContrast ? readablePalette(merged, grounds, prefersDarkMode) : merged,
     components,
     ...ofCorners(corners, style.shape),
     // What it was made from, for a part of the page that must be dark
     // whatever the reader's mode, to be made again in dark with the same
     // colours (media/Stepper/Lightbox/Immersive.jsx).
-    anahita: { palette, corners },
+    anahita: { palette, corners, moreContrast },
   });
 };

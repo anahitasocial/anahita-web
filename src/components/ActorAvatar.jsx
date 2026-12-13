@@ -42,6 +42,9 @@ const styles = (theme) => {
       '&:hover': {
         textDecoration: 'none',
       },
+      // The focus ring round, as the photo it is drawn about (row 148).
+      display: 'inline-block',
+      borderRadius: '50%',
     },
   };
 };
@@ -71,11 +74,15 @@ const ActorAvatar = ({
   return (
     <>
       {linked &&
+        // Named for a screen reader on the link itself: initials in a
+        // circle are a picture of a name, not a name (roadmap row 148).
         <Link
           href={url}
           className={classes.link}
+          aria-label={getActorName(actor)}
         >
           <Avatar
+            role="img"
             aria-label={getActorName(actor)}
             alt={getActorName(actor)}
             src={avatar || undefined}
@@ -88,6 +95,7 @@ const ActorAvatar = ({
       {/* Unlinked, MUI's own 40 px unless a size is asked for. */}
       {!linked &&
         <Avatar
+          role="img"
           aria-label={getActorName(actor)}
           alt={getActorName(actor)}
           src={avatar || undefined}

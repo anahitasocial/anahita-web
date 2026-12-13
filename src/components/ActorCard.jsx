@@ -72,10 +72,13 @@ const ActorCard = ({
       component="section"
       className={!actor.enabled ? classes.disabled : ''}
     >
+      {/* The cover goes where the name goes: one way there for a keyboard
+          or a screen reader, the name's (roadmap row 148). */}
       {cover &&
-        <Link href={url}>
+        <Link href={url} tabIndex={-1} aria-hidden>
           <CardMedia
             component="img"
+            alt=""
             title={getActorName(actor)}
             alias={actor.name}
             image={cover}

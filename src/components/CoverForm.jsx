@@ -130,7 +130,7 @@ const CoverForm = ({
           className={classes.button}
           disabled={!(canEdit || canView) || isFetching || moving}
           onClick={canEdit ? handleOpen : () => { setViewing(true); }}
-          aria-label={canEdit ? undefined : i18n.t('actions:view')}
+          aria-label={canEdit ? i18n.t('actions:coverPhoto') : i18n.t('actions:view')}
         >
           {cover &&
           <Fade in>

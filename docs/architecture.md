@@ -1167,8 +1167,8 @@ a request that fails as it does without the service
 4. **What counts** is the viewer's to weigh. The button beside the tabs, and
    one in settings, opens a dialog of sliders
    (`containers/recommendations/WeightsDialog.jsx`), one a reason, from nothing,
-   which leaves the reason out, to the most there is; Reset puts them back
-   to the installation's own. Saved, the list is read again. The server
+   which leaves the reason out, to the most there is; Reset puts them back to the installation's
+   own. Saved, the list is read again. The server
    names a reason in snake case and the keys of what it sends are put in
    camel case on the way in: `utils/recommendations.js#weightKey` is the one
    place that knows.
@@ -3057,3 +3057,24 @@ add `px` after it.
 
 Material UI 9 supports Chrome 117, Edge 121, Firefox 121 and Safari 17 and
 later; `build.target` in `vite.config.mjs` matches.
+
+### Accessibility
+
+What Material UI leaves to the app, from its WCAG 2.2 conformance report
+(roadmap row 148):
+
+| What | Where |
+| --- | --- |
+| A ring on keyboard focus, in the primary colour, on every button, link, tab and field; none for a mouse or a finger | `focusVisible: true` in `src/styles/index.js` |
+| "Skip to content", first on every page and seen on focus, to `main#content` | `components/SkipLink.jsx`, `containers/App.jsx` |
+| The page's language, the one chosen | `document.documentElement.lang`, `src/languages/index.js` |
+| A field's error said as it appears | `aria-live` on `MuiFormHelperText`, `src/styles/index.js` |
+| The loading spinner said | `role="status"` in `components/Progress.jsx` |
+| Alerts, Undo among them, said | MUI's `Alert`, `role="alert"`, in `containers/Alerts.jsx` |
+| No motion for somebody who asked their device for less | `prefers-reduced-motion` in `MuiCssBaseline`, `src/styles/index.js`, and the carousels' own |
+| Every button and link named, a photo with no alt text by its post's title | `aria-label`, or a tooltip's title, which MUI gives the button |
+| Colours readable as text, 4.5 to 1 on the page and on a card, for somebody whose device asks for more contrast (`prefers-contrast: more`: Increase contrast on macOS and iOS); a palette chosen in the colour picker or a theme's own, lightened in dark mode or darkened in light mode, its hue kept; otherwise the palettes as they are, Ink + signal red reading so already | `styles/readable.js`, `READABLE_COLOURS` to turn it off; `containers/Root.jsx` |
+
+A profile photo's link is named by the profile's name, and a card's cover,
+which goes where its name goes, is hidden from screen readers and the
+keyboard.

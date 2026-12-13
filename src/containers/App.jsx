@@ -26,6 +26,7 @@ import NodeInfoType from '../proptypes/NodeInfo';
 import assets from '../assets';
 import Alerts from './Alerts';
 import CookieNotice from '../components/CookieNotice';
+import SkipLink from '../components/SkipLink';
 import PasskeyOffer from './auth/WebAuthn/PasskeyOffer';
 import MenuLogo from '../components/Logo';
 import actions from '../actions';
@@ -255,6 +256,7 @@ const App = ({
   return (
     <div className={classes.root}>
       <CssBaseline />
+      <SkipLink />
       <Alerts />
       <CookieNotice />
       <PasskeyOffer />
@@ -343,7 +345,12 @@ const App = ({
           {drawer()}
         </Drawer>
       </nav>
+      {/* Where the skip link leads (components/SkipLink.jsx): focused by
+          it, never by Tab, and with no ring of its own. */}
       <main
+        id="content"
+        tabIndex={-1}
+        style={{ outline: 'none' }}
         className={[
           classes.content,
           hasComposeButton && !hasBar ? classes.contentUnderButton : '',

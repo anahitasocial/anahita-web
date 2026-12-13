@@ -40,6 +40,9 @@ const ContentChoices = () => {
 // next time they sign in.
 const Themed = ({ store }) => {
   const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
+  // Increase contrast on macOS and iOS, High contrast on Android: the
+  // colours made readable (styles/readable.js, row 148).
+  const moreContrast = useMediaQuery('(prefers-contrast: more)');
   const picking = useSelector((state) => { return state.session.isAuthenticated; });
   const [chosen, setChosen] = React.useState(savedPalette);
   const palette = picking ? chosen : undefined;
@@ -58,9 +61,9 @@ const Themed = ({ store }) => {
 
   const theme = React.useMemo(
     () => {
-      return styles(prefersDarkMode, palette, corners);
+      return styles(prefersDarkMode, palette, corners, moreContrast);
     },
-    [prefersDarkMode, palette, corners],
+    [prefersDarkMode, palette, corners, moreContrast],
   );
 
   return (

@@ -200,7 +200,7 @@ const Immersive = ({
   const dark = useMemo(() => {
     if (outer.palette.mode === 'dark') return outer;
     const made = outer.anahita || {};
-    return makeTheme(true, made.palette, made.corners);
+    return makeTheme(true, made.palette, made.corners, made.moreContrast);
   }, [outer]);
 
   // One tap shows or hides the bars; two zoom in.

@@ -2,6 +2,8 @@ export default {
   back: 'Retour',
   // A notice's link to what it is about: a post just made.
   view: 'Voir',
+  // The cover photo's own button, for a screen reader: what opens its menu.
+  coverPhoto: 'Photo de couverture',
   addCover: 'Ajouter une photo de couverture',
   // Choosing a file for a cover or a profile photo.
   upload: 'Importer',

@@ -1,4 +1,9 @@
 export default {
+  // A link, first on every page, seen on keyboard focus: past the menus
+  // to what the page is about.
+  skipToContent: 'Aller au contenu',
+  // What a spinner says to a screen reader.
+  loading: 'Chargement',
   nothingToShow: 'Rien à afficher pour le moment',
   all: 'Tout',
   following: 'Suivis',
