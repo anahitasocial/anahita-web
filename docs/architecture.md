@@ -210,8 +210,10 @@ two views, as Home has (`useFeedView`'s `EXPLORE`, kept in the browser and
 in the address, `?view=one-column`): in columns, the tabs are the full
 width, in a bar that scrolls with the page, 16 pixels above what they open;
 in one column, the list is 600 pixels at most, its cards one under
-another, with the tabs beside it on the right (`BesideTabs` in
-`components/SideTabs.jsx`). It starts in columns, and is chosen apart from
+another, the page's header above it and as wide, and the tabs beside
+both on the right (`BesideTabs` in `components/SideTabs.jsx`): one
+column, not a T (the user, 2026-12-13). Recommendations is laid out the
+same. It starts in columns, and is chosen apart from
 Home (the user, 2026-12-12).
 
 Posts, the first tab, is a feed built into the services,

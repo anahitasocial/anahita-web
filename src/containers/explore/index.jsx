@@ -154,27 +154,37 @@ const Explore = () => {
     </>
   );
 
+  const header = (
+    <BrowseHeader
+      icon={<ExploreIcon />}
+      title={i18n.t('explore:title')}
+    />
+  );
+
+  // In one column the header is the list's width, the tabs beside both.
+  if (sideTabs) {
+    return (
+      <BesideTabs
+        head={header}
+        side={
+          <>
+            {toggle}
+            {found && tabsList}
+          </>
+        }
+      >
+        {found ? list : <Progress />}
+      </BesideTabs>
+    );
+  }
+
   return (
     <>
       <Box sx={{ mb: { xs: 0, sm: 2 } }}>
-        <BrowseHeader
-          icon={<ExploreIcon />}
-          title={i18n.t('explore:title')}
-        />
+        {header}
       </Box>
       {!found && <Progress />}
-      {found && sideTabs &&
-        <BesideTabs
-          side={
-            <>
-              {toggle}
-              {tabsList}
-            </>
-          }
-        >
-          {list}
-        </BesideTabs>}
-      {found && !sideTabs &&
+      {found &&
         <>
           {(tabsList || toggle) &&
             // Where it is, not held at the top as the page scrolls (the

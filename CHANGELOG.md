@@ -13,8 +13,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - **One column on Explore and Recommendations:** on a wide screen, the
   pair of buttons Home has: columns, the tabs above, or one column, the
-  tabs beside it. Each page keeps its own choice, apart from Home's, and
-  starts in columns.
+  page's header as wide as it and the tabs beside it. Each page keeps its
+  own choice, apart from Home's, and starts in columns.
 - **Related posts and similar profiles:** beside a post, three related
   posts, found in the same collections, cited by the same
   articles, or with the same rare hashtags or location; on a profile,

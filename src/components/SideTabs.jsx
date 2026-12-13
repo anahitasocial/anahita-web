@@ -100,8 +100,10 @@ SideTabs.propTypes = {
 // A page in one column with its tabs beside it, as Home is: the list in the
 // middle, 600 pixels at most, its cards one under another, and in the
 // column on the right `side`, the buttons that choose the view and the tabs
-// (Explore, Recommendations).
-export const BesideTabs = ({ side, children }) => {
+// (Explore, Recommendations). `head`, the page's header, is above the list
+// and as wide, so that the page is one column and not a T (the user,
+// 2026-12-13).
+export const BesideTabs = ({ head = null, side, children }) => {
   return (
     <Box
       sx={{
@@ -112,6 +114,7 @@ export const BesideTabs = ({ side, children }) => {
       }}
     >
       <Box sx={{ gridColumn: 2, minWidth: 0 }}>
+        {head && <Box sx={{ mb: 2 }}>{head}</Box>}
         <FixedColumns count={1}>{children}</FixedColumns>
       </Box>
       <SideTabs width="100%">{side}</SideTabs>
@@ -120,6 +123,7 @@ export const BesideTabs = ({ side, children }) => {
 };
 
 BesideTabs.propTypes = {
+  head: PropTypes.node,
   side: PropTypes.node.isRequired,
   children: PropTypes.node.isRequired,
 };

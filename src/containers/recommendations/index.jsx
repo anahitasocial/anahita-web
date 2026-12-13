@@ -250,17 +250,24 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
       alertError={alertError}
     />;
 
+  const header = (
+    <BrowseHeader
+      icon={<RecommendationsIcon />}
+      title={i18n.t('recommendations:cTitle')}
+    />
+  );
+
   return (
     <>
       <Helmet>
         <title>{i18n.t('recommendations:cTitle')}</title>
       </Helmet>
-      <Box sx={{ mb: { xs: 0, sm: 2 } }}>
-        <BrowseHeader
-          icon={<RecommendationsIcon />}
-          title={i18n.t('recommendations:cTitle')}
-        />
-      </Box>
+      {/* In one column the header is the list's width, the tabs beside
+          both (BesideTabs). */}
+      {!sideTabs &&
+        <Box sx={{ mb: { xs: 0, sm: 2 } }}>
+          {header}
+        </Box>}
       {!sideTabs &&
         <Box
           sx={{
@@ -295,6 +302,7 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
         />}
       {sideTabs ?
         <BesideTabs
+          head={header}
           side={
             <>
               {tools}
