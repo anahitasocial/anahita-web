@@ -143,15 +143,15 @@ const NotificationListItem = ({
           </>
       }
       >
-        {/* Smaller on a mobile, where the words need the room (the user,
-          2026-10-19): 32 pixels, not 48. */}
+        {/* 40 pixels, MUI's own Avatar size, on every screen, as in a
+          similar profile's row (the user, 2026-12-13). */}
         <ListItemAvatar
           sx={{
-            minWidth: { xs: 44, sm: 56 },
+            minWidth: 56,
             '& > .MuiAvatar-root, & > a > .MuiAvatar-root': {
-              width: { xs: 32, sm: 48 },
-              height: { xs: 32, sm: 48 },
-              fontSize: { xs: 14, sm: 20 },
+              width: 40,
+              height: 40,
+              fontSize: 16,
             },
           }}
         >

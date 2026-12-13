@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- Profile photos in notifications are one size on every screen, MUI's
+  own 40 pixels, in place of 32 on a mobile and 48 on a wider one.
+
 ## v1.9.0 Birth, 2026-12-12
 
 Works with Anahita Services v1.16.5 or later.
