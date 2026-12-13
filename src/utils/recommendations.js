@@ -106,6 +106,63 @@ const reasonText = (suggestion, related, t, kind = 'person') => {
   }
 };
 
+// Why a post is related, or a profile similar (roadmap row 215), as a line
+// under it: its first reason, naming what it was found through where the
+// viewer may see it. The same writer says nothing: the row says who wrote
+// it already. `kind` is the profile's, for an event's hosts.
+const SIMILAR_REASONS = {
+  collected_together: 'collectedTogether',
+  cited_together: 'citedTogether',
+  shares_hashtags: 'sharesHashtags',
+  same_location: 'sameLocation',
+  collected_with: 'collectedWith',
+  cited_alongside: 'citedAlongside',
+  posts_about_the_same: 'postsAboutTheSame',
+  same_area: 'sameArea',
+};
+
+const similarReasonText = (item, related, t, kind = '') => {
+  const reason = ((item && item.reasons) || [])[0];
+  if (!reason) {
+    return '';
+  }
+
+  const byId = relatedById(related);
+  const names = (reason.ids || []).map((id) => {
+    return nameOf(byId[id]);
+  }).filter(Boolean);
+
+  switch (reason.type) {
+    case 'cites_the_same':
+      return t('recommendations:similar.reasons.citesTheSame');
+    case 'same_admins':
+      return t(kind === 'event' ?
+        'recommendations:similar.reasons.sameHosts' :
+        'recommendations:similar.reasons.sameAdmins');
+    case 'shares_hashtags':
+    case 'posts_about_the_same': {
+      const key = SIMILAR_REASONS[reason.type];
+      if (names.length === 0) {
+        return t(`recommendations:similar.reasons.${key}Plain`);
+      }
+      return t(`recommendations:similar.reasons.${key}`, {
+        tags: names.slice(0, 2).map((name) => {
+          return `#${name}`;
+        }).join(', '),
+      });
+    }
+    default: {
+      const key = SIMILAR_REASONS[reason.type];
+      if (!key) {
+        return '';
+      }
+      return names.length > 0 ?
+        t(`recommendations:similar.reasons.${key}`, { name: names[0] }) :
+        t(`recommendations:similar.reasons.${key}Plain`);
+    }
+  }
+};
+
 // A reason's name as the app has it in the keys of what it is sent: the
 // server says "follows_you", and the keys of an answer are put in camel
 // case on the way in and back in snake case on the way out.
@@ -188,6 +245,7 @@ export default {
   KINDS,
   relatedById,
   reasonText,
+  similarReasonText,
   weightKey,
   ADJUSTABLE,
   adjustable,

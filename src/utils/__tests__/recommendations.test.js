@@ -165,3 +165,33 @@ describe('putting Who to follow away', () => {
     }).not.toThrow();
   });
 });
+
+describe('why a post is related, or a profile similar', () => {
+  const named = [
+    { id: 70, name: 'Reading list' },
+    { id: 100, name: 'lichens' },
+    { id: 101, name: 'moss' },
+    { id: 80, name: 'Tofino' },
+  ];
+  const similar = (reason, kind) => {
+    return recommendations.similarReasonText({ reasons: [reason] }, named, t, kind);
+  };
+
+  it('names what it was found through, where it can', () => {
+    expect(similar({ type: 'collected_together', ids: [70] })).toBe('Also in Reading list');
+    expect(similar({ type: 'collected_together', ids: [999] })).toBe('In the same collections');
+    expect(similar({ type: 'shares_hashtags', ids: [100, 101, 102] })).toBe('Also about #lichens, #moss');
+    expect(similar({ type: 'same_location', ids: [80] })).toBe('Also at Tofino');
+    expect(similar({ type: 'same_area', ids: [80] })).toBe('Also around Tofino');
+    expect(similar({ type: 'posts_about_the_same', ids: [] })).toBe('Posts about the same things');
+  });
+
+  it('says hosts for an event, admins for the rest', () => {
+    expect(similar({ type: 'same_admins' }, 'group')).toBe('The same admins');
+    expect(similar({ type: 'same_admins' }, 'event')).toBe('The same hosts');
+  });
+
+  it('says nothing for the same writer, which the row shows already', () => {
+    expect(similar({ type: 'same_author' })).toBe('');
+  });
+});

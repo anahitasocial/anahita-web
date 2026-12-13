@@ -56,6 +56,36 @@ export default {
     featured: 'Mis en avant sur ce serveur',
     popular: 'Beaucoup de personnes l’ont suivi récemment',
   },
+  // Publications liées sous une publication, profils semblables sur un
+  // profil (ligne 215 de la feuille de route).
+  similar: {
+    posts: 'Publications liées',
+    person: 'Personnes semblables',
+    group: 'Groupes semblables',
+    event: 'Événements semblables',
+    channel: 'Chaînes semblables',
+    reasons: {
+      collectedTogether: 'Aussi dans {{ name }}',
+      collectedTogetherPlain: 'Dans les mêmes collections',
+      citedTogether: 'Cité avec celle-ci dans {{ name }}',
+      citedTogetherPlain: 'Cité dans les mêmes articles',
+      citesTheSame: 'Cite les mêmes publications',
+      sharesHashtags: 'Aussi à propos de {{ tags }}',
+      sharesHashtagsPlain: 'À propos des mêmes sujets',
+      sameLocation: 'Aussi à {{ name }}',
+      sameLocationPlain: 'Au même lieu',
+      collectedWith: 'Réunis dans {{ name }}',
+      collectedWithPlain: 'Réunis dans les mêmes collections',
+      citedAlongside: 'Cités ensemble dans {{ name }}',
+      citedAlongsidePlain: 'Cités ensemble',
+      postsAboutTheSame: 'Publie aussi à propos de {{ tags }}',
+      postsAboutTheSamePlain: 'Publie sur les mêmes sujets',
+      sameAdmins: 'Les mêmes admins',
+      sameHosts: 'Les mêmes organisateurs',
+      sameArea: 'Aussi autour de {{ name }}',
+      sameAreaPlain: 'Autour des mêmes lieux',
+    },
+  },
   weights: {
     howItWorks: [
       'Les suggestions sont calculées ici, à partir de qui suit, aime et cite qui sur ce serveur. Il n’y a pas de modèle, et rien n’est appris sur vous ailleurs.',

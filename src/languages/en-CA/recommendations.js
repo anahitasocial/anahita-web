@@ -56,6 +56,36 @@ export default {
     featured: 'Featured on this server',
     popular: 'Many people followed them lately',
   },
+  // Related posts under a post, and similar profiles on a profile
+  // (roadmap row 215): each with why, from the graph alone.
+  similar: {
+    posts: 'Related posts',
+    person: 'Similar people',
+    group: 'Similar groups',
+    event: 'Similar events',
+    channel: 'Similar channels',
+    reasons: {
+      collectedTogether: 'Also in {{ name }}',
+      collectedTogetherPlain: 'In the same collections',
+      citedTogether: 'Cited with this in {{ name }}',
+      citedTogetherPlain: 'Cited in the same articles',
+      citesTheSame: 'Cites the same posts',
+      sharesHashtags: 'Also about {{ tags }}',
+      sharesHashtagsPlain: 'About the same things',
+      sameLocation: 'Also at {{ name }}',
+      sameLocationPlain: 'At the same location',
+      collectedWith: 'Collected together in {{ name }}',
+      collectedWithPlain: 'Collected together',
+      citedAlongside: 'Cited together in {{ name }}',
+      citedAlongsidePlain: 'Cited together',
+      postsAboutTheSame: 'Also posts about {{ tags }}',
+      postsAboutTheSamePlain: 'Posts about the same things',
+      sameAdmins: 'The same admins',
+      sameHosts: 'The same hosts',
+      sameArea: 'Also around {{ name }}',
+      sameAreaPlain: 'Around the same places',
+    },
+  },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [

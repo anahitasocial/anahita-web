@@ -56,6 +56,36 @@ export default {
     featured: 'Hervorgehoben auf diesem Server',
     popular: 'Viele sind in letzter Zeit gefolgt',
   },
+  // Ähnliche Beiträge unter einem Beitrag, ähnliche Profile auf einem
+  // Profil (Zeile 215 der Roadmap).
+  similar: {
+    posts: 'Verwandte Beiträge',
+    person: 'Ähnliche Personen',
+    group: 'Ähnliche Gruppen',
+    event: 'Ähnliche Veranstaltungen',
+    channel: 'Ähnliche Kanäle',
+    reasons: {
+      collectedTogether: 'Auch in {{ name }}',
+      collectedTogetherPlain: 'In denselben Sammlungen',
+      citedTogether: 'Zusammen mit diesem zitiert in {{ name }}',
+      citedTogetherPlain: 'In denselben Artikeln zitiert',
+      citesTheSame: 'Zitiert dieselben Beiträge',
+      sharesHashtags: 'Auch über {{ tags }}',
+      sharesHashtagsPlain: 'Über dieselben Themen',
+      sameLocation: 'Auch in {{ name }}',
+      sameLocationPlain: 'Am selben Ort',
+      collectedWith: 'Zusammen gesammelt in {{ name }}',
+      collectedWithPlain: 'Zusammen gesammelt',
+      citedAlongside: 'Zusammen zitiert in {{ name }}',
+      citedAlongsidePlain: 'Zusammen zitiert',
+      postsAboutTheSame: 'Schreibt auch über {{ tags }}',
+      postsAboutTheSamePlain: 'Schreibt über dieselben Themen',
+      sameAdmins: 'Dieselben Admins',
+      sameHosts: 'Dieselben Gastgeber',
+      sameArea: 'Auch rund um {{ name }}',
+      sameAreaPlain: 'Rund um dieselben Orte',
+    },
+  },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [

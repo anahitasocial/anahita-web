@@ -56,6 +56,36 @@ export default {
     featured: 'Destacado en este servidor',
     popular: 'Muchas personas lo siguieron hace poco',
   },
+  // Publicaciones relacionadas bajo una publicación, perfiles similares en
+  // un perfil (fila 215 de la hoja de ruta).
+  similar: {
+    posts: 'Publicaciones relacionadas',
+    person: 'Personas similares',
+    group: 'Grupos similares',
+    event: 'Eventos similares',
+    channel: 'Canales similares',
+    reasons: {
+      collectedTogether: 'También en {{ name }}',
+      collectedTogetherPlain: 'En las mismas colecciones',
+      citedTogether: 'Citada junto a esta en {{ name }}',
+      citedTogetherPlain: 'Citada en los mismos artículos',
+      citesTheSame: 'Cita las mismas publicaciones',
+      sharesHashtags: 'También sobre {{ tags }}',
+      sharesHashtagsPlain: 'Sobre los mismos temas',
+      sameLocation: 'También en {{ name }}',
+      sameLocationPlain: 'En la misma ubicación',
+      collectedWith: 'Reunidos en {{ name }}',
+      collectedWithPlain: 'Reunidos en las mismas colecciones',
+      citedAlongside: 'Citados juntos en {{ name }}',
+      citedAlongsidePlain: 'Citados juntos',
+      postsAboutTheSame: 'También publica sobre {{ tags }}',
+      postsAboutTheSamePlain: 'Publica sobre los mismos temas',
+      sameAdmins: 'Los mismos admins',
+      sameHosts: 'Los mismos anfitriones',
+      sameArea: 'También en los alrededores de {{ name }}',
+      sameAreaPlain: 'En los mismos lugares',
+    },
+  },
   weights: {
     // What the (i) beside the title opens: how suggestions are chosen.
     howItWorks: [

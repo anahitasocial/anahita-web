@@ -1193,6 +1193,19 @@ a request that fails as it does without the service
 8. **Whether they are suggested to others** is a privacy choice, and is the
    one switch in Settings › Privacy
    (`containers/actors/Settings/Suggestions.jsx`).
+9. **Related posts and similar profiles** (roadmap row 215,
+   `containers/recommendations/Related.jsx`): what the same edges lead to,
+   from the same service, each with why
+   (`utils/recommendations.js#similarReasonText`: "Also in Reading list",
+   "Also about #lichens", "The same admins"). **Related posts**, of any
+   kind, are a card beside a post, under Cited by, on its own page, and not
+   on a collection's, whose posts are its own; a post's page has its side
+   column when there are some. **Similar people**, **groups**, **events** or
+   **channels**, of the profile's own kind, are its last card, three of
+   them on a mobile, above its posts. Rows as Cited by has them
+   (`components/Citations.jsx`, `CitationRow` and `PostRow`); for visitors
+   too, and nothing at all, not even while it is asked, when there is
+   nothing.
 
 ### Videos
 

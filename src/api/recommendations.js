@@ -39,8 +39,20 @@ const setDismissed = (actor, isDismissed) => {
     axios.delete(`/recommendations/dismissals/${actor.id}`);
 };
 
+// The posts related to a post, of any kind, and the profiles similar to a
+// profile, of its own kind (roadmap row 215): up to six, each with why.
+const relatedPosts = (post) => {
+  return axios.get(`/recommendations/related/posts/${post.id}`);
+};
+
+const similarProfiles = (actor) => {
+  return axios.get(`/recommendations/similar/profiles/${actor.id}`);
+};
+
 export default {
   actors,
+  relatedPosts,
+  similarProfiles,
   interests,
   preferences,
   setPreferences,

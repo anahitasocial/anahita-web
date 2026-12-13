@@ -11,6 +11,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- **Related posts and similar profiles:** beside a post, up to six
+  related posts, found in the same collections, cited by the same
+  articles, or with the same rare hashtags or location; on a profile,
+  similar people, groups, events or channels, of its own kind. Each says
+  why, from what people did here, with no model and nothing tracked.
+  Needs Anahita Services v1.17.0.
 - **Keyboard and screen readers:** a ring shows where the keyboard is on
   every button, link and tab, and the caret in a field; "Skip to content" comes first on every
   page; a field's error, loading and alerts are said by a screen reader;

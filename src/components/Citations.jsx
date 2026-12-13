@@ -196,7 +196,7 @@ export const kindOf = (post) => {
 // A post that cites one, in Cited by: what it is called or opens with, and
 // under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
 // @rastin" (the user, 2026-12-07).
-const PostRow = ({ post, menu = null }) => {
+const PostRow = ({ post, menu = null, secondary = '' }) => {
   const author = getAuthor(post);
   return (
     <CitationRow
@@ -204,7 +204,7 @@ const PostRow = ({ post, menu = null }) => {
       to={getURL(post)}
       avatar={author && <ActorAvatar actor={author} />}
       primary={post.title || excerptOf(post.content, 160)}
-      secondary={[kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
+      secondary={secondary || [kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
       menu={menu}
     />
   );
@@ -215,6 +215,8 @@ PostRow.propTypes = {
   // A ⋮ at the row's end: Remove from collection, for the cited post's
   // author (Read/CitedByTab).
   menu: PropTypes.node,
+  // In place of its kind and author: why it is related (Related.jsx).
+  secondary: PropTypes.string,
 };
 
 // The addresses a text cites, each once, in the order they come: every
@@ -284,6 +286,6 @@ Citations.propTypes = {
 };
 
 export {
-  PostRow, citedIn, siteOf, whoIs,
+  CitationRow, PostRow, citedIn, siteOf, whoIs,
 };
 export default Citations;

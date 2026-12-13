@@ -15,6 +15,7 @@ import SideTabs, {
 } from '../../../components/SideTabs';
 import ActorBodyAbout from './About';
 import ActorPhotos from './Photos';
+import { SimilarProfiles } from '../../recommendations/Related';
 import useActorRules from './useRules';
 import tabIcon from './tabIcons';
 import i18n from '../../../languages';
@@ -163,6 +164,9 @@ const ActorBody = ({
     // No box around it: the card draws nothing until it has a location,
     // and an empty box would still take its gap in the column.
     locations && React.cloneElement(locations, { key: 'locations' }),
+    // Profiles like it, of its own kind (roadmap row 215), last: it draws
+    // nothing until it has some.
+    <SimilarProfiles key="similar" actor={actor} />,
   ].filter(Boolean);
 
   const tabList = (

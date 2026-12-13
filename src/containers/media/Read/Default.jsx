@@ -28,6 +28,7 @@ import linkPreviews from '../../../utils/linkPreviews';
 import EntityBody from '../../../components/NodeBody';
 import Citations from '../../../components/Citations';
 import CitedByTab, { useIsCited } from './CitedByTab';
+import { RelatedPosts, hasRelated, useRelatedPosts } from '../../recommendations/Related';
 import SignInPrompt from '../../../components/SignInPrompt';
 import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
@@ -97,7 +98,10 @@ const MediumReadDefault = ({
   // Asked only where there is a side to put them in.
   // A collection asks on a mobile too, for its Cited by tab.
   const isCited = useIsCited(medium, (isWide && !items) || Boolean(items));
-  const hasSide = isLocated || Boolean(isCited);
+  // The posts related to it (roadmap row 215), on its own page; not for a
+  // collection, whose posts are its own, nor in a dialog.
+  const related = useRelatedPosts(medium, !items && !inDialog);
+  const hasSide = isLocated || Boolean(isCited) || hasRelated(related);
   // Each keeps its place beside the other, however long the other is.
   const [postRef, postTop] = useStickyColumn(isWide, 64);
   const [talkRef, talkTop] = useStickyColumn(isWide, 64);
@@ -358,6 +362,7 @@ const MediumReadDefault = ({
     <>
       {locations}
       <CitedByTab medium={medium} titled />
+      <RelatedPosts answer={related} />
     </>
   );
 
