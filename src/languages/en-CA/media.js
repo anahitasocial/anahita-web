@@ -47,7 +47,6 @@ export default {
     next: 'Next post',
     previous: 'Previous post',
     viewPost: 'View post',
-    home: 'Go home',
     open: 'Lightbox',
     zoomIn: 'Zoom in to full size',
     zoomOut: 'Zoom out to fit',

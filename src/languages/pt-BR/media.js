@@ -47,7 +47,6 @@ export default {
     next: 'Próxima publicação',
     previous: 'Publicação anterior',
     viewPost: 'Ver publicação',
-    home: 'Ir para o início',
     open: 'Visualizador',
     zoomIn: 'Ampliar para o tamanho real',
     zoomOut: 'Reduzir para caber',

@@ -5,7 +5,6 @@ import { withStyles } from 'tss-react/mui';
 
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
-import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
@@ -14,7 +13,6 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 
 import CloseIcon from '@mui/icons-material/Close';
-import HomeIcon from '@mui/icons-material/Home';
 
 import PersonType from '../../../proptypes/Person';
 import MediumType from '../../../proptypes/Medium';
@@ -31,12 +29,9 @@ import hasPicture from './Lightbox/hasPicture';
 import MediumForm from '../EditForm';
 
 import i18n from '../../../languages';
-import utils from '../../../utils';
 import postCounts from '../../../components/PostCounts';
 import warnings from '../../../utils/warnings';
 import plainText from '../../../utils/plainText';
-
-const { getURL } = utils.node;
 
 const styles = (theme) => {
   return {
@@ -101,7 +96,6 @@ const MediaStepperView = ({
   handleOnChange,
   handleOnSubmit,
 }) => {
-  const url = getURL(medium);
   const title = getTitle(medium);
   // On a mobile the lightbox has the whole screen, its own bars over the
   // picture (Lightbox/Immersive.jsx); this bar is for a wider screen, the
@@ -155,27 +149,6 @@ const MediaStepperView = ({
               total: itemCount,
             })}
           </Typography>}
-        {/* In plain words: "permalink" is a word few people know. */}
-        <Button
-          component="a"
-          href={url}
-          variant="outlined"
-          size="small"
-          sx={{ flexShrink: 0, whiteSpace: 'nowrap', mx: 1 }}
-        >
-          {i18n.t('media:stepper.viewPost')}
-        </Button>
-        <Tooltip title={i18n.t('media:stepper.home')}>
-          <IconButton
-            aria-label={i18n.t('media:stepper.home')}
-            component="a"
-            href="/"
-            edge="end"
-            size="large"
-          >
-            <HomeIcon />
-          </IconButton>
-        </Tooltip>
       </Toolbar>}
       {hasBar && <Divider />}
       <Lightbox

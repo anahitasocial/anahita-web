@@ -4,7 +4,6 @@ import striptags from 'striptags';
 
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
-import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
@@ -17,12 +16,9 @@ import CloseIcon from '@mui/icons-material/Close';
 import Lightbox from './Stepper/Lightbox';
 import i18n from '../../languages';
 import photoFiles from '../../utils/photoFiles';
-import utils from '../../utils';
 import warnings from '../../utils/warnings';
 // Arrow keys belong to whatever the viewer is typing in before the theatre.
 import useAlone, { isTypingTarget } from './Stepper/Lightbox/useAlone';
-
-const { getURL } = utils.node;
 
 // A post's pictures in the theatre, over the page they are on, as a photo
 // post's are on its own: full screen, to be seen larger, zoomed into, and
@@ -96,17 +92,6 @@ const Theatre = ({
         >
           {title}
         </Typography>
-        {/* The post on its own page, said in plain words: "permalink" is
-            a word few people know (the user, 2026-12-12). */}
-        <Button
-          component="a"
-          href={getURL(post)}
-          variant="outlined"
-          size="small"
-          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
-        >
-          {i18n.t('media:stepper.viewPost')}
-        </Button>
       </Toolbar>}
       {hasBar && <Divider />}
       <Lightbox

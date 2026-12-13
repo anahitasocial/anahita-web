@@ -44,9 +44,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
-- The link icon that opened a post on its own page, in the photo theatre,
-  a collection's viewer and a timeline's light box, is a **View post**
-  button. Copy link is in Share.
+- A timeline's light box has **View post** on each card, where there was
+  a link icon. The photo theatre and a collection's viewer have none any
+  more: closing them shows the post. Copy link is in Share.
+- A collection's viewer has no Home button in its bar any more: Close
+  leads back, and the app's own menu is a step away.
 
 ## v1.8.0 Birth, 2026-12-12
 

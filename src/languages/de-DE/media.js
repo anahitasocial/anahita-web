@@ -47,7 +47,6 @@ export default {
     next: 'Nächster Beitrag',
     previous: 'Vorheriger Beitrag',
     viewPost: 'Beitrag ansehen',
-    home: 'Zur Startseite',
     open: 'Großansicht',
     zoomIn: 'Auf volle Größe vergrößern',
     zoomOut: 'Auf Fenstergröße verkleinern',
