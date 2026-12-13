@@ -260,7 +260,7 @@ const CustomFeedRead = ({
                 setConfirmDelete(true);
               }}
             >
-              <MenuItemLabel icon={<DeleteIcon fontSize="small" />}>
+              <MenuItemLabel icon={<DeleteIcon fontSize="small" />} danger>
                 {i18n.t('customFeeds:actions.delete')}
               </MenuItemLabel>
             </MenuItem>}

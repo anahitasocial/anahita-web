@@ -26,7 +26,8 @@ import i18n from '../../languages';
 import customFeeds from '../../utils/customFeeds';
 
 // What else can be done with a feed, in a menu, so that its row keeps room
-// for its name on a mobile: Edit, Delete, then Share, last as everywhere.
+// for its name on a mobile: Edit, Share, then Delete, last and in red as
+// in every menu (the user, 2026-12-13).
 // Kept mounted, so that Delete's question stays when the menu is closed.
 const FeedMenu = ({
   feed, waiting, onEdit, onDelete,
@@ -65,6 +66,8 @@ const FeedMenu = ({
               {i18n.t('customFeeds:actions.edit')}
             </MenuItemLabel>
           </MenuItem>}
+        {canShare &&
+          <ShareMenuItem what={customFeeds.toShare(feed)} onDone={close} />}
         {canDelete &&
           <DialogConfirm
             title={i18n.t('customFeeds:delete.title')}
@@ -79,13 +82,11 @@ const FeedMenu = ({
                 onDelete(feed);
               }}
             >
-              <MenuItemLabel icon={<DeleteIcon fontSize="small" color="error" />}>
+              <MenuItemLabel icon={<DeleteIcon fontSize="small" />} danger>
                 {i18n.t('customFeeds:actions.delete')}
               </MenuItemLabel>
             </MenuItem>
           </DialogConfirm>}
-        {canShare &&
-          <ShareMenuItem what={customFeeds.toShare(feed)} onDone={close} />}
       </Menu>
     </>
   );

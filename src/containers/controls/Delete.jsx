@@ -57,7 +57,7 @@ const ControlsDelete = React.forwardRef(({
           aria-label={label}
           ref={ref}
         >
-          <MenuItemLabel icon={<DeleteIcon fontSize="small" />}>
+          <MenuItemLabel icon={<DeleteIcon fontSize="small" />} danger>
             {label}
           </MenuItemLabel>
         </MenuItem>

@@ -71,14 +71,6 @@ const LocationMenu = ({
               {i18n.t('actions:edit')}
             </MenuItemLabel>
           </MenuItem>}
-        {canAdminister &&
-          <DeleteActionWithRef
-            node={location}
-            redirect="/locations/"
-            key={`location-delete-${location.id}`}
-            component="menuitem"
-            confirmMessage={i18n.t('locations:confirm.delete')}
-          />}
         {report.canReport &&
           <MenuItem
             onClick={() => {
@@ -90,6 +82,14 @@ const LocationMenu = ({
               {i18n.t('abuseReports:report')}
             </MenuItemLabel>
           </MenuItem>}
+        {canAdminister &&
+          <DeleteActionWithRef
+            node={location}
+            redirect="/locations/"
+            key={`location-delete-${location.id}`}
+            component="menuitem"
+            confirmMessage={i18n.t('locations:confirm.delete')}
+          />}
       </Menu>
       {report.dialog}
     </>

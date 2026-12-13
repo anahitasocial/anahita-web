@@ -46,8 +46,10 @@ DatedLabel.propTypes = {
 // in a square beside its caption, as a gallery's wall card beside a work,
 // whole and with its lines; with none, what the post is called, cut short.
 // The picture on the side of the line. Pressed, it opens in the light box,
-// along the line (TimelineViewer); its ⋮, for whoever may change the
-// timeline, at its other end. With nothing to open, there, it is only read.
+// along the line (TimelineViewer); its ⋮ over the top corner at its other
+// end, so that the whole card is what is pressed and lights up, not all of
+// it but a column (the user, 2026-12-13). With nothing to open, there, it
+// is only read.
 export const TimelineCard = ({
   post, onOpen = null, size = 160, flip = false, menu = null, stacked = false,
 }) => {
@@ -61,7 +63,9 @@ export const TimelineCard = ({
   return (
     <Card
       variant="outlined"
-      sx={{ display: 'flex', flexDirection: direction, alignItems: 'stretch' }}
+      sx={{
+        display: 'flex', flexDirection: direction, alignItems: 'stretch', position: 'relative',
+      }}
     >
       <Area
         {...(onOpen ? { onClick: () => { onOpen(post.id); } } : {})}
@@ -87,7 +91,15 @@ export const TimelineCard = ({
               width: size, height: size, objectFit: 'cover', flexShrink: 0, display: 'block',
             }}
           />}
-        <Box sx={{ p: 2, minWidth: 0, alignSelf: stacked ? 'stretch' : 'center' }}>
+        <Box
+          sx={{
+            p: 2,
+            // Room for the ⋮ over the corner, on its side.
+            ...(menu ? { [flip ? 'pl' : 'pr']: 6 } : {}),
+            minWidth: 0,
+            alignSelf: stacked ? 'stretch' : 'center',
+          }}
+        >
           <Typography
             variant="body2"
             dir="auto"
@@ -113,7 +125,7 @@ export const TimelineCard = ({
         </Box>
       </Area>
       {menu &&
-        <Box sx={{ p: 0.5, flexShrink: 0 }}>
+        <Box sx={{ position: 'absolute', top: 8, [flip ? 'left' : 'right']: 8 }}>
           {menu}
         </Box>}
     </Card>
@@ -205,7 +217,8 @@ const TimelineList = ({
   const alternate = wide && isWide;
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const glide = useGlide(posts);
-  // A card's ⋮: Edit, Reset and Remove, as far as the viewer may.
+  // A card's ⋮: View, then Edit, Reset and Remove, as far as the viewer
+  // may.
   const menuOf = (post) => {
     return timeline ? <TimelineItemMenu timeline={timeline} post={post} /> : null;
   };

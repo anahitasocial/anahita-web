@@ -75,6 +75,8 @@ tone made specific; where they are silent, follow it.
    what explains it; `h6` only for a section's heading.
 7. Spacing (margins, paddings, gaps) in whole 8-pixel steps.
 8. Menu items carry an icon before their label (`MenuItemLabel.jsx`).
+   Delete is always a menu's last item, in red (`danger`; the user,
+   2026-12-13).
 9. Infinite scroll, not "Show more", inside dialogs too
    (`react-infinite-scroll-component` with `scrollableTarget`).
 10. A new reply is one line that sends on Enter, on a touch screen too, with

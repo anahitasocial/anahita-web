@@ -2072,7 +2072,9 @@ turns it over later with the button among the page's views, which says the order
 description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
-A card's ⋮ has **Edit** and **Reset**, for whoever may change the
+A card's ⋮, over its top corner so that the whole card lights up when
+pointed at (the user, 2026-12-13), has **View**, for anybody, then
+**Edit** and **Reset**, for whoever may change the
 timeline, and **Remove**, for them, for whoever put the post in and for
 the post's author (`collections/TimelineItemMenu.jsx`). Edit opens one dialog for both the
 date and the caption (`collections/TimelineItemDialog.jsx`), the post at
@@ -3027,7 +3029,16 @@ place.
 ### Menus
 
 Every item in the menus on posts, feed items, replies and profiles has an
-icon before its words, through `components/MenuItemLabel.jsx`.
+icon before its words, through `components/MenuItemLabel.jsx`. Delete is
+the last item of every menu it is in, in red (`MenuItemLabel`'s `danger`,
+which `controls/Delete.jsx` sets; the user, 2026-12-13), after Share where
+a menu has both.
+
+A post's menu begins with **View**, to the post's own page
+(`controls/medium/View.jsx`), wherever the post is: a feed, a card, a
+collection, a timeline's card and the light box. A card opens the light
+box, and the post's date, the one other way to its page, is not seen as a
+link (the user, 2026-12-13). It is not there on the post's own page.
 
 ### The bar on a mobile
 

@@ -23,6 +23,7 @@ import ControlReplyAccess from '../controls/medium/ReplyAccess';
 import ControlContentWarning from '../controls/medium/ContentWarning';
 import warnings from '../../utils/warnings';
 import ControlDelete from '../controls/Delete';
+import ViewPostMenuItem from '../controls/medium/View';
 import ControlPin from '../controls/medium/Pin';
 import useMute from '../controls/useMute';
 import useFilterPost from '../wordFilters/useFilterPost';
@@ -138,6 +139,7 @@ const MediaMenu = ({
         open={Boolean(menuAnchorEl)}
         onClose={handleClose}
       >
+        <ViewPostMenuItem post={medium} onDone={handleClose} key={`medium-view-${medium.id}`} />
         {utils.federation.isRemote(medium) && utils.federation.pageOf(medium) &&
           <MenuItem
             component="a"
@@ -295,13 +297,6 @@ const MediaMenu = ({
               {i18n.t('warnings:label')}
             </MenuItemLabel>
           </MenuItem>}
-        <DeleteActionWithRef
-          node={medium}
-          key={`medium-delete-${medium.id}`}
-          redirect={inline ? '' : getURL(medium.owner)}
-          component="menuitem"
-          confirmMessage={i18n.t('media:confirm.delete')}
-        />
         {canBlockFromOwner &&
           <ControlBlockFromOwner
             node={medium}
@@ -342,6 +337,13 @@ const MediaMenu = ({
               {i18n.t('abuseReports:report')}
             </MenuItemLabel>
           </MenuItem>}
+        <DeleteActionWithRef
+          node={medium}
+          key={`medium-delete-${medium.id}`}
+          redirect={inline ? '' : getURL(medium.owner)}
+          component="menuitem"
+          confirmMessage={i18n.t('media:confirm.delete')}
+        />
       </Menu>
       {report.dialog}
       {collect.dialog}

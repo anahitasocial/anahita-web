@@ -135,7 +135,7 @@ const NotificationListItem = ({
                   handleDelete(item);
                 }}
               >
-                <MenuItemLabel icon={<DeleteIcon fontSize="small" />}>
+                <MenuItemLabel icon={<DeleteIcon fontSize="small" />} danger>
                   {i18n.t('actions:delete')}
                 </MenuItemLabel>
               </MenuItem>

@@ -56,14 +56,6 @@ const HashtagMenu = ({
         open={Boolean(menuAnchorEl)}
         onClose={handleClose}
       >
-        {canAdminister &&
-          <DeleteActionWithRef
-            node={hashtag}
-            redirect="/hashtags/"
-            key={`hashtag-delete-${hashtag.id}`}
-            component="menuitem"
-            confirmMessage={i18n.t('hashtags:confirm.delete')}
-          />}
         {report.canReport &&
           <MenuItem
             onClick={() => {
@@ -75,6 +67,14 @@ const HashtagMenu = ({
               {i18n.t('abuseReports:report')}
             </MenuItemLabel>
           </MenuItem>}
+        {canAdminister &&
+          <DeleteActionWithRef
+            node={hashtag}
+            redirect="/hashtags/"
+            key={`hashtag-delete-${hashtag.id}`}
+            component="menuitem"
+            confirmMessage={i18n.t('hashtags:confirm.delete')}
+          />}
       </Menu>
       {report.dialog}
     </>

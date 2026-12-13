@@ -82,6 +82,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- **View,** first in a post's menu wherever it is, in a feed, on a card,
+  in a collection or a timeline and in the light box, goes to the post's
+  own page.
+- Delete is the last item of every menu, in red.
+- A timeline's card lights up whole when pointed at, its ⋮ in its corner.
 - A line between the rows of Cited by, Related posts, similar profiles
   and an article's citations, as between a card's other parts.
 - What counts in your recommendations has five sliders, the reasons that
