@@ -12,6 +12,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
+import CitationsIcon from '@mui/icons-material/CallSplitOutlined';
 import LinkIcon from '@mui/icons-material/Link';
 import OutboundIcon from '@mui/icons-material/OpenInNew';
 
@@ -246,11 +247,16 @@ const Citations = ({ text = '', cards = [] }) => {
   return (
     <Box component="section" sx={{ mt: 4 }}>
       {/* A heading of its own, with a line under it, as the end of an
-          article sets its references apart (the user, 2026-10-16). */}
+          article sets its references apart (the user, 2026-10-16). Its
+          icon, one line splitting into many, is the mirror of Cited by's,
+          many joining into one (the user, 2026-12-12). */}
       <Typography
         variant="h6"
         component="h2"
         sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
           fontWeight: 600,
           pb: 1,
           mb: 1,
@@ -258,6 +264,7 @@ const Citations = ({ text = '', cards = [] }) => {
           borderColor: 'divider',
         }}
       >
+        <CitationsIcon color="action" aria-hidden />
         {i18n.t('media:embed.citations')}
       </Typography>
       {/* In the order cited, as a numbered list is to a screen reader;

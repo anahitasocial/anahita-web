@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 import Card from '@mui/material/Card';
 import List from '@mui/material/List';
 
-import CitedByIcon from '@mui/icons-material/LinkOutlined';
+import CitedByIcon from '@mui/icons-material/CallMergeOutlined';
 import Progress from '../../../components/Progress';
 import { PostRow } from '../../../components/Citations';
 import api from '../../../api';

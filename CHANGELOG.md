@@ -53,6 +53,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   its carousel does, in place of a slow fade, and a finger or a trackpad
   moves it too. It is in the address (`?slideshow=3`), so an address sent
   opens it at that photo.
+- **Cited by** has its own icon, lines joining into one, in place of the
+  link icon a post's own links have; **Citations**, at the end of an
+  article or a topic, has its mirror, one line splitting into many.
 
 ## v1.8.0 Birth, 2026-12-12
 
