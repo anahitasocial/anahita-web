@@ -30,6 +30,7 @@ vi.mock('../../../../actions', () => {
 /* eslint-disable react/prop-types */
 vi.mock('../../../../components/Citations', () => {
   return {
+    dividedRowsSx: {},
     PostRow: ({ post, menu }) => {
       return (
         <li>

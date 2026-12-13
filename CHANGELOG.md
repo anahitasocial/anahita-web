@@ -82,6 +82,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A line between the rows of Cited by, Related posts, similar profiles
+  and an article's citations, as between a card's other parts.
 - What counts in your recommendations has five sliders, the reasons that
   change most what you are suggested, in place of twelve: people you
   follow follow or cite them, they post about what you post about, you

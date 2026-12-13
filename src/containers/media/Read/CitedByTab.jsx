@@ -8,7 +8,7 @@ import List from '@mui/material/List';
 
 import CitedByIcon from '@mui/icons-material/CallMergeOutlined';
 import Progress from '../../../components/Progress';
-import { PostRow } from '../../../components/Citations';
+import { PostRow, dividedRowsSx } from '../../../components/Citations';
 import api from '../../../api';
 import i18n from '../../../languages';
 import GadgetHeader from '../../../components/GadgetHeader';
@@ -101,7 +101,7 @@ const CitedByTab = ({
           scrollableTarget={scrollableTarget}
           style={{ overflow: 'visible' }}
         >
-          <List>
+          <List sx={dividedRowsSx}>
             {posts.map((post) => {
               // A collection holding the viewer's own post: a ⋮ to
               // take it out (decision 54).

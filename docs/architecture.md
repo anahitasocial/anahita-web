@@ -1231,7 +1231,11 @@ a request that fails as it does without the service
    marked by two circles that overlap, what two things share. **Similar people**, **groups**, **events** or
    **channels**, of the profile's own kind, are its last card, the best
    three, above its posts on a mobile. Related posts are rows as Cited by
-   has them (`components/Citations.jsx`, `PostRow`). A similar profile's
+   has them (`components/Citations.jsx`, `PostRow`). Their rows, a
+   similar profile's, Cited by's and an article's citations have a line
+   between them and none after the last (`dividedRowsSx`): white space
+   alone left them apart from the rest of the page (the user,
+   2026-12-13). A similar profile's
    row is its photo, its name and its handle, with no reason: who to
    follow needs no case made for them; and never one the viewer follows
    already (the user, 2026-12-13). For somebody

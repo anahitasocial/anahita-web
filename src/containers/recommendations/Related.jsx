@@ -24,7 +24,7 @@ import TuneIcon from '@mui/icons-material/TuneOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import GadgetHeader from '../../components/GadgetHeader';
-import { PostRow } from '../../components/Citations';
+import { PostRow, dividedRowsSx } from '../../components/Citations';
 import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
 import WeightsDialog from './WeightsDialog';
@@ -347,7 +347,7 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
         />}
       {pictures.length > 0 && <PictureGrid posts={pictures} />}
       {rows.length > 0 &&
-        <List sx={pictures.length > 0 ? { pt: 0 } : {}}>
+        <List sx={pictures.length > 0 ? { pt: 0, ...dividedRowsSx } : dividedRowsSx}>
           {rows.map((item) => {
             return (
               <PostRow
@@ -425,7 +425,7 @@ export const SimilarProfiles = ({ actor }) => {
   return (
     <Card>
       <GadgetHeader icon={RelatedIcon} title={i18n.t(`recommendations:similar.${kind}`)} />
-      <List>
+      <List sx={dividedRowsSx}>
         {items.map((item) => {
           const profile = item.actor;
           return (

@@ -33,6 +33,13 @@ const {
 // What an article or a topic cites, at its end, and the rows the posts
 // that cite a post are listed with (Read/CitedByTab).
 
+// A list of rows, a line between each and none after the last, as the
+// other cards beside a post or a profile draw theirs: white space alone
+// left the rows apart from everything else (the user, 2026-12-13).
+const dividedRowsSx = {
+  '& > :not(:last-child)': { borderBottom: 1, borderColor: 'divider' },
+};
+
 // What a citation shows: a picture, a line saying what it is and one
 // saying whose or where, and where it goes.
 const CitationRow = ({
@@ -278,7 +285,7 @@ const Citations = ({ text = '', cards = [] }) => {
       </Typography>
       {/* In the order cited, as a numbered list is to a screen reader;
           the rows show no numbers. Flush with the text above. */}
-      <List component="ol" disablePadding sx={{ mx: -2 }}>
+      <List component="ol" disablePadding sx={{ mx: -2, ...dividedRowsSx }}>
         {addresses.map((address) => {
           return <Citation key={address} url={address} cards={cards} />;
         })}
@@ -293,6 +300,6 @@ Citations.propTypes = {
 };
 
 export {
-  CitationRow, PostRow, citedIn, siteOf, whoIs,
+  CitationRow, PostRow, citedIn, dividedRowsSx, siteOf, whoIs,
 };
 export default Citations;
