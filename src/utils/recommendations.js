@@ -115,6 +115,25 @@ const weightKey = (reason = '') => {
   });
 };
 
+// The reasons somebody may weigh for themselves: the five that change
+// most what is suggested (the user, 2026-12-12, "only keep the ones that
+// make a major difference"). The rest, in photos together, an invitation,
+// a group hosting an event, being cited by others, followed lately or
+// featured, add a little or seldom, and count at the server's own weights.
+const ADJUSTABLE = [
+  'followedByLeaders',
+  'citedByLeaders',
+  'sharedInterest',
+  'youEngaged',
+  'followsYou',
+];
+
+// The reasons the server sends, as weight keys, kept to those somebody may
+// weigh, in the server's order.
+const adjustable = (reasons = []) => {
+  return reasons.map(weightKey).filter((key) => { return ADJUSTABLE.includes(key); });
+};
+
 // Whether a failed request says there is no recommendation service here:
 // the gateway could not reach one, or nothing answers that path. Anything
 // else is an error like any other.
@@ -170,5 +189,7 @@ export default {
   relatedById,
   reasonText,
   weightKey,
+  ADJUSTABLE,
+  adjustable,
   isAbsent,
 };

@@ -54,6 +54,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- What counts in your recommendations has five sliders, the reasons that
+  change most what you are suggested, in place of twelve: people you
+  follow follow or cite them, they post about what you post about, you
+  liked their posts, and they follow you. The others count as the server
+  sets them.
 - Explore, Recommendations and Channels have only their titles at the
   top, with no line under them.
 - People and groups are one list each, on their pages and on Explore:

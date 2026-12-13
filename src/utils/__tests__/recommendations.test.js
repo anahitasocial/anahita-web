@@ -71,7 +71,14 @@ describe('why somebody is suggested', () => {
     expect(recommendations.weightKey('follows_you')).toBe('followsYou');
     expect(recommendations.weightKey('followed_by_leaders')).toBe('followedByLeaders');
     expect(recommendations.weightKey('popular')).toBe('popular');
-    expect(i18n.exists('recommendations:weights.hostedByLeader', { lng: 'en-CA' })).toBe(true);
+    expect(i18n.exists('recommendations:weights.followedByLeaders', { lng: 'en-CA' })).toBe(true);
+  });
+
+  it('offers the five reasons that change most, in the server\'s order', () => {
+    expect(recommendations.adjustable([
+      'follows_you', 'pictured_with_you', 'followed_by_leaders', 'popular',
+      'shared_interest', 'you_engaged', 'featured', 'cited_by_leaders',
+    ])).toEqual(['followsYou', 'followedByLeaders', 'sharedInterest', 'youEngaged', 'citedByLeaders']);
   });
 
   it('gives the first reason, and nothing for none or one it does not know', () => {

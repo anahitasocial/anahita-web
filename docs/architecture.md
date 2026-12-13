@@ -1166,8 +1166,13 @@ a request that fails as it does without the service
    tabs do not change it.
 4. **What counts** is the viewer's to weigh. The button beside the tabs, and
    one in settings, opens a dialog of sliders
-   (`containers/recommendations/WeightsDialog.jsx`), one a reason, from nothing,
-   which leaves the reason out, to the most there is; Reset puts them back to the installation's
+   (`containers/recommendations/WeightsDialog.jsx`), one for each of the five
+   reasons that change most what is suggested (`ADJUSTABLE` in
+   `utils/recommendations.js`: people the viewer follows follow or cite
+   them, they post about the same things, the viewer liked their posts,
+   they follow the viewer; the user, 2026-12-12), from nothing, which
+   leaves the reason out, to the most there is; the rest count at the
+   installation's own weights. Reset puts them back to the installation's
    own. Saved, the list is read again. The server
    names a reason in snake case and the keys of what it sends are put in
    camel case on the way in: `utils/recommendations.js#weightKey` is the one

@@ -21,7 +21,8 @@ import recommendations from '../../utils/recommendations';
 const STEP = 0.5;
 
 // How much each reason counts for when the viewer is suggested somebody: a
-// slider a reason, from nothing, which leaves the reason out, to the most
+// slider for each of the reasons that change it most
+// (utils/recommendations.js, ADJUSTABLE), from nothing, which leaves the reason out, to the most
 // there is.
 //
 // Under them, one more that is not a reason: how lately a person must have
@@ -85,7 +86,7 @@ const SuggestionWeightsDialog = ({
     });
   };
 
-  const reasons = ((settings && settings.reasons) || []).map(recommendations.weightKey);
+  const reasons = recommendations.adjustable((settings && settings.reasons) || []);
   const max = (settings && settings.maxWeight) || 10;
 
   return (
