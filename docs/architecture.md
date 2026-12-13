@@ -2068,9 +2068,9 @@ as they move any list; a mouse drags it, a fifth of the way stepping on.
 The arrow keys, the round buttons beside the stage, a press on a
 neighbour or a thumbnail scroll it smoothly, at once for whoever asks for
 less motion, and the rail follows the row as it moves. Its cards are to be
-read: the post itself is on its own page, opened by **View post** on top
-of each card, in its top corner, in plain words: "permalink" is a word
-few people know. The photo theatre and a collection's viewer have none:
+read: the post itself is on its own page, opened by **View**, with its
+icon, on top of each card, in its top corner, in plain words: "permalink"
+is a word few people know. The photo theatre and a collection's viewer have none:
 closing them shows the post, or the viewer shows it whole beside the
 picture.
 In its second view, called Timeline, on a wide screen, the cards
@@ -3056,6 +3056,9 @@ A post's menu begins with **View**, to the post's own page
 collection, a timeline's card and the light box. A card opens the light
 box, and the post's date, the one other way to its page, is not seen as a
 link (the user, 2026-12-13). It is not there on the post's own page.
+Every View that opens something, a post, a profile photo or a cover
+photo, has the same icon, `PreviewOutlined`, a page with an eye: the eye
+alone is Show and Hide, and who can see, already (the user, 2026-12-13).
 
 ### The bar on a mobile
 

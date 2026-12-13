@@ -46,7 +46,6 @@ export default {
     position: '{{index}} of {{total}}',
     next: 'Next post',
     previous: 'Previous post',
-    viewPost: 'View post',
     open: 'Lightbox',
     zoomIn: 'Zoom in to full size',
     zoomOut: 'Zoom out to fit',

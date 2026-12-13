@@ -21,6 +21,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   is read, until the light box opens.
 - Profile photos in notifications are 48 pixels on the Notifications
   page and 40, MUI's own size, in the bell's popup, on every screen.
+- View has one icon wherever it is, a page with an eye, and a timeline's
+  light box says View, with it, in place of View post.
 - Every notification is as high as the next: + Follow back and Reply are
   a small button at the row's end, after the time on a mobile, and the
   words two lines at most.

@@ -46,7 +46,6 @@ export default {
     position: '{{index}} de {{total}}',
     next: 'Publicación siguiente',
     previous: 'Publicación anterior',
-    viewPost: 'Ver publicación',
     open: 'Visor',
     zoomIn: 'Ampliar a tamaño completo',
     zoomOut: 'Reducir para ajustar',

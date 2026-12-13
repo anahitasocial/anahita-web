@@ -43,7 +43,6 @@ export default {
     position: '{{index}} sur {{total}}',
     next: 'Publication suivante',
     previous: 'Publication précédente',
-    viewPost: 'Voir la publication',
     open: 'Visionneuse',
     zoomIn: 'Zoomer à la taille réelle',
     zoomOut: 'Dézoomer pour ajuster',

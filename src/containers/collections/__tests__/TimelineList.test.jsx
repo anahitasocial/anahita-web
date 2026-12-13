@@ -196,7 +196,7 @@ describe('a timeline in the light box, as a carousel', () => {
       );
     });
     const links = [...document.querySelectorAll('[aria-roledescription=slide] a')]
-      .filter((link) => { return link.textContent === 'View post'; });
+      .filter((link) => { return link.textContent === 'View'; });
     expect(links.map((link) => { return link.getAttribute('href'); })).toEqual(['/notes/1-ceres/', '/notes/2-tycho/']);
     expect(links.map((link) => { return link.getAttribute('tabindex'); })).toEqual(['-1', '0']);
     // None in the bar any more.
