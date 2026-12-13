@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 import MenuItem from '@mui/material/MenuItem';
-// View, everywhere: a page with an eye, not the eye alone, which is Show
-// and Hide and who can see (the user, 2026-12-13).
-import ViewIcon from '@mui/icons-material/PreviewOutlined';
+// View, everywhere: the eye, which reads at a glance where the page with an
+// eye was hard to make out (the user, 2026-12-13).
+import ViewIcon from '@mui/icons-material/VisibilityOutlined';
 
 import MenuItemLabel from '../../../components/MenuItemLabel';
 import i18n from '../../../languages';

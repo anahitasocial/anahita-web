@@ -3062,8 +3062,10 @@ collection, a timeline's card and the light box. A card opens the light
 box, and the post's date, the one other way to its page, is not seen as a
 link (the user, 2026-12-13). It is not there on the post's own page.
 Every View that opens something, a post, a profile photo or a cover
-photo, has the same icon, `PreviewOutlined`, a page with an eye: the eye
-alone is Show and Hide, and who can see, already (the user, 2026-12-13).
+photo, has the same icon, `VisibilityOutlined`, the eye: the page with an
+eye it had first was hard to make out (the user, 2026-12-13). The View
+button on a timeline's light box is in the text's own colour, not the
+primary one.
 
 ### The bar on a mobile
 

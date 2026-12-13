@@ -2,7 +2,7 @@ import React, {
   useCallback, useEffect, useLayoutEffect, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
-import ViewIcon from '@mui/icons-material/PreviewOutlined';
+import ViewIcon from '@mui/icons-material/VisibilityOutlined';
 import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
@@ -460,14 +460,15 @@ const TimelineViewer = ({
                     {/* The post on its own page: on top of its card, in
                         its corner, on its own surface so that a picture
                         under it does not hide it (the user, 2026-12-12):
-                        View, with its icon, as in a post's menu (the
-                        user, 2026-12-13). Only the card on show's is
-                        pressed. */}
+                        View, with its icon, as in a post's menu, in the
+                        text's own colour (the user, 2026-12-13). Only the
+                        card on show's is pressed. */}
                     <Button
                       component={RouterLink}
                       to={utils.node.getURL(post)}
                       tabIndex={current ? 0 : -1}
                       size="small"
+                      color="inherit"
                       startIcon={<ViewIcon />}
                       sx={{
                         ...ON_CARD,

@@ -11,7 +11,7 @@ import MenuItem from '@mui/material/MenuItem';
 import CircularProgress from '@mui/material/CircularProgress';
 import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
-import ViewIcon from '@mui/icons-material/PreviewOutlined';
+import ViewIcon from '@mui/icons-material/VisibilityOutlined';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 import FocusIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 import FocalPointDialog from '../../../components/FocalPointDialog';

@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- View has the eye for its icon wherever it is, easier to make out than
+  the page with an eye it had, and View on a timeline's light box is in
+  the text's colour, not the primary one.
+
 ## v1.9.0 Birth, 2026-12-13
 
 Works with Anahita Services v1.16.5 or later.
