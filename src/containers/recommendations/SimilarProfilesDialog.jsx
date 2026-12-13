@@ -91,12 +91,13 @@ export const SimilarRow = ({ profile, kind, onDismiss = null }) => {
           <DismissButton small onClick={onDismiss} />
         </Box>}
     >
-      {/* A small photo, 32 pixels, leaving the name room in the narrow
-          column beside a profile's posts (the user, 2026-12-13). */}
+      {/* A small photo, 40 pixels, MUI's own Avatar size, leaving the
+          name room in the narrow column beside a profile's posts (the
+          user, 2026-12-13). */}
       <ListItemAvatar
         sx={{
-          minWidth: 48,
-          '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 14 },
+          minWidth: 56,
+          '& .MuiAvatar-root': { width: 40, height: 40, fontSize: 16 },
         }}
       >
         <ActorAvatar actor={profile} linked />
