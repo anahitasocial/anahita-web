@@ -78,7 +78,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   top, with no line under them.
 - People and groups are one list each, on their pages and on Explore:
   those on this server first, then those from other servers, each with
-  its whole handle (`@ana@social.example`). People had Local and Remote
+  its whole handle, its server's name included. People had Local and Remote
   tabs; groups on other servers were on no list, and now are when
   somebody here follows them. An administrator no longer sees a "Joined"
   date on a profile from another server. Needs Anahita Services v1.16.2.
