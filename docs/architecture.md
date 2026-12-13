@@ -1231,7 +1231,8 @@ a request that fails as it does without the service
    three, above its posts on a mobile. Related posts are rows as Cited by
    has them (`components/Citations.jsx`, `PostRow`). A similar profile's
    row is its photo, its name and its handle, with no reason: who to
-   follow needs no case made for them (the user, 2026-12-13). For somebody
+   follow needs no case made for them; and never one the viewer follows
+   already (the user, 2026-12-13). For somebody
    signed in, under the handle is its Follow button (`controls/Follow.jsx`,
    small and outlined), + Follow, + Follow back or Following, from the
    viewer's follow state the answer carries, none for an event, as on
