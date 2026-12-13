@@ -9,36 +9,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
-### Added
-
-- **A profile's Photos card** has Carousel and Grid, three rows of three
-  squares, in its header, and Slide show, its nine photos one after
-  another, full screen.
-
-### Changed
-
-- See all on Related posts turns into a spinner while every related post
-  is read, until the light box opens.
-- Profile photos in notifications are 48 pixels on the Notifications
-  page and 40, MUI's own size, in the bell's popup, on every screen.
-- View has one icon wherever it is, a page with an eye, and a timeline's
-  light box says View, with it, in place of View post.
-- Every notification is as high as the next: + Follow back and Reply are
-  a small button at the row's end, after the time on a mobile, and the
-  words two lines at most.
-
-### Fixed
-
-- The slide show shows a photo from before this platform, which may have
-  no large copy, at the next size down, as the light box does, and not
-  as a broken image.
-
-## v1.9.0 Birth, 2026-12-12
+## v1.9.0 Birth, 2026-12-13
 
 Works with Anahita Services v1.16.5 or later.
 
 ### Added
 
+- **A profile's Photos card** has Carousel and Grid, three rows of three
+  squares, in its header, and Slide show, its nine photos one after
+  another, full screen.
 - **One column on Explore and Recommendations:** on a wide screen, the
   pair of buttons Home has: columns, the tabs above, or one column, the
   page's header as wide as it and the tabs beside it. Each page keeps its
@@ -96,23 +75,18 @@ Works with Anahita Services v1.16.5 or later.
   them.
   Needs Anahita Services v1.16.2.
 
-### Fixed
-
-- **The composer** sits close above a link's preview, as it does above a
-  photo or a video, with no empty lines between them.
-- The Administering tab of Groups and Channels lists only what you look
-  after. It listed every group or channel. Needs Anahita Services v1.16.2.
-- The Following tab of Groups lists only the groups you follow, here and
-  on other servers. It listed every group. Needs Anahita Services v1.16.2.
-- In every list, a long name is cut short before the buttons at the end
-  of its row (Follow, Unblock, Undo), in any language. It could run under
-  them, as in a post's Interactions.
-
 ### Changed
 
+- See all on Related posts turns into a spinner while every related post
+  is read, until the light box opens.
+- Profile photos in notifications are 48 pixels on the Notifications
+  page and 40, MUI's own size, in the bell's popup, on every screen.
+- Every notification is as high as the next: + Follow back and Reply are
+  a small button at the row's end, after the time on a mobile, and the
+  words two lines at most.
 - **View,** first in a post's menu wherever it is, in a feed, on a card,
   in a collection or a timeline and in the light box, goes to the post's
-  own page.
+  own page. It has one icon wherever it is, a page with an eye.
 - Delete is the last item of every menu, in red.
 - A timeline's card lights up whole when pointed at, its ⋮ in its corner.
 - A line between the rows of Cited by, Related posts, similar profiles
@@ -130,7 +104,7 @@ Works with Anahita Services v1.16.5 or later.
   tabs; groups on other servers were on no list, and now are when
   somebody here follows them. An administrator no longer sees a "Joined"
   date on a profile from another server. Needs Anahita Services v1.16.2.
-- A timeline's light box has **View post** on each card, where there was
+- A timeline's light box has **View** on each card, where there was
   a link icon. The photo theatre and a collection's viewer have none any
   more: closing them shows the post. Copy link is in Share.
 - A collection's viewer has no Home button in its bar any more: Close
@@ -142,6 +116,21 @@ Works with Anahita Services v1.16.5 or later.
 - **Cited by** has its own icon, lines joining into one, in place of the
   link icon a post's own links have; **Citations**, at the end of an
   article or a topic, has its mirror, one line splitting into many.
+
+### Fixed
+
+- The slide show shows a photo from before this platform, which may have
+  no large copy, at the next size down, as the light box does, and not
+  as a broken image.
+- **The composer** sits close above a link's preview, as it does above a
+  photo or a video, with no empty lines between them.
+- The Administering tab of Groups and Channels lists only what you look
+  after. It listed every group or channel. Needs Anahita Services v1.16.2.
+- The Following tab of Groups lists only the groups you follow, here and
+  on other servers. It listed every group. Needs Anahita Services v1.16.2.
+- In every list, a long name is cut short before the buttons at the end
+  of its row (Follow, Unblock, Undo), in any language. It could run under
+  them, as in a post's Interactions.
 
 ## v1.8.0 Birth, 2026-12-12
 

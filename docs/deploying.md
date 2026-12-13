@@ -20,7 +20,7 @@ on GitHub ("Works with Anahita Services v1.3.4 or later"). The web app has
 its own versions; the services lead, and it follows (the user, 2026-11-09).
 Every release, with its notes, is on
 [www.anahita.io/releases](https://www.anahita.io/releases/), read from the
-changelogs by their headings (`## v1.9.0 Birth, 2026-12-12`), so those keep
+changelogs by their headings (`## v1.9.0 Birth, 2026-12-13`), so those keep
 their form. Build the tag, `v1.9.0` for example. The `main` branch goes with the
 services' `main`, and may call routes that their last Birth release does
 not have. See
