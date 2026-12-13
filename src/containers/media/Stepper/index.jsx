@@ -46,6 +46,7 @@ const MediaStepper = ({
   startFile = 0,
   onEdited = null,
   onStep = null,
+  origin = '',
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -240,6 +241,7 @@ const MediaStepper = ({
         handleCancel={handleCancel}
         handleOnChange={handleOnChange}
         handleOnSubmit={handleOnSubmit}
+        origin={origin}
       />
     </StepGlide.Provider>
   );
@@ -270,6 +272,8 @@ MediaStepper.propTypes = {
   onEdited: PropTypes.func,
   // Told the post on show, and which of its photos, as it steps.
   onStep: PropTypes.func,
+  // Where the posts come from, atop it (Stepper.jsx).
+  origin: PropTypes.string,
 };
 
 const mapStateToProps = (namespace) => {

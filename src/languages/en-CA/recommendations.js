@@ -59,6 +59,9 @@ export default {
   // Related posts under a post, and similar profiles on a profile
   // (roadmap row 215): each with why, from the graph alone.
   similar: {
+    seeAll: 'See all',
+    // Atop the light box See all opens, what its posts are related to.
+    relatedTo: 'Related to {{title}}',
     posts: 'Related posts',
     person: 'Similar people',
     group: 'Similar groups',

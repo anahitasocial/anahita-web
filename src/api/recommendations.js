@@ -41,8 +41,10 @@ const setDismissed = (actor, isDismissed) => {
 
 // The posts related to a post, of any kind, and the profiles similar to a
 // profile, of its own kind (roadmap row 215): up to six, each with why.
-const relatedPosts = (post) => {
-  return axios.get(`/recommendations/related/posts/${post.id}`);
+// A page of them, nine unless asked otherwise, best first; `kind: 'photo'`
+// for the photo posts among them alone. `total` counts every kind.
+const relatedPosts = (post, { start = 0, limit = 9, kind } = {}) => {
+  return axios.get(`/recommendations/related/posts/${post.id}`, { params: { start, limit, kind } });
 };
 
 const similarProfiles = (actor) => {

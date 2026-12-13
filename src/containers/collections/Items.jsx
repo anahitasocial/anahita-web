@@ -103,6 +103,7 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             startFile={viewingPhoto}
             onStep={(id, at) => { setViewing(id, at); }}
             items={given}
+            origin={collection.title || ''}
             // Edit in its ⋮ saves the post through its own kind, then the
             // collection's posts are read again.
             onEdited={() => { announceItemsChanged(collection.id); }}

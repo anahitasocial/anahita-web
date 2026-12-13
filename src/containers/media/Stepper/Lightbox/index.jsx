@@ -32,6 +32,8 @@ MediumStepperLightbox.propTypes = {
   // The picture alone in the window, and the way there and back (row 202).
   alone: PropTypes.bool,
   toggleAlone: PropTypes.func,
+  // Where the posts come from, atop it on a mobile (Immersive.jsx).
+  origin: PropTypes.string,
 };
 
 export default MediumStepperLightbox;

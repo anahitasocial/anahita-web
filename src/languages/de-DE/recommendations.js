@@ -59,6 +59,9 @@ export default {
   // Ähnliche Beiträge unter einem Beitrag, ähnliche Profile auf einem
   // Profil (Zeile 215 der Roadmap).
   similar: {
+    seeAll: 'Alle ansehen',
+    // Atop the light box See all opens, what its posts are related to.
+    relatedTo: 'Verwandt mit {{title}}',
     posts: 'Verwandte Beiträge',
     person: 'Ähnliche Personen',
     group: 'Ähnliche Gruppen',

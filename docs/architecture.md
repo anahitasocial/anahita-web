@@ -1200,7 +1200,19 @@ a request that fails as it does without the service
    "Also about #lichens", "The same admins"). **Related posts**, of any
    kind, are a card beside a post, under Cited by, on its own page, and not
    on a collection's, whose posts are its own; a post's page has its side
-   column when there are some. **Similar people**, **groups**, **events** or
+   column when there are some. Whatever kind of post it is beside, its
+   related photos (`kind=photo`) are a grid of pictures, three a row, nine
+   at most, and with fewer the full rows there are, never one half full
+   (`picturesShown`; the user, 2026-12-13), each opening its post, and up
+   to three of other kinds (`kind=other`) are rows under it, their text
+   alone, with no picture (`avatar={false}`). A photo behind a content
+   warning is not in the grid; when none of them is a picture, the photos
+   are rows too. See all, when there are more, opens every
+   one of them, a hundred at most, by how related they are, whatever their
+   kind, in the light box a collection's posts open in (`media/Stepper`,
+   given the posts), from the most related, its bar saying "Related to"
+   the post; no new kind of view (the user, 2026-12-13). Both cards are
+   marked by two circles that overlap, what two things share. **Similar people**, **groups**, **events** or
    **channels**, of the profile's own kind, are its last card, three of
    them on a mobile, above its posts. Rows as Cited by has them
    (`components/Citations.jsx`, `CitationRow` and `PostRow`); for visitors
@@ -2177,6 +2189,11 @@ middle click on the title still opens the post's page in a new tab. The
 stepper is given
 that list (`items` on `media/Stepper`) rather than a namespace's from the
 store; given, it has no Edit, which goes through a namespace's own actions.
+Its bar says where the posts come from (`origin`): the collection's title,
+or "Related to An Unquiet Mind" for a post's related posts, in place of
+the post's own title, which is beside it already, and on a mobile over the
+picture (`Lightbox/Immersive.jsx`); with no origin, as on a profile's
+posts, the post's title (the user, 2026-12-13).
 
 ### Narrowing a collection
 

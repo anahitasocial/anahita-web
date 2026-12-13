@@ -59,6 +59,9 @@ export default {
   // Publicações relacionadas sob uma publicação, perfis semelhantes em um
   // perfil (linha 215 do roteiro).
   similar: {
+    seeAll: 'Ver todas',
+    // Atop the light box See all opens, what its posts are related to.
+    relatedTo: 'Relacionado a {{title}}',
     posts: 'Publicações relacionadas',
     person: 'Pessoas semelhantes',
     group: 'Grupos semelhantes',

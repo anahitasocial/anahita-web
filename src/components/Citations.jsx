@@ -61,9 +61,10 @@ const CitationRow = ({
   return (
     <ListItem disablePadding secondaryAction={menu}>
       <ListItemButton {...link} alignItems="flex-start" sx={{ borderRadius: 1 }}>
-        <ListItemAvatar>
-          {loading ? <Skeleton variant="circular" width={40} height={40} /> : avatar}
-        </ListItemAvatar>
+        {avatar !== false &&
+          <ListItemAvatar>
+            {loading ? <Skeleton variant="circular" width={40} height={40} /> : avatar}
+          </ListItemAvatar>}
         <ListItemText
           primary={loading ? <Skeleton width="70%" /> : primary}
           secondary={loading ? <Skeleton width="40%" /> : secondary}
@@ -84,7 +85,8 @@ CitationRow.propTypes = {
   url: PropTypes.string.isRequired,
   // Its path here, for one within Anahita; none for a page elsewhere.
   to: PropTypes.string,
-  avatar: PropTypes.node,
+  // Its picture; false for none, the text the row's whole width.
+  avatar: PropTypes.oneOfType([PropTypes.node, PropTypes.oneOf([false])]),
   primary: PropTypes.node,
   secondary: PropTypes.node,
   // Still being read: its place is kept, the same height.
@@ -196,13 +198,15 @@ export const kindOf = (post) => {
 // A post that cites one, in Cited by: what it is called or opens with, and
 // under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
 // @rastin" (the user, 2026-12-07).
-const PostRow = ({ post, menu = null, secondary = '' }) => {
+const PostRow = ({
+  post, menu = null, secondary = '', avatar = null,
+}) => {
   const author = getAuthor(post);
   return (
     <CitationRow
       url={getURL(post)}
       to={getURL(post)}
-      avatar={author && <ActorAvatar actor={author} />}
+      avatar={avatar === null ? author && <ActorAvatar actor={author} /> : avatar}
       primary={post.title || excerptOf(post.content, 160)}
       secondary={secondary || [kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
       menu={menu}
@@ -217,6 +221,9 @@ PostRow.propTypes = {
   menu: PropTypes.node,
   // In place of its kind and author: why it is related (Related.jsx).
   secondary: PropTypes.string,
+  // In place of its author's photo; false for none, the text the row's
+  // whole width (Related.jsx).
+  avatar: PropTypes.oneOfType([PropTypes.node, PropTypes.oneOf([false])]),
 };
 
 // The addresses a text cites, each once, in the order they come: every

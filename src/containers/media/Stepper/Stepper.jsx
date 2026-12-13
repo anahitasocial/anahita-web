@@ -95,6 +95,7 @@ const MediaStepperView = ({
   handleCancel,
   handleOnChange,
   handleOnSubmit,
+  origin = '',
 }) => {
   const title = getTitle(medium);
   // On a mobile the lightbox has the whole screen, its own bars over the
@@ -140,7 +141,9 @@ const MediaStepperView = ({
           variant="subtitle1"
           className={classes.title}
         >
-          {title}
+          {/* Where the posts come from, when they come from somewhere: the
+              post's own title is beside it already (the user, 2026-12-13). */}
+          {origin || title}
         </Typography>
         {itemCount > 1 && index > -1 &&
           <Typography variant="body2" className={classes.position}>
@@ -153,6 +156,7 @@ const MediaStepperView = ({
       {hasBar && <Divider />}
       <Lightbox
         medium={medium}
+        origin={origin}
         handleClose={handleClose}
         alone={alone}
         toggleAlone={canAlone ? toggleAlone : null}
@@ -240,6 +244,9 @@ MediaStepperView.propTypes = {
   handleCancel: PropTypes.func.isRequired,
   handleOnChange: PropTypes.func.isRequired,
   handleOnSubmit: PropTypes.func.isRequired,
+  // Where the posts stepped through come from, atop it: a collection's
+  // title, "Related to …". The post's own title when there is none.
+  origin: PropTypes.string,
 };
 
 export default withStyles(MediaStepperView, styles);

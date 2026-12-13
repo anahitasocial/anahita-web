@@ -157,6 +157,7 @@ const Immersive = ({
   handleNext,
   handlePrev,
   handleClose,
+  origin = '',
 }) => {
   const fileCount = photoFiles.countOf(medium);
   const hasRow = fileCount > 1;
@@ -341,7 +342,12 @@ const Immersive = ({
             >
               <CloseIcon />
             </IconButton>
-            <Typography variant="body2" sx={{ flex: 1, fontVariantNumeric: 'tabular-nums' }} aria-live="polite">
+            {/* Where the posts come from (Stepper.jsx), then which of the
+                post's photos this is. */}
+            <Typography variant="body2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+              {picture.isZoomed ? '' : origin}
+            </Typography>
+            <Typography variant="body2" sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }} aria-live="polite">
               {hasRow && !picture.isZoomed ?
                 i18n.t('photos:slides.position', { index: fileIndex + 1, total: fileCount }) :
                 ''}
@@ -539,6 +545,7 @@ Immersive.propTypes = {
   handleNext: PropTypes.func.isRequired,
   handlePrev: PropTypes.func.isRequired,
   handleClose: PropTypes.func.isRequired,
+  origin: PropTypes.string,
 };
 
 export default withStyles(Immersive, styles);

@@ -362,7 +362,7 @@ const MediumReadDefault = ({
     <>
       {locations}
       <CitedByTab medium={medium} titled />
-      <RelatedPosts answer={related} />
+      <RelatedPosts answer={related} medium={medium} />
     </>
   );
 

@@ -11,12 +11,19 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
-- **Related posts and similar profiles:** beside a post, up to six
-  related posts, found in the same collections, cited by the same
+- **Related posts and similar profiles:** beside a post, three related
+  posts, found in the same collections, cited by the same
   articles, or with the same rare hashtags or location; on a profile,
   similar people, groups, events or channels, of its own kind. Each says
   why, from what people did here, with no model and nothing tracked.
-  Needs Anahita Services v1.17.0.
+  Related photos are a grid of up to nine pictures, with up to three
+  other posts under it, each row its text alone. See all
+  steps through every one, up to a hundred, by how related they are, in
+  the light box a collection opens in. Needs Anahita
+  Services v1.16.2.
+- The light box says where its posts come from, atop it: a collection's
+  title, or "Related to" the post, in place of the post's own title,
+  which is beside it already.
 - **Keyboard and screen readers:** a ring shows where the keyboard is on
   every button, link and tab, and the caret in a field; "Skip to content" comes first on every
   page; a field's error, loading and alerts are said by a screen reader;
