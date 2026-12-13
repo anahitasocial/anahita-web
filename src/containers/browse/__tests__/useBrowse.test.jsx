@@ -23,7 +23,12 @@ const listStore = () => {
         const byId = { ...state.items.byId };
         action.ids.forEach((id) => { byId[id] = { id }; });
         return {
-          ...state, isFetching: false, total: action.total, items: { byId, allIds },
+          ...state,
+          isFetching: false,
+          total: action.total,
+          items: { byId, allIds },
+          skipped: (state.skipped || 0) + (action.skipped || 0),
+          shortPage: Boolean(action.shortPage),
         };
       }
       case 'FAIL':
@@ -194,5 +199,29 @@ describe('useBrowse', () => {
     act(() => { root.unmount(); });
     expect(asked.map((a) => { return a.type; })).toContain('RESET');
     root = createRoot(box);
+  });
+
+  // Posts a Hide word filter matched are left out by the server, and
+  // counted as read (anahita-services row 211).
+  it('reads past a page the viewer\'s word filters left almost empty', () => {
+    const { store, asked } = listStore();
+    draw(store);
+    act(() => {
+      store.dispatch({
+        type: 'ANSWER', ids: ids(1, 3), total: 45, skipped: 17, shortPage: true,
+      });
+    });
+    expect(browsed(asked).map((p) => { return p.start; })).toEqual([0, 20]);
+  });
+
+  it('counts what was hidden as read, so that a counted list ends', () => {
+    const { store } = listStore();
+    draw(store);
+    act(() => {
+      store.dispatch({
+        type: 'ANSWER', ids: ids(1, 19), total: 20, skipped: 1,
+      });
+    });
+    expect(result.hasMore).toBe(false);
   });
 });

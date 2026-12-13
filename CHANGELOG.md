@@ -11,6 +11,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- **Word filters,** in Settings › Content: words and phrases you would
+  rather not see, each filter with its name, the places it applies, what
+  it does and when it ends. Warn folds a post to one line, "Filtered:
+  Spoilers", Blur blurs its photos and videos, and Hide leaves it out.
+  **Filter**, in the menu of a post or a reply, puts that post in one of
+  your filters, or a new one.
 - A timeline's light box has a link on top of each post, in its corner,
   to the post's own page.
 - Add to collection and Add to timeline offer every channel, group and

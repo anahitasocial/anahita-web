@@ -21,13 +21,19 @@ const { LIMIT } = APP.BROWSE;
 // No error here: a feed that cannot be read says why in its own place, not
 // in an alert as well (`failed` below).
 const select = (state) => {
-  const { feed_custom: items, hasMore, isFetching } = state.feedCustom;
-  return { items, hasMore, isFetching };
+  const {
+    feed_custom: items, hasMore, isFetching, skipped, shortPage,
+  } = state.feedCustom;
+  return {
+    items, hasMore, isFetching, skipped, shortPage,
+  };
 };
 
-// The next page begins after what is held, as new posts go on top.
+// The next page begins after what is held, as new posts go on top; and
+// after the last one all the same when a page was all hidden, as 0 would
+// begin again.
 const nextStart = (start, held) => {
-  return held;
+  return Math.max(held, start + 1);
 };
 
 // A custom feed's posts.

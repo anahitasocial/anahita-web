@@ -25,6 +25,7 @@ import warnings from '../../utils/warnings';
 import ControlDelete from '../controls/Delete';
 import ControlPin from '../controls/medium/Pin';
 import useMute from '../controls/useMute';
+import useFilterPost from '../wordFilters/useFilterPost';
 import ControlBlockFromOwner from '../controls/BlockFromOwner';
 import ControlSave from '../controls/medium/Save';
 import { DownloadMenuItem, DownloadSwitchMenuItem } from '../controls/medium/Download';
@@ -96,6 +97,8 @@ const MediaMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, medium.author);
   const report = useReport(viewer, medium);
+  // Put in one of the viewer's word filters (row 211).
+  const filter = useFilterPost(viewer, medium);
   // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, medium);
   // Or in one of their timelines, at its own date (decision 57).
@@ -317,6 +320,17 @@ const MediaMenu = ({
               {mute.label}
             </MenuItemLabel>
           </MenuItem>}
+        {filter.canFilter &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              filter.open();
+            }}
+          >
+            <MenuItemLabel icon={filter.icon}>
+              {filter.label}
+            </MenuItemLabel>
+          </MenuItem>}
         {report.canReport &&
           <MenuItem
             onClick={() => {
@@ -335,6 +349,7 @@ const MediaMenu = ({
       {locate.dialog}
       {arrange.dialog}
       {mute.dialog}
+      {filter.dialog}
       <PostActivity
         post={medium}
         open={isShowingActivity}

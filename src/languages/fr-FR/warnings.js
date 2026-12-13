@@ -33,6 +33,8 @@ export default {
   notSaved: 'L’avertissement n’a pas pu être enregistré.',
   // A post the reader chose to hide, as one line in a list.
   hidden: 'Masqué : {{ warning }}',
+  // A post one of the reader's word filters folds (row 211).
+  filtered: 'Filtré : {{ name }}',
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Avertissements',

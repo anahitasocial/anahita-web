@@ -37,6 +37,7 @@ import RepostsOnProfile from './RepostsOnProfile';
 import DownloadDefault from './DownloadDefault';
 import QuotePolicy from './QuotePolicy';
 import ContentChoices from './ContentChoices';
+import WordFilters from './WordFilters';
 import GraphAccess from './GraphAccess';
 import SearchEngines from './SearchEngines';
 import CameraDetails from './CameraDetails';
@@ -175,6 +176,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
     [ITEMS.MOVING]: <ActorMoving />,
     [ITEMS.NOTIFICATIONS]: <ActorNotificationChoices />,
     [ITEMS.CONTENT_CHOICES]: <ContentChoices />,
+    [ITEMS.WORD_FILTERS]: <WordFilters />,
     [ITEMS.BLUESKY]: <ActorBluesky />,
     [ITEMS.PERMISSIONS]: <ActorPermissions />,
     // Administration. Every one of these takes the actor being looked

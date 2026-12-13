@@ -16,10 +16,10 @@ import ActorDefault from '../../../proptypes/ActorDefault';
 
 const select = (state) => {
   const {
-    feed_actor: items, hasMore, error, isFetching,
+    feed_actor: items, hasMore, error, isFetching, skipped, shortPage,
   } = state.feedActor;
   return {
-    items, hasMore, error, isFetching,
+    items, hasMore, error, isFetching, skipped, shortPage,
   };
 };
 

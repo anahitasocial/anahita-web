@@ -48,6 +48,9 @@ export const ITEMS = {
   NOTIFICATIONS: 'notifications',
   // Show, Warn or Hide for each kind of content warning.
   CONTENT_CHOICES: 'contentChoices',
+  // The viewer's word filters: posts with words they would rather not
+  // see, folded, blurred or left out (anahita-services row 211).
+  WORD_FILTERS: 'wordFilters',
   PERMISSIONS: 'permissions',
   // A group's or an event's rules, ticked before following or answering it
   // (roadmap row 102, part 5).

@@ -32,8 +32,12 @@ const MediaBrowse = ({
       browse: (params) => { return actions[namespace].browse(params, namespace); },
       reset: () => { return actions[namespace].reset(namespace); },
       select: (state) => {
-        const { total, isFetching } = state[namespace];
-        return { items: state[namespace][namespace], total, isFetching };
+        const {
+          total, isFetching, skipped, shortPage,
+        } = state[namespace];
+        return {
+          items: state[namespace][namespace], total, isFetching, skipped, shortPage,
+        };
       },
     };
   }, [namespace]);
@@ -42,7 +46,7 @@ const MediaBrowse = ({
   // anew each time it draws.
   const queryKey = JSON.stringify(queryFilters);
   const {
-    items, total, answered, next,
+    items, hasMore, answered, next,
   } = useBrowse({
     ...list,
     params: queryFilters,
@@ -96,10 +100,10 @@ const MediaBrowse = ({
         namespace={namespace}
         tab={tab}
         viewer={viewer}
-        total={total}
+        hasMore={hasMore}
         fetchList={next}
         handleView={handleView}
-        isEmpty={answered && !error && total === 0 && drafts.length === 0}
+        isEmpty={answered && !error && !hasMore && items.allIds.length === 0 && drafts.length === 0}
       />
     </>
   );

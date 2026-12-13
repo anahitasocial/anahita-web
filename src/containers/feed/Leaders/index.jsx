@@ -32,10 +32,10 @@ const peek = () => {
 
 const select = (state) => {
   const {
-    feed_leaders: items, hasMore, error, isFetching,
+    feed_leaders: items, hasMore, error, isFetching, skipped, shortPage,
   } = state.feedLeaders;
   return {
-    items, hasMore, error, isFetching,
+    items, hasMore, error, isFetching, skipped, shortPage,
   };
 };
 

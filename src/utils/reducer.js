@@ -126,6 +126,57 @@ const savedChanged = (list, id, saved) => {
   return { ...list, byId, current };
 };
 
+// The list after the viewer put a post in one of their word filters
+// (anahita-services row 211): a Hide filter takes it out, and reposts of
+// it; Warn or Blur adds the filter to what it matched, on the post and on
+// every repost of it. The post's own page is never filtered: `current`
+// stays as it was.
+const filteredChanged = (list, id, match) => {
+  if (!list || !list.byId || !list.allIds || !id || !match) {
+    return list;
+  }
+
+  const byId = { ...list.byId };
+  const add = (post) => {
+    const kept = (post.filtered || []).filter((other) => { return other.id !== match.id; });
+    return { ...post, filtered: [...kept, match] };
+  };
+
+  if (match.action === 'hide') {
+    const gone = list.allIds.filter((key) => {
+      const item = byId[key];
+      return Boolean(item) && (item.id === id || Boolean(item.parent && item.parent.id === id));
+    });
+    if (gone.length === 0) {
+      return list;
+    }
+    gone.forEach((key) => { delete byId[key]; });
+    return {
+      ...list,
+      byId,
+      allIds: list.allIds.filter((key) => { return !gone.includes(key); }),
+    };
+  }
+
+  let changed = false;
+  Object.keys(byId).forEach((key) => {
+    const item = byId[key];
+    if (!item) {
+      return;
+    }
+    if (item.id === id) {
+      byId[key] = add(item);
+      changed = true;
+    }
+    if (item.parent && item.parent.id === id) {
+      byId[key] = { ...byId[key], parent: add(item.parent) };
+      changed = true;
+    }
+  });
+
+  return changed ? { ...list, byId } : list;
+};
+
 // The list after the viewer liked a post, or took the like back: the mark
 // and the count on every copy of that post in the list, the post itself and
 // a post a feed item reposts. One post shows twice when it is in the feed
@@ -202,5 +253,6 @@ export default {
   deleteItem,
   pinChanged,
   savedChanged,
+  filteredChanged,
   likeChanged,
 };

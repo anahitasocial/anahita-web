@@ -32,13 +32,12 @@ const MediaList = ({
   namespace,
   tab = '',
   viewer,
-  total,
+  hasMore,
   fetchList,
   handleView,
   isEmpty = false,
 }) => {
   const { classes } = useStyles();
-  const hasMore = total > items.allIds.length;
 
   if (isEmpty) {
     return <EmptyList icon={tabIcon(tab || namespace)} />;
@@ -101,7 +100,9 @@ MediaList.propTypes = {
   // The profile's tab, where it is not the namespace's (`audio`).
   tab: PropTypes.string,
   viewer: PersonType.isRequired,
-  total: PropTypes.number.isRequired,
+  // Whether there is more to read: useBrowse's answer, which counts the
+  // posts a word filter hid as read.
+  hasMore: PropTypes.bool.isRequired,
   fetchList: PropTypes.func.isRequired,
   handleView: PropTypes.func.isRequired,
   isEmpty: PropTypes.bool,

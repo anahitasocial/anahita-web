@@ -23,7 +23,7 @@ import warnings from '../../utils/warnings';
 // open. `item` is what useReplyItem gives: which items are there, and the
 // menu's own state. Only the items that will work are in it, in this order:
 // the original elsewhere, Edit, the content warning, Hide or Show, Delete,
-// blocking from the group, Mute, Report.
+// blocking from the group, Mute, Filter, Report.
 const ReplyMenu = ({
   reply,
   item,
@@ -33,7 +33,7 @@ const ReplyMenu = ({
   blockFromOwnerLabel = '',
 }) => {
   const {
-    authorized, mute, report, warning,
+    authorized, mute, filter, report, warning,
   } = item;
 
   // Each item closes the menu, then does what it says.
@@ -73,6 +73,12 @@ const ReplyMenu = ({
       icon: mute.icon,
       label: mute.label,
       run: mute.toggle,
+    },
+    filter.canFilter && {
+      key: 'filter',
+      icon: filter.icon,
+      label: filter.label,
+      run: filter.open,
     },
     report.canReport && {
       key: 'report',
@@ -127,6 +133,7 @@ const ReplyMenu = ({
       </Menu>
       {report.dialog}
       {mute.dialog}
+      {filter.dialog}
       {item.canWarn &&
         <ContentWarningDialog
           open={item.isWarning}

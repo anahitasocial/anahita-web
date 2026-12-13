@@ -152,6 +152,7 @@ const ALL_SECTIONS = [
     // Theirs alone to choose.
     items: [
       { key: ITEMS.CONTENT_CHOICES, bare: false, viewerOnly: true },
+      { key: ITEMS.WORD_FILTERS, bare: false, viewerOnly: true },
     ],
   },
   {

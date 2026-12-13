@@ -46,8 +46,12 @@ const useStyles = makeStyles()((theme) => {
 // No error here: a search that failed says so in its own place, with Try
 // again, never in an alert as well.
 const select = (state) => {
-  const { search: items, isFetching, total } = state.search;
-  return { items, isFetching, total };
+  const {
+    search: items, isFetching, total, skipped, shortPage,
+  } = state.search;
+  return {
+    items, isFetching, total, skipped, shortPage,
+  };
 };
 
 // What was searched for, its results through useBrowse, drawn as cards in a

@@ -4,10 +4,12 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import FilterIcon from '@mui/icons-material/FilterAltOutlined';
 
 import i18n from '../languages';
 import contentChoices from '../utils/contentChoices';
 import warnings from '../utils/warnings';
+import wordFilters from '../utils/wordFilters';
 
 // What a post with a content warning shows until its reader chooses to see
 // it (anahita-services row 122): the warning, with its kind's icon, and
@@ -26,14 +28,35 @@ import warnings from '../utils/warnings';
 // 2): Show draws it as any other, Warn behind its warning, and Hide as one
 // line in a list (`collapsed`, HiddenLine). Where a post was opened on
 // purpose, its own page and the photo theatre, Hide is as Warn.
+//
+// The reader's word filters fold a post the same way (row 211): one a Warn
+// filter matches is one line, "Filtered: Spoilers", wherever it is listed;
+// one a Blur filter matches has its pictures blurred, and its words, with
+// nothing to blur, shown as they are. `byFilter` says the cover is the
+// filter's, for what it says. One View opens all of it.
 export const useWarning = (post) => {
   const choices = contentChoices.useContentChoices();
   const warning = warnings.of(post);
+  const filter = wordFilters.of(post);
   const id = post ? post.id : null;
   const [shownId, setShownId] = useState(null);
-  const { hidden, collapsed } = contentChoices.coverOf(choices, warning.kind, shownId === id);
+  const opened = shownId === id;
+  const chosen = contentChoices.coverOf(choices, warning.kind, opened);
+  let { hidden, collapsed } = chosen;
+  let byFilter = false;
+  if (!opened && filter.action === wordFilters.WARN) {
+    hidden = true;
+    collapsed = true;
+    byFilter = true;
+  } else if (!opened && !chosen.hidden && filter.action === wordFilters.BLUR
+    && warnings.hasMedia(post)) {
+    hidden = true;
+    byFilter = true;
+  }
   return {
     warning,
+    filter,
+    byFilter,
     hidden,
     collapsed,
     show: () => {
@@ -42,11 +65,26 @@ export const useWarning = (post) => {
   };
 };
 
+// What a cover says, and its icon: the filter's name, or the warning.
+const sayOf = (state) => {
+  if (state.byFilter) {
+    return i18n.t('warnings:filtered', { name: state.filter.names });
+  }
+  return warnings.say(state.warning, i18n.t.bind(i18n));
+};
+
+const iconOfState = (state, props) => {
+  if (state.byFilter) {
+    return <FilterIcon {...props} />;
+  }
+  return warnings.iconOf(state.warning.kind, props);
+};
+
 // A post the reader chose to hide, as one line where it would have been,
 // that opens it if pressed: it stays in the list, so the page holds as many
 // as it did.
 export const HiddenLine = ({ state }) => {
-  const { warning, show } = state;
+  const { show } = state;
   return (
     <Button
       fullWidth
@@ -55,13 +93,13 @@ export const HiddenLine = ({ state }) => {
         event.stopPropagation();
         show();
       }}
-      startIcon={warnings.iconOf(warning.kind, { fontSize: 'small' })}
+      startIcon={iconOfState(state, { fontSize: 'small' })}
       sx={{
         justifyContent: 'flex-start', textTransform: 'none', color: 'text.secondary', px: 2, py: 1,
       }}
     >
       <Typography variant="body2" noWrap component="span">
-        {i18n.t('warnings:hidden', { warning: warnings.say(warning, i18n.t.bind(i18n)) })}
+        {state.byFilter ? sayOf(state) : i18n.t('warnings:hidden', { warning: sayOf(state) })}
       </Typography>
     </Button>
   );
@@ -70,6 +108,8 @@ export const HiddenLine = ({ state }) => {
 HiddenLine.propTypes = {
   state: PropTypes.shape({
     warning: PropTypes.object,
+    filter: PropTypes.object,
+    byFilter: PropTypes.bool,
     show: PropTypes.func,
   }).isRequired,
 };
@@ -100,15 +140,15 @@ Blurred.propTypes = {
 };
 
 // The warning and View, said in the middle of what it lies over.
-const Notice = ({ warning, onView, dark = false }) => {
+const Notice = ({ state, onView, dark = false }) => {
   return (
     <Box sx={{
       display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, maxWidth: '100%',
     }}
     >
-      {warnings.iconOf(warning.kind, { fontSize: 'small', color: dark ? 'inherit' : 'action' })}
+      {iconOfState(state, { fontSize: 'small', color: dark ? 'inherit' : 'action' })}
       <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-        {warnings.say(warning, i18n.t.bind(i18n))}
+        {sayOf(state)}
       </Typography>
       <Button
         size="small"
@@ -124,7 +164,7 @@ const Notice = ({ warning, onView, dark = false }) => {
 };
 
 Notice.propTypes = {
-  warning: PropTypes.object.isRequired,
+  state: PropTypes.object.isRequired,
   onView: PropTypes.func.isRequired,
   dark: PropTypes.bool,
 };
@@ -134,7 +174,8 @@ Notice.propTypes = {
 // behind its own.
 export const WarningVeil = ({ post = null, state = null }) => {
   const own = useWarning(post);
-  const { warning, hidden, show } = state || own;
+  const shared = state || own;
+  const { hidden, show } = shared;
   if (!hidden) {
     return null;
   }
@@ -165,7 +206,7 @@ export const WarningVeil = ({ post = null, state = null }) => {
         event.stopPropagation();
       }}
     >
-      <Notice warning={warning} onView={show} dark />
+      <Notice state={shared} onView={show} dark />
     </Box>
   );
 };
@@ -203,7 +244,8 @@ const WarningCover = ({
   children,
 }) => {
   const own = useWarning(post);
-  const { warning, hidden, show } = state || own;
+  const shared = state || own;
+  const { warning, hidden, show } = shared;
 
   if (off) {
     return children;
@@ -245,7 +287,7 @@ const WarningCover = ({
           event.stopPropagation();
         }}
       >
-        <Notice warning={warning} onView={show} />
+        <Notice state={shared} onView={show} />
       </Box>
     </Box>
   );

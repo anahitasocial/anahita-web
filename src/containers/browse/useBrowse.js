@@ -16,13 +16,16 @@ const { LIMIT } = APP.BROWSE;
 //   reset()         its reset action, which empties it
 //   prepend(nodes)  its prepend action, for what is posted while it is open
 //   select(state)   its place in the store: { items, error, isFetching } and
-//                   either hasMore or total
+//                   either hasMore or total; a list of posts adds skipped
+//                   and shortPage, for the posts a word filter hides
+//                   (anahita-services row 211)
 //   params          what else the server is asked with, as the filters
 //   queryKey        what the list is of: when it changes, the list is emptied
 //                   and read again from its first page
 //   nextStart       where the next page begins, given the start and how many
-//                   are held; a page after the start unless said. The home
-//                   feed counts what it holds, as new posts go on top
+//                   are held, those hidden counted in; a page after the
+//                   start unless said. The home feed counts what it holds,
+//                   as new posts go on top
 //   failed          given a page the server refused, for a list that says
 //                   why in its own place; such a list leaves `error` out of
 //                   what it selects, so that no alert is shown as well
@@ -57,12 +60,15 @@ const useBrowse = ({
     total = 0,
     error = '',
     isFetching = false,
+    skipped = 0,
+    shortPage = false,
   } = useSelector(select, shallowEqual);
 
   const [page, setPage] = useState({ key: queryKey, start: 0 });
   const [tries, setTries] = useState(0);
   const start = page.key === queryKey ? page.start : 0;
-  const hasMore = said === undefined ? total > items.allIds.length : said;
+  // What the server left out is counted as read.
+  const hasMore = said === undefined ? total > items.allIds.length + skipped : said;
 
   // Whether the server has answered since the list was emptied: before that
   // it is empty because nothing has been read yet, not because there is
@@ -117,9 +123,17 @@ const useBrowse = ({
     if (isFetching || !hasMore) {
       return;
     }
-    const held = items.allIds.length;
+    const held = items.allIds.length + skipped;
     setPage({ key: queryKey, start: nextStart ? nextStart(start, held) : start + limit });
   };
+
+  // A page mostly hidden by the viewer's word filters, or all of it, is
+  // read past at once: there may be nothing on the screen to scroll.
+  useEffect(() => {
+    if (shortPage && answered && !isFetching && hasMore && !skip) {
+      next();
+    }
+  }, [shortPage, answered, isFetching]);
 
   return {
     items,

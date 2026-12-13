@@ -7,6 +7,7 @@ import warnings from '../../utils/warnings';
 import { useOnBluesky, useReplyStaysHere } from '../media/Composer/useOnFediverse';
 import useMute from '../controls/useMute';
 import useReport from '../reports/useReport';
+import useFilterPost from '../wordFilters/useFilterPost';
 
 const { getAuthor } = utils.node;
 
@@ -52,6 +53,8 @@ const useReplyItem = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133). Their
   // replies leave the thread when it is read again.
   const mute = useMute(reply.deleted ? null : viewer, author);
+  // Put in one of the viewer's word filters (row 211).
+  const filter = useFilterPost(reply.deleted ? null : viewer, reply);
   // Its content warning, changed by its writer (row 122), but not one the
   // administrators gave; or by a site administrator, as a moderator, on
   // anybody's reply (phase 4).
@@ -60,7 +63,7 @@ const useReplyItem = ({
   const canWarn = Boolean(onWarning && !reply.deleted &&
     (moderating || (authorized.edit && !warning.byModerator)));
   const hasMenu = authorized.edit || canWarn || authorized.delete || authorized.hide ||
-    canBlockFromOwner || mute.canMute || report.canReport || original;
+    canBlockFromOwner || mute.canMute || filter.canFilter || report.canReport || original;
 
   return {
     authorized,
@@ -73,6 +76,7 @@ const useReplyItem = ({
     original,
     canBlockFromOwner,
     mute,
+    filter,
     report,
     warning,
     moderating,

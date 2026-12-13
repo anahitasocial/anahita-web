@@ -6,6 +6,7 @@ const {
   deleteItem,
   pinChanged,
   savedChanged,
+  filteredChanged,
 } = utils.reducer;
 
 // A browse response is stale iff it was issued before the most recent reset —
@@ -43,6 +44,12 @@ export default (namespace, defaultNode) => {
     },
     total: 0,
     hasMore: true,
+    // How many the server read but left out, all pages together: posts a
+    // Hide word filter matched (anahita-services row 211). And whether the
+    // last page came back less than half full with more after it, which is
+    // then read past at once (containers/browse/useBrowse.js).
+    skipped: 0,
+    shortPage: false,
     lastResetId: 0,
     error: '',
     success: false,
@@ -95,6 +102,10 @@ export default (namespace, defaultNode) => {
           },
           total: action.total,
           hasMore: action.hasMore,
+          skipped: (state.skipped || 0) + (action.hasMore && action.limit ?
+            Math.max(action.limit - action.ids.length, 0) : 0),
+          shortPage: Boolean(action.hasMore && action.limit &&
+            action.ids.length < action.limit / 2),
           isFetching: false,
         };
       case `${namespace.toUpperCase()}_READ_SUCCESS`:
@@ -188,6 +199,11 @@ export default (namespace, defaultNode) => {
       // The viewer saved a post, or took it out of what they saved.
       case 'POST_SAVED_CHANGED': {
         const list = savedChanged(state[namespace], action.id, action.saved);
+        return list === state[namespace] ? state : { ...state, [namespace]: list };
+      }
+      // The viewer put a post in one of their word filters.
+      case 'POST_FILTERED': {
+        const list = filteredChanged(state[namespace], action.id, action.match);
         return list === state[namespace] ? state : { ...state, [namespace]: list };
       }
       default:

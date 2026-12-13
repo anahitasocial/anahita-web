@@ -56,6 +56,7 @@ import inbounds from './inbounds';
 import commons from './commons';
 import email from './email';
 import warnings from './warnings';
+import wordFilters from './wordFilters';
 
 export default {
   apps,
@@ -115,5 +116,6 @@ export default {
   inbounds,
   email,
   warnings,
+  wordFilters,
   commons,
 };

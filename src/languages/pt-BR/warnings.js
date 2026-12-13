@@ -33,6 +33,8 @@ export default {
   notSaved: 'Não foi possível salvar o aviso de conteúdo.',
   // A post the reader chose to hide, as one line in a list.
   hidden: 'Oculto: {{ warning }}',
+  // A post one of the reader's word filters folds (row 211).
+  filtered: 'Filtrado: {{ name }}',
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Avisos de conteúdo',

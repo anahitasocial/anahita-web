@@ -5,14 +5,17 @@ import { createRoot } from 'react-dom/client';
 import useReplyItem from '../useReplyItem';
 
 // What the reply's menu borrows from elsewhere, each with its own tests:
-// reporting, muting, the reader's own content choices and the networks the
-// viewer is on. Here they say no, unless a test says otherwise.
+// reporting, muting, word filters, the reader's own content choices and the
+// networks the viewer is on. Here they say no, unless a test says otherwise.
 const borrowed = { canMute: false, canReport: false };
 vi.mock('../../reports/useReport', () => {
   return { default: () => { return { canReport: borrowed.canReport }; } };
 });
 vi.mock('../../controls/useMute', () => {
   return { default: () => { return { canMute: borrowed.canMute }; } };
+});
+vi.mock('../../wordFilters/useFilterPost', () => {
+  return { default: () => { return { canFilter: false }; } };
 });
 vi.mock('../../media/Composer/useOnFediverse', () => {
   return {

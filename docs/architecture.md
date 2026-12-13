@@ -983,7 +983,22 @@ next note under it and "Show the thread" with how many notes it has
     `trainedAlgorithmicMedia` in its XMP or C2PA manifest
     (`utils/madeWithAI.js`, both ends of a large file), and when it is
     there chooses Made with AI, unless a warning is chosen already, and
-    says why (`usePostChoices`'s `noticeFiles`).
+    says why (`usePostChoices`'s `noticeFiles`). **Word filters**
+    (anahita-services row 211) fold posts the same way: the server sends
+    each post a filter of the viewer's matched with `filtered`, and
+    leaves out one a Hide filter matched. `useWarning` reads it through
+    `utils/wordFilters.js`: Warn is one line, "Filtered: Spoilers"
+    (`HiddenLine`), Blur blurs the photos and videos (`WarningCover`), and
+    a notification names the post that way (`NotificationMessage`). The
+    filters are in Settings › Content, after the content choices
+    (`actors/Settings/WordFilters.jsx`, its dialog
+    `wordFilters/FilterDialog.jsx`, `api.wordFilters`); **Filter**, in
+    the menu of a post or a reply (`wordFilters/useFilterPost.jsx`), puts
+    a post in one of them or a new one, and `POST_FILTERED` folds or takes
+    it out of the lists already open (`utils/reducer.js`,
+    `filteredChanged`). A page that Hide filters left less than half full,
+    with more after it, is read past at once, the posts left out counted
+    as read (`useBrowse`, `skipped` and `shortPage` in each list's store).
 
 13. **A post's menu in a feed** has Edit and Delete where the server says the
     viewer may (`authorized.edit`, `authorized.delete`, sent with each feed

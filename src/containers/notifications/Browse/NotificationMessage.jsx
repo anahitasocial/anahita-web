@@ -7,6 +7,7 @@ import { Trans } from 'react-i18next';
 import _ from '../../../utils/lodash';
 import utils from '../../../utils';
 import i18n from '../../../languages';
+import wordFilters from '../../../utils/wordFilters';
 
 const {
   getActorName,
@@ -40,7 +41,12 @@ const NotificationMessage = ({ notification }) => {
   const subject = getStorySubject(notification);
   // A profile with no name yet goes by its handle, as everywhere else.
   const subjectName = subject.id ? getActorName(subject) : i18n.t('actor:unknown');
-  const objectName = getStoryObjectName(notification) || '';
+  // A post one of the reader's Warn filters matches is named by the
+  // filter, not by its words (row 211); its link opens it whole.
+  const filter = wordFilters.of(notification);
+  const objectName = filter.action === wordFilters.WARN ?
+    i18n.t('warnings:filtered', { name: filter.names }) :
+    getStoryObjectName(notification) || '';
   const object = notification.object || {};
   const target = notification.target || {};
   const targetName = target.id ? (target.title || getActorName(target)) : i18n.t('actor:unknown');

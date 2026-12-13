@@ -23,6 +23,7 @@ import PostActivity from '../activity/PostActivity';
 import ControlFollow from '../controls/Follow';
 import ControlBlockFromOwner from '../controls/BlockFromOwner';
 import useMute from '../controls/useMute';
+import useFilterPost from '../wordFilters/useFilterPost';
 import useReport from '../reports/useReport';
 import useAddToCollection from '../collections/useAddToCollection';
 
@@ -69,6 +70,8 @@ const FeedItemMenu = ({
   // Whoever wrote it, unless it is the viewer (roadmap row 133).
   const mute = useMute(viewer, node.author);
   const report = useReport(viewer, node);
+  // Put in one of the viewer's word filters (row 211).
+  const filter = useFilterPost(viewer, node);
   // Put in one of the viewer's collections (roadmap row 66).
   const collect = useAddToCollection(viewer, node);
   // Or in one of their timelines, at its own date (decision 57).
@@ -182,6 +185,18 @@ const FeedItemMenu = ({
               {mute.label}
             </MenuItemLabel>
           </MenuItem>}
+        {filter.canFilter &&
+          <MenuItem
+            key={`feed-filter-${id}`}
+            onClick={() => {
+              handleClose();
+              filter.open();
+            }}
+          >
+            <MenuItemLabel icon={filter.icon}>
+              {filter.label}
+            </MenuItemLabel>
+          </MenuItem>}
         {report.canReport &&
           <MenuItem
             onClick={() => {
@@ -198,6 +213,7 @@ const FeedItemMenu = ({
       {collect.dialog}
       {toTimeline.dialog}
       {mute.dialog}
+      {filter.dialog}
       <PostActivity
         post={node}
         open={isShowingActivity}

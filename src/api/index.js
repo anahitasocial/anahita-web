@@ -9,6 +9,7 @@ import pins from './pins';
 import quotes from './quotes';
 import replies from './replies';
 import warnings from './warnings';
+import wordFilters from './wordFilters';
 import saved from './saved';
 import citations from './citations';
 import collections from './collections';
@@ -205,6 +206,7 @@ const apis = {
   email,
   username,
   warnings,
+  wordFilters,
 };
 
 namespaces.actors.forEach((ns) => {

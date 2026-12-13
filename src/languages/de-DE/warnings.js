@@ -33,6 +33,8 @@ export default {
   notSaved: 'Die Inhaltswarnung konnte nicht gespeichert werden.',
   // A post the reader chose to hide, as one line in a list.
   hidden: 'Ausgeblendet: {{ warning }}',
+  // A post one of the reader's word filters folds (row 211).
+  filtered: 'Gefiltert: {{ name }}',
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Inhaltswarnungen',
