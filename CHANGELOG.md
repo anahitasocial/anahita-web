@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- **A profile's Photos card** has Carousel and Grid, three rows of three
+  squares, in its header, and Slide show, its nine photos one after
+  another, full screen.
+
 ### Changed
 
 - Profile photos in notifications are one size on every screen, MUI's

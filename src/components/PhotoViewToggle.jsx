@@ -16,14 +16,24 @@ import {
   CAROUSEL,
   GRID,
   MASONRY,
+  PHOTO_VIEWS,
 } from '../containers/media/Read/usePhotoView';
 
 // How a post of several photos is shown on its own page, as a feed's
 // layout is chosen: icons, the chosen one in the text's colour and the
 // others quieter. After them, apart, Slide show, which is not a way of
 // laying the photos out but a thing to do with them (the user,
-// 2026-12-07).
-const PhotoViewToggle = ({ view, onChoose, onSlideshow = null }) => {
+// 2026-12-07). A profile's Photos card offers Carousel and Grid alone: a
+// masonry in a narrow card looks odd (the user, 2026-12-13).
+const LABELS = {
+  [CAROUSEL]: ['photos:views.carousel', CarouselIcon],
+  [MASONRY]: ['photos:views.masonry', MasonryIcon],
+  [GRID]: ['photos:views.grid', GridIcon],
+};
+
+const PhotoViewToggle = ({
+  view, onChoose, onSlideshow = null, views = PHOTO_VIEWS,
+}) => {
   const choice = (value, label, Icon) => {
     const chosen = view === value;
     return (
@@ -51,9 +61,10 @@ const PhotoViewToggle = ({ view, onChoose, onSlideshow = null }) => {
         aria-label={i18n.t('customFeeds:home.view')}
         sx={{ display: 'flex', gap: 1 }}
       >
-        {choice(CAROUSEL, i18n.t('photos:views.carousel'), CarouselIcon)}
-        {choice(MASONRY, i18n.t('photos:views.masonry'), MasonryIcon)}
-        {choice(GRID, i18n.t('photos:views.grid'), GridIcon)}
+        {views.map((each) => {
+          const [label, Icon] = LABELS[each];
+          return <React.Fragment key={each}>{choice(each, i18n.t(label), Icon)}</React.Fragment>;
+        })}
       </Box>
       {onSlideshow &&
         <>
@@ -76,6 +87,8 @@ PhotoViewToggle.propTypes = {
   view: PropTypes.string.isRequired,
   onChoose: PropTypes.func.isRequired,
   onSlideshow: PropTypes.func,
+  // Which views, in this order.
+  views: PropTypes.arrayOf(PropTypes.oneOf(PHOTO_VIEWS)),
 };
 
 export default PhotoViewToggle;

@@ -9,6 +9,10 @@ import CardActions from '@mui/material/CardActions';
 import PhotosIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import api from '../../../api';
 import PhotoSlides from '../../../components/PhotoSlides';
+import PhotoSlideshow from '../../../components/PhotoSlideshow';
+import PhotoViewToggle from '../../../components/PhotoViewToggle';
+import PictureGrid from '../../../components/PictureGrid';
+import { CAROUSEL, GRID } from '../../media/Read/usePhotoView';
 import ActorType from '../../../proptypes/Actor';
 import i18n from '../../../languages';
 import photoFiles from '../../../utils/photoFiles';
@@ -18,19 +22,45 @@ import GadgetHeader from '../../../components/GadgetHeader';
 
 const { getURL } = utils.node;
 
-// How many: slides, swiped through as the photos of a post are, at every
-// width, so that there is never a grid with a row half full (the user,
-// 2026-10-28).
-const SHOWN = 10;
+// How many: nine, three rows of three in the Grid (the user, 2026-12-13).
+const SHOWN = 9;
+
+// Carousel or Grid, the card's own choice, kept in the browser; the
+// carousel until one is made. No masonry, which looks odd in a narrow card
+// (the user, 2026-12-13).
+const VIEWS = [CAROUSEL, GRID];
+const KEY = 'profilePhotos.view';
+
+const remembered = () => {
+  try {
+    const kept = window.localStorage.getItem(KEY);
+    return VIEWS.includes(kept) ? kept : CAROUSEL;
+  } catch (e) {
+    return CAROUSEL;
+  }
+};
 
 // The profile's latest photos, beside its posts, between About and
 // Locations: a photo says at a glance who somebody is and what they care
 // about (the user, 2026-10-28). Each post by its first image, and each
-// opens its post; See all opens the Photos tab. Only its own, not those it
+// opens its post; See all opens the Photos tab. In its header, as on a
+// post of several photos, Carousel and Grid, then Slide show, the nine
+// one after another, full screen (the user, 2026-12-13). Only its own, not those it
 // is tagged in (Tagged), and nothing at all where it has none.
 const ActorPhotos = ({ actor, onSeeAll }) => {
   const navigate = useNavigate();
   const [photos, setPhotos] = useState([]);
+  const [view, setView] = useState(remembered);
+  const [showing, setShowing] = useState(false);
+
+  const chooseView = (chosen) => {
+    setView(chosen);
+    try {
+      window.localStorage.setItem(KEY, chosen);
+    } catch (e) {
+      // Not kept, and chosen again next time.
+    }
+  };
 
   useEffect(() => {
     let current = true;
@@ -59,23 +89,40 @@ const ActorPhotos = ({ actor, onSeeAll }) => {
     id: actor.id,
     type: photos[0].type,
     files: photos.map((photo) => { return photoFiles.filesOf(photo)[0]; }),
+    // No one title over every slide: they are of several posts.
+    title: '',
   };
 
   return (
     <Card>
-      <GadgetHeader icon={PhotosIcon} title={i18n.t('photos:mTitle')} />
-      <PhotoSlides
-        medium={slides}
-        onOpen={(at) => {
-          navigate(getURL(photos[at]));
-        }}
-        albumAt={(at) => { return photoFiles.hasSeveral(photos[at]); }}
+      <GadgetHeader
+        icon={PhotosIcon}
+        title={i18n.t('photos:mTitle')}
+        action={
+          <PhotoViewToggle
+            view={view}
+            views={VIEWS}
+            onChoose={chooseView}
+            onSlideshow={() => { setShowing(true); }}
+          />
+        }
       />
+      {view === GRID ?
+        <PictureGrid posts={photos} /> :
+        <PhotoSlides
+          medium={slides}
+          onOpen={(at) => {
+            navigate(getURL(photos[at]));
+          }}
+          albumAt={(at) => { return photoFiles.hasSeveral(photos[at]); }}
+        />}
       <CardActions sx={{ justifyContent: 'flex-end' }}>
         <Button fullWidth onClick={onSeeAll}>
           {i18n.t('photos:seeAll')}
         </Button>
       </CardActions>
+      {showing &&
+        <PhotoSlideshow medium={slides} onClose={() => { setShowing(false); }} />}
     </Card>
   );
 };

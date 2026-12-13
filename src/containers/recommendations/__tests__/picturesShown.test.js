@@ -1,5 +1,5 @@
 /* eslint-env jest */
-import { picturesShown } from '../Related';
+import { picturesShown } from '../../../components/PictureGrid';
 
 describe('how many related photos the grid shows', () => {
   it('is nine at most, and never a row half full', () => {

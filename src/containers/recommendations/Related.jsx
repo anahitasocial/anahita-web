@@ -4,7 +4,6 @@ import React, {
 import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 
-import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -18,6 +17,7 @@ import RelatedIcon from '@mui/icons-material/JoinInnerOutlined';
 import TuneIcon from '@mui/icons-material/TuneOutlined';
 
 import GadgetHeader from '../../components/GadgetHeader';
+import PictureGrid, { picturesShown } from '../../components/PictureGrid';
 import { PostRow, dividedRowsSx } from '../../components/Citations';
 import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
@@ -27,13 +27,10 @@ import SimilarProfilesDialog, {
 } from './SimilarProfilesDialog';
 import api from '../../api';
 import i18n from '../../languages';
-import focal from '../../utils/focal';
 import photoFiles from '../../utils/photoFiles';
 import recommendations from '../../utils/recommendations';
 import utils from '../../utils';
 import warnings from '../../utils/warnings';
-
-const { getURL } = utils.node;
 
 // Related posts under a post, and similar profiles on a profile (roadmap
 // row 215): what the same edges lead to, from the graph alone, each with
@@ -143,64 +140,6 @@ export const hasRelated = (answer) => {
 const isPicture = (post) => {
   return isPhotoPost(post) &&
     photoFiles.filesOf(post).length > 0 && !warnings.has(warnings.of(post));
-};
-
-// How many pictures the grid shows of those there are: nine at most, in
-// rows of three (the user, 2026-12-13), never a row half full.
-export const picturesShown = (count) => {
-  if (count >= 9) return 9;
-  if (count >= 3) return Math.floor(count / 3) * 3;
-  return count;
-};
-
-// Related photos under a photo, as pictures, by their first image, each
-// opening its post (the user, 2026-12-13: a grid, not rows), three a row.
-const PictureGrid = ({ posts }) => {
-  const shown = posts.slice(0, picturesShown(posts.length));
-  const columns = Math.min(3, shown.length);
-
-  return (
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-        gap: 1,
-        px: 2,
-        pb: 2,
-      }}
-    >
-      {shown.map((post) => {
-        const file = photoFiles.filesOf(post)[0];
-        return (
-          <Box
-            key={`related-picture-${post.id}`}
-            component={RouterLink}
-            to={getURL(post)}
-            sx={{
-              display: 'block', borderRadius: 1, overflow: 'hidden', lineHeight: 0,
-            }}
-          >
-            <Box
-              component="img"
-              src={photoFiles.urlOf(file, 'medium')}
-              alt={photoFiles.altOf(post)}
-              loading="lazy"
-              sx={{
-                width: '100%',
-                aspectRatio: '1',
-                objectFit: 'cover',
-                objectPosition: focal.position(focal.pointOf(file && file.urls)),
-              }}
-            />
-          </Box>
-        );
-      })}
-    </Box>
-  );
-};
-
-PictureGrid.propTypes = {
-  posts: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 // See all reads every one, a hundred at most, in pages of the most the

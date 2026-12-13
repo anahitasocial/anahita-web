@@ -1048,10 +1048,16 @@ next note under it and "Show the thread" with how many notes it has
     place in the store, so each is keyed and read when its tab is opened.
     Posts are one column beside the profile's details: About, then the
     profile's latest photos where it has any (`containers/actors/Read/Photos.jsx`:
-    up to ten, as slides swiped through as a post's photos are,
-    `components/PhotoSlides.jsx`, at every width, so no grid is left half
-    full; each opens its post, a stack icon at its top left where that post
-    holds several photos, and See all opens the Photos tab), then
+    up to nine; each opens its post, and See all opens the Photos tab). In
+    its header, as on a post of several photos (`components/PhotoViewToggle.jsx`),
+    **Carousel**, slides swiped through as a post's photos are
+    (`components/PhotoSlides.jsx`, a stack icon at the top left of a post
+    of several), or **Grid**, three rows of three squares, never a row half
+    full (`components/PictureGrid.jsx`, as Related posts has); no masonry,
+    which looks odd in a narrow card. The choice is the card's own, kept in
+    the browser (`profilePhotos.view`), Carousel until one is made. Then
+    **Slide show**, the nine one after another, full screen
+    (`components/PhotoSlideshow.jsx`; the user, 2026-12-13). Then
     administrators and Locations. The others fill the
     page in the same masonry as the lists of notes, articles and
     photos (`components/BreakpointMasonry.jsx`). In Reposts the reposted post
