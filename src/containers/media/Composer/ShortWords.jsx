@@ -86,10 +86,12 @@ const ShortWords = ({ composer, thread }) => {
         disabled={busy}
         variant="standard"
         multiline
-        // Room to write in, until a photo or a video is the post's: then
-        // two lines, so that it sits close; one, as each note after it, once
-        // a thread has a second note.
-        minRows={(composer.moreParts.length > 0 && 1) || (hasPhotos || video ? 2 : 6)}
+        // Room to write in, until a photo, a video or a link's preview is
+        // the post's: then two lines, so that it sits close under the words
+        // (the user, 2026-12-12); one, as each note after it, once a thread
+        // has a second note.
+        minRows={(composer.moreParts.length > 0 && 1) ||
+          (hasPhotos || video || linkPreview.preview ? 2 : 6)}
         fullWidth
         inputRef={hashtags.inputRef}
         slotProps={{

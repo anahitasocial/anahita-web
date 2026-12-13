@@ -227,6 +227,25 @@ const v4Look = (prefersDarkMode) => {
       MuiTooltip: {
         defaultProps: { disableInteractive: true },
       },
+      // No ring round a field being typed in: its caret, and its own line
+      // or border where it has one, say where the keyboard is. The ring
+      // drew a box round the composer's words as somebody wrote (the user,
+      // 2026-12-12); buttons, links and tabs keep it.
+      MuiInputBase: {
+        styleOverrides: {
+          root: { '&&.Mui-focused': { outline: 'none', boxShadow: 'none' } },
+        },
+      },
+      // Material UI moves the words of a field with no line under it 4
+      // pixels in, to make room for that ring: they stay in line with what
+      // is above them.
+      MuiInput: {
+        styleOverrides: {
+          root: ({ ownerState }) => {
+            return ownerState.disableUnderline ? { paddingInline: 0 } : {};
+          },
+        },
+      },
       // A field's line under it is said when it changes, an error as it
       // appears (WCAG 4.1.3, roadmap row 148). The line is there from the
       // start, a space when empty (AGENTS.md, nothing jumps), so that a

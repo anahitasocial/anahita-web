@@ -12,7 +12,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 ### Added
 
 - **Keyboard and screen readers:** a ring shows where the keyboard is on
-  every button, link, tab and field; "Skip to content" comes first on every
+  every button, link and tab, and the caret in a field; "Skip to content" comes first on every
   page; a field's error, loading and alerts are said by a screen reader;
   every button and link has a name, a photo with no description by its
   post's title. Somebody who asked their device for less motion sees none,
@@ -44,6 +44,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- **The composer** sits close above a link's preview, as it does above a
+  photo or a video, with no empty lines between them.
 - The Administering tab of Groups and Channels lists only what you look
   after. It listed every group or channel. Needs Anahita Services v1.16.2.
 - The Following tab of Groups lists only the groups you follow, here and
