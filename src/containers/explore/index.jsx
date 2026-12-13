@@ -21,8 +21,8 @@ import { TrendingLocations } from '../locations';
 import api from '../../api';
 import i18n from '../../languages';
 import explore from '../../utils/explore';
-import PeopleTabs from './PeopleTabs';
 
+const People = ActorsBrowse('people');
 const Groups = ActorsBrowse('groups');
 const Channels = ActorsBrowse('channels');
 
@@ -36,7 +36,7 @@ const PROBES = {
   posts: () => { return api.customFeeds.peek({ feed: api.customFeeds.EXPLORE, limit: 1 }); },
   groups: (mine) => {
     return api.groups.browse({
-      start: 0, limit: 1, explore: 1, ...mine,
+      start: 0, limit: 1, explore: 1, from: 'all', ...mine,
     });
   },
   events: () => { return api.eventDetails.discover({ start: 0, limit: 1, explore: true }); },
@@ -64,7 +64,7 @@ const PROBES = {
 // What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
 // each list's own page.
 const Explore = () => {
-  const { tab: asked, sub } = useParams();
+  const { tab: asked } = useParams();
   const navigate = useNavigate();
   const site = useSelector((state) => {
     return (state.app && state.app.nodeInfo && state.app.nodeInfo.metadata &&
@@ -135,14 +135,13 @@ const Explore = () => {
             <PageColumn wide={columns}>
               <FeedCustomBrowse feed={api.customFeeds.EXPLORE} columns={columns} />
             </PageColumn>}
+          {/* People and groups from here and from other servers in one
+              list, those here first; events are in time order, wherever
+              they are held (the user, 2026-12-12). */}
           {tab === 'people' &&
-            <PeopleTabs
-              explore
-              unfollowed={isAuthenticated}
-              chosen={sub || null}
-              onChoose={(value) => { navigate(`/explore/people/${value}`, { replace: true }); }}
-            />}
-          {tab === 'groups' && <Groups queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
+            <People queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
+          {tab === 'groups' &&
+            <Groups queryFilters={{ from: 'all', unfollowed: isAuthenticated, explore: true }} />}
           {tab === 'events' && <DiscoverEvents isAuthenticated={isAuthenticated} explore />}
           {tab === 'channels' && <Channels queryFilters={{ unfollowed: isAuthenticated, explore: true }} />}
           {tab === 'hashtags' && <TrendingHashtags />}

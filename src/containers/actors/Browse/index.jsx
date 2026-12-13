@@ -45,8 +45,9 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
     disabled = false,
     oid = 0,
     filter = '',
-    // People only: `local` or `remote`, those that chose to be
-    // discovered (roadmap row 185).
+    // People and groups: `all`, here and on other servers in one list,
+    // those here first (the user, 2026-12-12); `local` or `remote` for one
+    // of the two.
     from = '',
     // Not the viewer, nor whoever they follow: Explore, for somebody
     // signed in (the user, 2026-11-30).

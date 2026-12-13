@@ -256,6 +256,7 @@ const AppRoutes = () => {
                   to join (roadmap row 185); public, as the lists are. */}
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:tab" element={<Explore />} />
+              {/* Where People had its Local and Remote tabs: still opens. */}
               <Route path="/explore/:tab/:sub" element={<Explore />} />
               <Route
                 path="/people/add"

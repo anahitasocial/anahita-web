@@ -126,7 +126,9 @@ const ActorCard = ({
           {actor.body}
         </ReadMore>
       </CardContent>}
-      {viewer && isAdmin(viewer) &&
+      {/* When somebody joined, for administrators: not for a profile from
+          another server, whose date here is only when this server met it. */}
+      {viewer && isAdmin(viewer) && !utils.federation.isRemote(actor) &&
         <CardContent>
           <div>
             <Typography variant="caption">

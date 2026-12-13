@@ -13,10 +13,4 @@ export default {
     hashtags: 'Hashtags',
     locations: 'Orte',
   },
-  people: {
-    local: 'Lokal',
-    remote: 'Extern',
-    localHelp: 'Auf diesem Server',
-    remoteHelp: 'Von anderen bekannten Servern',
-  },
 };

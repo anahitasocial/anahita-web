@@ -38,12 +38,20 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - The Administering tab of Groups and Channels lists only what you look
   after. It listed every group or channel. Needs Anahita Services v1.16.2.
+- The Following tab of Groups lists only the groups you follow, here and
+  on other servers. It listed every group. Needs Anahita Services v1.16.2.
 - In every list, a long name is cut short before the buttons at the end
   of its row (Follow, Unblock, Undo), in any language. It could run under
   them, as in a post's Interactions.
 
 ### Changed
 
+- People and groups are one list each, on their pages and on Explore:
+  those on this server first, then those from other servers, each with
+  its whole handle (`@ana@social.example`). People had Local and Remote
+  tabs; groups on other servers were on no list, and now are when
+  somebody here follows them. An administrator no longer sees a "Joined"
+  date on a profile from another server. Needs Anahita Services v1.16.2.
 - A timeline's light box has **View post** on each card, where there was
   a link icon. The photo theatre and a collection's viewer have none any
   more: closing them shows the post. Copy link is in Share.

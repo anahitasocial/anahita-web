@@ -195,7 +195,7 @@ read.
 
 ### Explore
 
-`/explore`, `/explore/:tab`, and `/explore/people/local` and `/explore/people/remote` (`containers/explore`, roadmap row 185,
+`/explore` and `/explore/:tab` (`containers/explore`, roadmap row 185,
 [the plan](plans/done/explore.md)): what there is on the server, for somebody
 deciding whether to join, a page of its own with no search box, "Explore"
 in the left menu, first of what there is to find, then Recommendations,
@@ -205,7 +205,8 @@ in it: each list is asked for its first one when the page opens, all at
 once (`utils/explore.js`), and People is always there. Each draws what its
 own page draws: `actors/Browse` for people, groups and channels, the
 events' Discover list, and the trending hashtags and locations
-(`TrendingHashtags`, `TrendingLocations`).
+(`TrendingHashtags`, `TrendingLocations`). The tabs are the full width, in
+a bar that scrolls with the page, 16 pixels above what they open.
 
 Posts, the first tab, is a feed built into the services,
 `GET /feeds/explore/items` (anahita-services `docs/feeds.md`, Explore):
@@ -216,16 +217,17 @@ first. It is drawn by `feed/Custom` as any custom feed is
 on Home (`useFeedView`), in columns or one column; the choice is made on
 Home, not here.
 
-People, on Explore and on the People page alike, have two tabs, Local and
-Remote (`explore/PeopleTabs.jsx`, the user's words, 2026-11-29): people
-here, and profiles from other servers this one knows, each with its
-server, both only those that chose to be discovered, and from Bluesky
-those that did not ask to be hidden from visitors
-(`GET /people/?from=local|remote`); Remote only when somebody is in it. What
-each tab holds is said in it, on a small line under its name. Both rows of
-tabs are the full width, 16 pixels above what they open: Explore's in a
-bar, which scrolls with the page, People's over a line, as
-Recommendations' are.
+People and groups, on Explore and on their own pages alike, are one list
+each, those here first and then those from other servers, each of which
+says so in its whole handle (`@ana@social.example`), as the rest of the
+fediverse shows them (the user, 2026-12-12): people that chose to be
+discovered, and from Bluesky those that did not ask to be hidden from
+visitors (`GET /people/?from=all`), and groups here with the groups on
+other servers that somebody here follows (`GET /groups/?from=all`). The
+Groups page's Following tab lists the ones the viewer follows, here and
+elsewhere. Events are in time order, wherever they are held. The old
+addresses of People's Local and Remote tabs, `/explore/people/local` and
+`/explore/people/remote`, still open Explore's People.
 
 Explore lists only profiles and events filled in, enough to show somebody
 deciding whether to join (the user, 2026-11-30): its People, Groups and
@@ -291,7 +293,7 @@ history. The main paths:
 | `/people`, `/people/:id` | People. A person's old address, `/people/:id` and its tabs, sends to `/@:id` |
 | `/people/:id/:tab`, `/groups/:id/:tab` | A group's page opened on one of its tabs at its address by kind, which still works; for a person, sent to `/@:id/:tab` |
 | `/saved` | The posts the viewer saved. Signed in only; in the left menu |
-| `/recommendations` | People, groups, events and channels the viewer might follow, and feeds people have shared, a tab each (`?kind=`). Signed in only; reached from Who to follow on Home, and from the left menu where the installation has the recommendation service. `/suggestions`, its first address, leads to it |
+| `/recommendations` | People, groups, events and channels the viewer might follow, here and, but for channels, on other servers (anahita-services `docs/recommendations.md`), and feeds people have shared, a tab each (`?kind=`). Signed in only; reached from Who to follow on Home, and from the left menu where the installation has the recommendation service. `/suggestions`, its first address, leads to it |
 | `/authorize_interaction` | Where a page of another server sends somebody from here to follow or answer something (`?uri=`, an address or a handle; anahita-services roadmap row 134): looked up, kept and opened; signed out, they sign in first and are brought back (`utils/afterSignIn.js`). An address of this site is opened as it is (`containers/federation/AuthorizeInteraction.jsx`) |
 | `/feeds`, `/feeds/add`, `/feeds/:id/edit` | Where the Feeds page and its pages were (`containers/feeds/FeedsMoved.jsx`): `/feeds` leads to the viewer's Feeds tab, `/feeds/add` there with the form open, `/feeds/:id/edit` to the feed with its form open (roadmap row 207) |
 | `/feeds/:id` | A custom feed's own page, at `/feeds/12-arts-design`: its id, then its name as the server makes it readable (`slug`; `customFeeds.urlOf`). Only the id is read (`customFeeds.idOf`), so `/feeds/12` and an old name still open it, and the page puts its own address in their place (roadmap row 176). Read without signing in when the feed is public |

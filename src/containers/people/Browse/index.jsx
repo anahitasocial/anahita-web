@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 
 import PeopleIcon from '@mui/icons-material/People';
 
-import PeopleTabs from '../../explore/PeopleTabs';
+import ActorsBrowse from '../../actors/Browse';
 import BrowseHeader from '../../../components/BrowseHeader';
 
 import i18n from '../../../languages';
@@ -24,8 +24,12 @@ import PersonType from '../../../proptypes/Person';
 // clears the level it requires. Both are server settings arriving through
 // NodeInfo, so the viewer alone cannot answer it.
 //
-// No line under the title: the tabs say whose list each is (the user,
-// 2026-12-11).
+// One list of the people who chose to be discovered, here and on other
+// servers, those here first; one from elsewhere says so in its handle
+// (the user, 2026-12-12). No line under the title.
+const Browse = ActorsBrowse('people');
+const FROM_ALL = { from: 'all' };
+
 const People = ({ viewer, inviteSettings }) => {
   const canInvite = permissions.invite.canAdd(viewer, inviteSettings);
 
@@ -40,9 +44,7 @@ const People = ({ viewer, inviteSettings }) => {
           actionLabel={i18n.t('invites:form.cTitle')}
         />
       </Box>
-      {/* Here and Elsewhere, those that chose to be discovered, as on
-          Explore (roadmap row 185). */}
-      <PeopleTabs />
+      <Browse queryFilters={FROM_ALL} />
     </>
   );
 };

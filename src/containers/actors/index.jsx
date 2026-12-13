@@ -142,10 +142,14 @@ const Actors = ({
             queryFilters={{
               oid: owner.id,
               filter: tab,
+              // Groups from here and from other servers that somebody
+              // here follows, in one list, those here first (the user,
+              // 2026-12-12).
+              ...(namespace === 'groups' ? { from: 'all' } : {}),
             }}
           />
         );
-      }, [owner.id, tab])}
+      }, [owner.id, tab, namespace])}
     </>
   );
 };
