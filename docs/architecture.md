@@ -2178,7 +2178,10 @@ icon and its name (the user, 2026-12-09); it opens a small dialog of
 a title, a description and who can see it, and, made, the draft's page
 (`collections/AddCollection.jsx`). The viewer's own drafts come first in
 the tab's list, each card with its **Draft** chip and none of a post's
-buttons (`collections/useDrafts.js`, `media/Browse/ListItem.jsx`). Nobody else sees a draft, and nothing is sent
+buttons (`collections/useDrafts.js`, `media/Browse/ListItem.jsx`). A draft
+deleted goes from the list at once: the delete action says so on the window
+(`NODE_DELETED`, `actions/nodeDeleted.js`), as drafts are kept outside the
+store. Nobody else sees a draft, and nothing is sent
 until it is published. Its page has a **Draft** chip beside its date,
 filled amber, the colour a draft is commonly marked with and not
 Anahita's red, and,
@@ -2314,7 +2317,8 @@ The whole list is sent each time (`PUT /collections/:owner_id/pins`
 `{ids}`). A profile's pins are read once and kept for every card and the
 tab (`containers/collections/usePins.js`, `GET
 /collections/:owner_id/pins`), and a change is told to them all
-(`PINS_CHANGED`). The tab draws the pinned ones first and leaves them out of
+(`PINS_CHANGED`); one deleted goes from every list kept, and from the tab
+at once (`NODE_DELETED`). The tab draws the pinned ones first and leaves them out of
 the rest (`containers/media/Browse/List.jsx`, the `pinned` prop of
 `MediumCard`); it waits for them, so that nothing moves when they come.
 

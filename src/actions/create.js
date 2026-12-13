@@ -1,5 +1,7 @@
 import { normalize, schema } from 'normalizr';
 
+import { announceNodeDeleted } from './nodeDeleted';
+
 // Monotonic id stamped on every browse request and every reset, so the reducer
 // can drop responses that were issued before the most recent reset. A single
 // counter across namespaces is enough — each reducer only ever sees its own
@@ -302,6 +304,7 @@ const deleteItem = (namespace, api) => {
         api.deleteItem(node)
           .then(() => {
             dispatch(deleteSuccess(node, namespace));
+            announceNodeDeleted(namespace, node.id);
             return resolve();
           }, (response) => {
             dispatch(deleteFailure(response, namespace));

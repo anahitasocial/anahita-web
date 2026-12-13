@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import apis from '../../api';
+import { NODE_DELETED } from '../../actions/nodeDeleted';
 
 // A profile's pinned collections of one kind (roadmap row 66): first in its
 // Collections tab, and what Pin and Unpin in a collection's menu
@@ -26,6 +27,27 @@ const read = (ns, ownerId) => {
   }
   return kept.get(key);
 };
+
+// One deleted here is no longer pinned anywhere: it goes from every list
+// kept of its kind, wherever it was deleted, so a profile read after it
+// does not show it again.
+if (typeof window !== 'undefined') {
+  window.addEventListener(NODE_DELETED, ({ detail }) => {
+    if (!detail) {
+      return;
+    }
+    kept.forEach((promise, key) => {
+      if (key.startsWith(`${detail.namespace}:`)) {
+        const without = promise.then((list) => {
+          return list.filter((node) => { return node.id !== detail.id; });
+        });
+        // A read that fails is dropped by read() and asked again.
+        without.catch(() => {});
+        kept.set(key, without);
+      }
+    });
+  });
+}
 
 // Pins these of a profile's collections of one kind, in this order; the
 // list the server then has is kept and told to whatever shows it.
@@ -64,10 +86,26 @@ const usePins = (ns, ownerId, enabled = true) => {
         setState({ key, list: detail.list });
       }
     };
+    // And from the tab at once.
+    const onDeleted = ({ detail }) => {
+      if (!detail || detail.namespace !== ns) {
+        return;
+      }
+      setState((was) => {
+        const there = was.key === key && was.list &&
+          was.list.some((node) => { return node.id === detail.id; });
+        if (!there) {
+          return was;
+        }
+        return { key, list: was.list.filter((node) => { return node.id !== detail.id; }) };
+      });
+    };
     window.addEventListener(PINS_CHANGED, onChanged);
+    window.addEventListener(NODE_DELETED, onDeleted);
     return () => {
       current = false;
       window.removeEventListener(PINS_CHANGED, onChanged);
+      window.removeEventListener(NODE_DELETED, onDeleted);
     };
   }, [key, enabled]);
 
