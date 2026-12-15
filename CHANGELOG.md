@@ -9,6 +9,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- A thread that began on another server shows its whole conversation:
+  opening it reads its replies, everybody's, from where it began, on the
+  fediverse and on Bluesky. A post that came through a repost showed
+  alone before, without its author's other parts or the replies of people
+  nobody here follows. Needs Anahita Services with roadmap row 217.
+
 ### Changed
 
 - Who to follow and Similar people show each profile on one same small

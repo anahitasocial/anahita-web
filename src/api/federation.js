@@ -113,6 +113,15 @@ const restorePictures = (medium) => {
   return axios.post(`/${service}/posts/${medium.id}/pictures`);
 };
 
+// The replies of a thread from another server, read from where it began
+// (roadmap row 217), by its post or a reply in it: `{ kept, done }`, how
+// many were kept that were not here, and whether the reading is over.
+// Asked of whichever service the post came through.
+const refreshThread = (post) => {
+  const service = (post.uri || '').startsWith('at://') ? 'atproto' : 'activitypub';
+  return axios.post(`/${service}/threads/${post.id}/refresh`);
+};
+
 // The servers this installation refuses: nothing is taken from them or
 // sent to them. For super administrators, in the site's settings.
 //
@@ -232,6 +241,7 @@ export default {
   knownProfiles,
   lookup,
   restorePictures,
+  refreshThread,
   refreshPerson,
   blueskySettings,
   connectBluesky,

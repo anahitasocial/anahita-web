@@ -2681,6 +2681,14 @@ them again from their own when what was kept is more than an hour old
 (`api.federation.refreshPerson`), and reads the page again if it did, so that
 a change there shows here without anybody looking them up.
 
+**A thread from another server** (roadmap row 217) is read whole the same
+way: opening it, signed in, asks the service it came through to read its
+replies from where it began (`api.federation.refreshThread`, in
+`replies/useThread.js`), once each time it is opened. The thread here is
+read again, without a spinner, when any reply was kept, and once more
+twenty seconds later when the reading was not over. The services read a
+thread once every fifteen minutes at most.
+
 ### The home page of somebody not signed in
 
 `assets/default/home`, the theme's, drawn at `/` in place of the feeds. It is

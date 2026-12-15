@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import {
+  useCallback, useEffect, useRef, useState,
+} from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import actions from '../../actions';
@@ -14,6 +16,10 @@ import sendReply, { addAll, notAddedKey } from './sendReply';
 
 const { federation } = utils;
 const { getAuthor, getActorName } = utils.node;
+
+// How long after a thread from another server is still being read that
+// it is read again here.
+const THREAD_READ_AGAIN = 20000;
 
 // Who wrote a post or a reply, for the writer's chain.
 const writerOf = (node) => {
@@ -88,22 +94,26 @@ const useThread = ({ root, under = null }) => {
     return dispatch(actions.app.alert.error(message));
   };
 
-  const load = useCallback(() => {
-    setIsLoading(true);
-    setHasFailed(false);
-
+  const read = useCallback(() => {
     return api.replies.thread(root).then((result) => {
       setReplies(result.data.data || []);
       setCanReply(Boolean(result.data.canReply));
       setLimitedTo(replyAccess.normalize(result.data.replyAccess));
       setIsTruncated(Boolean(result.data.truncated));
-    }).catch(() => {
+    });
+  // Read again when who can reply is changed from the post's menu.
+  }, [root.id, root.replyAccess]);
+
+  const load = useCallback(() => {
+    setIsLoading(true);
+    setHasFailed(false);
+
+    return read().catch(() => {
       setHasFailed(true);
     }).finally(() => {
       setIsLoading(false);
     });
-  // Read again when who can reply is changed from the post's menu.
-  }, [root.id, root.replyAccess]);
+  }, [read]);
 
   // Answering something from another server, and not on the fediverse:
   // said before it is sent.
@@ -118,6 +128,45 @@ const useThread = ({ root, under = null }) => {
     }
     load();
   }, [load, heldBack]);
+
+  // A thread from another server: its replies are read from where it
+  // began (roadmap row 217), once each time it is opened, and the thread
+  // here is read again, without a spinner, when any came; when the
+  // reading was not over, once more a little later. For somebody signed
+  // in: visitors see what was read for them.
+  const refreshedFor = useRef(0);
+  const readAgain = useRef(null);
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+      clearTimeout(readAgain.current);
+    };
+  }, []);
+  useEffect(() => {
+    if (!isAuthenticated || heldBack || !root.id || !federation.isRemote(root) ||
+      refreshedFor.current === root.id) {
+      return;
+    }
+    refreshedFor.current = root.id;
+    api.federation.refreshThread(root).then(({ data }) => {
+      if (!open.current || !data) {
+        return;
+      }
+      if (data.kept > 0) {
+        read().catch(() => {});
+      }
+      if (!data.done) {
+        clearTimeout(readAgain.current);
+        readAgain.current = setTimeout(() => {
+          if (open.current) {
+            read().catch(() => {});
+          }
+        }, THREAD_READ_AGAIN);
+      }
+    }).catch(() => {});
+  }, [root.id, isAuthenticated, heldBack]);
 
   // A change to one reply, made in the copy held here.
   const change = (fields) => {

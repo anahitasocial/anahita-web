@@ -24,6 +24,7 @@ vi.mock('../../../api', () => {
       federation: {
         settings: () => { return Promise.resolve({ data: { enabled: true } }); },
         blueskySettings: () => { return Promise.resolve({ data: { connected: true } }); },
+        refreshThread: vi.fn(),
       },
     },
   };
@@ -268,5 +269,46 @@ describe('useThread', () => {
 
     expect(result.order).toBe('oldest');
     expect(window.localStorage.getItem('replies.order')).toBe('oldest');
+  });
+
+  // Roadmap row 217.
+  describe('a thread from another server', () => {
+    const elsewhere = { ...root, id: 200, uri: 'https://social.example/users/amos/statuses/1' };
+
+    it('reads its replies from there, and the thread again when any came', async () => {
+      answer([]);
+      api.federation.refreshThread.mockResolvedValue({ data: { kept: 2, done: true } });
+      const { store } = sessionStore();
+
+      await draw(store, { root: elsewhere });
+
+      expect(api.federation.refreshThread).toHaveBeenCalledWith(elsewhere);
+      expect(api.replies.thread).toHaveBeenCalledTimes(2);
+      expect(result.isLoading).toBe(false);
+    });
+
+    it('reads the thread once more later when the reading goes on', async () => {
+      vi.useFakeTimers();
+      answer([]);
+      api.federation.refreshThread.mockResolvedValue({ data: { kept: 0, done: false } });
+      const { store } = sessionStore();
+
+      await draw(store, { root: elsewhere });
+      expect(api.replies.thread).toHaveBeenCalledTimes(1);
+      await act(async () => { vi.advanceTimersByTime(20000); });
+      expect(api.replies.thread).toHaveBeenCalledTimes(2);
+      vi.useRealTimers();
+    });
+
+    it('asks nothing of a thread from here, or for a visitor', async () => {
+      answer([]);
+      await draw(sessionStore().store);
+      expect(api.federation.refreshThread).not.toHaveBeenCalled();
+
+      act(() => { root$.unmount(); });
+      root$ = createRoot(box);
+      await draw(sessionStore({ isAuthenticated: false, viewer: {} }).store, { root: elsewhere });
+      expect(api.federation.refreshThread).not.toHaveBeenCalled();
+    });
   });
 });
