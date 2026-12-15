@@ -51,6 +51,7 @@ const FeedCardRepost = ({
   actions = null,
   menu = null,
   showOwner = false,
+  onOpen = null,
 }) => {
   const { classes } = useStyles();
   const url = getURL(node.parent);
@@ -96,6 +97,9 @@ const FeedCardRepost = ({
         <MediumCard
           medium={node.parent}
           cardProps={{ variant: 'outlined' }}
+          // The post reposted opens in the feed's light box, as any other.
+          handleView={onOpen ? () => { onOpen(); } : null}
+          opensInView={Boolean(onOpen)}
         />
       </CardContent>
       <PostActionsRow actions={actions} stats={stats} />
@@ -109,6 +113,8 @@ FeedCardRepost.propTypes = {
   actions: PropTypes.node,
   node: NodeType.isRequired,
   showOwner: PropTypes.bool,
+  // Opens the post reposted in the feed's light box (useFeedStepper).
+  onOpen: PropTypes.func,
 };
 
 export default FeedCardRepost;

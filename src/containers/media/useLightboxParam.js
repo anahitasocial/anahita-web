@@ -45,7 +45,9 @@ const useLightboxParam = (enabled = true) => {
         next.delete(PHOTO_PARAM);
       }
       return next;
-    }, { replace: true });
+    // The router's state carried on: the light box's step in the history
+    // keeps its mark (Stepper/Lightbox/useBackToClose.js).
+    }, { replace: true, state: window.history.state && window.history.state.usr });
   };
 
   return {

@@ -60,43 +60,6 @@ const distanceOf = (touches) => {
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 };
 
-// The lightbox takes a step in the browser's history, so that the phone's
-// back gesture closes it, as it closes a photo in any app, and leaves the
-// page where it was. Closing it any other way takes that step back.
-const useBackToClose = (onClose) => {
-  const pushed = useRef(false);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    window.history.pushState({ ...(window.history.state || {}), lightbox: true }, '');
-    pushed.current = true;
-    const onPop = () => {
-      // Back from the replies over it (useSheet) lands here still.
-      if (window.history.state && window.history.state.lightbox) return;
-      if (!pushed.current) return;
-      pushed.current = false;
-      closeRef.current();
-    };
-    window.addEventListener('popstate', onPop);
-    return () => {
-      window.removeEventListener('popstate', onPop);
-      if (pushed.current) {
-        pushed.current = false;
-        window.history.back();
-      }
-    };
-  }, []);
-
-  return useCallback(() => {
-    if (pushed.current) {
-      window.history.back();
-    } else {
-      closeRef.current();
-    }
-  }, []);
-};
-
 // The replies over the picture, open or not, with a step in the history of
 // their own: the back gesture closes them first, then the lightbox.
 const useSheet = (postId) => {
@@ -180,7 +143,8 @@ const Immersive = ({
     handleNext,
     handlePrev,
   });
-  const close = useBackToClose(handleClose);
+  // Back closes it: the stepper's step in the history (useBackToClose).
+  const close = handleClose;
   const [isSheetOpen, setIsSheetOpen] = useSheet(medium.id);
 
   // The bars over the picture, shown until a tap hides them. Where there is

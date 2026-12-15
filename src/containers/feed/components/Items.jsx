@@ -11,6 +11,7 @@ import Masonry from '../../../components/BreakpointMasonry';
 import FeedCardDefault from './Default';
 import FeedCardRepost from './Repost';
 import FeedReplyButton from './ReplyButton';
+import useFeedStepper from './useFeedStepper';
 import postCounts from '../../../components/PostCounts';
 import NodesType from '../../../proptypes/Nodes';
 import PersonType from '../../../proptypes/Person';
@@ -38,6 +39,7 @@ const FeedItems = ({
   const Like = useMemo(() => {
     return ControlLike(namespace);
   }, [namespace]);
+  const { openerFor, stepper } = useFeedStepper(items, namespace);
 
   const cards = items.allIds.map((itemId) => {
     const node = items.byId[itemId];
@@ -48,6 +50,7 @@ const FeedItems = ({
         <FeedCardRepost
           node={node}
           key={key}
+          onOpen={openerFor(node)}
           menu={isAuthenticated &&
           <FeedMenu
             node={node.parent}
@@ -97,6 +100,7 @@ const FeedItems = ({
       <FeedCardDefault
         node={node}
         key={key}
+        onOpen={openerFor(node)}
         menu={isAuthenticated &&
         <FeedMenu
           node={node}
@@ -141,7 +145,12 @@ const FeedItems = ({
 
   // In columns, each card takes the width of its column and the cards run
   // across them in order.
-  return columns ? <Masonry>{cards}</Masonry> : cards;
+  return (
+    <>
+      {stepper}
+      {columns ? <Masonry>{cards}</Masonry> : cards}
+    </>
+  );
 };
 
 FeedItems.propTypes = {

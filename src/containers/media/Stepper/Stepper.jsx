@@ -21,6 +21,7 @@ import RepliesThread from '../../replies/Thread';
 import LocationsGadget from '../../locations/Gadget';
 import Likes from '../../likes';
 import MediaMenu from '../MediaMenu';
+import useBackToClose from './Lightbox/useBackToClose';
 import ControlRepost from '../../controls/Repost';
 import { ShareAction, ofNode } from '../../controls/Share';
 import Lightbox from './Lightbox';
@@ -110,11 +111,13 @@ const MediaStepperView = ({
     closeWith,
   } = useAlone({ medium, editing: isEditing });
   const hasBar = (!isStacked || isEditing || !hasPicture(medium)) && !alone;
+  // On a mobile, the back gesture closes it, whatever the post on show.
+  const close = useBackToClose(handleClose, isStacked);
 
   return (
     <Dialog
       open={open}
-      onClose={closeWith(handleClose)}
+      onClose={closeWith(close)}
       fullScreen
       aria-labelledby="medium-stepper-title"
     >
@@ -129,7 +132,7 @@ const MediaStepperView = ({
         <Tooltip title={i18n.t('commons:close')}>
           <IconButton
             aria-label={i18n.t('commons:close')}
-            onClick={handleClose}
+            onClick={close}
             edge="start"
             size="large"
           >
@@ -157,7 +160,7 @@ const MediaStepperView = ({
       <Lightbox
         medium={medium}
         origin={origin}
-        handleClose={handleClose}
+        handleClose={close}
         alone={alone}
         toggleAlone={canAlone ? toggleAlone : null}
         index={index}

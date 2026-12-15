@@ -47,6 +47,7 @@ const MediaStepper = ({
   onEdited = null,
   onStep = null,
   origin = null,
+  like = null,
 }) => {
   const nextImageRef = useRef(new Image());
   const prevImageRef = useRef(new Image());
@@ -209,9 +210,10 @@ const MediaStepper = ({
   }, [fields, current, editItem, handleCancel, given, onEdited]);
 
   const Like = useMemo(() => {
+    if (like) return like;
     if (!medium) return null;
     return ControlLike(getNamespace(medium));
-  }, [medium && medium.type]);
+  }, [like, medium && medium.type]);
 
   if (!medium) return null;
 
@@ -274,22 +276,28 @@ MediaStepper.propTypes = {
   onStep: PropTypes.func,
   // Where the posts come from, atop it (Stepper.jsx).
   origin: PropTypes.node,
+  // Its Like, where the posts are a feed's: the feed's own, which marks a
+  // post liked on its card behind, and on every repost of it, at once.
+  like: PropTypes.elementType,
 };
 
 const mapStateToProps = (namespace) => {
   // The posts to step through are the namespace's list, or those given,
   // as a collection's, in its order and of any kind.
+  // A feed's actions are by its namespace (`feed_actor`), its store by
+  // another name (`feedActor`): given its posts, it needs no list of its
+  // own here, and its errors are the feed's to show.
   return (state, ownProps) => {
-    const { isFetching, error, success } = state[namespace];
+    const slice = state[namespace] || {};
     const { viewer, isAuthenticated } = state.session;
 
     return {
-      items: ownProps.items || state[namespace][namespace],
+      items: ownProps.items || slice[namespace],
       given: Boolean(ownProps.items),
       namespace,
-      error,
-      success,
-      isFetching,
+      error: slice.error || '',
+      success: Boolean(slice.success),
+      isFetching: Boolean(slice.isFetching),
       viewer,
       isAuthenticated,
     };

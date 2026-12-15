@@ -19,6 +19,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A post in a feed opens in the light box over the feed, its picture,
+  title or words pressed, and steps on through the feed's posts; its own
+  page is a step further, by its date or its page icon. A repost opens
+  the post reposted; a reply, a collection and a timeline open their own
+  pages, as before.
+
 - A post's date, the way to its own page, is underlined, so that it is
   seen as a link on a touch screen too, says where it goes to a screen
   reader, and shows the whole date in a tooltip. Every light box has a
@@ -44,6 +50,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- On a mobile, the back gesture closes the light box on a post without a
+  picture too, and Close no longer goes a page too far back after
+  stepping from a post without a picture to one with one.
 - A post's Locations: a row's hover reaches its ✕, the browser's own
   tooltip no longer covers the card, and a location opens without
   reloading the page.

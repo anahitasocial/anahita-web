@@ -10,6 +10,7 @@ import Masonry from '../../../components/BreakpointMasonry';
 import FeedCardDefault from './Default';
 import FeedCardRepost from './Repost';
 import FeedReplyButton from './ReplyButton';
+import useFeedStepper from './useFeedStepper';
 import ReplyContext from '../../replies/ReplyContext';
 import ActorType from '../../../proptypes/Actor';
 import NodesType from '../../../proptypes/Nodes';
@@ -49,6 +50,8 @@ const ActorItems = ({
   const Like = useMemo(() => {
     return ControlLike('feed_actor');
   }, []);
+  // Its posts open in the light box; its replies on their pages.
+  const { openerFor, stepper } = useFeedStepper(items, 'feed_actor');
 
   const cards = items.allIds.map((itemId) => {
     const node = items.byId[itemId];
@@ -98,6 +101,7 @@ const ActorItems = ({
         <FeedCardDefault
           node={node.parent}
           key={key}
+          onOpen={openerFor(node)}
           showOwner={Boolean(
             node.parent.owner &&
             node.parent.author &&
@@ -136,6 +140,7 @@ const ActorItems = ({
             owner: actor,
           }}
           key={key}
+          onOpen={openerFor(node)}
           menu={isAuthenticated &&
           <FeedMenu
             node={{
@@ -176,6 +181,7 @@ const ActorItems = ({
           owner: actor,
         }}
         key={key}
+        onOpen={openerFor(node)}
         menu={isAuthenticated &&
         <FeedMenu
           node={{
@@ -209,9 +215,12 @@ const ActorItems = ({
     );
   });
 
-  return filter === FILTER.POSTS && !columns ?
-    cards :
-    <Masonry>{cards}</Masonry>;
+  return (
+    <>
+      {stepper}
+      {filter === FILTER.POSTS && !columns ? cards : <Masonry>{cards}</Masonry>}
+    </>
+  );
 };
 
 ActorItems.propTypes = {

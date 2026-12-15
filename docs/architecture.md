@@ -3015,7 +3015,9 @@ hashtags, places, saved, a profile's tabs) and the feed's
    (`utils/openOnClick.js`), unless text is being selected, so it can still
    be copied, or the click was on a link or a button in it: a hashtag, a
    mention, an address. Ctrl-, ⌘- or a middle click opens it in a new tab.
-   The title stays a real link for the keyboard and screen readers.
+   The title stays a real link for the keyboard and screen readers. In a
+   feed, they and its picture open it in the light box (see "A feed's
+   posts in the light box").
    An address written bare in a post is drawn short, wherever a post's
    words are: its host and the start of its path, without `https://` and
    `www.`, 30 letters at most with "…", the whole address in its tooltip
@@ -3093,6 +3095,29 @@ stepper it is beside the ⋮, and alone for a guest, who has no menu; full
 screen, at the end of the writer's line. It is not there on the post's own
 page. There is no View in a post's menu: a guest has no menu in most
 places, and a menu is the last place one looks for the post itself.
+
+### A feed's posts in the light box
+
+In every feed drawn by `feed/components/Items.jsx` (Following, custom
+feeds, Explore) and `ActorItems.jsx` (a profile's posts and reposts), a
+post's picture, its
+title and its words open it in the light box over the feed, as a
+profile's photos do; the arrows and a swipe step on through the feed's
+posts, in its order (`feed/components/useFeedStepper.jsx`; the user,
+2026-12-14). Its own page is a step further, by its date or its page icon.
+A repost opens the post reposted; each post is in the light box once, the
+first time the feed has it. A reply opens its thread on its page, and a
+collection or a timeline its own page, as before: neither is read one
+after another. The post open is in the address, `?lightbox=<id>`, as on a
+profile's Photos tab. Its Like is the feed's own, so that a post liked
+there is liked on its card, and on every repost of it, at once. Edit is
+in the card's ⋮, not in the light box.
+
+On a mobile the light box takes one step in the browser's history,
+whatever its post is laid out as, so that the back gesture closes it
+(`media/Stepper/Lightbox/useBackToClose.js`), and the replies over a
+picture one more, which Back closes first. The step's mark is in the
+router's own state, which the address carries on as it steps.
 
 ### The bar on a mobile
 

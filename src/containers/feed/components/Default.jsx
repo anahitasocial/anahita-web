@@ -79,8 +79,19 @@ const FeedCardDefault = ({
   menu,
   showOwner = false,
   context = null,
+  onOpen = null,
 }) => {
   const navigate = useNavigate();
+  // Its picture, its title and its words open the post in the feed's light
+  // box, given `onOpen`, and its page otherwise; a Ctrl-, ⌘- or middle
+  // click opens its page in a new tab, as a link does.
+  const openHere = onOpen ? (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onOpen();
+  } : undefined;
   const authorName = getPersonName(node.author);
   const onAnother = showOwner && isElsewhere(node.owner, node.author);
   const portrait = getPortraitURL(node, 'medium');
@@ -156,7 +167,7 @@ const FeedCardDefault = ({
           none. One View opens both. */}
       <WarningCover state={warned} off={!media}>
         {cover &&
-        <Link href={url}>
+        <Link href={url} onClick={openHere}>
           <CardMedia
             className={classes.cover}
             image={cover}
@@ -170,7 +181,11 @@ const FeedCardDefault = ({
         {photoFiles.hasSeveral(node) &&
         <PhotoSlides
           medium={node}
-          onOpen={() => {
+          onOpen={(at) => {
+            if (onOpen) {
+              onOpen(at);
+              return;
+            }
             navigate(url);
           }}
         />}
@@ -185,7 +200,7 @@ const FeedCardDefault = ({
         />}
         {!photoFiles.hasSeveral(node) && portrait && !elsewhere &&
         <Box sx={{ position: 'relative' }}>
-          <Link href={url}>
+          <Link href={url} onClick={openHere}>
             <CardMedia
               component="img"
               title={title}
@@ -201,9 +216,9 @@ const FeedCardDefault = ({
       <WarningCover state={warned} off={media || warned.previewOnly}>
         {/* The title and the text open the post when clicked, unless text
           is being selected or a link in it was clicked. */}
-        <CardContent {...openOnClick.handlersFor(url, navigate)}>
+        <CardContent {...openOnClick.handlersFor(url, onOpen ? () => { onOpen(); } : navigate)}>
           {title &&
-          <PostTitle href={url} lang={node.language}>
+          <PostTitle href={url} lang={node.language} onOpen={onOpen}>
             {title}
           </PostTitle>}
           {/* An article or a topic by its summary: what it shows within
@@ -235,6 +250,8 @@ FeedCardDefault.propTypes = {
   menu: PropTypes.node,
   node: NodeType.isRequired,
   showOwner: PropTypes.bool,
+  // Opens the post in the feed's light box (useFeedStepper), at a photo.
+  onOpen: PropTypes.func,
 };
 
 export default withStyles(FeedCardDefault, styles);
