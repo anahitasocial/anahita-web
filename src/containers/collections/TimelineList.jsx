@@ -51,7 +51,7 @@ DatedLabel.propTypes = {
 // it but a column (the user, 2026-12-13). With nothing to open, there, it
 // is only read.
 export const TimelineCard = ({
-  post, onOpen = null, size = 160, flip = false, menu = null, stacked = false,
+  post, onOpen = null, size = 160, flip = false, menu = null, stacked = false, showDate = false,
 }) => {
   const picture = pictureOf(post, true);
   const caption = post.dated && post.dated.caption;
@@ -118,6 +118,16 @@ export const TimelineCard = ({
           >
             {caption || nameOf(post)}
           </Typography>
+          {/* Its date under its words, where the card is seen alone, as in
+              the light box (the user, 2026-12-14); beside the line, the
+              line says it. */}
+          {showDate && post.dated &&
+            <Typography
+              variant="body2"
+              sx={{ mt: 1, color: 'text.secondary', textAlign: flip ? 'right' : 'left' }}
+            >
+              {formatDated(post.dated)}
+            </Typography>}
           {post.addedBy &&
             <Box sx={{ mt: 1 }}>
               <AddedBy node={post} linked={!onOpen} align={flip ? 'right' : 'left'} />
@@ -147,6 +157,8 @@ TimelineCard.propTypes = {
   onOpen: PropTypes.func,
   // The picture's side, in pixels.
   size: PropTypes.number,
+  // Its date under its words, for a card seen away from the line.
+  showDate: PropTypes.bool,
   // Its picture on the right: a card on the left of the line.
   flip: PropTypes.bool,
   // Its ⋮.

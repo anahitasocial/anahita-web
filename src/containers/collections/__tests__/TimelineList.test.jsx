@@ -178,7 +178,8 @@ describe('a timeline in the light box, as a carousel', () => {
 
   // The light box had no way to the post on show (the user, 2026-12-12):
   // a link on top of each card, to the post's own page; only the card on
-  // show's is reached from the keyboard.
+  // show's is reached from the keyboard. Its icon alone, View its name;
+  // each card has its post's date under its words (the user, 2026-12-14).
   it('links each card to its post, on its own page', () => {
     act(() => {
       root.render(
@@ -196,9 +197,12 @@ describe('a timeline in the light box, as a carousel', () => {
       );
     });
     const links = [...document.querySelectorAll('[aria-roledescription=slide] a')]
-      .filter((link) => { return link.textContent === 'View'; });
+      .filter((link) => { return link.getAttribute('aria-label') === 'View'; });
     expect(links.map((link) => { return link.getAttribute('href'); })).toEqual(['/notes/1-ceres/', '/notes/2-tycho/']);
     expect(links.map((link) => { return link.getAttribute('tabindex'); })).toEqual(['-1', '0']);
+    const slides = [...document.querySelectorAll('[aria-roledescription=slide]')];
+    expect(slides[0].textContent).toContain('2340');
+    expect(slides[1].textContent).toContain('June 2345');
     // None in the bar any more.
     expect(document.querySelector('[role=dialog] .MuiToolbar-root a')).toBeNull();
   });

@@ -19,6 +19,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A timeline's viewer shows each post's date under its words, and opens
+  the post from a page icon in the card's corner, View in its tooltip.
+
 - Who to follow and Similar people show each profile on one same small
   line, with Follow and the ✕ at its end, 8 pixels from the edge; read in
   columns, Who to follow has that line, with a thin line between each, in

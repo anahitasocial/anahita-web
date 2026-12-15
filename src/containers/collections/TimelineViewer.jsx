@@ -2,11 +2,10 @@ import React, {
   useCallback, useEffect, useLayoutEffect, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
-import ViewIcon from '@mui/icons-material/VisibilityOutlined';
+import PostIcon from '@mui/icons-material/DescriptionOutlined';
 import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
@@ -67,15 +66,13 @@ const SIDE = {
 };
 
 // The link to a post's page, on top of its card, in its top corner: the
-// card's own padding, then 8 more.
+// card's own padding, then 8 more. Its icon alone, in the text's colour,
+// with no outline and on nothing of its own (the user, 2026-12-14).
 const ON_CARD = {
   position: 'absolute',
   top: 24,
   right: 16,
-  bgcolor: 'background.paper',
-  border: 1,
-  borderColor: 'divider',
-  '&:hover': { bgcolor: 'background.paper' },
+  bgcolor: 'transparent',
 };
 
 // The stage's places and the picture in each, for the window as it is.
@@ -456,29 +453,28 @@ const TimelineViewer = ({
                       ...STILL,
                     }}
                   >
-                    <TimelineCard post={post} size={picture} stacked={!picture} />
+                    <TimelineCard post={post} size={picture} stacked={!picture} showDate />
                     {/* The post on its own page: on top of its card, in
-                        its corner, on its own surface so that a picture
-                        under it does not hide it (the user, 2026-12-12):
-                        View, with its icon, as in a post's menu, in the
-                        text's own colour (the user, 2026-12-13). Only the
-                        card on show's is pressed. */}
-                    <Button
-                      component={RouterLink}
-                      to={utils.node.getURL(post)}
-                      tabIndex={current ? 0 : -1}
-                      size="small"
-                      color="inherit"
-                      startIcon={<ViewIcon />}
-                      sx={{
-                        ...ON_CARD,
-                        border: 0,
-                        whiteSpace: 'nowrap',
-                        pointerEvents: current ? 'auto' : 'none',
-                      }}
-                    >
-                      {i18n.t('actions:view')}
-                    </Button>
+                        its corner (the user, 2026-12-12), a page's icon,
+                        for content of any kind, in the text's own colour, View in the tooltip (the user, 2026-12-13
+                        and 14).
+                        Only the card on show's is pressed. */}
+                    <Tooltip title={i18n.t('actions:view')}>
+                      <IconButton
+                        component={RouterLink}
+                        to={utils.node.getURL(post)}
+                        aria-label={i18n.t('actions:view')}
+                        tabIndex={current ? 0 : -1}
+                        size="small"
+                        color="inherit"
+                        sx={{
+                          ...ON_CARD,
+                          pointerEvents: current ? 'auto' : 'none',
+                        }}
+                      >
+                        <PostIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
                   </Box>
                 );
               })}

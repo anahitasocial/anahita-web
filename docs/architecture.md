@@ -2074,9 +2074,10 @@ as they move any list; a mouse drags it, a fifth of the way stepping on.
 The arrow keys, the round buttons beside the stage, a press on a
 neighbour or a thumbnail scroll it smoothly, at once for whoever asks for
 less motion, and the rail follows the row as it moves. Its cards are to be
-read: the post itself is on its own page, opened by **View**, with its
-icon, on top of each card, in its top corner, in plain words: "permalink"
-is a word few people know. The photo theatre and a collection's viewer have none:
+read, with each post's date under its words: the post itself is on its
+own page, opened by **View**, a page's icon alone in the text's colour,
+with no outline, on top of each card, in its top corner, its word in
+the tooltip: "permalink" is a word few people know. The photo theatre and a collection's viewer have none:
 closing them shows the post, or the viewer shows it whole beside the
 picture.
 In its second view, called Timeline, on a wide screen, the cards
