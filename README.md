@@ -3,8 +3,15 @@
 
 # Anahita Web
 
-The web app for [Anahita](https://www.anahita.io), open-source social
-software for communities that own their data. It is a single-page app built
+[Anahita](https://www.anahita.io) is a federated social networking platform
+& framework that connects to the fediverse and Bluesky. It is bilingual,
+fluent in both ActivityPub and the AT Protocol, and delivers a seamless social
+networking experience across both networks, with consent built in: each
+person chooses whether their profile federates. Its architecture is a graph of
+nodes and edges, implemented as Go microservices for building social networks
+of every kind, with recipes to get you started.
+
+This is its web app: a single-page app built
 with React 19, Material UI 9 and Redux. It is a client of
 [anahita-services](https://github.com/anahitasocial/anahita-services), the Go microservices back end, and talks to it only
 through its HTTP API.
