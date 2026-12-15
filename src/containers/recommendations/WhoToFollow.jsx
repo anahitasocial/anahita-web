@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Link as RouterLink } from 'react-router-dom';
 
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
@@ -11,26 +10,17 @@ import CardHeader from '@mui/material/CardHeader';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
 import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
-import ListItemText from '@mui/material/ListItemText';
-import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 
 import DismissIcon from '@mui/icons-material/Close';
 import RecommendationsIcon from '@mui/icons-material/Explore';
 
+import SuggestionRow from './SuggestionRow';
 import useSuggestions from './useSuggestions';
-import ActorAvatar from '../../components/ActorAvatar';
-import ControlFollow from '../controls/Follow';
 import actions from '../../actions';
 import i18n from '../../languages';
 import recommendations from '../../utils/recommendations';
-import utils from '../../utils';
-
-const { getActorName, getURL } = utils.node;
 
 // How many are shown on the home page. The rest are a press away.
 const SHOWN = 3;
@@ -41,7 +31,8 @@ const SHOWN = 3;
 //
 // `columns`: the three side by side, as the feeds under it are when they
 // are read in columns (the user, 2026-10-19); a list, one under another,
-// when they are not.
+// when they are not. Each is the same line either way, its ✕ at its end
+// (the user, 2026-12-14).
 //
 // The ✕ in its corner puts the whole card away for a week.
 //
@@ -72,68 +63,16 @@ const WhoToFollow = ({ alertSuccess, alertError, columns = false }) => {
     });
   };
 
-  // Not interested in them: a ✕, at the end of a line of the list, or a
-  // small round one on the corner of a card.
-  const dismissButton = (actor, small = false) => {
-    return (
-      <Tooltip title={i18n.t('recommendations:dismiss')}>
-        <IconButton
-          edge={small ? false : 'end'}
-          size={small ? 'small' : 'medium'}
-          aria-label={i18n.t('recommendations:dismiss')}
-          onClick={() => {
-            handleDismiss(actor);
-          }}
-          sx={small ? {
-            position: 'absolute',
-            top: -12,
-            left: -12,
-            zIndex: 1,
-            p: 0.5,
-            bgcolor: 'background.paper',
-            border: 1,
-            borderColor: 'divider',
-            '&:hover': { bgcolor: 'background.paper' },
-          } : {}}
-        >
-          <DismissIcon fontSize={small ? 'inherit' : 'medium'} />
-        </IconButton>
-      </Tooltip>
-    );
-  };
-
-  // One person, as a line of the list. On a card (`onCard`), the ✕ is on
-  // the card's corner, and the line has room for more of the name.
-  const row = (item, onCard = false) => {
+  // One person, as the row every suggestion to follow has, with why.
+  const row = (item) => {
     const { actor } = item;
-
     return (
-      <ListItem
+      <SuggestionRow
         key={`who-to-follow-${actor.id}`}
-        component="div"
-        secondaryAction={
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <ControlFollow actor={actor} />
-            {!onCard && dismissButton(actor)}
-          </Stack>
-        }
-      >
-        <ListItemAvatar>
-          <ActorAvatar actor={actor} linked />
-        </ListItemAvatar>
-        <ListItemText
-          primary={
-            <Link component={RouterLink} to={getURL(actor)} color="inherit" underline="hover">
-              {getActorName(actor)}
-            </Link>
-          }
-          secondary={recommendations.reasonText(item, related, i18n.t.bind(i18n))}
-          slotProps={{
-            primary: { noWrap: true },
-            secondary: { noWrap: true },
-          }}
-        />
-      </ListItem>
+        profile={actor}
+        secondary={recommendations.reasonText(item, related, i18n.t.bind(i18n))}
+        onDismiss={() => { handleDismiss(actor); }}
+      />
     );
   };
 
@@ -161,31 +100,23 @@ const WhoToFollow = ({ alertSuccess, alertError, columns = false }) => {
       />
       <Divider />
       {columns ?
-        // Each in an outline of its own, like a card.
         <Grid
           container
           component="ul"
-          spacing={2}
           sx={{
-            listStyle: 'none', m: 0, p: 2,
+            listStyle: 'none', m: 0, p: 0, py: 1,
           }}
         >
           {items.map((item) => {
             return (
               <Grid key={`who-to-follow-cell-${item.actor.id}`} component="li" size={4} sx={{ minWidth: 0 }}>
-                <Box sx={{ position: 'relative' }}>
-                  {dismissButton(item.actor, true)}
-                  <Card variant="outlined">
-                    {row(item, true)}
-                  </Card>
-                </Box>
+                {row(item)}
               </Grid>
             );
           })}
         </Grid> :
         <List>
           {items.map((item) => {
-            // Not map(row): its second argument would be taken for `onCard`.
             return row(item);
           })}
         </List>}

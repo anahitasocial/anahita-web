@@ -2,35 +2,21 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import slugify from 'slugify';
 
-import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
 import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
-import ListItemText from '@mui/material/ListItemText';
-import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-import DismissIcon from '@mui/icons-material/Close';
-
-import ActorAvatar from '../../components/ActorAvatar';
 import ListDialogHeader from '../../components/ListDialogHeader';
+import SuggestionRow from './SuggestionRow';
 import Progress from '../../components/Progress';
 import { dividedRowsSx } from '../../components/Citations';
-import ControlFollow from '../controls/Follow';
 import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
-import utils from '../../utils';
-
-const { getActorName, getURL } = utils.node;
 
 // How many are read at a time as the list is scrolled.
 const PAGE = 12;
@@ -50,81 +36,6 @@ export const useDismissSimilar = () => {
       throw error;
     });
   };
-};
-
-// The ✕ that turns one down. Small after Follow at a row's end, where it
-// is not the row's main action.
-export const DismissButton = ({ onClick, small = false, sx = undefined }) => {
-  return (
-    <Tooltip title={i18n.t('recommendations:dismiss')}>
-      <IconButton
-        size="small"
-        aria-label={i18n.t('recommendations:dismiss')}
-        onClick={onClick}
-        sx={small ? { p: 0.5, ...sx } : sx}
-      >
-        <DismissIcon fontSize="small" sx={small ? { fontSize: 16 } : undefined} />
-      </IconButton>
-    </Tooltip>
-  );
-};
-
-DismissButton.propTypes = {
-  onClick: PropTypes.func.isRequired,
-  small: PropTypes.bool,
-  sx: PropTypes.object,
-};
-
-// One similar profile, the same row on the card of three and in the
-// dialog See all opens: its photo, small, its name and its handle, cut short
-// before Follow, a small text button, and a small ✕ after it, at the
-// row's end; quiet and short, so the card stays light beside a profile's
-// posts (the user, 2026-12-13). An event is answered on its own page, not
-// followed from here, as on Recommendations: its ✕ alone.
-export const SimilarRow = ({ profile, kind, onDismiss = null }) => {
-  return (
-    <ListItem
-      component="div"
-      secondaryAction={onDismiss &&
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          {kind !== 'event' && <ControlFollow actor={profile} size="small" />}
-          <DismissButton small onClick={onDismiss} />
-        </Box>}
-    >
-      {/* A small photo, 40 pixels, MUI's own Avatar size, leaving the
-          name room in the narrow column beside a profile's posts (the
-          user, 2026-12-13). */}
-      <ListItemAvatar
-        sx={{
-          minWidth: 56,
-          '& .MuiAvatar-root': { width: 40, height: 40, fontSize: 16 },
-        }}
-      >
-        <ActorAvatar actor={profile} linked />
-      </ListItemAvatar>
-      <ListItemText
-        sx={{ minWidth: 0 }}
-        primary={
-          <Link component={RouterLink} to={getURL(profile)} color="inherit" underline="hover">
-            {getActorName(profile)}
-          </Link>
-        }
-        secondary={utils.federation.displayHandle(profile, slugify)}
-        slotProps={{
-          primary: { noWrap: true },
-          secondary: { noWrap: true, dir: 'ltr' },
-        }}
-      />
-    </ListItem>
-  );
-};
-
-SimilarRow.propTypes = {
-  profile: PropTypes.object.isRequired,
-  kind: PropTypes.string.isRequired,
-  // Turns it down; none for somebody not signed in, who has no Follow
-  // either.
-  onDismiss: PropTypes.func,
 };
 
 // Every profile similar to a profile, best first, in the rows the card has,
@@ -213,10 +124,10 @@ const SimilarProfilesDialog = ({
             <List sx={dividedRowsSx}>
               {list.rows.map((item) => {
                 return (
-                  <SimilarRow
+                  <SuggestionRow
                     key={`similar-all-${item.actorId}`}
                     profile={item.actor}
-                    kind={kind}
+                    canFollow={kind !== 'event'}
                     onDismiss={isAuthenticated ? () => { dismiss(item); } : null}
                   />
                 );

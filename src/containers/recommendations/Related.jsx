@@ -19,11 +19,12 @@ import TuneIcon from '@mui/icons-material/TuneOutlined';
 import GadgetHeader from '../../components/GadgetHeader';
 import PictureGrid, { picturesShown } from '../../components/PictureGrid';
 import { PostRow, dividedRowsSx } from '../../components/Citations';
+import SuggestionRow from './SuggestionRow';
 import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
 import WeightsDialog from './WeightsDialog';
 import SimilarProfilesDialog, {
-  SIMILAR_DISMISSED, SimilarRow, useDismissSimilar,
+  SIMILAR_DISMISSED, useDismissSimilar,
 } from './SimilarProfilesDialog';
 import api from '../../api';
 import i18n from '../../languages';
@@ -390,10 +391,10 @@ export const SimilarProfiles = ({ actor }) => {
         {items.map((item) => {
           const profile = item.actor;
           return (
-            <SimilarRow
+            <SuggestionRow
               key={`similar-${item.actorId}`}
               profile={profile}
-              kind={kind}
+              canFollow={kind !== 'event'}
               onDismiss={isAuthenticated ?
                 () => { dismissSimilar(profile).catch(() => {}); } :
                 null}
