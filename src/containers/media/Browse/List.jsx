@@ -25,6 +25,25 @@ const useStyles = makeStyles()((theme) => {
   };
 });
 
+// The cards of a list, each once, where it is first: the viewer's drafts,
+// in no list but theirs; then the pinned, as the store has them once the
+// list has read them too, so a like or an edit shows on them; then the
+// rest. A pinned draft is in the drafts and in the pinned, and was drawn
+// twice (banu.io, 2026-12-14).
+export const cardsOf = (items, pinned, drafts) => {
+  const pinnedIds = pinned.map((node) => { return node.id; });
+  const draftIds = drafts.map((node) => { return node.id; });
+  const rest = items.allIds.filter((id) => {
+    return !pinnedIds.includes(id) && !draftIds.includes(id);
+  });
+  return [
+    ...drafts.map((node) => { return { node, isPinned: pinnedIds.includes(node.id) }; }),
+    ...pinned.filter((node) => { return !draftIds.includes(node.id); })
+      .map((node) => { return { node: items.byId[node.id] || node, isPinned: true }; }),
+    ...rest.map((id) => { return { node: items.byId[id], isPinned: false }; }),
+  ];
+};
+
 const MediaList = ({
   items,
   pinned = [],
@@ -49,16 +68,7 @@ const MediaList = ({
     return <Progress />;
   }
 
-  const pinnedIds = pinned.map((node) => { return node.id; });
-  const rest = items.allIds.filter((id) => { return !pinnedIds.includes(id); });
-  const cards = [
-    // The viewer's drafts, first: in no list but theirs.
-    ...drafts.map((node) => { return { node, isPinned: false }; }),
-    // As the store has it once the list has read it too, so a like or an
-    // edit shows on it.
-    ...pinned.map((node) => { return { node: items.byId[node.id] || node, isPinned: true }; }),
-    ...rest.map((id) => { return { node: items.byId[id], isPinned: false }; }),
-  ];
+  const cards = cardsOf(items, pinned, drafts);
 
   return (
     <InfiniteScroll

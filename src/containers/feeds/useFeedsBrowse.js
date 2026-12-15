@@ -44,8 +44,14 @@ const useFeedsBrowse = ({
     return api.customFeeds.discover({ owner: ownerId, start, limit: PAGE }).then((result) => {
       const page = result.data.data || [];
       const pagination = result.data.pagination || {};
+      // Each feed once: a page read again after a change can cross one
+      // asked for further down, and the same feed came twice.
       setList((before) => {
-        return start === 0 ? page : [...before, ...page];
+        if (start === 0) {
+          return page;
+        }
+        const ids = before.map((feed) => { return feed.id; });
+        return [...before, ...page.filter((feed) => { return !ids.includes(feed.id); })];
       });
       // camelCased by the API's client, as every key is.
       setNext(pagination.nextStart || 0);

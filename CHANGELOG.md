@@ -24,6 +24,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- A pinned draft collection or timeline is shown once on its maker's tab,
+  first, with Pinned and its Draft chip, where it was shown twice. A
+  profile's Feeds tab shows each feed once, also when it is read again
+  while more is coming.
+
 - A Blur word filter covers a post's link preview when the post has no
   photos or videos, with the filter's name and View, its words shown as
   they are. It left such a post as it was.

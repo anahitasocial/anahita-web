@@ -75,6 +75,7 @@ const MediaListItem = ({
         medium={medium}
         handleView={handleView}
         opensInView={opensInView}
+        pinned={pinned}
         menu={<MediumMenu medium={medium} viewer={viewer} inline />}
         access={
           <>
