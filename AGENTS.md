@@ -102,7 +102,7 @@ tone made specific; where they are silent, follow it.
     user, 2026-11-23). A channel's and the server's settings have one too.
 16. Every string is in every base, `src/languages/en-CA`, `fr-FR`, `de-DE`,
     `es-419` and `pt-BR`; in a layer (`en-US`, `fr-CA`) only when it differs there. `yarn test` fails on
-    a base missing one. The translations are Claude's; the docs say so.
+    a base missing one. The translations are Claude Code's; the docs say so.
 
 ## When something does not work
 

@@ -300,7 +300,7 @@ them. A string a language does not have is read from the one it falls back
 to.
 
 **Who translated them.** The translations, from the Canadian English the app
-is written in, are made by Claude, an AI model made by Anthropic, at the
+is written in, are made by Claude Code, an AI agent made by Anthropic, at the
 project's request. Nobody who speaks French, German, Spanish or Portuguese,
 or any language to come, as their first language has read them yet. They
 speak to the reader as Mastodon does in each language: *du* in German, *tú*
