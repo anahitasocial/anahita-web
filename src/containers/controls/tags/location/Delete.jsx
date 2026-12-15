@@ -49,6 +49,10 @@ const ControlsTagsLocationDelete = React.forwardRef((props, ref) => {
   );
 });
 
+// An icon alone: in a list's row it stays over the row's end, inside the
+// row's hover, as an IconButton does (styles/index.js, MuiListItem).
+ControlsTagsLocationDelete.iconAction = true;
+
 ControlsTagsLocationDelete.propTypes = {
   deleteTag: PropTypes.func.isRequired,
   node: NodeType.isRequired,

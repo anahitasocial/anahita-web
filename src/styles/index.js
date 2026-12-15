@@ -164,12 +164,13 @@ const v4Look = (prefersDarkMode) => {
       // the name beside it takes what is left and is cut short before it.
       // An icon alone (Delete, Forget) keeps MUI's own place, over the end
       // of the row, so that a row's button, and its hover, reach the edge
-      // of the card as MUI's lists do.
+      // of the card as MUI's lists do: an IconButton, or a control of ours
+      // that is one and says so with `iconAction` (a location's Remove).
       MuiListItem: {
         styleOverrides: {
           root: ({ ownerState, theme }) => {
             const action = ownerState.secondaryAction;
-            if (!action || action.type === IconButton) {
+            if (!action || action.type === IconButton || (action.type && action.type.iconAction)) {
               return {};
             }
             const inset = !ownerState.disablePadding && !ownerState.disableGutters;

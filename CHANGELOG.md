@@ -41,6 +41,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- A post's Locations: a row's hover reaches its ✕, the browser's own
+  tooltip no longer covers the card, and a location opens without
+  reloading the page.
 - A pinned draft collection or timeline is shown once on its maker's tab,
   first, with Pinned and its Draft chip, where it was shown twice. A
   profile's Feeds tab shows each feed once, also when it is read again

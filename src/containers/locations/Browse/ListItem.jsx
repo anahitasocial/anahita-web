@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Link as RouterLink } from 'react-router-dom';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import ListItem from '@mui/material/ListItem';
@@ -35,8 +36,8 @@ const LocationsListItem = ({
       secondaryAction={actions}
     >
       <ListItemButton
-        component="a"
-        href={`/locations/${location.id}-${location.alias}/`}
+        component={RouterLink}
+        to={`/locations/${location.id}-${location.alias}/`}
       >
         <ListItemAvatar>
           <Avatar>
@@ -44,7 +45,10 @@ const LocationsListItem = ({
           </Avatar>
         </ListItemAvatar>
         {/* One line each, cut short, so that every row is as tall as the
-            next (the user, 2026-12-07); the whole address is its title. */}
+            next (the user, 2026-12-07); the whole address is on the location's
+            page, not in a tooltip of the browser's, which covered the card
+            and reached nobody on a touch screen or with a screen reader
+            (the user, 2026-12-14). */}
         <ListItemText
           primary={location.name}
           secondary={detail ?
@@ -59,7 +63,6 @@ const LocationsListItem = ({
             // An empty line where there is no address, so that a row is as
             // tall without one.
             (getAddress(location) || '\u00a0')}
-          title={getAddress(location)}
           slotProps={{
             primary: { noWrap: true },
             secondary: { noWrap: !detail },
