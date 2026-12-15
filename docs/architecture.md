@@ -1045,7 +1045,9 @@ next note under it and "Show the thread" with how many notes it has
     Likes is the posts they liked, the latest liked first, shown on their own
     profile to them alone, as on Bluesky; the server sends it to nobody else.
     Only people reply, repost, like and are tagged, so a group has Posts
-    alone. In the tabs of
+    alone. A person from another server has Posts and Reposts, and not the
+    rest: their replies are kept only in threads read here, and nobody
+    elsewhere is tagged here (roadmap row 218; `personTabs.js`). In the tabs of
     `containers/actors/Read/Body.jsx`, Posts and Reposts come first, what the
     person chose to put out; then Notes, Articles, Photos, Videos, Audio and the rest; then
     Replies, Tagged and Likes. All five are the profile's feed asked
@@ -2677,8 +2679,20 @@ then "Requested", from `is_follow_requested_by_viewer`, keeping its sizes
 and its place in menus. Their server's yes makes it a follow, shown the next
 time the profile is read. Opening such a profile asks the server to read
 them again from their own when what was kept is more than an hour old
-(`api.federation.refreshPerson`), and reads the page again if it did, so that
-a change there shows here without anybody looking them up.
+(`api.federation.refreshPerson`, in `actors/Read/usePersonRefresh.js`),
+and reads the page again if it did, so that a change there shows here
+without anybody looking them up.
+
+**Somebody elsewhere nobody here follows** (roadmap row 218), on any
+federated server: the same request, asked of the service they came
+through, reads their three latest posts, once a day at most, so that they
+can be judged before they are followed. Their posts are read again when
+any was kept, and once more six seconds later when the reading was not
+over. One request is shared by every drawing of the page in the next
+minute: the page can be drawn twice as it opens, and the drawing on the
+screen has to hear the answer. Under the posts of any person from another
+server, once all of them are there, one quiet line leads to their own page
+there, "View on social.example" (`actors/Read/ViewOnServer.jsx`).
 
 **A thread from another server** (roadmap row 217) is read whole the same
 way: opening it, signed in, asks the service it came through to read its

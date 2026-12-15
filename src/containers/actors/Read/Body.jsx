@@ -18,6 +18,7 @@ import ActorPhotos from './Photos';
 import { SimilarProfiles } from '../../recommendations/Related';
 import useActorRules from './useRules';
 import tabIcon from './tabIcons';
+import personTabs from './personTabs';
 import i18n from '../../../languages';
 import eventDetails from '../../../utils/events';
 import permissions from '../../../permissions/actor';
@@ -73,28 +74,8 @@ const ActorBody = ({
   const addRules = rules && !hasRules && permissions.canAdminister(actor) ?
     `${utils.node.getKindURL(actor)}settings` :
     '';
-  // What a person posted and reposted, what they chose to put out, comes
-  // first; then the lists of each kind (notes, articles, photos); then
-  // their replies, and the photos and videos they are in (roadmap row
-  // 103), which are other people's posts (the user, 2026-10-28). Only
-  // people reply, repost and are tagged, so a group or any other kind of
-  // actor has Posts alone. Nor somebody on another server: their replies
-  // and reposts are not taken in from there. Last, on a person's own
-  // profile, what they liked: theirs alone, as on Bluesky (the user,
-  // 2026-11-18).
-  const hasOwnWords = utils.node.isPerson(actor) && !utils.federation.isRemote(actor);
   const featureList = getActorFeatureTabs(actor, keptTabs);
-  const ownTabs = hasOwnWords && featureList.includes('feed') ?
-    [
-      ...featureList.flatMap((tab) => { return tab === 'feed' ? ['feed', 'reposts'] : [tab]; }),
-      // The feeds they made, after their collections and timelines
-      // (roadmap row 207).
-      'feeds',
-      'replies',
-      'tagged',
-      ...(likes && actor.id === viewer.id ? ['likes'] : []),
-    ] :
-    featureList;
+  const ownTabs = personTabs(actor, featureList, Boolean(likes && actor.id === viewer.id));
   // A group has the events it hosts, after what it has posted.
   const featureTabs = events ? [...ownTabs, 'events'] : ownTabs;
   const defaultTab = featureTabs[0] || 'feed';

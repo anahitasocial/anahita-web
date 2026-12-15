@@ -41,12 +41,13 @@ import useKeptTabs from './useKeptTabs';
 import MediaBrowse from '../../media/Browse';
 import Progress from '../../../components/Progress';
 import FeedActorBrowse from '../../feed/Actor';
+import usePersonRefresh from './usePersonRefresh';
+import ViewOnServer from './ViewOnServer';
 import HeaderMeta from '../../../components/HeaderMeta';
 
 import actions from '../../../actions';
 import permissions from '../../../permissions/actor';
 import reportPermissions from '../../../permissions/report';
-import api from '../../../api';
 import utils from '../../../utils';
 import offers from '../../../utils/offers';
 import i18n from '../../../languages';
@@ -169,24 +170,19 @@ const ActorsRead = (props) => {
     }
   }, [actor.id, isAsked, isFetching, id]);
 
-  // Somebody on the fediverse is read again from their server when what
-  // was kept of them is old, and the page with it: whether they approve
-  // their followers changes the button (roadmap row 130). Nobody has to
-  // know to look them up again. Once each time the page is opened.
-  const refreshedFor = useRef(0);
-  useEffect(() => {
-    const fromMastodon = typeof actor.type === 'string' &&
-      actor.type.includes('.activitypub-service.person');
-    if (!isAuthenticated || !isAsked || !fromMastodon || refreshedFor.current === actor.id) {
-      return;
-    }
-    refreshedFor.current = actor.id;
-    api.federation.refreshPerson(actor).then(({ data }) => {
-      if (data && data.refreshed) {
-        readItem(id);
-      }
-    }).catch(() => {});
-  }, [actor.id, isAsked, isAuthenticated]);
+  // Somebody on another server is read again from there when what was kept
+  // of them is old, and the page with it: whether they approve their
+  // followers changes the button (roadmap row 130). Nobody has to know to
+  // look them up again. Nobody here following them, their latest posts are
+  // read too, and their posts again when any came (roadmap row 218).
+  const postsRead = usePersonRefresh(actor, {
+    isAuthenticated,
+    isAsked,
+    onProfile: () => { readItem(id); },
+  });
+  // A way to their own server, under their posts, where there is more of
+  // them than is kept here.
+  const original = utils.node.isPerson(actor) && utils.federation.pageOf(actor);
 
   // While it is open, the + button posts here, when the viewer may
   // (roadmap row 99): to their own profile, or a group or an event that
@@ -463,7 +459,9 @@ const ActorsRead = (props) => {
         <FeedActorBrowse
           actor={actor}
           filter="posts"
-          key={`feed-posts-${actor.id}`}
+          key={`feed-posts-${actor.id}-${postsRead}`}
+          after={original &&
+            <ViewOnServer href={original} domain={utils.federation.domainOf(actor)} />}
         />}
         replies={actor.id &&
         <FeedActorBrowse

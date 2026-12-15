@@ -99,15 +99,20 @@ const previewBlueskyFollowers = (profileId = 0) => {
   return axios.get('/atproto/settings/import-followers', forProfile(profileId));
 };
 
+// Somebody on another server, as their profile is opened: on the
+// fediverse read again from their server when what was kept of them is
+// more than an hour old, `refreshed` (roadmap row 130); on both networks,
+// when nobody here follows them, their three latest posts read, `kept`
+// and `done` (roadmap row 218). Asked of whichever service they came
+// through.
+const refreshPerson = (person) => {
+  const service = (person.uri || '').startsWith('at://') ? 'atproto' : 'activitypub';
+  return axios.post(`/${service}/people/${person.id}/refresh`);
+};
+
 // The pictures of a post from another server, copied here again after
 // they were removed for its age. Asked of whichever service the post came
 // through, which is told by its address.
-// Somebody on the fediverse, read again from their server when what was
-// kept of them is more than an hour old: `{ refreshed }` (roadmap row 130).
-const refreshPerson = (person) => {
-  return axios.post(`/activitypub/people/${person.id}/refresh`);
-};
-
 const restorePictures = (medium) => {
   const service = (medium.uri || '').startsWith('at://') ? 'atproto' : 'activitypub';
   return axios.post(`/${service}/posts/${medium.id}/pictures`);

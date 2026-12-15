@@ -41,6 +41,7 @@ const FeedActorBrowse = ({
   actor = { ...ActorDefault },
   filter = FILTER.POSTS,
   columns = false,
+  after = null,
 }) => {
   const { isAuthenticated, viewer } = useSelector((state) => { return state.session; });
   const {
@@ -68,27 +69,35 @@ const FeedActorBrowse = ({
   // reads as one that failed to load.
   if (isEmpty) {
     const tab = { [FILTER.POSTS]: 'feed', [FILTER.LIKED]: 'likes' }[filter] || filter;
-    return <EmptyList icon={tabIcon(tab)} />;
+    return (
+      <>
+        <EmptyList icon={tabIcon(tab)} />
+        {after}
+      </>
+    );
   }
 
   return (
-    <InfiniteScroll
-      dataLength={items.allIds.length}
-      next={next}
-      hasMore={hasMore}
-      loader={
-        <Progress key="feed-progress" />
+    <>
+      <InfiniteScroll
+        dataLength={items.allIds.length}
+        next={next}
+        hasMore={hasMore}
+        loader={
+          <Progress key="feed-progress" />
       }
-    >
-      <ActorItems
-        items={items}
-        actor={actor}
-        filter={filter}
-        columns={columns}
-        isAuthenticated={isAuthenticated}
-        viewer={viewer}
-      />
-    </InfiniteScroll>
+      >
+        <ActorItems
+          items={items}
+          actor={actor}
+          filter={filter}
+          columns={columns}
+          isAuthenticated={isAuthenticated}
+          viewer={viewer}
+        />
+      </InfiniteScroll>
+      {!hasMore && after}
+    </>
   );
 };
 
@@ -96,6 +105,8 @@ FeedActorBrowse.propTypes = {
   actor: ActorType,
   filter: PropTypes.oneOf(Object.values(FILTER)),
   columns: PropTypes.bool,
+  // What is drawn under the list once all of it is there.
+  after: PropTypes.node,
 };
 
 export default FeedActorBrowse;

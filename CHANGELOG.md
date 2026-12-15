@@ -11,6 +11,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- A profile on another server that nobody here follows shows
+  its three latest posts when it is opened, so that it can be judged
+  before it is followed, and a line under its posts leads to its page on
+  its own server.
+- A person from another server has a Reposts tab.
 - A thread that began on another server shows its whole conversation:
   opening it reads its replies, everybody's, from where it began, on the
   fediverse and on Bluesky. A post that came through a repost showed

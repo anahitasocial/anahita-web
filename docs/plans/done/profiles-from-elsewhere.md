@@ -1,19 +1,44 @@
 # Profiles from elsewhere: recent posts, and reposts
 
-*Roadmap row 218, planned 2026-12-14. See the [roadmap](roadmap.md) for
+*Roadmap row 218, planned 2026-12-14. See the [roadmap](../roadmap.md) for
 order and dependencies.*
 
 ## Status
 
 | Item | Done |
 | --- | --- |
-| 1. Fediverse: a profile nobody here follows has its three latest posts read when it is opened | ⬜ |
-| 2. Bluesky: the same | ⬜ |
-| 3. Fediverse: reposts among what is read when somebody is first followed | ⬜ |
-| 4. Bluesky: the same | ⬜ |
-| 5. Web app: asks for 1 and 2, shows what came, and a way to their own server | ⬜ |
-| 6. Web app: the Reposts tab on a person from another server | ⬜ |
-| 7. Docs of both repositories | ⬜ |
+| 1. Fediverse: a profile nobody here follows has its three latest posts read when it is opened | ✅ |
+| 2. Bluesky: the same | ✅ |
+| 3. Fediverse: reposts among what is read when somebody is first followed | ✅ |
+| 4. Bluesky: the same | ✅ |
+| 5. Web app: asks for 1 and 2, shows what came, and a way to their own server | ✅ |
+| 6. Web app: the Reposts tab on a person from another server | ✅ |
+| 7. Docs of both repositories | ✅ |
+
+Done 2026-12-15. As built, different from the plan below:
+
+1. **No new route on the fediverse.** The web app already asks
+   `POST /activitypub/people/:id/refresh` each time such a profile is
+   opened (row 130), so that request reads the three posts too, and
+   answers `{ refreshed, kept, done }`. Bluesky has the same,
+   `POST /atproto/people/:id/refresh`, answering `{ kept, done }`.
+2. **A repost read at follow time keeps its date** (`created_at` on the
+   graph's `RepostAddRequest`): dated now, old reposts would have flooded
+   the followers' feeds. On the fediverse the `Announce`'s `published`; on
+   Bluesky the reason's `indexedAt`, and only when Bluesky gives the
+   repost's own record, so that taking it back there takes it back here.
+   One without either is left.
+3. **Bluesky's repost is read with its post** (`fetchPost`, two requests),
+   as a repost heard now is, not from the feed item, which lacks the
+   author's profile.
+4. **Who asks not to be shown to visitors** is told by the labels on each
+   post's author in the feed, not by the profile's `discoverable`: copying
+   a profile's photo had been writing that back as false
+   (`federation/pictures.go`, fixed in the same change).
+5. **The web app shares one request** per profile for a minute: the
+   page can be drawn twice as it opens, and the second drawing lost the
+   first's answer, so the posts kept did not show until it was opened
+   again.
 
 ## Context
 
@@ -56,8 +81,8 @@ Neither is on FediDB's list; its Boosts row is Yes already.
 
 ### 1–2. Three latest posts, when a profile is opened
 
-1. **`POST /activitypub/profiles/:id/refresh`** and
-   **`POST /atproto/profiles/:id/refresh`**, by the profile's id here, for
+1. **`POST /activitypub/people/:id/refresh`** and
+   **`POST /atproto/people/:id/refresh`**, by the profile's id here, for
    anybody signed in who may see it, as `POST …/threads/:id/refresh` (row
    217) is. Asked by the web app as a profile from elsewhere is opened.
 2. **Only when nobody here follows them:** a profile followed from here has
