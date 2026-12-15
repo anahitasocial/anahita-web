@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.10.0 Birth, 2026-12-15
+
+Works with Anahita Services v1.17.0 or later.
+
 ### Added
 
 - A profile on another server that nobody here follows shows
