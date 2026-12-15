@@ -23,7 +23,6 @@ import ControlReplyAccess from '../controls/medium/ReplyAccess';
 import ControlContentWarning from '../controls/medium/ContentWarning';
 import warnings from '../../utils/warnings';
 import ControlDelete from '../controls/Delete';
-import ViewPostMenuItem from '../controls/medium/View';
 import ControlPin from '../controls/medium/Pin';
 import useMute from '../controls/useMute';
 import useFilterPost from '../wordFilters/useFilterPost';
@@ -139,7 +138,6 @@ const MediaMenu = ({
         open={Boolean(menuAnchorEl)}
         onClose={handleClose}
       >
-        <ViewPostMenuItem post={medium} onDone={handleClose} key={`medium-view-${medium.id}`} />
         {utils.federation.isRemote(medium) && utils.federation.pageOf(medium) &&
           <MenuItem
             component="a"

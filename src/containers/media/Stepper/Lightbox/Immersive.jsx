@@ -6,13 +6,11 @@ import React, {
   useState,
 } from 'react';
 import PropTypes from 'prop-types';
-import { Link as RouterLink } from 'react-router-dom';
 import { withStyles } from 'tss-react/mui';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
 import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import Typography from '@mui/material/Typography';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
@@ -29,7 +27,6 @@ import MediumType from '../../../../proptypes/Medium';
 import makeTheme from '../../../../styles';
 import i18n from '../../../../languages';
 import photoFiles from '../../../../utils/photoFiles';
-import timeAgo from '../../../../utils/timeAgo';
 import utils from '../../../../utils';
 import warnings from '../../../../utils/warnings';
 import MediaPane from './MediaPane';
@@ -37,6 +34,8 @@ import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
 import useStepGlide from './useStepGlide';
+import PostDate from '../../../../components/PostDate';
+import ViewPostButton from '../../../../components/ViewPostButton';
 
 const {
   getActorName, getAuthor, getURL,
@@ -416,16 +415,16 @@ const Immersive = ({
               <Typography variant="subtitle2" noWrap sx={{ minWidth: 0 }}>
                 {getActorName(author)}
               </Typography>
-              <Link
-                component={RouterLink}
+              <PostDate
                 to={url}
+                date={medium.createdAt}
                 variant="caption"
                 color="inherit"
-                underline="hover"
                 sx={{ flexShrink: 0, opacity: 0.8 }}
-              >
-                {timeAgo(medium.createdAt)}
-              </Link>
+              />
+              {/* The post's own page, at the end of its writer's line, for
+                  guests too (the user, 2026-12-14). */}
+              <ViewPostButton post={medium} sx={{ ml: 'auto', flexShrink: 0 }} />
             </Box>
             {hasWords &&
               <Blurred state={warned} off={warnings.hasMedia(medium)}>

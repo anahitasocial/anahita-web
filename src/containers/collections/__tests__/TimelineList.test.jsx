@@ -3,6 +3,8 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { MemoryRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { legacy_createStore as createStore } from 'redux';
 import { vi } from 'vitest';
 
 import TimelineList from '../TimelineList';
@@ -58,9 +60,11 @@ describe('a timeline in one column', () => {
     const onOpen = vi.fn();
     act(() => {
       root.render(
-        <ThemeProvider theme={createTheme()}>
-          <TimelineList posts={posts} onOpen={onOpen} />
-        </ThemeProvider>,
+        <Provider store={createStore(() => { return { session: { viewer: null } }; })}>
+          <ThemeProvider theme={createTheme()}>
+            <TimelineList posts={posts} onOpen={onOpen} />
+          </ThemeProvider>
+        </Provider>,
       );
     });
 

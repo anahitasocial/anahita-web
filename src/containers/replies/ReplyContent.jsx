@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import moment from 'moment';
+import { useNavigate } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -20,8 +19,8 @@ import WrittenBy from '../../components/WrittenBy';
 import i18n from '../../languages';
 import linkPreviews from '../../utils/linkPreviews';
 import openOnClick from '../../utils/openOnClick';
-import timeAgo from '../../utils/timeAgo';
 import utils from '../../utils';
+import PostDate from '../../components/PostDate';
 
 const { getActorName, getURL } = utils.node;
 
@@ -89,17 +88,13 @@ const ReplyContent = ({
           </Typography>}
         {/* When, a link to the reply's own page, where its replies are
             under it: one that can be opened in a new tab or copied. */}
-        <Link
-          component={RouterLink}
+        <PostDate
           to={page}
+          date={reply.createdAt}
+          what="reply"
           variant="caption"
-          color="textSecondary"
-          underline="hover"
-          title={moment.utc(reply.createdAt).local().format('LLL').toString()}
           sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
-        >
-          {timeAgo(reply.createdAt)}
-        </Link>
+        />
         {reply.hidden &&
           <Chip size="small" label={i18n.t('replies:hidden.badge')} sx={{ flexShrink: 0 }} />}
       </Box>

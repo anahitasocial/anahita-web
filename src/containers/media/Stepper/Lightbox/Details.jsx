@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import CardContent from '@mui/material/CardContent';
-import Link from '@mui/material/Link';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
@@ -27,12 +25,13 @@ import kinds from '../../../../utils/postKinds';
 import i18n from '../../../../languages';
 import utils from '../../../../utils';
 import PeopleInPost from '../../PeopleInPost';
-import timeAgo from '../../../../utils/timeAgo';
 import { Blurred } from '../../../../components/WarningCover';
 import warnings from '../../../../utils/warnings';
 import WrittenBy from '../../../../components/WrittenBy';
 import StepButton from './StepButton';
 import useLocations from '../../../locations/useLocations';
+import PostDate from '../../../../components/PostDate';
+import ViewPostButton from '../../../../components/ViewPostButton';
 
 const {
   getAuthor,
@@ -87,7 +86,6 @@ const Details = ({
   const url = getURL(medium);
   const author = getAuthor(medium);
   const isLong = kinds.isLong(medium);
-  const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
 
   return (
     <div className={hasPicture || part === 'about' ? undefined : classes.detailsInner}>
@@ -112,16 +110,18 @@ const Details = ({
           }
           subheader={
             <>
-              <Link
-                href={url}
-                title={createdAt}
-              >
-                {timeAgo(medium.createdAt)}
-              </Link>
+              <PostDate to={url} date={medium.createdAt} />
               <WrittenBy node={medium} />
             </>
           }
-          action={menu}
+          // The post's own page, in its top corner, beside the menu, and
+          // alone for guests, who have none (the user, 2026-12-14).
+          action={
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <ViewPostButton post={medium} />
+              {menu}
+            </Box>
+          }
         />
         {editing && form}
         {!editing &&

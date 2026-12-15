@@ -19,8 +19,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
-- A timeline's viewer shows each post's date under its words, and opens
-  the post from a page icon in the card's corner, View in its tooltip.
+- A post's date, the way to its own page, is underlined, so that it is
+  seen as a link on a touch screen too, says where it goes to a screen
+  reader, and shows the whole date in a tooltip. Every light box has a
+  page icon in the post's top corner that opens it, for guests too, who
+  have no menu; View is no longer in a post's menu. A timeline's viewer
+  shows each post's date under its words.
 
 - Who to follow and Similar people show each profile on one same small
   line, with Follow and the ✕ at its end, 8 pixels from the edge; read in
@@ -35,9 +39,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   Feeds is every feed, Following, custom feeds, Explore, hashtags,
   locations and search, which were Home and Explore and search. A filter
   made for either applies to Feeds.
-- View has the eye for its icon wherever it is, easier to make out than
-  the page with an eye it had, and View on a timeline's light box is in
-  the text's colour, not the primary one.
+- View on a profile photo or a cover photo has the eye for its icon,
+  easier to make out than the page with an eye it had.
 
 ### Fixed
 

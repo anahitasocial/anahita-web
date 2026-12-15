@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -18,6 +19,8 @@ import { formatDated } from '../../utils/timelineDates';
 import { nameOf, pictureOf } from './ArrangeDialog';
 import { AddedBy } from '../../components/WrittenBy';
 import TimelineItemMenu from './TimelineItemMenu';
+import PostDate from '../../components/PostDate';
+import utils from '../../utils';
 
 // The lines a post's name may take in its card before it is cut short.
 const LINES = 3;
@@ -51,7 +54,8 @@ DatedLabel.propTypes = {
 // it but a column (the user, 2026-12-13). With nothing to open, there, it
 // is only read.
 export const TimelineCard = ({
-  post, onOpen = null, size = 160, flip = false, menu = null, stacked = false, showDate = false,
+  post, onOpen = null, size = 160, flip = false, menu = null, stacked = false,
+  showDate = false, dateTabIndex = undefined,
 }) => {
   const picture = pictureOf(post, true);
   const caption = post.dated && post.dated.caption;
@@ -119,14 +123,20 @@ export const TimelineCard = ({
             {caption || nameOf(post)}
           </Typography>
           {/* Its date under its words, where the card is seen alone, as in
-              the light box (the user, 2026-12-14); beside the line, the
-              line says it. */}
+              the light box, and as a post's date is, the way to its own
+              page (the user, 2026-12-14); beside the line, the line says
+              it. */}
           {showDate && post.dated &&
             <Typography
               variant="body2"
-              sx={{ mt: 1, color: 'text.secondary', textAlign: flip ? 'right' : 'left' }}
+              sx={{ mt: 1, textAlign: flip ? 'right' : 'left' }}
             >
-              {formatDated(post.dated)}
+              <PostDate
+                to={utils.node.getURL(post)}
+                dateTime={post.dated.date}
+                words={formatDated(post.dated)}
+                tabIndex={dateTabIndex}
+              />
             </Typography>}
           {post.addedBy &&
             <Box sx={{ mt: 1 }}>
@@ -146,6 +156,7 @@ TimelineCard.propTypes = {
   post: PropTypes.shape({
     id: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
     dated: PropTypes.shape({
+      date: PropTypes.string,
       caption: PropTypes.string,
     }),
     // Who put it in, when somebody else did (decision 60).
@@ -159,6 +170,9 @@ TimelineCard.propTypes = {
   size: PropTypes.number,
   // Its date under its words, for a card seen away from the line.
   showDate: PropTypes.bool,
+  // Its date's place in the keyboard's order: -1 in a light box's cards
+  // but the one on show.
+  dateTabIndex: PropTypes.number,
   // Its picture on the right: a card on the left of the line.
   flip: PropTypes.bool,
   // Its ⋮.
@@ -229,10 +243,14 @@ const TimelineList = ({
   const alternate = wide && isWide;
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const glide = useGlide(posts);
-  // A card's ⋮: View, then Edit, Reset and Remove, as far as the viewer
-  // may.
+  // A card's ⋮: Edit, Reset and Remove, as far as the viewer may; none for
+  // a guest, who may do none of them. The post's own page is its date's, in
+  // the light box (the user, 2026-12-14).
+  const signedIn = useSelector((state) => {
+    return Boolean(state.session.viewer && state.session.viewer.id);
+  });
   const menuOf = (post) => {
-    return timeline ? <TimelineItemMenu timeline={timeline} post={post} /> : null;
+    return timeline && signedIn ? <TimelineItemMenu timeline={timeline} post={post} /> : null;
   };
 
   if (!alternate) {

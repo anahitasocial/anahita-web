@@ -70,4 +70,10 @@ export default {
   // what it is called, and the way to one's own profile.
   mainNavigation: 'Principal',
   yourProfile: 'Tu perfil',
+  // A post's date, a link to its own page (components/PostDate.jsx): its
+  // name, after the words seen.
+  dateLink: {
+    post: '{{ when }}. Ver publicación',
+    reply: '{{ when }}. Ver respuesta',
+  },
 };

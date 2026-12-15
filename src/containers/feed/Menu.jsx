@@ -16,7 +16,6 @@ import i18n from '../../languages';
 
 import ControlNotificationSub from '../controls/medium/NotificationSub';
 import ControlDelete from '../controls/Delete';
-import ViewPostMenuItem from '../controls/medium/View';
 import ControlPin from '../controls/medium/Pin';
 import ControlSave from '../controls/medium/Save';
 import { DownloadMenuItem } from '../controls/medium/Download';
@@ -96,7 +95,6 @@ const FeedItemMenu = ({
         open={Boolean(menuAnchorEl)}
         onClose={handleClose}
       >
-        <ViewPostMenuItem post={node} onDone={handleClose} key={`feed-view-${id}`} />
         {canFollow &&
           <FollowActionWithRef
             actor={node.owner}

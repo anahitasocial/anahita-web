@@ -2074,12 +2074,10 @@ as they move any list; a mouse drags it, a fifth of the way stepping on.
 The arrow keys, the round buttons beside the stage, a press on a
 neighbour or a thumbnail scroll it smoothly, at once for whoever asks for
 less motion, and the rail follows the row as it moves. Its cards are to be
-read, with each post's date under its words: the post itself is on its
-own page, opened by **View**, a page's icon alone in the text's colour,
-with no outline, on top of each card, in its top corner, its word in
-the tooltip: "permalink" is a word few people know. The photo theatre and a collection's viewer have none:
-closing them shows the post, or the viewer shows it whole beside the
-picture.
+read, with each post's date under its words, the way to its own page as
+every post's date is; and as in every light box, the post's page icon,
+**View**, is on top of each card, in its top corner (see "The way to a
+post's own page"). "Permalink" is a word few people know.
 In its second view, called Timeline, on a wide screen, the cards
 alternate on either side of the line, each picture by the line and each
 date across from its card; in Side by side and on a mobile, the line is
@@ -2097,10 +2095,10 @@ description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
 A card's ⋮, over its top corner so that the whole card lights up when
-pointed at (the user, 2026-12-13), has **View**, for anybody, then
-**Edit** and **Reset**, for whoever may change the
+pointed at (the user, 2026-12-13), has **Edit** and **Reset**, for whoever may change the
 timeline, and **Remove**, for them, for whoever put the post in and for
-the post's author (`collections/TimelineItemMenu.jsx`). Edit opens one dialog for both the
+the post's author (`collections/TimelineItemMenu.jsx`); none where it
+would be empty, and never for a guest. Edit opens one dialog for both the
 date and the caption (`collections/TimelineItemDialog.jsx`), the post at
 its top, its picture, title and description, so that one knows which it
 is; then how precise,
@@ -3070,16 +3068,31 @@ the last item of every menu it is in, in red (`MenuItemLabel`'s `danger`,
 which `controls/Delete.jsx` sets; the user, 2026-12-13), after Share where
 a menu has both.
 
-A post's menu begins with **View**, to the post's own page
-(`controls/medium/View.jsx`), wherever the post is: a feed, a card, a
-collection, a timeline's card and the light box. A card opens the light
-box, and the post's date, the one other way to its page, is not seen as a
-link (the user, 2026-12-13). It is not there on the post's own page.
-Every View that opens something, a post, a profile photo or a cover
-photo, has the same icon, `VisibilityOutlined`, the eye: the page with an
-eye it had first was hard to make out (the user, 2026-12-13). The View
-button on a timeline's light box is in the text's own colour, not the
-primary one.
+View on a profile photo or a cover photo has the eye for its icon,
+`VisibilityOutlined`: the page with an eye it had first was hard to make
+out (the user, 2026-12-13).
+
+### The way to a post's own page
+
+A post's date is the way to its own page, wherever the post is shown: a
+card in a feed, a repost, a quote, a reply, the light box and a timeline's
+cards (`components/PostDate.jsx`; the user, 2026-12-14). It is underlined
+always, thinly, in `text.secondary`, the line full on a hover or a focus,
+so that it reads as a link on a touch screen, which has no hover. Its name
+says where it goes, after the words seen: "3 hours ago. View post", or
+"View reply" (`commons:dateLink`). The whole date is in a tooltip, which a
+focus or a long press shows, not in a `title`, which a touch screen never
+shows; the words are in a `<time>` with the date in its `datetime`.
+
+Every light box, the stepper over a list of posts, a collection's viewer,
+the photo theatre and a timeline's viewer, has the post's page icon too,
+in the post's top corner (`components/ViewPostButton.jsx`): a page,
+`DescriptionOutlined`, for content of any kind, alone in the text's
+colour, with no outline, **View** in its tooltip and its name. In the
+stepper it is beside the ⋮, and alone for a guest, who has no menu; full
+screen, at the end of the writer's line. It is not there on the post's own
+page. There is no View in a post's menu: a guest has no menu in most
+places, and a menu is the last place one looks for the post itself.
 
 ### The bar on a mobile
 

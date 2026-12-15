@@ -1,13 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
 import { makeStyles } from 'tss-react/mui';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import CardContent from '@mui/material/CardContent';
-import Link from '@mui/material/Link';
 import RepostIcon from '@mui/icons-material/Repeat';
 
 import PostActionsRow from '../../../components/PostActionsRow';
@@ -18,6 +16,7 @@ import utils from '../../../utils';
 import NodeType from '../../../proptypes/Node';
 import timeAgo from '../../../utils/timeAgo';
 import i18n from '../../../languages';
+import PostDate from '../../../components/PostDate';
 
 const {
   getURL,
@@ -55,7 +54,6 @@ const FeedCardRepost = ({
 }) => {
   const { classes } = useStyles();
   const url = getURL(node.parent);
-  const createdAt = moment.utc(node.createdAt).local().format('LLL').toString();
   const creationTimeFromNow = timeAgo(node.createdAt);
 
   return (
@@ -85,14 +83,12 @@ const FeedCardRepost = ({
         // repost of one's own post read as posting it again (banu.io,
         // 2026-11-07).
         subheader={
-          <Link
-            href={url}
-            title={createdAt}
-            sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
-          >
-            <RepostIcon sx={{ fontSize: 'inherit' }} aria-hidden />
-            {i18n.t('feed:reposted', { when: creationTimeFromNow })}
-          </Link>
+          <PostDate
+            to={url}
+            date={node.createdAt}
+            words={i18n.t('feed:reposted', { when: creationTimeFromNow })}
+            icon={<RepostIcon sx={{ fontSize: 'inherit' }} aria-hidden />}
+          />
         }
         action={menu}
       />

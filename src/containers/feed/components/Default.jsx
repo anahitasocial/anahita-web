@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
 import { withStyles } from 'tss-react/mui';
 import { useNavigate } from 'react-router-dom';
 import Card from '@mui/material/Card';
@@ -36,8 +35,8 @@ import AltBadge from '../../../components/AltBadge';
 import RemovedPictures from '../../../components/RemovedPictures';
 import WarningCover, { HiddenLine, PreviewCover, useWarning } from '../../../components/WarningCover';
 import warnings from '../../../utils/warnings';
-import timeAgo from '../../../utils/timeAgo';
 import WrittenBy from '../../../components/WrittenBy';
+import PostDate from '../../../components/PostDate';
 
 const {
   getURL,
@@ -96,8 +95,6 @@ const FeedCardDefault = ({
   const long = isLong(node);
   const warned = useWarning(node);
   const media = warnings.hasMedia(node);
-  const createdAt = moment.utc(node.createdAt).local().format('LLL').toString();
-  const creationTimeFromNow = timeAgo(node.createdAt);
 
   // Of a kind the reader chose to hide: one line where it would be.
   if (warned.collapsed) {
@@ -148,12 +145,7 @@ const FeedCardDefault = ({
         }
         subheader={
           <>
-            <Link
-              href={url}
-              title={createdAt}
-            >
-              {creationTimeFromNow}
-            </Link>
+            <PostDate to={url} date={node.createdAt} />
             <WrittenBy node={node} />
           </>
         }

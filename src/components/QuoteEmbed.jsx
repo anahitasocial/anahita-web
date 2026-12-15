@@ -15,10 +15,10 @@ import utils from '../utils';
 import photoFiles from '../utils/photoFiles';
 import focal from '../utils/focal';
 import quotes from '../utils/quotes';
-import timeAgo from '../utils/timeAgo';
 import excerptOf from '../utils/excerpt';
 import WarningCover, { HiddenLine, useWarning } from './WarningCover';
 import warnings from '../utils/warnings';
+import PostDate from './PostDate';
 
 const { getURL, getPortraitURL } = utils.node;
 
@@ -102,13 +102,7 @@ const QuoteEmbed = ({
           </Link>
         ) : author.name}
         subheader={createdAt &&
-          <Link
-            href={url}
-            color="inherit"
-            title={createdAt.local().format('LLL')}
-          >
-            {timeAgo(post.createdAt)}
-          </Link>}
+          <PostDate to={url} date={post.createdAt} />}
       />
       {/* The quoted post's content warning (row 122): over its picture,
           its words shown, when it has a photo, a GIF, a video or a sound;

@@ -2,23 +2,21 @@ import React, {
   useCallback, useEffect, useLayoutEffect, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
-import PostIcon from '@mui/icons-material/DescriptionOutlined';
-import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Dialog from '@mui/material/Dialog';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import Toolbar from '@mui/material/Toolbar';
 import Tooltip from '@mui/material/Tooltip';
+import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import CloseIcon from '@mui/icons-material/Close';
 import TextIcon from '@mui/icons-material/NotesOutlined';
 
 import i18n from '../../languages';
-import utils from '../../utils';
+import ViewPostButton from '../../components/ViewPostButton';
 import { formatDated } from '../../utils/timelineDates';
 import { isStill } from '../../components/useSlideRow';
 import StepButton from '../media/Stepper/Lightbox/StepButton';
@@ -453,28 +451,22 @@ const TimelineViewer = ({
                       ...STILL,
                     }}
                   >
-                    <TimelineCard post={post} size={picture} stacked={!picture} showDate />
+                    <TimelineCard
+                      post={post}
+                      size={picture}
+                      stacked={!picture}
+                      showDate
+                      dateTabIndex={current ? 0 : -1}
+                    />
                     {/* The post on its own page: on top of its card, in
-                        its corner (the user, 2026-12-12), a page's icon,
-                        for content of any kind, in the text's own colour, View in the tooltip (the user, 2026-12-13
-                        and 14).
-                        Only the card on show's is pressed. */}
-                    <Tooltip title={i18n.t('actions:view')}>
-                      <IconButton
-                        component={RouterLink}
-                        to={utils.node.getURL(post)}
-                        aria-label={i18n.t('actions:view')}
-                        tabIndex={current ? 0 : -1}
-                        size="small"
-                        color="inherit"
-                        sx={{
-                          ...ON_CARD,
-                          pointerEvents: current ? 'auto' : 'none',
-                        }}
-                      >
-                        <PostIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
+                        its corner (the user, 2026-12-12), as in every light
+                        box (ViewPostButton). Only the card on show's is
+                        pressed. */}
+                    <ViewPostButton
+                      post={post}
+                      tabIndex={current ? 0 : -1}
+                      sx={{ ...ON_CARD, pointerEvents: current ? 'auto' : 'none' }}
+                    />
                   </Box>
                 );
               })}

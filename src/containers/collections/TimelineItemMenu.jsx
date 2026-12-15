@@ -21,16 +21,14 @@ import { isEdited, ownDatedOf } from '../../utils/timelineDates';
 import { announceItemsChanged } from './itemsChanged';
 import TimelineItemDialog from './TimelineItemDialog';
 import useRemoveFromCollection from './useRemoveFromCollection';
-import ViewPostMenuItem from '../controls/medium/View';
 
 // The ⋮ on a post's card in a timeline (roadmap row 66, decision 58), in
-// place of Arrange: View, to the post's own page, for anybody, for the card
-// opens the light box (the user, 2026-12-13); Edit, its date and caption
-// in one dialog; Reset, back
+// place of Arrange: Edit, its date and caption in one dialog; Reset, back
 // to the post's own date and no caption, asked first; and Remove from
 // timeline. Edit and Reset for whoever may change the timeline; Remove for
 // them, for whoever put the post in and for its author, as the server
-// allows.
+// allows. None when it would be empty: the post's own page is its date's,
+// in the light box (the user, 2026-12-14).
 const TimelineItemMenu = ({ timeline, post }) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
@@ -72,6 +70,10 @@ const TimelineItemMenu = ({ timeline, post }) => {
     );
   };
 
+  if (!mayEdit && !resettable && !removal.canRemove) {
+    return null;
+  }
+
   return (
     <>
       <IconButton
@@ -83,7 +85,6 @@ const TimelineItemMenu = ({ timeline, post }) => {
         <MoreIcon fontSize="small" />
       </IconButton>
       <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => { setAnchor(null); }}>
-        <ViewPostMenuItem post={post} onDone={() => { setAnchor(null); }} key="view" />
         {[
           mayEdit && item('edit', i18n.t('actions:edit'), <EditIcon fontSize="small" />, () => {
             setEditing(true);

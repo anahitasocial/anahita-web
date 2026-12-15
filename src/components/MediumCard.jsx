@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
 import { withStyles } from 'tss-react/mui';
 import { useNavigate } from 'react-router-dom';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -42,9 +41,9 @@ import WarningCover, {
   Blurred, HiddenLine, PreviewCover, useWarning,
 } from './WarningCover';
 import warnings from '../utils/warnings';
-import timeAgo from '../utils/timeAgo';
 import WrittenBy, { AddedBy } from './WrittenBy';
 import SubheaderRow from './SubheaderRow';
+import PostDate from './PostDate';
 
 const {
   getAuthor,
@@ -87,8 +86,6 @@ const MediumCard = ({
   const cover = medium.audio ? '' : getCoverURL(medium);
   const url = getURL(medium);
   const author = getAuthor(medium);
-  const createdAt = moment.utc(medium.createdAt).local().format('LLL').toString();
-  const creationTimeFromNow = timeAgo(medium.createdAt);
 
   // A post with several images is drawn as slides, which load their own.
   const hasSlides = photoFiles.hasSeveral(medium);
@@ -172,12 +169,7 @@ const MediumCard = ({
         }
         subheader={
           <SubheaderRow>
-            <Link
-              href={url}
-              title={createdAt}
-            >
-              {creationTimeFromNow}
-            </Link>
+            <PostDate to={url} date={medium.createdAt} />
             {access}
             <WrittenBy node={medium} />
             <AddedBy node={medium} />
