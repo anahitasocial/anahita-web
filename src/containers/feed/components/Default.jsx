@@ -34,7 +34,7 @@ import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
 import AltBadge from '../../../components/AltBadge';
 import RemovedPictures from '../../../components/RemovedPictures';
-import WarningCover, { Blurred, HiddenLine, useWarning } from '../../../components/WarningCover';
+import WarningCover, { HiddenLine, PreviewCover, useWarning } from '../../../components/WarningCover';
 import warnings from '../../../utils/warnings';
 import timeAgo from '../../../utils/timeAgo';
 import WrittenBy from '../../../components/WrittenBy';
@@ -206,7 +206,7 @@ const FeedCardDefault = ({
         {node.video && !elsewhere && <VideoPlayer video={node.video} title={title} />}
         {node.audio && <AudioPlayer audio={node.audio} post={node} title={title} />}
       </WarningCover>
-      <WarningCover state={warned} off={media}>
+      <WarningCover state={warned} off={media || warned.previewOnly}>
         {/* The title and the text open the post when clicked, unless text
           is being selected or a link in it was clicked. */}
         <CardContent {...openOnClick.handlersFor(url, navigate)}>
@@ -222,9 +222,9 @@ const FeedCardDefault = ({
             {content}
           </ReadMore>}
           {linkPreviews.isShown(node.linkPreview) &&
-          <Blurred state={warned} off={!media}>
+          <PreviewCover state={warned} media={media}>
             <LinkPreviewCard preview={node.linkPreview} />
-          </Blurred>}
+          </PreviewCover>}
           <QuoteEmbed quote={node.quote} />
         </CardContent>
         <ThreadNext thread={node.thread} next={node.threadNext} url={url} />

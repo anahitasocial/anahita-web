@@ -23,9 +23,8 @@ export default {
   places: {
     label: 'Onde',
     needed: 'Escolha pelo menos um lugar.',
-    home: 'Início',
+    feeds: 'Feeds',
     notifications: 'Notificações',
-    public: 'Explorar e busca',
     threads: 'Respostas',
     profiles: 'Perfis',
   },
@@ -39,7 +38,7 @@ export default {
   },
   lines: {
     warn: 'Recolhida numa linha, com o nome do filtro',
-    blur: 'Suas fotos e vídeos ficam desfocados',
+    blur: 'Suas fotos, vídeos e prévia do link ficam desfocados',
     hide: 'Deixada de fora por completo',
   },
   ends: {

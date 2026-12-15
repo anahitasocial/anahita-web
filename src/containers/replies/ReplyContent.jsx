@@ -15,7 +15,7 @@ import EntityBody from '../../components/NodeBody';
 import LinkPreviewCard from '../../components/LinkPreviewCard';
 import PhotoSlides from '../../components/PhotoSlides';
 import VideoPlayer from '../../components/VideoPlayer';
-import WarningCover, { Blurred } from '../../components/WarningCover';
+import WarningCover, { PreviewCover } from '../../components/WarningCover';
 import WrittenBy from '../../components/WrittenBy';
 import i18n from '../../languages';
 import linkPreviews from '../../utils/linkPreviews';
@@ -124,7 +124,7 @@ const ReplyContent = ({
           <AudioPlayer audio={reply.audio} post={reply} title={reply.title || ''} padded={false} />
         </Box>}
       </WarningCover>
-      <WarningCover state={warned} off={media}>
+      <WarningCover state={warned} off={media || warned.previewOnly}>
         {/* A click on its words opens its page too, as a post's card
             does, but for a selection, a link or a button in them. */}
         {!isEditing &&
@@ -137,9 +137,9 @@ const ReplyContent = ({
           </EntityBody>
         </Box>}
         {!isEditing && linkPreviews.isShown(reply.linkPreview) &&
-        <Blurred state={warned} off={!media}>
+        <PreviewCover state={warned} media={media}>
           <LinkPreviewCard preview={reply.linkPreview} />
-        </Blurred>}
+        </PreviewCover>}
       </WarningCover>
     </>
   );

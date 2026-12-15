@@ -23,9 +23,8 @@ export default {
   places: {
     label: 'Wo',
     needed: 'Wähle mindestens einen Ort.',
-    home: 'Startseite',
+    feeds: 'Feeds',
     notifications: 'Benachrichtigungen',
-    public: 'Entdecken und Suche',
     threads: 'Antworten',
     profiles: 'Profile',
   },
@@ -39,7 +38,7 @@ export default {
   },
   lines: {
     warn: 'Auf eine Zeile eingeklappt, mit dem Namen des Filters',
-    blur: 'Seine Fotos und Videos werden verwischt',
+    blur: 'Seine Fotos, Videos und Linkvorschau werden verwischt',
     hide: 'Ganz weggelassen',
   },
   ends: {

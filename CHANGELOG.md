@@ -11,12 +11,19 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A word filter's places are Feeds, Notifications, Replies and Profiles:
+  Feeds is every feed, Following, custom feeds, Explore, hashtags,
+  locations and search, which were Home and Explore and search. A filter
+  made for either applies to Feeds.
 - View has the eye for its icon wherever it is, easier to make out than
   the page with an eye it had, and View on a timeline's light box is in
   the text's colour, not the primary one.
 
 ### Fixed
 
+- A Blur word filter covers a post's link preview when the post has no
+  photos or videos, with the filter's name and View, its words shown as
+  they are. It left such a post as it was.
 - A collection or timeline deleted from a profile's tab goes from it at
   once when it is a draft or pinned, where it stayed until the tab was
   opened again.

@@ -32,7 +32,7 @@ import { RelatedPosts, hasRelated, useRelatedPosts } from '../../recommendations
 import SignInPrompt from '../../../components/SignInPrompt';
 import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
-import WarningCover, { Blurred } from '../../../components/WarningCover';
+import WarningCover, { Blurred, PreviewCover } from '../../../components/WarningCover';
 import styles from './styles';
 import PageColumn from '../../../components/PageColumn';
 import { useStickyColumn } from '../../../components/SideTabs';
@@ -293,7 +293,7 @@ const MediumReadDefault = ({
           {medium.audio && <AudioPlayer audio={medium.audio} post={medium} title={medium.title} />}
           {medium.video && <PeopleInPost medium={medium} />}
         </Playing>
-        <WarningCover state={warned} off={media}>
+        <WarningCover state={warned} off={media || warned.previewOnly}>
           {/* The card is the <article>; this is its text. One article,
             with an h1 and a byline, is what reading views (Safari's
             Reader, Firefox's) look for: an article within an article
@@ -329,9 +329,9 @@ const MediumReadDefault = ({
             {isLong && medium.content &&
             <Citations text={medium.content} cards={medium.linkPreviews || []} />}
             {linkPreviews.isShown(medium.linkPreview) &&
-            <Blurred state={warned} off={!media}>
+            <PreviewCover state={warned} media={media}>
               <LinkPreviewCard preview={medium.linkPreview} />
-            </Blurred>}
+            </PreviewCover>}
             {quote}
             <SignInPrompt show={Boolean(medium.truncated)} />
             {/* A collection's views, at the foot of its card, at the

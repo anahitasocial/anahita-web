@@ -8,6 +8,7 @@ import FilterIcon from '@mui/icons-material/FilterAltOutlined';
 
 import i18n from '../languages';
 import contentChoices from '../utils/contentChoices';
+import linkPreviews from '../utils/linkPreviews';
 import warnings from '../utils/warnings';
 import wordFilters from '../utils/wordFilters';
 
@@ -32,8 +33,11 @@ import wordFilters from '../utils/wordFilters';
 // The reader's word filters fold a post the same way (row 211): one a Warn
 // filter matches is one line, "Filtered: Spoilers", wherever it is listed;
 // one a Blur filter matches has its pictures blurred, and its words, with
-// nothing to blur, shown as they are. `byFilter` says the cover is the
-// filter's, for what it says. One View opens all of it.
+// nothing to blur, shown as they are. A post with no photos or videos but a
+// link preview with a picture has the preview covered, alone
+// (`previewOnly`, PreviewCover): a Blur filter that left such a post as it
+// was did nothing anyone could see (banu.io, 2026-12-14). `byFilter` says
+// the cover is the filter's, for what it says. One View opens all of it.
 export const useWarning = (post) => {
   const choices = contentChoices.useContentChoices();
   const warning = warnings.of(post);
@@ -44,14 +48,20 @@ export const useWarning = (post) => {
   const chosen = contentChoices.coverOf(choices, warning.kind, opened);
   let { hidden, collapsed } = chosen;
   let byFilter = false;
+  let previewOnly = false;
   if (!opened && filter.action === wordFilters.WARN) {
     hidden = true;
     collapsed = true;
     byFilter = true;
-  } else if (!opened && !chosen.hidden && filter.action === wordFilters.BLUR
-    && warnings.hasMedia(post)) {
-    hidden = true;
-    byFilter = true;
+  } else if (!opened && !chosen.hidden && filter.action === wordFilters.BLUR) {
+    const media = warnings.hasMedia(post);
+    const preview = Boolean(post && linkPreviews.isShown(post.linkPreview)
+      && post.linkPreview.image);
+    if (media || preview) {
+      hidden = true;
+      byFilter = true;
+      previewOnly = !media;
+    }
   }
   return {
     warning,
@@ -59,6 +69,7 @@ export const useWarning = (post) => {
     byFilter,
     hidden,
     collapsed,
+    previewOnly,
     show: () => {
       setShownId(id);
     },
@@ -136,6 +147,24 @@ export const Blurred = ({ state, off = false, children }) => {
 Blurred.propTypes = {
   state: PropTypes.shape({ hidden: PropTypes.bool }).isRequired,
   off: PropTypes.bool,
+  children: PropTypes.node,
+};
+
+// A post's link preview: blurred with its pictures, or, when the preview is
+// all a Blur filter covers (`previewOnly`), under the filter's notice and
+// View of its own, the post's words shown as they are.
+export const PreviewCover = ({ state, media, children }) => {
+  if (state.previewOnly) {
+    // eslint-disable-next-line no-use-before-define
+    return <WarningCover state={state}>{children}</WarningCover>;
+  }
+  return <Blurred state={state} off={!media}>{children}</Blurred>;
+};
+
+PreviewCover.propTypes = {
+  state: PropTypes.shape({ hidden: PropTypes.bool, previewOnly: PropTypes.bool }).isRequired,
+  // Whether the post has photos, a video or a sound (warnings.hasMedia).
+  media: PropTypes.bool.isRequired,
   children: PropTypes.node,
 };
 

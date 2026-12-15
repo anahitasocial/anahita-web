@@ -10,7 +10,7 @@ const BLUR = 'blur';
 const HIDE = 'hide';
 
 const ACTIONS = [WARN, BLUR, HIDE];
-const PLACES = ['home', 'notifications', 'public', 'threads', 'profiles'];
+const PLACES = ['feeds', 'notifications', 'threads', 'profiles'];
 // How long a filter may last, in seconds: Mastodon's own choices. 0 is
 // never.
 const ENDS = [0, 1800, 3600, 21600, 43200, 86400, 604800];

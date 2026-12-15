@@ -38,7 +38,9 @@ import photoFiles from '../utils/photoFiles';
 import openOnClick from '../utils/openOnClick';
 import AltBadge from './AltBadge';
 import RemovedPictures from './RemovedPictures';
-import WarningCover, { Blurred, HiddenLine, useWarning } from './WarningCover';
+import WarningCover, {
+  Blurred, HiddenLine, PreviewCover, useWarning,
+} from './WarningCover';
 import warnings from '../utils/warnings';
 import timeAgo from '../utils/timeAgo';
 import WrittenBy, { AddedBy } from './WrittenBy';
@@ -269,7 +271,7 @@ const MediumCard = ({
         {/* A sound plays where it is, in a list too: it is small. */}
         {medium.audio && <AudioPlayer audio={medium.audio} post={medium} title={medium.title} />}
       </WarningCover>
-      <WarningCover state={warned} off={media}>
+      <WarningCover state={warned} off={media || warned.previewOnly}>
         {/* The title and the text open the post when clicked, unless text
           is being selected or a link in it was clicked. */}
         <CardContent
@@ -287,9 +289,9 @@ const MediumCard = ({
             {content}
           </ReadMore>}
           {linkPreviews.isShown(medium.linkPreview) &&
-          <Blurred state={warned} off={!media}>
+          <PreviewCover state={warned} media={media}>
             <LinkPreviewCard preview={medium.linkPreview} />
-          </Blurred>}
+          </PreviewCover>}
           <QuoteEmbed quote={medium.quote} />
           <SignInPrompt show={Boolean(medium.truncated)} />
         </CardContent>

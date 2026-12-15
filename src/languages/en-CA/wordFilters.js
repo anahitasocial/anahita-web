@@ -24,9 +24,8 @@ export default {
   places: {
     label: 'Where',
     needed: 'Choose one place at least.',
-    home: 'Home',
+    feeds: 'Feeds',
     notifications: 'Notifications',
-    public: 'Explore and search',
     threads: 'Replies',
     profiles: 'Profiles',
   },
@@ -40,7 +39,7 @@ export default {
   },
   lines: {
     warn: 'Folded to one line, with the filter\'s name',
-    blur: 'Its photos and videos are blurred',
+    blur: 'Its photos, videos and link preview are blurred',
     hide: 'Left out altogether',
   },
   ends: {
