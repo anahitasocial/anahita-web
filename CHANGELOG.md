@@ -14,13 +14,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - A profile on another server that nobody here follows shows
   its three latest posts when it is opened, so that it can be judged
   before it is followed, and a line under its posts leads to its page on
-  its own server.
+  its own server. Needs Anahita Services v1.17.0.
 - A person from another server has a Reposts tab.
 - A thread that began on another server shows its whole conversation:
   opening it reads its replies, everybody's, from where it began, on the
   fediverse and on Bluesky. A post that came through a repost showed
   alone before, without its author's other parts or the replies of people
-  nobody here follows. Needs Anahita Services with roadmap row 217.
+  nobody here follows. Needs Anahita Services v1.17.0.
 
 ### Changed
 
@@ -29,20 +29,17 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   page is a step further, by its date or its page icon. A repost opens
   the post reposted; a reply, a collection and a timeline open their own
   pages, as before.
-
 - A post's date, the way to its own page, is underlined, so that it is
   seen as a link on a touch screen too, says where it goes to a screen
   reader, and shows the whole date in a tooltip. Every light box has a
   page icon in the post's top corner that opens it, for guests too, who
   have no menu; View is no longer in a post's menu. A timeline's viewer
   shows each post's date under its words.
-
 - Who to follow and Similar people show each profile on one same small
   line, with Follow and the ✕ at its end, 8 pixels from the edge; read in
   columns, Who to follow has that line, with a thin line between each, in
   place of an outlined box with the ✕ on its corner, and a line above See
   more in both layouts.
-
 - The new posts button on a feed slides down when new posts arrive and
   slides back up after 5 seconds, where it stayed until pressed; it comes
   again when more arrive.
@@ -65,7 +62,6 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   first, with Pinned and its Draft chip, where it was shown twice. A
   profile's Feeds tab shows each feed once, also when it is read again
   while more is coming.
-
 - A Blur word filter covers a post's link preview when the post has no
   photos or videos, with the filter's name and View, its words shown as
   they are. It left such a post as it was.
