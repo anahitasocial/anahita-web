@@ -1783,10 +1783,11 @@ feed).
   at once. Nothing is asked while the tab is hidden.
 - **At the top of the page, what is new is put in at once.** Further
   down, the page is left alone, since a page that grows above what is
-  being read loses the reader's place: a button, "3 new posts", stays in
-  sight (`containers/feed/components/NewPosts.jsx`), under Home's tabs
-  where they are held at the top (`--held-tabs-height`), and puts them in
-  and goes to the top when pressed.
+  being read loses the reader's place: a button, "3 new posts", slides
+  down into sight (`containers/feed/components/NewPosts.jsx`), under
+  Home's tabs where they are held at the top (`--held-tabs-height`), and
+  puts them in and goes to the top when pressed. After 5 seconds it slides
+  back up, out of the way; it comes again when more posts arrive.
 - **In the store** it is `<FEED>_BROWSE_PREPEND` (`reducers/createFeed.js`):
   the page goes before what is held, in the server's order, and what is
   held already is brought up to date. When none of the page is held, more

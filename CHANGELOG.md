@@ -11,6 +11,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- The new posts button on a feed slides down when new posts arrive and
+  slides back up after 5 seconds, where it stayed until pressed; it comes
+  again when more arrive.
 - A word filter's places are Feeds, Notifications, Replies and Profiles:
   Feeds is every feed, Following, custom feeds, Explore, hashtags,
   locations and search, which were Home and Explore and search. A filter
