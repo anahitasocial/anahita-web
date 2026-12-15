@@ -31,8 +31,9 @@ const SHOWN = 3;
 //
 // `columns`: the three side by side, as the feeds under it are when they
 // are read in columns (the user, 2026-10-19); a list, one under another,
-// when they are not. Each is the same line either way, its ✕ at its end
-// (the user, 2026-12-14).
+// when they are not. Each is the same line either way, its ✕ at its end,
+// and in columns a thin line between them, as under the header (the user,
+// 2026-12-14).
 //
 // The ✕ in its corner puts the whole card away for a week.
 //
@@ -109,7 +110,15 @@ const WhoToFollow = ({ alertSuccess, alertError, columns = false }) => {
         >
           {items.map((item) => {
             return (
-              <Grid key={`who-to-follow-cell-${item.actor.id}`} component="li" size={4} sx={{ minWidth: 0 }}>
+              <Grid
+                key={`who-to-follow-cell-${item.actor.id}`}
+                component="li"
+                size={4}
+                sx={{
+                  minWidth: 0,
+                  '&:not(:nth-of-type(3n+1))': { borderLeft: 1, borderColor: 'divider' },
+                }}
+              >
                 {row(item)}
               </Grid>
             );
@@ -120,7 +129,8 @@ const WhoToFollow = ({ alertSuccess, alertError, columns = false }) => {
             return row(item);
           })}
         </List>}
-      <CardActions sx={{ p: 1, pt: 0 }}>
+      <Divider />
+      <CardActions>
         <Button fullWidth component={RouterLink} to="/recommendations">
           {i18n.t('recommendations:seeMore')}
         </Button>

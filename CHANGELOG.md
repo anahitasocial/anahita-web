@@ -21,8 +21,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - Who to follow and Similar people show each profile on one same small
   line, with Follow and the ✕ at its end, 8 pixels from the edge; read in
-  columns, Who to follow has that line in place of an outlined box with
-  the ✕ on its corner.
+  columns, Who to follow has that line, with a thin line between each, in
+  place of an outlined box with the ✕ on its corner, and a line above See
+  more in both layouts.
 
 - The new posts button on a feed slides down when new posts arrive and
   slides back up after 5 seconds, where it stayed until pressed; it comes
