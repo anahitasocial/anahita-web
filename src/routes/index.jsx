@@ -207,13 +207,17 @@ const AppRoutes = () => {
     }
   }, [location]);
 
+  // Above the gates, so that it is already on the page when they let the
+  // page in: React then keeps the gate's progress showing until the
+  // page's code has come, where a boundary new at that moment showed its
+  // fallback and held the page back behind it (MembersOnlyGate.jsx).
   return (
-    <MembersOnlyGate>
-      <AgreementsGate>
-        <OnboardingGate>
-          {/* The one share dialog, opened from any share button. */}
-          <ShareDialog />
-          <Suspense fallback={<Progress />}>
+    <Suspense fallback={<Progress />}>
+      <MembersOnlyGate>
+        <AgreementsGate>
+          <OnboardingGate>
+            {/* The one share dialog, opened from any share button. */}
+            <ShareDialog />
             <Routes location={background || location}>
               <Route path="/oauth/callback" element={<OAuthCallback />} />
 
@@ -590,8 +594,7 @@ const AppRoutes = () => {
               <Route path="/404" element={<NotFoundPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-          </Suspense>
-          {background &&
+            {background &&
             <Routes>
               <Route path="/articles/:id" element={<PostDialog><ArticlesRead /></PostDialog>} />
               <Route path="/notes/:id" element={<PostDialog><NotesRead /></PostDialog>} />
@@ -602,9 +605,10 @@ const AppRoutes = () => {
               <Route path="/collections/:id" element={<PostDialog><CollectionsRead /></PostDialog>} />
               <Route path="/timelines/:id" element={<PostDialog><TimelinesRead /></PostDialog>} />
             </Routes>}
-        </OnboardingGate>
-      </AgreementsGate>
-    </MembersOnlyGate>
+          </OnboardingGate>
+        </AgreementsGate>
+      </MembersOnlyGate>
+    </Suspense>
   );
 };
 

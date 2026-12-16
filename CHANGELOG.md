@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- A page opened for the first time shows sooner, about 0.2 s: the page
+  is drawn as soon as its code has come, where React held it back behind
+  its loading indicator for 0.3 s.
+
 ## v1.10.0 Birth, 2026-12-15
 
 Works with Anahita Services v1.17.0 or later.

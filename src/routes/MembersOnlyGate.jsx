@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { startTransition, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { Link, useLocation } from 'react-router-dom';
@@ -48,6 +48,28 @@ const MembersOnlyGate = ({ children }) => {
     }
   }, [nodeInfoResolved, readAccess]);
 
+  // Whether the page waits; see below.
+  const waiting = !isAuthenticated && (!isResolved || !nodeInfoResolved) &&
+    !membersOnly.isOpen(location.pathname) &&
+    visitor.rememberedReadAccess() !== visitor.PUBLIC;
+
+  // The page is let in as a transition, so that React goes on showing
+  // the progress here until the page's code has come, and then draws the
+  // page at once. Drawn straight away, it showed its own fallback while
+  // its code loaded, and React holds back what follows a fallback until
+  // 0.3 s after it appeared: the page asked for its content about 0.2 s
+  // later than it could have (banu.io, 2026-12-16).
+  const [released, setReleased] = useState(!waiting);
+  useEffect(() => {
+    if (!waiting && !released) {
+      startTransition(() => { setReleased(true); });
+    }
+  }, [waiting, released]);
+
+  if (!released) {
+    return <Progress />;
+  }
+
   // Somebody signed in is never held up or turned away here.
   if (isAuthenticated) {
     return children;
@@ -67,10 +89,7 @@ const MembersOnlyGate = ({ children }) => {
   // If such a site has been closed since, this one load sees the old
   // behaviour and the next one waits.
   if (!isResolved || !nodeInfoResolved) {
-    const drawNow = membersOnly.isOpen(location.pathname) ||
-      visitor.rememberedReadAccess() === visitor.PUBLIC;
-
-    return drawNow ? children : <Progress />;
+    return waiting ? <Progress /> : children;
   }
 
   // The middle setting: visitors are shown the start of what is public.

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { startTransition } from 'react';
 import { createRoot } from 'react-dom/client';
 // Roboto, Material UI's own typeface, served from this server, not a font
 // service: every weight, upright and italic
@@ -34,11 +34,16 @@ const store = configureStore();
 const container = document.getElementById('root');
 const root = createRoot(container);
 
-// Drawn once the language shown has come (languages/index.js).
+// Drawn once the language shown has come (languages/index.js), as a
+// transition: React then draws nothing until the page's own code has
+// come, rather than a fallback it would hold the page back behind for
+// 0.3 s (routes/MembersOnlyGate.jsx).
 languageReady.then(() => {
-  root.render(
-    <BrowserRouter>
-      <Root store={store} />
-    </BrowserRouter>,
-  );
+  startTransition(() => {
+    root.render(
+      <BrowserRouter>
+        <Root store={store} />
+      </BrowserRouter>,
+    );
+  });
 });

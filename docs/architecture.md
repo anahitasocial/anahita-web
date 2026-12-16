@@ -328,8 +328,12 @@ history. The main paths:
 every visit begins with: the app's frame, the home feed, the landing page
 and a post. Every other page's code is fetched the first time it is opened
 (`lazy` in `routes/index.jsx`, `lazyMade` for a page a function makes, as
-`Actors('groups')`), with the progress bar where it will be. Two more things
-wait until they are needed:
+`Actors('groups')`), with the progress bar where it will be. The routes'
+one `Suspense` boundary is above the gates, and the first drawing
+(`src/index.jsx`) and `MembersOnlyGate` let the page in as a transition, so
+that React keeps what is on the screen until the page's code has come and
+then draws it at once: a fallback once shown makes React hold back what
+follows it for 0.3 s. Two more things wait until they are needed:
 
 - **Maps,** with leaflet: `components/Maps.jsx` (`AnahitaMap`,
   `AnahitaPointPicker`) in place of `components/Map.jsx` and
