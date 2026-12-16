@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Fixed
+
+- On a channel with its own Bluesky account connected, the composer counts
+  to Bluesky's 300, as it does for a person connected: a longer note went
+  to Bluesky split by the server.
+
 ## v1.12.1 Birth, 2026-12-16
 
 Works with Anahita Services v1.18.0 or later.

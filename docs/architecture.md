@@ -2830,7 +2830,8 @@ draws nothing (`utils/federation.js#isAbsent`).
    have a GIF or a video, sent the same way (`{ thread, firstNote }`,
    `VideoReplyOnTheWay` with `threadAfter` and `more`). Under each
    note's words is how much room is left of its 500, or of 300 for
-   somebody connected to Bluesky, whatever the audience, so that a choice
+   somebody connected to Bluesky, and on a channel whose own Bluesky
+   account is connected, whatever the audience, so that a choice
    made after writing never sends a note there too long (roadmap rows 126, 144 and 179, `Composer/useThreadSplit.js`, `utils/threadSplit.js`), counted down
    as Bluesky's app does, a number and a ring that fills (`CharacterCount`
    in `Composer/NoteParts.jsx`), as the services count it: a link 23
@@ -2998,7 +2999,10 @@ draws nothing (`utils/federation.js#isAbsent`).
       the words to say so under the reply being written, and with nothing
       for somebody connected (`useOnBluesky`, asked once and kept up to
       date by the settings card; the composer asks again each time it
-      opens, and a question that fails is not remembered).
+      opens, and a question that fails is not remembered). On a channel,
+      the composer asks of the channel's own account, which one of its
+      admins connects (`useOnBluesky`'s `profileId`), remembered for each
+      profile.
 15. **A person's own Bluesky account** is connected in their settings,
     under Federated (`actors/Settings/Bluesky.jsx`): a handle and an app
     password, with a link to where Bluesky makes one, then "Connected as"

@@ -164,6 +164,22 @@ describe('useShortComposer', () => {
     expect(hook.result.current.noteLimit).toBe(300);
   });
 
+  // A channel's notes go to Bluesky as its own account: asked of the
+  // channel, and held to 300 when it is connected, as one's own (row 224).
+  it('holds a note on a channel with a Bluesky account to 300', async () => {
+    api.federation.blueskySettings.mockImplementation((profileId = 0) => {
+      return Promise.resolve({ data: { connected: profileId > 0 } });
+    });
+    lastId += 1;
+    const channel = {
+      id: lastId, name: 'Rocinante', type: 'com.anahita.actor.channel.v1', language: 'en',
+    };
+    draw({ actor: channel });
+    await settle();
+    expect(api.federation.blueskySettings).toHaveBeenCalledWith(channel.id);
+    expect(hook.result.current.noteLimit).toBe(300);
+  });
+
   it('takes no words alone where the profile takes no notes', () => {
     draw({ kinds: ['photo'] });
     type('Words alone');

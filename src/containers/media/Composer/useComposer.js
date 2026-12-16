@@ -40,8 +40,16 @@ const useComposer = ({ actor, open, withBluesky = false }) => {
   // when it will not. And to Bluesky, where the writer has connected their
   // account there. Without a viewer, Bluesky is not asked.
   const onFediverse = useOnFediverse(viewer);
-  const onBluesky = useOnBluesky(withBluesky ? viewer : null, open);
   const own = actor.id === viewer.id;
+  // A channel's notes go to Bluesky as its own account, which the viewer,
+  // who looks after it, may have connected (anahita-services'
+  // docs/channels.md): asked of the channel, not of the viewer.
+  const isChannel = !own && typeof actor.type === 'string' && actor.type.includes('.channel.');
+  const onBluesky = useOnBluesky(
+    withBluesky && (own || isChannel) ? viewer : null,
+    open,
+    isChannel ? actor.id : 0,
+  );
   const isPublic = choices.access === 'public';
 
   useEffect(() => {
@@ -62,11 +70,11 @@ const useComposer = ({ actor, open, withBluesky = false }) => {
     rules,
     goesOut: onFediverse && own && isPublic,
     staysHere: onFediverse && own && !isPublic,
-    goesToBluesky: onBluesky && own && isPublic,
+    goesToBluesky: onBluesky && (own || isChannel) && isPublic,
     // Connected to Bluesky, whatever the audience: a note is kept to
     // Bluesky's length from the first word, so that a choice made after
     // writing never sends it there too long.
-    onBluesky: onBluesky && own,
+    onBluesky: onBluesky && (own || isChannel),
     alertSuccess: (message) => {
       dispatch(actions.app.alert.success(message));
     },

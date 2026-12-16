@@ -62,57 +62,66 @@ const useOnFediverse = (viewer) => {
   return onFediverse;
 };
 
-// Whether the viewer has connected their Bluesky account, remembered in the
-// same way. Asked again where told to (the composer, each time it opens), so
-// that a page left open a long while says what is true now. A question that
-// fails is not remembered: the answer stays the last one that came, and the
-// next ask asks again.
-let knownBluesky = { viewerId: 0, asked: null, last: false };
+// Whether a Bluesky account is connected: the viewer's own, or, with
+// `profileId`, a channel's that the viewer looks after, whose notes go to
+// Bluesky as its own account (anahita-services' docs/channels.md).
+// Remembered in the same way, for each profile. Asked again where told to
+// (the composer, each time it opens), so that a page left open a long
+// while says what is true now. A question that fails is not remembered:
+// the answer stays the last one that came, and the next ask asks again.
+let knownBluesky = { viewerId: 0, profiles: {} };
 
-const askBluesky = (viewerId, fresh = false) => {
+const blueskyOf = (viewerId, profileId) => {
   if (knownBluesky.viewerId !== viewerId) {
-    knownBluesky = { viewerId, asked: null, last: false };
+    knownBluesky = { viewerId, profiles: {} };
   }
-  if (fresh || !knownBluesky.asked) {
-    const asking = api.federation.blueskySettings()
+  if (!knownBluesky.profiles[profileId]) {
+    knownBluesky.profiles[profileId] = { asked: null, last: false };
+  }
+  return knownBluesky.profiles[profileId];
+};
+
+const askBluesky = (viewerId, profileId = 0, fresh = false) => {
+  const entry = blueskyOf(viewerId, profileId);
+  if (fresh || !entry.asked) {
+    const asking = api.federation.blueskySettings(profileId)
       .then((result) => {
         const connected = Boolean(result.data && result.data.connected && !result.data.broken);
-        if (knownBluesky.viewerId === viewerId) {
-          knownBluesky.last = connected;
-        }
+        entry.last = connected;
         return connected;
       })
       .catch(() => {
-        if (knownBluesky.viewerId === viewerId && knownBluesky.asked === asking) {
-          knownBluesky.asked = null;
+        if (entry.asked === asking) {
+          entry.asked = null;
         }
-        return knownBluesky.viewerId === viewerId ? knownBluesky.last : false;
+        return entry.last;
       });
-    knownBluesky.asked = asking;
+    entry.asked = asking;
   }
 
-  return knownBluesky.asked;
+  return entry.asked;
 };
 
-// Told by the settings page when the viewer connects or disconnects.
-export const rememberOnBluesky = (connected) => {
-  if (knownBluesky.viewerId) {
-    knownBluesky = {
-      viewerId: knownBluesky.viewerId,
-      asked: Promise.resolve(Boolean(connected)),
-      last: Boolean(connected),
-    };
-  } else {
-    knownBluesky = { viewerId: 0, asked: null, last: false };
+// Told by the settings page when the viewer connects or disconnects their
+// own account, or, with `profileId`, a channel's.
+export const rememberOnBluesky = (connected, profileId = 0) => {
+  if (!knownBluesky.viewerId) {
+    return;
   }
+  const entry = blueskyOf(knownBluesky.viewerId, profileId);
+  entry.asked = Promise.resolve(Boolean(connected));
+  entry.last = Boolean(connected);
 };
 
 // `fresh`, where given, asks again each time it turns true: the composer's
-// `open`. Until the answer comes, the last one known.
-export const useOnBluesky = (viewer, fresh = false) => {
+// `open`. `profileId`, a channel the viewer looks after, asks of its
+// account in place of the viewer's. Until the answer comes, the last one
+// known.
+export const useOnBluesky = (viewer, fresh = false, profileId = 0) => {
   const viewerId = (viewer && viewer.id) || 0;
   const [onBluesky, setOnBluesky] = useState(() => {
-    return Boolean(viewerId) && knownBluesky.viewerId === viewerId && knownBluesky.last;
+    return Boolean(viewerId) && knownBluesky.viewerId === viewerId &&
+      Boolean(knownBluesky.profiles[profileId] && knownBluesky.profiles[profileId].last);
   });
 
   useEffect(() => {
@@ -123,7 +132,7 @@ export const useOnBluesky = (viewer, fresh = false) => {
       return undefined;
     }
 
-    askBluesky(viewerId, fresh).then((connected) => {
+    askBluesky(viewerId, profileId, fresh).then((connected) => {
       if (current) {
         setOnBluesky(connected);
       }
@@ -132,7 +141,7 @@ export const useOnBluesky = (viewer, fresh = false) => {
     return () => {
       current = false;
     };
-  }, [viewerId, fresh]);
+  }, [viewerId, profileId, fresh]);
 
   return onBluesky;
 };

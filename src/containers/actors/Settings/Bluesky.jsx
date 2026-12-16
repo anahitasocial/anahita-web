@@ -266,10 +266,9 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
   const took = (data) => {
     setSettings(data);
     // The reply box says whether a reply will reach Bluesky, from this:
-    // the viewer's own account, not a website's.
-    if (!profile) {
-      rememberOnBluesky(Boolean(data && data.connected && !data.broken));
-    }
+    // the viewer's own account; and the composer, on a channel, from the
+    // channel's.
+    rememberOnBluesky(Boolean(data && data.connected && !data.broken), profileId);
   };
 
   const handleConnect = (event) => {
