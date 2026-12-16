@@ -19,6 +19,7 @@ describe('a custom feed\'s definition', () => {
         hashtagsAny: [],
         keywordsAny: [],
         locationsAny: [],
+        authors: [],
         language: '',
         near: null,
         origin: '',

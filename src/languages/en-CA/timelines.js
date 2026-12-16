@@ -117,6 +117,8 @@ export default {
     publishWhenDone: 'Publish when done',
     startNeeded: 'Choose when it starts.',
     termsHelp: 'Posts with any of these hashtags or locations.',
+    termsHelpBy: 'Posts with any of these hashtags or locations, written by the people chosen.',
+    termsHelpOnlyBy: 'Every post the people chosen wrote.',
     start: 'Start',
     startHelp: 'When it began',
     end: 'End',
@@ -124,7 +126,7 @@ export default {
     days: 'Record for',
     daysCount_one: '{{count}} day',
     daysCount_other: '{{count}} days',
-    narrow: 'Add a hashtag or a location.',
+    narrow: 'Add a hashtag, a location or a person.',
     times: 'Choose a start that isn’t in the future, and an end after it.',
     counting: 'Counting posts…',
     count_one: '{{count}} post in that time.',
@@ -137,6 +139,8 @@ export default {
   // row 220).
   recorder: {
     record: 'Record',
+    change: 'Change what it gathers',
+    keeps: 'What is in it stays, and what you took out stays out.',
     stop: 'Stop',
     passed: '{{time}} passed',
     left: '{{time}} left',

@@ -35,6 +35,9 @@ const EACH = 6;
 // Mastodon or Bluesky are found through the site's search, which has
 // everybody kept here: whoever somebody here followed or looked up. One
 // never looked up is not offered until they are.
+//
+// `suggested` are offered before anything is typed, with `suggestedNote`
+// under each: the viewer, as "You", for whose posts a feed shows.
 const NodesField = ({
   label,
   helperText = '',
@@ -43,8 +46,11 @@ const NodesField = ({
   onChange,
   max = 50,
   disabled = false,
+  suggested = [],
+  suggestedNote = '',
 }) => {
   const [options, setOptions] = useState([]);
+  const [typed, setTyped] = useState('');
   const [isFetching, setIsFetching] = useState(false);
   const timer = useRef(null);
   // Which search is the latest, so an earlier one answering late is not
@@ -108,7 +114,7 @@ const NodesField = ({
     <Autocomplete
       multiple
       filterSelectedOptions
-      options={options}
+      options={typed.trim().length < 2 ? suggested : options}
       value={value}
       disabled={disabled}
       loading={isFetching}
@@ -125,7 +131,10 @@ const NodesField = ({
       }}
       onInputChange={(event, q, reason) => {
         if (reason === 'input') {
+          setTyped(q);
           search(q);
+        } else if (reason === 'reset' || reason === 'clear') {
+          setTyped('');
         }
       }}
       onChange={(event, nodes) => {
@@ -133,6 +142,13 @@ const NodesField = ({
       }}
       renderOption={(optionProps, node) => {
         const { key, ...rest } = optionProps;
+        const isSuggested = suggested.some((each) => {
+          return each.id === node.id;
+        });
+        let note = isRemote(node) ? displayHandle(node) : null;
+        if (isSuggested && suggestedNote) {
+          note = suggestedNote;
+        }
 
         return (
           <li key={key} {...rest}>
@@ -145,7 +161,7 @@ const NodesField = ({
               primary={nameOf(node)}
               // Somebody elsewhere by their handle, so that two of the same
               // name on different servers can be told apart.
-              secondary={isRemote(node) ? displayHandle(node) : null}
+              secondary={note}
             />
           </li>
         );
@@ -184,6 +200,9 @@ NodesField.propTypes = {
   onChange: PropTypes.func.isRequired,
   max: PropTypes.number,
   disabled: PropTypes.bool,
+  // Offered before anything is typed.
+  suggested: PropTypes.arrayOf(PropTypes.object),
+  suggestedNote: PropTypes.string,
 };
 
 export default NodesField;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
+import Switch from '@mui/material/Switch';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -112,7 +112,7 @@ const useMute = (viewer, actor, onChange = null) => {
         </DialogContentText>
         <FormControlLabel
           control={
-            <Checkbox
+            <Switch
               size="small"
               checked={hideNotifications}
               onChange={(event) => {

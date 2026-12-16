@@ -1969,7 +1969,10 @@ are about, what to leave out. The server's side is in the services'
     searched for and picked (`components/NodesField.jsx`). People on other
     servers are found there too, through the server's search, if anybody here
     has followed or looked them up; the lists of people and groups keep to
-    this server's own. "Posted on" (people, groups, events; people meaning
+    this server's own. **Posts by** narrows to the people who wrote the
+    posts, wherever they posted them, the viewer offered first as **You**
+    (`AuthorsField` in `TermsFields.jsx`, `filters.authors`; the user,
+    2026-12-16). "Posted on" (people, groups, events; people meaning
     people here and elsewhere) is not offered when profiles named by hand
     are the feed's only source, since it could only hide some of their
     posts, and is not sent then. Once two kinds of thing to match are
@@ -2218,13 +2221,15 @@ same in three steps under MUI's Stepper, **Details**, **Posts** and
 everything kept:
 
 1. **Details**, as Add timeline's.
-2. **Posts**: hashtags, locations and kinds of post. **Next** once there
-   is a hashtag or a location.
+2. **Posts**: **Posts by**, the people who wrote them, which always
+   narrows, with **You** offered before anything is typed
+   (`AuthorsField`, `filters.authors`); hashtags, locations and kinds of
+   post. **Next** once there is a person, a hashtag or a location.
 3. **When**, a toggle between two ways, their panels in one grid cell so
    that turning it moves nothing:
    1. **Record**, from now, for a number of days up to the server's most,
-      and **Publish when done**, which publishes the draft when its run
-      ends by itself (`publish_when_done`).
+      and **Publish when done**, a switch, which publishes the draft when
+      its run ends by itself (`publish_when_done`).
    2. **Capture**, a time that has passed: a **Start**, as far back as
       one likes, years, and an **End**, now when left empty. What
       it holds is counted as the fields rest
@@ -2253,6 +2258,17 @@ too), the time passed in this run or, tapped, the time left. Record runs it for 
 with what it gathered at once; Stop stops it, and Record runs it again.
 `GET`, `POST` and `DELETE /timelines/:id/recording`; a timeline made by hand
 has no recording, and so no recorder.
+
+Its ⋮ has **Record** too, for whoever may change it, on a draft or a
+published timeline, one made by hand as well, to gather an event's posts
+as it happens; on one that has a recording it says **Change what it
+gathers** (`MediaMenu.jsx`'s `record`). It opens the same steps less
+Details, **Posts** and **When**, starting from what it gathers now
+(`RecordOnDialog`, `useGenerate`'s `from`), and sends them as `generate`
+(`POST /timelines/:id/recording`). What is in it stays, and what was
+taken out stays out. **Publish when done** is a draft's alone. The page
+and its menu share one read of the recording (`useRecording` in
+`Recorder.jsx`).
 
 ### Taking a post out of a collection
 

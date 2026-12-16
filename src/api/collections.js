@@ -112,8 +112,10 @@ const collections = (ns) => {
     return axios.get(`/${ns}/${id}/recording`);
   };
 
-  const startRecording = (id) => {
-    return axios.post(`/${ns}/${id}/recording`);
+  // With `generate`, those terms instead, on any timeline (roadmap row
+  // 220): one made by hand, or a recorded one changed.
+  const startRecording = (id, generate = null) => {
+    return axios.post(`/${ns}/${id}/recording`, generate ? { generate } : undefined);
   };
 
   const stopRecording = (id) => {

@@ -83,6 +83,9 @@ const useFeedForm = ({
   const [locations, setLocations] = useState(() => {
     return chosenFrom(values.definition.filters.locationsAny, references);
   });
+  const [authors, setAuthors] = useState(() => {
+    return chosenFrom(values.definition.filters.authors, references);
+  });
   const [excluded, setExcluded] = useState(() => {
     return chosenFrom(values.definition.exclude.actors, references);
   });
@@ -288,6 +291,12 @@ const useFeedForm = ({
       setLocations(nodes);
       setDefinition('filters', { locationsAny: idsOf(nodes) });
     },
+    // Whose posts they are.
+    authors,
+    pickAuthors: (nodes) => {
+      setAuthors(nodes);
+      setDefinition('filters', { authors: idsOf(nodes) });
+    },
     nearKind,
     whereIAm,
     chooseNear,
@@ -316,7 +325,7 @@ const useFeedForm = ({
     },
     // What the feed shows, in a sentence.
     sent,
-    names: customFeeds.namesOf([...actors, ...locations, ...excluded]),
+    names: customFeeds.namesOf([...actors, ...authors, ...locations, ...excluded]),
     save: handleSave,
   };
 };

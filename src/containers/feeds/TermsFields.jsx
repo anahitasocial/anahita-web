@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
@@ -109,6 +110,34 @@ export const LocationsField = ({ value, onChange, disabled = false }) => {
 };
 
 LocationsField.propTypes = {
+  value: PropTypes.arrayOf(PropTypes.object).isRequired,
+  onChange: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
+};
+
+// Whose posts they are: only those these people wrote, wherever they
+// posted them, the viewer offered first, as "You" (the user, 2026-12-16).
+export const AuthorsField = ({ value, onChange, disabled = false }) => {
+  const viewer = useSelector((state) => { return state.session.viewer; });
+  const you = viewer && viewer.id ? [viewer] : [];
+
+  return (
+    <NodesField
+      label={i18n.t('customFeeds:form.authors')}
+      helperText={i18n.t('customFeeds:form.authorsHelp', { max: LIMITS.actors })}
+      namespaces={['people', 'remote']}
+      value={value}
+      max={LIMITS.actors}
+      disabled={disabled}
+      suggested={you}
+      suggestedNote={i18n.t('customFeeds:form.you')}
+      onChange={onChange}
+    />
+  );
+};
+
+AuthorsField.propTypes = {
+  // The people chosen, as nodes.
   value: PropTypes.arrayOf(PropTypes.object).isRequired,
   onChange: PropTypes.func.isRequired,
   disabled: PropTypes.bool,

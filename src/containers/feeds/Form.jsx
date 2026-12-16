@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
+import Switch from '@mui/material/Switch';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -191,7 +191,7 @@ const CustomFeedForm = ({
                 />
                 <FormControlLabel
                   control={
-                    <Checkbox
+                    <Switch
                       checked={definition.sources.following}
                       disabled={isSaving}
                       onChange={(event) => {

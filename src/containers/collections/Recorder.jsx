@@ -72,22 +72,19 @@ RecordingClock.propTypes = {
   sx: PropTypes.object,
 };
 
-// The recorder of a recorded timeline, at the foot of its card, for
-// whoever may change it (roadmap row 220): one button, Record while it is
-// stopped and Stop while it records, and above it its clock, the time
-// passed in this run or the time left, turned over by a tap. Record runs
-// it for its days from then, its whole window gathered at once; Stop
-// stops it, and what it gathered stays. A timeline made by hand has none.
-const Recorder = ({ medium }) => {
-  const dispatch = useDispatch();
-  // GET /timelines/:id/recording, or null: not a recorded timeline.
+// A timeline's recording, GET /timelines/:id/recording, read while `on`:
+// null for one made by hand. Shared by its recorder and its menu's Record,
+// which changes it (roadmap row 220).
+export const useRecording = (id, on) => {
   const [recording, setRecording] = useState(null);
-  const [waiting, setWaiting] = useState(false);
 
   useEffect(() => {
-    let current = true;
     setRecording(null);
-    apis[NS].readRecording(medium.id).then(({ data }) => {
+    if (!on) {
+      return undefined;
+    }
+    let current = true;
+    apis[NS].readRecording(id).then(({ data }) => {
       if (current) {
         setRecording(data);
       }
@@ -97,7 +94,20 @@ const Recorder = ({ medium }) => {
     return () => {
       current = false;
     };
-  }, [medium.id]);
+  }, [id, on]);
+
+  return [recording, setRecording];
+};
+
+// The recorder of a recorded timeline, at the foot of its card, for
+// whoever may change it (roadmap row 220): one button, Record while it is
+// stopped and Stop while it records, and above it its clock, the time
+// passed in this run or the time left, turned over by a tap. Record runs
+// it for its days from then, its whole window gathered at once; Stop
+// stops it, and what it gathered stays. A timeline made by hand has none.
+const Recorder = ({ medium, recording = null, setRecording }) => {
+  const dispatch = useDispatch();
+  const [waiting, setWaiting] = useState(false);
 
   if (!recording) {
     return null;
@@ -113,7 +123,7 @@ const Recorder = ({ medium }) => {
         });
       }) :
       apis[NS].startRecording(medium.id).then(({ data }) => {
-        setRecording(data);
+        setRecording({ ...recording, ...data });
         // What it gathered at once is on the page.
         return dispatch(actions[NS].read(medium.id));
       });
@@ -154,6 +164,9 @@ Recorder.propTypes = {
   medium: PropTypes.shape({
     id: PropTypes.number.isRequired,
   }).isRequired,
+  // useRecording's: the recording, or null, and the way to change it.
+  recording: PropTypes.object,
+  setRecording: PropTypes.func.isRequired,
 };
 
 export default Recorder;

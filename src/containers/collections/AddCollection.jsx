@@ -12,11 +12,11 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Box from '@mui/material/Box';
-import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Stepper from '@mui/material/Stepper';
@@ -30,13 +30,16 @@ import AddIcon from '@mui/icons-material/Add';
 import RecordIcon from '@mui/icons-material/RadioButtonChecked';
 
 import actions from '../../actions';
+import apis from '../../api';
 import i18n from '../../languages';
 import utils from '../../utils';
 import collectionKinds from '../../utils/collectionKinds';
 import customFeeds from '../../utils/customFeeds';
 import AudienceButton from '../../components/AudienceButton';
 import tabIcon from '../actors/Read/tabIcons';
-import { HashtagsField, KindTicks, LocationsField } from '../feeds/TermsFields';
+import {
+  AuthorsField, HashtagsField, KindTicks, LocationsField,
+} from '../feeds/TermsFields';
 import useGenerate, { CAPTURE, RECORD, useRecordingLimits } from './useGenerate';
 import useNewCollection, { DESCRIPTION_MAX, TITLE_MAX } from './useNewCollection';
 
@@ -149,8 +152,22 @@ DetailsFields.propTypes = {
 // own fields for their terms (feeds/TermsFields.jsx), and, under them,
 // what is still needed.
 const TermsStep = ({ ns, generate, disabled }) => {
+  let help = `${ns}:generate.narrow`;
+  if (generate.termsReady) {
+    const tagged = generate.hashtags.length > 0 || generate.locations.length > 0;
+    if (generate.authors.length === 0) {
+      help = `${ns}:generate.termsHelp`;
+    } else {
+      help = tagged ? `${ns}:generate.termsHelpBy` : `${ns}:generate.termsHelpOnlyBy`;
+    }
+  }
   return (
     <Stack spacing={2}>
+      <AuthorsField
+        value={generate.authors}
+        onChange={generate.setAuthors}
+        disabled={disabled}
+      />
       <HashtagsField
         value={generate.hashtags}
         onChange={generate.setHashtags}
@@ -169,9 +186,7 @@ const TermsStep = ({ ns, generate, disabled }) => {
         disabled={disabled}
       />
       <Typography variant="body2" color="textSecondary" role="status">
-        {generate.termsReady ?
-          i18n.t(`${ns}:generate.termsHelp`) :
-          i18n.t(`${ns}:generate.narrow`)}
+        {i18n.t(help)}
       </Typography>
     </Stack>
   );
@@ -206,7 +221,9 @@ Panel.propTypes = {
 // A recording's last step (roadmap row 220): Record, from now, for how
 // many days, published when done if asked; or Capture, a window that has
 // passed, from its start to its end or to now, and what it holds.
-const WhenStep = ({ ns, generate, disabled }) => {
+const WhenStep = ({
+  ns, generate, disabled, draft = true,
+}) => {
   const days = Array.from({ length: generate.most }, (_, index) => { return index + 1; });
   const capturing = generate.mode === CAPTURE;
   return (
@@ -248,16 +265,20 @@ const WhenStep = ({ ns, generate, disabled }) => {
                 );
               })}
             </TextField>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={generate.publishWhenDone}
-                  disabled={disabled}
-                  onChange={(event) => { generate.setPublishWhenDone(event.target.checked); }}
-                />
-              }
-              label={i18n.t(`${ns}:generate.publishWhenDone`)}
-            />
+            {/* One choice, on or off: a switch, as MUI has it for a
+                setting, easy to flip on a mobile (the user, 2026-12-16).
+                A published timeline has nothing left to publish. */}
+            {draft &&
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={generate.publishWhenDone}
+                    disabled={disabled}
+                    onChange={(event) => { generate.setPublishWhenDone(event.target.checked); }}
+                  />
+                }
+                label={i18n.t(`${ns}:generate.publishWhenDone`)}
+              />}
           </Stack>
         </Panel>
         <Panel shown={capturing}>
@@ -303,6 +324,8 @@ WhenStep.propTypes = {
   ns: PropTypes.string.isRequired,
   generate: PropTypes.object.isRequired,
   disabled: PropTypes.bool.isRequired,
+  // Whether the timeline is a draft still, to be published when done.
+  draft: PropTypes.bool,
 };
 
 // Made, its page opens, where it is published; refused, it says so.
@@ -440,6 +463,117 @@ RecordDialog.propTypes = {
   owner: PropTypes.object.isRequired,
   viewer: PropTypes.object.isRequired,
   onClose: PropTypes.func.isRequired,
+};
+
+// Record, from a timeline's menu, on one that is there already (roadmap row
+// 220, the user, 2026-12-16): one made by hand, to gather an event's
+// posts as it happens, or a recorded one, to Change what it gathers,
+// its fields starting from what it gathers now. The posts, then when;
+// what is in it stays, and what was taken out stays out. Done, the page
+// shows what it gathered, and its recorder.
+export const RecordOnDialog = ({
+  ns, timeline, recording = null, onClose, onDone,
+}) => {
+  const dispatch = useDispatch();
+  const generate = useGenerate(ns, true, recording);
+  const [step, setStep] = useState(0);
+  const [sending, setSending] = useState(false);
+  const steps = STEPS.slice(1);
+  const last = step === steps.length - 1;
+  const canGoOn = !sending && [generate.termsReady, generate.ready][step];
+  const title = recording ? i18n.t(`${ns}:recorder.change`) : i18n.t(`${ns}:recorder.record`);
+
+  let label = i18n.t('actions:next');
+  if (last) {
+    label = generate.mode === CAPTURE ?
+      i18n.t(`${ns}:generate.capture`) :
+      i18n.t(`${ns}:generate.make`);
+  }
+
+  const send = () => {
+    setSending(true);
+    const sent = generate.sent();
+    if (sent.publishWhenDone && !timeline.draft) {
+      // Published already: nothing left to publish when done.
+      sent.publishWhenDone = false;
+    }
+    apis[ns].startRecording(timeline.id, sent).then(({ data }) => {
+      onDone(data);
+      onClose();
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t(`${ns}:recorder.failed`)));
+      setSending(false);
+    });
+  };
+
+  return (
+    <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="record-on-title">
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canGoOn) {
+            return;
+          }
+          if (last) {
+            send();
+          } else {
+            setStep(step + 1);
+          }
+        }}
+      >
+        <DialogTitle id="record-on-title">{title}</DialogTitle>
+        <Box sx={{ px: 1 }}>
+          <Stepper activeStep={step} alternativeLabel>
+            {steps.map((key) => {
+              return (
+                <Step key={key}>
+                  <StepLabel>{i18n.t(`${ns}:generate.steps.${key}`)}</StepLabel>
+                </Step>
+              );
+            })}
+          </Stepper>
+        </Box>
+        <DialogContent>
+          {step === 0 && <TermsStep ns={ns} generate={generate} disabled={sending} />}
+          {step === 1 &&
+            <WhenStep
+              ns={ns}
+              generate={generate}
+              disabled={sending}
+              draft={Boolean(timeline.draft)}
+            />}
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+            {i18n.t(`${ns}:recorder.keeps`)}
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          {step === 0 ?
+            <Button fullWidth variant="outlined" onClick={onClose}>
+              {i18n.t('actions:cancel')}
+            </Button> :
+            <Button fullWidth variant="outlined" onClick={() => { setStep(step - 1); }}>
+              {i18n.t('actions:back')}
+            </Button>}
+          <Button fullWidth type="submit" variant="contained" disabled={!canGoOn}>
+            {label}
+          </Button>
+        </DialogActions>
+      </form>
+    </Dialog>
+  );
+};
+
+RecordOnDialog.propTypes = {
+  ns: PropTypes.string.isRequired,
+  timeline: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    draft: PropTypes.bool,
+  }).isRequired,
+  // Its recording, GET /timelines/:id/recording, or null: made by hand.
+  recording: PropTypes.object,
+  onClose: PropTypes.func.isRequired,
+  // Recorded: the recording, as the server answered.
+  onDone: PropTypes.func.isRequired,
 };
 
 // Add collection, or Add timeline, first in a profile's tab of them, for

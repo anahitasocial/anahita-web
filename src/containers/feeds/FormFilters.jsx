@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Checkbox from '@mui/material/Checkbox';
+import Switch from '@mui/material/Switch';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormHelperText from '@mui/material/FormHelperText';
@@ -18,7 +18,9 @@ import WordsField from '../../components/WordsField';
 import i18n from '../../languages';
 import customFeeds from '../../utils/customFeeds';
 import postLanguage from '../../utils/postLanguage';
-import { HashtagsField, KindTicks, LocationsField } from './TermsFields';
+import {
+  AuthorsField, HashtagsField, KindTicks, LocationsField,
+} from './TermsFields';
 import {
   NEAR_FIXED, NEAR_LIVE, NEAR_NONE, RADII,
 } from './useFeedForm';
@@ -141,6 +143,8 @@ const FormFilters = ({ form }) => {
     tickFilter,
     locations,
     pickLocations,
+    authors,
+    pickAuthors,
     setMatch,
     setIncludeReplies,
     languages,
@@ -166,6 +170,7 @@ const FormFilters = ({ form }) => {
           disabled={isSaving}
           onTick={(kind, isOn) => { tickFilter('actorTypes', kind, isOn); }}
         />}
+      <AuthorsField value={authors} disabled={isSaving} onChange={pickAuthors} />
       <HashtagsField
         value={definition.filters.hashtagsAny}
         disabled={isSaving}
@@ -255,7 +260,7 @@ const FormFilters = ({ form }) => {
       </TextField>
       <FormControlLabel
         control={
-          <Checkbox
+          <Switch
             checked={definition.includeReplies}
             disabled={isSaving}
             onChange={(event) => {

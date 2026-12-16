@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
 import moment from 'moment';
 
 import PersonType from '../../../proptypes/Person';
@@ -23,12 +24,16 @@ import { ShareAction, ofNode } from '../../controls/Share';
 import MediumMenu from '../MediaMenu';
 import MediumForm from '../EditForm';
 
+import actions from '../../../actions';
+import i18n from '../../../languages';
 import utils from '../../../utils';
 import collectionKinds from '../../../utils/collectionKinds';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
 import PublishDraft, { DraftChip } from '../../collections/PublishDraft';
-import Recorder from '../../collections/Recorder';
+import Recorder, { useRecording } from '../../collections/Recorder';
+import { RecordOnDialog } from '../../collections/AddCollection';
+import { useRecordingLimits } from '../../collections/useGenerate';
 import useLocations from '../../locations/useLocations';
 
 const { getPortraitURL, getCoverURL } = utils.node;
@@ -72,6 +77,14 @@ const MediaReadView = ({
   ) : null;
 
   const kind = kinds.byNamespace(namespace);
+  // A timeline's recording, for whoever may change it (roadmap row 220):
+  // its recorder, and Record in its menu, where the server records.
+  const recordable = canEdit && namespace === 'timelines' && !utils.federation.isRemote(medium);
+  const [recording, setRecording] = useRecording(medium.id, recordable);
+  const limits = useRecordingLimits(namespace, recordable);
+  const records = recordable && Boolean(limits && limits.every.length > 0);
+  const [recordingOn, setRecordingOn] = useState(false);
+  const dispatch = useDispatch();
   const isDraft = collectionKinds.isKind(namespace) && Boolean(medium.draft);
 
   const mediumProps = {
@@ -87,8 +100,23 @@ const MediaReadView = ({
     publish: isDraft && canEdit ? <PublishDraft medium={medium} /> : null,
     // A recorded timeline's recorder, for whoever may change it (roadmap
     // row 220).
-    recorder: canEdit && namespace === 'timelines' && !utils.federation.isRemote(medium) ?
-      <Recorder medium={medium} /> : null,
+    recorder: recordable ? (
+      <>
+        <Recorder medium={medium} recording={recording} setRecording={setRecording} />
+        {recordingOn &&
+          <RecordOnDialog
+            ns={namespace}
+            timeline={medium}
+            recording={recording}
+            onClose={() => { setRecordingOn(false); }}
+            onDone={(done) => {
+              setRecording({ ...recording, ...done });
+              // What it gathered at once is on the page.
+              dispatch(actions[namespace].read(medium.id));
+            }}
+          />}
+      </>
+    ) : null,
     editing: isEditing,
     // An article's and a collection's cover, chosen by its author.
     cover: kind.withCover ? (
@@ -129,6 +157,10 @@ const MediaReadView = ({
         medium={medium}
         viewer={viewer}
         handleEdit={handleEdit}
+        record={records ? {
+          label: i18n.t(recording ? 'timelines:recorder.change' : 'timelines:recorder.record'),
+          open: () => { setRecordingOn(true); },
+        } : null}
       />
     ),
     actions: [

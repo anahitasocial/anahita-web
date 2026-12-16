@@ -10,10 +10,10 @@ import { vi } from 'vitest';
 import actions from '../../../actions';
 import apis from '../../../api';
 import i18n from '../../../languages';
-import AddCollection, { mayMake } from '../AddCollection';
+import AddCollection, { RecordOnDialog, mayMake } from '../AddCollection';
 import { forgetLimits } from '../useGenerate';
 import PublishDraft, { DraftChip } from '../PublishDraft';
-import Recorder, { span } from '../Recorder';
+import Recorder, { span, useRecording } from '../Recorder';
 
 // The server, played by the test.
 vi.mock('../../../api', () => {
@@ -159,6 +159,14 @@ describe('Add collection, Add timeline and Publish', () => {
       setValue.call(field, text);
       field.dispatchEvent(new Event('input', { bubbles: true }));
     });
+  };
+
+  // A field by its label, as somebody finds it.
+  const inputLabelled = (within, label) => {
+    const found = [...within.querySelectorAll('label')].find((each) => {
+      return each.textContent.replace(/\s*\*$/, '').trim() === label;
+    });
+    return found ? document.getElementById(found.htmlFor) : null;
   };
 
   const buttonNamed = (name) => {
@@ -316,7 +324,7 @@ describe('Add collection, Add timeline and Publish', () => {
     // The posts: Next only once there is a hashtag or a location.
     expect(buttonNamed(i18n.t('actions:next')).disabled).toBe(true);
     dialog = document.querySelector('[role=dialog]');
-    const hashtags = dialog.querySelector('input[type=text]');
+    const hashtags = inputLabelled(dialog, i18n.t('customFeeds:form.hashtags'));
     type(hashtags, 'ceres');
     act(() => {
       hashtags.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -431,6 +439,14 @@ describe('Add collection, Add timeline and Publish', () => {
   // timeline has its recorder: Stop while it records, Record while it is
   // stopped, and its clock; a timeline made by hand has none.
   describe('a recorded timeline', () => {
+    // The recorder, as a timeline's page has it, with its recording.
+    /* eslint-disable react/prop-types */
+    const Recorded = ({ medium }) => {
+      const [recording, setRecording] = useRecording(medium.id, true);
+      return <Recorder medium={medium} recording={recording} setRecording={setRecording} />;
+    };
+    /* eslint-enable react/prop-types */
+
     const timeline = { id: 30, type: 'node.medium.curation-service.timeline.v1' };
     const running = {
       recording: true,
@@ -447,7 +463,7 @@ describe('Add collection, Add timeline and Publish', () => {
       apis.timelines.readRecording.mockResolvedValue({ data: running });
       apis.timelines.stopRecording.mockResolvedValue({});
       apis.timelines.startRecording.mockResolvedValue({ data: running });
-      draw(<Recorder medium={timeline} />);
+      draw(<Recorded medium={timeline} />);
       await settle();
 
       expect(document.querySelector('[role=timer]').textContent)
@@ -468,9 +484,49 @@ describe('Add collection, Add timeline and Publish', () => {
       expect(buttonNamed(i18n.t('timelines:recorder.stop'))).toBeTruthy();
     });
 
+    // THE RULE THIS GUARDS (row 220, the user, 2026-12-16): Change what
+    // it gathers starts from what it gathers now, the people who wrote
+    // the posts too; a published timeline is not offered Publish when
+    // done; Record sends the terms, for its days from now.
+    it('changes what a published one gathers', async () => {
+      const onDone = vi.fn();
+      apis.timelines.startRecording.mockResolvedValue({ data: running });
+      draw(
+        <RecordOnDialog
+          ns="timelines"
+          timeline={{ ...timeline, draft: false }}
+          recording={{
+            ...running,
+            publishWhenDone: true,
+            definition: { filters: { hashtagsAny: ['ceres'], authors: [5] } },
+            references: [{ ...naomi, name: 'Naomi Nagata' }],
+          }}
+          onClose={() => {}}
+          onDone={onDone}
+        />,
+      );
+      await settle();
+      const dialog = document.querySelector('[role=dialog]');
+      expect(dialog.textContent).toContain(i18n.t('timelines:recorder.change'));
+      expect(dialog.textContent).toContain('Naomi Nagata');
+      expect(dialog.textContent).toContain(i18n.t('timelines:generate.termsHelpBy'));
+      act(() => { buttonNamed(i18n.t('actions:next')).click(); });
+      await settle();
+      expect(dialog.textContent).not.toContain(i18n.t('timelines:generate.publishWhenDone'));
+      act(() => { dialog.querySelector('button[type=submit]').click(); });
+      await settle();
+      const [id, sent] = apis.timelines.startRecording.mock.calls[0];
+      expect(id).toBe(30);
+      expect(sent.definition.filters.hashtagsAny).toEqual(['ceres']);
+      expect(sent.definition.filters.authors).toEqual([5]);
+      expect(sent.days).toBe(3);
+      expect(sent.publishWhenDone).toBe(false);
+      expect(onDone).toHaveBeenCalledWith(running);
+    });
+
     it('is not there on a timeline made by hand', async () => {
       apis.timelines.readRecording.mockRejectedValue(new Error('404'));
-      draw(<Recorder medium={timeline} />);
+      draw(<Recorded medium={timeline} />);
       await settle();
       expect(buttonNamed(i18n.t('timelines:recorder.record'))).toBeUndefined();
     });

@@ -4,7 +4,7 @@ import { connect, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
+import Switch from '@mui/material/Switch';
 import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -417,14 +417,13 @@ const ReportDialog = ({
             <FormControlLabel
               sx={{ alignItems: 'flex-start', mt: 1 }}
               control={
-                <Checkbox
+                <Switch
                   size="small"
                   checked={forward}
                   onChange={(event) => {
                     setForward(event.target.checked);
                   }}
                   disabled={submitting}
-                  sx={{ mt: -1 }}
                 />
               }
               label={

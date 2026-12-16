@@ -16,6 +16,27 @@ export const toServer = (wall) => {
   return Number.isNaN(instant.getTime()) ? '' : instant.toISOString().replace(/\.\d{3}Z$/, 'Z');
 };
 
+// An instant from the server as a `datetime-local` field holds it, in the
+// browser's own zone, to the minute. '' for none.
+export const toWall = (instant) => {
+  const at = instant ? new Date(instant) : null;
+  if (!at || Number.isNaN(at.getTime())) {
+    return '';
+  }
+  const two = (n) => { return String(n).padStart(2, '0'); };
+  return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}` +
+    `T${two(at.getHours())}:${two(at.getMinutes())}`;
+};
+
+// The nodes a recording's terms name, from what the server sent with them;
+// one the viewer may no longer see kept by its id.
+const nodesOf = (ids, references) => {
+  return (ids || []).map((id) => {
+    return (references || []).find((node) => { return node.id === id; }) ||
+      { id, name: `#${id}` };
+  });
+};
+
 // Why the times cannot be sent, or '': a start, now when it is left empty,
 // not still to come, as far back as one likes (the user, 2026-12-16); an
 // end, if any, after it.
@@ -85,41 +106,53 @@ export const CAPTURE = 'capture';
 // feed's terms find. The terms are a custom feed's definition, made and
 // checked by the feeds' own code (utils/customFeeds), so that what a feed
 // may ask for and what a timeline may gather are one and the same:
-// hashtags and locations, any of them matching, and kinds of post.
+// hashtags and locations, any of them matching, kinds of post, and the
+// people who wrote them, which narrows whatever else is asked.
 // Recorded, it starts now and gathers them as they arrive, for its days,
 // and is published when done if its maker says. Captured, what its window
 // holds is counted, once the fields rest, and gathered as it is made.
 //
-//   const generate = useGenerate(ns, on);
-//   generate.termsReady // a hashtag or a location, narrow enough
+// `from` is a timeline's recording, GET /timelines/:id/recording, to
+// change what it gathers: its terms and times are where the fields start.
+//
+//   const generate = useGenerate(ns, on, from);
+//   generate.termsReady // a hashtag, a location or a person, narrow enough
 //   generate.ready      // ready to Record, or to Capture
 //   generate.sent()     // what is sent as `generate`
-const useGenerate = (ns, on) => {
-  const [hashtags, setHashtags] = useState([]);
-  const [locations, setLocations] = useState([]);
-  const [mediaTypes, setMediaTypes] = useState([]);
+const useGenerate = (ns, on, from = null) => {
+  const was = customFeeds.complete(from && from.definition);
+  const refs = from && from.references;
+  const [hashtags, setHashtags] = useState(was.filters.hashtagsAny);
+  const [locations, setLocations] = useState(() => {
+    return nodesOf(was.filters.locationsAny, refs);
+  });
+  const [authors, setAuthors] = useState(() => {
+    return nodesOf(was.filters.authors, refs);
+  });
+  const [mediaTypes, setMediaTypes] = useState(was.filters.mediaTypes);
   const [mode, setMode] = useState(RECORD);
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
-  const [days, setDays] = useState(0);
-  const [publishWhenDone, setPublishWhenDone] = useState(false);
+  const [start, setStart] = useState(() => { return toWall(from && from.start); });
+  const [end, setEnd] = useState(() => { return toWall(from && from.end); });
+  const [days, setDays] = useState((from && from.days) || 0);
+  const [publishWhenDone, setPublishWhenDone] = useState(Boolean(from && from.publishWhenDone));
   // { count, tooMany }, or null while it is counted or cannot be.
   const [found, setFound] = useState(null);
   const [counting, setCounting] = useState(false);
   const limits = useRecordingLimits(ns, on);
 
-  const given = hashtags.length > 0 || locations.length > 0;
+  const given = hashtags.length > 0 || locations.length > 0 || authors.length > 0;
   const definition = customFeeds.complete({
     filters: {
       hashtagsAny: hashtags,
       locationsAny: locations.map((node) => { return node.id; }),
+      authors: authors.map((node) => { return node.id; }),
       mediaTypes,
     },
     match: customFeeds.MATCH_ANY,
   });
   const termsReady = given && !customFeeds.problem(definition);
   const most = limits ? limits.days : 0;
-  const chosen = days || most;
+  const chosen = Math.min(days || most, most);
   const capturing = mode === CAPTURE;
   // A capture's start is asked for: its window has passed.
   let problem = '';
@@ -171,6 +204,8 @@ const useGenerate = (ns, on) => {
     setHashtags,
     locations,
     setLocations,
+    authors,
+    setAuthors,
     mediaTypes,
     tickMediaType: (kind, isOn) => {
       setMediaTypes((before) => {

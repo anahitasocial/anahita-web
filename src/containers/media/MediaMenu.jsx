@@ -12,6 +12,7 @@ import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import RecordIcon from '@mui/icons-material/RadioButtonChecked';
 
 import MenuItemLabel from '../../components/MenuItemLabel';
 
@@ -61,6 +62,7 @@ const MediaMenu = ({
   viewer,
   handleEdit,
   inline = false,
+  record = null,
 }) => {
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
   const [isTagging, setIsTagging] = React.useState(false);
@@ -171,6 +173,19 @@ const MediaMenu = ({
           >
             <MenuItemLabel icon={arrange.icon}>
               {i18n.t('collections:arrange.menu')}
+            </MenuItemLabel>
+          </MenuItem>}
+        {/* A timeline's Record, or Change what it gathers (roadmap row
+            220), from its page. */}
+        {record &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              record.open();
+            }}
+          >
+            <MenuItemLabel icon={<RecordIcon fontSize="small" color="error" />}>
+              {record.label}
             </MenuItemLabel>
           </MenuItem>}
         {canEdit && medium.audio && !utils.federation.isRemote(medium) &&
@@ -403,6 +418,11 @@ MediaMenu.propTypes = {
   viewer: PersonType.isRequired,
   handleEdit: PropTypes.func,
   inline: PropTypes.bool,
+  // A timeline's Record from its page: { label, open }.
+  record: PropTypes.shape({
+    label: PropTypes.string.isRequired,
+    open: PropTypes.func.isRequired,
+  }),
 };
 
 export default MediaMenu;

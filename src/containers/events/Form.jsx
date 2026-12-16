@@ -18,7 +18,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import Slider from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Checkbox from '@mui/material/Checkbox';
+import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 
 import actions from '../../actions';
@@ -355,7 +355,7 @@ const EventForm = ({
           <div>
             <FormControlLabel
               control={
-                <Checkbox
+                <Switch
                   checked={values.showMap}
                   disabled={isSaving}
                   onChange={(event) => {
@@ -372,7 +372,7 @@ const EventForm = ({
           {hostGroup &&
             <FormControlLabel
               control={
-                <Checkbox
+                <Switch
                   checked={values.openToHostFollowers}
                   disabled={isSaving}
                   onChange={(event) => {

@@ -50,6 +50,9 @@ const complete = (definition) => {
       hashtagsAny: list(filters.hashtagsAny),
       keywordsAny: list(filters.keywordsAny),
       locationsAny: list(filters.locationsAny),
+      // Only posts these profiles wrote: it always narrows, whatever the
+      // match (the user, 2026-12-16: "every time I had a coffee").
+      authors: list(filters.authors),
       language: filters.language || '',
       // An area: a point and a radius in kilometres, or nothing.
       near: filters.near && filters.near.radiusKm ? {
@@ -138,6 +141,7 @@ const narrows = (definition) => {
   return filters.hashtagsAny.length > 0 ||
     filters.keywordsAny.length > 0 ||
     filters.locationsAny.length > 0 ||
+    filters.authors.length > 0 ||
     Boolean(filters.near);
 };
 
@@ -151,7 +155,8 @@ const problem = (definition) => {
   if (!hasSources(definition) && !narrows(definition) && filters.origin !== 'here') {
     return 'too_broad';
   }
-  if (sources.actors.length > LIMITS.actors || exclude.actors.length > LIMITS.actors) {
+  if (sources.actors.length > LIMITS.actors || exclude.actors.length > LIMITS.actors ||
+    filters.authors.length > LIMITS.actors) {
     return 'too_many_actors';
   }
   if (filters.hashtagsAny.length > LIMITS.hashtags || exclude.hashtags.length > LIMITS.hashtags) {
@@ -238,6 +243,12 @@ const summary = (definition, t, { names = {}, isOwn = true } = {}) => {
   }
 
   const parts = [t('customFeeds:summary.from', { kinds, from: joined(from, t) })];
+  // Whoever wrote them, which narrows whatever else is asked.
+  if (filters.authors.length > 0) {
+    parts.push(t('customFeeds:summary.by', {
+      who: named(filters.authors, 'customFeeds:summary.people'),
+    }));
+  }
 
   // What a post is asked to match. With any (anahita-services roadmap row
   // 149), "or" between them: "from Naomi, or tagged #ceres".

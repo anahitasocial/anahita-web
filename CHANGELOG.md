@@ -21,6 +21,19 @@ Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
   page its maker has a recorder, Record and Stop, with a clock of time
   passed or left; in the list, a timeline that records shows its clock and
   Stop.
+- Record on a timeline that is there already, from its ⋮, a draft or
+  published: one made by hand records an event's posts as it happens,
+  and a recorded one's Change what it gathers starts from what it
+  gathers now. What is in it stays; what was taken out stays out.
+- Posts by, in a custom feed and in Record timeline: only posts these
+  people wrote, wherever they posted them, with You offered first.
+
+### Changed
+
+- Single on and off choices are switches, as on a mobile: Publish when
+  done, Include replies, And profiles I follow, Hide notifications, Show
+  map, Open to the host's followers, and forwarding a report to its
+  server. Lists of choices keep their checkboxes.
 
 ### Removed
 
