@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.12.2 Birth, 2026-12-16
+
+Works with Anahita Services v1.18.0 or later; v1.18.1 refuses a longer
+note on such a profile as the composer does.
+
 ### Fixed
 
 - On a channel with its own Bluesky account connected, the composer counts
