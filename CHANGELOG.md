@@ -27,6 +27,9 @@ Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
   gathers now. What is in it stays; what was taken out stays out.
 - Posts by, in a custom feed and in Record timeline: only posts these
   people wrote, wherever they posted them, with You offered first.
+- A recorded timeline gathers its own profile's posts, whoever may see
+  them, and other people's only when public: a private group's timeline
+  holds its own private posts.
 
 ### Changed
 

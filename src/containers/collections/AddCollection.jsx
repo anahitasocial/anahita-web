@@ -396,7 +396,7 @@ export const RecordDialog = ({
   ns, owner, viewer, onClose,
 }) => {
   const fresh = useNewCollection(ns, owner, viewer);
-  const generate = useGenerate(ns, true);
+  const generate = useGenerate(ns, true, { ownerId: owner.id });
   const make = useMake(ns, fresh, onClose);
   const [step, setStep] = useState(0);
   const last = step === STEPS.length - 1;
@@ -475,7 +475,10 @@ export const RecordOnDialog = ({
   ns, timeline, recording = null, onClose, onDone,
 }) => {
   const dispatch = useDispatch();
-  const generate = useGenerate(ns, true, recording);
+  const generate = useGenerate(ns, true, {
+    from: recording,
+    ownerId: timeline.ownerId || (timeline.owner && timeline.owner.id) || 0,
+  });
   const [step, setStep] = useState(0);
   const [sending, setSending] = useState(false);
   const steps = STEPS.slice(1);
@@ -568,6 +571,9 @@ RecordOnDialog.propTypes = {
   timeline: PropTypes.shape({
     id: PropTypes.number.isRequired,
     draft: PropTypes.bool,
+    // The profile it is on, by either name.
+    ownerId: PropTypes.number,
+    owner: PropTypes.shape({ id: PropTypes.number }),
   }).isRequired,
   // Its recording, GET /timelines/:id/recording, or null: made by hand.
   recording: PropTypes.object,

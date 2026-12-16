@@ -399,6 +399,8 @@ describe('Add collection, Add timeline and Publish', () => {
     });
     expect(document.querySelector('[role=dialog] [role=status]').textContent)
       .toBe(i18n.t('timelines:generate.count', { count: 2 }));
+    // Counted for the profile it is on: its own posts, whoever may see them.
+    expect(apis.timelines.previewGenerate.mock.calls[0][1]).toBe(naomi.id);
     expect(make.disabled).toBe(false);
     act(() => { make.click(); });
     await settle();

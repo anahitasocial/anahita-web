@@ -2235,6 +2235,10 @@ everything kept:
       it holds is counted as the fields rest
       (`POST /timelines/generate/preview`), and it is gathered once.
 
+Terms gather any post on the timeline's own profile, whoever may see it,
+and others' only when the post and its profile are both public; the count
+names the profile (`owner_id`).
+
 The draft is made with the posts in it (`collections/useGenerate.js`,
 `api/collections.js` `previewGenerate` and `addGenerated`, sent as JSON).
 The fields are the custom feed form's own (`feeds/TermsFields.jsx`, used by

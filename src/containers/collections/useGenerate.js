@@ -114,12 +114,14 @@ export const CAPTURE = 'capture';
 //
 // `from` is a timeline's recording, GET /timelines/:id/recording, to
 // change what it gathers: its terms and times are where the fields start.
+// `ownerId` is the profile the timeline is on: its own posts are gathered
+// whoever may see them, others' only when public (the user, 2026-12-16).
 //
-//   const generate = useGenerate(ns, on, from);
+//   const generate = useGenerate(ns, on, { from, ownerId });
 //   generate.termsReady // a hashtag, a location or a person, narrow enough
 //   generate.ready      // ready to Record, or to Capture
 //   generate.sent()     // what is sent as `generate`
-const useGenerate = (ns, on, from = null) => {
+const useGenerate = (ns, on, { from = null, ownerId = 0 } = {}) => {
   const was = customFeeds.complete(from && from.definition);
   const refs = from && from.references;
   const [hashtags, setHashtags] = useState(was.filters.hashtagsAny);
@@ -176,7 +178,7 @@ const useGenerate = (ns, on, from = null) => {
     setCounting(true);
     let current = true;
     const timer = setTimeout(() => {
-      apis[ns].previewGenerate(JSON.parse(key))
+      apis[ns].previewGenerate(JSON.parse(key), ownerId)
         .then(({ data }) => {
           if (current) {
             setFound({ count: data.count, tooMany: Boolean(data.tooMany) });
@@ -195,7 +197,7 @@ const useGenerate = (ns, on, from = null) => {
       current = false;
       clearTimeout(timer);
     };
-  }, [ns, key]);
+  }, [ns, key, ownerId]);
 
   const now = () => { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); };
 

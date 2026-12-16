@@ -16,6 +16,10 @@ See the [roadmap](../roadmap.md) for order and dependencies.*
 | 4b. Publish when done; a clock and Stop on the list | ✅ |
 | 5. The recorder on a recorded timeline's page | ✅ |
 | 6. Docs of both repositories, words in the five languages | ✅ |
+| 7. Posts by: the people who wrote the posts, You offered first | ✅ |
+| 8. Record on a timeline that is there, from its ⋮; Change what it gathers | ✅ |
+| 9. Switches for single on and off choices | ✅ |
+| 10. Terms gather the profile's own posts, and others' public ones | ✅ |
 
 Done 2026-12-16 (UTC), in both repositories. As built:
 
@@ -34,6 +38,24 @@ Done 2026-12-16 (UTC), in both repositories. As built:
    Record starts now, and Capture, gathered once, reads its window only
    until it finds more than 100 posts. `CURATION_RECORDING_BACK_DAYS`
    was built, then taken out before release.
+6. **Posts by** (the user, 2026-12-16, "every time I had a coffee"): a
+   custom feed's `filters.authors`, which always narrows, whoever wrote
+   the post wherever it was posted, in Record timeline's Posts step and in
+   the custom feed form; **You** offered before anything is typed.
+7. **Record on a timeline that is there** (the user, 2026-12-16, an
+   event's posts gathered as it happens): **Record** in a timeline's ⋮, on
+   a draft or a published one, one made by hand too, or **Change what it
+   gathers** on a recorded one, starting from what it gathers now
+   (`POST /timelines/:id/recording` with `generate`). What is in it stays,
+   and what was taken out stays out; **Publish when done** a draft's alone.
+8. **Switches** for single on and off choices, as MUI has them for
+   settings on a mobile; lists keep their checkboxes (the user,
+   2026-12-16).
+9. **The profile's own, and what is public** (the user, 2026-12-16):
+   terms gather any post on the timeline's own profile, whoever may see
+   it, so a private group's or event's timeline holds its own private
+   posts; others' only when the post and the profile it is on are both
+   public.
 
 ## Why
 
@@ -133,8 +155,9 @@ The Recording chip of row 206 goes.
 3. **Record and Stop:** `POST` and `DELETE /timelines/:id/recording`;
    `GET` says whether it is recording, the run's start and end, and the
    window.
-4. **Each gathering** reads the whole window as the maker may see it, and
-   puts in what was never in it, as row 206 does now.
+4. **Each gathering** reads the whole window as the maker may see it,
+   keeps the profile's own posts and others' public ones, and puts in what
+   was never in it, as row 206 does now.
 
 ## Settings
 

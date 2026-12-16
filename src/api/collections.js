@@ -90,8 +90,9 @@ const collections = (ns) => {
   // How many posts an auto-generated timeline would gather (roadmap row
   // 203): `generate` is a custom feed's definition, a start and an end.
   // { count, tooMany }, counted up to 100.
-  const previewGenerate = (generate) => {
-    return axios.post(`/${ns}/generate/preview`, { generate });
+  // On the profile ownerId: its own posts counted whoever may see them.
+  const previewGenerate = (generate, ownerId = 0) => {
+    return axios.post(`/${ns}/generate/preview`, ownerId ? { generate, ownerId } : { generate });
   };
 
   // A new timeline on a profile, auto-generated: as `add` makes one, but
