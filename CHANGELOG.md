@@ -9,6 +9,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.11.0 Birth, 2026-12-15
+
+Works with Anahita Services v1.17.3 or later.
+
 ### Changed
 
 - A page opened for the first time shows sooner, about 0.2 s: the page
@@ -26,7 +30,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   0.1 s sooner, on a first visit and after.
 - A hashtag's page asks for the hashtag and its posts at once, its posts
   by its name, where they waited for the hashtag's id: about 0.1 s
-  sooner. Needs Anahita Services newer than v1.17.2.
+  sooner. Needs Anahita Services v1.17.3.
 
 ## v1.10.0 Birth, 2026-12-15
 
