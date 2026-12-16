@@ -13,6 +13,7 @@ import { ready as languageReady } from './languages';
 import Root from './containers/Root';
 import configureStore from './store';
 import actions from './actions';
+import { preloadPage } from './routes';
 import visitor from './utils/visitor';
 
 // Initialize the desired locales.
@@ -39,6 +40,10 @@ const store = configureStore();
 // first drawn, they waited for the language too, about 0.1 s.
 store.dispatch(actions.session.read());
 store.dispatch(actions.app.readNodeInfo());
+
+// And the code of the page asked for, which would otherwise be fetched only
+// once the two have answered and the page is let in (routes/index.jsx).
+preloadPage(window.location.pathname);
 const container = document.getElementById('root');
 const root = createRoot(container);
 

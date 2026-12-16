@@ -333,7 +333,11 @@ one `Suspense` boundary is above the gates, and the first drawing
 (`src/index.jsx`) and `MembersOnlyGate` let the page in as a transition,
 the gate always after drawing its progress once, so that React keeps what
 is on the screen until the page's code has come and then draws it at once: a fallback once shown makes React hold back what
-follows it for 0.3 s. Two more things wait until they are needed:
+follows it for 0.3 s. The code of the page the address leads to is
+fetched at start-up, with the session and NodeInfo (`preloadPage` in
+`routes/index.jsx`, which matches the address against the same routes;
+`lazyPage` gives each page its `preload`). Two more things wait until they
+are needed:
 
 - **Maps,** with leaflet: `components/Maps.jsx` (`AnahitaMap`,
   `AnahitaPointPicker`) in place of `components/Map.jsx` and

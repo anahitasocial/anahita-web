@@ -3,6 +3,8 @@ import React, {
 } from 'react';
 import { useSelector } from 'react-redux';
 import {
+  createRoutesFromChildren,
+  matchRoutes,
   Navigate,
   Route,
   Routes,
@@ -26,50 +28,70 @@ import FeedsPage from '../containers/feeds';
 import ShareDialog from '../containers/share/Dialog';
 import NotFoundPage from '../containers/NotFound';
 
-const AuthPage = lazy(() => { return import('../containers/auth'); });
-const AuthorizeInteraction = lazy(() => { return import('../containers/federation/AuthorizeInteraction'); });
+// lazy, with the page's code to be fetched before it is drawn (preload):
+// one fetch either way, shared.
+const lazyPage = (load) => {
+  let loading = null;
+  const start = () => {
+    if (!loading) {
+      loading = load().catch((error) => {
+        loading = null;
+        throw error;
+      });
+    }
+    return loading;
+  };
+  const Page = lazy(start);
+  Page.preload = () => {
+    start().catch(() => {});
+  };
+  return Page;
+};
 
-const ActorByHandle = lazy(() => { return import('../containers/actors/ByHandle'); });
-const GroupsAdd = lazy(() => { return import('../containers/actors/Add'); });
+const AuthPage = lazyPage(() => { return import('../containers/auth'); });
+const AuthorizeInteraction = lazyPage(() => { return import('../containers/federation/AuthorizeInteraction'); });
 
-const SupportPage = lazy(() => { return import('../containers/support'); });
-const LegalPage = lazy(() => { return import('../containers/legal'); });
-const AgreementsPage = lazy(() => { return import('../containers/agreements'); });
-const RulesPage = lazy(() => { return import('../containers/rules'); });
-const OnboardingPage = lazy(() => { return import('../containers/onboarding'); });
+const ActorByHandle = lazyPage(() => { return import('../containers/actors/ByHandle'); });
+const GroupsAdd = lazyPage(() => { return import('../containers/actors/Add'); });
 
-const Hashtags = lazy(() => { return import('../containers/hashtags'); });
-const HashtagsRead = lazy(() => { return import('../containers/hashtags/Read'); });
+const SupportPage = lazyPage(() => { return import('../containers/support'); });
+const LegalPage = lazyPage(() => { return import('../containers/legal'); });
+const AgreementsPage = lazyPage(() => { return import('../containers/agreements'); });
+const RulesPage = lazyPage(() => { return import('../containers/rules'); });
+const OnboardingPage = lazyPage(() => { return import('../containers/onboarding'); });
 
-const Locations = lazy(() => { return import('../containers/locations'); });
-const LocationsRead = lazy(() => { return import('../containers/locations/Read'); });
+const Hashtags = lazyPage(() => { return import('../containers/hashtags'); });
+const HashtagsRead = lazyPage(() => { return import('../containers/hashtags/Read'); });
 
-const Notifications = lazy(() => { return import('../containers/notifications/Browse'); });
+const Locations = lazyPage(() => { return import('../containers/locations'); });
+const LocationsRead = lazyPage(() => { return import('../containers/locations/Read'); });
 
-const OAuthCallback = lazy(() => { return import('../containers/OAuthCallback'); });
+const Notifications = lazyPage(() => { return import('../containers/notifications/Browse'); });
 
-const People = lazy(() => { return import('../containers/people/Browse'); });
+const OAuthCallback = lazyPage(() => { return import('../containers/OAuthCallback'); });
+
+const People = lazyPage(() => { return import('../containers/people/Browse'); });
 // What there is on the site (roadmap row 185).
-const Explore = lazy(() => { return import('../containers/explore'); });
-const PeopleAdd = lazy(() => { return import('../containers/people/Add'); });
-const FeedsMoved = lazy(() => { return import('../containers/feeds/FeedsMoved'); });
-const CustomFeedRead = lazy(() => { return import('../containers/feeds/Read'); });
-const RecommendationsPage = lazy(() => { return import('../containers/recommendations'); });
-const SavedPage = lazy(() => { return import('../containers/saved'); });
-const EventsPage = lazy(() => { return import('../containers/events'); });
-const EventAdd = lazy(() => { return import('../containers/events/Add'); });
-const SearchPage = lazy(() => { return import('../containers/search/Browse'); });
-const About = lazy(() => { return import('../containers/about'); });
-const Admin = lazy(() => { return import('../containers/admin'); });
-const Settings = lazy(() => { return import('../containers/settings'); });
+const Explore = lazyPage(() => { return import('../containers/explore'); });
+const PeopleAdd = lazyPage(() => { return import('../containers/people/Add'); });
+const FeedsMoved = lazyPage(() => { return import('../containers/feeds/FeedsMoved'); });
+const CustomFeedRead = lazyPage(() => { return import('../containers/feeds/Read'); });
+const RecommendationsPage = lazyPage(() => { return import('../containers/recommendations'); });
+const SavedPage = lazyPage(() => { return import('../containers/saved'); });
+const EventsPage = lazyPage(() => { return import('../containers/events'); });
+const EventAdd = lazyPage(() => { return import('../containers/events/Add'); });
+const SearchPage = lazyPage(() => { return import('../containers/search/Browse'); });
+const About = lazyPage(() => { return import('../containers/about'); });
+const Admin = lazyPage(() => { return import('../containers/admin'); });
+const Settings = lazyPage(() => { return import('../containers/settings'); });
 // A lazy component is the module's default export, drawn as it is: one of
 // several components in it is taken out here, or it renders as undefined.
-const InvitesRedirect = lazy(() => {
+const InvitesRedirect = lazyPage(() => {
   return import('../containers/admin/Redirects').then((module) => {
     return { default: module.default.InvitesPage };
   });
 });
-const StaticPage = lazy(() => { return import('../containers/page'); });
+const StaticPage = lazyPage(() => { return import('../containers/page'); });
 
 // Each page's code is fetched the first time it is opened, not with the app
 // (roadmap row 128): the feed, the home page and a post are what nearly every
@@ -79,7 +101,7 @@ const StaticPage = lazy(() => { return import('../containers/page'); });
 // lazyMade is lazy for a page a function makes, as Actors('groups') makes a
 // group's list: the function is called once its module has come.
 const lazyMade = (load, namespace) => {
-  return lazy(() => {
+  return lazyPage(() => {
     return load().then((module) => {
       return { default: module.default(namespace) };
     });
@@ -172,6 +194,412 @@ const TopicsRead = MediaRead('topics');
 const CollectionsRead = MediaRead('collections');
 const TimelinesRead = MediaRead('timelines');
 
+// The pages, by address: drawn by AppRoutes, and matched at start-up so
+// that the page's code is fetched at once (preloadPage, below).
+const pageRoutes = (isAuthenticated) => {
+  return (
+    <>
+      <Route path="/oauth/callback" element={<OAuthCallback />} />
+
+      <Route
+        path="/"
+        element={isAuthenticated ? <FeedsPage /> : <HomePage />}
+      />
+
+      {/* Public, like /support and /legal below. Everything on it is
+    already world-readable in /nodeinfo/2.1, and the people who
+    most need it — deciding whether to join — are the ones with no
+    account to sign in with.
+
+    It rendered HomePage behind AuthenticatedRoute before this: a
+    placeholder that showed signed-in people the dashboard-or-home
+    split and showed everybody else the login screen. */}
+      <Route path="/about" element={<About />} />
+
+      {/* Public on purpose. The emails that link here go to somebody who
+    cannot sign in, so gating it would make it reachable only by the
+    people who do not need it. */}
+      <Route path="/support" element={<SupportPage />} />
+      <Route path="/search" element={<SearchPage />} />
+
+      <Route path="/auth" element={<AuthPage />} />
+      {/* Where a page of another server sends somebody from here to
+          follow or answer something (roadmap row 134), at the path
+          Mastodon and Pixelfed use. */}
+      <Route path="/authorize_interaction" element={<AuthorizeInteraction />} />
+      <Route path="/auth/:tab" element={<AuthPage />} />
+
+      <Route
+        path="/dashboard"
+        element={<Navigate to="/" replace />}
+      />
+
+      {/* People — static paths before parameterized */}
+      <Route path="/people" element={<People />} />
+      {/* What there is on the site, for somebody deciding whether
+          to join (roadmap row 185); public, as the lists are. */}
+      <Route path="/explore" element={<Explore />} />
+      <Route path="/explore/:tab" element={<Explore />} />
+      {/* Where People had its Local and Remote tabs: still opens. */}
+      <Route path="/explore/:tab/:sub" element={<Explore />} />
+      <Route
+        path="/people/add"
+        element={
+          <AuthenticatedRoute>
+            <PeopleAdd />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* The password card now lives inside the Security section, so this
+    redirects rather than selecting a tab. The URL is not ours to
+    retire: it is in the username-change notification email.
+    Password is the first card in that
+    section, so the redirect arrives on it without scrolling. */}
+      <Route
+        path="/people/:id/settings/password"
+        element={
+          <AuthenticatedRoute>
+            <SettingsSectionRedirect section="security" />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* One route for every section — account, security, privacy, danger.
+    The section is in the path rather than local state so it survives
+    a reload, can be shared, and works with the back button.
+
+    /settings/account is covered by this and needs no alias: it was a
+    legacy landing after the old Account tab was split up, and it is
+    a real section again. */}
+      <Route
+        path="/people/:id/settings/:section"
+        element={
+          <AuthenticatedRoute>
+            <PeopleSettings />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route
+        path="/people/:id/settings"
+        element={
+          <AuthenticatedRoute>
+            <PeopleSettings />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* A person's page is at their alias, /@ana: an old address
+        is sent there, with its tab. */}
+      <Route path="/people/:id/:tab/:subtab" element={<PeopleToHandle />} />
+      <Route path="/people/:id/:tab" element={<PeopleToHandle />} />
+      <Route path="/people/:id" element={<PeopleToHandle />} />
+
+      {/* Groups — static paths before parameterized */}
+      <Route path="/groups" element={<GroupsBrowse />} />
+      <Route
+        path="/groups/add"
+        element={
+          <AuthenticatedRoute>
+            <GroupsAdd />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route
+        path="/groups/:id/settings"
+        element={
+          <AuthenticatedRoute>
+            <GroupsSettings />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* Events — static paths before parameterized. /events is
+    what is on, for everybody, and the viewer's own lists. */}
+      <Route path="/events" element={<EventsPage />} />
+      <Route
+        path="/events/add"
+        element={
+          <AuthenticatedRoute>
+            <EventAdd />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route
+        path="/events/:id/edit"
+        element={<EventEditRedirect />}
+      />
+      <Route
+        path="/events/:id/settings"
+        element={
+          <AuthenticatedRoute>
+            <EventsSettings />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route path="/events/:id/:tab/:subtab" element={<EventsRead />} />
+      <Route path="/events/:id/:tab" element={<EventsRead />} />
+      <Route path="/events/:id" element={<EventsRead />} />
+
+      {/* Channels — static paths before parameterized */}
+      <Route path="/channels" element={<ChannelsBrowse />} />
+      <Route
+        path="/channels/add"
+        element={
+          <AuthenticatedRoute>
+            <GroupsAdd namespace="channels" />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* A website's feed is connected in its channel's settings
+          (roadmap row 147, phase 4): the channel is created first. */}
+      <Route path="/channels/connect" element={<Navigate to="/channels/add" replace />} />
+      <Route
+        path="/channels/:id/settings"
+        element={
+          <AuthenticatedRoute>
+            <ChannelsSettings />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route path="/channels/:id/:tab/:subtab" element={<ChannelsRead />} />
+      <Route path="/channels/:id/:tab" element={<ChannelsRead />} />
+      <Route path="/channels/:id" element={<ChannelsRead />} />
+      <Route path="/websites" element={<WebsitesMoved />} />
+      <Route path="/websites/*" element={<WebsitesMoved />} />
+
+      <Route path="/groups/:id/:tab/:subtab" element={<GroupsRead />} />
+      <Route path="/groups/:id/:tab" element={<GroupsRead />} />
+      <Route path="/groups/:id" element={<GroupsRead />} />
+
+      {/* Custom feeds: a feed's own page, read without signing in
+    when it is public. Made, changed and listed in its owner's
+    Feeds tab (roadmap row 207); where the Feeds page and its
+    pages were leads there. Static paths before the parameterized
+    one. */}
+      <Route
+        path="/feeds"
+        element={
+          <AuthenticatedRoute>
+            <FeedsMoved />
+          </AuthenticatedRoute>
+  }
+      />
+      {['/feeds/add', '/feeds/new'].map((path) => {
+        return (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <AuthenticatedRoute>
+                <FeedsMoved adding />
+              </AuthenticatedRoute>
+            }
+          />
+        );
+      })}
+      <Route path="/feeds/:id/edit" element={<FeedsMoved />} />
+      <Route path="/feeds/:id" element={<CustomFeedRead />} />
+
+      {/* People and groups the viewer might follow. Reached from the
+    card on the home page. */}
+      <Route
+        path="/recommendations"
+        element={
+          <AuthenticatedRoute>
+            <RecommendationsPage />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* What the page was called first. The tab asked for goes
+    with it. */}
+      <Route path="/suggestions" element={<SuggestionsMoved />} />
+
+      {/* What the viewer saved. Reached from the left menu. */}
+      <Route
+        path="/saved"
+        element={
+          <AuthenticatedRoute>
+            <SavedPage />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route
+        path="/notifications"
+        element={
+          <AuthenticatedRoute>
+            <Notifications />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* The administration area. One page, with the tab in the address
+    so an email can link to the tab it is about. Which tabs appear,
+    and whether the page opens at all, is decided by who is looking:
+    see containers/admin/tabs. AuthenticatedRoute only establishes
+    that somebody is signed in. */}
+      <Route
+        path="/admin"
+        element={
+          <AuthenticatedRoute>
+            <Admin />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route
+        path="/admin/:tab"
+        element={
+          <AuthenticatedRoute>
+            <Admin />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* One thing inside a tab: a reported case, /admin/reports/12. */}
+      <Route
+        path="/admin/:tab/:id"
+        element={
+          <AuthenticatedRoute>
+            <Admin />
+          </AuthenticatedRoute>
+  }
+      />
+
+      {/* Site settings: super administrators only, and a page of its own
+    for that reason. The administration area is what every
+    administrator shares. The page checks the permission itself. */}
+      <Route
+        path="/settings"
+        element={
+          <AuthenticatedRoute>
+            <Settings />
+          </AuthenticatedRoute>
+  }
+      />
+
+      {/* Where the signup queue used to live, kept so bookmarks and
+    links in mail already sent still arrive.
+    /settings/signup-requests never existed as a page: it is the
+    address the signup-request email carried by mistake. */}
+      <Route
+        path="/settings/signup-requests"
+        element={<Navigate to="/admin/signup-requests" replace />}
+      />
+      <Route
+        path="/signup-requests"
+        element={<Navigate to="/admin/signup-requests" replace />}
+      />
+
+      {/* Still a page of its own for a member who may invite; a tab in
+    the administration area for an administrator. */}
+      <Route
+        path="/invites"
+        element={
+          <AuthenticatedRoute>
+            <InvitesRedirect />
+          </AuthenticatedRoute>
+  }
+      />
+
+      {/*
+    Media types. A post has a page; a type does not. There is no list
+    of every note or photo on the site: posts are found through feeds,
+    search, hashtags and profiles. The bare paths used to be such
+    lists, so they send an old bookmark home instead of to Not Found.
+  */}
+      <Route path="/articles" element={<Navigate to="/" replace />} />
+      <Route path="/articles/:id" element={<ArticlesRead />} />
+
+      <Route path="/notes" element={<Navigate to="/" replace />} />
+      <Route path="/notes/:id" element={<NotesRead />} />
+
+      <Route path="/photos" element={<Navigate to="/" replace />} />
+      <Route path="/photos/:id" element={<PhotosRead />} />
+
+      <Route path="/videos" element={<Navigate to="/" replace />} />
+      <Route path="/videos/:id" element={<VideosRead />} />
+
+      <Route path="/audio" element={<Navigate to="/" replace />} />
+      <Route path="/audio/:id" element={<AudioRead />} />
+
+      <Route path="/topics" element={<Navigate to="/" replace />} />
+      <Route path="/topics/:id" element={<TopicsRead />} />
+
+      <Route path="/collections" element={<Navigate to="/" replace />} />
+      <Route path="/collections/:id" element={<CollectionsRead />} />
+      <Route path="/timelines" element={<Navigate to="/" replace />} />
+      <Route path="/timelines/:id" element={<TimelinesRead />} />
+
+      <Route path="/hashtags" element={<Hashtags />} />
+      <Route path="/hashtags/:alias" element={<HashtagsRead />} />
+      {/* What other servers are given for a hashtag's page, the address
+    Mastodon has one at. See HashtagMoved. */}
+      <Route path="/tags/:alias" element={<HashtagMoved />} />
+
+      <Route path="/locations" element={<Locations />} />
+      <Route path="/locations/:id" element={<LocationsRead />} />
+
+      {/* Legal documents. Public — people read the terms before they have an
+    account, which is why the signup form links to them.
+
+    The two /pages URLs redirect because every document anybody has
+    accepted so far was linked from there, and a link in a sent email
+    cannot be updated after the fact. */}
+      {/* Where somebody behind on either legal document is sent. Signed-in
+    only — there is nobody to record an acceptance for otherwise. */}
+      <Route
+        path="/agreements"
+        element={
+          <AuthenticatedRoute>
+            <AgreementsPage />
+          </AuthenticatedRoute>
+  }
+      />
+      {/* The site's rules (roadmap row 102): where somebody behind on them
+    is sent, after the agreements, to tick each; for anybody else, the
+    rules to read. */}
+      <Route path="/rules" element={<RulesPage />} />
+      {/* Where somebody with an incomplete profile is sent, once. */}
+      <Route
+        path="/onboarding"
+        element={
+          <AuthenticatedRoute>
+            <OnboardingPage />
+          </AuthenticatedRoute>
+  }
+      />
+      <Route path="/legal" element={<Navigate to="/legal/tos" replace />} />
+      <Route path="/legal/:tab" element={<LegalPage />} />
+      <Route path="/pages/tos" element={<Navigate to="/legal/tos" replace />} />
+      <Route path="/pages/privacy" element={<Navigate to="/legal/privacy" replace />} />
+      <Route path="/pages/:alias" element={<StaticPage />} />
+
+      {/* A profile of any kind at its alias: /@ana, /@ana/photos.
+        Anything else of one word is not found there. */}
+      <Route path="/:handle/*" element={<ActorByHandle />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </>
+  );
+};
+
+// The page an address leads to, its code fetched now: at start-up, while
+// the language, the session and NodeInfo are still coming, not once the
+// gate has let the page in (src/index.jsx). A visitor's routes: somebody
+// signed in has the same pages but the home feed at /, which is in the
+// first script.
+const preloadIn = (element) => {
+  if (!React.isValidElement(element)) {
+    return;
+  }
+  if (element.type && element.type.preload) {
+    element.type.preload();
+    return;
+  }
+  React.Children.forEach(element.props.children, preloadIn);
+};
+
+export const preloadPage = (pathname) => {
+  const routes = createRoutesFromChildren(pageRoutes(false));
+  (matchRoutes(routes, pathname) || []).forEach((match) => {
+    preloadIn(match.route.element);
+  });
+};
+
 const AppRoutes = () => {
   const isAuthenticated = useSelector((state) => {
     return state.session.isAuthenticated;
@@ -219,380 +647,7 @@ const AppRoutes = () => {
             {/* The one share dialog, opened from any share button. */}
             <ShareDialog />
             <Routes location={background || location}>
-              <Route path="/oauth/callback" element={<OAuthCallback />} />
-
-              <Route
-                path="/"
-                element={isAuthenticated ? <FeedsPage /> : <HomePage />}
-              />
-
-              {/* Public, like /support and /legal below. Everything on it is
-            already world-readable in /nodeinfo/2.1, and the people who
-            most need it — deciding whether to join — are the ones with no
-            account to sign in with.
-
-            It rendered HomePage behind AuthenticatedRoute before this: a
-            placeholder that showed signed-in people the dashboard-or-home
-            split and showed everybody else the login screen. */}
-              <Route path="/about" element={<About />} />
-
-              {/* Public on purpose. The emails that link here go to somebody who
-            cannot sign in, so gating it would make it reachable only by the
-            people who do not need it. */}
-              <Route path="/support" element={<SupportPage />} />
-              <Route path="/search" element={<SearchPage />} />
-
-              <Route path="/auth" element={<AuthPage />} />
-              {/* Where a page of another server sends somebody from here to
-                  follow or answer something (roadmap row 134), at the path
-                  Mastodon and Pixelfed use. */}
-              <Route path="/authorize_interaction" element={<AuthorizeInteraction />} />
-              <Route path="/auth/:tab" element={<AuthPage />} />
-
-              <Route
-                path="/dashboard"
-                element={<Navigate to="/" replace />}
-              />
-
-              {/* People — static paths before parameterized */}
-              <Route path="/people" element={<People />} />
-              {/* What there is on the site, for somebody deciding whether
-                  to join (roadmap row 185); public, as the lists are. */}
-              <Route path="/explore" element={<Explore />} />
-              <Route path="/explore/:tab" element={<Explore />} />
-              {/* Where People had its Local and Remote tabs: still opens. */}
-              <Route path="/explore/:tab/:sub" element={<Explore />} />
-              <Route
-                path="/people/add"
-                element={
-                  <AuthenticatedRoute>
-                    <PeopleAdd />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* The password card now lives inside the Security section, so this
-            redirects rather than selecting a tab. The URL is not ours to
-            retire: it is in the username-change notification email.
-            Password is the first card in that
-            section, so the redirect arrives on it without scrolling. */}
-              <Route
-                path="/people/:id/settings/password"
-                element={
-                  <AuthenticatedRoute>
-                    <SettingsSectionRedirect section="security" />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* One route for every section — account, security, privacy, danger.
-            The section is in the path rather than local state so it survives
-            a reload, can be shared, and works with the back button.
-
-            /settings/account is covered by this and needs no alias: it was a
-            legacy landing after the old Account tab was split up, and it is
-            a real section again. */}
-              <Route
-                path="/people/:id/settings/:section"
-                element={
-                  <AuthenticatedRoute>
-                    <PeopleSettings />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/people/:id/settings"
-                element={
-                  <AuthenticatedRoute>
-                    <PeopleSettings />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* A person's page is at their alias, /@ana: an old address
-                is sent there, with its tab. */}
-              <Route path="/people/:id/:tab/:subtab" element={<PeopleToHandle />} />
-              <Route path="/people/:id/:tab" element={<PeopleToHandle />} />
-              <Route path="/people/:id" element={<PeopleToHandle />} />
-
-              {/* Groups — static paths before parameterized */}
-              <Route path="/groups" element={<GroupsBrowse />} />
-              <Route
-                path="/groups/add"
-                element={
-                  <AuthenticatedRoute>
-                    <GroupsAdd />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/groups/:id/settings"
-                element={
-                  <AuthenticatedRoute>
-                    <GroupsSettings />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* Events — static paths before parameterized. /events is
-            what is on, for everybody, and the viewer's own lists. */}
-              <Route path="/events" element={<EventsPage />} />
-              <Route
-                path="/events/add"
-                element={
-                  <AuthenticatedRoute>
-                    <EventAdd />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/events/:id/edit"
-                element={<EventEditRedirect />}
-              />
-              <Route
-                path="/events/:id/settings"
-                element={
-                  <AuthenticatedRoute>
-                    <EventsSettings />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route path="/events/:id/:tab/:subtab" element={<EventsRead />} />
-              <Route path="/events/:id/:tab" element={<EventsRead />} />
-              <Route path="/events/:id" element={<EventsRead />} />
-
-              {/* Channels — static paths before parameterized */}
-              <Route path="/channels" element={<ChannelsBrowse />} />
-              <Route
-                path="/channels/add"
-                element={
-                  <AuthenticatedRoute>
-                    <GroupsAdd namespace="channels" />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* A website's feed is connected in its channel's settings
-                  (roadmap row 147, phase 4): the channel is created first. */}
-              <Route path="/channels/connect" element={<Navigate to="/channels/add" replace />} />
-              <Route
-                path="/channels/:id/settings"
-                element={
-                  <AuthenticatedRoute>
-                    <ChannelsSettings />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route path="/channels/:id/:tab/:subtab" element={<ChannelsRead />} />
-              <Route path="/channels/:id/:tab" element={<ChannelsRead />} />
-              <Route path="/channels/:id" element={<ChannelsRead />} />
-              <Route path="/websites" element={<WebsitesMoved />} />
-              <Route path="/websites/*" element={<WebsitesMoved />} />
-
-              <Route path="/groups/:id/:tab/:subtab" element={<GroupsRead />} />
-              <Route path="/groups/:id/:tab" element={<GroupsRead />} />
-              <Route path="/groups/:id" element={<GroupsRead />} />
-
-              {/* Custom feeds: a feed's own page, read without signing in
-            when it is public. Made, changed and listed in its owner's
-            Feeds tab (roadmap row 207); where the Feeds page and its
-            pages were leads there. Static paths before the parameterized
-            one. */}
-              <Route
-                path="/feeds"
-                element={
-                  <AuthenticatedRoute>
-                    <FeedsMoved />
-                  </AuthenticatedRoute>
-          }
-              />
-              {['/feeds/add', '/feeds/new'].map((path) => {
-                return (
-                  <Route
-                    key={path}
-                    path={path}
-                    element={
-                      <AuthenticatedRoute>
-                        <FeedsMoved adding />
-                      </AuthenticatedRoute>
-                    }
-                  />
-                );
-              })}
-              <Route path="/feeds/:id/edit" element={<FeedsMoved />} />
-              <Route path="/feeds/:id" element={<CustomFeedRead />} />
-
-              {/* People and groups the viewer might follow. Reached from the
-            card on the home page. */}
-              <Route
-                path="/recommendations"
-                element={
-                  <AuthenticatedRoute>
-                    <RecommendationsPage />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* What the page was called first. The tab asked for goes
-            with it. */}
-              <Route path="/suggestions" element={<SuggestionsMoved />} />
-
-              {/* What the viewer saved. Reached from the left menu. */}
-              <Route
-                path="/saved"
-                element={
-                  <AuthenticatedRoute>
-                    <SavedPage />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/notifications"
-                element={
-                  <AuthenticatedRoute>
-                    <Notifications />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* The administration area. One page, with the tab in the address
-            so an email can link to the tab it is about. Which tabs appear,
-            and whether the page opens at all, is decided by who is looking:
-            see containers/admin/tabs. AuthenticatedRoute only establishes
-            that somebody is signed in. */}
-              <Route
-                path="/admin"
-                element={
-                  <AuthenticatedRoute>
-                    <Admin />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route
-                path="/admin/:tab"
-                element={
-                  <AuthenticatedRoute>
-                    <Admin />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* One thing inside a tab: a reported case, /admin/reports/12. */}
-              <Route
-                path="/admin/:tab/:id"
-                element={
-                  <AuthenticatedRoute>
-                    <Admin />
-                  </AuthenticatedRoute>
-          }
-              />
-
-              {/* Site settings: super administrators only, and a page of its own
-            for that reason. The administration area is what every
-            administrator shares. The page checks the permission itself. */}
-              <Route
-                path="/settings"
-                element={
-                  <AuthenticatedRoute>
-                    <Settings />
-                  </AuthenticatedRoute>
-          }
-              />
-
-              {/* Where the signup queue used to live, kept so bookmarks and
-            links in mail already sent still arrive.
-            /settings/signup-requests never existed as a page: it is the
-            address the signup-request email carried by mistake. */}
-              <Route
-                path="/settings/signup-requests"
-                element={<Navigate to="/admin/signup-requests" replace />}
-              />
-              <Route
-                path="/signup-requests"
-                element={<Navigate to="/admin/signup-requests" replace />}
-              />
-
-              {/* Still a page of its own for a member who may invite; a tab in
-            the administration area for an administrator. */}
-              <Route
-                path="/invites"
-                element={
-                  <AuthenticatedRoute>
-                    <InvitesRedirect />
-                  </AuthenticatedRoute>
-          }
-              />
-
-              {/*
-            Media types. A post has a page; a type does not. There is no list
-            of every note or photo on the site: posts are found through feeds,
-            search, hashtags and profiles. The bare paths used to be such
-            lists, so they send an old bookmark home instead of to Not Found.
-          */}
-              <Route path="/articles" element={<Navigate to="/" replace />} />
-              <Route path="/articles/:id" element={<ArticlesRead />} />
-
-              <Route path="/notes" element={<Navigate to="/" replace />} />
-              <Route path="/notes/:id" element={<NotesRead />} />
-
-              <Route path="/photos" element={<Navigate to="/" replace />} />
-              <Route path="/photos/:id" element={<PhotosRead />} />
-
-              <Route path="/videos" element={<Navigate to="/" replace />} />
-              <Route path="/videos/:id" element={<VideosRead />} />
-
-              <Route path="/audio" element={<Navigate to="/" replace />} />
-              <Route path="/audio/:id" element={<AudioRead />} />
-
-              <Route path="/topics" element={<Navigate to="/" replace />} />
-              <Route path="/topics/:id" element={<TopicsRead />} />
-
-              <Route path="/collections" element={<Navigate to="/" replace />} />
-              <Route path="/collections/:id" element={<CollectionsRead />} />
-              <Route path="/timelines" element={<Navigate to="/" replace />} />
-              <Route path="/timelines/:id" element={<TimelinesRead />} />
-
-              <Route path="/hashtags" element={<Hashtags />} />
-              <Route path="/hashtags/:alias" element={<HashtagsRead />} />
-              {/* What other servers are given for a hashtag's page, the address
-            Mastodon has one at. See HashtagMoved. */}
-              <Route path="/tags/:alias" element={<HashtagMoved />} />
-
-              <Route path="/locations" element={<Locations />} />
-              <Route path="/locations/:id" element={<LocationsRead />} />
-
-              {/* Legal documents. Public — people read the terms before they have an
-            account, which is why the signup form links to them.
-
-            The two /pages URLs redirect because every document anybody has
-            accepted so far was linked from there, and a link in a sent email
-            cannot be updated after the fact. */}
-              {/* Where somebody behind on either legal document is sent. Signed-in
-            only — there is nobody to record an acceptance for otherwise. */}
-              <Route
-                path="/agreements"
-                element={
-                  <AuthenticatedRoute>
-                    <AgreementsPage />
-                  </AuthenticatedRoute>
-          }
-              />
-              {/* The site's rules (roadmap row 102): where somebody behind on them
-            is sent, after the agreements, to tick each; for anybody else, the
-            rules to read. */}
-              <Route path="/rules" element={<RulesPage />} />
-              {/* Where somebody with an incomplete profile is sent, once. */}
-              <Route
-                path="/onboarding"
-                element={
-                  <AuthenticatedRoute>
-                    <OnboardingPage />
-                  </AuthenticatedRoute>
-          }
-              />
-              <Route path="/legal" element={<Navigate to="/legal/tos" replace />} />
-              <Route path="/legal/:tab" element={<LegalPage />} />
-              <Route path="/pages/tos" element={<Navigate to="/legal/tos" replace />} />
-              <Route path="/pages/privacy" element={<Navigate to="/legal/privacy" replace />} />
-              <Route path="/pages/:alias" element={<StaticPage />} />
-
-              {/* A profile of any kind at its alias: /@ana, /@ana/photos.
-                Anything else of one word is not found there. */}
-              <Route path="/:handle/*" element={<ActorByHandle />} />
-              <Route path="/404" element={<NotFoundPage />} />
-              <Route path="*" element={<NotFoundPage />} />
+              {pageRoutes(isAuthenticated)}
             </Routes>
             {background &&
             <Routes>

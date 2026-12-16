@@ -21,6 +21,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Who is looking and what the server says about itself are asked for
   while the language shown is still coming, where they waited for it:
   a first visit shows its page about 0.1 s sooner.
+- The code of the page asked for is fetched as the app starts, with
+  the session and NodeInfo, where it waited for both: a page shows about
+  0.1 s sooner, on a first visit and after.
 
 ## v1.10.0 Birth, 2026-12-15
 
