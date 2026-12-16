@@ -13,10 +13,17 @@ Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
 
 ### Added
 
-- An auto-generated timeline whose end is still to come can keep
-  gathering until then, every hour or every day, as its maker chooses
-  under Gather and the server allows. On its page its maker sees
-  Recording, and can stop it.
+- Recorded timelines: Add timeline's Posts to gather, all optional, take
+  hashtags, locations and kinds of post, a start now or in the past, an
+  end if it has one, and how many days to record. Left empty, the timeline
+  is made to be filled by hand; filled in, its button is Record. On its
+  page its maker has a recorder, Record and Stop, with a clock of time
+  passed or left.
+
+### Removed
+
+- Auto-generate, and its Generate button: Posts to gather and Record take
+  their place.
 
 ## v1.11.0 Birth, 2026-12-15
 

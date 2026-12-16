@@ -2204,28 +2204,33 @@ roadmap row 66, decisions 49 to 51). The authors of the posts in it are told
 then, of a collection once, "Worf added 3 of your posts to Mornings
 aboard" (`collectionItemAddSeveral` in `NotificationMessage.jsx`).
 
-### Auto-generated timelines
+### Recorded timelines
 
-Add timeline's dialog has **Auto-generate** (roadmap row 203): ticked, it
-asks for a start and an end, hashtags, locations and kinds of post, counts
-the posts they would gather as they change (`POST
-/timelines/generate/preview`), and **Generate** makes the draft with them
-in it, newest first (`collections/useGenerate.js`, `api/collections.js`
-`previewGenerate` and `addGenerated`, sent as JSON). The fields are the
-custom feed form's own (`feeds/TermsFields.jsx`, used by `FormFilters.jsx`
-too), and the terms a feed's definition made by `utils/customFeeds`, so a
-change to a feed's terms is a change to both. A collection is made empty.
+Add timeline's dialog has **Posts to gather** under its details (roadmap
+rows 203, 206 and 220), every field optional and there from the start, so
+nothing moves: hashtags, locations and kinds of post, a **Start**, now when
+left empty and no further back than the server allows, an **End**,
+optional, and **Record for**, a number of days up to the server's most
+(`GET /timelines/recording`). Empty, the main button is **Create** and the
+timeline is made to be filled by hand; given a hashtag or a location, it is
+**Record**, the line under the fields counts what the window holds so far
+(`POST /timelines/generate/preview`), and Record makes the draft with them
+in it, newest first, recording (`collections/useGenerate.js`,
+`api/collections.js` `previewGenerate` and `addGenerated`, sent as JSON).
+The fields are the custom feed form's own (`feeds/TermsFields.jsx`, used by
+`FormFilters.jsx` too), and the terms a feed's definition made by
+`utils/customFeeds`, so a change to a feed's terms is a change to both. A
+collection is made empty.
 
-**Gather** under the times (roadmap row 206) keeps it recording until its
-end: Once, Every hour or Every day, of what the server allows (`GET
-/timelines/recording`, read once the dialog's Auto-generate is ticked).
-It is there from the start, so nothing moves, and chosen once the end is
-still to come; an end further ahead than the server's days says so under
-the terms (`recordingProblem` in `useGenerate.js`), and `every` is sent
-with the rest. On the timeline's page, whoever may change it sees
-**Recording** beside its date; pressed, it says how often and until
-when, and **Stop** ends it, what it gathered staying
-(`collections/Recording.jsx`; `GET` and `DELETE /timelines/:id/recording`).
+On a recorded timeline's page, whoever may change it has its **recorder**
+at the foot of its card, above Publish or the post's actions
+(`collections/Recorder.jsx`, the `recorder` slot of `media/Read/Default.jsx`):
+one button, **Record** with its red dot while it is stopped and **Stop**
+while it records, and above it its clock, the time passed in this run or,
+tapped, the time left. Record runs it for its days and reads the page again
+with what it gathered at once; Stop stops it, and Record runs it again.
+`GET`, `POST` and `DELETE /timelines/:id/recording`; a timeline made by hand
+has no recording, and so no recorder.
 
 ### Taking a post out of a collection
 

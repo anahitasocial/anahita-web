@@ -7,12 +7,10 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
-import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
@@ -42,13 +40,20 @@ export const mayMake = (viewer, owner, kindName = 'collection') => {
   return owner.id === viewer.id || utils.node.getComposers(owner).includes(kindName);
 };
 
-// What to say under the terms: how many posts they gather, or why none.
+// What to say under the posts to gather: what leaving them empty does, how
+// many posts its window holds so far, or why it cannot be recorded.
 const countLine = (ns, generate) => {
+  if (!generate.given) {
+    return i18n.t(`${ns}:generate.empty`);
+  }
   if (generate.problem === 'too_broad') {
     return i18n.t(`${ns}:generate.narrow`);
   }
-  if (generate.problem === 'too_far') {
-    return i18n.t(`${ns}:generate.tooFar`, { count: generate.days });
+  if (generate.problem === 'too_far_back') {
+    return i18n.t(`${ns}:generate.tooFarBack`, { count: generate.backDays });
+  }
+  if (generate.problem === 'not_recorded') {
+    return i18n.t(`${ns}:generate.notRecorded`);
   }
   if (generate.problem) {
     return i18n.t(`${ns}:generate.times`);
@@ -62,53 +67,16 @@ const countLine = (ns, generate) => {
   return i18n.t(`${ns}:generate.count`, { count: generate.found.count });
 };
 
-// What an auto-generated timeline gathers: a start and an end, then the
-// custom feeds' own fields for its terms (feeds/TermsFields.jsx), and how
-// many posts they gather. With an end still to come, how often it keeps
-// gathering until then, of what the server allows (roadmap row 206).
+// The posts a timeline gathers, all optional (roadmap row 220): the custom
+// feeds' own fields for its terms (feeds/TermsFields.jsx), a start, now
+// when it is left empty, an end if it has one, and how many days it
+// records; and, under them, what they gather so far. Every field is there
+// from the start, so nothing moves as they are filled in.
 const GenerateFields = ({ ns, generate, disabled }) => {
+  const days = Array.from({ length: generate.most }, (_, index) => { return index + 1; });
   return (
     <Stack spacing={2} sx={{ mt: 2 }}>
-      {/* Side by side where they fit whole; one above the other on a
-          mobile, where a date and a time are cut off beside another. */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <TextField
-          fullWidth
-          type="datetime-local"
-          label={i18n.t(`${ns}:generate.start`)}
-          value={generate.start}
-          disabled={disabled}
-          onChange={(event) => { generate.setStart(event.target.value); }}
-          slotProps={{ inputLabel: { shrink: true } }}
-        />
-        <TextField
-          fullWidth
-          type="datetime-local"
-          label={i18n.t(`${ns}:generate.end`)}
-          value={generate.end}
-          disabled={disabled}
-          onChange={(event) => { generate.setEnd(event.target.value); }}
-          slotProps={{ inputLabel: { shrink: true } }}
-        />
-      </Stack>
-      {generate.ways.length > 0 &&
-        <TextField
-          select
-          fullWidth
-          label={i18n.t(`${ns}:generate.every.label`)}
-          value={generate.every}
-          // There from the start, so nothing moves; chosen once the end
-          // is still to come.
-          disabled={disabled || !generate.mayRecord}
-          onChange={(event) => { generate.setEvery(event.target.value); }}
-        >
-          <MenuItem value="once">{i18n.t(`${ns}:generate.every.once`)}</MenuItem>
-          {generate.ways.map((way) => {
-            return (
-              <MenuItem key={way} value={way}>{i18n.t(`${ns}:generate.every.${way}`)}</MenuItem>
-            );
-          })}
-        </TextField>}
+      <Typography variant="subtitle1">{i18n.t(`${ns}:generate.label`)}</Typography>
       <HashtagsField
         value={generate.hashtags}
         onChange={generate.setHashtags}
@@ -126,6 +94,47 @@ const GenerateFields = ({ ns, generate, disabled }) => {
         onTick={generate.tickMediaType}
         disabled={disabled}
       />
+      {/* Side by side where they fit whole; one above the other on a
+          mobile, where a date and a time are cut off beside another. */}
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+        <TextField
+          fullWidth
+          type="datetime-local"
+          label={i18n.t(`${ns}:generate.start`)}
+          helperText={i18n.t(`${ns}:generate.startHelp`)}
+          value={generate.start}
+          disabled={disabled}
+          onChange={(event) => { generate.setStart(event.target.value); }}
+          slotProps={{ inputLabel: { shrink: true } }}
+        />
+        <TextField
+          fullWidth
+          type="datetime-local"
+          label={i18n.t(`${ns}:generate.end`)}
+          helperText={i18n.t(`${ns}:generate.endHelp`)}
+          value={generate.end}
+          disabled={disabled}
+          onChange={(event) => { generate.setEnd(event.target.value); }}
+          slotProps={{ inputLabel: { shrink: true } }}
+        />
+      </Stack>
+      {days.length > 0 &&
+        <TextField
+          select
+          fullWidth
+          label={i18n.t(`${ns}:generate.days`)}
+          value={generate.days}
+          disabled={disabled}
+          onChange={(event) => { generate.setDays(Number(event.target.value)); }}
+        >
+          {days.map((each) => {
+            return (
+              <MenuItem key={each} value={each}>
+                {i18n.t(`${ns}:generate.daysCount`, { count: each })}
+              </MenuItem>
+            );
+          })}
+        </TextField>}
       <Typography variant="body2" color="textSecondary" role="status">
         {countLine(ns, generate)}
       </Typography>
@@ -140,10 +149,10 @@ GenerateFields.propTypes = {
 };
 
 // Add collection, or Add timeline: a title and who can see it, made an
-// empty draft (decision 49). A timeline may be auto-generated instead
-// (roadmap row 203): Auto-generate ticked, it gathers the posts its terms
-// find between a start and an end as it is made, still a draft. Made, its
-// page opens, where it is published.
+// empty draft (decision 49). A timeline may be recorded instead (roadmap
+// row 220): given a hashtag or a location to gather by, its main button is
+// Record, and it is made with what its window holds, still a draft, and
+// records for its days. Made, its page opens, where it is published.
 export const AddDialog = ({
   ns, owner, viewer, onClose,
 }) => {
@@ -152,16 +161,16 @@ export const AddDialog = ({
   const fresh = useNewCollection(ns, owner, viewer);
   const kind = collectionKinds.byNamespace(ns);
   const canGenerate = Boolean(kind && kind.dated);
-  const [auto, setAuto] = useState(false);
-  const generate = useGenerate(ns, canGenerate && auto);
-  const canMake = fresh.canMake && (!auto || generate.ready);
+  const generate = useGenerate(ns, canGenerate);
+  const recording = canGenerate && generate.given;
+  const canMake = fresh.canMake && (!recording || generate.ready);
 
   const make = (event) => {
     event.preventDefault();
     if (!canMake) {
       return;
     }
-    fresh.make(auto ? generate.sent : null).then((made) => {
+    fresh.make(recording ? generate.sent() : null).then((made) => {
       if (made) {
         onClose();
         navigate(utils.node.getURL(made));
@@ -228,25 +237,6 @@ export const AddDialog = ({
               <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
             </TextField>}
           {canGenerate &&
-            <FormControlLabel
-              sx={{ alignItems: 'flex-start', mt: 1, '& .MuiCheckbox-root': { pt: 0.5 } }}
-              control={
-                <Checkbox
-                  checked={auto}
-                  disabled={fresh.making}
-                  onChange={(event) => { setAuto(event.target.checked); }}
-                />
-              }
-              label={
-                <>
-                  <Typography variant="body1">{i18n.t(`${ns}:generate.label`)}</Typography>
-                  <Typography variant="body2" color="textSecondary">
-                    {i18n.t(`${ns}:generate.help`)}
-                  </Typography>
-                </>
-              }
-            />}
-          {canGenerate && auto &&
             <GenerateFields ns={ns} generate={generate} disabled={fresh.making} />}
           {/* What Create means, above the buttons (the user, 2026-12-09). */}
           <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
@@ -258,7 +248,7 @@ export const AddDialog = ({
             {i18n.t('actions:cancel')}
           </Button>
           <Button fullWidth type="submit" variant="contained" disabled={!canMake}>
-            {i18n.t(auto ? `${ns}:generate.make` : `${ns}:add.make`)}
+            {recording ? i18n.t(`${ns}:generate.make`) : i18n.t(`${ns}:add.make`)}
           </Button>
         </DialogActions>
       </form>

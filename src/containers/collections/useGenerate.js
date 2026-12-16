@@ -6,6 +6,8 @@ import customFeeds from '../../utils/customFeeds';
 // How long the terms rest before they are counted again, in milliseconds.
 const COUNT_AFTER = 500;
 
+const DAY = 24 * 60 * 60 * 1000;
+
 // A wall time from a `datetime-local` field, as the server takes it: RFC
 // 3339, in UTC, read in the browser's own zone. '' for one that is not.
 export const toServer = (wall) => {
@@ -16,59 +18,55 @@ export const toServer = (wall) => {
   return Number.isNaN(instant.getTime()) ? '' : instant.toISOString().replace(/\.\d{3}Z$/, 'Z');
 };
 
-// Why the times cannot be sent, or ''.
-export const timesProblem = (start, end, now = new Date()) => {
-  const from = toServer(start);
-  const until = toServer(end);
-  if (!from || !until) {
+// Why the times cannot be sent, or '': a start, now when it is left empty,
+// not still to come, and no further back than the server allows; an end,
+// if any, after it.
+export const timesProblem = (start, end, backDays = 0, now = new Date()) => {
+  const from = start ? toServer(start) : now.toISOString();
+  const until = end ? toServer(end) : '';
+  if (!from || (end && !until)) {
     return 'times_needed';
-  }
-  if (from >= until) {
-    return 'end_first';
   }
   if (new Date(from) > now) {
     return 'start_ahead';
   }
+  if (until && from >= until) {
+    return 'end_first';
+  }
+  if (backDays && now - new Date(from) > backDays * DAY) {
+    return 'too_far_back';
+  }
   return '';
 };
 
-// Why a recording cannot be asked for, or '': its end further ahead than
-// the server's days (roadmap row 206).
-export const recordingProblem = (end, days, now = new Date()) => {
-  const until = toServer(end);
-  if (!until || !days) {
-    return '';
-  }
-  return new Date(until) - now > days * 24 * 60 * 60 * 1000 ? 'too_far' : '';
-};
-
-// An auto-generated timeline (roadmap row 203): the posts a custom feed's
-// terms find between a start and an end, gathered into it as it is made.
-// The terms are a custom feed's definition, made and checked by the feeds'
-// own code (utils/customFeeds), so that what a feed may ask for and what a
-// timeline may gather are one and the same (the user, 2026-12-09):
-// hashtags and locations, any of them matching, and kinds of post. While
-// they are sound, how many posts they would gather is asked of the server,
-// once they rest. With an end still to come, it may keep recording until
-// then, hourly or daily, as the server allows (roadmap row 206).
+// A recorded timeline (roadmap rows 203, 206 and 220): the posts a custom
+// feed's terms find in its window, from a start, now or in the past, to an
+// end if one is given, gathered into it at once, then again while it
+// records, for its days. The terms are a custom feed's definition, made and
+// checked by the feeds' own code (utils/customFeeds), so that what a feed
+// may ask for and what a timeline may gather are one and the same:
+// hashtags and locations, any of them matching, and kinds of post. With
+// none, the timeline is made empty, to be filled by hand. While the terms
+// are sound, how many posts its window holds so far is asked of the server,
+// once they rest.
 //
 //   const generate = useGenerate(ns, on);
-//   generate.sent   // what Add sends as `generate`, or null
-//   generate.ways   // the ways the server lets it keep recording, or []
-//   generate.mayRecord // an end still to come: a way may be chosen
+//   generate.given   // a hashtag or a location: it is to be recorded
+//   generate.sent    // what Record sends as `generate`, or null
 const useGenerate = (ns, on) => {
   const [hashtags, setHashtags] = useState([]);
   const [locations, setLocations] = useState([]);
   const [mediaTypes, setMediaTypes] = useState([]);
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
+  const [days, setDays] = useState(0);
   // { count, tooMany }, or null while it is counted or cannot be.
   const [found, setFound] = useState(null);
   const [counting, setCounting] = useState(false);
-  // What the server allows a recording, { every, days }, read once.
+  // What the server allows a recording, { every, days, backDays }, read once.
   const [limits, setLimits] = useState(null);
-  const [every, setEvery] = useState('once');
 
+  const given = hashtags.length > 0 || locations.length > 0;
   const definition = customFeeds.complete({
     filters: {
       hashtagsAny: hashtags,
@@ -77,17 +75,17 @@ const useGenerate = (ns, on) => {
     },
     match: customFeeds.MATCH_ANY,
   });
-  // Recording is for an end still to come, in a way the server offers.
-  const until = toServer(end);
-  const ways = limits ? limits.every : [];
-  const mayRecord = Boolean(until) && new Date(until) > new Date();
-  const recording = mayRecord && ways.includes(every) ? every : '';
-  // Nothing narrowing it is too broad: the server would say so too.
-  const problem = customFeeds.problem(definition) || timesProblem(start, end) ||
-    (recording ? recordingProblem(end, limits.days) : '');
-  const terms = problem ? null : { definition, start: toServer(start), end: until };
-  const sent = terms && recording ? { ...terms, every: recording } : terms;
-  // Counted by its terms and times alone: how often is not counted.
+  const most = limits ? limits.days : 0;
+  const chosen = days || most;
+  const problem = !given ? '' :
+    customFeeds.problem(definition) || timesProblem(start, end, limits ? limits.backDays : 0) ||
+    (limits && limits.every.length === 0 ? 'not_recorded' : '');
+  // Counted by its terms and its window: the days are not counted.
+  const terms = given && !problem ? {
+    definition,
+    start: start ? toServer(start) : '',
+    ...(end ? { end: toServer(end) } : {}),
+  } : null;
   const key = terms ? JSON.stringify(terms) : '';
 
   useEffect(() => {
@@ -97,11 +95,11 @@ const useGenerate = (ns, on) => {
     let current = true;
     apis[ns].recordingLimits().then(({ data }) => {
       if (current) {
-        setLimits({ every: data.every || [], days: data.days || 0 });
+        setLimits({ every: data.every || [], days: data.days || 0, backDays: data.backDays || 0 });
       }
     }).catch(() => {
       if (current) {
-        setLimits({ every: [], days: 0 });
+        setLimits({ every: [], days: 0, backDays: 0 });
       }
     });
     return () => {
@@ -118,19 +116,22 @@ const useGenerate = (ns, on) => {
     setCounting(true);
     let current = true;
     const timer = setTimeout(() => {
-      apis[ns].previewGenerate(JSON.parse(key)).then(({ data }) => {
-        if (current) {
-          setFound({ count: data.count, tooMany: Boolean(data.tooMany) });
-        }
-      }).catch(() => {
-        if (current) {
-          setFound(null);
-        }
-      }).finally(() => {
-        if (current) {
-          setCounting(false);
-        }
-      });
+      // A start left empty is now, as it is sent.
+      const asked = JSON.parse(key);
+      apis[ns].previewGenerate({ ...asked, start: asked.start || new Date().toISOString() })
+        .then(({ data }) => {
+          if (current) {
+            setFound({ count: data.count, tooMany: Boolean(data.tooMany) });
+          }
+        }).catch(() => {
+          if (current) {
+            setFound(null);
+          }
+        }).finally(() => {
+          if (current) {
+            setCounting(false);
+          }
+        });
     }, COUNT_AFTER);
     return () => {
       current = false;
@@ -154,17 +155,21 @@ const useGenerate = (ns, on) => {
     setStart,
     end,
     setEnd,
-    ways,
-    mayRecord,
-    every: recording || 'once',
-    setEvery,
-    days: limits ? limits.days : 0,
+    // How many days it records, of 1 to the server's most.
+    days: chosen,
+    most,
+    setDays,
+    backDays: limits ? limits.backDays : 0,
+    given,
     problem,
     found,
     counting,
-    // Ready to make: sound terms, counted, and some posts, not too many.
-    ready: Boolean(sent) && !counting && Boolean(found) && found.count > 0 && !found.tooMany,
-    sent,
+    // Ready to record: sound terms and times, counted, and not too many.
+    ready: Boolean(terms) && chosen > 0 && !counting && Boolean(found) && !found.tooMany,
+    // What Record sends: the start left empty is now, as it is pressed.
+    sent: terms && chosen > 0 ? () => {
+      return { ...terms, start: terms.start || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), days: chosen };
+    } : null,
   };
 };
 

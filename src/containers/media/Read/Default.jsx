@@ -84,6 +84,8 @@ const MediumReadDefault = ({
   cover = null,
   isLocated = false,
   publish = null,
+  // A recorded timeline's recorder, above its actions (roadmap row 220).
+  recorder = null,
 }) => {
   // Opened over a list, it is the post and its replies alone, in one
   // column: its places and what cites it are on its own page.
@@ -344,6 +346,7 @@ const MediumReadDefault = ({
           </CardContent>
         </WarningCover>
       </>}
+      {!editing && recorder}
       {!editing && !publish && <PostActionsRow actions={actions} stats={stats} />}
       {!editing && publish}
       {hasPhotoViews && slideshow.isOpen &&
@@ -488,6 +491,7 @@ MediumReadDefault.propTypes = {
   isLocated: PropTypes.bool,
   // A draft collection's Publish, in place of a post's actions.
   publish: PropTypes.node,
+  recorder: PropTypes.node,
 };
 
 export default withStyles(MediumReadDefault, styles);

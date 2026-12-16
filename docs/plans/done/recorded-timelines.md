@@ -1,20 +1,35 @@
 # Recorded timelines
 
-*Roadmap row 220, planned 2026-12-15 by the user. It reshapes the
+*Roadmap row 220, planned 2026-12-15 by the user, done 2026-12-16. It reshapes the
 auto-generated timelines of row 203 and their recording, row 206 (the
 services' [plan](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/generated-timelines.md)).
-See the [roadmap](roadmap.md) for order and dependencies.*
+See the [roadmap](../roadmap.md) for order and dependencies.*
 
 ## Status
 
 | Item | Done |
 | --- | --- |
-| 1. One window for a recorded timeline: a start, an optional end | ⬜ |
-| 2. Record and Stop, each Record running for the timeline's days | ⬜ |
-| 3. How far back a start may be, a setting | ⬜ |
-| 4. Add timeline: details, then posts to gather, optional; Create or Record | ⬜ |
-| 5. The recorder on a recorded timeline's page | ⬜ |
-| 6. Docs of both repositories, words in the five languages | ⬜ |
+| 1. One window for a recorded timeline: a start, an optional end | ✅ |
+| 2. Record and Stop, each Record running for the timeline's days | ✅ |
+| 3. How far back a start may be, a setting | ✅ |
+| 4. Add timeline: details, then posts to gather, optional; Create or Record | ✅ |
+| 5. The recorder on a recorded timeline's page | ✅ |
+| 6. Docs of both repositories, words in the five languages | ✅ |
+
+Done 2026-12-16 (UTC), in both repositories. As built:
+
+1. **Row 206's table was reshaped, not added to.** It had not been
+   released, so `20261216000004_curation_recordings` itself carries the
+   window, the days and the run (`run_from`, `run_until`, `next_at`).
+2. **`generate` without `days` makes a stopped recording,** and with only
+   `every`, as row 206 sent it, records for the server's most days: what
+   an outside client sends still works.
+3. **The dialog's status line** says what leaving the posts empty does,
+   and once something is given, how many posts the window holds so far;
+   a recording can begin empty.
+4. **The recorder's Record** reads the page again after it gathers, so
+   what came in at once is seen.
+5. **`CURATION_RECORDING_BACK_DAYS` is 30 unless said.**
 
 ## Why
 

@@ -12,7 +12,7 @@ import apis from '../../../api';
 import i18n from '../../../languages';
 import AddCollection, { mayMake } from '../AddCollection';
 import PublishDraft, { DraftChip } from '../PublishDraft';
-import Recording from '../Recording';
+import Recorder, { span } from '../Recorder';
 
 // The server, played by the test.
 vi.mock('../../../api', () => {
@@ -27,8 +27,11 @@ vi.mock('../../../api', () => {
         add: vi.fn(),
         addGenerated: vi.fn(),
         previewGenerate: vi.fn(),
-        recordingLimits: vi.fn(() => { return Promise.resolve({ data: { every: ['hourly', 'daily'], days: 10 } }); }),
+        recordingLimits: vi.fn(() => {
+          return Promise.resolve({ data: { every: ['hourly', 'daily'], days: 10, backDays: 30 } });
+        }),
         readRecording: vi.fn(),
+        startRecording: vi.fn(),
         stopRecording: vi.fn(),
       },
     },
@@ -46,6 +49,7 @@ vi.mock('../../../actions', () => {
         },
       },
       collections: { read: vi.fn((id) => { return { type: 'READ', id }; }) },
+      timelines: { read: vi.fn((id) => { return { type: 'READ', id }; }) },
     },
   };
 });
@@ -264,27 +268,24 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(apis.timelines.add.mock.calls[1][0].newestFirst).toBe(false);
   });
 
-  it('auto-generates a timeline only once its terms and times are sound', async () => {
+  // THE RULE THIS GUARDS (roadmap row 220): the posts to gather are
+  // optional: left empty, the timeline is made to be filled by hand, its
+  // button Create, and nothing is counted.
+  it('makes an empty timeline when nothing is to be gathered', async () => {
     draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
     await settle();
 
     act(() => { buttonNamed(i18n.t('timelines:add.button')).click(); });
+    await settle();
     type(document.querySelector('[role=dialog] input[type=text]'), 'Ceres Station 2026');
     expect(buttonNamed(i18n.t('timelines:add.make')).disabled).toBe(false);
-
-    const auto = [...document.querySelectorAll('[role=dialog] input[type=checkbox]')][0];
-    act(() => { auto.click(); });
-    const generate = buttonNamed(i18n.t('timelines:generate.make'));
-    expect(generate.disabled).toBe(true);
+    expect(buttonNamed(i18n.t('timelines:generate.make'))).toBeUndefined();
     expect(document.querySelector('[role=status]').textContent)
-      .toBe(i18n.t('timelines:generate.narrow'));
+      .toBe(i18n.t('timelines:generate.empty'));
+    // There from the start, so that nothing moves: its days, of the
+    // server's most.
+    expect(document.body.textContent).toContain(i18n.t('timelines:generate.days'));
     expect(apis.timelines.previewGenerate).not.toHaveBeenCalled();
-    // How often it gathers, there from the start so that nothing moves, and
-    // chosen once its end is still to come (roadmap row 206).
-    await settle();
-    const gather = [...document.querySelectorAll('[role=dialog] [role=combobox]')]
-      .find((each) => { return each.getAttribute('aria-disabled') === 'true'; });
-    expect(gather).toBeTruthy();
   });
 
   it('publishes a draft, then reads it again', async () => {
@@ -314,36 +315,52 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(buttonNamed(i18n.t('collections:draft.publish')).disabled).toBe(false);
   });
 
-  // THE RULE THIS GUARDS (roadmap row 206): whoever may change a timeline that
-  // keeps recording sees it, and can stop it; one that is not, shows nothing.
-  describe('a recording timeline', () => {
+  // THE RULE THIS GUARDS (roadmap row 220): whoever may change a recorded
+  // timeline has its recorder: Stop while it records, Record while it is
+  // stopped, and its clock; a timeline made by hand has none.
+  describe('a recorded timeline', () => {
     const timeline = { id: 30, type: 'node.medium.curation-service.timeline.v1' };
+    const running = {
+      recording: true,
+      start: '2026-12-15T05:00:00Z',
+      end: null,
+      days: 3,
+      every: 'hourly',
+      runFrom: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+      runUntil: new Date(Date.now() + 26 * 60 * 60 * 1000).toISOString(),
+      next: null,
+    };
 
-    it('says so, and stops when asked', async () => {
-      apis.timelines.readRecording.mockResolvedValue({
-        data: { every: 'hourly', end: '2026-12-18T05:00:00Z', next: '2026-12-16T06:00:00Z' },
-      });
+    it('stops, then records again', async () => {
+      apis.timelines.readRecording.mockResolvedValue({ data: running });
       apis.timelines.stopRecording.mockResolvedValue({});
-      draw(<Recording medium={timeline} />);
+      apis.timelines.startRecording.mockResolvedValue({ data: running });
+      draw(<Recorder medium={timeline} />);
       await settle();
 
-      const chip = [...document.querySelectorAll('[role=button]')]
-        .find((each) => { return each.textContent === i18n.t('timelines:recording.chip'); });
-      expect(chip).toBeTruthy();
-      act(() => { chip.click(); });
-      await settle();
-      act(() => { buttonNamed(i18n.t('timelines:recording.stop')).click(); });
-      await settle();
+      expect(document.querySelector('[role=timer]').textContent)
+        .toBe(i18n.t('timelines:recorder.passed', { time: span(2 * 60 * 60 * 1000) }));
+      // A tap turns the clock to the time left.
+      act(() => { buttonNamed(i18n.t('timelines:recorder.showLeft')).click(); });
+      expect(document.querySelector('[role=timer]').textContent).toContain('1 d');
 
+      act(() => { buttonNamed(i18n.t('timelines:recorder.stop')).click(); });
+      await settle();
       expect(apis.timelines.stopRecording).toHaveBeenCalledWith(30);
-      expect(document.body.textContent).not.toContain(i18n.t('timelines:recording.chip'));
+      expect(document.body.textContent).toContain(i18n.t('timelines:recorder.stopped', { count: 3 }));
+
+      act(() => { buttonNamed(i18n.t('timelines:recorder.record')).click(); });
+      await settle();
+      expect(apis.timelines.startRecording).toHaveBeenCalledWith(30);
+      expect(actions.timelines.read).toHaveBeenCalledWith(30);
+      expect(buttonNamed(i18n.t('timelines:recorder.stop'))).toBeTruthy();
     });
 
-    it('shows nothing when it is not recording', async () => {
+    it('is not there on a timeline made by hand', async () => {
       apis.timelines.readRecording.mockRejectedValue(new Error('404'));
-      draw(<Recording medium={timeline} />);
+      draw(<Recorder medium={timeline} />);
       await settle();
-      expect(document.body.textContent).not.toContain(i18n.t('timelines:recording.chip'));
+      expect(buttonNamed(i18n.t('timelines:recorder.record'))).toBeUndefined();
     });
   });
 });

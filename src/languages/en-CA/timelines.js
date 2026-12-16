@@ -96,40 +96,47 @@ export default {
     published: 'Published',
     failed: 'That didn’t work. Try again.',
   },
-  // An auto-generated timeline (roadmap row 203), from Add timeline.
+  // A recorded timeline's posts to gather, in Add timeline (roadmap rows
+  // 203 and 220).
   generate: {
-    label: 'Auto-generate',
-    help: 'From hashtags and locations',
+    label: 'Posts to gather',
+    empty: 'Optional. Leave it empty to add posts yourself, from any post’s menu.',
     start: 'Start',
+    startHelp: 'Now, if left empty',
     end: 'End',
+    endHelp: 'Optional',
+    days: 'Record for',
+    daysCount_one: '{{count}} day',
+    daysCount_other: '{{count}} days',
     narrow: 'Add a hashtag or a location.',
-    times: 'Choose a start and a later end. The start can’t be in the future.',
+    times: 'Choose a start that isn’t in the future, and an end after it.',
+    tooFarBack_one: 'The start can be at most {{count}} day ago.',
+    tooFarBack_other: 'The start can be at most {{count}} days ago.',
+    notRecorded: 'This server doesn’t record timelines.',
     counting: 'Counting posts…',
-    count_one: '{{count}} post will be gathered.',
-    count_other: '{{count}} posts will be gathered.',
-    count_zero: 'No posts match yet.',
+    count_one: '{{count}} post so far.',
+    count_other: '{{count}} posts so far.',
+    count_zero: 'No posts yet. It gathers them as they come.',
     tooMany: 'More than 100 posts. Narrow the hashtags, locations or dates.',
-    every: {
-      label: 'Gather',
-      once: 'Once',
-      hourly: 'Every hour',
-      daily: 'Every day',
-    },
-    tooFar_one: 'A timeline that keeps gathering ends within {{count}} day.',
-    tooFar_other: 'A timeline that keeps gathering ends within {{count}} days.',
-    make: 'Generate',
+    make: 'Record',
   },
-  // A timeline that keeps gathering until its end (roadmap row 206), for
-  // whoever may change it.
-  recording: {
-    chip: 'Recording',
-    title: 'Recording',
-    hourly: 'It gathers new posts every hour until {{end}}.',
-    daily: 'It gathers new posts every day until {{end}}.',
-    kept: 'If you stop it, what it gathered stays.',
+  // A recorded timeline's recorder, for whoever may change it (roadmap
+  // row 220).
+  recorder: {
+    record: 'Record',
     stop: 'Stop',
-    stopped: 'Recording stopped',
+    passed: '{{time}} passed',
+    left: '{{time}} left',
+    stopped_one: 'Stopped. Record gathers for {{count}} day.',
+    stopped_other: 'Stopped. Record gathers for {{count}} days.',
+    showLeft: 'Show time left',
+    showPassed: 'Show time passed',
     failed: 'That didn’t work. Try again.',
+    clock: {
+      dh: '{{d}} d {{h}} h',
+      hm: '{{h}} h {{m}} min',
+      m: '{{m}} min',
+    },
   },
   items: {
     empty: 'No posts in it yet',
