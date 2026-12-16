@@ -22,6 +22,10 @@ export default {
     whose: 'Cronologías de quién',
     new: 'Nueva cronología',
     button: 'Agregar cronología',
+    // The header's red dot, and its dialog (roadmap row 220).
+    record: 'Grabar cronología',
+    // On the header's record button, as on a camera.
+    rec: 'REC',
     // Under the title of the Add dialog: what it is.
     intro: 'Una cronología es un conjunto de publicaciones tuyas y de otros, ubicadas a lo largo de fechas.',
     // Above its buttons: a new one is a draft (decision 49).
@@ -91,24 +95,33 @@ export default {
   },
   // A recorded timeline (roadmap rows 203 and 220), from Add timeline.
   generate: {
-    label: 'Publicaciones para reunir',
-    empty: 'Opcional. Déjalo vacío para agregar tú las publicaciones, desde el menú de cada una.',
+    // Record timeline's steps (roadmap row 220), under its stepper, and
+    // its last step's two ways: Record, from now, or Capture, a time
+    // that has passed.
+    steps: {
+      details: 'Detalles',
+      terms: 'Publicaciones',
+      when: 'Cuándo',
+    },
+    capture: 'Capturar',
+    recordHelp: 'Empieza ahora y reúne publicaciones a medida que llegan, durante los días que elijas.',
+    captureHelp: 'Reúne una vez las publicaciones de un período pasado.',
+    publishWhenDone: 'Publicar al terminar',
+    startNeeded: 'Elige cuándo empieza.',
+    termsHelp: 'Publicaciones con alguno de estos hashtags o ubicaciones.',
     start: 'Inicio',
-    startHelp: 'Ahora, si está vacío',
+    startHelp: 'Cuándo empezó',
     end: 'Fin',
-    endHelp: 'Opcional',
+    endHelp: 'Ahora, si está vacío',
     days: 'Grabar durante',
     daysCount_one: '{{count}} día',
     daysCount_other: '{{count}} días',
     narrow: 'Agrega un hashtag o una ubicación.',
     times: 'Elige un inicio que no esté en el futuro y un fin posterior.',
-    tooFarBack_one: 'El inicio puede ser de hace {{count}} día como máximo.',
-    tooFarBack_other: 'El inicio puede ser de hace {{count}} días como máximo.',
-    notRecorded: 'Este servidor no graba cronologías.',
     counting: 'Contando publicaciones…',
-    count_one: '{{count}} publicación por ahora.',
-    count_other: '{{count}} publicaciones por ahora.',
-    count_zero: 'Todavía no hay publicaciones. Las reúne a medida que llegan.',
+    count_one: '{{count}} publicación en ese período.',
+    count_other: '{{count}} publicaciones en ese período.',
+    count_zero: 'No hay publicaciones en ese período.',
     tooMany: 'Más de 100 publicaciones. Acota los hashtags, las ubicaciones o las fechas.',
     make: 'Grabar',
   },

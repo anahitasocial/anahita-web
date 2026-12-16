@@ -13,21 +13,20 @@ describe('an auto-generated timeline\'s times', () => {
   });
 
   it('are a start, now or past, and an end after it, if any', () => {
-    expect(timesProblem('2026-07-10T17:00', '2026-07-10T09:00', 0, now)).toBe('end_first');
-    expect(timesProblem('2027-01-01T09:00', '', 0, now)).toBe('start_ahead');
-    expect(timesProblem('2026-07-10T09:00', '2026-07-10T17:00', 0, now)).toBe('');
+    expect(timesProblem('2026-07-10T17:00', '2026-07-10T09:00', now)).toBe('end_first');
+    expect(timesProblem('2027-01-01T09:00', '', now)).toBe('start_ahead');
+    expect(timesProblem('2026-07-10T09:00', '2026-07-10T17:00', now)).toBe('');
     // No end: up to now, and on while it records (roadmap row 220).
-    expect(timesProblem('2026-12-01T09:00', '', 0, now)).toBe('');
+    expect(timesProblem('2026-12-01T09:00', '', now)).toBe('');
     // No start: now.
-    expect(timesProblem('', '', 0, now)).toBe('');
+    expect(timesProblem('', '', now)).toBe('');
     // An end still to come: up to now, then on until it.
-    expect(timesProblem('2026-12-01T09:00', '2027-01-01T09:00', 0, now)).toBe('');
+    expect(timesProblem('2026-12-01T09:00', '2027-01-01T09:00', now)).toBe('');
   });
 
-  // THE RULE THIS GUARDS (row 220): a start no further back than the
-  // server allows.
-  it('start no further back than the server allows', () => {
-    expect(timesProblem('2026-11-01T12:00:00Z', '', 30, now)).toBe('too_far_back');
-    expect(timesProblem('2026-11-20T12:00:00Z', '', 30, now)).toBe('');
+  // THE RULE THIS GUARDS (the user, 2026-12-16): a capture may start
+  // years back, every coffee since 2010.
+  it('start as far back as one likes', () => {
+    expect(timesProblem('2010-01-01T08:00', '', now)).toBe('');
   });
 });

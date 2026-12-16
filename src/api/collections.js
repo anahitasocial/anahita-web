@@ -101,7 +101,7 @@ const collections = (ns) => {
   };
 
   // A recorded timeline (roadmap rows 206 and 220): what the server
-  // allows, { every, days, backDays }; one timeline's recording, for
+  // allows, { every, days }; one timeline's recording, for
   // whoever may change it; Record, which answers it as it is then; and
   // Stop.
   const recordingLimits = () => {
@@ -120,6 +120,12 @@ const collections = (ns) => {
     return axios.delete(`/${ns}/${id}/recording`);
   };
 
+  // Which of a list's timelines record now, at most 50 at a time, with
+  // their runs: { recordings: [{ id, runFrom, runUntil }] }.
+  const runningRecordings = (ids) => {
+    return axios.get(`/${ns}/recordings`, { params: { ids: ids.join(',') } });
+  };
+
   return {
     browseItems,
     previewGenerate,
@@ -128,6 +134,7 @@ const collections = (ns) => {
     readRecording,
     startRecording,
     stopRecording,
+    runningRecordings,
     putItem,
     deleteItemFrom,
     editOrder,

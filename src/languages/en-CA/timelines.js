@@ -29,6 +29,10 @@ export default {
     whose: 'Whose timelines',
     new: 'New timeline',
     button: 'Add timeline',
+    // The header's red dot, and its dialog (roadmap row 220).
+    record: 'Record timeline',
+    // On the header's record button, as on a camera.
+    rec: 'REC',
     // Under the title of the Add dialog: what it is.
     intro: 'A timeline is a set of posts from you and others, placed along a line of dates.',
     // Above its buttons: a new one is a draft (decision 49).
@@ -99,24 +103,33 @@ export default {
   // A recorded timeline's posts to gather, in Add timeline (roadmap rows
   // 203 and 220).
   generate: {
-    label: 'Posts to gather',
-    empty: 'Optional. Leave it empty to add posts yourself, from any post’s menu.',
+    // Record timeline's steps (roadmap row 220), under its stepper, and
+    // its last step's two ways: Record, from now, or Capture, a time
+    // that has passed.
+    steps: {
+      details: 'Details',
+      terms: 'Posts',
+      when: 'When',
+    },
+    capture: 'Capture',
+    recordHelp: 'Starts now, and gathers posts as they arrive, for the days you choose.',
+    captureHelp: 'Gathers the posts of a time that has passed, once.',
+    publishWhenDone: 'Publish when done',
+    startNeeded: 'Choose when it starts.',
+    termsHelp: 'Posts with any of these hashtags or locations.',
     start: 'Start',
-    startHelp: 'Now, if left empty',
+    startHelp: 'When it began',
     end: 'End',
-    endHelp: 'Optional',
+    endHelp: 'Now, if left empty',
     days: 'Record for',
     daysCount_one: '{{count}} day',
     daysCount_other: '{{count}} days',
     narrow: 'Add a hashtag or a location.',
     times: 'Choose a start that isn’t in the future, and an end after it.',
-    tooFarBack_one: 'The start can be at most {{count}} day ago.',
-    tooFarBack_other: 'The start can be at most {{count}} days ago.',
-    notRecorded: 'This server doesn’t record timelines.',
     counting: 'Counting posts…',
-    count_one: '{{count}} post so far.',
-    count_other: '{{count}} posts so far.',
-    count_zero: 'No posts yet. It gathers them as they come.',
+    count_one: '{{count}} post in that time.',
+    count_other: '{{count}} posts in that time.',
+    count_zero: 'No posts in that time.',
     tooMany: 'More than 100 posts. Narrow the hashtags, locations or dates.',
     make: 'Record',
   },

@@ -22,6 +22,7 @@ import postCounts from '../../../components/PostCounts';
 import i18n from '../../../languages';
 import collectionKinds from '../../../utils/collectionKinds';
 import { DraftChip } from '../../collections/PublishDraft';
+import RunningLine from '../../collections/RunningLine';
 
 const { getNamespace } = utils.node;
 
@@ -77,6 +78,7 @@ const MediaListItem = ({
         opensInView={opensInView}
         pinned={pinned}
         menu={<MediumMenu medium={medium} viewer={viewer} inline />}
+        footer={<RunningLine medium={medium} />}
         access={
           <>
             <DraftChip medium={medium} />
@@ -101,6 +103,7 @@ const MediaListItem = ({
           inline
         />}
       access={canEditMedium && medium.access && <Access medium={medium} />}
+      footer={<RunningLine medium={medium} />}
       stats={
         <LikesStats node={medium} />
       }

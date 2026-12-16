@@ -1,5 +1,7 @@
 export default {
   back: 'Back',
+  // A step's way on, in a walk of steps (Add timeline).
+  next: 'Next',
   // A notice's link to what it is about: a post just made.
   view: 'View',
   // The cover photo's own button, for a screen reader: what opens its menu.

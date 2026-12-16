@@ -6,8 +6,6 @@ import customFeeds from '../../utils/customFeeds';
 // How long the terms rest before they are counted again, in milliseconds.
 const COUNT_AFTER = 500;
 
-const DAY = 24 * 60 * 60 * 1000;
-
 // A wall time from a `datetime-local` field, as the server takes it: RFC
 // 3339, in UTC, read in the browser's own zone. '' for one that is not.
 export const toServer = (wall) => {
@@ -19,9 +17,9 @@ export const toServer = (wall) => {
 };
 
 // Why the times cannot be sent, or '': a start, now when it is left empty,
-// not still to come, and no further back than the server allows; an end,
-// if any, after it.
-export const timesProblem = (start, end, backDays = 0, now = new Date()) => {
+// not still to come, as far back as one likes (the user, 2026-12-16); an
+// end, if any, after it.
+export const timesProblem = (start, end, now = new Date()) => {
   const from = start ? toServer(start) : now.toISOString();
   const until = end ? toServer(end) : '';
   if (!from || (end && !until)) {
@@ -33,38 +31,82 @@ export const timesProblem = (start, end, backDays = 0, now = new Date()) => {
   if (until && from >= until) {
     return 'end_first';
   }
-  if (backDays && now - new Date(from) > backDays * DAY) {
-    return 'too_far_back';
-  }
   return '';
 };
 
+// What the server allows a recording, { every, days }, read once
+// for each kind and kept: the header's Record and the dialog ask alike.
+const limitsRead = {};
+
+export const readLimits = (ns) => {
+  if (!limitsRead[ns]) {
+    limitsRead[ns] = apis[ns].recordingLimits().then(({ data }) => {
+      return { every: data.every || [], days: data.days || 0 };
+    }).catch(() => {
+      delete limitsRead[ns];
+      return { every: [], days: 0 };
+    });
+  }
+  return limitsRead[ns];
+};
+
+// Forgets what was read, for a test.
+export const forgetLimits = () => {
+  Object.keys(limitsRead).forEach((ns) => { delete limitsRead[ns]; });
+};
+
+// What the server allows a recording, or null while it is read.
+export const useRecordingLimits = (ns, on) => {
+  const [limits, setLimits] = useState(null);
+  useEffect(() => {
+    if (!on) {
+      return undefined;
+    }
+    let current = true;
+    readLimits(ns).then((read) => {
+      if (current) {
+        setLimits(read);
+      }
+    });
+    return () => {
+      current = false;
+    };
+  }, [ns, on]);
+  return limits;
+};
+
+// The two ways of making a recorded timeline's (roadmap row 220): Record,
+// from now, for its days; Capture, a window that has passed, from its
+// start to its end, or to now, gathered once.
+export const RECORD = 'record';
+export const CAPTURE = 'capture';
+
 // A recorded timeline (roadmap rows 203, 206 and 220): the posts a custom
-// feed's terms find in its window, from a start, now or in the past, to an
-// end if one is given, gathered into it at once, then again while it
-// records, for its days. The terms are a custom feed's definition, made and
+// feed's terms find. The terms are a custom feed's definition, made and
 // checked by the feeds' own code (utils/customFeeds), so that what a feed
 // may ask for and what a timeline may gather are one and the same:
-// hashtags and locations, any of them matching, and kinds of post. With
-// none, the timeline is made empty, to be filled by hand. While the terms
-// are sound, how many posts its window holds so far is asked of the server,
-// once they rest.
+// hashtags and locations, any of them matching, and kinds of post.
+// Recorded, it starts now and gathers them as they arrive, for its days,
+// and is published when done if its maker says. Captured, what its window
+// holds is counted, once the fields rest, and gathered as it is made.
 //
 //   const generate = useGenerate(ns, on);
-//   generate.given   // a hashtag or a location: it is to be recorded
-//   generate.sent    // what Record sends as `generate`, or null
+//   generate.termsReady // a hashtag or a location, narrow enough
+//   generate.ready      // ready to Record, or to Capture
+//   generate.sent()     // what is sent as `generate`
 const useGenerate = (ns, on) => {
   const [hashtags, setHashtags] = useState([]);
   const [locations, setLocations] = useState([]);
   const [mediaTypes, setMediaTypes] = useState([]);
+  const [mode, setMode] = useState(RECORD);
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
   const [days, setDays] = useState(0);
+  const [publishWhenDone, setPublishWhenDone] = useState(false);
   // { count, tooMany }, or null while it is counted or cannot be.
   const [found, setFound] = useState(null);
   const [counting, setCounting] = useState(false);
-  // What the server allows a recording, { every, days, backDays }, read once.
-  const [limits, setLimits] = useState(null);
+  const limits = useRecordingLimits(ns, on);
 
   const given = hashtags.length > 0 || locations.length > 0;
   const definition = customFeeds.complete({
@@ -75,50 +117,33 @@ const useGenerate = (ns, on) => {
     },
     match: customFeeds.MATCH_ANY,
   });
+  const termsReady = given && !customFeeds.problem(definition);
   const most = limits ? limits.days : 0;
   const chosen = days || most;
-  const problem = !given ? '' :
-    customFeeds.problem(definition) || timesProblem(start, end, limits ? limits.backDays : 0) ||
-    (limits && limits.every.length === 0 ? 'not_recorded' : '');
-  // Counted by its terms and its window: the days are not counted.
-  const terms = given && !problem ? {
+  const capturing = mode === CAPTURE;
+  // A capture's start is asked for: its window has passed.
+  let problem = '';
+  if (capturing) {
+    problem = !start ? 'start_needed' : timesProblem(start, end);
+  }
+  // Counted by its terms and its window, a capture's alone.
+  const terms = on && termsReady && capturing && !problem ? {
     definition,
-    start: start ? toServer(start) : '',
+    start: toServer(start),
     ...(end ? { end: toServer(end) } : {}),
   } : null;
   const key = terms ? JSON.stringify(terms) : '';
 
   useEffect(() => {
-    if (!on || limits) {
-      return undefined;
-    }
-    let current = true;
-    apis[ns].recordingLimits().then(({ data }) => {
-      if (current) {
-        setLimits({ every: data.every || [], days: data.days || 0, backDays: data.backDays || 0 });
-      }
-    }).catch(() => {
-      if (current) {
-        setLimits({ every: [], days: 0, backDays: 0 });
-      }
-    });
-    return () => {
-      current = false;
-    };
-  }, [ns, on, limits]);
-
-  useEffect(() => {
     setFound(null);
-    if (!on || !key) {
+    if (!key) {
       setCounting(false);
       return undefined;
     }
     setCounting(true);
     let current = true;
     const timer = setTimeout(() => {
-      // A start left empty is now, as it is sent.
-      const asked = JSON.parse(key);
-      apis[ns].previewGenerate({ ...asked, start: asked.start || new Date().toISOString() })
+      apis[ns].previewGenerate(JSON.parse(key))
         .then(({ data }) => {
           if (current) {
             setFound({ count: data.count, tooMany: Boolean(data.tooMany) });
@@ -137,7 +162,9 @@ const useGenerate = (ns, on) => {
       current = false;
       clearTimeout(timer);
     };
-  }, [ns, on, key]);
+  }, [ns, key]);
+
+  const now = () => { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); };
 
   return {
     hashtags,
@@ -151,6 +178,8 @@ const useGenerate = (ns, on) => {
         return isOn ? [...without, kind] : without;
       });
     },
+    mode,
+    setMode,
     start,
     setStart,
     end,
@@ -159,17 +188,27 @@ const useGenerate = (ns, on) => {
     days: chosen,
     most,
     setDays,
-    backDays: limits ? limits.backDays : 0,
+    publishWhenDone,
+    setPublishWhenDone,
+    // Until the server's limits are read, it is taken that it records.
+    canRecord: !limits || limits.every.length > 0,
     given,
+    termsReady,
     problem,
     found,
     counting,
-    // Ready to record: sound terms and times, counted, and not too many.
-    ready: Boolean(terms) && chosen > 0 && !counting && Boolean(found) && !found.tooMany,
-    // What Record sends: the start left empty is now, as it is pressed.
-    sent: terms && chosen > 0 ? () => {
-      return { ...terms, start: terms.start || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), days: chosen };
-    } : null,
+    ready: termsReady && (capturing ?
+      Boolean(terms) && !counting && Boolean(found) && !found.tooMany :
+      chosen > 0),
+    // What Record or Capture sends: Record from now, for its days.
+    sent: () => {
+      if (capturing) {
+        return terms;
+      }
+      return {
+        definition, start: now(), days: chosen, publishWhenDone,
+      };
+    },
   };
 };
 

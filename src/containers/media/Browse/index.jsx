@@ -13,6 +13,7 @@ import collectionKinds from '../../../utils/collectionKinds';
 import usePins from '../../collections/usePins';
 import AddCollection, { mayMake } from '../../collections/AddCollection';
 import useDrafts from '../../collections/useDrafts';
+import { RunningRecordings } from '../../collections/RunningRecordings';
 import useLightboxParam from '../useLightboxParam';
 
 // A profile's notes, photos, articles or topics, by `namespace`: the list
@@ -62,6 +63,13 @@ const MediaBrowse = ({
   const kind = collectionKinds.byNamespace(namespace);
   const makes = Boolean(pinsHere && owner && mayMake(viewer, owner, kind.name));
   const drafts = useDrafts(namespace, queryFilters.oid, makes);
+  // Which of a profile's timelines record now, asked once for a page, for
+  // those its viewer may change (roadmap row 220).
+  const recorded = Boolean(kind && kind.dated && viewer && viewer.id);
+  const listed = recorded ?
+    [...drafts, ...((pinsHere && pinned) || [])].map((node) => { return node.id; })
+      .concat(items.allIds) :
+    [];
 
   // The post open in the lightbox, in the address (`?lightbox=<id>`), once
   // it is among those read.
@@ -71,6 +79,8 @@ const MediaBrowse = ({
   const Stepper = useMemo(() => {
     return MediumStepper(namespace);
   }, [namespace]);
+
+  const empty = answered && !error && !hasMore && items.allIds.length === 0 && drafts.length === 0;
 
   const handleView = (mediumId) => {
     lightbox.open(mediumId);
@@ -93,18 +103,20 @@ const MediaBrowse = ({
         <Box sx={{ mb: 2 }}>
           <AddCollection ns={namespace} owner={owner} viewer={viewer} />
         </Box>}
-      <MediaList
-        items={items}
-        pinned={pinsHere ? pinned : []}
-        drafts={drafts}
-        namespace={namespace}
-        tab={tab}
-        viewer={viewer}
-        hasMore={hasMore}
-        fetchList={next}
-        handleView={handleView}
-        isEmpty={answered && !error && !hasMore && items.allIds.length === 0 && drafts.length === 0}
-      />
+      <RunningRecordings ids={listed} on={recorded}>
+        <MediaList
+          items={items}
+          pinned={pinsHere ? pinned : []}
+          drafts={drafts}
+          namespace={namespace}
+          tab={tab}
+          viewer={viewer}
+          hasMore={hasMore}
+          fetchList={next}
+          handleView={handleView}
+          isEmpty={empty}
+        />
+      </RunningRecordings>
     </>
   );
 };

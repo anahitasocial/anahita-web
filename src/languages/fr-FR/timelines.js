@@ -22,6 +22,10 @@ export default {
     whose: 'Les chronologies de qui',
     new: 'Nouvelle chronologie',
     button: 'Ajouter une chronologie',
+    // The header's red dot, and its dialog (roadmap row 220).
+    record: 'Enregistrer une chronologie',
+    // On the header's record button, as on a camera.
+    rec: 'REC',
     // Under the title of the Add dialog: what it is.
     intro: 'Une chronologie est un ensemble de publications, les vôtres et celles des autres, placées au fil des dates.',
     // Above its buttons: a new one is a draft (decision 49).
@@ -91,24 +95,33 @@ export default {
   },
   // A recorded timeline (roadmap rows 203 and 220), from Add timeline.
   generate: {
-    label: 'Publications à rassembler',
-    empty: 'Facultatif. Laissez vide pour ajouter vous-même des publications, depuis le menu de chacune.',
+    // Record timeline's steps (roadmap row 220), under its stepper, and
+    // its last step's two ways: Record, from now, or Capture, a time
+    // that has passed.
+    steps: {
+      details: 'Détails',
+      terms: 'Publications',
+      when: 'Quand',
+    },
+    capture: 'Capturer',
+    recordHelp: 'Commence maintenant et rassemble les publications à mesure qu’elles arrivent, pendant les jours choisis.',
+    captureHelp: 'Rassemble une fois les publications d’une période passée.',
+    publishWhenDone: 'Publier une fois terminée',
+    startNeeded: 'Choisissez quand elle commence.',
+    termsHelp: 'Les publications qui ont l’un de ces hashtags ou de ces lieux.',
     start: 'Début',
-    startHelp: 'Maintenant, si vide',
+    startHelp: 'Quand elle a commencé',
     end: 'Fin',
-    endHelp: 'Facultative',
+    endHelp: 'Maintenant, si vide',
     days: 'Enregistrer pendant',
     daysCount_one: '{{count}} jour',
     daysCount_other: '{{count}} jours',
     narrow: 'Ajoutez un hashtag ou un lieu.',
     times: 'Choisissez un début qui n’est pas dans le futur, et une fin après lui.',
-    tooFarBack_one: 'Le début peut remonter à {{count}} jour au plus.',
-    tooFarBack_other: 'Le début peut remonter à {{count}} jours au plus.',
-    notRecorded: 'Ce serveur n’enregistre pas de chronologies.',
     counting: 'Décompte des publications…',
-    count_one: '{{count}} publication pour l’instant.',
-    count_other: '{{count}} publications pour l’instant.',
-    count_zero: 'Aucune publication pour l’instant. Elle les rassemble à mesure qu’elles arrivent.',
+    count_one: '{{count}} publication pendant cette période.',
+    count_other: '{{count}} publications pendant cette période.',
+    count_zero: 'Aucune publication pendant cette période.',
     tooMany: 'Plus de 100 publications. Précisez les hashtags, les lieux ou les dates.',
     make: 'Enregistrer',
   },

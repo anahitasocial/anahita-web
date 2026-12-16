@@ -69,6 +69,7 @@ const MediumCard = ({
   stats = null,
   actions = null,
   access = null,
+  footer = null,
   menu = null,
   handleView = null,
   opensInView = false,
@@ -288,6 +289,7 @@ const MediumCard = ({
           <SignInPrompt show={Boolean(medium.truncated)} />
         </CardContent>
       </WarningCover>
+      {footer}
       <PostActionsRow actions={actions} stats={stats} />
     </Card>
   );
@@ -298,6 +300,8 @@ MediumCard.propTypes = {
   stats: PropTypes.node,
   actions: PropTypes.node,
   access: PropTypes.node,
+  // Under its words, above its actions: a recorded timeline's clock.
+  footer: PropTypes.node,
   menu: PropTypes.node,
   medium: MediumType.isRequired,
   handleView: PropTypes.func,

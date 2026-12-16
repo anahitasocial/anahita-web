@@ -12,7 +12,8 @@ See the [roadmap](../roadmap.md) for order and dependencies.*
 | 1. One window for a recorded timeline: a start, an optional end | ✅ |
 | 2. Record and Stop, each Record running for the timeline's days | ✅ |
 | 3. How far back a start may be, a setting | ✅ |
-| 4. Add timeline: details, then posts to gather, optional; Create or Record | ✅ |
+| 4. + for an empty timeline; Record timeline in three steps, Record or Capture | ✅ |
+| 4b. Publish when done; a clock and Stop on the list | ✅ |
 | 5. The recorder on a recorded timeline's page | ✅ |
 | 6. Docs of both repositories, words in the five languages | ✅ |
 
@@ -29,7 +30,10 @@ Done 2026-12-16 (UTC), in both repositories. As built:
    a recording can begin empty.
 4. **The recorder's Record** reads the page again after it gathers, so
    what came in at once is seen.
-5. **`CURATION_RECORDING_BACK_DAYS` is 30 unless said.**
+5. **No limit on how far back a start may be** (the user, 2026-12-16):
+   Record starts now, and Capture, gathered once, reads its window only
+   until it finds more than 100 posts. `CURATION_RECORDING_BACK_DAYS`
+   was built, then taken out before release.
 
 ## Why
 
@@ -51,8 +55,8 @@ gathers those too.
 2. **Empty is the default.** Left empty, Add timeline makes a timeline
    filled by hand with Add to timeline, as now, its button **Create**
    (2026-12-15).
-3. **A start, now or in the past,** no further back than the server allows
-   (2026-12-15).
+3. **A start, now or in the past** (2026-12-15); as far back as one likes
+   (2026-12-16).
 4. **Record and Stop, no Pause.** Nothing is final: Record again after Stop
    runs again, for the number of days set for the timeline (2026-12-15).
 5. **What is gathered right away shows at once,** and it keeps recording
@@ -81,13 +85,25 @@ gathers those too.
 
 ### The dialog
 
+Two ways in, from the Timelines tab's header (the user, 2026-12-16): its
+**+** asks for the details alone and **Create** makes an empty timeline;
+an outlined **REC** button beside it, with a red ring and dot, **Record
+timeline**, walks three steps under a
+stepper, rather than one long form, which put off whoever makes their
+first (the user, 2026-12-15):
+
 1. **Details:** title, description, who can see it, order.
-2. **Posts to gather, optional:** hashtags, locations and kinds of post
-   (the custom feed form's fields, as now); **Start**, now or in the past;
-   **End**, optional; **Days**, 1 to the server's most.
-3. **The main button:** **Create** with nothing in step 2; **Record** once
-   a term and a start are given, with how many posts the window holds so
-   far beside it, and the 100-post limit said before it is pressed.
+2. **Posts:** hashtags, locations and kinds of post (the custom feed
+   form's fields). **Next** once a hashtag or a location is given.
+3. **When:** a toggle, its other panel hidden in the same place so that
+   nothing moves. **Record**, from now, for 1 to the server's most days,
+   with **Publish when done**; or **Capture**, a time that has passed,
+   **Start** and **End** (now if empty), counted before it is pressed,
+   and gathered once. **Back** returns with everything kept.
+
+While it records, its card in the list shows its clock and **Stop**,
+asked of the server once for each page
+(`GET /timelines/recordings?ids=`).
 
 Phone first, as the composer: one field under another, nothing moving as
 one types (AGENTS.md, rule 11).
@@ -97,7 +113,7 @@ one types (AGENTS.md, rule 11).
 On a recorded timeline's page, for whoever may change it, in the card's
 action row:
 
-1. **One button:** **Record**, with its red dot, while stopped; **Stop**
+1. **One button:** **Record**, with its record icon, while stopped; **Stop**
    while recording.
 2. **Its clock** above it: time passed in this run, or time left; a tap
    flips between them.
@@ -112,7 +128,7 @@ The Recording chip of row 206 goes.
    the posts it gathered. A row is kept after Stop, so that Record can run
    it again; it goes with the timeline.
 2. **`generate`** takes `days` and an optional `end`; the start may be in
-   the past by no more than `CURATION_RECORDING_BACK_DAYS`. Its `every`
+   the past, years back. Its `every`
    goes from the dialog; the server picks hourly where it may.
 3. **Record and Stop:** `POST` and `DELETE /timelines/:id/recording`;
    `GET` says whether it is recording, the run's start and end, and the
@@ -126,9 +142,6 @@ The Recording chip of row 206 goes.
 | --- | --- | --- |
 | `CURATION_RECORDING_EVERY` | `hourly,daily` | How often a recording may gather, as now |
 | `CURATION_RECORDING_DAYS` | 10 | The most days one press of Record runs |
-| `CURATION_RECORDING_BACK_DAYS` | 30 | How far back a start may be |
-
-The default for going back is a proposal, to be settled while it is built.
 
 ## Still open
 

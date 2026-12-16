@@ -2206,28 +2206,50 @@ aboard" (`collectionItemAddSeveral` in `NotificationMessage.jsx`).
 
 ### Recorded timelines
 
-Add timeline's dialog has **Posts to gather** under its details (roadmap
-rows 203, 206 and 220), every field optional and there from the start, so
-nothing moves: hashtags, locations and kinds of post, a **Start**, now when
-left empty and no further back than the server allows, an **End**,
-optional, and **Record for**, a number of days up to the server's most
-(`GET /timelines/recording`). Empty, the main button is **Create** and the
-timeline is made to be filled by hand; given a hashtag or a location, it is
-**Record**, the line under the fields counts what the window holds so far
-(`POST /timelines/generate/preview`), and Record makes the draft with them
-in it, newest first, recording (`collections/useGenerate.js`,
+The Timelines tab's header has two ways to a new timeline (roadmap rows
+203, 206 and 220; `collections/AddCollection.jsx`). Its **+**, Add timeline,
+asks what the timeline is, its title, description, who can see it and
+order, and **Create** makes it empty, to be filled from any post's menu.
+Beside it, where the server records timelines (`GET /timelines/recording`,
+read once, `useRecordingLimits`), an outlined **REC** button with a red ring and dot,
+**Record timeline**, opens the
+same in three steps under MUI's Stepper, **Details**, **Posts** and
+**When**, each step but the first with **Back**, which returns with
+everything kept:
+
+1. **Details**, as Add timeline's.
+2. **Posts**: hashtags, locations and kinds of post. **Next** once there
+   is a hashtag or a location.
+3. **When**, a toggle between two ways, their panels in one grid cell so
+   that turning it moves nothing:
+   1. **Record**, from now, for a number of days up to the server's most,
+      and **Publish when done**, which publishes the draft when its run
+      ends by itself (`publish_when_done`).
+   2. **Capture**, a time that has passed: a **Start**, as far back as
+      one likes, years, and an **End**, now when left empty. What
+      it holds is counted as the fields rest
+      (`POST /timelines/generate/preview`), and it is gathered once.
+
+The draft is made with the posts in it (`collections/useGenerate.js`,
 `api/collections.js` `previewGenerate` and `addGenerated`, sent as JSON).
 The fields are the custom feed form's own (`feeds/TermsFields.jsx`, used by
 `FormFilters.jsx` too), and the terms a feed's definition made by
 `utils/customFeeds`, so a change to a feed's terms is a change to both. A
-collection is made empty.
+collection has the + alone.
+
+In a profile's Timelines tab, a timeline that records shows its clock,
+the red ring and dot and the time passed or, tapped, left, with **Stop** beside
+it, to whoever may change it (`collections/RunningLine.jsx`, the
+`footer` of `components/MediumCard.jsx`). Which of the list's timelines
+record is asked once for each page, not once for each timeline
+(`GET /timelines/recordings?ids=`, `collections/RunningRecordings.jsx`).
 
 On a recorded timeline's page, whoever may change it has its **recorder**
 at the foot of its card, above Publish or the post's actions
 (`collections/Recorder.jsx`, the `recorder` slot of `media/Read/Default.jsx`):
-one button, **Record** with its red dot while it is stopped and **Stop**
-while it records, and above it its clock, the time passed in this run or,
-tapped, the time left. Record runs it for its days and reads the page again
+one button, **Record** with its red ring and dot while it is stopped and **Stop**
+while it records, and above it its clock (`RecordingClock`, the list's
+too), the time passed in this run or, tapped, the time left. Record runs it for its days and reads the page again
 with what it gathered at once; Stop stops it, and Record runs it again.
 `GET`, `POST` and `DELETE /timelines/:id/recording`; a timeline made by hand
 has no recording, and so no recorder.

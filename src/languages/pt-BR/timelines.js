@@ -22,6 +22,10 @@ export default {
     whose: 'Linhas do tempo de quem',
     new: 'Nova linha do tempo',
     button: 'Adicionar linha do tempo',
+    // The header's red dot, and its dialog (roadmap row 220).
+    record: 'Gravar linha do tempo',
+    // On the header's record button, as on a camera.
+    rec: 'REC',
     // Under the title of the Add dialog: what it is.
     intro: 'Uma linha do tempo é um conjunto de publicações suas e de outros, dispostas ao longo das datas.',
     // Above its buttons: a new one is a draft (decision 49).
@@ -91,24 +95,33 @@ export default {
   },
   // A recorded timeline (roadmap rows 203 and 220), from Add timeline.
   generate: {
-    label: 'Publicações a reunir',
-    empty: 'Opcional. Deixe vazio para adicionar você mesmo as publicações, pelo menu de cada uma.',
+    // Record timeline's steps (roadmap row 220), under its stepper, and
+    // its last step's two ways: Record, from now, or Capture, a time
+    // that has passed.
+    steps: {
+      details: 'Detalhes',
+      terms: 'Publicações',
+      when: 'Quando',
+    },
+    capture: 'Capturar',
+    recordHelp: 'Começa agora e reúne publicações à medida que chegam, pelos dias que você escolher.',
+    captureHelp: 'Reúne uma vez as publicações de um período passado.',
+    publishWhenDone: 'Publicar ao terminar',
+    startNeeded: 'Escolha quando ela começa.',
+    termsHelp: 'Publicações com qualquer uma destas hashtags ou localizações.',
     start: 'Início',
-    startHelp: 'Agora, se vazio',
+    startHelp: 'Quando começou',
     end: 'Fim',
-    endHelp: 'Opcional',
+    endHelp: 'Agora, se vazio',
     days: 'Gravar por',
     daysCount_one: '{{count}} dia',
     daysCount_other: '{{count}} dias',
     narrow: 'Adicione uma hashtag ou uma localização.',
     times: 'Escolha um início que não esteja no futuro e um fim depois dele.',
-    tooFarBack_one: 'O início pode ser de no máximo {{count}} dia atrás.',
-    tooFarBack_other: 'O início pode ser de no máximo {{count}} dias atrás.',
-    notRecorded: 'Este servidor não grava linhas do tempo.',
     counting: 'Contando publicações…',
-    count_one: '{{count}} publicação até agora.',
-    count_other: '{{count}} publicações até agora.',
-    count_zero: 'Nenhuma publicação ainda. Ela as reúne à medida que chegam.',
+    count_one: '{{count}} publicação nesse período.',
+    count_other: '{{count}} publicações nesse período.',
+    count_zero: 'Nenhuma publicação nesse período.',
     tooMany: 'Mais de 100 publicações. Restrinja as hashtags, as localizações ou as datas.',
     make: 'Gravar',
   },

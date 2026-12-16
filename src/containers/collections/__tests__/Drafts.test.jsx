@@ -11,6 +11,7 @@ import actions from '../../../actions';
 import apis from '../../../api';
 import i18n from '../../../languages';
 import AddCollection, { mayMake } from '../AddCollection';
+import { forgetLimits } from '../useGenerate';
 import PublishDraft, { DraftChip } from '../PublishDraft';
 import Recorder, { span } from '../Recorder';
 
@@ -28,11 +29,12 @@ vi.mock('../../../api', () => {
         addGenerated: vi.fn(),
         previewGenerate: vi.fn(),
         recordingLimits: vi.fn(() => {
-          return Promise.resolve({ data: { every: ['hourly', 'daily'], days: 10, backDays: 30 } });
+          return Promise.resolve({ data: { every: ['hourly', 'daily'], days: 10 } });
         }),
         readRecording: vi.fn(),
         startRecording: vi.fn(),
         stopRecording: vi.fn(),
+        runningRecordings: vi.fn(),
       },
     },
   };
@@ -185,6 +187,7 @@ describe('Add collection, Add timeline and Publish', () => {
     box.remove();
     document.body.innerHTML = '';
     vi.clearAllMocks();
+    forgetLimits();
   });
 
   it('draws nothing where the viewer may not make one', async () => {
@@ -268,24 +271,133 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(apis.timelines.add.mock.calls[1][0].newestFirst).toBe(false);
   });
 
-  // THE RULE THIS GUARDS (roadmap row 220): the posts to gather are
-  // optional: left empty, the timeline is made to be filled by hand, its
-  // button Create, and nothing is counted.
-  it('makes an empty timeline when nothing is to be gathered', async () => {
+  // THE RULE THIS GUARDS (roadmap row 220, the user, 2026-12-16): the
+  // header's + makes an empty timeline in one step, to be filled by hand;
+  // its red dot, beside it, records one.
+  it('makes an empty timeline with the +, in one step', async () => {
     draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
     await settle();
 
+    expect(buttonNamed(i18n.t('timelines:add.record'))).toBeDefined();
     act(() => { buttonNamed(i18n.t('timelines:add.button')).click(); });
     await settle();
-    type(document.querySelector('[role=dialog] input[type=text]'), 'Ceres Station 2026');
+    const dialog = document.querySelector('[role=dialog]');
+    type(dialog.querySelector('input[type=text]'), 'Ceres Station 2026');
     expect(buttonNamed(i18n.t('timelines:add.make')).disabled).toBe(false);
-    expect(buttonNamed(i18n.t('timelines:generate.make'))).toBeUndefined();
-    expect(document.querySelector('[role=status]').textContent)
-      .toBe(i18n.t('timelines:generate.empty'));
-    // There from the start, so that nothing moves: its days, of the
-    // server's most.
-    expect(document.body.textContent).toContain(i18n.t('timelines:generate.days'));
+    expect(buttonNamed(i18n.t('actions:next'))).toBeUndefined();
+    expect(dialog.textContent).not.toContain(i18n.t('timelines:generate.steps.terms'));
     expect(apis.timelines.previewGenerate).not.toHaveBeenCalled();
+  });
+
+  it('has no red dot on a server that records nothing, nor for collections', async () => {
+    apis.timelines.recordingLimits.mockResolvedValueOnce({ data: { every: [], days: 0 } });
+    draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
+    await settle();
+    expect(buttonNamed(i18n.t('timelines:add.button'))).toBeDefined();
+    expect(buttonNamed(i18n.t('timelines:add.record'))).toBeUndefined();
+
+    act(() => { root.unmount(); });
+    root = createRoot(box);
+    draw(<AddCollection ns="collections" owner={naomi} viewer={naomi} />);
+    await settle();
+    expect(buttonNamed(i18n.t('timelines:add.record'))).toBeUndefined();
+  });
+
+  const toRecord = async () => {
+    draw(<AddCollection ns="timelines" owner={naomi} viewer={naomi} />);
+    await settle();
+    act(() => { buttonNamed(i18n.t('timelines:add.record')).click(); });
+    await settle();
+    let dialog = document.querySelector('[role=dialog]');
+    expect(dialog.querySelectorAll('.MuiStep-root')).toHaveLength(3);
+    type(dialog.querySelector('input[type=text]'), 'Ceres');
+    act(() => { buttonNamed(i18n.t('actions:next')).click(); });
+
+    // The posts: Next only once there is a hashtag or a location.
+    expect(buttonNamed(i18n.t('actions:next')).disabled).toBe(true);
+    dialog = document.querySelector('[role=dialog]');
+    const hashtags = dialog.querySelector('input[type=text]');
+    type(hashtags, 'ceres');
+    act(() => {
+      hashtags.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    });
+    expect(buttonNamed(i18n.t('actions:next')).disabled).toBe(false);
+    act(() => { buttonNamed(i18n.t('actions:next')).click(); });
+  };
+
+  // THE RULE THIS GUARDS (roadmap row 220, the user, 2026-12-16): a
+  // recorded timeline is made in three steps under a stepper, what it is,
+  // the posts it gathers, then when: Record, from now, for its days, and
+  // published when done if asked. Back returns with everything kept.
+  it('records a timeline in three steps', async () => {
+    apis.timelines.addGenerated.mockResolvedValue({
+      data: { id: 31, type: 'node.medium.curation-service.timeline.v1', title: 'Ceres' },
+    });
+    await toRecord();
+
+    const dialog = document.querySelector('[role=dialog]');
+    expect(dialog.textContent).toContain(i18n.t('timelines:generate.daysCount', { count: 10 }));
+    // Back, and the hashtag is still there.
+    act(() => { buttonNamed(i18n.t('actions:back')).click(); });
+    expect(document.querySelector('[role=dialog]').textContent).toContain('ceres');
+    act(() => { buttonNamed(i18n.t('actions:next')).click(); });
+
+    const publish = [...document.querySelectorAll('[role=dialog] input[type=checkbox]')].find((each) => {
+      return each.closest('label').textContent === i18n.t('timelines:generate.publishWhenDone');
+    });
+    act(() => { publish.click(); });
+    const make = document.querySelector('[role=dialog] button[type=submit]');
+    expect(make.textContent).toBe(i18n.t('timelines:generate.make'));
+    act(() => { make.click(); });
+    await settle();
+
+    const sent = apis.timelines.addGenerated.mock.calls[0][0];
+    expect(sent.title).toBe('Ceres');
+    expect(sent.generate.days).toBe(10);
+    expect(sent.generate.publishWhenDone).toBe(true);
+    expect(sent.generate.definition.filters.hashtagsAny).toEqual(['ceres']);
+    expect(Date.now() - new Date(sent.generate.start).getTime()).toBeLessThan(60 * 1000);
+    expect(apis.timelines.previewGenerate).not.toHaveBeenCalled();
+  });
+
+  // THE RULE THIS GUARDS (roadmap row 220): Capture is a time that has
+  // passed, its start asked for, its posts counted before it is made, and
+  // gathered once: no days.
+  it('captures a time that has passed', async () => {
+    apis.timelines.previewGenerate.mockResolvedValue({ data: { count: 2 } });
+    apis.timelines.addGenerated.mockResolvedValue({
+      data: { id: 32, type: 'node.medium.curation-service.timeline.v1', title: 'Ceres' },
+    });
+    await toRecord();
+
+    const capture = [...document.querySelectorAll('[role=dialog] button')].find((each) => {
+      return each.textContent === i18n.t('timelines:generate.capture') && each.getAttribute('aria-pressed');
+    });
+    act(() => { capture.click(); });
+    const make = document.querySelector('[role=dialog] button[type=submit]');
+    expect(make.textContent).toBe(i18n.t('timelines:generate.capture'));
+    expect(make.disabled).toBe(true);
+    expect(document.querySelector('[role=dialog] [role=status]').textContent)
+      .toBe(i18n.t('timelines:generate.startNeeded'));
+
+    // Two days ago, in the browser's own zone, as the field takes it.
+    const began = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
+    began.setMinutes(0, 0, 0);
+    const wall = new Date(began.getTime() - began.getTimezoneOffset() * 60 * 1000)
+      .toISOString().slice(0, 16);
+    type(document.querySelector('[role=dialog] input[type=datetime-local]'), wall);
+    await act(async () => {
+      await new Promise((resolve) => { setTimeout(resolve, 600); });
+    });
+    expect(document.querySelector('[role=dialog] [role=status]').textContent)
+      .toBe(i18n.t('timelines:generate.count', { count: 2 }));
+    expect(make.disabled).toBe(false);
+    act(() => { make.click(); });
+    await settle();
+
+    const sent = apis.timelines.addGenerated.mock.calls[0][0].generate;
+    expect(sent.start).toBe(began.toISOString().replace(/\.\d{3}Z$/, 'Z'));
+    expect(sent).not.toHaveProperty('days');
   });
 
   it('publishes a draft, then reads it again', async () => {

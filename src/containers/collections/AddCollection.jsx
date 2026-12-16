@@ -11,14 +11,23 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import Box from '@mui/material/Box';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
+import Stepper from '@mui/material/Stepper';
 import TextField from '@mui/material/TextField';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
 import AddIcon from '@mui/icons-material/Add';
+import RecordIcon from '@mui/icons-material/RadioButtonChecked';
 
 import actions from '../../actions';
 import i18n from '../../languages';
@@ -28,7 +37,7 @@ import customFeeds from '../../utils/customFeeds';
 import AudienceButton from '../../components/AudienceButton';
 import tabIcon from '../actors/Read/tabIcons';
 import { HashtagsField, KindTicks, LocationsField } from '../feeds/TermsFields';
-import useGenerate from './useGenerate';
+import useGenerate, { CAPTURE, RECORD, useRecordingLimits } from './useGenerate';
 import useNewCollection, { DESCRIPTION_MAX, TITLE_MAX } from './useNewCollection';
 
 // Whether the viewer may make a collection of a kind on a profile: their
@@ -40,20 +49,15 @@ export const mayMake = (viewer, owner, kindName = 'collection') => {
   return owner.id === viewer.id || utils.node.getComposers(owner).includes(kindName);
 };
 
-// What to say under the posts to gather: what leaving them empty does, how
-// many posts its window holds so far, or why it cannot be recorded.
+// A recording's steps, walked in turn (roadmap row 220): what the
+// timeline is, the posts it gathers, and when.
+const STEPS = ['details', 'terms', 'when'];
+
+// What to say under a capture's times: how many posts its window holds,
+// or why it cannot be captured.
 const countLine = (ns, generate) => {
-  if (!generate.given) {
-    return i18n.t(`${ns}:generate.empty`);
-  }
-  if (generate.problem === 'too_broad') {
-    return i18n.t(`${ns}:generate.narrow`);
-  }
-  if (generate.problem === 'too_far_back') {
-    return i18n.t(`${ns}:generate.tooFarBack`, { count: generate.backDays });
-  }
-  if (generate.problem === 'not_recorded') {
-    return i18n.t(`${ns}:generate.notRecorded`);
+  if (generate.problem === 'start_needed') {
+    return i18n.t(`${ns}:generate.startNeeded`);
   }
   if (generate.problem) {
     return i18n.t(`${ns}:generate.times`);
@@ -67,16 +71,86 @@ const countLine = (ns, generate) => {
   return i18n.t(`${ns}:generate.count`, { count: generate.found.count });
 };
 
-// The posts a timeline gathers, all optional (roadmap row 220): the custom
-// feeds' own fields for its terms (feeds/TermsFields.jsx), a start, now
-// when it is left empty, an end if it has one, and how many days it
-// records; and, under them, what they gather so far. Every field is there
-// from the start, so nothing moves as they are filled in.
-const GenerateFields = ({ ns, generate, disabled }) => {
-  const days = Array.from({ length: generate.most }, (_, index) => { return index + 1; });
+// What a new collection or timeline is: its title, description, who can
+// see it and, a timeline's, its order; and, under them, that it is made a
+// draft (decision 49).
+const DetailsFields = ({
+  ns, fresh, owner, viewer,
+}) => {
   return (
-    <Stack spacing={2} sx={{ mt: 2 }}>
-      <Typography variant="subtitle1">{i18n.t(`${ns}:generate.label`)}</Typography>
+    <>
+      {/* What it is (the user, 2026-12-09). */}
+      <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
+        {i18n.t(`${ns}:add.intro`)}
+      </Typography>
+      <TextField
+        autoFocus
+        fullWidth
+        margin="dense"
+        label={i18n.t(`${ns}:add.newPlaceholder`)}
+        value={fresh.title}
+        disabled={fresh.making}
+        onChange={(event) => { fresh.setTitle(event.target.value); }}
+        slotProps={{ htmlInput: { maxLength: TITLE_MAX, enterKeyHint: 'done' } }}
+      />
+      {/* Three lines high whatever is written: it scrolls rather than
+          moves what is under it. */}
+      <TextField
+        fullWidth
+        multiline
+        rows={3}
+        margin="dense"
+        label={i18n.t(`${ns}:add.description`)}
+        value={fresh.description}
+        disabled={fresh.making}
+        onChange={(event) => { fresh.setDescription(event.target.value); }}
+        slotProps={{ htmlInput: { maxLength: DESCRIPTION_MAX } }}
+      />
+      <AudienceButton
+        actor={owner}
+        viewer={viewer}
+        options={fresh.options}
+        value={fresh.access}
+        onChange={fresh.setAccess}
+        disabled={fresh.making}
+        row
+      />
+      {/* A timeline's order, newest first unless it is told from its
+          start (the user, 2026-12-11). */}
+      {fresh.dated &&
+        <TextField
+          select
+          fullWidth
+          margin="dense"
+          label={i18n.t('timelines:order.label')}
+          value={fresh.newestFirst ? 'newest' : 'oldest'}
+          disabled={fresh.making}
+          onChange={(event) => { fresh.setNewestFirst(event.target.value === 'newest'); }}
+        >
+          <MenuItem value="newest">{i18n.t('timelines:order.newest')}</MenuItem>
+          <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
+        </TextField>}
+      {/* What it is made as, above the buttons (the user, 2026-12-09). */}
+      <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+        {i18n.t(`${ns}:add.draft`)}
+      </Typography>
+    </>
+  );
+};
+
+DetailsFields.propTypes = {
+  ns: PropTypes.string.isRequired,
+  fresh: PropTypes.object.isRequired,
+  owner: PropTypes.object.isRequired,
+  viewer: PropTypes.object.isRequired,
+};
+
+// A recording's second step: the posts it gathers, by the custom feeds'
+// own fields for their terms (feeds/TermsFields.jsx), and, under them,
+// what is still needed.
+const TermsStep = ({ ns, generate, disabled }) => {
+  return (
+    <Stack spacing={2}>
       <HashtagsField
         value={generate.hashtags}
         onChange={generate.setHashtags}
@@ -94,83 +168,149 @@ const GenerateFields = ({ ns, generate, disabled }) => {
         onTick={generate.tickMediaType}
         disabled={disabled}
       />
-      {/* Side by side where they fit whole; one above the other on a
-          mobile, where a date and a time are cut off beside another. */}
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <TextField
-          fullWidth
-          type="datetime-local"
-          label={i18n.t(`${ns}:generate.start`)}
-          helperText={i18n.t(`${ns}:generate.startHelp`)}
-          value={generate.start}
-          disabled={disabled}
-          onChange={(event) => { generate.setStart(event.target.value); }}
-          slotProps={{ inputLabel: { shrink: true } }}
-        />
-        <TextField
-          fullWidth
-          type="datetime-local"
-          label={i18n.t(`${ns}:generate.end`)}
-          helperText={i18n.t(`${ns}:generate.endHelp`)}
-          value={generate.end}
-          disabled={disabled}
-          onChange={(event) => { generate.setEnd(event.target.value); }}
-          slotProps={{ inputLabel: { shrink: true } }}
-        />
-      </Stack>
-      {days.length > 0 &&
-        <TextField
-          select
-          fullWidth
-          label={i18n.t(`${ns}:generate.days`)}
-          value={generate.days}
-          disabled={disabled}
-          onChange={(event) => { generate.setDays(Number(event.target.value)); }}
-        >
-          {days.map((each) => {
-            return (
-              <MenuItem key={each} value={each}>
-                {i18n.t(`${ns}:generate.daysCount`, { count: each })}
-              </MenuItem>
-            );
-          })}
-        </TextField>}
       <Typography variant="body2" color="textSecondary" role="status">
-        {countLine(ns, generate)}
+        {generate.termsReady ?
+          i18n.t(`${ns}:generate.termsHelp`) :
+          i18n.t(`${ns}:generate.narrow`)}
       </Typography>
     </Stack>
   );
 };
 
-GenerateFields.propTypes = {
+TermsStep.propTypes = {
   ns: PropTypes.string.isRequired,
   generate: PropTypes.object.isRequired,
   disabled: PropTypes.bool.isRequired,
 };
 
-// Add collection, or Add timeline: a title and who can see it, made an
-// empty draft (decision 49). A timeline may be recorded instead (roadmap
-// row 220): given a hashtag or a location to gather by, its main button is
-// Record, and it is made with what its window holds, still a draft, and
-// records for its days. Made, its page opens, where it is published.
-export const AddDialog = ({
-  ns, owner, viewer, onClose,
-}) => {
+// One of the last step's two panels, in the same place as the other, so
+// that the taller sets the height of both and nothing moves when the
+// toggle turns: the other is hidden, out of reach of the keyboard too.
+const Panel = ({ shown, children }) => {
+  return (
+    <Box
+      aria-hidden={!shown}
+      inert={!shown}
+      sx={{ gridArea: '1 / 1', visibility: shown ? 'visible' : 'hidden' }}
+    >
+      {children}
+    </Box>
+  );
+};
+
+Panel.propTypes = {
+  shown: PropTypes.bool.isRequired,
+  children: PropTypes.node.isRequired,
+};
+
+// A recording's last step (roadmap row 220): Record, from now, for how
+// many days, published when done if asked; or Capture, a window that has
+// passed, from its start to its end or to now, and what it holds.
+const WhenStep = ({ ns, generate, disabled }) => {
+  const days = Array.from({ length: generate.most }, (_, index) => { return index + 1; });
+  const capturing = generate.mode === CAPTURE;
+  return (
+    <Stack spacing={2}>
+      <ToggleButtonGroup
+        exclusive
+        fullWidth
+        color="primary"
+        value={generate.mode}
+        disabled={disabled}
+        onChange={(event, mode) => {
+          if (mode) {
+            generate.setMode(mode);
+          }
+        }}
+      >
+        <ToggleButton value={RECORD}>{i18n.t(`${ns}:generate.make`)}</ToggleButton>
+        <ToggleButton value={CAPTURE}>{i18n.t(`${ns}:generate.capture`)}</ToggleButton>
+      </ToggleButtonGroup>
+      <Box sx={{ display: 'grid' }}>
+        <Panel shown={!capturing}>
+          <Stack spacing={2}>
+            <Typography variant="body2" color="textSecondary">
+              {i18n.t(`${ns}:generate.recordHelp`)}
+            </Typography>
+            <TextField
+              select
+              fullWidth
+              label={i18n.t(`${ns}:generate.days`)}
+              value={days.length > 0 ? generate.days : ''}
+              disabled={disabled || days.length === 0}
+              onChange={(event) => { generate.setDays(Number(event.target.value)); }}
+            >
+              {days.map((each) => {
+                return (
+                  <MenuItem key={each} value={each}>
+                    {i18n.t(`${ns}:generate.daysCount`, { count: each })}
+                  </MenuItem>
+                );
+              })}
+            </TextField>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={generate.publishWhenDone}
+                  disabled={disabled}
+                  onChange={(event) => { generate.setPublishWhenDone(event.target.checked); }}
+                />
+              }
+              label={i18n.t(`${ns}:generate.publishWhenDone`)}
+            />
+          </Stack>
+        </Panel>
+        <Panel shown={capturing}>
+          <Stack spacing={2}>
+            <Typography variant="body2" color="textSecondary">
+              {i18n.t(`${ns}:generate.captureHelp`)}
+            </Typography>
+            {/* Side by side where they fit whole; one above the other on a
+                mobile, where a date and a time are cut off beside another. */}
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <TextField
+                fullWidth
+                type="datetime-local"
+                label={i18n.t(`${ns}:generate.start`)}
+                helperText={i18n.t(`${ns}:generate.startHelp`)}
+                value={generate.start}
+                disabled={disabled}
+                onChange={(event) => { generate.setStart(event.target.value); }}
+                slotProps={{ inputLabel: { shrink: true } }}
+              />
+              <TextField
+                fullWidth
+                type="datetime-local"
+                label={i18n.t(`${ns}:generate.end`)}
+                helperText={i18n.t(`${ns}:generate.endHelp`)}
+                value={generate.end}
+                disabled={disabled}
+                onChange={(event) => { generate.setEnd(event.target.value); }}
+                slotProps={{ inputLabel: { shrink: true } }}
+              />
+            </Stack>
+            <Typography variant="body2" color="textSecondary" role={capturing ? 'status' : undefined}>
+              {countLine(ns, generate)}
+            </Typography>
+          </Stack>
+        </Panel>
+      </Box>
+    </Stack>
+  );
+};
+
+WhenStep.propTypes = {
+  ns: PropTypes.string.isRequired,
+  generate: PropTypes.object.isRequired,
+  disabled: PropTypes.bool.isRequired,
+};
+
+// Made, its page opens, where it is published; refused, it says so.
+const useMake = (ns, fresh, onClose) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const fresh = useNewCollection(ns, owner, viewer);
-  const kind = collectionKinds.byNamespace(ns);
-  const canGenerate = Boolean(kind && kind.dated);
-  const generate = useGenerate(ns, canGenerate);
-  const recording = canGenerate && generate.given;
-  const canMake = fresh.canMake && (!recording || generate.ready);
-
-  const make = (event) => {
-    event.preventDefault();
-    if (!canMake) {
-      return;
-    }
-    fresh.make(recording ? generate.sent() : null).then((made) => {
+  return (generate) => {
+    fresh.make(generate).then((made) => {
       if (made) {
         onClose();
         navigate(utils.node.getURL(made));
@@ -179,76 +319,37 @@ export const AddDialog = ({
       dispatch(actions.app.alert.error(i18n.t(`${ns}:add.failed`)));
     });
   };
+};
+
+// Add collection, or Add timeline, the header's +: what it is, and Create,
+// which makes it an empty draft (decision 49), to be filled from any
+// post's menu. Made, its page opens, where it is published.
+export const AddDialog = ({
+  ns, owner, viewer, onClose,
+}) => {
+  const fresh = useNewCollection(ns, owner, viewer);
+  const make = useMake(ns, fresh, onClose);
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="add-collection-title">
-      <form onSubmit={make}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (fresh.canMake) {
+            make(null);
+          }
+        }}
+      >
         <DialogTitle id="add-collection-title">{i18n.t(`${ns}:add.button`)}</DialogTitle>
         <DialogContent>
-          {/* What it is (the user, 2026-12-09). */}
-          <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
-            {i18n.t(`${ns}:add.intro`)}
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            margin="dense"
-            label={i18n.t(`${ns}:add.newPlaceholder`)}
-            value={fresh.title}
-            disabled={fresh.making}
-            onChange={(event) => { fresh.setTitle(event.target.value); }}
-            slotProps={{ htmlInput: { maxLength: TITLE_MAX, enterKeyHint: 'done' } }}
-          />
-          {/* Three lines high whatever is written: it scrolls rather than
-              moves what is under it. */}
-          <TextField
-            fullWidth
-            multiline
-            rows={3}
-            margin="dense"
-            label={i18n.t(`${ns}:add.description`)}
-            value={fresh.description}
-            disabled={fresh.making}
-            onChange={(event) => { fresh.setDescription(event.target.value); }}
-            slotProps={{ htmlInput: { maxLength: DESCRIPTION_MAX } }}
-          />
-          <AudienceButton
-            actor={owner}
-            viewer={viewer}
-            options={fresh.options}
-            value={fresh.access}
-            onChange={fresh.setAccess}
-            disabled={fresh.making}
-            row
-          />
-          {/* A timeline's order, newest first unless it is told from its
-              start (the user, 2026-12-11). */}
-          {fresh.dated &&
-            <TextField
-              select
-              fullWidth
-              margin="dense"
-              label={i18n.t('timelines:order.label')}
-              value={fresh.newestFirst ? 'newest' : 'oldest'}
-              disabled={fresh.making}
-              onChange={(event) => { fresh.setNewestFirst(event.target.value === 'newest'); }}
-            >
-              <MenuItem value="newest">{i18n.t('timelines:order.newest')}</MenuItem>
-              <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
-            </TextField>}
-          {canGenerate &&
-            <GenerateFields ns={ns} generate={generate} disabled={fresh.making} />}
-          {/* What Create means, above the buttons (the user, 2026-12-09). */}
-          <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
-            {i18n.t(`${ns}:add.draft`)}
-          </Typography>
+          <DetailsFields ns={ns} fresh={fresh} owner={owner} viewer={viewer} />
         </DialogContent>
         <DialogActions>
           <Button fullWidth variant="outlined" onClick={onClose}>
             {i18n.t('actions:cancel')}
           </Button>
-          <Button fullWidth type="submit" variant="contained" disabled={!canMake}>
-            {recording ? i18n.t(`${ns}:generate.make`) : i18n.t(`${ns}:add.make`)}
+          <Button fullWidth type="submit" variant="contained" disabled={!fresh.canMake}>
+            {i18n.t(`${ns}:add.make`)}
           </Button>
         </DialogActions>
       </form>
@@ -263,24 +364,105 @@ AddDialog.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
+// Record timeline, the header's REC button (roadmap row 220): in steps under
+// a stepper rather than one long form, which put off whoever makes their
+// first (the user, 2026-12-15): what it is, the posts it gathers, then
+// when, Record or Capture. Back returns with everything kept. Made, its
+// page opens, with its recorder.
+export const RecordDialog = ({
+  ns, owner, viewer, onClose,
+}) => {
+  const fresh = useNewCollection(ns, owner, viewer);
+  const generate = useGenerate(ns, true);
+  const make = useMake(ns, fresh, onClose);
+  const [step, setStep] = useState(0);
+  const last = step === STEPS.length - 1;
+  const canGoOn = [fresh.canMake, generate.termsReady, fresh.canMake && generate.ready][step];
+
+  let label = i18n.t('actions:next');
+  if (last) {
+    label = generate.mode === CAPTURE ?
+      i18n.t(`${ns}:generate.capture`) :
+      i18n.t(`${ns}:generate.make`);
+  }
+
+  return (
+    <Dialog open onClose={onClose} fullWidth maxWidth="sm" aria-labelledby="record-timeline-title">
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canGoOn) {
+            return;
+          }
+          if (last) {
+            make(generate.sent());
+          } else {
+            setStep(step + 1);
+          }
+        }}
+      >
+        <DialogTitle id="record-timeline-title">{i18n.t(`${ns}:add.record`)}</DialogTitle>
+        <Box sx={{ px: 1 }}>
+          <Stepper activeStep={step} alternativeLabel>
+            {STEPS.map((key) => {
+              return (
+                <Step key={key}>
+                  <StepLabel>{i18n.t(`${ns}:generate.steps.${key}`)}</StepLabel>
+                </Step>
+              );
+            })}
+          </Stepper>
+        </Box>
+        <DialogContent>
+          {step === 0 && <DetailsFields ns={ns} fresh={fresh} owner={owner} viewer={viewer} />}
+          {step === 1 && <TermsStep ns={ns} generate={generate} disabled={fresh.making} />}
+          {step === 2 && <WhenStep ns={ns} generate={generate} disabled={fresh.making} />}
+        </DialogContent>
+        <DialogActions>
+          {step === 0 ?
+            <Button fullWidth variant="outlined" onClick={onClose}>
+              {i18n.t('actions:cancel')}
+            </Button> :
+            <Button fullWidth variant="outlined" onClick={() => { setStep(step - 1); }}>
+              {i18n.t('actions:back')}
+            </Button>}
+          <Button fullWidth type="submit" variant="contained" disabled={!canGoOn}>
+            {label}
+          </Button>
+        </DialogActions>
+      </form>
+    </Dialog>
+  );
+};
+
+RecordDialog.propTypes = {
+  ns: PropTypes.string.isRequired,
+  owner: PropTypes.object.isRequired,
+  viewer: PropTypes.object.isRequired,
+  onClose: PropTypes.func.isRequired,
+};
+
 // Add collection, or Add timeline, first in a profile's tab of them, for
 // whoever may make one there (roadmap row 66): a card of the kind's icon
-// and name, its + the way to a new draft (the user, 2026-12-09). The
-// viewer's drafts are in the list under it, first.
+// and name, its + the way to a new draft (the user, 2026-12-09); a
+// timeline's, its REC button beside it the way to a recorded one (row 220),
+// where the server records them. The viewer's drafts are in the list
+// under it, first.
 const AddCollection = ({ ns, owner, viewer }) => {
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState('');
   const kind = collectionKinds.byNamespace(ns);
+  const allowed = Boolean(kind && mayMake(viewer, owner, kind.name));
+  const limits = useRecordingLimits(ns, allowed && Boolean(kind.dated));
 
-  if (!kind || !mayMake(viewer, owner, kind.name)) {
+  if (!allowed) {
     return null;
   }
 
   const label = i18n.t(`${ns}:add.button`);
+  const records = Boolean(limits && limits.every.length > 0);
+  const recordLabel = records ? i18n.t(`${ns}:add.record`) : '';
   return (
     <>
-      {/* The head of the profile's list (the user, 2026-12-09): its
-          kind, and adding as the header's +, as on the other lists that
-          grow. */}
       <Card>
         <CardHeader
           avatar={<Avatar>{tabIcon(ns)}</Avatar>}
@@ -290,25 +472,50 @@ const AddCollection = ({ ns, owner, viewer }) => {
             content: { sx: { minWidth: 0 } },
           }}
           action={
-            <Tooltip title={label}>
-              <IconButton
-                color="primary"
-                aria-label={label}
-                onClick={() => { setAdding(true); }}
-                size="large"
-              >
-                <AddIcon />
-              </IconButton>
-            </Tooltip>
+            <Stack direction="row" sx={{ alignItems: 'center' }}>
+              {/* Outlined, with REC, as on a camera (the user,
+                  2026-12-16): a button to press, not a status light. */}
+              {records &&
+                <Tooltip title={recordLabel}>
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    size="small"
+                    aria-label={recordLabel}
+                    startIcon={<RecordIcon />}
+                    onClick={() => { setAdding('record'); }}
+                    sx={{ mr: 1 }}
+                  >
+                    {i18n.t(`${ns}:add.rec`)}
+                  </Button>
+                </Tooltip>}
+              <Tooltip title={label}>
+                <IconButton
+                  color="primary"
+                  aria-label={label}
+                  onClick={() => { setAdding('add'); }}
+                  size="large"
+                >
+                  <AddIcon />
+                </IconButton>
+              </Tooltip>
+            </Stack>
           }
         />
       </Card>
-      {adding &&
+      {adding === 'add' &&
         <AddDialog
           ns={ns}
           owner={owner}
           viewer={viewer}
-          onClose={() => { setAdding(false); }}
+          onClose={() => { setAdding(''); }}
+        />}
+      {adding === 'record' &&
+        <RecordDialog
+          ns={ns}
+          owner={owner}
+          viewer={viewer}
+          onClose={() => { setAdding(''); }}
         />}
     </>
   );

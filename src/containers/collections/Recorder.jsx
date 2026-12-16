@@ -7,7 +7,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
 
-import RecordIcon from '@mui/icons-material/FiberManualRecord';
+import RecordIcon from '@mui/icons-material/RadioButtonChecked';
 import StopIcon from '@mui/icons-material/Stop';
 
 import actions from '../../actions';
@@ -33,6 +33,45 @@ export const span = (ms) => {
   return i18n.t(`${NS}:recorder.clock.m`, { m });
 };
 
+// A recording's clock, the red record icon and the time passed in its run or, a
+// tap away, the time left (roadmap row 220): on a recorded timeline's page
+// and on its card in a list, while it records. It keeps its own time,
+// every 30 seconds.
+export const RecordingClock = ({ runFrom, runUntil, sx = {} }) => {
+  const [showLeft, setShowLeft] = useState(false);
+  const [now, setNow] = useState(() => { return Date.now(); });
+
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = setInterval(() => { setNow(Date.now()); }, 30 * 1000);
+    return () => { clearInterval(timer); };
+  }, [runFrom]);
+
+  const time = span(showLeft ?
+    new Date(runUntil).getTime() - now :
+    now - new Date(runFrom).getTime());
+  return (
+    <ButtonBase
+      onClick={() => { setShowLeft(!showLeft); }}
+      aria-label={i18n.t(showLeft ? `${NS}:recorder.showPassed` : `${NS}:recorder.showLeft`)}
+      sx={{
+        gap: 1, justifyContent: 'flex-start', borderRadius: 1, ...sx,
+      }}
+    >
+      <RecordIcon color="error" fontSize="small" />
+      <Typography variant="body2" color="textSecondary" role="timer">
+        {i18n.t(showLeft ? `${NS}:recorder.left` : `${NS}:recorder.passed`, { time })}
+      </Typography>
+    </ButtonBase>
+  );
+};
+
+RecordingClock.propTypes = {
+  runFrom: PropTypes.string.isRequired,
+  runUntil: PropTypes.string.isRequired,
+  sx: PropTypes.object,
+};
+
 // The recorder of a recorded timeline, at the foot of its card, for
 // whoever may change it (roadmap row 220): one button, Record while it is
 // stopped and Stop while it records, and above it its clock, the time
@@ -44,8 +83,6 @@ const Recorder = ({ medium }) => {
   // GET /timelines/:id/recording, or null: not a recorded timeline.
   const [recording, setRecording] = useState(null);
   const [waiting, setWaiting] = useState(false);
-  const [showLeft, setShowLeft] = useState(false);
-  const [now, setNow] = useState(() => { return Date.now(); });
 
   useEffect(() => {
     let current = true;
@@ -62,27 +99,20 @@ const Recorder = ({ medium }) => {
     };
   }, [medium.id]);
 
-  const running = Boolean(recording && recording.recording);
-  useEffect(() => {
-    if (!running) {
-      return undefined;
-    }
-    const timer = setInterval(() => { setNow(Date.now()); }, 30 * 1000);
-    return () => { clearInterval(timer); };
-  }, [running]);
-
   if (!recording) {
     return null;
   }
+  const running = Boolean(recording.recording);
 
   const press = () => {
     setWaiting(true);
     const call = running ?
       apis[NS].stopRecording(medium.id).then(() => {
-        setRecording({ ...recording, recording: false, runFrom: null, runUntil: null, next: null });
+        setRecording({
+          ...recording, recording: false, runFrom: null, runUntil: null, next: null,
+        });
       }) :
       apis[NS].startRecording(medium.id).then(({ data }) => {
-        setNow(Date.now());
         setRecording(data);
         // What it gathered at once is on the page.
         return dispatch(actions[NS].read(medium.id));
@@ -94,29 +124,16 @@ const Recorder = ({ medium }) => {
     });
   };
 
-  const clock = running ?
-    i18n.t(showLeft ? `${NS}:recorder.left` : `${NS}:recorder.passed`, {
-      time: span(showLeft ?
-        new Date(recording.runUntil).getTime() - now :
-        now - new Date(recording.runFrom).getTime()),
-    }) :
-    i18n.t(`${NS}:recorder.stopped`, { count: recording.days });
-
   return (
     <>
       {running ?
-        <ButtonBase
-          onClick={() => { setShowLeft(!showLeft); }}
-          aria-label={i18n.t(showLeft ? `${NS}:recorder.showPassed` : `${NS}:recorder.showLeft`)}
-          sx={{ mx: 2, mb: 1, gap: 1, justifyContent: 'flex-start', borderRadius: 1 }}
-        >
-          <RecordIcon color="error" fontSize="small" />
-          <Typography variant="body2" color="textSecondary" role="timer">
-            {clock}
-          </Typography>
-        </ButtonBase> :
+        <RecordingClock
+          runFrom={recording.runFrom}
+          runUntil={recording.runUntil}
+          sx={{ mx: 2, mb: 1 }}
+        /> :
         <Typography variant="body2" color="textSecondary" sx={{ px: 2, pb: 1 }}>
-          {clock}
+          {i18n.t(`${NS}:recorder.stopped`, { count: recording.days })}
         </Typography>}
       <CardActions>
         <Button
