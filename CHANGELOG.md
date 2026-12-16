@@ -37,6 +37,11 @@ Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
   done, Include replies, And profiles I follow, Hide notifications, Show
   map, Open to the host's followers, and forwarding a report to its
   server. Lists of choices keep their checkboxes.
+- Somebody connected to Bluesky writes notes of 300 characters whatever
+  the audience, as for a reply, and the composer asks whether they are
+  connected each time it opens: a note made public on the second step, or
+  written in a page left open a long while, no longer goes to Bluesky cut
+  with a link back.
 
 ### Removed
 

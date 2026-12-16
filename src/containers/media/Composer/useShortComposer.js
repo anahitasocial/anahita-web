@@ -37,7 +37,7 @@ const useShortComposer = ({
 }) => {
   const base = useComposer({ actor, open, withBluesky: true });
   const {
-    nodeInfo, mobile, choices, goesOut, goesToBluesky,
+    nodeInfo, mobile, choices, goesOut, goesToBluesky, onBluesky,
   } = base;
 
   const [body, setBody, clearDraft] = useDraft(actor.id);
@@ -81,9 +81,10 @@ const useShortComposer = ({
     photosReady,
     hasVideo: Boolean(video),
   });
-  // Where a note of a thread ends, where the post goes (roadmap rows 126
-  // and 179): 300 when it goes to Bluesky, else 500.
-  const noteLimit = threadSplit.limitFor({ goesToBluesky, goesToFediverse: goesOut });
+  // Where a note of a thread ends (roadmap rows 126 and 179): 300 for
+  // somebody connected to Bluesky, whatever the audience, as for a reply;
+  // else 500.
+  const noteLimit = threadSplit.limitFor({ goesToBluesky: onBluesky, goesToFediverse: goesOut });
   // Any note longer than that (roadmap row 144): split, shortened, or made
   // an article before it can go on.
   const tooLong = threadSplit.lengthOf(text) > noteLimit ||

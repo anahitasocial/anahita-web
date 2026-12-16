@@ -62,22 +62,33 @@ const useOnFediverse = (viewer) => {
   return onFediverse;
 };
 
-// Whether the viewer has connected their Bluesky account, asked once and
-// remembered in the same way.
-let knownBluesky = { viewerId: 0, asked: null };
+// Whether the viewer has connected their Bluesky account, remembered in the
+// same way. Asked again where told to (the composer, each time it opens), so
+// that a page left open a long while says what is true now. A question that
+// fails is not remembered: the answer stays the last one that came, and the
+// next ask asks again.
+let knownBluesky = { viewerId: 0, asked: null, last: false };
 
-const askBluesky = (viewerId) => {
-  if (knownBluesky.viewerId !== viewerId || !knownBluesky.asked) {
-    knownBluesky = {
-      viewerId,
-      asked: api.federation.blueskySettings()
-        .then((result) => {
-          return Boolean(result.data && result.data.connected && !result.data.broken);
-        })
-        .catch(() => {
-          return false;
-        }),
-    };
+const askBluesky = (viewerId, fresh = false) => {
+  if (knownBluesky.viewerId !== viewerId) {
+    knownBluesky = { viewerId, asked: null, last: false };
+  }
+  if (fresh || !knownBluesky.asked) {
+    const asking = api.federation.blueskySettings()
+      .then((result) => {
+        const connected = Boolean(result.data && result.data.connected && !result.data.broken);
+        if (knownBluesky.viewerId === viewerId) {
+          knownBluesky.last = connected;
+        }
+        return connected;
+      })
+      .catch(() => {
+        if (knownBluesky.viewerId === viewerId && knownBluesky.asked === asking) {
+          knownBluesky.asked = null;
+        }
+        return knownBluesky.viewerId === viewerId ? knownBluesky.last : false;
+      });
+    knownBluesky.asked = asking;
   }
 
   return knownBluesky.asked;
@@ -86,15 +97,23 @@ const askBluesky = (viewerId) => {
 // Told by the settings page when the viewer connects or disconnects.
 export const rememberOnBluesky = (connected) => {
   if (knownBluesky.viewerId) {
-    knownBluesky = { viewerId: knownBluesky.viewerId, asked: Promise.resolve(Boolean(connected)) };
+    knownBluesky = {
+      viewerId: knownBluesky.viewerId,
+      asked: Promise.resolve(Boolean(connected)),
+      last: Boolean(connected),
+    };
   } else {
-    knownBluesky = { viewerId: 0, asked: null };
+    knownBluesky = { viewerId: 0, asked: null, last: false };
   }
 };
 
-export const useOnBluesky = (viewer) => {
+// `fresh`, where given, asks again each time it turns true: the composer's
+// `open`. Until the answer comes, the last one known.
+export const useOnBluesky = (viewer, fresh = false) => {
   const viewerId = (viewer && viewer.id) || 0;
-  const [onBluesky, setOnBluesky] = useState(false);
+  const [onBluesky, setOnBluesky] = useState(() => {
+    return Boolean(viewerId) && knownBluesky.viewerId === viewerId && knownBluesky.last;
+  });
 
   useEffect(() => {
     let current = true;
@@ -104,7 +123,7 @@ export const useOnBluesky = (viewer) => {
       return undefined;
     }
 
-    askBluesky(viewerId).then((connected) => {
+    askBluesky(viewerId, fresh).then((connected) => {
       if (current) {
         setOnBluesky(connected);
       }
@@ -113,7 +132,7 @@ export const useOnBluesky = (viewer) => {
     return () => {
       current = false;
     };
-  }, [viewerId]);
+  }, [viewerId, fresh]);
 
   return onBluesky;
 };

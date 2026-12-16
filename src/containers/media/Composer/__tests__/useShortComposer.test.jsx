@@ -4,6 +4,7 @@ import {
 } from 'vitest';
 
 import api from '../../../../api';
+import audience from '../../../../utils/audience';
 import sendShort from '../sendShort';
 import useShortComposer from '../useShortComposer';
 import { drawHook, settle, storeOf } from './drawHook';
@@ -129,6 +130,38 @@ describe('useShortComposer', () => {
     type('x'.repeat(301));
     expect(hook.result.current.canGoOn).toBe(false);
     expect(hook.result.current.split.canSplit).toBe(true);
+  });
+
+  // Whatever the audience: chosen after the words, Public must not find
+  // them too long for Bluesky.
+  it('holds a note to 300 for somebody on Bluesky, whatever the audience', async () => {
+    api.federation.blueskySettings.mockResolvedValue({ data: { connected: true } });
+    audience.remember(viewer, viewer, 'followers');
+    draw();
+    await settle();
+    expect(hook.result.current.choices.access).toBe('followers');
+    expect(hook.result.current.goesToBluesky).toBe(false);
+    expect(hook.result.current.noteLimit).toBe(300);
+  });
+
+  // A page left open a long while: asked again as it opens, and a question
+  // that failed is not taken for an answer.
+  it('asks of Bluesky again as it opens, a failure not remembered', async () => {
+    api.federation.blueskySettings.mockRejectedValueOnce(new Error('offline'));
+    api.federation.blueskySettings.mockResolvedValue({ data: { connected: true } });
+    draw();
+    await settle();
+    expect(hook.result.current.noteLimit).toBe(500);
+    draw({ open: false });
+    await settle();
+    draw({ open: true });
+    await settle();
+    expect(hook.result.current.noteLimit).toBe(300);
+    draw({ open: false });
+    api.federation.blueskySettings.mockRejectedValueOnce(new Error('offline'));
+    draw({ open: true });
+    await settle();
+    expect(hook.result.current.noteLimit).toBe(300);
   });
 
   it('takes no words alone where the profile takes no notes', () => {

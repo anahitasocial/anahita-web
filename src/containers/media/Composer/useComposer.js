@@ -40,7 +40,7 @@ const useComposer = ({ actor, open, withBluesky = false }) => {
   // when it will not. And to Bluesky, where the writer has connected their
   // account there. Without a viewer, Bluesky is not asked.
   const onFediverse = useOnFediverse(viewer);
-  const onBluesky = useOnBluesky(withBluesky ? viewer : null);
+  const onBluesky = useOnBluesky(withBluesky ? viewer : null, open);
   const own = actor.id === viewer.id;
   const isPublic = choices.access === 'public';
 
@@ -63,6 +63,10 @@ const useComposer = ({ actor, open, withBluesky = false }) => {
     goesOut: onFediverse && own && isPublic,
     staysHere: onFediverse && own && !isPublic,
     goesToBluesky: onBluesky && own && isPublic,
+    // Connected to Bluesky, whatever the audience: a note is kept to
+    // Bluesky's length from the first word, so that a choice made after
+    // writing never sends it there too long.
+    onBluesky: onBluesky && own,
     alertSuccess: (message) => {
       dispatch(actions.app.alert.success(message));
     },

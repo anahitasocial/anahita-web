@@ -2825,13 +2825,14 @@ draws nothing (`utils/federation.js#isAbsent`).
    are shown as any replies are, each under the one before. Its notes may
    have a GIF or a video, sent the same way (`{ thread, firstNote }`,
    `VideoReplyOnTheWay` with `threadAfter` and `more`). Under each
-   note's words is how much room is left of its 500, or of 300 where the
-   post goes to Bluesky (roadmap rows 126, 144 and 179, `Composer/useThreadSplit.js`, `utils/threadSplit.js`), counted down
+   note's words is how much room is left of its 500, or of 300 for
+   somebody connected to Bluesky, whatever the audience, so that a choice
+   made after writing never sends a note there too long (roadmap rows 126, 144 and 179, `Composer/useThreadSplit.js`, `utils/threadSplit.js`), counted down
    as Bluesky's app does, a number and a ring that fills (`CharacterCount`
    in `Composer/NoteParts.jsx`), as the services count it: a link 23
    however long, a Markdown link its words (`POST_MAX` and `LINK_LENGTH` in
-   `constants/limits.js`; `BLUESKY_POST_MAX` where it goes to Bluesky, so
-   that it goes there whole, never cut with a link back to the rest; the
+   `constants/limits.js`; `BLUESKY_POST_MAX` for somebody connected, so
+   that a note goes there whole, never cut with a link back to the rest; the
    user, 2026-11-23). Past the limit it is red, and Next, Post and an edit's
    Update stop. "Add to
    thread" is offered once the last note has words, wherever the post goes.
@@ -2843,8 +2844,8 @@ draws nothing (`utils/federation.js#isAbsent`).
    with more than four photos, that the fediverse, Bluesky or both show the first
    four with a link to all of them (`PICTURES_SHOWN_MAX` in
    `constants/limits.js`). Words are never cut for Bluesky any more: a note
-   going there holds 300 (above). The count is of what is typed, Markdown's
-   marks included, a little more than Bluesky is sent.
+   going there holds 300 (above). The count is of what is typed, hashtags
+   and Markdown's marks included, a little more than Bluesky is sent.
 4. **Answering something from another server** is offered where the server
    says the viewer may (`authorized.comment`), as for any post: the reply is
    the viewer's own note and is sent to whoever it answers when the viewer
@@ -2992,7 +2993,8 @@ draws nothing (`utils/federation.js#isAbsent`).
       connected their Bluesky account:** `useReplyStaysHere` answers with
       the words to say so under the reply being written, and with nothing
       for somebody connected (`useOnBluesky`, asked once and kept up to
-      date by the settings card).
+      date by the settings card; the composer asks again each time it
+      opens, and a question that fails is not remembered).
 15. **A person's own Bluesky account** is connected in their settings,
     under Federated (`actors/Settings/Bluesky.jsx`): a handle and an app
     password, with a link to where Bluesky makes one, then "Connected as"
