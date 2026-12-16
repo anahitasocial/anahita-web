@@ -25,7 +25,8 @@ Done 2026-12-16 (UTC), in both repositories. As built:
 
 1. **Row 206's table was reshaped, not added to.** It had not been
    released, so `20261216000004_curation_recordings` itself carries the
-   window, the days and the run (`run_from`, `run_until`, `next_at`).
+   window, the days and the run (`run_starts_at`, `run_ends_at`, `next_at`;
+   `run_from` and `run_until` in the API).
 2. **`generate` without `days` makes a stopped recording,** and with only
    `every`, as row 206 sent it, records for the server's most days: what
    an outside client sends still works.
