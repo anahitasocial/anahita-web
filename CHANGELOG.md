@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Fixed
+
+- On a mobile, a link in the lightbox (the post's date, View post, its
+  writer) opens that page again, instead of going back to where the
+  lightbox was opened.
+
 ## v1.12.0 Birth, 2026-12-16
 
 Works with Anahita Services v1.18.0 or later.

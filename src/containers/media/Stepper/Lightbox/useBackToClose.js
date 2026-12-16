@@ -23,7 +23,12 @@ const useBackToClose = (onClose, enabled = true) => {
   useEffect(() => {
     if (!enabled) return undefined;
     const state = window.history.state || {};
-    window.history.pushState({ ...state, usr: { ...(state.usr || {}), lightbox: true } }, '');
+    // Back on its step already, from the post's page it led to, or the
+    // page reloaded: that step is its own, and a second would make Close
+    // and Back land on the first, and close nothing.
+    if (!isOurs(state)) {
+      window.history.pushState({ ...state, usr: { ...(state.usr || {}), lightbox: true } }, '');
+    }
     pushed.current = true;
     const onPop = () => {
       // Back from the replies over it (useSheet) lands here still.
@@ -35,10 +40,15 @@ const useBackToClose = (onClose, enabled = true) => {
     window.addEventListener('popstate', onPop);
     return () => {
       window.removeEventListener('popstate', onPop);
-      if (pushed.current) {
-        pushed.current = false;
+      // Its step is taken back only while it is the one on show. Gone
+      // from by a link in it (the post's date, View post, its writer), the
+      // page linked to is on show, and going back took the person back to
+      // where the lightbox was opened, not to the post (the user,
+      // 2026-12-16).
+      if (pushed.current && isOurs(window.history.state)) {
         window.history.back();
       }
+      pushed.current = false;
     };
   }, [enabled]);
 
