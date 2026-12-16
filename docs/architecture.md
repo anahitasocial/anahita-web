@@ -3175,9 +3175,9 @@ focus or a long press shows, not in a `title`, which a touch screen never
 shows; the words are in a `<time>` with the date in its `datetime`.
 
 Every light box, the stepper over a list of posts, a collection's viewer,
-the photo theatre and a timeline's viewer, has the post's page icon too,
-in the post's top corner (`components/ViewPostButton.jsx`): a page,
-`DescriptionOutlined`, for content of any kind, alone in the text's
+the photo theatre and a timeline's viewer, has a link to the post's page
+too, in the post's top corner (`components/ViewPostButton.jsx`): a chain
+link, `Link`, for content of any kind (the user, 2026-12-16), alone in the text's
 colour, with no outline, **View** in its tooltip and its name. In the
 stepper it is beside the ⋮, and alone for a guest, who has no menu; full
 screen, at the end of the writer's line. It is not there on the post's own

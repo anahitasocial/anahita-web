@@ -4,8 +4,9 @@ import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-// A page, for content of any kind (the user, 2026-12-14).
-import PostIcon from '@mui/icons-material/DescriptionOutlined';
+// A chain link, the way to the post's own address, for content of any
+// kind (the user, 2026-12-16; a page before, from 2026-12-14).
+import PostIcon from '@mui/icons-material/Link';
 
 import i18n from '../languages';
 import utils from '../utils';
