@@ -14,6 +14,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - A page opened for the first time shows sooner, about 0.2 s: the page
   is drawn as soon as its code has come, where React held it back behind
   its loading indicator for 0.3 s.
+- A first visit waits less for what the server says about itself
+  (NodeInfo): the app asks its own API for it, one request, where it
+  followed two, the second to another host; the two are followed still
+  where the API does not have it.
 
 ## v1.10.0 Birth, 2026-12-15
 

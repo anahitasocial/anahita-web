@@ -95,7 +95,8 @@ be self-hosted. The app loads no fonts or scripts from a CDN.
 
 Anything an operator should be able to change without rebuilding the app is
 configured in anahita-services. The app reads it at run time, mostly from the
-server's NodeInfo document (`/.well-known/nodeinfo`):
+server's NodeInfo document: `/nodeinfo/2.1` on the API, or, where that is
+not there, the one `/.well-known/nodeinfo` links to (`api/nodeInfo.js`):
 
 | Setting | Where it is set |
 | --- | --- |
