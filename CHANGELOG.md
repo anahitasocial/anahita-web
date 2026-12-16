@@ -9,7 +9,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
-Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
+## v1.12.0 Birth, 2026-12-16
+
+Works with Anahita Services v1.18.0 or later.
 
 ### Added
 
