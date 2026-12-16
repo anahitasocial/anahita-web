@@ -3205,7 +3205,10 @@ On a mobile the light box takes one step in the browser's history,
 whatever its post is laid out as, so that the back gesture closes it
 (`media/Stepper/Lightbox/useBackToClose.js`), and the replies over a
 picture one more, which Back closes first. The step's mark is in the
-router's own state, which the address carries on as it steps.
+router's own state, which the address carries on as it steps. Closed by a
+link in it (the post's date, View post, its writer), it leaves its step
+where it is, under the page linked to; back on that step, it opens on it
+and takes no second one.
 
 ### The bar on a mobile
 
