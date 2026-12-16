@@ -18,6 +18,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   (NodeInfo): the app asks its own API for it, one request, where it
   followed two, the second to another host; the two are followed still
   where the API does not have it.
+- Who is looking and what the server says about itself are asked for
+  while the language shown is still coming, where they waited for it:
+  a first visit shows its page about 0.1 s sooner.
 
 ## v1.10.0 Birth, 2026-12-15
 

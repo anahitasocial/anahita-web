@@ -58,8 +58,10 @@ const MembersOnlyGate = ({ children }) => {
   // page at once. Drawn straight away, it showed its own fallback while
   // its code loaded, and React holds back what follows a fallback until
   // 0.3 s after it appeared: the page asked for its content about 0.2 s
-  // later than it could have (banu.io, 2026-12-16).
-  const [released, setReleased] = useState(!waiting);
+  // later than it could have (banu.io, 2026-12-16). So too on the first
+  // drawing, when nothing need wait: the progress is drawn once, and the
+  // page let in after it.
+  const [released, setReleased] = useState(false);
   useEffect(() => {
     if (!waiting && !released) {
       startTransition(() => { setReleased(true); });

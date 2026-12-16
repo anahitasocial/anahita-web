@@ -330,9 +330,9 @@ and a post. Every other page's code is fetched the first time it is opened
 (`lazy` in `routes/index.jsx`, `lazyMade` for a page a function makes, as
 `Actors('groups')`), with the progress bar where it will be. The routes'
 one `Suspense` boundary is above the gates, and the first drawing
-(`src/index.jsx`) and `MembersOnlyGate` let the page in as a transition, so
-that React keeps what is on the screen until the page's code has come and
-then draws it at once: a fallback once shown makes React hold back what
+(`src/index.jsx`) and `MembersOnlyGate` let the page in as a transition,
+the gate always after drawing its progress once, so that React keeps what
+is on the screen until the page's code has come and then draws it at once: a fallback once shown makes React hold back what
 follows it for 0.3 s. Two more things wait until they are needed:
 
 - **Maps,** with leaflet: `components/Maps.jsx` (`AnahitaMap`,
@@ -346,6 +346,8 @@ follows it for 0.3 s. Two more things wait until they are needed:
   to, is in the first script. The language shown, and what it falls back
   to, is fetched before the app is first drawn (`languages/index.js`,
   `ready`, awaited in `src/index.jsx`), so nothing shows in English first.
+  The session and NodeInfo are asked for meanwhile, as soon as the store
+  is made: neither needs the language, and every page waits for both.
   The tests load them all (`loadAll`).
 
 moment's locales are taken from `moment/dist/locale/`, the copy of moment

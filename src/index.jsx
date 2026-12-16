@@ -12,6 +12,7 @@ import en from 'javascript-time-ago/locale/en';
 import { ready as languageReady } from './languages';
 import Root from './containers/Root';
 import configureStore from './store';
+import actions from './actions';
 import visitor from './utils/visitor';
 
 // Initialize the desired locales.
@@ -31,6 +32,13 @@ window.addEventListener('unhandledrejection', (event) => {
 });
 
 const store = configureStore();
+
+// Who is looking, and what this server says about itself, asked at once,
+// while the language shown is still coming: neither needs it, and every
+// page waits for both (routes/MembersOnlyGate.jsx). Asked when the app was
+// first drawn, they waited for the language too, about 0.1 s.
+store.dispatch(actions.session.read());
+store.dispatch(actions.app.readNodeInfo());
 const container = document.getElementById('root');
 const root = createRoot(container);
 

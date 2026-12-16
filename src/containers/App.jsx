@@ -145,8 +145,6 @@ const App = ({
   nodeInfo,
   adminCounts,
   isShutOut = false,
-  whoami,
-  readNodeInfo,
   readAdminCounts,
   logout,
 }) => {
@@ -167,11 +165,6 @@ const App = ({
       setSearchOpen(false);
     }
   }, [location.pathname]);
-
-  useEffect(() => {
-    whoami();
-    readNodeInfo();
-  }, []);
 
   // The number on the Administration menu entry. Read once it is known
   // that the viewer has an administration area, then every few minutes
@@ -389,8 +382,6 @@ App.propTypes = {
   children: PropTypes.node.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   logout: PropTypes.func.isRequired,
-  whoami: PropTypes.func.isRequired,
-  readNodeInfo: PropTypes.func.isRequired,
   readAdminCounts: PropTypes.func.isRequired,
   nodeInfo: NodeInfoType.isRequired,
   adminCounts: PropTypes.objectOf(PropTypes.number).isRequired,
@@ -418,12 +409,6 @@ const mapStateToProps = (state) => {
 
 function mapDispatchToProps(dispatch) {
   return {
-    whoami: () => {
-      return dispatch(actions.session.read());
-    },
-    readNodeInfo: () => {
-      return dispatch(actions.app.readNodeInfo());
-    },
     readAdminCounts: () => {
       return dispatch(actions.admin.readCounts());
     },
