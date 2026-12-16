@@ -1,9 +1,9 @@
-# A long note on Bluesky, as a thread
+# A long note on Bluesky: held to 300
 
-*Roadmap row 224, raised by the user on 2026-12-16 and done the same day.
-It follows row 179, where the web app holds a note going to Bluesky to
-300 characters, and row 219, Bluesky post edits. See the
-[roadmap](../roadmap.md) for order and dependencies.*
+*Roadmap row 224, raised by the user on 2026-12-16 and done the same day,
+then designed again that night. It follows row 179, where the web app
+holds a note going to Bluesky to 300 characters, and row 219, Bluesky post
+edits. See the [roadmap](../roadmap.md) for order and dependencies.*
 
 ## Status
 
@@ -11,11 +11,13 @@ It follows row 179, where the web app holds a note going to Bluesky to
 | --- | --- |
 | 1. The composer counts 300 for anybody connected to Bluesky, whatever the audience | ✅ |
 | 2. The composer asks whether the viewer is on Bluesky each time it opens | ✅ |
-| 3. The Bluesky service sends a note too long for one post as a thread of its own | ✅ |
-| 4. Its parts remembered: written once, deleted with it, changed with it | ✅ |
-| 5. Docs of both repositories | ✅ |
+| 3. The composer asks of a channel's own Bluesky account on the channel | ✅ |
+| 4. The services refuse a longer post on a connected profile, 422 | ✅ |
+| 5. The split of services v1.18.0 taken out, its `part` column dropped | ✅ |
+| 6. Docs of both repositories | ✅ |
 
-Done 2026-12-16 (UTC), in both repositories. As built:
+Done 2026-12-16 (UTC), in both repositories: the web app in v1.12.0 and
+on `main` after v1.12.1, the services in v1.18.1. As built:
 
 1. **Why.** A 433-character note, public, with a picture, was posted from
    a Safari tab open a long while and went to Bluesky cut, ending with a
@@ -27,26 +29,46 @@ Done 2026-12-16 (UTC), in both repositories. As built:
    sends a note there too long. The composer asks each time it opens; a
    question that fails is not remembered, and the last answer stays until
    the next (`Composer/useOnFediverse.js`, `useComposer.js`,
-   `useShortComposer.js`).
-3. **The Bluesky service** sends a note, a photo post or a video post too
-   long for one post as a thread of its own: the post itself, with its
-   pictures, video, quote or card, then the rest in parts after it, each
-   answering the one before. It splits at a paragraph, then a sentence,
-   then a space, never inside a link or a hashtag, as the web app does
-   (`bsky/split.go`, `cmd/api/handlers/out_parts.go`). Nothing is cut and
-   nothing links back. An article, a collection and a sound read here keep
-   their card; so does a channel's note from its feed.
-4. **Each part is remembered** as the post is, in `atproto_sent`, with its
-   number in `part` (0 for the post itself; migration
-   `20261216000005_atproto_sent_parts`). A write that stops partway is
-   tried again under the same names, none twice; deleting the note here
-   deletes every part there; an answer from here goes under the last part,
-   where the thread goes on. A part deleted on Bluesky is only forgotten:
-   the note stays here, whole.
-5. **A change in the first five minutes** (row 219) gives the note as many
-   parts as its words then need: the post is changed, parts are written
-   or changed, and those no longer needed are taken away.
-6. **Not tried against Bluesky itself:** the dev stack has no connected
-   Bluesky account. The service's tests cover the split, a write tried
-   again, an answer, a change and deleting; banu.io is where it is first
-   seen there.
+   `useShortComposer.js`). On a channel it asks of the channel's own
+   Bluesky account, which one of its admins connects (`useOnBluesky`'s
+   `profileId`), each profile's answer remembered.
+3. **Splitting is the writer's**, in the composer, where they choose where
+   each note ends ("Split into a thread"). The server never splits a post
+   (the user, 2026-12-16).
+4. **The services refuse** a note, a reply, a thread's notes, or the words
+   of a photo, video or audio post longer than 300 on a profile with a
+   Bluesky account connected and working, a person's or a channel's,
+   whoever the post is for, when it is written and when it is changed: 422,
+   `post_too_long`, with `max_length`, and nothing is saved. A post seen
+   only here could be made public later, and is expected to read the same
+   in both places. Articles and topics are not held to it. A post a person
+   writes on a group or an event is not held to theirs.
+5. **Who knows which profiles.** atproto-service, asked by text-, photo-
+   and video-service over the installation's own calls
+   (`GET /internal/post-limits`, `anahita-libs/servicecalls`), so that
+   nothing of Bluesky's spreads beyond the Bluesky service. Only words over
+   300 are asked about (`posts.ShortestElsewhere`, `handlers.TooLong`).
+   Without atproto-service, or while it is down, posts are held to 500 as
+   everywhere.
+
+## Different from the plan
+
+1. **The split came first.** Services v1.18.0 sent a note too long for one
+   post to Bluesky as a thread of its own, split at a paragraph, a sentence
+   or a space, each part remembered in `atproto_sent.part`. A note posted
+   as the anahita channel, whose Bluesky account the composer had not asked
+   about, went there in four parts, formatted by the server. The user
+   decided that night that the writer splits, in the composer, and the
+   services hold a connected profile to 300. v1.18.1 takes the split out;
+   migration `20261216000006_atproto_sent_parts_dropped` drops `part` and
+   forgets the parts written, which stay on Bluesky.
+2. **The limit is asked, not kept on the profile.** Keeping it on the
+   profile's node would have changed the graph's protocol and every
+   service's API reference; keeping it in Valkey would have made a cache
+   hold the rule. The user chose to ask atproto-service, as the composer
+   does.
+3. **Seen on the dev stack** with a stand-in channel, Ceres Station, whose
+   Bluesky account was on a `.test` server: a long note, an edit, a
+   thread's later note and a video's words refused with 422 on the
+   channel; a long note on a profile with no account taken. Not against
+   Bluesky itself.
