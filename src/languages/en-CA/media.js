@@ -26,6 +26,7 @@ export default {
     video: 'Video',
     audio: 'Audio',
     collection: 'Collection',
+    timeline: 'Timeline',
   },
   embed: {
     in: 'in',

@@ -18,7 +18,8 @@ import TuneIcon from '@mui/icons-material/TuneOutlined';
 
 import GadgetHeader from '../../components/GadgetHeader';
 import PictureGrid, { picturesShown } from '../../components/PictureGrid';
-import { PostRow, dividedRowsSx } from '../../components/Citations';
+import { PostRow, dividedRowsSx, kindOf } from '../../components/Citations';
+import tabIcon from '../actors/Read/tabIcons';
 import SuggestionRow from './SuggestionRow';
 import { excerptOf } from '../../components/EmbedParts';
 import MediumStepper from '../media/Stepper';
@@ -299,8 +300,14 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
                 key={`related-${item.postId}`}
                 post={item.post}
                 // The text alone, the card's whole width (the user,
-                // 2026-12-13): the row says why it is related.
+                // 2026-12-13): the row says why it is related, and a small
+                // icon before it what kind of post it is, the icon of its
+                // tab on a profile (the user, 2026-12-16).
                 avatar={false}
+                icon={tabIcon(
+                  utils.node.isAudio(item.post) ? 'audio' : utils.node.getNamespace(item.post),
+                  { color: 'action', titleAccess: kindOf(item.post) || undefined },
+                )}
                 secondary={recommendations.similarReasonText(item, answer.related, i18n.t)}
               />
             );

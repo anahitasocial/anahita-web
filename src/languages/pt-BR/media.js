@@ -26,6 +26,7 @@ export default {
     video: 'Vídeo',
     audio: 'Áudio',
     collection: 'Coleção',
+    timeline: 'Linha do tempo',
   },
   embed: {
     in: 'em',

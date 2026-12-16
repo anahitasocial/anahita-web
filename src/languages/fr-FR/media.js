@@ -23,6 +23,7 @@ export default {
     video: 'Vidéo',
     audio: 'Audio',
     collection: 'Collection',
+    timeline: 'Chronologie',
   },
   embed: {
     in: 'dans',

@@ -42,9 +42,10 @@ const ICONS = {
 };
 
 // A tab with no icon of its own has none, and is the rest of the row's size.
-const tabIcon = (tab) => {
+// `props` go to the icon: its colour, its name for a screen reader.
+const tabIcon = (tab, props = {}) => {
   const Icon = ICONS[tab];
-  return Icon ? <Icon fontSize="small" /> : undefined;
+  return Icon ? <Icon fontSize="small" {...props} /> : undefined;
 };
 
 export default tabIcon;

@@ -9,6 +9,7 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
@@ -46,6 +47,7 @@ const CitationRow = ({
   url,
   to = '',
   avatar,
+  icon = null,
   primary,
   secondary = '',
   loading = false,
@@ -72,6 +74,8 @@ const CitationRow = ({
           <ListItemAvatar>
             {loading ? <Skeleton variant="circular" width={40} height={40} /> : avatar}
           </ListItemAvatar>}
+        {avatar === false && icon &&
+          <ListItemIcon sx={{ minWidth: 32 }}>{icon}</ListItemIcon>}
         <ListItemText
           primary={loading ? <Skeleton width="70%" /> : primary}
           secondary={loading ? <Skeleton width="40%" /> : secondary}
@@ -94,6 +98,8 @@ CitationRow.propTypes = {
   to: PropTypes.string,
   // Its picture; false for none, the text the row's whole width.
   avatar: PropTypes.oneOfType([PropTypes.node, PropTypes.oneOf([false])]),
+  // With no picture, a small icon before the text.
+  icon: PropTypes.node,
   primary: PropTypes.node,
   secondary: PropTypes.node,
   // Still being read: its place is kept, the same height.
@@ -194,6 +200,7 @@ const KINDS = {
   photos: 'photo',
   videos: 'video',
   collections: 'collection',
+  timelines: 'timeline',
 };
 
 export const kindOf = (post) => {
@@ -206,7 +213,7 @@ export const kindOf = (post) => {
 // under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
 // @rastin" (the user, 2026-12-07).
 const PostRow = ({
-  post, menu = null, secondary = '', avatar = null,
+  post, menu = null, secondary = '', avatar = null, icon = null,
 }) => {
   const author = getAuthor(post);
   return (
@@ -214,8 +221,10 @@ const PostRow = ({
       url={getURL(post)}
       to={getURL(post)}
       avatar={avatar === null ? author && <ActorAvatar actor={author} /> : avatar}
+      icon={icon}
       primary={post.title || excerptOf(post.content, 160)}
-      secondary={secondary || [kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
+      // The kind's word only where no icon says it already.
+      secondary={secondary || [!icon && kindOf(post), author && whoIs(author)].filter(Boolean).join(' · ')}
       menu={menu}
     />
   );
@@ -231,6 +240,9 @@ PostRow.propTypes = {
   // In place of its author's photo; false for none, the text the row's
   // whole width (Related.jsx).
   avatar: PropTypes.oneOfType([PropTypes.node, PropTypes.oneOf([false])]),
+  // With no photo, a small icon before the text: what kind of post it is
+  // (Related.jsx).
+  icon: PropTypes.node,
 };
 
 // The addresses a text cites, each once, in the order they come: every

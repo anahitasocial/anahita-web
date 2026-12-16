@@ -26,6 +26,7 @@ export default {
     video: 'Video',
     audio: 'Audio',
     collection: 'Colección',
+    timeline: 'Cronología',
   },
   embed: {
     in: 'en',

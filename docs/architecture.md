@@ -1238,7 +1238,11 @@ a request that fails as it does without the service
    at most, and with fewer the full rows there are, never one half full
    (`picturesShown`; the user, 2026-12-13), each opening its post, and up
    to three of other kinds (`kind=other`) are rows under it, their text
-   alone, with no picture (`avatar={false}`). A photo behind a content
+   with no picture (`avatar={false}`) and a small icon before it of what
+   kind of post each is, the icon of its tab on a profile
+   (`actors/Read/tabIcons.jsx`), its name for a screen reader; the word
+   for the kind is then left out of the line under it (the user,
+   2026-12-16). A photo behind a content
    warning is not in the grid; when none of them is a picture, the photos
    are rows too. See all, when there are more, opens every
    one of them, a hundred at most, by how related they are, whatever their

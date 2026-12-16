@@ -35,6 +35,8 @@ Works with Anahita Services v1.18.0 or later.
 
 ### Changed
 
+- Related posts' rows begin with a small icon of what kind of post each
+  is, the icon of its tab on a profile: a note, an article, a video.
 - Single on and off choices are switches, as on a mobile: Publish when
   done, Include replies, And profiles I follow, Hide notifications, Show
   map, Open to the host's followers, and forwarding a report to its
