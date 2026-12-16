@@ -28,6 +28,7 @@ import collectionKinds from '../../../utils/collectionKinds';
 import kinds from '../../../utils/postKinds';
 import CollectionItems from '../../collections/Items';
 import PublishDraft, { DraftChip } from '../../collections/PublishDraft';
+import Recording from '../../collections/Recording';
 import useLocations from '../../locations/useLocations';
 
 const { getPortraitURL, getCoverURL } = utils.node;
@@ -80,6 +81,10 @@ const MediaReadView = ({
       <>
         {/* A draft collection, said so (roadmap row 66, decision 50). */}
         {isDraft && <DraftChip medium={medium} />}
+        {/* A timeline gathering until its end, for whoever may change
+            it (roadmap row 206). */}
+        {canEdit && namespace === 'timelines' && !utils.federation.isRemote(medium) &&
+          <Recording medium={medium} />}
         {canEdit && medium.access && <Access medium={medium} />}
       </>
     ),

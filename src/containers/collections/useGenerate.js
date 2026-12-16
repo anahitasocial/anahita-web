@@ -32,6 +32,16 @@ export const timesProblem = (start, end, now = new Date()) => {
   return '';
 };
 
+// Why a recording cannot be asked for, or '': its end further ahead than
+// the server's days (roadmap row 206).
+export const recordingProblem = (end, days, now = new Date()) => {
+  const until = toServer(end);
+  if (!until || !days) {
+    return '';
+  }
+  return new Date(until) - now > days * 24 * 60 * 60 * 1000 ? 'too_far' : '';
+};
+
 // An auto-generated timeline (roadmap row 203): the posts a custom feed's
 // terms find between a start and an end, gathered into it as it is made.
 // The terms are a custom feed's definition, made and checked by the feeds'
@@ -39,10 +49,13 @@ export const timesProblem = (start, end, now = new Date()) => {
 // timeline may gather are one and the same (the user, 2026-12-09):
 // hashtags and locations, any of them matching, and kinds of post. While
 // they are sound, how many posts they would gather is asked of the server,
-// once they rest.
+// once they rest. With an end still to come, it may keep recording until
+// then, hourly or daily, as the server allows (roadmap row 206).
 //
 //   const generate = useGenerate(ns, on);
 //   generate.sent   // what Add sends as `generate`, or null
+//   generate.ways   // the ways the server lets it keep recording, or []
+//   generate.mayRecord // an end still to come: a way may be chosen
 const useGenerate = (ns, on) => {
   const [hashtags, setHashtags] = useState([]);
   const [locations, setLocations] = useState([]);
@@ -52,6 +65,9 @@ const useGenerate = (ns, on) => {
   // { count, tooMany }, or null while it is counted or cannot be.
   const [found, setFound] = useState(null);
   const [counting, setCounting] = useState(false);
+  // What the server allows a recording, { every, days }, read once.
+  const [limits, setLimits] = useState(null);
+  const [every, setEvery] = useState('once');
 
   const definition = customFeeds.complete({
     filters: {
@@ -61,10 +77,37 @@ const useGenerate = (ns, on) => {
     },
     match: customFeeds.MATCH_ANY,
   });
+  // Recording is for an end still to come, in a way the server offers.
+  const until = toServer(end);
+  const ways = limits ? limits.every : [];
+  const mayRecord = Boolean(until) && new Date(until) > new Date();
+  const recording = mayRecord && ways.includes(every) ? every : '';
   // Nothing narrowing it is too broad: the server would say so too.
-  const problem = customFeeds.problem(definition) || timesProblem(start, end);
-  const sent = problem ? null : { definition, start: toServer(start), end: toServer(end) };
-  const key = sent ? JSON.stringify(sent) : '';
+  const problem = customFeeds.problem(definition) || timesProblem(start, end) ||
+    (recording ? recordingProblem(end, limits.days) : '');
+  const terms = problem ? null : { definition, start: toServer(start), end: until };
+  const sent = terms && recording ? { ...terms, every: recording } : terms;
+  // Counted by its terms and times alone: how often is not counted.
+  const key = terms ? JSON.stringify(terms) : '';
+
+  useEffect(() => {
+    if (!on || limits) {
+      return undefined;
+    }
+    let current = true;
+    apis[ns].recordingLimits().then(({ data }) => {
+      if (current) {
+        setLimits({ every: data.every || [], days: data.days || 0 });
+      }
+    }).catch(() => {
+      if (current) {
+        setLimits({ every: [], days: 0 });
+      }
+    });
+    return () => {
+      current = false;
+    };
+  }, [ns, on, limits]);
 
   useEffect(() => {
     setFound(null);
@@ -111,6 +154,11 @@ const useGenerate = (ns, on) => {
     setStart,
     end,
     setEnd,
+    ways,
+    mayRecord,
+    every: recording || 'once',
+    setEvery,
+    days: limits ? limits.days : 0,
     problem,
     found,
     counting,

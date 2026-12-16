@@ -2216,6 +2216,17 @@ custom feed form's own (`feeds/TermsFields.jsx`, used by `FormFilters.jsx`
 too), and the terms a feed's definition made by `utils/customFeeds`, so a
 change to a feed's terms is a change to both. A collection is made empty.
 
+**Gather** under the times (roadmap row 206) keeps it recording until its
+end: Once, Every hour or Every day, of what the server allows (`GET
+/timelines/recording`, read once the dialog's Auto-generate is ticked).
+It is there from the start, so nothing moves, and chosen once the end is
+still to come; an end further ahead than the server's days says so under
+the terms (`recordingProblem` in `useGenerate.js`), and `every` is sent
+with the rest. On the timeline's page, whoever may change it sees
+**Recording** beside its date; pressed, it says how often and until
+when, and **Stop** ends it, what it gathered staying
+(`collections/Recording.jsx`; `GET` and `DELETE /timelines/:id/recording`).
+
 ### Taking a post out of a collection
 
 On a collection's page, a post's ⋮ has **Remove**, for

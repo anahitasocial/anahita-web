@@ -109,7 +109,27 @@ export default {
     count_other: '{{count}} posts will be gathered.',
     count_zero: 'No posts match yet.',
     tooMany: 'More than 100 posts. Narrow the hashtags, locations or dates.',
+    every: {
+      label: 'Gather',
+      once: 'Once',
+      hourly: 'Every hour',
+      daily: 'Every day',
+    },
+    tooFar_one: 'A timeline that keeps gathering ends within {{count}} day.',
+    tooFar_other: 'A timeline that keeps gathering ends within {{count}} days.',
     make: 'Generate',
+  },
+  // A timeline that keeps gathering until its end (roadmap row 206), for
+  // whoever may change it.
+  recording: {
+    chip: 'Recording',
+    title: 'Recording',
+    hourly: 'It gathers new posts every hour until {{end}}.',
+    daily: 'It gathers new posts every day until {{end}}.',
+    kept: 'If you stop it, what it gathered stays.',
+    stop: 'Stop',
+    stopped: 'Recording stopped',
+    failed: 'That didn’t work. Try again.',
   },
   items: {
     empty: 'No posts in it yet',

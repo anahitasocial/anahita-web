@@ -100,10 +100,28 @@ const collections = (ns) => {
     return axios.post(`/${ns}/${owner.id}/`, fields);
   };
 
+  // A timeline that keeps recording until its end (roadmap row 206): what
+  // the server allows, { every, days }; one timeline's, { every, end,
+  // next }, for whoever may change it; and stopping it.
+  const recordingLimits = () => {
+    return axios.get(`/${ns}/recording`);
+  };
+
+  const readRecording = (id) => {
+    return axios.get(`/${ns}/${id}/recording`);
+  };
+
+  const stopRecording = (id) => {
+    return axios.delete(`/${ns}/${id}/recording`);
+  };
+
   return {
     browseItems,
     previewGenerate,
     addGenerated,
+    recordingLimits,
+    readRecording,
+    stopRecording,
     putItem,
     deleteItemFrom,
     editOrder,

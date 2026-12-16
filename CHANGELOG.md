@@ -9,6 +9,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+Needs Anahita Services with timeline recording (Embryo, after v1.17.4).
+
+### Added
+
+- An auto-generated timeline whose end is still to come can keep
+  gathering until then, every hour or every day, as its maker chooses
+  under Gather and the server allows. On its page its maker sees
+  Recording, and can stop it.
+
 ## v1.11.0 Birth, 2026-12-15
 
 Works with Anahita Services v1.17.3 or later.

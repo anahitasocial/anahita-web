@@ -12,6 +12,7 @@ import apis from '../../../api';
 import i18n from '../../../languages';
 import AddCollection, { mayMake } from '../AddCollection';
 import PublishDraft, { DraftChip } from '../PublishDraft';
+import Recording from '../Recording';
 
 // The server, played by the test.
 vi.mock('../../../api', () => {
@@ -26,6 +27,9 @@ vi.mock('../../../api', () => {
         add: vi.fn(),
         addGenerated: vi.fn(),
         previewGenerate: vi.fn(),
+        recordingLimits: vi.fn(() => { return Promise.resolve({ data: { every: ['hourly', 'daily'], days: 10 } }); }),
+        readRecording: vi.fn(),
+        stopRecording: vi.fn(),
       },
     },
   };
@@ -275,6 +279,12 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(document.querySelector('[role=status]').textContent)
       .toBe(i18n.t('timelines:generate.narrow'));
     expect(apis.timelines.previewGenerate).not.toHaveBeenCalled();
+    // How often it gathers, there from the start so that nothing moves, and
+    // chosen once its end is still to come (roadmap row 206).
+    await settle();
+    const gather = [...document.querySelectorAll('[role=dialog] [role=combobox]')]
+      .find((each) => { return each.getAttribute('aria-disabled') === 'true'; });
+    expect(gather).toBeTruthy();
   });
 
   it('publishes a draft, then reads it again', async () => {
@@ -302,5 +312,38 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(actions.collections.read).not.toHaveBeenCalled();
     expect(dispatched).toEqual([{ type: 'ALERT_ERROR', message: i18n.t('collections:draft.failed') }]);
     expect(buttonNamed(i18n.t('collections:draft.publish')).disabled).toBe(false);
+  });
+
+  // THE RULE THIS GUARDS (roadmap row 206): whoever may change a timeline that
+  // keeps recording sees it, and can stop it; one that is not, shows nothing.
+  describe('a recording timeline', () => {
+    const timeline = { id: 30, type: 'node.medium.curation-service.timeline.v1' };
+
+    it('says so, and stops when asked', async () => {
+      apis.timelines.readRecording.mockResolvedValue({
+        data: { every: 'hourly', end: '2026-12-18T05:00:00Z', next: '2026-12-16T06:00:00Z' },
+      });
+      apis.timelines.stopRecording.mockResolvedValue({});
+      draw(<Recording medium={timeline} />);
+      await settle();
+
+      const chip = [...document.querySelectorAll('[role=button]')]
+        .find((each) => { return each.textContent === i18n.t('timelines:recording.chip'); });
+      expect(chip).toBeTruthy();
+      act(() => { chip.click(); });
+      await settle();
+      act(() => { buttonNamed(i18n.t('timelines:recording.stop')).click(); });
+      await settle();
+
+      expect(apis.timelines.stopRecording).toHaveBeenCalledWith(30);
+      expect(document.body.textContent).not.toContain(i18n.t('timelines:recording.chip'));
+    });
+
+    it('shows nothing when it is not recording', async () => {
+      apis.timelines.readRecording.mockRejectedValue(new Error('404'));
+      draw(<Recording medium={timeline} />);
+      await settle();
+      expect(document.body.textContent).not.toContain(i18n.t('timelines:recording.chip'));
+    });
   });
 });

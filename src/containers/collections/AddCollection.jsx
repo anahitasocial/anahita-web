@@ -47,6 +47,9 @@ const countLine = (ns, generate) => {
   if (generate.problem === 'too_broad') {
     return i18n.t(`${ns}:generate.narrow`);
   }
+  if (generate.problem === 'too_far') {
+    return i18n.t(`${ns}:generate.tooFar`, { count: generate.days });
+  }
   if (generate.problem) {
     return i18n.t(`${ns}:generate.times`);
   }
@@ -61,7 +64,8 @@ const countLine = (ns, generate) => {
 
 // What an auto-generated timeline gathers: a start and an end, then the
 // custom feeds' own fields for its terms (feeds/TermsFields.jsx), and how
-// many posts they gather.
+// many posts they gather. With an end still to come, how often it keeps
+// gathering until then, of what the server allows (roadmap row 206).
 const GenerateFields = ({ ns, generate, disabled }) => {
   return (
     <Stack spacing={2} sx={{ mt: 2 }}>
@@ -87,6 +91,24 @@ const GenerateFields = ({ ns, generate, disabled }) => {
           slotProps={{ inputLabel: { shrink: true } }}
         />
       </Stack>
+      {generate.ways.length > 0 &&
+        <TextField
+          select
+          fullWidth
+          label={i18n.t(`${ns}:generate.every.label`)}
+          value={generate.every}
+          // There from the start, so nothing moves; chosen once the end
+          // is still to come.
+          disabled={disabled || !generate.mayRecord}
+          onChange={(event) => { generate.setEvery(event.target.value); }}
+        >
+          <MenuItem value="once">{i18n.t(`${ns}:generate.every.once`)}</MenuItem>
+          {generate.ways.map((way) => {
+            return (
+              <MenuItem key={way} value={way}>{i18n.t(`${ns}:generate.every.${way}`)}</MenuItem>
+            );
+          })}
+        </TextField>}
       <HashtagsField
         value={generate.hashtags}
         onChange={generate.setHashtags}

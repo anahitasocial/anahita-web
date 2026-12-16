@@ -1,4 +1,4 @@
-import { timesProblem, toServer } from '../useGenerate';
+import { recordingProblem, timesProblem, toServer } from '../useGenerate';
 
 // THE RULE THIS GUARDS (roadmap row 203): an auto-generated timeline's
 // times are sent as the server reads them, RFC 3339 in UTC, and only a
@@ -19,5 +19,18 @@ describe('an auto-generated timeline\'s times', () => {
     expect(timesProblem('2026-07-10T09:00', '2026-07-10T17:00', now)).toBe('');
     // An end still to come gathers what was posted so far.
     expect(timesProblem('2026-12-01T09:00', '2027-01-01T09:00', now)).toBe('');
+  });
+});
+
+// THE RULE THIS GUARDS (roadmap row 206): a timeline that keeps recording
+// ends no further ahead than the server's days.
+describe('a recording timeline\'s end', () => {
+  const now = new Date('2026-12-09T12:00:00Z');
+
+  it('is within the days the server allows', () => {
+    expect(recordingProblem('2026-12-18T12:00:00Z', 10, now)).toBe('');
+    expect(recordingProblem('2026-12-20T12:00:00Z', 10, now)).toBe('too_far');
+    // Before the server has said, nothing is held against it.
+    expect(recordingProblem('2026-12-20T12:00:00Z', 0, now)).toBe('');
   });
 });
