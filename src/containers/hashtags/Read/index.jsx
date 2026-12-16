@@ -16,7 +16,6 @@ import HashtagsType from '../../../proptypes/Hashtags';
 import PersonType from '../../../proptypes/Person';
 
 import HashtagMenu from '../Menu';
-import Progress from '../../../components/Progress';
 import Inbounds from '../../inbounds';
 import FollowHashtag from '../../feeds/FollowHashtag';
 import customFeeds from '../../../utils/customFeeds';
@@ -39,13 +38,14 @@ const HashtagsRead = (props) => {
     readHashtag(aliasParam);
   }, [aliasParam]);
 
-  if (isFetching) {
-    return (
-      <Progress />
-    );
-  }
+  // Drawn at once, from the name in the address, and its posts asked for
+  // with the hashtag, by that name: they no longer wait for its id. The
+  // hashtag's own details come in when it has been read.
+  const isRead = !isFetching && hashtag.id > 0 &&
+    String(hashtag.alias).toLowerCase() === String(aliasParam).toLowerCase();
+  const shown = isRead ? hashtag : { ...HashtagDefault, alias: aliasParam, name: aliasParam };
 
-  if (error !== '') {
+  if (!isFetching && error !== '') {
     return (
       <Navigate to="/404/" replace />
     );
@@ -64,13 +64,13 @@ const HashtagsRead = (props) => {
           }
           title={
             <Typography variant="h6">
-              {hashtag.name}
+              {shown.name}
             </Typography>
           }
           subheader={i18n.t('inbounds:count', {
             count: inboundsCount,
           })}
-          action={(canAdminister || permissions.report.canAdd(viewer, hashtag)) &&
+          action={isRead && (canAdminister || permissions.report.canAdd(viewer, hashtag)) &&
             <HashtagMenu
               hashtag={hashtag}
               viewer={viewer}
@@ -78,12 +78,12 @@ const HashtagsRead = (props) => {
             />}
         />
         {/* Following a hashtag is keeping a feed of it on the home page. */}
-        {isAuthenticated && hashtag.id > 0 &&
+        {isAuthenticated && isRead &&
           <CardActions sx={{ justifyContent: 'flex-end' }}>
             <FollowHashtag tag={customFeeds.cleanHashtag(hashtag.alias || hashtag.name)} />
           </CardActions>}
       </Card>
-      {hashtag.id > 0 && <Inbounds tag={hashtag} />}
+      <Inbounds key={aliasParam} tag={{ ...HashtagDefault, alias: aliasParam }} />
     </>
   );
 };

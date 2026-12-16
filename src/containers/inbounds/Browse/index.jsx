@@ -58,19 +58,21 @@ const InboundsBrowse = ({
 }) => {
   const { classes } = useStyles();
 
+  // A hashtag is named by its name until it has an id (api/inbounds.js).
+  const tagKey = tag.id || tag.alias;
   const list = useMemo(() => {
     const tagged = actions.inbounds(tag);
     return {
       browse: tagged.browse,
       reset: tagged.reset,
     };
-  }, [tag.id]);
+  }, [tagKey]);
 
   const { items, hasMore, next } = useBrowse({
     ...list,
     select,
     params: { tag, sort },
-    queryKey: `${tag.id}|${sort}`,
+    queryKey: `${tagKey}|${sort}`,
   });
 
   return (
