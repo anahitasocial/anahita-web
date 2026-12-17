@@ -15,6 +15,8 @@ import Progress from '../../../components/Progress';
 import { App as APP } from '../../../constants';
 
 import useBrowse from '../../browse/useBrowse';
+import usePostStepper from '../../media/usePostStepper';
+import LikeAnywhere from '../../likes/controls/LikeAnywhere';
 import utils from '../../../utils/node';
 
 const {
@@ -75,30 +77,37 @@ const InboundsBrowse = ({
     queryKey: `${tagKey}|${sort}`,
   });
 
+  // A tagged post opens in the light box over the list, which stays where
+  // it was left (usePostStepper).
+  const { viewerFor, stepper } = usePostStepper(items, { namespace: 'inbounds', like: LikeAnywhere });
+
   return (
-    <InfiniteScroll
-      dataLength={items.allIds.length}
-      next={next}
-      hasMore={hasMore}
-      loader={
-        <Progress key="items-progress" />
+    <>
+      {stepper}
+      <InfiniteScroll
+        dataLength={items.allIds.length}
+        next={next}
+        hasMore={hasMore}
+        loader={
+          <Progress key="items-progress" />
       }
-    >
-      <Masonry>
-        {items.allIds.map((itemId) => {
-          const node = items.byId[itemId];
-          const key = `node_${node.id}`;
-          return (
-            <div key={key} className={classes.card}>
-              {utils.isActor(node) &&
+      >
+        <Masonry>
+          {items.allIds.map((itemId) => {
+            const node = items.byId[itemId];
+            const key = `node_${node.id}`;
+            return (
+              <div key={key} className={classes.card}>
+                {utils.isActor(node) &&
                 <ActorCard actor={node} />}
-              {utils.isMedium(node) &&
-                <MediumNode medium={node} />}
-            </div>
-          );
-        })}
-      </Masonry>
-    </InfiniteScroll>
+                {utils.isMedium(node) &&
+                <MediumNode medium={node} handleView={viewerFor(node)} />}
+              </div>
+            );
+          })}
+        </Masonry>
+      </InfiniteScroll>
+    </>
   );
 };
 

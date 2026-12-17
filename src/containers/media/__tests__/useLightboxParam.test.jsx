@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 
-import useLightboxParam from '../useLightboxParam';
+import useLightboxParam, { pageOf } from '../useLightboxParam';
 
 // The post open in the lightbox, in the address (the user, 2026-12-11).
 describe('useLightboxParam', () => {
@@ -73,5 +73,21 @@ describe('useLightboxParam', () => {
     expect(result.id).toBe(7);
     expect(result.photo).toBe(2);
     expect(where.search).toBe('?lightbox=42');
+  });
+});
+
+// THE RULE THIS GUARDS (the user, 2026-12-17): opening, stepping and
+// closing the light box over a list leaves the reader where they were in
+// it; the routes take the page to its top only when the page changes.
+describe('pageOf', () => {
+  it('is the same page with the light box open or closed over it', () => {
+    const page = pageOf('/search', '?q=ceres');
+    expect(pageOf('/search', '?q=ceres&lightbox=41')).toBe(page);
+    expect(pageOf('/search', '?q=ceres&lightbox=41&photo=2')).toBe(page);
+  });
+
+  it('is another page with another search or path', () => {
+    expect(pageOf('/search', '?q=tycho')).not.toBe(pageOf('/search', '?q=ceres'));
+    expect(pageOf('/hashtags/ceres', '')).not.toBe(pageOf('/search', ''));
   });
 });

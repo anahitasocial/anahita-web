@@ -8,6 +8,7 @@ import tabIcon from '../../actors/Read/tabIcons';
 import EmptyList from '../../../components/EmptyList';
 import Masonry from '../../../components/BreakpointMasonry';
 import MediaListItem from './ListItem';
+import collectionKinds from '../../../utils/collectionKinds';
 import Progress from '../../../components/Progress';
 import PersonType from '../../../proptypes/Person';
 import MediaType from '../../../proptypes/Media';
@@ -69,6 +70,10 @@ const MediaList = ({
   }
 
   const cards = cardsOf(items, pinned, drafts);
+  // A post's title and words open it in the light box too, as its
+  // pictures do, and the list stays where it was left (the user,
+  // 2026-12-17). A collection or a timeline opens its own page.
+  const opensInView = !collectionKinds.isKind(namespace);
 
   return (
     <InfiniteScroll
@@ -89,6 +94,7 @@ const MediaList = ({
                 medium={node}
                 viewer={viewer}
                 handleView={handleView}
+                opensInView={opensInView}
                 pinned={isPinned}
               />
             </div>

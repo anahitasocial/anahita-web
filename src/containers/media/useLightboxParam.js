@@ -12,6 +12,17 @@ import { useSearchParams } from 'react-router-dom';
 export const LIGHTBOX_PARAM = 'lightbox';
 export const PHOTO_PARAM = 'photo';
 
+// The page an address shows, without the light box open over it: opening,
+// stepping and closing it change the address, and must not take the page
+// back to its top, where the reader would lose their place in a long list
+// (routes/index.jsx; the user, 2026-12-17).
+export const pageOf = (pathname, search) => {
+  const params = new URLSearchParams(search || '');
+  params.delete(LIGHTBOX_PARAM);
+  params.delete(PHOTO_PARAM);
+  return `${pathname}?${params.toString()}`;
+};
+
 // An id as the API gives it, a number, where the address has one.
 const idOf = (word) => {
   if (!word) return null;

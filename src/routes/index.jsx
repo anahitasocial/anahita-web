@@ -16,6 +16,7 @@ import AuthenticatedRoute from './AuthenticatedRoute';
 import PostDialog from './PostDialog';
 import analytics from '../utils/analytics';
 import Progress from '../components/Progress';
+import { pageOf } from '../containers/media/useLightboxParam';
 
 import HomePage from '../containers/home';
 import AgreementsGate from './AgreementsGate';
@@ -617,6 +618,7 @@ const AppRoutes = () => {
   // showing, and it keeps its place while the post is open, and after.
   const background = location.state && location.state.background;
   const lastBackground = useRef(null);
+  const lastPage = useRef(null);
 
   useEffect(() => {
     pageview.current(location.pathname + location.search);
@@ -630,7 +632,14 @@ const AppRoutes = () => {
     // in the same place on the page.
     const stays = location.state && location.state.keepPlace;
 
-    if (!background && !returned && !stays) {
+    // The same page still, with the light box opened, stepped or closed
+    // over it, or Back from its step in the history: the list stays where
+    // the reader left it.
+    const page = pageOf(location.pathname, location.search);
+    const samePage = lastPage.current === page;
+    lastPage.current = page;
+
+    if (!background && !returned && !stays && !samePage) {
       window.scrollTo(0, 0);
     }
   }, [location]);

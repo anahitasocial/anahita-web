@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Box from '@mui/material/Box';
@@ -10,6 +10,8 @@ import Masonry from '../../components/BreakpointMasonry';
 import MediumCard from '../../components/MediumCard';
 import Progress from '../../components/Progress';
 import LikesStats from '../likes';
+import LikeAnywhere from '../likes/controls/LikeAnywhere';
+import usePostStepper from '../media/usePostStepper';
 import api from '../../api';
 import i18n from '../../languages';
 
@@ -54,6 +56,26 @@ const SavedBrowse = () => {
     load(0);
   }, []);
 
+  // A saved post opens in the light box over the list, which stays where
+  // it was left (usePostStepper). A like there is kept in this list too.
+  const items = useMemo(() => {
+    return {
+      allIds: posts.map((post) => { return post.id; }),
+      byId: Object.fromEntries(posts.map((post) => { return [post.id, post]; })),
+    };
+  }, [posts]);
+  const SavedLike = useMemo(() => {
+    const patch = (marks) => {
+      setPosts((before) => {
+        return before.map((post) => {
+          return post.id === marks.id ? { ...post, ...marks } : post;
+        });
+      });
+    };
+    return (props) => { return <LikeAnywhere {...props} onLiked={patch} />; };
+  }, []);
+  const { viewerFor, stepper } = usePostStepper(items, { namespace: 'saved', like: SavedLike });
+
   const handleRemove = (post) => {
     setRemoving(post.id);
     api.saved.set(post, false).then(() => {
@@ -93,46 +115,51 @@ const SavedBrowse = () => {
   }
 
   return (
-    <InfiniteScroll
-      dataLength={posts.length}
-      next={() => {
-        load(posts.length);
-      }}
-      hasMore={posts.length < total}
-      loader={<Progress key="saved-progress" />}
-    >
-      <Masonry>
-        {posts.map((post) => {
-          return (
-            <Box key={`saved-${post.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
-              <MediumCard
-                medium={post}
-                stats={
-                  <LikesStats node={post} />
+    <>
+      {stepper}
+      <InfiniteScroll
+        dataLength={posts.length}
+        next={() => {
+          load(posts.length);
+        }}
+        hasMore={posts.length < total}
+        loader={<Progress key="saved-progress" />}
+      >
+        <Masonry>
+          {posts.map((post) => {
+            return (
+              <Box key={`saved-${post.id}`} sx={{ mb: { xs: 0, sm: 2 } }}>
+                <MediumCard
+                  medium={post}
+                  handleView={viewerFor(post)}
+                  opensInView={Boolean(viewerFor(post))}
+                  stats={
+                    <LikesStats node={post} />
                 }
                 // The bookmark, filled since the post is saved: pressed,
                 // it unsaves, as the same icon saves elsewhere. A button
                 // of the row's own kind, not a label of its own (the user,
                 // 2026-12-06).
-                actions={
-                  <Button
-                    color="inherit"
-                    fullWidth
-                    startIcon={<SavedIcon />}
-                    disabled={removing === post.id}
-                    aria-label={i18n.t('media:saved.remove')}
-                    title={i18n.t('media:saved.remove')}
-                    onClick={() => {
-                      handleRemove(post);
-                    }}
-                  />
+                  actions={
+                    <Button
+                      color="inherit"
+                      fullWidth
+                      startIcon={<SavedIcon />}
+                      disabled={removing === post.id}
+                      aria-label={i18n.t('media:saved.remove')}
+                      title={i18n.t('media:saved.remove')}
+                      onClick={() => {
+                        handleRemove(post);
+                      }}
+                    />
                 }
-              />
-            </Box>
-          );
-        })}
-      </Masonry>
-    </InfiniteScroll>
+                />
+              </Box>
+            );
+          })}
+        </Masonry>
+      </InfiniteScroll>
+    </>
   );
 };
 

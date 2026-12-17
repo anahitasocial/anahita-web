@@ -756,8 +756,9 @@ none, the address being the page's. The words are what the switch says:
 **The lightbox in the address.** The post open in the lightbox is in the
 address too, `?lightbox=<post id>`, with `&photo=<n>` where it shows a
 photo after the post's first, counted from 1: opened with one, a post's
-page, a profile's list of posts, a collection or a timeline opens the
-lightbox there, once that post is among those read; opening it, stepping
+page, a list of posts (a feed, a profile's tab, search, a hashtag's,
+Saved; [A list's posts in the light box](#a-lists-posts-in-the-light-box)),
+a collection or a timeline opens the lightbox there, once that post is among those read; opening it, stepping
 and closing it change the address the same way, without a step in the
 history (`containers/media/useLightboxParam.js`, `Stepper`'s `onStep`).
 A collection in a dialog keeps it to itself. The pictures of a post shown
@@ -3191,22 +3192,38 @@ screen, at the end of the writer's line. It is not there on the post's own
 page. There is no View in a post's menu: a guest has no menu in most
 places, and a menu is the last place one looks for the post itself.
 
-### A feed's posts in the light box
+### A list's posts in the light box
 
-In every feed drawn by `feed/components/Items.jsx` (Following, custom
-feeds, Explore) and `ActorItems.jsx` (a profile's posts and reposts), a
-post's picture, its
-title and its words open it in the light box over the feed, as a
-profile's photos do; the arrows and a swipe step on through the feed's
-posts, in its order (`feed/components/useFeedStepper.jsx`; the user,
-2026-12-14). Its own page is a step further, by its date or its page icon.
-A repost opens the post reposted; each post is in the light box once, the
-first time the feed has it. A reply opens its thread on its page, and a
+In every list of posts that scrolls on, a post's picture, its title and
+its words open it in the light box over the list; the arrows and a swipe
+step on through the list's posts, in its order, and closing it shows the
+list where the reader left it, with nothing read again (the user,
+2026-12-14 for a feed, 2026-12-17 for the rest). Its own page is a step
+further, by its date or its page icon.
+
+| List | Where |
+| --- | --- |
+| Feeds: Following, custom feeds, Explore | `feed/components/Items.jsx` |
+| A profile's posts and reposts | `feed/components/ActorItems.jsx` |
+| A profile's notes, articles, topics, photos, videos and audio | `media/Browse/index.jsx` |
+| Search | `search/Browse/SearchList.jsx` |
+| A hashtag's and a location's posts | `inbounds/Browse/index.jsx` |
+| Saved | `saved/Browse.jsx` |
+
+One hook gives the cards their opener and draws the light box
+(`media/usePostStepper.jsx`; a feed's through `useFeedStepper.jsx`). A
+repost opens the post reposted; each post is in the light box once, the
+first time the list has it. A reply opens its thread on its page, and a
 collection or a timeline its own page, as before: neither is read one
-after another. The post open is in the address, `?lightbox=<id>`, as on a
-profile's Photos tab. Its Like is the feed's own, so that a post liked
-there is liked on its card, and on every repost of it, at once. Edit is
-in the card's ⋮, not in the light box.
+after another. The post open is in the address, `?lightbox=<id>`, and the
+routes take the page to its top only when the page itself changes, not
+when the light box opens, steps or closes over it (`pageOf` in
+`media/useLightboxParam.js`, `routes/index.jsx`). A feed's Like is the
+feed's own, so that a post liked there is liked on its card, and on every
+repost of it, at once; a list of every kind of node (search, a hashtag's,
+Saved) has `likes/controls/LikeAnywhere.jsx`, which tells every list on
+the page (`POST_LIKE_CHANGED`). Edit is in the card's ⋮, not in the light
+box.
 
 On a mobile the light box takes one step in the browser's history,
 whatever its post is laid out as, so that the back gesture closes it

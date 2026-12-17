@@ -82,8 +82,8 @@ const MediaBrowse = ({
 
   const empty = answered && !error && !hasMore && items.allIds.length === 0 && drafts.length === 0;
 
-  const handleView = (mediumId) => {
-    lightbox.open(mediumId);
+  const handleView = (mediumId, at) => {
+    lightbox.open(mediumId, typeof at === 'number' ? at : 0);
   };
 
   return (

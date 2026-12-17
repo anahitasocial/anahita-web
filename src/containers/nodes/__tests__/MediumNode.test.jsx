@@ -1,15 +1,16 @@
 /* global globalThis */
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
+import { Provider, useSelector } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
-import { legacy_createStore as createStore } from 'redux';
+import { combineReducers, legacy_createStore as createStore } from 'redux';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
 
 import apis from '../../../api';
 import i18n from '../../../languages';
 import MediumNode from '../MediumNode';
+import search from '../../../reducers/search';
 
 // The server, played by the test: likes answer, anything else waits.
 vi.mock('../../../api', async (importOriginal) => {
@@ -63,10 +64,24 @@ const settle = () => {
   });
 };
 
+// The post in the search results, as the store has them: a like is told to
+// every list on the page, and the card is drawn again from the list.
 const storeWith = (isAuthenticated) => {
-  return createStore(() => {
-    return { app: {}, session: { viewer: isAuthenticated ? bobbie : {}, isAuthenticated } };
+  const found = search(undefined, { type: '@@INIT' });
+  return createStore(combineReducers({
+    app: (state = {}) => { return state; },
+    session: (state = { viewer: isAuthenticated ? bobbie : {}, isAuthenticated }) => {
+      return state;
+    },
+    search,
+  }), {
+    search: { ...found, search: { ...found.search, byId: { [note.id]: note }, allIds: [note.id] } },
   });
+};
+
+const Found = () => {
+  const medium = useSelector((state) => { return state.search.search.byId[note.id]; });
+  return <MediumNode medium={medium} />;
 };
 
 // THE RULE THIS GUARDS (the user, 2026-12-08): a post found by search, or
@@ -97,7 +112,7 @@ describe('a post in a list of found or tagged things', () => {
         <Provider store={storeWith(isAuthenticated)}>
           <ThemeProvider theme={createTheme()}>
             <MemoryRouter>
-              <MediumNode medium={note} />
+              <Found />
             </MemoryRouter>
           </ThemeProvider>
         </Provider>,

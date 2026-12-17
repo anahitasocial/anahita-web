@@ -184,9 +184,9 @@ const MediumCard = ({
         {hasSlides &&
         <PhotoSlides
           medium={medium}
-          onOpen={() => {
+          onOpen={(at) => {
             if (handleView) {
-              return handleView(medium.id);
+              return handleView(medium.id, at);
             }
             return navigate(url);
           }}

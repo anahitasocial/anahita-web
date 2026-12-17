@@ -7,6 +7,7 @@ const {
   pinChanged,
   savedChanged,
   filteredChanged,
+  likeChanged,
 } = utils.reducer;
 
 // A browse response is stale iff it was issued before the most recent reset —
@@ -199,6 +200,12 @@ export default (namespace, defaultNode) => {
       // The viewer saved a post, or took it out of what they saved.
       case 'POST_SAVED_CHANGED': {
         const list = savedChanged(state[namespace], action.id, action.saved);
+        return list === state[namespace] ? state : { ...state, [namespace]: list };
+      }
+      // The viewer liked a post, or took the like back, in a list that is
+      // not its kind's own (search, a hashtag's, the light box over them).
+      case 'POST_LIKE_CHANGED': {
+        const list = likeChanged(state[namespace], action.node);
         return list === state[namespace] ? state : { ...state, [namespace]: list };
       }
       // The viewer put a post in one of their word filters.

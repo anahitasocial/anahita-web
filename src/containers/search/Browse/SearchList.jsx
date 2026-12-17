@@ -18,6 +18,8 @@ import customFeeds from '../../../utils/customFeeds';
 import Progress from '../../../components/Progress';
 import NothingFound from './NothingFound';
 import useBrowse from '../../browse/useBrowse';
+import usePostStepper from '../../media/usePostStepper';
+import LikeAnywhere from '../../likes/controls/LikeAnywhere';
 import federation from '../../../utils/federation';
 import searchChoices from '../../../utils/searchChoices';
 import { Search as SEARCH } from '../../../constants';
@@ -98,6 +100,11 @@ const SearchList = ({
     failed: () => {},
   });
 
+  // A post found opens in the light box over the results, and closing it
+  // leaves the reader where they were, a few pages down, with nothing
+  // searched again (the user, 2026-12-17).
+  const { viewerFor, stepper } = usePostStepper(items, { namespace: 'search', like: LikeAnywhere });
+
   // A search that failed, said once and plainly, with the way to ask
   // again: never the request's own message ("Request failed with status
   // code 400"), which says nothing to anybody reading it (the user,
@@ -135,37 +142,40 @@ const SearchList = ({
   }
 
   return (
-    <InfiniteScroll
-      dataLength={items.allIds.length}
-      next={next}
-      hasMore={hasMore}
-      loader={
-        <Progress key="items-progress" />
-      }
-    >
-      <Masonry>
-        {lead &&
+    <>
+      {stepper}
+      <InfiniteScroll
+        dataLength={items.allIds.length}
+        next={next}
+        hasMore={hasMore}
+        loader={
+          <Progress key="items-progress" />
+        }
+      >
+        <Masonry>
+          {lead &&
           <div key={`search_lead_${lead.id}`} className={classes.card}>
             <ActorsCard actor={lead} />
           </div>}
-        {items.allIds.filter((itemId) => {
-          return !lead || items.byId[itemId].id !== lead.id;
-        }).map((itemId) => {
-          const node = items.byId[itemId];
-          const key = `search_node_${node.id}`;
-          return (
-            <div key={key} className={classes.card}>
-              {utils.isActor(node) &&
+          {items.allIds.filter((itemId) => {
+            return !lead || items.byId[itemId].id !== lead.id;
+          }).map((itemId) => {
+            const node = items.byId[itemId];
+            const key = `search_node_${node.id}`;
+            return (
+              <div key={key} className={classes.card}>
+                {utils.isActor(node) &&
                 <ActorsCard actor={node} />}
-              {utils.isMedium(node) &&
-                <MediaCard medium={node} />}
-              {customFeeds.isFeed(node) &&
+                {utils.isMedium(node) &&
+                <MediaCard medium={node} handleView={viewerFor(node)} />}
+                {customFeeds.isFeed(node) &&
                 <CustomFeedSearchCard node={node} />}
-            </div>
-          );
-        })}
-      </Masonry>
-    </InfiniteScroll>
+              </div>
+            );
+          })}
+        </Masonry>
+      </InfiniteScroll>
+    </>
   );
 };
 

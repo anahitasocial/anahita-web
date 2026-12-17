@@ -9,7 +9,17 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- A post in search, on a hashtag's or a location's page, in Saved and on
+  a profile's tabs opens in the light box over the list, as in a feed:
+  closing it shows the list where it was left, with nothing searched
+  again. Its page is a step further, by its date or its page icon.
+
 ### Fixed
+
+- Opening or closing the light box over a feed or a profile's photos no
+  longer takes the page back to its top.
 
 - The composer on a channel shows the channel as the post's writer, with
   its name and picture, as the post will be: it showed the admin writing
