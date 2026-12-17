@@ -10,7 +10,7 @@ import StopIcon from '@mui/icons-material/StopRounded';
 
 import { COVER, WAVE_HEIGHT, Waveform } from '../../../components/AudioPlayer';
 import i18n from '../../../languages';
-import PersonType from '../../../proptypes/Person';
+import ActorType from '../../../proptypes/Actor';
 import utils from '../../../utils';
 import audioPlayer from '../../../utils/audioPlayer';
 
@@ -19,8 +19,8 @@ import audioPlayer from '../../../utils/audioPlayer';
 // growing from the left in red as they speak, from how loud the microphone
 // is (useVoiceRecorder's `levels`); under it, the time, and Cancel. Stopped,
 // it becomes the listen-back player in the same place.
-const RecordingPlayer = ({ recorder, viewer }) => {
-  const photo = utils.node.getAvatarURL(viewer, 'large');
+const RecordingPlayer = ({ recorder, writer }) => {
+  const photo = utils.node.getAvatarURL(writer, 'large');
   const drawn = audioPlayer.recordingBars(recorder.levels).map((level) => {
     return Math.max(0.06, level / 255);
   });
@@ -111,7 +111,7 @@ RecordingPlayer.propTypes = {
     stop: PropTypes.func,
     cancel: PropTypes.func,
   }).isRequired,
-  viewer: PersonType.isRequired,
+  writer: ActorType.isRequired,
 };
 
 export default RecordingPlayer;

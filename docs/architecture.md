@@ -1111,7 +1111,10 @@ language, who can reply, whether photos may be downloaded, the location
 and who is tagged, what is chosen in chips under its row, then **Post**.
 The words step is written as Threads writes a post (the user,
 2026-11-08): the writer's name above the words, in bold, and, in a thread,
-where each note is in it ("2/3", `NoteHead` in `Composer/NoteParts.jsx`);
+where each note is in it ("2/3", `NoteHead` in `Composer/NoteParts.jsx`).
+The writer is the viewer, or on a channel the channel, whose post it is
+(`writer` in `Composer/useComposer.js`): its name, its picture beside the
+words on a desktop, and its photo in the sound's player;
 the words at 15 px, 16 on a touch screen, where Safari zooms into a smaller field (`WORDS`); and under them one line, with the Photo,
 GIF, Video and Audio icons, their glyphs in line with the words, and the
 count, in place of a row at the dialog's foot.

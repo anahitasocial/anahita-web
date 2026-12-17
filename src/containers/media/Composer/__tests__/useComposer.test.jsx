@@ -72,6 +72,19 @@ describe('useComposer', () => {
     expect(hook.result.current.staysHere).toBe(false);
   });
 
+  // A channel's post is the channel's (anahita-services' docs/channels.md,
+  // Who wrote it): the composer shows it as written by the channel; a
+  // group's and a person's wall, by the viewer.
+  it('is written by the channel on a channel, and by the viewer elsewhere', async () => {
+    const channel = { id: 2, name: 'Tycho Station', type: 'com.anahita.actor.channel.v1' };
+    draw({ actor: channel });
+    await settle();
+    expect(hook.result.current.writer).toBe(channel);
+    draw({ actor: { id: 3, name: 'SG-1', type: 'com.anahita.actor.group' } });
+    await settle();
+    expect(hook.result.current.writer).toBe(viewer);
+  });
+
   it('asks of Bluesky only when told to', async () => {
     draw();
     await settle();

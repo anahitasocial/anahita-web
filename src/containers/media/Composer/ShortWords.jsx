@@ -55,7 +55,7 @@ Said.propTypes = {
 // first, which come after all of it on a mobile.
 const ShortWords = ({ composer, thread }) => {
   const {
-    actor, viewer, mobile, choices, nodeInfo, files, busy, body, text,
+    actor, viewer, writer, mobile, choices, nodeInfo, files, busy, body, text,
     linkPreview, hashtags, split, noteLimit, morePictures,
   } = composer;
   const {
@@ -70,7 +70,7 @@ const ShortWords = ({ composer, thread }) => {
   return (
     <>
       <NoteHead
-        name={utils.node.getActorName(viewer)}
+        name={utils.node.getActorName(writer)}
         number={1}
         count={composer.canThread ? composer.moreParts.length + 1 : 1}
       />
@@ -175,7 +175,7 @@ const ShortWords = ({ composer, thread }) => {
       {/* While recording, the player it will be, growing as it is spoken
           into (roadmap row 184). */}
       {recorder.phase === 'recording' &&
-        <RecordingPlayer recorder={recorder} viewer={viewer} />}
+        <RecordingPlayer recorder={recorder} writer={writer} />}
       {/* Listened to before it is posted, in the player it will have
           (roadmap row 184): its waveform measured here, the writer's
           photo for its picture until it has a cover. */}
@@ -185,7 +185,7 @@ const ShortWords = ({ composer, thread }) => {
             audio={{ url: files.listenTo, duration: sound.duration, peaks: sound.peaks }}
             title={i18n.t('composer:listenBack')}
             post={{
-              author: viewer,
+              author: writer,
               coverUrls: files.coverUrl ? { medium: { url: files.coverUrl } } : null,
             }}
             padded={false}

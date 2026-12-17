@@ -9,6 +9,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Fixed
+
+- The composer on a channel shows the channel as the post's writer, with
+  its name and picture, as the post will be: it showed the admin writing
+  it.
+
 ## v1.12.2 Birth, 2026-12-16
 
 Works with Anahita Services v1.18.0 or later; v1.18.1 refuses a longer

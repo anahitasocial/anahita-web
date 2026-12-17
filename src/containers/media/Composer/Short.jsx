@@ -59,11 +59,11 @@ const ShortComposer = ({
     actor, kinds, open: isOpen, onClose, onExpand,
   });
   const {
-    viewer, mobile, room, choices, files, busy, isSending, onDetails,
+    viewer, writer, mobile, room, choices, files, busy, isSending, onDetails,
   } = composer;
 
-  // Who writes it, above each note: the viewer, wherever it is posted.
-  const writerName = utils.node.getActorName(viewer);
+  // Who writes it, above each note: the viewer, or on a channel the channel.
+  const writerName = utils.node.getActorName(writer);
 
   // The notes after the first: beside the writer's small picture on a
   // desktop, joined by one line to theirs on the first, as Threads writes a
@@ -79,7 +79,7 @@ const ShortComposer = ({
       disabled={busy}
       direction={choices.direction}
       limit={composer.noteLimit}
-      writer={mobile ? null : viewer}
+      writer={mobile ? null : writer}
       uploader={viewer}
       writerName={writerName}
       photosMax={files.canPhotos ? photoFiles.maxFiles(composer.nodeInfo) : 0}
@@ -203,7 +203,7 @@ const ShortComposer = ({
           }}
         >
           {/* The words have the width on a mobile: who is posting is the
-              viewer, and their picture beside the box took a fifth of the
+              writer, and their picture beside the box took a fifth of the
               screen (roadmap row 112). */}
           <Stack direction="row" spacing={2}>
             {!mobile &&
@@ -211,7 +211,7 @@ const ShortComposer = ({
                 display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0,
               }}
               >
-                <ActorAvatar actor={viewer} />
+                <ActorAvatar actor={writer} />
                 {composer.canThread && <ThreadJoin />}
               </Box>}
             <Box sx={{ flexGrow: 1, minWidth: 0 }}>

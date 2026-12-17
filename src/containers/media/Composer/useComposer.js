@@ -62,6 +62,10 @@ const useComposer = ({ actor, open, withBluesky = false }) => {
     actor,
     dispatch,
     viewer,
+    // Who it is shown as written by: on a channel the channel, whose post it
+    // is (anahita-services' docs/channels.md, Who wrote it); elsewhere the
+    // viewer, a group's posts and a person's wall included.
+    writer: isChannel ? actor : viewer,
     nodeInfo,
     mobile,
     room,
