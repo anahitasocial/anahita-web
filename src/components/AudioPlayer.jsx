@@ -194,7 +194,7 @@ const AudioPlayer = ({
     avatar: (actor) => { return utils.node.getAvatarURL(actor, 'large'); },
   });
   const cover = shown.src;
-  // An album's cover image, large across the top (roadmap row 226): its
+  // An album's cover image, wide across the top (roadmap row 226): its
   // own, never its author's profile photo. Behind the play button, the
   // picture of the recording playing, its file's own, else the cover.
   const coverImage = recordings.length > 0 && !shown.isAuthor ? cover : '';
@@ -475,8 +475,10 @@ const AudioPlayer = ({
           src={coverImage}
           alt=""
           loading="lazy"
+          // Wide, as an article's cover is (the user, 2026-12-19): a square
+          // picture is cut to its middle.
           sx={{
-            display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', mb: 1,
+            display: 'block', width: '100%', aspectRatio: '1.91 / 1', objectFit: 'cover', mb: 1,
           }}
         />}
       {player}

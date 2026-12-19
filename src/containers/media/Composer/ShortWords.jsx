@@ -175,6 +175,17 @@ const ShortWords = ({ composer, thread }) => {
               <CloseIcon fontSize="small" />
             </IconButton>}
         </Stack>}
+      {/* An audio album's cover image, once chosen, as the post will show
+          it (roadmap row 226): a sound alone shows it in its player. */}
+      {files.isAlbum && files.coverUrl &&
+        <Box
+          component="img"
+          src={files.coverUrl}
+          alt=""
+          sx={{
+            display: 'block', width: '100%', aspectRatio: '1.91 / 1', objectFit: 'cover', borderRadius: 1, mt: 1,
+          }}
+        />}
       {/* An audio album's recordings, each named (roadmap row 205). */}
       {files.isAlbum &&
         <AlbumRecordings

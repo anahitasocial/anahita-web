@@ -1438,7 +1438,8 @@ own, because a video is too big to be sent with the post (the services'
     marked: tapped, one plays; one ended, the next, in order or, with
     shuffle on (beside the cog), one not yet played
     (`utils/audioPlayer.js#nextOf`). Its cover image (roadmap row 226) is
-    square and full width above the player, the one chosen for it, else
+    wide (1.91 : 1, as an article's cover) and full width above the
+    player, a square picture cut to its middle, the one chosen for it, else
     its first recording's own picture, never its author's profile photo,
     and with neither there is none; how many recordings and how long are
     said once under the player; each recording has the picture its own
