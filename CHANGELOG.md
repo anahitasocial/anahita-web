@@ -43,6 +43,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   facts in two columns; on a mobile, a small logo beside the name and the
   rest under both. It is on a band across the whole page, a light tint of
   the theme's main colour fading into the page, as anahita.io's is.
+- Home's feed tabs, above the feed in columns or in one column, stay
+  under the top bar as the feeds are scrolled, at every size, as they did
+  on a mobile alone.
 
 ### Fixed
 

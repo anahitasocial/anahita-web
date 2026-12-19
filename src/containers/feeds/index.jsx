@@ -35,9 +35,11 @@ import PersonType from '../../proptypes/Person';
 // Which tab is the feed of the people and groups the viewer follows.
 const FOLLOWING = 0;
 
-// On a mobile the tabs are held under the top bar as the feed is scrolled:
-// the top bar's height, and the tabs' with the line under them.
+// Tabs above the feed are held under the top bar as it is scrolled: the top
+// bar's height, on a mobile and from a tablet up, and the tabs' with the
+// line under them.
 const TOP_BAR_HEIGHT = 8 * 7;
+const WIDE_TOP_BAR_HEIGHT = 8 * 8;
 const HELD_TABS_HEIGHT = 49;
 
 // A feed's name in its tab, on one line: one too long for the room there is
@@ -75,8 +77,9 @@ FeedName.propTypes = {
 // On a wide screen the feeds are read one post under another with the tabs
 // beside them, or by a pair of buttons in columns, with the tabs above and the
 // width of the page. On a narrow one there is one column with the tabs above,
-// and the buttons are not shown. On a mobile the tabs stay under the top bar
-// as the feed is scrolled, and a swipe across the feed, left or right, opens
+// and the buttons are not shown. Tabs above the feed stay under the top bar
+// as it is scrolled, in columns too (the user, 2026-12-19), as tabs beside
+// it stay in view; on a mobile a swipe across the feed, left or right, opens
 // the next feed or the one before (the user, 2026-12-05).
 const FeedsPage = ({
   viewer,
@@ -97,9 +100,12 @@ const FeedsPage = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [params, setParams] = useSearchParams();
-  // On a mobile a list starts under the held tabs, 16 pixels below them.
-  const [listRef, startList] = useTabbedList(isMobile ?
-    TOP_BAR_HEIGHT + HELD_TABS_HEIGHT + 16 :
+  // Tabs above the feed are held under the top bar, and a list starts under
+  // them, 16 pixels below.
+  const held = !sideTabs;
+  const topBar = isMobile ? TOP_BAR_HEIGHT : WIDE_TOP_BAR_HEIGHT;
+  const [listRef, startList] = useTabbedList(held ?
+    topBar + HELD_TABS_HEIGHT + 16 :
     undefined);
 
   const asked = customFeeds.idOf(params.get('feed')) || FOLLOWING;
@@ -181,7 +187,7 @@ const FeedsPage = ({
   const feed = (
     <Box
       ref={listRef}
-      sx={isMobile ? { ...listSx, '--held-tabs-height': `${HELD_TABS_HEIGHT}px` } : listSx}
+      sx={held ? { ...listSx, '--held-tabs-height': `${HELD_TABS_HEIGHT}px` } : listSx}
     >
       {/* A video posted, on its way, at the head of the feed it will
             be in (roadmap row 115). */}
@@ -244,14 +250,12 @@ const FeedsPage = ({
                 borderBottom: 1,
                 borderColor: 'divider',
                 mb: 2,
-                // Held under the top bar on a mobile, on the page's own
-                // colour, so that the feed passes under it.
-                ...(isMobile && {
-                  position: 'sticky',
-                  top: TOP_BAR_HEIGHT,
-                  zIndex: theme.zIndex.appBar - 1,
-                  bgcolor: 'background.default',
-                }),
+                // Held under the top bar, on the page's own colour, so
+                // that the feed passes under it.
+                position: 'sticky',
+                top: topBar,
+                zIndex: theme.zIndex.appBar - 1,
+                bgcolor: 'background.default',
               }}
             >
               {tabs}

@@ -1965,9 +1965,10 @@ are about, what to leave out. The server's side is in the services'
    keep theirs too (`explore.feedView`, `suggestions.feedView`), and start
    in columns. Home's and a profile's start as the server chose, `REACT_APP_FEED_VIEW`, one column unless it chose columns
    (`containers/feeds/useFeedView.js`). On a narrow screen there is one
-   column, and no buttons. On a mobile, Home's tabs stay under the top bar
-   as the feed is scrolled, and a quick swipe across the feed, left or
-   right, opens the next feed or the one before (`utils/swipe.js`, the
+   column, and no buttons. Home's tabs, when they are above the feed (in
+   columns, in one column on a narrow screen, and on a mobile), stay under
+   the top bar as the feed is scrolled, as tabs beside it stay in view. On
+   a mobile a quick swipe across the feed, left or right, opens the next feed or the one before (`utils/swipe.js`, the
    user, 2026-12-05). A swipe does not begin within 24 pixels of the
    screen's edges, where the phone's own Back is, nor on what needs the
    touch itself: a field, a player, a slider, or a row that scrolls
