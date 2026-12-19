@@ -1,6 +1,6 @@
 export default {
   cTitle: 'Administração',
-  cDescription: 'Denúncias, pedidos de cadastro e convites que ficam a cargo da administração.',
+  cDescription: 'Denúncias, cadastros e convites.',
   mTitle: 'Administração',
   tabWithCount: '{{title}} ({{count}})',
   waiting_one: '{{count}} item pendente',

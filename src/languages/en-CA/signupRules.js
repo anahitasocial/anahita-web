@@ -36,7 +36,12 @@ export default {
   domains: {
     tab: 'Email domains',
     cTitle: 'Email domains',
-    cDescription: 'Sign-ups with an address at these domains, or whose mail goes to their mail servers. A domain covers every name under it. Throwaway email services, and domains that cannot receive mail, are refused besides.',
+    cDescription: 'Sign-up rules by email.',
+    about: [
+      'Sign-ups with an address at these domains, or whose mail goes to their mail servers.',
+      'A domain covers every name under it.',
+      'Throwaway email services, and domains that cannot receive mail, are refused besides.',
+    ],
     none: 'No email domain has a rule.',
     count: '{{ count }} domain',
     count_other: '{{ count }} domains',
@@ -51,7 +56,11 @@ export default {
   addresses: {
     tab: 'Addresses',
     cTitle: 'Addresses',
-    cDescription: 'Sign-ups from these addresses and ranges. Many people may share one, as a school or a mobile network does: a rule for a few days is often enough.',
+    cDescription: 'Sign-up rules by address.',
+    about: [
+      'Sign-ups from these addresses and ranges.',
+      'Many people may share one, as a school or a mobile network does: a rule for a few days is often enough.',
+    ],
     none: 'No address has a rule.',
     count: '{{ count }} rule',
     count_other: '{{ count }} rules',

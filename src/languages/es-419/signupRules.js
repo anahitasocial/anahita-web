@@ -36,7 +36,12 @@ export default {
   domains: {
     tab: 'Dominios de correo',
     cTitle: 'Dominios de correo',
-    cDescription: 'Los registros con una dirección en estos dominios, o cuyo correo va a sus servidores. Un dominio abarca cada nombre bajo él. Los servicios de correo desechable, y los dominios que no pueden recibir correo, se rechazan además.',
+    cDescription: 'Registros por correo.',
+    about: [
+      'Los registros con una dirección en estos dominios, o cuyo correo va a sus servidores.',
+      'Un dominio abarca cada nombre bajo él.',
+      'Los servicios de correo desechable, y los dominios que no pueden recibir correo, se rechazan además.',
+    ],
     none: 'Ningún dominio de correo tiene una regla.',
     count: '{{ count }} dominio',
     count_other: '{{ count }} dominios',
@@ -51,7 +56,11 @@ export default {
   addresses: {
     tab: 'Direcciones',
     cTitle: 'Direcciones',
-    cDescription: 'Los registros desde estas direcciones y rangos. Muchas personas pueden compartir una, como una escuela o una red móvil: una regla de unos días suele bastar.',
+    cDescription: 'Registros por dirección.',
+    about: [
+      'Los registros desde estas direcciones y rangos.',
+      'Muchas personas pueden compartir una, como una escuela o una red móvil: una regla de unos días suele bastar.',
+    ],
     none: 'Ninguna dirección tiene una regla.',
     count: '{{ count }} regla',
     count_other: '{{ count }} reglas',

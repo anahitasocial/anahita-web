@@ -36,7 +36,12 @@ export default {
   domains: {
     tab: 'Domínios de e-mail',
     cTitle: 'Domínios de e-mail',
-    cDescription: 'Os cadastros com um endereço nesses domínios, ou cujo e-mail vai para os servidores deles. Um domínio cobre todo nome abaixo dele. Serviços de e-mail descartável, e domínios que não recebem e-mail, são recusados também.',
+    cDescription: 'Cadastros por e-mail.',
+    about: [
+      'Os cadastros com um endereço nesses domínios, ou cujo e-mail vai para os servidores deles.',
+      'Um domínio cobre todo nome abaixo dele.',
+      'Serviços de e-mail descartável, e domínios que não recebem e-mail, são recusados também.',
+    ],
     none: 'Nenhum domínio de e-mail tem regra.',
     count: '{{ count }} domínio',
     count_other: '{{ count }} domínios',
@@ -51,7 +56,11 @@ export default {
   addresses: {
     tab: 'Endereços',
     cTitle: 'Endereços',
-    cDescription: 'Os cadastros a partir desses endereços e faixas. Muitas pessoas podem compartilhar um, como uma escola ou uma rede móvel: uma regra de poucos dias costuma bastar.',
+    cDescription: 'Cadastros por endereço.',
+    about: [
+      'Os cadastros a partir desses endereços e faixas.',
+      'Muitas pessoas podem compartilhar um, como uma escola ou uma rede móvel: uma regra de poucos dias costuma bastar.',
+    ],
     none: 'Nenhum endereço tem regra.',
     count: '{{ count }} regra',
     count_other: '{{ count }} regras',

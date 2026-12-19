@@ -1,6 +1,6 @@
 export default {
   cTitle: 'Administration',
-  cDescription: 'Meldungen, Registrierungsanfragen und Einladungen, um die sich Administrator:innen kümmern.',
+  cDescription: 'Meldungen, Registrierungen, Einladungen.',
   mTitle: 'Administration',
   tabWithCount: '{{title}} ({{count}})',
   waiting_one: '{{count}} Eintrag wartet',

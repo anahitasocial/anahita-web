@@ -22,6 +22,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   one entry. It cannot be turned on with the list empty. Needs Anahita
   Services with only chosen servers.
 
+### Changed
+
+- Server settings › Federated, and Sign-up rules: each card says what it
+  is in one short line, and the (i) beside its title opens the rest.
+
 ## v1.13.0 Birth, 2026-12-19
 
 Works with Anahita Services v1.18.2 or later: audio albums, a picture

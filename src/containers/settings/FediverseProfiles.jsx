@@ -24,6 +24,7 @@ import RefuseIcon from '@mui/icons-material/PersonOffOutlined';
 import Progress from '../../components/Progress';
 import actions from '../../actions';
 import api from '../../api';
+import TitleWithInfo from '../../components/TitleWithInfo';
 import i18n from '../../languages';
 import federation from '../../utils/federation';
 import useRefuseAccount from '../moderation/useRefuseAccount';
@@ -165,9 +166,10 @@ const FediverseProfiles = ({ viewer, alertError }) => {
           </Avatar>
         }
         title={
-          <Typography variant="h6">
-            {i18n.t('settings:fediverse.profiles.cTitle')}
-          </Typography>
+          <TitleWithInfo
+            title={i18n.t('settings:fediverse.profiles.cTitle')}
+            points={i18n.t('settings:fediverse.profiles.about', { returnObjects: true })}
+          />
         }
         subheader={i18n.t('settings:fediverse.profiles.cDescription')}
       />

@@ -1,6 +1,6 @@
 export default {
   cTitle: 'Administration',
-  cDescription: 'Reports, signup requests and invitations that administrators look after.',
+  cDescription: 'Reports, sign-ups and invitations.',
   mTitle: 'Administration',
   tabWithCount: '{{title}} ({{count}})',
   waiting_one: '{{count}} item waiting',

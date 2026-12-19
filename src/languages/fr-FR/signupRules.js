@@ -36,7 +36,12 @@ export default {
   domains: {
     tab: 'Domaines d’e-mail',
     cTitle: 'Domaines d’e-mail',
-    cDescription: 'Les inscriptions avec une adresse à ces domaines, ou dont le courrier va à leurs serveurs de messagerie. Un domaine couvre tous les noms qui en dépendent. Les services d’e-mail jetables, et les domaines qui ne peuvent pas recevoir de courrier, sont refusés en plus.',
+    cDescription: 'Inscriptions par e-mail.',
+    about: [
+      'Les inscriptions avec une adresse à ces domaines, ou dont le courrier va à leurs serveurs de messagerie.',
+      'Un domaine couvre tous les noms qui en dépendent.',
+      'Les services d’e-mail jetables, et les domaines qui ne peuvent pas recevoir de courrier, sont refusés en plus.',
+    ],
     none: 'Aucun domaine d’e-mail n’a de règle.',
     count: '{{ count }} domaine',
     count_other: '{{ count }} domaines',
@@ -51,7 +56,11 @@ export default {
   addresses: {
     tab: 'Adresses',
     cTitle: 'Adresses',
-    cDescription: 'Les inscriptions depuis ces adresses et plages. Beaucoup de gens peuvent en partager une, comme une école ou un réseau mobile : une règle de quelques jours suffit souvent.',
+    cDescription: 'Inscriptions par adresse.',
+    about: [
+      'Les inscriptions depuis ces adresses et plages.',
+      'Beaucoup de gens peuvent en partager une, comme une école ou un réseau mobile : une règle de quelques jours suffit souvent.',
+    ],
     none: 'Aucune adresse n’a de règle.',
     count: '{{ count }} règle',
     count_other: '{{ count }} règles',

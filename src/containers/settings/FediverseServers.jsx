@@ -40,6 +40,7 @@ import MenuItemLabel from '../../components/MenuItemLabel';
 import Progress from '../../components/Progress';
 import actions from '../../actions';
 import api from '../../api';
+import TitleWithInfo from '../../components/TitleWithInfo';
 import i18n from '../../languages';
 import federation from '../../utils/federation';
 
@@ -312,9 +313,10 @@ const FediverseServers = ({
           </Avatar>
           }
         title={
-          <Typography variant="h6">
-            {i18n.t('settings:fediverse.cTitle')}
-          </Typography>
+          <TitleWithInfo
+            title={i18n.t('settings:fediverse.cTitle')}
+            points={i18n.t('settings:fediverse.about', { returnObjects: true })}
+          />
           }
         subheader={i18n.t('settings:fediverse.cDescription')}
         // Adding is the header's +, beside the file's menu, so it is there

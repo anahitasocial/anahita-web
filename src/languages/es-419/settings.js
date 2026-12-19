@@ -85,7 +85,7 @@ export default {
     },
   },
   cTitle: 'Configuración del servidor',
-  cDescription: 'Configuración que solo superadmins pueden cambiar.',
+  cDescription: 'Para superadmins.',
   mTitle: 'Configuración',
   restricted: {
     cTitle: 'La configuración del servidor está restringida',
@@ -93,8 +93,13 @@ export default {
   },
   fediverse: {
     mTitle: 'Federado',
-    cTitle: 'Servidores rechazados o limitados aquí',
-    cDescription: 'Un servidor rechazado: no se recibe nada de él ni se le envía nada, y no se puede buscar a nadie en él. Uno limitado: sus publicaciones solo llegan a quienes siguen sus perfiles, y quien quiera seguir desde allí espera aprobación. Un nombre abarca todos los nombres que dependen de él.',
+    cTitle: 'Rechazos y límites',
+    cDescription: 'Servidores a distancia.',
+    about: [
+      'Un servidor rechazado: no se recibe nada de él ni se le envía nada, y no se puede buscar a nadie en él.',
+      'Uno limitado: sus publicaciones solo llegan a quienes siguen sus perfiles, y quien quiera seguir desde allí espera aprobación.',
+      'Un nombre abarca todos los nombres que dependen de él.',
+    ],
     absent: 'Este servidor no ejecuta el servicio que lo conecta con el fediverso.',
     none: 'No se rechaza ni se limita ningún servidor.',
     noneFound: 'Ningún servidor de la lista coincide con eso.',
@@ -196,7 +201,11 @@ export default {
     // Solo servidores elegidos (fila 209).
     allowed: {
       cTitle: 'Servidores permitidos',
-      cDescription: 'Con el interruptor activado, este servidor solo se federa con estos. Bluesky es una sola entrada, bsky.app.',
+      cDescription: 'Solo estos, con el interruptor.',
+      about: [
+        'Con el interruptor activado, este servidor solo se federa con estos.',
+        'Bluesky es una sola entrada, bsky.app.',
+      ],
       only: 'Solo estos servidores',
       offNow: 'Desactivado: este servidor se federa con todo servidor que no haya rechazado.',
       onNow: 'Activado: todos los demás servidores se rechazan. Lo que ya llegó de ellos se queda.',
@@ -220,7 +229,11 @@ export default {
     },
     profiles: {
       cTitle: 'Perfiles de otros servidores',
-      cDescription: 'Todas las personas de otros servidores guardadas aquí, porque alguien de aquí las sigue o se las encontró en una conversación. Solo los administradores ven esta lista.',
+      cDescription: 'Solo para administradores.',
+      about: [
+        'Todas las personas de otros servidores guardadas aquí, porque alguien de aquí las sigue o se las encontró en una conversación.',
+        'Solo los administradores ven esta lista.',
+      ],
       none: 'No hay perfiles de otros servidores guardados aquí.',
       noneFound: 'Ningún perfil coincide.',
       count: '{{ count }} perfil',
@@ -232,7 +245,11 @@ export default {
     },
     accounts: {
       cTitle: 'Perfiles rechazados aquí',
-      cDescription: 'Un perfil a la vez, de otro servidor. No se toma nada de él ni se le envía nada, nadie aquí puede seguirlo, y lo que había aquí de él se eliminó.',
+      cDescription: 'Uno a uno, de otros servidores.',
+      about: [
+        'Un perfil a la vez, de otro servidor.',
+        'No se toma nada de él ni se le envía nada, nadie aquí puede seguirlo, y lo que había aquí de él se eliminó.',
+      ],
       none: 'No se rechaza ningún perfil.',
       noneFound: 'Ningún perfil rechazado coincide.',
       count: '{{ count }} perfil rechazado',

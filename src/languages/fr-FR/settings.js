@@ -85,7 +85,7 @@ export default {
     },
   },
   cTitle: 'Paramètres du serveur',
-  cDescription: 'Configuration réservée aux super administrateurs.',
+  cDescription: 'Pour les super administrateurs.',
   mTitle: 'Paramètres',
   restricted: {
     cTitle: 'Les paramètres du serveur sont réservés',
@@ -93,8 +93,13 @@ export default {
   },
   fediverse: {
     mTitle: 'Fédéré',
-    cTitle: 'Serveurs refusés ou limités ici',
-    cDescription: 'Un serveur refusé : rien n’en est accepté ni ne lui est envoyé, et personne ne peut y être recherché. Un serveur limité : ses publications n’atteignent que les abonnés de ses profils, et un abonnement venu de lui attend d’être approuvé. Un nom couvre tous les noms qui en dépendent.',
+    cTitle: 'Refusés ou limités',
+    cDescription: 'Serveurs tenus à distance.',
+    about: [
+      'Un serveur refusé : rien n’en est accepté ni ne lui est envoyé, et personne ne peut y être recherché.',
+      'Un serveur limité : ses publications n’atteignent que les abonnés de ses profils, et un abonnement venu de lui attend d’être approuvé.',
+      'Un nom couvre tous les noms qui en dépendent.',
+    ],
     absent: 'Ce serveur ne fait pas tourner le service qui le relie au fédivers.',
     none: 'Aucun serveur n’est refusé ni limité.',
     noneFound: 'Aucun serveur de la liste ne correspond.',
@@ -195,7 +200,11 @@ export default {
     // Seulement des serveurs choisis (ligne 209).
     allowed: {
       cTitle: 'Serveurs autorisés',
-      cDescription: 'Quand l’interrupteur est activé, ce serveur ne se fédère qu’avec ceux-ci. Bluesky est une seule entrée, bsky.app.',
+      cDescription: 'Eux seuls, interrupteur activé.',
+      about: [
+        'Quand l’interrupteur est activé, ce serveur ne se fédère qu’avec ceux-ci.',
+        'Bluesky est une seule entrée, bsky.app.',
+      ],
       only: 'Seulement ces serveurs',
       offNow: 'Désactivé : ce serveur se fédère avec tout serveur qu’il n’a pas refusé.',
       onNow: 'Activé : tout autre serveur est refusé. Ce qui en est déjà venu reste.',
@@ -219,7 +228,11 @@ export default {
     },
     profiles: {
       cTitle: 'Profils d’autres serveurs',
-      cDescription: 'Toutes les personnes d’autres serveurs conservées ici, parce que quelqu’un ici les suit ou les a croisées dans une discussion. Seuls les administrateurs voient cette liste.',
+      cDescription: 'Visibles des administrateurs.',
+      about: [
+        'Toutes les personnes d’autres serveurs conservées ici, parce que quelqu’un ici les suit ou les a croisées dans une discussion.',
+        'Seuls les administrateurs voient cette liste.',
+      ],
       none: 'Aucun profil d’un autre serveur n’est conservé ici.',
       noneFound: 'Aucun profil ne correspond.',
       count: '{{ count }} profil',
@@ -231,7 +244,11 @@ export default {
     },
     accounts: {
       cTitle: 'Profils refusés ici',
-      cDescription: 'Un profil à la fois, d’un autre serveur. Rien n’en est pris ni ne lui est envoyé, personne ici ne peut le suivre, et ce qu’il y avait ici de lui a été retiré.',
+      cDescription: 'Un à un, d’autres serveurs.',
+      about: [
+        'Un profil à la fois, d’un autre serveur.',
+        'Rien n’en est pris ni ne lui est envoyé, personne ici ne peut le suivre, et ce qu’il y avait ici de lui a été retiré.',
+      ],
       none: 'Aucun profil n’est refusé.',
       noneFound: 'Aucun profil refusé ne correspond.',
       count: '{{ count }} profil refusé',

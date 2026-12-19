@@ -1,6 +1,6 @@
 export default {
   cTitle: 'Administración',
-  cDescription: 'Reportes, solicitudes de registro e invitaciones que atiende la administración.',
+  cDescription: 'Reportes, registros e invitaciones.',
   mTitle: 'Administración',
   tabWithCount: '{{title}} ({{count}})',
   waiting_one: '{{count}} elemento pendiente',

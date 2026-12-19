@@ -73,6 +73,10 @@ tone made specific; where they are silent, follow it.
    no padding kept for it by hand.
 6. Type stays small inside cards: `subtitle1` for a card's title, `body2` for
    what explains it; `h6` only for a section's heading.
+   A card's subheader is one short line that does not wrap on a mobile
+   (390 pixels wide), in every base: measure it there. What takes longer
+   to say goes in a dialog opened by an (i) beside the title
+   (`TitleWithInfo.jsx`; the user, 2026-12-19).
 7. Spacing (margins, paddings, gaps) in whole 8-pixel steps.
 8. Menu items carry an icon before their label (`MenuItemLabel.jsx`).
    Delete is always a menu's last item, in red (`danger`; the user,

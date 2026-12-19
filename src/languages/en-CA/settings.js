@@ -85,7 +85,7 @@ export default {
     },
   },
   cTitle: 'Server settings',
-  cDescription: 'Configuration only super administrators can change.',
+  cDescription: 'For super administrators.',
   mTitle: 'Settings',
   restricted: {
     cTitle: 'Server settings are restricted',
@@ -93,8 +93,13 @@ export default {
   },
   fediverse: {
     mTitle: 'Federated',
-    cTitle: 'Servers refused or limited here',
-    cDescription: 'A refused server: nothing is taken from it or sent to it, and nobody on it can be looked up. A limited one: its posts reach only those who follow its profiles, and a follow from it waits for approval. A name covers every name under it.',
+    cTitle: 'Refused or limited',
+    cDescription: 'Servers held back here.',
+    about: [
+      'A refused server: nothing is taken from it or sent to it, and nobody on it can be looked up.',
+      'A limited one: its posts reach only those who follow its profiles, and a follow from it waits for approval.',
+      'A name covers every name under it.',
+    ],
     absent: 'This server does not run the service that connects it to the fediverse.',
     none: 'No server is refused or limited.',
     noneFound: 'No server on the list matches that.',
@@ -198,7 +203,11 @@ export default {
     // Only chosen servers (roadmap row 209).
     allowed: {
       cTitle: 'Servers allowed',
-      cDescription: 'With the switch on, this server federates only with these. Bluesky is one entry, bsky.app.',
+      cDescription: 'Only these, with the switch on.',
+      about: [
+        'With the switch on, this server federates only with these.',
+        'Bluesky is one entry, bsky.app.',
+      ],
       only: 'Only these servers',
       offNow: 'Off: this server federates with every server it has not refused.',
       onNow: 'On: every other server is refused. What already came from them stays.',
@@ -222,7 +231,11 @@ export default {
     },
     profiles: {
       cTitle: 'Profiles from other servers',
-      cDescription: 'Everybody from other servers kept here, because somebody here followed them or met them in a thread. Only administrators see this list.',
+      cDescription: 'Kept here, for administrators.',
+      about: [
+        'Everybody from other servers kept here, because somebody here followed them or met them in a thread.',
+        'Only administrators see this list.',
+      ],
       none: 'No profile from another server is kept here.',
       noneFound: 'No profile matches that.',
       count: '{{ count }} profile',
@@ -234,7 +247,11 @@ export default {
     },
     accounts: {
       cTitle: 'Profiles refused here',
-      cDescription: 'One profile at a time, from another server. Nothing is taken from it or sent to it, nobody here can follow it, and what was here of it was removed.',
+      cDescription: 'One at a time, from elsewhere.',
+      about: [
+        'One profile at a time, from another server.',
+        'Nothing is taken from it or sent to it, nobody here can follow it, and what was here of it was removed.',
+      ],
       none: 'No profile is refused.',
       noneFound: 'No profile refused matches that.',
       count: '{{ count }} profile refused',

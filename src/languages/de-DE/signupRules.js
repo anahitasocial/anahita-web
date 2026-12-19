@@ -36,7 +36,12 @@ export default {
   domains: {
     tab: 'E-Mail-Domains',
     cTitle: 'E-Mail-Domains',
-    cDescription: 'Registrierungen mit einer Adresse bei diesen Domains oder deren Post an ihre Mailserver geht. Eine Domain umfasst jeden Namen darunter. Wegwerf-E-Mail-Dienste und Domains, die keine Post empfangen können, werden außerdem abgelehnt.',
+    cDescription: 'Regeln nach E-Mail-Domain.',
+    about: [
+      'Registrierungen mit einer Adresse bei diesen Domains oder deren Post an ihre Mailserver geht.',
+      'Eine Domain umfasst jeden Namen darunter.',
+      'Wegwerf-E-Mail-Dienste und Domains, die keine Post empfangen können, werden außerdem abgelehnt.',
+    ],
     none: 'Keine E-Mail-Domain hat eine Regel.',
     count: '{{ count }} Domain',
     count_other: '{{ count }} Domains',
@@ -51,7 +56,11 @@ export default {
   addresses: {
     tab: 'Adressen',
     cTitle: 'Adressen',
-    cDescription: 'Registrierungen von diesen Adressen und Bereichen. Viele Menschen können eine teilen, etwa eine Schule oder ein Mobilfunknetz: Eine Regel für ein paar Tage reicht oft.',
+    cDescription: 'Regeln nach Adresse.',
+    about: [
+      'Registrierungen von diesen Adressen und Bereichen.',
+      'Viele Menschen können eine teilen, etwa eine Schule oder ein Mobilfunknetz: Eine Regel für ein paar Tage reicht oft.',
+    ],
     none: 'Keine Adresse hat eine Regel.',
     count: '{{ count }} Regel',
     count_other: '{{ count }} Regeln',

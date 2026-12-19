@@ -31,6 +31,7 @@ import RemoveIcon from '@mui/icons-material/Delete';
 import Progress from '../../components/Progress';
 import actions from '../../actions';
 import api from '../../api';
+import TitleWithInfo from '../../components/TitleWithInfo';
 import i18n from '../../languages';
 import federation from '../../utils/federation';
 
@@ -196,9 +197,10 @@ const FediverseAccounts = ({
           </Avatar>
         }
         title={
-          <Typography variant="h6">
-            {i18n.t('settings:fediverse.accounts.cTitle')}
-          </Typography>
+          <TitleWithInfo
+            title={i18n.t('settings:fediverse.accounts.cTitle')}
+            points={i18n.t('settings:fediverse.accounts.about', { returnObjects: true })}
+          />
         }
         subheader={i18n.t('settings:fediverse.accounts.cDescription')}
         // Adding is the header's +, so it is there without scrolling past

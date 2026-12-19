@@ -85,7 +85,7 @@ export default {
     },
   },
   cTitle: 'Server-Einstellungen',
-  cDescription: 'Einstellungen, die nur Super-Administrator:innen ändern können.',
+  cDescription: 'Für Super-Administrator:innen.',
   mTitle: 'Einstellungen',
   restricted: {
     cTitle: 'Die Server-Einstellungen sind eingeschränkt',
@@ -93,8 +93,13 @@ export default {
   },
   fediverse: {
     mTitle: 'Föderiert',
-    cTitle: 'Hier abgelehnte oder eingeschränkte Server',
-    cDescription: 'Ein abgelehnter Server: Von ihm wird nichts angenommen und nichts an ihn geschickt, und niemand dort kann nachgeschlagen werden. Ein eingeschränkter: Seine Beiträge erreichen nur, wer seinen Profilen folgt, und wer von dort folgen will, wartet auf Zustimmung. Ein Name gilt auch für jeden Namen darunter.',
+    cTitle: 'Server auf Abstand',
+    cDescription: 'Abgelehnt oder eingeschränkt.',
+    about: [
+      'Ein abgelehnter Server: Von ihm wird nichts angenommen und nichts an ihn geschickt, und niemand dort kann nachgeschlagen werden.',
+      'Ein eingeschränkter: Seine Beiträge erreichen nur, wer seinen Profilen folgt, und wer von dort folgen will, wartet auf Zustimmung.',
+      'Ein Name gilt auch für jeden Namen darunter.',
+    ],
     absent: 'Auf diesem Server läuft der Dienst nicht, der ihn mit dem Fediverse verbindet.',
     none: 'Kein Server wird abgelehnt oder eingeschränkt.',
     noneFound: 'Kein Server auf der Liste passt dazu.',
@@ -196,7 +201,11 @@ export default {
     // Nur ausgewählte Server (Zeile 209).
     allowed: {
       cTitle: 'Erlaubte Server',
-      cDescription: 'Ist der Schalter an, föderiert dieser Server nur mit diesen. Bluesky ist ein einziger Eintrag, bsky.app.',
+      cDescription: 'Nur diese, wenn eingeschaltet.',
+      about: [
+        'Ist der Schalter an, föderiert dieser Server nur mit diesen.',
+        'Bluesky ist ein einziger Eintrag, bsky.app.',
+      ],
       only: 'Nur diese Server',
       offNow: 'Aus: Dieser Server föderiert mit jedem Server, den er nicht abgelehnt hat.',
       onNow: 'An: Jeder andere Server wird abgelehnt. Was schon von dort gekommen ist, bleibt.',
@@ -220,7 +229,11 @@ export default {
     },
     profiles: {
       cTitle: 'Profile von anderen Servern',
-      cDescription: 'Alle von anderen Servern, die hier gespeichert sind, weil ihnen jemand hier folgt oder sie in einer Unterhaltung vorkamen. Nur Administratoren sehen diese Liste.',
+      cDescription: 'Nur für Administrator:innen.',
+      about: [
+        'Alle von anderen Servern, die hier gespeichert sind, weil ihnen jemand hier folgt oder sie in einer Unterhaltung vorkamen.',
+        'Nur Administratoren sehen diese Liste.',
+      ],
       none: 'Hier ist kein Profil von einem anderen Server gespeichert.',
       noneFound: 'Kein Profil passt dazu.',
       count: '{{ count }} Profil',
@@ -232,7 +245,11 @@ export default {
     },
     accounts: {
       cTitle: 'Hier abgewiesene Profile',
-      cDescription: 'Ein Profil nach dem anderen, von einem anderen Server. Von ihm wird nichts angenommen und an es nichts gesendet, niemand hier kann ihm folgen, und was hier von ihm war, wurde entfernt.',
+      cDescription: 'Einzeln, von anderen Servern.',
+      about: [
+        'Ein Profil nach dem anderen, von einem anderen Server.',
+        'Von ihm wird nichts angenommen und an es nichts gesendet, niemand hier kann ihm folgen, und was hier von ihm war, wurde entfernt.',
+      ],
       none: 'Kein Profil ist abgewiesen.',
       noneFound: 'Kein abgewiesenes Profil passt dazu.',
       count: '{{ count }} Profil abgewiesen',

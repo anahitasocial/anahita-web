@@ -32,6 +32,7 @@ import RemoveIcon from '@mui/icons-material/Delete';
 import Progress from '../../../components/Progress';
 import actions from '../../../actions';
 import api from '../../../api';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 
 const LIMIT = 50;
@@ -195,9 +196,10 @@ const RuleList = ({
           </Avatar>
         }
         title={
-          <Typography variant="h6">
-            {t('cTitle')}
-          </Typography>
+          <TitleWithInfo
+            title={t('cTitle')}
+            points={t('about', { returnObjects: true })}
+          />
         }
         subheader={t('cDescription')}
         // Adding is the header's +, as on the other lists, so it is there
