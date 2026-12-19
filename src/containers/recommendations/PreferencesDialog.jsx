@@ -22,6 +22,7 @@ import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
 import utils from '../../utils';
+import useCloseOnLeave from '../../utils/useCloseOnLeave';
 
 const { getActorName } = utils.node;
 
@@ -95,6 +96,9 @@ const SuggestionPreferencesDialog = ({
       alertError(i18n.t('recommendations:settings.notSaved'));
     });
   };
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(true, close);
 
   return (
     <Dialog

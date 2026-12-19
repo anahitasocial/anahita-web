@@ -49,6 +49,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- Following a link within the app, to a profile, a post, a page of the
+  menu or a list row, no longer loads the app again: what plays goes on,
+  and a dialog the link was in closes.
 - Opening or closing the light box over a feed or a profile's photos no
   longer takes the page back to its top.
 - The site's logo leads home within the app: it loaded the page afresh,

@@ -11,6 +11,7 @@ import ActorType from '../../../proptypes/Actor';
 import utils from '../../../utils';
 import i18n from '../../../languages';
 import GadgetHeader from '../../../components/GadgetHeader';
+import LinkBehavior from '../../../components/LinkBehavior';
 
 const { getActorName, getURL } = utils.node;
 const { displayHandle } = utils.federation;
@@ -41,7 +42,7 @@ const ActorBodyAdmins = (props) => {
             <ListItemButton
               key={key}
               href={href}
-              component="a"
+              component={LinkBehavior}
             >
               <ListItemAvatar>
                 <ActorAvatar actor={admin} />

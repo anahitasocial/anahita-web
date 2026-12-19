@@ -6,6 +6,7 @@ import { listItemSecondaryActionClasses } from '@mui/material/ListItemSecondaryA
 import assets from '../assets';
 import { CORNER_RADII } from '../utils/corners';
 import NEUTRALS from './neutrals';
+import LinkBehavior from '../components/LinkBehavior';
 import { readablePalette } from './readable';
 
 const { red } = colors;
@@ -154,8 +155,13 @@ const v4Look = (prefersDarkMode) => {
           };
         },
       },
+      // A link, and a button with an `href`, to a page of the app goes there
+      // by its router, without loading the app again (LinkBehavior).
       MuiLink: {
-        defaultProps: { underline: 'hover' },
+        defaultProps: { underline: 'hover', component: LinkBehavior },
+      },
+      MuiButtonBase: {
+        defaultProps: { LinkComponent: LinkBehavior },
       },
       // A list item's action (Follow, Unblock, a switch) in the row's flow,
       // at its end, not over it: MUI places it absolutely and leaves 48

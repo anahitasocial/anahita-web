@@ -29,6 +29,8 @@ import NodeType from '../../proptypes/Node';
 import PersonType from '../../proptypes/Person';
 import utils from '../../utils';
 import activity from '../../utils/activity';
+import LinkBehavior from '../../components/LinkBehavior';
+import useCloseOnLeave from '../../utils/useCloseOnLeave';
 
 const { getActorName, getURL } = utils.node;
 
@@ -130,6 +132,9 @@ const PostActivity = ({
   const counts = activity.counts(post);
   const list = rows[kind];
 
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(open, onClose);
+
   return (
     <Dialog
       open={open}
@@ -202,7 +207,7 @@ const PostActivity = ({
                       or a reply, to the person for a like or a repost. The
                       Follow button beside it is its own. */}
                   <ListItemButton
-                    component="a"
+                    component={LinkBehavior}
                     href={note ? getURL(note) : getURL(actor)}
                   >
                     <ListItemAvatar>

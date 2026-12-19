@@ -25,6 +25,7 @@ import PersonType from '../../../proptypes/Person';
 import utils from '../../../utils';
 import i18n from '../../../languages';
 import perms from '../../../permissions/actor';
+import LinkBehavior from '../../../components/LinkBehavior';
 
 const { node } = utils;
 
@@ -157,7 +158,7 @@ const ActorsReadControls = ({
         {showEdit &&
           <MenuItem
             key={`actor-edit-${actor.id}`}
-            component="a"
+            component={LinkBehavior}
             href={`${node.getKindURL(actor)}settings`}
           >
             <MenuItemLabel icon={<SettingsIcon fontSize="small" />}>

@@ -359,6 +359,21 @@ the app imports: from `moment/locale/` they were given to a second copy, in
 the first script too, and dates were written in English whatever the
 language.
 
+Going from one page of the app to another never loads the app again, so
+what plays in the bar at the bottom, a draft and the place in a list go on
+(the user, 2026-12-19). Every MUI `Link`, and every button or list row with
+an `href`, goes through `components/LinkBehavior.jsx`, set in the theme
+(`MuiLink`'s `component`, `MuiButtonBase`'s `LinkComponent`): an address of
+the app goes by the router, anything else as the browser goes there.
+`utils/inAppPath.js` tells them apart: a path, or a whole address of this
+site, is the app's, except what the server answers itself (an `.rss` feed,
+`/_shell/`, `/.well-known/`, a file with an extension). Another site, an
+email or a phone number, a link that opens a tab of its own or downloads,
+are the browser's. A dialog that holds links closes when the page under it
+changes (`utils/useCloseOnLeave.js`). Signing in, out and up, and the code
+after a password, still load the page: they go to the sign-in server and
+back.
+
 ### A members-only server
 
 Everything about who can see what, on the server and here, is in one place:

@@ -30,6 +30,7 @@ import ActorType from '../../../proptypes/Actor';
 import PersonType from '../../../proptypes/Person';
 import utils from '../../../utils';
 import { until } from '../../../utils/mutes';
+import useCloseOnLeave from '../../../utils/useCloseOnLeave';
 
 const { getActorName, getURL } = utils.node;
 
@@ -227,6 +228,9 @@ const BlockedDialog = ({
   const scrollId = `${kind}-scroll-${actor.id}`;
   const texts = textsFor(actor, viewer, kind);
   const name = getActorName(actor);
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(open, onClose);
 
   return (
     <Dialog

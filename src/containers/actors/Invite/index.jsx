@@ -35,6 +35,7 @@ import utils from '../../../utils';
 import invites from '../../../utils/invites';
 import socialgraph from '../../../utils/socialgraph';
 import { App as APP } from '../../../constants';
+import useCloseOnLeave from '../../../utils/useCloseOnLeave';
 
 const { getActorName } = utils.node;
 const { LIMIT } = APP.BROWSE;
@@ -186,6 +187,9 @@ const ActorsInvite = ({
   };
 
   const scrollId = `invite-scroll-${actor.id}`;
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(open, () => { setOpen(false); });
 
   return (
     <>

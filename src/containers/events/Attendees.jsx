@@ -18,6 +18,7 @@ import i18n from '../../languages';
 import events from '../../utils/events';
 import socialgraph from '../../utils/socialgraph';
 import { App as APP } from '../../constants';
+import useCloseOnLeave from '../../utils/useCloseOnLeave';
 
 const { LIMIT } = APP.BROWSE;
 
@@ -74,6 +75,9 @@ const EventAttendees = ({
     [events.MAYBE]: event.maybeCount || 0,
   };
   const scrollId = `attendees-scroll-${actor.id}`;
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(open, onClose);
 
   return (
     <Dialog

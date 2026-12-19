@@ -38,6 +38,7 @@ import utils from '../../../utils';
 import socialgraph from '../../../utils/socialgraph';
 import visitor from '../../../utils/visitor';
 import { App as APP } from '../../../constants';
+import useCloseOnLeave from '../../../utils/useCloseOnLeave';
 
 const { getActorName } = utils.node;
 const { LIMIT } = APP.BROWSE;
@@ -168,6 +169,9 @@ const SocialgraphDialog = ({
   // is not a block: they are not told, and can follow again.
   const canRemove = kind === socialgraph.FOLLOWERS &&
     permissions.canAdminister(actor);
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(open, onClose);
 
   return (
     <Dialog

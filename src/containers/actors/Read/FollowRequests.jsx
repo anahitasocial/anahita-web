@@ -22,6 +22,7 @@ import actions from '../../../actions';
 import ActorsType from '../../../proptypes/Actors';
 import ActorType from '../../../proptypes/Actor';
 import i18n from '../../../languages';
+import useCloseOnLeave from '../../../utils/useCloseOnLeave';
 
 const ActorsFollowRequests = React.forwardRef(({
   browseList,
@@ -47,6 +48,9 @@ const ActorsFollowRequests = React.forwardRef(({
   const handleClose = () => {
     setIsOpen(false);
   };
+
+  // Closed by following a link in it (utils/useCloseOnLeave).
+  useCloseOnLeave(isOpen, handleClose);
 
   return (
     <>
