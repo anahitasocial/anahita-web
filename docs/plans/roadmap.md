@@ -231,6 +231,7 @@ Each milestone ends in a shippable state.
 | 223 | ⬜ | Veille, a recipe for monitoring trends and news (working name, the user, 2026-12-15): the dashboard as home, no groups, events or channels, and posts pulled from other servers for the terms followed. Topics, never people: nothing that watches one person across servers | — | recipes + web | 1–2 | 221, 222 |
 | 224 | ✅ | A long note on Bluesky, held to 300, raised by the user on 2026-12-16 when a 433-character note posted from a page left open went there cut, with a link back: the web app counts 300 for anybody connected to Bluesky, and on a channel with its own account, whatever the audience, and asks each time the composer opens; the services refuse a longer post on such a profile (422), and the writer splits it into a thread in the composer. The server's split of v1.18.0 was taken out in v1.18.1 | [bluesky-long-notes.md](done/bluesky-long-notes.md) | services + web | 1 | 179, 219 |
 | 225 | ⬜ | Faster, steadier image builds, raised by the user on 2026-12-16 when v1.18.1's images failed twice on Docker Hub's limit for pulls by anyone not signed in (429): the base images (alpine, debian, nginx) copied into the project's own GitHub registry on a schedule and built from there, so a release talks to GitHub alone; an image that is a base and one binary made by adding the binary as a layer in the registry (`crane`), with no Docker build or pull; and the rest built in parallel. Native builds for each architecture and rebuilding only what changed stay. Tried with a test tag before a release depends on it | — | services | 1–2 | — |
+| 226 | ⬜ | Audio albums, played as albums, raised by the user on 2026-12-19 with SoundCloud's and Bandcamp's players as references: the album's cover image square and full width across its card, its recordings listed under it each with its own art, shown behind the play button while it plays; one player at the bottom of the screen, calm (picture, name, previous, play, next, progress, shuffle, ✕), that goes on playing from page to page; and what happens after a file is sent said as it happens (waiting its turn, a percent, an album's count, taking longer than usual), with Bluesky's video and the card made for an album's first recording alone | [audio-player.md](audio-player.md) | services + web | 3½ | 205 |
 | 94 | ⬜ | 77 · An actor's own position, with consent, asked for by the user on 2026-10-18 as a plan of its own, for later: a profile that posts where it is, such as a device or an animal tracker, only with the consent of the person, or of the administrators of the profile. Everything row 82 left out belongs here: reading positions from posts, check-ins (`Arrive`), sending positions out, and the decisions row 82 listed on 2026-10-17 (whose positions, devices as accounts, consent per post, the operator's switch, precision and delays, who may see a trail and how long it is kept, readers hiding positions). Not planned yet | — | services + web | not estimated | 82 |
 | 61 | ✅ | 52 · Hashtags doubled by case: a hashtag arriving from another server in other capitals ("Anahita") is made anew beside the one there is ("anahita"), so its page and counts are split. Should find the existing one whatever its case, and the 14 doubles made on 2026-10-13 be merged. Found 2026-10-14 **Done 2026-10-14:** hashtags are matched whatever their capitals and their address kept in lower case; a migration merged the seven doubles that had an original and put the other seven's addresses in lower case | — | services | ½ | 25 |
 | 83 | ⬜ | 66 · More of a custom feed, **put off by the user on 2026-10-17** (not yet enough traffic for orders such as most cited or trending, and keywords already find mentions; nothing more for the feed builder for now), asked for by the user on 2026-10-17, from what was built that day: **orders** besides newest first (most cited; trending, by how many people engaged lately; the key `order` is there for them), and **filters**: posts that mention me, posts cited by people I follow, and posts that cite a given post. Each a value in the definition (`anahita-libs/feeds`), checked when saved and read again by the graph, and a choice in the builder | — | services + web | 1 | 80 |
@@ -341,15 +342,19 @@ first thing"):
 8. **211,** word filters, done 2026-12-12.
 9. **205,** audio albums, an audio post of many recordings with a cover;
    moved up on 2026-12-18 (the user), done 2026-12-19.
-10. **209** and **210,** an allowlist of servers, and limiting servers:
+10. **226,** audio albums, played as albums: the cover image, the list
+    with each recording's art, a player at the bottom that goes on from
+    page to page, and progress said as it happens; added 2026-12-19
+    (the user).
+11. **209** and **210,** an allowlist of servers, and limiting servers:
     moderation that many people new to a server may need; moved up on
     2026-12-18 (the user).
-11. **131,** Content Credentials.
-12. **71,** licences on posts.
-13. **132,** deleting one's old posts.
-14. **62,** translating posts; placed here for now on 2026-12-12, until
+12. **131,** Content Credentials.
+13. **71,** licences on posts.
+14. **132,** deleting one's old posts.
+15. **62,** translating posts; placed here for now on 2026-12-12, until
     the user settles where it goes.
-15. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
+16. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
     with few people followed yet, there is nobody to sort into lists or
     mute.
 
