@@ -175,11 +175,22 @@ const AudioPlayer = ({
 
   // The cover its author gave it, the file's own, or the author's profile
   // photo (phase 2).
-  const { src: cover } = audioPlayer.picture(post, audio, {
+  const shown = audioPlayer.picture(post, audio, {
     cover: (node) => { return utils.node.getCoverURL(node, 'medium'); },
     file: videos.urlOf,
     avatar: (actor) => { return utils.node.getAvatarURL(actor, 'large'); },
   });
+  const cover = shown.src;
+  // An album's cover image, large across the top (roadmap row 226): its
+  // own, never its author's profile photo. Behind the play button, the
+  // picture of the recording playing, its file's own, else the cover.
+  const coverImage = recordings.length > 0 && !shown.isAuthor ? cover : '';
+  const ownPicture = recordings.length > 0 && current.cover ? videos.urlOf(current.cover) : '';
+  const behindPlay = ownPicture || cover;
+  const hasArt = recordings.some((recording) => { return Boolean(recording.cover); });
+  const total = recordings.reduce((sum, recording) => {
+    return sum + (recording.duration || 0);
+  }, 0);
   const drawn = audioPlayer.bars(current.peaks);
   const reached = length > 0 ? Math.min(1, time / length) : 0;
 
@@ -229,10 +240,10 @@ const AudioPlayer = ({
           bgcolor: 'action.hover',
         }}
       >
-        {cover &&
+        {behindPlay &&
           <Box
             component="img"
-            src={cover}
+            src={behindPlay}
             alt=""
             loading="lazy"
             sx={{
@@ -412,15 +423,34 @@ const AudioPlayer = ({
     return player;
   }
 
-  // An album: its recordings under the player, numbered past three.
+  // An album: its cover image, square across the top, the player, how
+  // many and how long, then its recordings, numbered past three, each with
+  // its own picture where any has one.
   return (
     <Box>
+      {coverImage &&
+        <Box
+          component="img"
+          src={coverImage}
+          alt=""
+          loading="lazy"
+          sx={{
+            display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', mb: 1,
+          }}
+        />}
       {player}
+      <Typography
+        variant="body2"
+        color="textSecondary"
+        sx={{ mt: 4, px: padded ? 2 : 0 }}
+      >
+        {`${i18n.t('audio:album.recordings', { count: recordings.length })} · ${audioPlayer.clock(total)}`}
+      </Typography>
       <List
         dense
         component={recordings.length > 3 ? 'ol' : 'ul'}
         aria-label={i18n.t('audio:player.recordings')}
-        sx={{ mt: 3, px: padded ? 1 : 0, py: 0 }}
+        sx={{ mt: 1, px: padded ? 1 : 0, py: 0 }}
       >
         {recordings.map((recording, index) => {
           return (
@@ -436,6 +466,29 @@ const AudioPlayer = ({
                 <Typography variant="body2" color="textSecondary" sx={{ minWidth: 24, flexShrink: 0 }}>
                   {`${index + 1}.`}
                 </Typography>}
+              {hasArt &&
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    mr: 2,
+                    flexShrink: 0,
+                    borderRadius: 0.5,
+                    overflow: 'hidden',
+                    bgcolor: 'action.hover',
+                  }}
+                >
+                  {recording.cover &&
+                    <Box
+                      component="img"
+                      src={videos.urlOf(recording.cover)}
+                      alt=""
+                      loading="lazy"
+                      sx={{
+                        display: 'block', width: '100%', height: '100%', objectFit: 'cover',
+                      }}
+                    />}
+                </Box>}
               <ListItemText
                 primary={recording.name}
                 slotProps={{
@@ -477,6 +530,8 @@ AudioPlayer.propTypes = {
       duration: PropTypes.number,
       url: PropTypes.string,
       peaks: PropTypes.arrayOf(PropTypes.number),
+      // The picture its own file carried (roadmap row 226).
+      cover: PropTypes.string,
     })),
   }),
   title: PropTypes.string,

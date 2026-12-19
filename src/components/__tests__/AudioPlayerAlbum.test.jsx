@@ -83,4 +83,41 @@ describe('an audio album in the player', () => {
     expect(box.querySelector('li')).toBe(null);
     expect(box.querySelector(`[aria-label="${i18n.t('audio:player.shuffle')}"]`)).toBe(null);
   });
+
+  // THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 226): an
+  // album's cover image is large across the top, never its author's
+  // profile photo; how many and how long is said once; each recording has
+  // its own picture, behind the play button while it plays.
+  it('shows the cover image, the summary and each recording\'s picture', () => {
+    const withArt = {
+      ...album,
+      cover: '/videos/7/files/cover.jpg',
+      recordings: album.recordings.map((recording, at) => {
+        return { ...recording, cover: at === 1 ? '/videos/7/files/cover-2.jpg' : undefined };
+      }),
+    };
+    draw(withArt);
+    const images = () => { return [...box.querySelectorAll('img')].map((img) => { return img.getAttribute('src'); }); };
+    expect(images()[0]).toContain('/videos/7/files/cover.jpg');
+    expect(box.textContent).toContain('3 recordings · 3:05');
+    expect(images().some((src) => { return src.includes('cover-2.jpg'); })).toBe(true);
+
+    act(() => { box.querySelectorAll('li')[1].click(); });
+    const behindPlay = box.querySelector('button[aria-label^="Pause"], button[aria-label^="Play"]')
+      .parentElement.querySelector('img');
+    expect(behindPlay.getAttribute('src')).toContain('cover-2.jpg');
+  });
+
+  it('has no cover image when its picture is only its author\'s photo', () => {
+    act(() => {
+      root.render(
+        <ThemeProvider theme={createTheme()}>
+          <AudioPlayer audio={album} post={{ author: { id: 5, imageUrl: { large: { url: '/a.jpg' } } } }} />
+        </ThemeProvider>,
+      );
+    });
+    // The author's photo behind the play button at most: no cover image
+    // above it.
+    expect(box.querySelectorAll('img').length).toBeLessThanOrEqual(1);
+  });
 });

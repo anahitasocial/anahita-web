@@ -1437,7 +1437,14 @@ own, because a video is too big to be sent with the post (the services'
     listed under it, each with its name and length, the one playing
     marked: tapped, one plays; one ended, the next, in order or, with
     shuffle on (beside the cog), one not yet played
-    (`utils/audioPlayer.js#nextOf`). Edit renames its recordings, one
+    (`utils/audioPlayer.js#nextOf`). Its cover image (roadmap row 226) is
+    square and full width above the player, the one chosen for it, else
+    its first recording's own picture, never its author's profile photo,
+    and with neither there is none; how many recordings and how long are
+    said once under the player; each recording has the picture its own
+    file carried beside its name (`recordings[].cover`), and the one
+    playing has it behind the play button. A sound alone keeps its small
+    square cover. Edit renames its recordings, one
     field each, sent as `recordings`, none empty; the recordings
     themselves are final.
 

@@ -18,6 +18,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- An audio album shows its cover image large and square above its
+  player, how many recordings and how long, and each recording with its
+  own picture, shown behind the play button while it plays.
 - What happens after a video or a sound is sent is said as it happens,
   on a bar that fills, on the card at the head of the home feed and round
   the + button: waiting its turn, how far it is made, an album's
