@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.13.0 Birth, 2026-12-19
+
+Works with Anahita Services v1.18.2 or later: audio albums, a picture
+for each recording and how far an upload is made need it.
+
 ### Added
 
 - A sound goes on playing while you move from page to page, in a bar at
