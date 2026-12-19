@@ -165,7 +165,11 @@ const ComposeButton = ({ inBar = false, ...inBarProps }) => {
         sx={{
           position: 'fixed',
           right: { xs: 16, sm: 24 },
-          bottom: { xs: 'calc(16px + env(safe-area-inset-bottom))', sm: 24 },
+          // Above what plays, while it shows (roadmap row 226).
+          bottom: {
+            xs: 'calc(16px + env(safe-area-inset-bottom) + var(--now-playing-height, 0px))',
+            sm: 'calc(24px + var(--now-playing-height, 0px))',
+          },
           zIndex: (theme) => { return theme.zIndex.speedDial; },
         }}
       >

@@ -6,6 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from '@mui/material/styles';
 import App from './App';
 import SharedVideoUpload from './media/Composer/Video/SharedVideoUpload';
+import SharedPlayer from '../components/player/SharedPlayer';
 import TheatreProvider from './media/TheatreProvider';
 import Routes from '../routes';
 import styles from '../styles';
@@ -75,9 +76,13 @@ const Themed = ({ store }) => {
           <SharedVideoUpload>
             {/* A post's pictures opened from where they are embedded. */}
             <TheatreProvider>
-              <App>
-                <Routes store={store} />
-              </App>
+              {/* A post's sound goes on playing from page to page
+                  (roadmap row 226). */}
+              <SharedPlayer>
+                <App>
+                  <Routes store={store} />
+                </App>
+              </SharedPlayer>
             </TheatreProvider>
           </SharedVideoUpload>
         </ColourPickerContext.Provider>

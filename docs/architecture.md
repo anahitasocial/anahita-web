@@ -1444,7 +1444,24 @@ own, because a video is too big to be sent with the post (the services'
     said once under the player; each recording has the picture its own
     file carried beside its name (`recordings[].cover`), and the one
     playing has it behind the play button. A sound alone keeps its small
-    square cover. Edit renames its recordings, one
+    square cover. **One player for the whole app** (roadmap row 226,
+    `components/player/SharedPlayer.jsx`, round the routes in
+    `containers/Root.jsx`) holds the only `<audio>` for a posted sound,
+    so that it goes on playing from page to page, while the site is open
+    in the tab; a post's player shows it while its post is the one
+    playing, and starts it when tapped. The composer's sound, not posted
+    yet, plays on its own. What plays is in a bar at the bottom of the
+    screen (`components/player/NowPlaying.jsx`), calm: the recording's
+    picture, its name leading to its post and whose it is, previous, play
+    and next, where it is with its times, shuffle for an album, and ✕,
+    which stops it and closes the bar; on a mobile, above the bottom
+    navigation, its picture, name, play, next for an album and ✕, where
+    it is a thin line along its top. While it shows, its height is
+    `--now-playing-height` on the page, which the page's foot and the +
+    button make room for. The device is told what plays (the Media
+    Session API): a mobile's lock screen and a keyboard's media keys play,
+    pause and skip. The site's logo leads home within the app, as every
+    link does: a page loaded afresh would stop what plays. Edit renames its recordings, one
     field each, sent as `recordings`, none empty; the recordings
     themselves are final.
 

@@ -26,6 +26,11 @@ export default {
   // sound is, for screen readers, the time left, and its settings behind
   // a cog: the speed.
   player: {
+    // The bar at the bottom of the screen (roadmap row 226).
+    nowPlaying: 'En cours de lecture',
+    previous: 'Précédent',
+    next: 'Suivant',
+    close: 'Arrêter et fermer',
     shuffle: 'Lecture aléatoire',
     recordings: 'Enregistrements',
     position: 'Position',

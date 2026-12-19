@@ -34,6 +34,7 @@ import NotificationButton from './notifications/Button';
 import ComposeButton from './media/Composer/ComposeButton';
 import VideoOnItsWay from './media/Composer/VideoOnItsWay';
 import MobileBar, { MOBILE_BAR_HEIGHT } from './MobileBar';
+import NowPlaying from '../components/player/NowPlaying';
 import adminTabs from './admin/tabs';
 import visitor from '../utils/visitor';
 import { Admin as ADMIN } from '../constants';
@@ -101,17 +102,19 @@ const useStyles = makeStyles()((theme) => {
       // here would hold back whatever sticks to the top of it.
       overflowX: 'clip',
       minWidth: 0,
-      paddingBottom: theme.spacing(2),
+      // And room for what plays, at the bottom of the screen, while it
+      // shows (roadmap row 226).
+      paddingBottom: `calc(${theme.spacing(2)} + var(--now-playing-height, 0px))`,
     },
     // Room for the + button at the bottom right, where it is, so that
     // nothing at the foot of the page is under it.
     contentUnderButton: {
-      paddingBottom: theme.spacing(12),
+      paddingBottom: `calc(${theme.spacing(12)} + var(--now-playing-height, 0px))`,
     },
     // Room for the bar at the foot of a mobile's screen, and the phone's
     // home bar under it.
     contentAboveBar: {
-      paddingBottom: `calc(${MOBILE_BAR_HEIGHT}px + ${theme.spacing(2)} + env(safe-area-inset-bottom))`,
+      paddingBottom: `calc(${MOBILE_BAR_HEIGHT}px + ${theme.spacing(2)} + env(safe-area-inset-bottom) + var(--now-playing-height, 0px))`,
     },
     // The site's logo in the middle of a mobile's top bar.
     centredLogo: {
@@ -362,6 +365,7 @@ const App = ({
           {children}
         </Container>
       </main>
+      <NowPlaying aboveBar={hasBar} besideDrawer={drawerWidth} />
       {hasComposeButton && !hasBar && <ComposeButton />}
       {!hasComposeButton && !hasBar && <VideoOnItsWay />}
       {hasBar &&

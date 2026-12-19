@@ -88,6 +88,6 @@ Settled with the user on 2026-12-19.
 | 1. The services | ✅ | 2026-12-19, services d2f9dbbb: each recording's art as `recordings[].cover` (`cover-N.jpg`), `progress` from ffmpeg's report with `waiting` and `stalled`, Bluesky's video and the card for an album's first recording alone: three 8-minute recordings made in about 43 seconds |
 | 2. The progress | ✅ | 2026-12-19: the card at the head of the home feed, the + button's ring, the earlier uploads' list (an album one row) and a reply's video, each on a bar that fills; tried on the development stack at both sizes |
 | 3. The cover image and the list | ✅ | 2026-12-19: the cover image square and full width above the player, no button of its own (the player's is under it, not said twice); "3 recordings · 24:00"; each recording's picture in the list and behind the play button while it plays. Tried on the development stack at both sizes |
-| 4. The player at the bottom | ⬜ | |
+| 4. The player at the bottom | ✅ | 2026-12-19: one player for the app round the routes, the bar at desktop and mobile sizes, cards and pages playing through it, the device's own buttons; the logo leads home within the app. Tried on the development stack: played from an album's page, went on playing to Home, Next from the bar, the card in the feed marking it, ✕ closing it |
 
-Planned 2026-12-19.
+Planned and done 2026-12-19.

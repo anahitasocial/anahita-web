@@ -19,6 +19,7 @@ import SettingsIcon from '@mui/icons-material/SettingsOutlined';
 import ShuffleIcon from '@mui/icons-material/ShuffleRounded';
 
 import MenuItemLabel from './MenuItemLabel';
+import { useSharedPlayer } from './player/SharedPlayer';
 
 import i18n from '../languages';
 import audioFiles from '../utils/audio';
@@ -103,6 +104,12 @@ const AudioPlayer = ({
   audio = null, title = '', padded = true, post = null,
 }) => {
   const element = useRef(null);
+  // The app's one player (roadmap row 226), for a posted sound: this one
+  // shows it while its post is the one playing, and starts it when
+  // tapped. A sound not posted yet, the composer's, plays here, on its own.
+  const shared = useSharedPlayer();
+  const sharedMode = Boolean(shared && post && post.id);
+  const isCurrent = sharedMode && shared.isCurrent(post);
   // An album's recordings, the one playing, whether shuffled, and those
   // played; none for a sound alone.
   const recordings = audioFiles.recordingsOf(audio);
@@ -112,7 +119,13 @@ const AudioPlayer = ({
   // Set when a recording is chosen or follows one ended: it plays once its
   // file is in place.
   const playWhenSet = useRef(false);
-  const current = recordings.length > 0 ? recordings[Math.min(at, recordings.length - 1)] : audio;
+  let atShown = at;
+  if (sharedMode) {
+    atShown = isCurrent ? shared.at : 0;
+  }
+  const current = recordings.length > 0 ?
+    recordings[Math.min(atShown, recordings.length - 1)] :
+    audio;
   const [isPlaying, setIsPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState((current && current.duration) || 0);
@@ -192,7 +205,6 @@ const AudioPlayer = ({
     return sum + (recording.duration || 0);
   }, 0);
   const drawn = audioPlayer.bars(current.peaks);
-  const reached = length > 0 ? Math.min(1, time / length) : 0;
 
   const toggle = () => {
     const sound = element.current;
@@ -220,7 +232,35 @@ const AudioPlayer = ({
     setTime(to);
   };
 
-  const label = isPlaying ? i18n.t('videos:player.pause') : i18n.t('videos:player.play');
+  // What is shown and done: the app's player's, for a posted sound; this
+  // one's own, for the composer's.
+  const view = sharedMode ? {
+    isPlaying: isCurrent && shared.isPlaying,
+    time: isCurrent ? shared.time : 0,
+    length: (isCurrent && shared.length) || current.duration || 0,
+    shuffled: shared.shuffled,
+    toggle: () => { shared.start(post, audio, atShown); },
+    seek: (seconds) => {
+      if (isCurrent) {
+        shared.seek(seconds);
+      } else {
+        shared.start(post, audio, 0, seconds);
+      }
+    },
+    playAt: (index) => { shared.start(post, audio, index); },
+    shuffle: () => { shared.setShuffled(!shared.shuffled); },
+  } : {
+    isPlaying,
+    time,
+    length,
+    shuffled,
+    toggle,
+    seek,
+    playAt,
+    shuffle: () => { setShuffled(!shuffled); },
+  };
+  const reached = view.length > 0 ? Math.min(1, view.time / view.length) : 0;
+  const label = view.isPlaying ? i18n.t('videos:player.pause') : i18n.t('videos:player.play');
   // What is played, said with Play: an album's recording, else its title.
   const playing = recordings.length > 0 ? current.name : title;
 
@@ -251,7 +291,7 @@ const AudioPlayer = ({
             }}
           />}
         <IconButton
-          onClick={toggle}
+          onClick={view.toggle}
           aria-label={playing ? `${label}: ${playing}` : label}
           sx={{
             position: 'absolute',
@@ -266,7 +306,7 @@ const AudioPlayer = ({
             '&:hover': { bgcolor: 'primary.dark' },
           }}
         >
-          {isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
+          {view.isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
         </IconButton>
       </Box>
       {/* The waveform is centred on the play button (the user,
@@ -276,13 +316,13 @@ const AudioPlayer = ({
         <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
           <Waveform drawn={drawn} played={reached} />
           <Slider
-            value={time}
+            value={view.time}
             min={0}
-            max={length || 1}
+            max={view.length || 1}
             step={0.1}
             shiftStep={10}
             onChange={(event, value) => {
-              seek(value);
+              view.seek(value);
             }}
             aria-label={i18n.t('audio:player.position')}
             getAriaValueText={(value) => {
@@ -327,24 +367,24 @@ const AudioPlayer = ({
         }}
         >
           <Typography variant="caption" color="textSecondary">
-            {audioPlayer.clock(time)}
+            {audioPlayer.clock(view.time)}
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Typography
               variant="caption"
               color="textSecondary"
-              aria-label={i18n.t('audio:player.left', { time: audioPlayer.clock(length - time) })}
+              aria-label={i18n.t('audio:player.left', { time: audioPlayer.clock(view.length - view.time) })}
             >
-              {`−${audioPlayer.clock(length - time)}`}
+              {`−${audioPlayer.clock(view.length - view.time)}`}
             </Typography>
             {recordings.length > 0 &&
               <IconButton
                 size="small"
                 aria-label={i18n.t('audio:player.shuffle')}
-                aria-pressed={shuffled}
+                aria-pressed={view.shuffled}
                 title={i18n.t('audio:player.shuffle')}
-                onClick={() => { setShuffled(!shuffled); }}
-                sx={{ p: 0.5, color: shuffled ? 'primary.main' : 'text.secondary' }}
+                onClick={view.shuffle}
+                sx={{ p: 0.5, color: view.shuffled ? 'primary.main' : 'text.secondary' }}
               >
                 <ShuffleIcon sx={{ fontSize: 16 }} />
               </IconButton>}
@@ -387,6 +427,7 @@ const AudioPlayer = ({
           })}
         </Menu>
       </Box>
+      {!sharedMode &&
       <audio
         ref={element}
         src={videos.urlOf(current.url)}
@@ -415,7 +456,7 @@ const AudioPlayer = ({
         }}
       >
         <track kind="captions" />
-      </audio>
+      </audio>}
     </Box>
   );
 
@@ -458,8 +499,8 @@ const AudioPlayer = ({
               // eslint-disable-next-line react/no-array-index-key
               key={index}
               component="li"
-              selected={index === at}
-              onClick={() => { playAt(index); }}
+              selected={index === atShown}
+              onClick={() => { view.playAt(index); }}
               sx={{ borderRadius: 1 }}
             >
               {recordings.length > 3 &&
@@ -495,7 +536,7 @@ const AudioPlayer = ({
                   primary: {
                     variant: 'body2',
                     noWrap: true,
-                    color: index === at ? 'primary' : 'textPrimary',
+                    color: index === atShown ? 'primary' : 'textPrimary',
                   },
                 }}
                 sx={{ minWidth: 0 }}

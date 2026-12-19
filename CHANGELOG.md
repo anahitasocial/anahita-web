@@ -11,6 +11,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- A sound goes on playing while you move from page to page, in a bar at
+  the bottom of the screen: its picture and name, previous, play and next,
+  where it is, shuffle for an album, and ✕ to stop it. A mobile's lock
+  screen and a keyboard's media keys control it too.
 - Audio albums: pick several sounds with Audio to post them as one album,
   up to 20, each with a name (its file's until another is typed); it
   plays as one player with its recordings listed, in order or shuffled,
