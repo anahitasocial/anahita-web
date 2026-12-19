@@ -23,8 +23,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 ### Changed
 
 - An audio album shows its cover image wide above its player, as an
-  article's cover is, how many recordings and how long, and each recording with its
-  own picture, shown behind the play button while it plays.
+  article's cover is, how many recordings and how long, and each
+  recording with its own picture, shown behind the play button while it
+  plays; its cover shows in the composer as soon as it is chosen.
+- A sound's waveform is thin bars, close together, one for each of the
+  100 peaks measured.
 - What happens after a video or a sound is sent is said as it happens,
   on a bar that fills, on the card at the head of the home feed and round
   the + button: waiting its turn, how far it is made, an album's
@@ -39,7 +42,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - Opening or closing the light box over a feed or a profile's photos no
   longer takes the page back to its top.
-
+- The site's logo leads home within the app: it loaded the page afresh,
+  which stopped what was playing.
 - The composer on a channel shows the channel as the post's writer, with
   its name and picture, as the post will be: it showed the admin writing
   it.
