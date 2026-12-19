@@ -10,6 +10,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { alpha } from '@mui/material/styles';
 
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
@@ -241,46 +242,88 @@ const Home = ({
     [...REASONS, { key: `networks.${partOf}`, icons: networkIcons }] :
     REASONS;
 
+  // The page's column, the band's content and everything under it.
+  const column = {
+    maxWidth: 960,
+    mx: 'auto',
+    px: { xs: 2, md: 3 },
+  };
+
   return (
-    <Box
-      sx={{
-        maxWidth: 960,
-        mx: 'auto',
-        px: { xs: 2, md: 3 },
-        pt: { xs: 6, md: 12 },
-        pb: 4,
-      }}
-    >
+    <>
       <HeaderMeta />
-      <Hero
-        logo={siteLogo(nodeInfo, themeLogo, prefersDarkMode)}
-        name={name}
-        description={description}
-        people={Number((usage.users || {}).total) || 0}
-        posts={Number(usage.localPosts) || 0}
-        federated={networks.includes('activitypub')}
-        onBluesky={networks.includes('atproto')}
-        canJoin={Boolean(openRegistrations)}
-      />
-
-      {ownPage && <Welcome markdown={ownPage} />}
-
-      <AnahitasOwn reasons={reasons} ruled={!ownPage} />
-
-      <Typography
-        variant="body2"
-        color="textSecondary"
-        align="center"
-        sx={{ mt: { xs: 8, md: 12 } }}
+      {/* The top of the page on a band across its whole width: a light
+          tint of the theme's main colour under the top bar, fading into
+          the page's own background, as anahita.io's hero is. The tint is
+          drawn wider than the page, both ways, and the page's main area
+          (containers/App.jsx) clips it at its own edges, so that it meets
+          the menu and the window's edge at any width. It goes on up under
+          the top bar, in its first colour, so that pulling the page down
+          shows the band and not what is under it. */}
+      <Box
+        sx={(theme) => {
+          const tint = theme.palette.primary.main;
+          const top = alpha(tint, theme.palette.mode === 'dark' ? 0.2 : 0.18);
+          const layer = {
+            content: '""',
+            position: 'absolute',
+            left: '-100vw',
+            right: '-100vw',
+            zIndex: -1,
+          };
+          return {
+            position: 'relative',
+            isolation: 'isolate',
+            py: { xs: 6, md: 10 },
+            '&::before': {
+              ...layer,
+              top: 0,
+              bottom: 0,
+              background: `linear-gradient(to bottom, ${top}, ${alpha(tint, 0.06)} 60%, transparent)`,
+            },
+            '&::after': {
+              ...layer,
+              bottom: '100%',
+              height: 64,
+              background: top,
+            },
+          };
+        }}
       >
-        {i18n.t('home:guest.runsOn')}
-        {' '}
-        <Link href="https://www.anahita.io" target="_blank" rel="noopener" underline="hover">
-          Anahita
-        </Link>
-        {i18n.t('home:guest.runsOnAfter')}
-      </Typography>
-    </Box>
+        <Box sx={column}>
+          <Hero
+            logo={siteLogo(nodeInfo, themeLogo, prefersDarkMode)}
+            name={name}
+            description={description}
+            people={Number((usage.users || {}).total) || 0}
+            posts={Number(usage.localPosts) || 0}
+            federated={networks.includes('activitypub')}
+            onBluesky={networks.includes('atproto')}
+            canJoin={Boolean(openRegistrations)}
+          />
+        </Box>
+      </Box>
+
+      <Box sx={{ ...column, pb: 4 }}>
+        {ownPage && <Welcome markdown={ownPage} />}
+
+        <AnahitasOwn reasons={reasons} ruled={!ownPage} />
+
+        <Typography
+          variant="body2"
+          color="textSecondary"
+          align="center"
+          sx={{ mt: { xs: 8, md: 12 } }}
+        >
+          {i18n.t('home:guest.runsOn')}
+          {' '}
+          <Link href="https://www.anahita.io" target="_blank" rel="noopener" underline="hover">
+            Anahita
+          </Link>
+          {i18n.t('home:guest.runsOnAfter')}
+        </Typography>
+      </Box>
+    </>
   );
 };
 

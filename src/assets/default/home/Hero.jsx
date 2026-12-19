@@ -14,7 +14,7 @@ import BlueskyIcon from '../../../components/BlueskyIcon';
 import api from '../../../api';
 import i18n from '../../../languages';
 
-// One fact about the site in the line under the buttons: a small icon and
+// One fact about the site, under the buttons: a small icon and
 // a few words, in the colour of what explains.
 const Fact = ({ Icon, children }) => {
   return (
@@ -43,7 +43,12 @@ Fact.propTypes = {
 
 // The top of the page somebody sees before they sign in: what this site is
 // called, what it says of itself, and the two ways in. Nothing behind it:
-// the page's own background, and room.
+// the page's own background, and room. Laid out as the server's link card
+// is (web-shell's cards): the logo on the left, the name and the
+// description beside it, and under all three the buttons, as wide as them,
+// and the facts. The page puts it on a faint band across its whole width
+// (home/index.jsx). On a mobile the logo is small, beside the name, and the
+// rest is under both.
 //
 // All of it is the installation's own, from NodeInfo: its logo, name and
 // description as its operator set them, how many people are on it, and
@@ -63,21 +68,51 @@ const HomeHero = ({
     return n.toLocaleString(i18n.language);
   };
 
+  const hasFacts = people > 0 || posts > 0 || federated || onBluesky;
+
+  // The logo's column, where there is a logo: beside the name on a mobile,
+  // beside the name and the description from a tablet up.
+  const areas = logo ?
+    {
+      xs: '"logo name" "description description" "actions actions" "facts facts"',
+      sm: '"logo name" "logo description" "actions actions" "facts facts"',
+    } :
+    '"name" "description" "actions" "facts"';
+  const columns = logo ? { xs: '64px 1fr', sm: '128px 1fr' } : '1fr';
+
   return (
-    <Box component="section" sx={{ textAlign: 'center' }}>
+    <Box
+      component="section"
+      sx={{
+        display: 'grid',
+        gridTemplateAreas: areas,
+        gridTemplateColumns: columns,
+        columnGap: { xs: 2, sm: 5 },
+        alignItems: 'center',
+        // As wide as the logo, the name and the description need, up to
+        // 720 pixels: a longer description wraps, and the buttons stay
+        // within reach.
+        width: { sm: 'fit-content' },
+        maxWidth: { xs: '100%', sm: 720 },
+      }}
+    >
       {logo &&
         <Box
           component="img"
           src={logo}
           alt=""
           sx={{
-            display: 'block', width: 72, height: 72, mx: 'auto',
+            gridArea: 'logo',
+            display: 'block',
+            width: { xs: 64, sm: 128 },
+            height: { xs: 64, sm: 128 },
           }}
         />}
       <Typography
         variant="h1"
         sx={{
-          mt: 3,
+          gridArea: 'name',
+          alignSelf: { sm: logo ? 'end' : 'center' },
           fontSize: { xs: 40, md: 56 },
           fontWeight: 500,
           letterSpacing: '-0.02em',
@@ -93,10 +128,10 @@ const HomeHero = ({
           color="textSecondary"
           component="p"
           sx={{
+            gridArea: 'description',
+            alignSelf: 'start',
             fontSize: { xs: 18, md: 20 },
             lineHeight: 1.5,
-            maxWidth: 560,
-            mx: 'auto',
             mt: 2,
           }}
         >
@@ -107,7 +142,9 @@ const HomeHero = ({
       <Stack
         direction="row"
         spacing={2}
-        sx={{ maxWidth: 400, mx: 'auto', mt: 5 }}
+        sx={{
+          gridArea: 'actions', mt: 5,
+        }}
       >
         <Button
           variant="contained"
@@ -135,18 +172,19 @@ const HomeHero = ({
           </Button>}
       </Stack>
 
-      {(people > 0 || posts > 0 || federated || onBluesky) &&
+      {hasFacts &&
         <Box
           component="ul"
           sx={{
+            gridArea: 'facts',
             listStyle: 'none',
             p: 0,
             m: 0,
             mt: 4,
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            columnGap: 3,
+            display: 'grid',
+            gridTemplateColumns: { xs: 'max-content', sm: 'repeat(2, max-content)' },
+            justifyContent: 'start',
+            columnGap: 5,
             rowGap: 1,
           }}
         >

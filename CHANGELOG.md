@@ -37,6 +37,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   a profile's tabs opens in the light box over the list, as in a feed:
   closing it shows the list where it was left, with nothing searched
   again. Its page is a step further, by its date or its page icon.
+- The top of the home page, before signing in, is laid out as the
+  server's link card is: its logo on the left, its name and description
+  beside it, and under all three the buttons, as wide as them, and its
+  facts in two columns; on a mobile, a small logo beside the name and the
+  rest under both. It is on a band across the whole page, a light tint of
+  the theme's main colour fading into the page, as anahita.io's is.
 
 ### Fixed
 
