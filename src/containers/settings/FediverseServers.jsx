@@ -8,6 +8,7 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Dialog from '@mui/material/Dialog';
@@ -53,12 +54,33 @@ const FILE_COLUMNS = ['domain', 'severity', 'public_comment'];
 const FILE_EXAMPLE = [
   '#domain,#severity,#public_comment',
   'spam.example,suspend,Spam',
+  'loud.example,silence,Too loud',
   'bots.example,,',
 ].join('\n');
 
-// The servers this installation refuses, the Federated tab's Servers
-// (Fediverse.jsx): nothing is taken from them, nothing is sent to them,
-// and nobody on them can be looked up.
+// What is done to a server on the list.
+const SEVERITIES = ['refuse', 'limit'];
+
+// What a server on the list is, a refusal unless it says otherwise.
+const severityOf = (block) => {
+  return block.severity === 'limit' ? 'limit' : 'refuse';
+};
+
+// What the import's main button says: Refuse, Limit, or Add when it does
+// both.
+const applyLabel = (summary) => {
+  if (summary.limit.count === 0) {
+    return 'refuse';
+  }
+  return summary.new.count === 0 ? 'limitAll' : 'apply';
+};
+
+// The servers this installation refuses or limits, the Federated tab's
+// Servers (Fediverse.jsx). A refused one: nothing is taken from it, nothing
+// is sent to it, and nobody on it can be looked up. A limited one (roadmap
+// row 210): its posts reach only those who follow its profiles, and a
+// follow from it waits for approval. One list, each with a chip saying
+// which, and one dialog that asks which (the user, 2026-12-20).
 //
 // Here, with the other settings that are the whole installation's, and
 // not with the reports: refusing a server is a choice made for everybody
@@ -94,6 +116,7 @@ const FediverseServers = ({
   const [open, setOpen] = useState(false);
   const [domain, setDomain] = useState('');
   const [reason, setReason] = useState('');
+  const [severity, setSeverity] = useState('refuse');
   const [submitting, setSubmitting] = useState(false);
   const [menuAt, setMenuAt] = useState(null);
   // What a file may hold, said before one is chosen.
@@ -158,15 +181,16 @@ const FediverseServers = ({
     setOpen(false);
     setDomain('');
     setReason('');
+    setSeverity('refuse');
   };
 
   const add = (event) => {
     event.preventDefault();
     setSubmitting(true);
 
-    return api.federation.addBlock({ domain: domain.trim(), reason: reason.trim() })
+    return api.federation.addBlock({ domain: domain.trim(), reason: reason.trim(), severity })
       .then(({ data }) => {
-        alertSuccess(i18n.t('settings:fediverse.added', { domain: data.domain }));
+        alertSuccess(i18n.t(`settings:fediverse.added.${severity}`, { domain: data.domain }));
         close();
         return load(query, 0);
       })
@@ -185,7 +209,7 @@ const FediverseServers = ({
   const remove = (block) => {
     return api.federation.deleteBlock(block.domain)
       .then(() => {
-        alertSuccess(i18n.t('settings:fediverse.removed', { domain: block.domain }));
+        alertSuccess(i18n.t(`settings:fediverse.removed.${severityOf(block)}`, { domain: block.domain }));
         setBlocks((kept) => {
           return kept.filter((other) => {
             return other.domain !== block.domain;
@@ -232,7 +256,7 @@ const FediverseServers = ({
     setSubmitting(true);
     return api.federation.importBlocks(file, true)
       .then(({ data }) => {
-        alertSuccess(i18n.t('settings:fediverse.file.done', { count: data.new.count }));
+        alertSuccess(i18n.t('settings:fediverse.file.done', { count: data.new.count + data.limit.count }));
         closeImport();
         return load(query, 0);
       })
@@ -263,12 +287,11 @@ const FediverseServers = ({
   };
 
   // What the file would do, a sentence for each kind there is: the new
-  // ones first, with a few of their names.
+  // ones first, with a few of their names; then those to limit.
+  const adding = summary ? summary.new.count + summary.limit.count : 0;
   const said = summary ? [
-    summary.new.count > 0 ?
-      i18n.t('settings:fediverse.file.new', { count: summary.new.count }) :
-      i18n.t('settings:fediverse.file.none'),
-    ...['already', 'severity', 'unreadable'].filter((kind) => {
+    ...(adding > 0 ? [] : [i18n.t('settings:fediverse.file.none')]),
+    ...['new', 'limit', 'already', 'severity', 'unreadable'].filter((kind) => {
       return summary[kind].count > 0;
     }).map((kind) => {
       return i18n.t(`settings:fediverse.file.${kind}`, { count: summary[kind].count });
@@ -406,8 +429,8 @@ const FediverseServers = ({
                   secondaryAction={
                     <IconButton
                       edge="end"
-                      aria-label={i18n.t('settings:fediverse.remove', { domain: block.domain })}
-                      title={i18n.t('settings:fediverse.remove', { domain: block.domain })}
+                      aria-label={i18n.t(`settings:fediverse.remove.${severityOf(block)}`, { domain: block.domain })}
+                      title={i18n.t(`settings:fediverse.remove.${severityOf(block)}`, { domain: block.domain })}
                       onClick={() => {
                         remove(block);
                       }}
@@ -417,10 +440,22 @@ const FediverseServers = ({
                         }
                 >
                   <ListItemText
-                    primary={block.domain}
+                    primary={
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Box component="span" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+                          {block.domain}
+                        </Box>
+                        <Chip
+                          size="small"
+                          variant="outlined"
+                          color={severityOf(block) === 'refuse' ? 'error' : 'default'}
+                          label={i18n.t(`settings:fediverse.severity.${severityOf(block)}`)}
+                        />
+                      </Box>
+                    }
                     secondary={block.reason || i18n.t('settings:fediverse.noReason')}
                     slotProps={{
-                      primary: { sx: { overflowWrap: 'anywhere' } },
+                      primary: { component: 'div' },
                       secondary: { sx: { overflowWrap: 'anywhere' } },
                     }}
                   />
@@ -443,8 +478,27 @@ const FediverseServers = ({
             {i18n.t('settings:fediverse.open')}
           </DialogTitle>
           <DialogContent>
-            <DialogContentText>
-              {i18n.t('settings:fediverse.staysHere')}
+            <TextField
+              name="severity"
+              label={i18n.t('settings:fediverse.choose')}
+              value={severity}
+              onChange={(event) => {
+                setSeverity(event.target.value);
+              }}
+              margin="normal"
+              select
+              fullWidth
+            >
+              {SEVERITIES.map((each) => {
+                return (
+                  <MenuItem key={each} value={each}>
+                    {i18n.t(`settings:fediverse.severity.${each}`)}
+                  </MenuItem>
+                );
+              })}
+            </TextField>
+            <DialogContentText variant="body2">
+              {i18n.t(`settings:fediverse.means.${severity}`)}
             </DialogContentText>
             <TextField
               name="domain"
@@ -485,7 +539,7 @@ const FediverseServers = ({
               variant="contained"
               disabled={!domain.trim() || submitting}
             >
-              {i18n.t('settings:fediverse.add')}
+              {i18n.t(`settings:fediverse.add.${severity}`)}
             </Button>
           </DialogActions>
         </form>
@@ -582,12 +636,12 @@ const FediverseServers = ({
               </DialogContentText>
             );
           })}
-          {summary.new.count > 0 &&
+          {adding > 0 &&
           <Typography variant="body2" color="textSecondary">
             {i18n.t('settings:fediverse.file.reason')}
           </Typography>}
         </DialogContent>}
-        {summary && summary.new.count > 0 ?
+        {summary && adding > 0 ?
           <DialogActions>
             <Button fullWidth onClick={closeImport} variant="outlined">
               {i18n.t('settings:fediverse.cancel')}
@@ -599,7 +653,7 @@ const FediverseServers = ({
               onClick={applyImport}
               disabled={submitting}
             >
-              {i18n.t('settings:fediverse.file.refuse', { count: summary.new.count })}
+              {i18n.t(`settings:fediverse.file.${applyLabel(summary)}`, { count: adding })}
             </Button>
           </DialogActions> :
           <DialogActions>

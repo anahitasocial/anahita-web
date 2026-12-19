@@ -9,6 +9,19 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Limited servers: in Server settings › Federated, the Refused servers
+  tab is now Servers, each with a chip, Refused or Limited, and the +
+  asks which. A limited server's posts reach only those who follow its
+  profiles, and a follow from it waits for approval. Importing a list
+  takes Mastodon's `silence` as Limited. Needs Anahita Services with
+  limited servers.
+- Allowed servers, a tab beside it: a switch, Only these servers, by
+  which this server federates only with the servers on its list, Bluesky
+  one entry. It cannot be turned on with the list empty. Needs Anahita
+  Services with only chosen servers.
+
 ## v1.13.0 Birth, 2026-12-19
 
 Works with Anahita Services v1.18.2 or later: audio albums, a picture

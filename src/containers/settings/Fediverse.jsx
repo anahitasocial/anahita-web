@@ -9,27 +9,31 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 
 import FediverseAccounts from './FediverseAccounts';
+import FediverseAllowed from './FediverseAllowed';
 import FediverseProfiles from './FediverseProfiles';
 import FediverseServers from './FediverseServers';
 import i18n from '../../languages';
 import permissions from '../../permissions';
 
 const SERVERS = 'servers';
+const ALLOWED = 'allowed';
 const ACCOUNTS = 'accounts';
 const PROFILES = 'profiles';
 
 // Server settings' Federated tab: what this server has to do with other
-// servers, in three lists. Refused servers, refused for everybody on them,
-// by super administrators; Refused profiles, one by one, by administrators
-// too; and Remote profiles, who from other servers is kept here, for
-// administrators to see (the user, 2026-11-01; named 2026-12-04). On a
-// mobile the tabs scroll, since three side by side would wrap.
+// servers, in four lists. Servers, refused or limited for everybody on
+// them, and Allowed servers, the only ones federated with when a switch
+// says so (roadmap rows 209 and 210; the user, 2026-12-20), both by super
+// administrators; Refused profiles, one by one, by administrators too; and
+// Remote profiles, who from other servers is kept here, for administrators
+// to see (the user, 2026-11-01; named 2026-12-04). On a mobile the tabs
+// scroll, since four side by side would wrap.
 const SettingsFediverse = () => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const lists = permissions.settings.canRefuseServers(viewer) ?
-    [SERVERS, ACCOUNTS, PROFILES] :
+    [SERVERS, ALLOWED, ACCOUNTS, PROFILES] :
     [ACCOUNTS, PROFILES];
   const [chosen, setChosen] = useState(lists[0]);
   const list = lists.includes(chosen) ? chosen : lists[0];
@@ -61,6 +65,7 @@ const SettingsFediverse = () => {
           <Divider />
         </>}
       {list === SERVERS && <FediverseServers />}
+      {list === ALLOWED && <FediverseAllowed />}
       {list === ACCOUNTS && <FediverseAccounts />}
       {list === PROFILES && <FediverseProfiles />}
     </Card>

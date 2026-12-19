@@ -127,8 +127,11 @@ const refreshThread = (post) => {
   return axios.post(`/${service}/threads/${post.id}/refresh`);
 };
 
-// The servers this installation refuses: nothing is taken from them or
-// sent to them. For super administrators, in the site's settings.
+// The servers this installation refuses, nothing taken from them or sent to
+// them, and those it limits (roadmap row 210): their posts reach only those
+// who follow their profiles, and a follow from them waits for approval.
+// Each with its `severity`, `refuse` or `limit`. For super administrators,
+// in the server's settings.
 //
 // A page at a time, by name: an installation that takes somebody else's
 // list of servers to refuse has thousands. `q` narrows it to the names and
@@ -140,9 +143,9 @@ const blocks = ({ q = '', limit = 50, offset = 0 } = {}) => {
 };
 
 // `domain` may be typed as a name, an address or a handle; the server keeps
-// the name.
-const addBlock = ({ domain, reason = '' }) => {
-  return axios.post('/activitypub/blocks', { domain, reason });
+// the name. A server on the list already is changed to this severity.
+const addBlock = ({ domain, reason = '', severity = 'refuse' }) => {
+  return axios.post('/activitypub/blocks', { domain, reason, severity });
 };
 
 const deleteBlock = (domain) => {
@@ -151,8 +154,9 @@ const deleteBlock = (domain) => {
 
 // Servers refused from a file, Mastodon's CSV or one name a line (roadmap
 // row 108): looked at first, when `apply` is false, and nothing changes;
-// the answer says how many are new, refused already, left out for their
-// severity, and not names, with a few of each.
+// the answer says how many are new to refuse, new to limit (Mastodon's
+// `silence`), on the list already, left out for their severity, and not
+// names, with a few of each.
 const importBlocks = (file, apply = false) => {
   const form = new FormData();
   form.append('file', file);
@@ -165,6 +169,29 @@ const importBlocks = (file, apply = false) => {
 // The list as Mastodon's CSV, to share or to take to another server.
 const exportBlocks = () => {
   return axios.get('/activitypub/blocks/export', { responseType: 'blob' });
+};
+
+// The servers this installation alone federates with while only chosen
+// servers are (roadmap row 209), and `only`, whether they are: a page at a
+// time, by name. `bsky.app` is Bluesky, as a whole.
+const allows = ({ q = '', limit = 50, offset = 0 } = {}) => {
+  return axios.get('/activitypub/allows', {
+    params: { q, limit, start: offset },
+  });
+};
+
+const addAllow = (domain) => {
+  return axios.post('/activitypub/allows', { domain });
+};
+
+// Refused with `allowlist_last` for the last one while only these are.
+const deleteAllow = (domain) => {
+  return axios.delete(`/activitypub/allows/${encodeURIComponent(domain)}`);
+};
+
+// Refused with `allowlist_empty` while no server is allowed.
+const setOnlyAllowed = (only) => {
+  return axios.put('/activitypub/allows/only', { only });
 };
 
 // The accounts on other networks refused one by one, on the fediverse
@@ -261,6 +288,10 @@ export default {
   deleteBlock,
   importBlocks,
   exportBlocks,
+  allows,
+  addAllow,
+  deleteAllow,
+  setOnlyAllowed,
   refusedAccounts,
   refuseAccount,
   letAccountBack,

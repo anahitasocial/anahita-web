@@ -316,7 +316,7 @@ history. The main paths:
 | `/notifications` | The viewer's notifications |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
 | `/invites` | Invitations, for a member who may invite. An administrator is sent to `/admin/invites`. The People page's + leads here with the form already open (`{ invite: true }` in the router's state, kept through the redirect); the list's own + is in its header |
-| `/settings` | Server settings, for super administrators, and for administrators the Federated tab's refused profiles alone (`permissions/settings.js`). A page and a menu entry of its own: OAuth clients, signing keys, Privacy, which shows what the installation lets visitors read and can make everything public members-only, and Federated, what the server refuses and who from other servers is kept, in three tabs: Refused servers, Refused profiles and Remote profiles |
+| `/settings` | Server settings, for super administrators, and for administrators the Federated tab's refused profiles alone (`permissions/settings.js`). A page and a menu entry of its own: OAuth clients, signing keys, Privacy, which shows what the installation lets visitors read and can make everything public members-only, and Federated, what the server refuses or limits, the servers it may federate with, and who from other servers is kept, in four tabs: Servers, Allowed servers, Refused profiles and Remote profiles |
 | `/signup-requests` | Where the signup queue used to be. Redirects to `/admin/signup-requests` |
 | `/legal/tos`, `/legal/privacy`, `/agreements` | The legal documents, and accepting new versions |
 | `/onboarding` | Where somebody signed in with an incomplete profile is sent, once (`routes/OnboardingGate.jsx`): a name and a few words; a picture, in a circle that shows the initials of that name until there is one; hashtags they are interested in, up to ten, which make one "My interests" feed on their home page; profiles the site features; then people and groups recommended for them, with the reason for each. Nothing is followed without a tick. A step with nothing to show is left out (`onboarding/featured.js#stepsFor`), every step can be skipped, and without the recommendation service there are no interests and no recommendations (`containers/onboarding`) |
@@ -2953,20 +2953,32 @@ draws nothing (`utils/federation.js#isAbsent`).
    other servers (notes, photos, videos, audio and articles) and only for
    everybody (`authorized.composers` and `audiences`).
 7. **What the server refuses** is in Server settings, under Federated
-   (`settings/Fediverse.jsx`), in three tabs. **Refused servers**
-   (`settings/FediverseServers.jsx`), for super administrators as every tab
-   there is: the list with why, and a button to stop refusing one. The list is
+   (`settings/Fediverse.jsx`), in four tabs. **Servers**
+   (`settings/FediverseServers.jsx`), for super administrators: the servers
+   refused or limited, each with a chip, Refused or Limited, and why, and a
+   button to stop refusing or limiting one. The list is
    read fifty at a time as it is scrolled and searched on the server, by
    name or reason, since an installation that takes up somebody else's list
-   has thousands; a server is refused from a dialog, opened from the + in
-   the card's header, which says that refusing it does not remove what
-   already came from it. Many are refused from a file, Mastodon's CSV or
+   has thousands; a server is refused or limited from a dialog, opened from
+   the + in the card's header, whose select asks which and a line under it
+   says what it means: refusing it does not remove what already came from
+   it; a limited one's posts reach only those who follow its profiles
+   (roadmap row 210). Many are refused from a file, Mastodon's CSV or
    one name a line (roadmap row 108): Import and Download are in the ⋮
    beside the +. Import first says what a file may hold, the three columns
    read (`#domain`, `#severity`, `#public_comment`) and an example, for
    somebody making their own; a file chosen is sent to be looked at, and a dialog says what it would do, a sentence for each
-   kind, before **Refuse 312** sends it again to be applied
-   (`api/federation.js`, `importBlocks`, `exportBlocks`). **Refused profiles**
+   kind, `silence` a limit, before **Refuse 312** (**Limit 9**, or **Add
+   321** for both) sends it again to be applied
+   (`api/federation.js`, `importBlocks`, `exportBlocks`). **Allowed
+   servers** (`settings/FediverseAllowed.jsx`, roadmap row 209), for super
+   administrators: the switch **Only these servers**, with a line saying
+   what it does now and a confirmation before it is turned on, and the
+   servers allowed, Bluesky shown by its name with `bsky.app` under it, a
+   search, a button to take one off, and a + in the header to allow
+   another. The services refuse the switch on with the list empty, and the
+   last server off while it is on, and the app says why
+   (`allowlist_empty`, `allowlist_last`). **Refused profiles**
    (`settings/FediverseAccounts.jsx`), for administrators too: the profiles
    refused one by one, from other servers,
    newest first, with the network and why, a search, and a button to let
