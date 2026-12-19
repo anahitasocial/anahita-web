@@ -174,12 +174,18 @@ const SharedPlayer = ({ children }) => {
       return;
     }
     const author = now.post.author || {};
-    const picture = (current && current.cover) || now.audio.cover;
+    // As the bar shows it: the recording's own picture, else the post's.
+    const picture = (current && current.cover && videos.urlOf(current.cover)) ||
+      audioPlayer.picture(now.post, now.audio, {
+        cover: (node) => { return utils.node.getCoverURL(node, 'medium'); },
+        file: videos.urlOf,
+        avatar: (actor) => { return utils.node.getAvatarURL(actor, 'medium'); },
+      }).src;
     mediaSession.metadata = new window.MediaMetadata({
       title: (current && current.name) || now.post.title || '',
-      artist: author.name || '',
+      artist: utils.node.getPersonName(author) || '',
       album: recordings.length > 0 ? (now.post.title || '') : '',
-      artwork: picture ? [{ src: videos.urlOf(picture) }] : [],
+      artwork: picture ? [{ src: picture }] : [],
     });
   }, [key]);
 

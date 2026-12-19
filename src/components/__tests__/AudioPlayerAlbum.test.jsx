@@ -101,6 +101,10 @@ describe('an audio album in the player', () => {
     expect(images()[0]).toContain('/videos/7/files/cover.jpg');
     expect(box.textContent).toContain('3 recordings · 3:05');
     expect(images().some((src) => { return src.includes('cover-2.jpg'); })).toBe(true);
+    // A recording with no picture of its own has the album's cover image.
+    const rows = box.querySelectorAll('li');
+    expect(rows[0].querySelector('img').getAttribute('src')).toContain('/videos/7/files/cover.jpg');
+    expect(rows[1].querySelector('img').getAttribute('src')).toContain('cover-2.jpg');
 
     act(() => { box.querySelectorAll('li')[1].click(); });
     const behindPlay = box.querySelector('button[aria-label^="Pause"], button[aria-label^="Play"]')

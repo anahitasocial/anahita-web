@@ -98,4 +98,24 @@ describe('the app\'s one player', () => {
     expect(audios().length).toBe(0);
     expect(document.documentElement.style.getPropertyValue('--now-playing-height')).toBe('0px');
   });
+
+  // Never a blank square: a recording with no picture of its own shows the
+  // album's cover image in the bar.
+  it('shows the album\'s cover image for a recording with none', () => {
+    const withCover = { ...post, audio: { ...post.audio, cover: '/videos/7/files/cover.jpg' } };
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>
+            <SharedPlayer>
+              <AudioPlayer audio={withCover.audio} post={withCover} title={withCover.title} />
+              <NowPlaying />
+            </SharedPlayer>
+          </ThemeProvider>
+        </MemoryRouter>,
+      );
+    });
+    act(() => { box.querySelector('button[aria-label^="Play"]').click(); });
+    expect(bar().querySelector('img').getAttribute('src')).toContain('/videos/7/files/cover.jpg');
+  });
 });

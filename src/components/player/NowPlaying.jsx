@@ -64,7 +64,14 @@ const NowPlaying = ({ aboveBar = false, besideDrawer = 0 }) => {
   // Whose it is, and on an album its own name after.
   const whose = [utils.node.getPersonName(author), isAlbum ? post.title : '']
     .filter(Boolean).join(' · ');
-  const picture = (isAlbum && current.cover) || now.audio.cover;
+  // The recording's own picture, else the post's, as its player shows
+  // it: the cover image, else whose it is (never a blank square).
+  const picture = (isAlbum && current.cover && videos.urlOf(current.cover)) ||
+    audioPlayer.picture(post, now.audio, {
+      cover: (node) => { return utils.node.getCoverURL(node, 'medium'); },
+      file: videos.urlOf,
+      avatar: (actor) => { return utils.node.getAvatarURL(actor, 'medium'); },
+    }).src;
   const playLabel = isPlaying ? i18n.t('videos:player.pause') : i18n.t('videos:player.play');
   const reached = length > 0 ? Math.min(100, (time / length) * 100) : 0;
 
@@ -121,7 +128,7 @@ const NowPlaying = ({ aboveBar = false, besideDrawer = 0 }) => {
         {picture &&
           <Box
             component="img"
-            src={videos.urlOf(picture)}
+            src={picture}
             alt=""
             sx={{
               display: 'block', width: '100%', height: '100%', objectFit: 'cover',

@@ -519,10 +519,11 @@ const AudioPlayer = ({
                     bgcolor: 'action.hover',
                   }}
                 >
-                  {recording.cover &&
+                  {/* Its own picture, else the album's cover image. */}
+                  {(recording.cover || coverImage) &&
                     <Box
                       component="img"
-                      src={videos.urlOf(recording.cover)}
+                      src={recording.cover ? videos.urlOf(recording.cover) : coverImage}
                       alt=""
                       loading="lazy"
                       sx={{

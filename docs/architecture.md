@@ -1442,8 +1442,8 @@ own, because a video is too big to be sent with the post (the services'
     its first recording's own picture, never its author's profile photo,
     and with neither there is none; how many recordings and how long are
     said once under the player; each recording has the picture its own
-    file carried beside its name (`recordings[].cover`), and the one
-    playing has it behind the play button. A sound alone keeps its small
+    file carried beside its name (`recordings[].cover`), else the album's
+    cover image, and the one playing has it behind the play button. A sound alone keeps its small
     square cover. **One player for the whole app** (roadmap row 226,
     `components/player/SharedPlayer.jsx`, round the routes in
     `containers/Root.jsx`) holds the only `<audio>` for a posted sound,
@@ -1452,7 +1452,8 @@ own, because a video is too big to be sent with the post (the services'
     playing, and starts it when tapped. The composer's sound, not posted
     yet, plays on its own. What plays is in a bar at the bottom of the
     screen (`components/player/NowPlaying.jsx`), calm: the recording's
-    picture, its name leading to its post and whose it is, previous, play
+    picture (its own, else the post's, as its player shows it: never a
+    blank square), its name leading to its post and whose it is, previous, play
     and next, where it is with its times, shuffle for an album, and ✕,
     which stops it and closes the bar; on a mobile, above the bottom
     navigation, its picture, name, play, next for an album and ✕, where
