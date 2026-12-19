@@ -74,11 +74,13 @@ export const Waveform = ({ drawn, played, color = 'primary' }) => {
             component="rect"
             // eslint-disable-next-line react/no-array-index-key
             key={i}
-            x={i * 2 + 0.25}
+            // Thin and close together (the user, 2026-12-19): each bar 60
+            // per cent of its step.
+            x={i * 2 + 0.4}
             y={(WAVE_HEIGHT - height) / 2}
-            width={1.5}
+            width={1.2}
             height={height}
-            rx={0.75}
+            rx={0.6}
             sx={{
               fill: (theme) => {
                 return i < reached ?

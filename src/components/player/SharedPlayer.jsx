@@ -11,13 +11,13 @@ import videos from '../../utils/videos';
 const Shared = createContext(null);
 
 // One player for the whole app (roadmap row 226): the sound of a post goes
-// on playing while somebody moves from page to page, as on SoundCloud and
-// Bandcamp, in the bar at the bottom of the screen (NowPlaying.jsx). It is
-// kept here, round the routes, with its one <audio>; a post's player on a
-// card or a page (components/AudioPlayer.jsx) shows it when its post is the
-// one playing, and starts it when tapped. One sound at a time, an album's
-// recordings in order or shuffled, each once. Only while the site is open
-// in the tab: nothing is kept anywhere.
+// on playing while somebody moves from page to page, in the bar at the
+// bottom of the screen (NowPlaying.jsx). It is kept here, round the routes,
+// with its one <audio>; a post's player on a card or a page
+// (components/AudioPlayer.jsx) shows it when its post is the one playing,
+// and starts it when tapped. One sound at a time, an album's recordings in
+// order or shuffled, each once. Only while the site is open in the tab:
+// nothing is kept anywhere.
 //
 // Told to the device too (the Media Session API), so that a mobile's lock
 // screen and a keyboard's media keys play, pause and skip.

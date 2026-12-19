@@ -17,7 +17,7 @@ import utils from '../../../utils';
 
 // An audio post's cover, in its menu, for whoever may edit it (roadmap row
 // 184, phase 2): Add cover, or Change cover and Remove cover. A picture of
-// any shape is taken and shown square, centred, as SoundCloud shows one;
+// any shape is taken and shown square, centred;
 // without one, the player shows the author's profile photo. It is kept by
 // identity-image-service as any post's cover is (`/covers/:id/`).
 const AudioCoverMenuItemsBase = ({

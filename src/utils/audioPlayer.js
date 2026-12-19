@@ -6,7 +6,9 @@
 
 // How many bars are drawn: the server measures 100, two to a bar, which
 // leaves a bar room to be seen on a mobile.
-const BARS = 50;
+// One for each peak the worker measures: thin and close together (the
+// user, 2026-12-19).
+const BARS = 100;
 
 // Where a sound has no waveform (one posted before they were measured): even
 // bars, quieter than most sounds, so that it does not look like a loud one.
@@ -104,10 +106,10 @@ const recordingBars = (levels, count = BARS) => {
   return [...newest, ...Array(count - newest.length).fill(0)];
 };
 
-// The picture beside the sound (roadmap row 184, phase 2), as SoundCloud
-// has it: the cover its author gave the post, then the picture the file
-// carried, then the author's profile photo, so that no sound is blank.
-// `urls` turns a stored path into an address: { cover, file, avatar }.
+// The picture beside the sound (roadmap row 184, phase 2): the cover its
+// author gave the post, then the picture the file carried, then the
+// author's profile photo, so that no sound is blank. `urls` turns a stored
+// path into an address: { cover, file, avatar }.
 const picture = (post, audio, urls) => {
   const uploaded = post ? urls.cover(post) : '';
   if (uploaded) {

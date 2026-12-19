@@ -5,8 +5,8 @@ and square, its recordings listed under it, each with its own picture,
 and one player at the bottom of the screen that goes on playing while
 somebody moves from page to page. And what happens to a file after it is
 sent, said as it happens, never a wait that looks the same whether work
-is going on or not. Raised by the user on 2026-12-19, with SoundCloud's
-and Bandcamp's players as references, after posting an album of seven
+is going on or not. Raised by the user on 2026-12-19, with screenshots
+of music players as references, after posting an album of seven
 MP3s that took over two minutes to be made with only a spinning bar to
 show for it.
 

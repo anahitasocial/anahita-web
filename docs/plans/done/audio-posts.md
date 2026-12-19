@@ -29,7 +29,7 @@ description both.
 
 The user's, on 2026-11-29:
 
-1. **As SoundCloud does:** a cover the author may upload, and without one
+1. **Never blank:** a cover the author may upload, and without one
    **the author's profile photo**, so that no audio post is blank.
 2. **Our own player,** with Material UI, in place of the browser's: one
    that is the first thing on the card and asks to be played.

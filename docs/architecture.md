@@ -1411,8 +1411,8 @@ own, because a video is too big to be sent with the post (the services'
     and Remove cover in its ⋮ menu,
     `controls/medium/AudioCover.jsx`, kept by identity-image-service at
     `/covers/:id/` as any post's cover is, and shown square, centred), then
-    the picture the file carried, then the author's profile photo, as
-    SoundCloud has it; never as a banner across the top, as an article's
+    the picture the file carried, then the author's profile photo, so that
+    no sound is blank; never as a banner across the top, as an article's
     is. It is drawn wherever a video's player is. It is at `/audio/:id` here, read, edited and deleted at
     video-service's addresses, and kept in the `videos` namespace of the
     store (`utils/node.js#getNamespace`); a profile's Audio tab lists them
