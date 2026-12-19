@@ -13,7 +13,7 @@ import VideoIcon from '@mui/icons-material/VideocamOutlined';
 
 import VideoUploads from './VideoUploads';
 import { useSharedVideoUpload } from './Video/SharedVideoUpload';
-import { problemOf, progressOf, wordsOf } from './Video/useVideoUpload';
+import { preparingWords, problemOf, progressOf } from './Video/useVideoUpload';
 import i18n from '../../../languages';
 import videos from '../../../utils/videos';
 
@@ -56,10 +56,12 @@ const VideoOnItsWayCard = () => {
   if (isSending) {
     status = progressOf(upload);
   } else if (isPreparing) {
-    status = i18n.t(wordsOf(upload.kind, 'upload.preparing'));
+    status = preparingWords(upload);
   } else if (failed) {
     status = problemOf(upload.kind, upload.problem, nodeInfo);
   }
+  // How far it is made, once it is sent.
+  const made = upload.preparing || { percent: 0, stalled: false };
   const isAudio = upload.kind === 'audio';
   const KindIcon = isAudio ? AudioIcon : VideoIcon;
 
@@ -81,10 +83,13 @@ const VideoOnItsWayCard = () => {
             >
               {status}
             </Typography>
+            {/* A bar that fills, sent and then made (roadmap row 226):
+                never one that moves the same whether work goes on or not. */}
             {!failed &&
               <LinearProgress
-                variant={isSending ? 'determinate' : 'indeterminate'}
-                value={isSending ? upload.percent : undefined}
+                variant="determinate"
+                value={isSending ? upload.percent : made.percent}
+                color={isPreparing && made.stalled ? 'warning' : 'primary'}
                 sx={{ mt: 1 }}
               />}
           </CardContent>

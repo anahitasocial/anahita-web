@@ -1130,11 +1130,16 @@ composer's (`Composer/Video/SharedVideoUpload.jsx`, round the whole app in
 row 115): Post closes the composer at once, empty, so that nothing of one
 post is left in it to be taken for part of the next. At the head of the
 home feed, the post on its way (`Composer/VideoOnItsWayCard.jsx`): its
-words, how far it has got and the minutes left, then that it is being
-prepared; Cancel while it is sent; why it failed, with Try again where
-trying again can help; and under it the videos handed over earlier, still
-being prepared or failed in the last day (`Composer/VideoUploads.jsx`). A
-ring round the + fills as it is sent and turns while it is prepared, and
+words, how far it has got and the minutes left, then how far it is made
+(roadmap row 226): waiting its turn, a percent from the worker's own
+report, an audio album's recordings ready of how many, or taking longer
+than usual when nothing has moved for three minutes (`preparingOf` and
+`preparingWords` in `Composer/Video/useVideoUpload.js`), on a bar that
+fills, never one that moves the same whether work goes on or not; Cancel
+while it is sent; why it failed, with Try again where trying again can
+help; and under it the videos handed over earlier, still being prepared or
+failed in the last day, an album one row (`Composer/VideoUploads.jsx`). A
+ring round the + fills as it is sent, then as it is made, and
 where there is no button a small line in its place says the same
 (`Composer/VideoOnItsWay.jsx`). One video at a time: while one is on its
 way the composer's Video and GIF buttons are off, and it says why; words

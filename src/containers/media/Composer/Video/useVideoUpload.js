@@ -84,6 +84,31 @@ const albumStateOf = (sent, names) => {
   return { phase: 'failed', upload: why || sent[0], left };
 };
 
+// How far what was sent has got while it is made (roadmap row 226), from
+// its uploads as last read, one or an album's: the percent of the whole,
+// how many are done of how many, whether none has been taken by a worker
+// yet, and whether any has stopped moving.
+const DONE = ['made', 'assembling', 'ready', 'failed', 'cancelled'];
+const preparingOf = (sent) => {
+  const all = sent.filter(Boolean);
+  const count = all.length;
+  if (count === 0) {
+    return null;
+  }
+  const done = all.filter((each) => { return DONE.includes(each.status) && each.status !== 'failed' && each.status !== 'cancelled'; }).length;
+  const sum = all.reduce((total, each) => {
+    return total + (DONE.includes(each.status) ? 100 : Number(each.progress) || 0);
+  }, 0);
+  const working = all.some((each) => { return each.status === 'processing' && !each.waiting; });
+  return {
+    percent: Math.round(sum / count),
+    done,
+    count,
+    waiting: !working && done === 0 && all.some((each) => { return each.waiting; }),
+    stalled: all.some((each) => { return Boolean(each.stalled); }),
+  };
+};
+
 const wait = (ms) => {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -161,6 +186,8 @@ const useVideoUpload = () => {
     kind: 'video',
     // Of an audio album posted, the names of the recordings left out.
     left: [],
+    // While it is made: how far it has got (preparingOf).
+    preparing: null,
   });
   const controller = useRef(null);
   // What was last begun, to begin again with Try again.
@@ -202,6 +229,7 @@ const useVideoUpload = () => {
       try {
         // eslint-disable-next-line no-await-in-loop
         current = (await api.read(current.id)).data;
+        set({ preparing: preparingOf([current]) });
       } catch (e) {
         // Asked again in a moment.
       }
@@ -257,6 +285,7 @@ const useVideoUpload = () => {
         // Asked again in a moment, when not answered.
         return api.read(each.id).then(({ data }) => { return data; }, () => { return each; });
       }));
+      set({ preparing: preparingOf(current) });
     }
   };
 
@@ -399,6 +428,7 @@ const useVideoUpload = () => {
       percent: 100,
       minutes: null,
       upload,
+      preparing: preparingOf([upload]),
     });
     follow(upload);
     return true;
@@ -480,6 +510,7 @@ const useVideoUpload = () => {
       percent: 100,
       minutes: null,
       upload: first,
+      preparing: preparingOf(begun.current),
     });
     followAlbum(begun.current, names);
     return true;
@@ -557,6 +588,25 @@ const wordsOf = (kind, key) => {
   return kind === 'audio' && i18n.exists(own) ? own : `videos:${key}`;
 };
 
+// How far it has got while it is made, in words (roadmap row 226): longer
+// than usual, an album's count, its turn, or the percent.
+const preparingWords = (upload) => {
+  const { preparing, kind } = upload;
+  if (!preparing) {
+    return i18n.t(wordsOf(kind, 'upload.preparing'));
+  }
+  if (preparing.stalled) {
+    return i18n.t('videos:upload.stalled');
+  }
+  if (preparing.count > 1) {
+    return i18n.t('audio:album.preparing', { done: preparing.done, count: preparing.count });
+  }
+  if (preparing.waiting) {
+    return i18n.t('videos:upload.waiting');
+  }
+  return i18n.t(wordsOf(kind, 'upload.preparingAt'), { percent: preparing.percent });
+};
+
 // Why an upload failed, in words, with the limits of its kind.
 const problemOf = (kind, problem, nodeInfo) => {
   const isAudio = kind === 'audio';
@@ -570,7 +620,7 @@ const problemOf = (kind, problem, nodeInfo) => {
 };
 
 export {
-  albumStateOf, failureOf, progressOf, problemOf, wordsOf,
+  albumStateOf, failureOf, preparingOf, preparingWords, progressOf, problemOf, wordsOf,
 };
 
 export default useVideoUpload;

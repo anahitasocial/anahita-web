@@ -18,6 +18,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- What happens after a video or a sound is sent is said as it happens,
+  on a bar that fills, on the card at the head of the home feed and round
+  the + button: waiting its turn, how far it is made, an album's
+  recordings ready of how many, and when it is taking longer than usual.
+  Needs Anahita Services with upload progress.
 - A post in search, on a hashtag's or a location's page, in Saved and on
   a profile's tabs opens in the light box over the list, as in a feed:
   closing it shows the list where it was left, with nothing searched

@@ -8,7 +8,10 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import api from '../../../api/videos';
-import { failureOf, wordsOf } from './Video/useVideoUpload';
+import {
+  failureOf, preparingOf, preparingWords, wordsOf,
+} from './Video/useVideoUpload';
+import videos from '../../../utils/videos';
 import i18n from '../../../languages';
 
 // The videos somebody handed over that are still being prepared, or that
@@ -38,7 +41,7 @@ const VideoUploads = ({
   useEffect(load, [viewerId, refreshKey]);
 
   const preparing = earlier.some((item) => {
-    return item.status === 'processing';
+    return videos.isInHand(item) && item.status !== 'uploading';
   });
   useEffect(() => {
     if (!preparing) {
@@ -50,8 +53,16 @@ const VideoUploads = ({
     };
   }, [preparing]);
 
+  // An audio album is one row, its first upload's, with how far all its
+  // recordings have got (roadmap row 226).
+  const groupOf = (item) => {
+    return item.album ?
+      earlier.filter((each) => { return each.album === item.album; }) :
+      [item];
+  };
   const listed = earlier.filter((item) => {
-    return item.id !== exceptId;
+    const isFirst = !item.album || item.album === item.id;
+    return isFirst && item.id !== exceptId && item.album !== exceptId;
   });
 
   if (listed.length === 0) {
@@ -82,7 +93,8 @@ const VideoUploads = ({
                 >
                   {/* A sound says so (roadmap row 137): the server names its
                       kind. */}
-                  {item.status === 'processing' && i18n.t(wordsOf(item.kind, 'upload.processing'))}
+                  {['processing', 'made', 'assembling'].includes(item.status) &&
+                    preparingWords({ kind: item.kind, preparing: preparingOf(groupOf(item)) })}
                   {item.status === 'uploading' && i18n.t(wordsOf(item.kind, 'upload.interrupted'))}
                   {item.status === 'failed' &&
                   i18n.t(wordsOf(item.kind, `problems.${failureOf(item)}`), limits)}

@@ -4,6 +4,7 @@ export default {
   cTitle: 'Audio',
   mTitle: 'Audio',
   upload: {
+    preparingAt: 'Preparing your audio · {{percent}}%',
     ready: 'Your audio is posted.',
     preparing: 'Preparing your audio',
     processing: 'Preparing your audio. It will be posted when it is ready, and you can leave this page.',
@@ -34,6 +35,7 @@ export default {
   },
   // An audio album (roadmap row 205): many recordings in one post.
   album: {
+    preparing: 'Preparing your album · {{done}} of {{count}} recordings ready',
     recordings_one: '{{count}} recording',
     recordings_other: '{{count}} recordings',
     tooMany: 'An album holds up to {{max}} recordings.',

@@ -10,6 +10,11 @@ export default {
     upload: 'Enviar',
   },
   upload: {
+    // While it is made (roadmap row 226): its turn, how far, and a
+    // wait longer than usual.
+    waiting: 'Aguardando a vez',
+    stalled: 'Está demorando mais que o normal. Continua em andamento.',
+    preparingAt: 'Preparando seu vídeo · {{percent}}%',
     title: 'Seus vídeos a caminho',
     uploading: 'Enviando … {{percent}}%',
     left_one: '{{percent}}% · falta cerca de um minuto',

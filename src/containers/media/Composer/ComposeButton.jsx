@@ -10,7 +10,7 @@ import PropTypes from 'prop-types';
 
 import ShortComposer from './Short';
 import { useSharedVideoUpload } from './Video/SharedVideoUpload';
-import { progressOf, wordsOf } from './Video/useVideoUpload';
+import { preparingWords, progressOf } from './Video/useVideoUpload';
 import LongComposer from './Long';
 import kinds from '../../../utils/postKinds';
 import api from '../../../api';
@@ -121,6 +121,13 @@ const ComposeButton = ({ inBar = false, ...inBarProps }) => {
     </>
   );
 
+  // The ring round it fills as what was posted is sent, then as it is
+  // made (roadmap row 226), and says so to a screen reader.
+  const ringValue = isSending ?
+    upload.percent :
+    ((isPreparing && upload.preparing && upload.preparing.percent) || 0);
+  const ringWords = isPreparing ? preparingWords(upload) : (isSending && progressOf(upload)) || '';
+
   // In the bar, a BottomNavigationAction, given what the bar gives each of
   // its actions (`inBarProps`: whether it is open, whether its name shows).
   if (inBar) {
@@ -137,9 +144,9 @@ const ComposeButton = ({ inBar = false, ...inBarProps }) => {
               {(isSending || isPreparing) &&
                 <CircularProgress
                   size={32}
-                  variant={isSending ? 'determinate' : 'indeterminate'}
-                  value={isSending ? upload.percent : undefined}
-                  aria-label={isSending ? progressOf(upload) : i18n.t(wordsOf(upload.kind, 'upload.processing'))}
+                  variant="determinate"
+                  value={ringValue}
+                  aria-label={ringWords}
                   sx={{
                     position: 'absolute', top: -4, left: -4, pointerEvents: 'none',
                   }}
@@ -173,9 +180,9 @@ const ComposeButton = ({ inBar = false, ...inBarProps }) => {
         {(isSending || isPreparing) &&
           <CircularProgress
             size={68}
-            variant={isSending ? 'determinate' : 'indeterminate'}
-            value={isSending ? upload.percent : undefined}
-            aria-label={isSending ? progressOf(upload) : i18n.t(wordsOf(upload.kind, 'upload.processing'))}
+            variant="determinate"
+            value={ringValue}
+            aria-label={ringWords}
             sx={{
               position: 'absolute', top: -6, left: -6, pointerEvents: 'none',
             }}

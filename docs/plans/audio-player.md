@@ -85,8 +85,8 @@ Settled with the user on 2026-12-19.
 
 | Phase | | Notes |
 | --- | --- | --- |
-| 1. The services | ⬜ | |
-| 2. The progress | ⬜ | |
+| 1. The services | ✅ | 2026-12-19, services d2f9dbbb: each recording's art as `recordings[].cover` (`cover-N.jpg`), `progress` from ffmpeg's report with `waiting` and `stalled`, Bluesky's video and the card for an album's first recording alone: three 8-minute recordings made in about 43 seconds |
+| 2. The progress | ✅ | 2026-12-19: the card at the head of the home feed, the + button's ring, the earlier uploads' list (an album one row) and a reply's video, each on a bar that fills; tried on the development stack at both sizes |
 | 3. The cover image and the list | ⬜ | |
 | 4. The player at the bottom | ⬜ | |
 

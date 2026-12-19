@@ -7,7 +7,9 @@ import Button from '@mui/material/Button';
 import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 
-import useVideoUpload, { problemOf, progressOf } from '../media/Composer/Video/useVideoUpload';
+import useVideoUpload, {
+  preparingWords, problemOf, progressOf,
+} from '../media/Composer/Video/useVideoUpload';
 import PersonType from '../../proptypes/Person';
 import i18n from '../../languages';
 
@@ -77,10 +79,16 @@ const VideoReplyOnTheWay = ({
         </>}
       {upload.phase === 'processing' &&
         <>
+          {/* How far it is made, on a bar that fills (roadmap row 226). */}
           <Typography variant="body2">
-            {i18n.t('replies:attachments.preparing')}
+            {upload.preparing ? preparingWords(upload) : i18n.t('replies:attachments.preparing')}
           </Typography>
-          <LinearProgress sx={{ mt: 1 }} />
+          <LinearProgress
+            variant="determinate"
+            value={(upload.preparing && upload.preparing.percent) || 0}
+            color={upload.preparing && upload.preparing.stalled ? 'warning' : 'primary'}
+            sx={{ mt: 1 }}
+          />
         </>}
       {upload.phase === 'failed' &&
         <>

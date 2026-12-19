@@ -10,6 +10,11 @@ export default {
     upload: 'Hochladen',
   },
   upload: {
+    // While it is made (roadmap row 226): its turn, how far, and a
+    // wait longer than usual.
+    waiting: 'Wartet, bis es an der Reihe ist',
+    stalled: 'Das dauert länger als üblich. Es ist noch in Arbeit.',
+    preparingAt: 'Dein Video wird vorbereitet · {{percent}} %',
     title: 'Deine Videos unterwegs',
     uploading: 'Wird hochgeladen … {{percent}} %',
     left_one: '{{percent}} % · noch etwa eine Minute',
