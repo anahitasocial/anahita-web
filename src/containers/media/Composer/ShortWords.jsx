@@ -23,6 +23,7 @@ import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
 import { PHOTO_TYPES } from '../../../utils/preparePhoto';
 import videos from '../../../utils/videos';
+import AlbumRecordings from './AlbumRecordings';
 import AttachButtons from './AttachButtons';
 import RecordingPlayer from './RecordingPlayer';
 import useSoundPeaks from './useSoundPeaks';
@@ -130,7 +131,9 @@ const ShortWords = ({ composer, thread }) => {
             <AudioIcon fontSize="small" color="action" /> :
             <VideoIcon fontSize="small" color="action" />}
           <Typography variant="body2" sx={{ flexGrow: 1, overflowWrap: 'anywhere' }}>
-            {`${video.name} · ${videos.megabytes(video.size)}`}
+            {files.isAlbum ?
+              `${i18n.t('audio:album.recordings', { count: files.album.length })} · ${videos.megabytes(files.albumBytes)}` :
+              `${video.name} · ${videos.megabytes(video.size)}`}
           </Typography>
           {/* A sound's cover, chosen before it is posted, so that it is
               there when the post first goes out (roadmap row 184): Add
@@ -172,6 +175,14 @@ const ShortWords = ({ composer, thread }) => {
               <CloseIcon fontSize="small" />
             </IconButton>}
         </Stack>}
+      {/* An audio album's recordings, each named (roadmap row 205). */}
+      {files.isAlbum &&
+        <AlbumRecordings
+          album={files.album}
+          onRename={files.renameRecording}
+          onRemove={files.removeRecording}
+          disabled={busy}
+        />}
       {/* While recording, the player it will be, growing as it is spoken
           into (roadmap row 184). */}
       {recorder.phase === 'recording' &&
@@ -217,6 +228,7 @@ const ShortWords = ({ composer, thread }) => {
               record={offers.record}
               onPhotos={files.addPhotos}
               onVideo={files.takeVideo}
+              onSounds={files.takeSounds}
               onRecord={recorder.start}
             />
           </Stack>}

@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
 import ListSubheader from '@mui/material/ListSubheader';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -13,10 +16,12 @@ import PauseIcon from '@mui/icons-material/PauseRounded';
 import PlayIcon from '@mui/icons-material/PlayArrowRounded';
 import CheckIcon from '@mui/icons-material/Check';
 import SettingsIcon from '@mui/icons-material/SettingsOutlined';
+import ShuffleIcon from '@mui/icons-material/ShuffleRounded';
 
 import MenuItemLabel from './MenuItemLabel';
 
 import i18n from '../languages';
+import audioFiles from '../utils/audio';
 import audioPlayer from '../utils/audioPlayer';
 import utils from '../utils';
 import videos from '../utils/videos';
@@ -39,6 +44,11 @@ import videos from '../utils/videos';
 // out of view, as a sound is listened to while reading on. The file is at an
 // address of the API's that asks, every time, whether this viewer may hear
 // the post.
+//
+// An audio album (roadmap row 205) is the same player, playing one of its
+// recordings, with the recordings listed under it, each with its name and
+// length: tapped, one plays; one ended, the next does, in order or, with
+// shuffle on, one not yet played, each once.
 // The cover's side: room above and below the waveform for its times.
 export const COVER = { xs: 80, sm: 88 };
 export const WAVE_HEIGHT = 40;
@@ -93,9 +103,19 @@ const AudioPlayer = ({
   audio = null, title = '', padded = true, post = null,
 }) => {
   const element = useRef(null);
+  // An album's recordings, the one playing, whether shuffled, and those
+  // played; none for a sound alone.
+  const recordings = audioFiles.recordingsOf(audio);
+  const [at, setAt] = useState(0);
+  const [shuffled, setShuffled] = useState(false);
+  const played = useRef([0]);
+  // Set when a recording is chosen or follows one ended: it plays once its
+  // file is in place.
+  const playWhenSet = useRef(false);
+  const current = recordings.length > 0 ? recordings[Math.min(at, recordings.length - 1)] : audio;
   const [isPlaying, setIsPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [length, setLength] = useState((audio && audio.duration) || 0);
+  const [length, setLength] = useState((current && current.duration) || 0);
   // The player's own settings, behind its cog (the user, 2026-11-29): the
   // speed, for every sound.
   const [settingsAt, setSettingsAt] = useState(null);
@@ -116,9 +136,42 @@ const AudioPlayer = ({
     };
   }, []);
 
+  // Another of an album's recordings: from its start, played if asked.
+  useEffect(() => {
+    if (recordings.length === 0) {
+      return;
+    }
+    setTime(0);
+    setLength((current && current.duration) || 0);
+    const sound = element.current;
+    if (playWhenSet.current && sound) {
+      playWhenSet.current = false;
+      sound.playbackRate = audioPlayer.speed();
+      audioPlayer.started(sound);
+      sound.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, [at]);
+
   if (!audio || !audio.url) {
     return null;
   }
+
+  // One of an album's recordings, tapped: it plays; the one playing,
+  // tapped, pauses or plays on.
+  const playAt = (index) => {
+    if (index === at) {
+      // eslint-disable-next-line no-use-before-define
+      toggle();
+      return;
+    }
+    if (!played.current.includes(index)) {
+      played.current = [...played.current, index];
+    }
+    playWhenSet.current = true;
+    setAt(index);
+  };
 
   // The cover its author gave it, the file's own, or the author's profile
   // photo (phase 2).
@@ -127,8 +180,8 @@ const AudioPlayer = ({
     file: videos.urlOf,
     avatar: (actor) => { return utils.node.getAvatarURL(actor, 'large'); },
   });
-  const drawn = audioPlayer.bars(audio.peaks);
-  const played = length > 0 ? Math.min(1, time / length) : 0;
+  const drawn = audioPlayer.bars(current.peaks);
+  const reached = length > 0 ? Math.min(1, time / length) : 0;
 
   const toggle = () => {
     const sound = element.current;
@@ -157,8 +210,10 @@ const AudioPlayer = ({
   };
 
   const label = isPlaying ? i18n.t('videos:player.pause') : i18n.t('videos:player.play');
+  // What is played, said with Play: an album's recording, else its title.
+  const playing = recordings.length > 0 ? current.name : title;
 
-  return (
+  const player = (
     <Box sx={{
       display: 'flex', alignItems: 'center', gap: 2, px: padded ? 2 : 0, py: padded ? 1 : 0,
     }}
@@ -186,7 +241,7 @@ const AudioPlayer = ({
           />}
         <IconButton
           onClick={toggle}
-          aria-label={title ? `${label}: ${title}` : label}
+          aria-label={playing ? `${label}: ${playing}` : label}
           sx={{
             position: 'absolute',
             top: '50%',
@@ -208,7 +263,7 @@ const AudioPlayer = ({
           centring it. */}
       <Box sx={{ flexGrow: 1, minWidth: 0, position: 'relative' }}>
         <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
-          <Waveform drawn={drawn} played={played} />
+          <Waveform drawn={drawn} played={reached} />
           <Slider
             value={time}
             min={0}
@@ -237,7 +292,7 @@ const AudioPlayer = ({
                 height: WAVE_HEIGHT,
                 borderRadius: 1,
                 bgcolor: 'primary.main',
-                opacity: played > 0 ? 1 : 0,
+                opacity: reached > 0 ? 1 : 0,
                 boxShadow: 'none',
                 '&::before': { boxShadow: 'none' },
                 '&:hover, &.Mui-focusVisible, &.Mui-active': {
@@ -271,6 +326,17 @@ const AudioPlayer = ({
             >
               {`−${audioPlayer.clock(length - time)}`}
             </Typography>
+            {recordings.length > 0 &&
+              <IconButton
+                size="small"
+                aria-label={i18n.t('audio:player.shuffle')}
+                aria-pressed={shuffled}
+                title={i18n.t('audio:player.shuffle')}
+                onClick={() => { setShuffled(!shuffled); }}
+                sx={{ p: 0.5, color: shuffled ? 'primary.main' : 'text.secondary' }}
+              >
+                <ShuffleIcon sx={{ fontSize: 16 }} />
+              </IconButton>}
             <IconButton
               size="small"
               aria-label={i18n.t('audio:player.settings')}
@@ -312,13 +378,22 @@ const AudioPlayer = ({
       </Box>
       <audio
         ref={element}
-        src={videos.urlOf(audio.url)}
+        src={videos.urlOf(current.url)}
         preload="metadata"
         onPlay={() => { setIsPlaying(true); }}
         onPause={() => { setIsPlaying(false); }}
         onEnded={() => {
           setIsPlaying(false);
           setTime(0);
+          // An album's next, if there is one to play.
+          const next = recordings.length > 0 ? audioPlayer.nextOf({
+            at, count: recordings.length, shuffled, played: played.current,
+          }) : null;
+          if (next !== null) {
+            playAt(next);
+            return;
+          }
+          played.current = [at];
           audioPlayer.stopped(element.current);
         }}
         onTimeUpdate={(event) => { setTime(event.currentTarget.currentTime); }}
@@ -332,6 +407,59 @@ const AudioPlayer = ({
       </audio>
     </Box>
   );
+
+  if (recordings.length === 0) {
+    return player;
+  }
+
+  // An album: its recordings under the player, numbered past three.
+  return (
+    <Box>
+      {player}
+      <List
+        dense
+        component={recordings.length > 3 ? 'ol' : 'ul'}
+        aria-label={i18n.t('audio:player.recordings')}
+        sx={{ mt: 3, px: padded ? 1 : 0, py: 0 }}
+      >
+        {recordings.map((recording, index) => {
+          return (
+            <ListItemButton
+              // eslint-disable-next-line react/no-array-index-key
+              key={index}
+              component="li"
+              selected={index === at}
+              onClick={() => { playAt(index); }}
+              sx={{ borderRadius: 1 }}
+            >
+              {recordings.length > 3 &&
+                <Typography variant="body2" color="textSecondary" sx={{ minWidth: 24, flexShrink: 0 }}>
+                  {`${index + 1}.`}
+                </Typography>}
+              <ListItemText
+                primary={recording.name}
+                slotProps={{
+                  primary: {
+                    variant: 'body2',
+                    noWrap: true,
+                    color: index === at ? 'primary' : 'textPrimary',
+                  },
+                }}
+                sx={{ minWidth: 0 }}
+              />
+              <Typography
+                variant="caption"
+                color="textSecondary"
+                sx={{ flexShrink: 0, ml: 1, fontVariantNumeric: 'tabular-nums' }}
+              >
+                {audioPlayer.clock(recording.duration || 0)}
+              </Typography>
+            </ListItemButton>
+          );
+        })}
+      </List>
+    </Box>
+  );
 };
 
 AudioPlayer.propTypes = {
@@ -343,6 +471,13 @@ AudioPlayer.propTypes = {
     type: PropTypes.string,
     cover: PropTypes.string,
     peaks: PropTypes.arrayOf(PropTypes.number),
+    // An audio album's recordings, each { name, duration, url, peaks }.
+    recordings: PropTypes.arrayOf(PropTypes.shape({
+      name: PropTypes.string,
+      duration: PropTypes.number,
+      url: PropTypes.string,
+      peaks: PropTypes.arrayOf(PropTypes.number),
+    })),
   }),
   title: PropTypes.string,
   // The post it is, for the cover its author gave it and, without one, the

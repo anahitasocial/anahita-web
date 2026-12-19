@@ -9,6 +9,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Audio albums: pick several sounds with Audio to post them as one album,
+  up to 20, each with a name (its file's until another is typed); it
+  plays as one player with its recordings listed, in order or shuffled,
+  and Edit renames them. Needs Anahita Services with audio albums.
+
 ### Changed
 
 - A post in search, on a hashtag's or a location's page, in Saved and on

@@ -93,4 +93,62 @@ describe('useShortFiles', () => {
     expect(hook.result.current.people).toEqual([]);
     expect(hook.result.current.video).toBe(null);
   });
+
+  // THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): sounds
+  // picked together are an audio album, each named, its first the sound
+  // the post goes with; one taken out leaves the rest, one left is a sound
+  // alone; more than the server takes, or a file that is no sound, is
+  // refused, saying why.
+  describe('an audio album', () => {
+    const sound = (name) => { return new File(['x'], name, { type: 'audio/flac' }); };
+    const three = [sound('01 Dawn.flac'), sound('02 Noon.flac'), sound('03 Dusk.flac')];
+
+    beforeEach(() => {
+      URL.createObjectURL = vi.fn(() => { return 'blob:sound'; });
+      URL.revokeObjectURL = vi.fn();
+    });
+
+    it('takes sounds picked together as an album', () => {
+      draw();
+      act(() => { hook.result.current.takeSounds(three); });
+      const files = hook.result.current;
+      expect(files.isAlbum).toBe(true);
+      expect(files.album.map((each) => { return each.file; })).toEqual(three);
+      expect(files.video).toBe(three[0]);
+      expect(files.listenTo).toBe('');
+      expect(choices.noticeFiles).toHaveBeenCalledWith(three);
+    });
+
+    it('names a recording, and takes one out', () => {
+      draw();
+      act(() => { hook.result.current.takeSounds(three); });
+      act(() => { hook.result.current.renameRecording(1, 'Noon on Ceres'); });
+      expect(hook.result.current.album[1].name).toBe('Noon on Ceres');
+      act(() => { hook.result.current.removeRecording(0); });
+      expect(hook.result.current.album.map((each) => { return each.name; })).toEqual(['Noon on Ceres', '']);
+      expect(hook.result.current.video).toBe(three[1]);
+      act(() => { hook.result.current.removeRecording(0); });
+      expect(hook.result.current.isAlbum).toBe(false);
+      expect(hook.result.current.video).toBe(three[2]);
+    });
+
+    it('takes one sound picked alone as a sound', () => {
+      draw();
+      act(() => { hook.result.current.takeSounds([three[0]]); });
+      expect(hook.result.current.isAlbum).toBe(false);
+      expect(hook.result.current.video).toBe(three[0]);
+    });
+
+    it('refuses more than the server takes, and a file that is no sound', () => {
+      draw({ nodeInfo: { metadata: { videoUploads: true, audioMaxFiles: 2 } } });
+      act(() => { hook.result.current.takeSounds(three); });
+      expect(hook.result.current.video).toBe(null);
+      expect(hook.result.current.videoProblem).toContain('2');
+
+      draw();
+      act(() => { hook.result.current.takeSounds([three[0], video]); });
+      expect(hook.result.current.video).toBe(null);
+      expect(hook.result.current.videoProblem).toContain('tardis.mp4');
+    });
+  });
 });

@@ -222,9 +222,10 @@ const megabytes = (bytes) => {
   return `${Math.max(1, Math.round(mb))} MB`;
 };
 
-// Whether an upload is still on its way to being a post.
+// Whether an upload is still on its way to being a post: an audio album's
+// recordings too, made and waiting for the rest (roadmap row 205).
 const isInHand = (upload) => {
-  return Boolean(upload) && ['uploading', 'processing'].includes(upload.status);
+  return Boolean(upload) && ['uploading', 'processing', 'made', 'assembling'].includes(upload.status);
 };
 
 export default {

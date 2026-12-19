@@ -127,3 +127,25 @@ describe('the waveform while recording', () => {
     expect(audioPlayer.recordingBars(undefined, 2)).toEqual([0, 0]);
   });
 });
+
+// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): an audio
+// album plays its recordings in order, or shuffled, each once, and stops
+// after the last.
+describe('nextOf', () => {
+  it('plays the next in order, and stops after the last', () => {
+    expect(audioPlayer.nextOf({ at: 0, count: 3 })).toBe(1);
+    expect(audioPlayer.nextOf({ at: 2, count: 3 })).toBe(null);
+  });
+
+  it('shuffled, plays one not yet played, each once', () => {
+    expect(audioPlayer.nextOf({
+      at: 1, count: 4, shuffled: true, played: [0, 1], random: () => { return 0.99; },
+    })).toBe(3);
+    expect(audioPlayer.nextOf({
+      at: 1, count: 4, shuffled: true, played: [0, 1], random: () => { return 0; },
+    })).toBe(2);
+    expect(audioPlayer.nextOf({
+      at: 2, count: 3, shuffled: true, played: [0, 1, 2],
+    })).toBe(null);
+  });
+});

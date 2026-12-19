@@ -13,6 +13,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import LinkPreviewCard from '../../components/LinkPreviewCard';
 import PhotoFilesEditor from '../../components/PhotoFilesEditor';
 import photoFiles from '../../utils/photoFiles';
+import audioFiles from '../../utils/audio';
 import HashtagSuggestions from '../../components/HashtagSuggestions';
 import useTextareaHashtags from './Composer/useHashtagSuggestions';
 import LongEditor from './Composer/LazyLongEditor';
@@ -99,6 +100,30 @@ const MediumFormEdit = (props) => {
     });
   }, [pictures]);
 
+  // An audio album's recordings' names (roadmap row 205): the recordings
+  // themselves are final, as a photo post's pictures are. Told to the
+  // form as `recordings` only once they differ and none is empty.
+  const recordings = audioFiles.recordingsOf(medium.audio);
+  const [names, setNames] = useState(() => {
+    return recordings.map((each) => { return each.name; });
+  });
+  useEffect(() => {
+    if (recordings.length === 0) {
+      return;
+    }
+    const changed = names.some((name, at) => { return name.trim() !== recordings[at].name; });
+    const filled = names.every((name) => { return name.trim() !== ''; });
+    handleOnChange({
+      target: {
+        name: 'recordings',
+        value: changed && filled ? names.map((name) => { return name.trim(); }) : null,
+        type: 'text',
+        required: false,
+        willValidate: false,
+      },
+    });
+  }, [names]);
+
   const viewer = useSelector((state) => { return state.session.viewer; });
   const onBluesky = useOnBluesky(viewer);
   const editStaysHere = onBluesky && Boolean(viewer) && medium.createdBy === viewer.id &&
@@ -115,6 +140,31 @@ const MediumFormEdit = (props) => {
             disabled={isFetching}
             fixed
           />}
+        {recordings.length > 0 && names.map((name, at) => {
+          const number = at + 1;
+          return (
+            <TextField
+              // eslint-disable-next-line react/no-array-index-key
+              key={at}
+              variant="standard"
+              value={name}
+              onChange={(event) => {
+                const { value } = event.target;
+                setNames((current) => {
+                  return current.map((each, index) => { return index === at ? value : each; });
+                });
+              }}
+              label={i18n.t('audio:album.name', { number })}
+              error={name.trim() === ''}
+              helperText=" "
+              fullWidth
+              margin="dense"
+              disabled={isFetching}
+              required
+              slotProps={{ htmlInput: { dir: 'auto', maxLength: 255 } }}
+            />
+          );
+        })}
         {fields.title &&
           <TextField
             variant="standard"

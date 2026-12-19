@@ -35,6 +35,7 @@ const AttachButtons = ({
   onPhotos,
   onVideo,
   onRecord = null,
+  onSounds = null,
 }) => {
   const photoPicker = useRef(null);
   const gifPicker = useRef(null);
@@ -93,6 +94,17 @@ const AttachButtons = ({
     }
   };
 
+  // Sounds, several where they can make an audio album (roadmap row 205),
+  // else one.
+  const chooseSounds = (event) => {
+    const chosen = Array.from((event.target.files) || []);
+    // eslint-disable-next-line no-param-reassign
+    event.target.value = '';
+    if (chosen.length > 0) {
+      onSounds(chosen);
+    }
+  };
+
   return (
     <>
       {photos &&
@@ -148,7 +160,14 @@ const AttachButtons = ({
       />
       <input ref={gifPicker} type="file" accept={ANIMATIONS} hidden onChange={choose} />
       <input ref={videoPicker} type="file" accept={MOVIES} hidden onChange={choose} />
-      <input ref={audioPicker} type="file" accept={audioFiles.PICKER} hidden onChange={choose} />
+      <input
+        ref={audioPicker}
+        type="file"
+        accept={audioFiles.PICKER}
+        multiple={Boolean(onSounds)}
+        hidden
+        onChange={onSounds ? chooseSounds : choose}
+      />
     </>
   );
 };
@@ -165,6 +184,9 @@ AttachButtons.propTypes = {
   // A sound recorded here, with the microphone (useVoiceRecorder).
   record: PropTypes.bool,
   onRecord: PropTypes.func,
+  // Called with the sounds picked, where several make an audio album;
+  // without it, one sound is picked, as a video is.
+  onSounds: PropTypes.func,
 };
 
 export default AttachButtons;

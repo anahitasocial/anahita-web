@@ -217,6 +217,20 @@ const sendShort = (post, to) => {
   if ((post.video && post.threadParts.length > 0) || threadHasVideo) {
     return sendThreadWithFiles(post, to);
   }
+  // An audio album (roadmap row 205): its recordings, each with its name,
+  // the post carried by the first.
+  if (post.album && post.album.length > 1) {
+    to.upload.startAlbum(to.actor, {
+      title: '',
+      content: post.text,
+      ...to.choices.request(),
+      allowDownload: to.choices.allowDownload,
+    }, post.album.map((each) => {
+      return { file: each.file, name: each.name };
+    }), post.cover || null);
+    to.reset();
+    return null;
+  }
   if (post.video) {
     to.upload.start(to.actor, {
       title: '',

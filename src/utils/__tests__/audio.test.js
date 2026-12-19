@@ -57,3 +57,27 @@ describe('the installation\'s switches', () => {
     expect(audio.recordingOn({ metadata: { audioRecording: true } })).toBe(true);
   });
 });
+
+// An audio album (roadmap row 205): as many recordings as the server
+// says, never past 20; a recording named by its file until it is given a
+// name; and a post's recordings only when it has more than one.
+describe('audio albums', () => {
+  it('holds as many as the server says, never past 20', () => {
+    expect(audio.maxFiles({ metadata: { audioMaxFiles: 8 } })).toBe(8);
+    expect(audio.maxFiles({ metadata: {} })).toBe(20);
+    expect(audio.maxFiles({ metadata: { audioMaxFiles: 50 } })).toBe(20);
+  });
+
+  it('names a recording by its file', () => {
+    expect(audio.nameOf({ name: '01 Dawn chorus, Ceres.flac' })).toBe('01 Dawn chorus, Ceres');
+    expect(audio.nameOf({ name: 'tycho' })).toBe('tycho');
+    expect(audio.nameOf({ name: '.hidden' })).toBe('.hidden');
+  });
+
+  it('has recordings only for more than one', () => {
+    const two = [{ name: 'Dawn', url: '/a' }, { name: 'Dusk', url: '/b' }];
+    expect(audio.recordingsOf({ recordings: two })).toEqual(two);
+    expect(audio.recordingsOf({ recordings: [two[0]] })).toEqual([]);
+    expect(audio.recordingsOf({})).toEqual([]);
+  });
+});

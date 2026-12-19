@@ -178,8 +178,30 @@ const stopped = (element) => {
   }
 };
 
+// What an audio album plays after the recording at `at` (roadmap row
+// 205): the next in order; or, shuffled, one of those not yet played,
+// chosen by `random` (0 to 1); null when there is none left.
+const nextOf = ({
+  at, count, shuffled = false, played = [], random = Math.random,
+}) => {
+  if (!shuffled) {
+    return at + 1 < count ? at + 1 : null;
+  }
+  const left = [];
+  for (let each = 0; each < count; each += 1) {
+    if (each !== at && !played.includes(each)) {
+      left.push(each);
+    }
+  }
+  if (left.length === 0) {
+    return null;
+  }
+  return left[Math.min(left.length - 1, Math.floor(random() * left.length))];
+};
+
 export default {
   BARS,
+  nextOf,
   bars,
   clock,
   fractionAt,

@@ -4,6 +4,9 @@
 
 const DEFAULT_MAX_BYTES = 500 * 1024 * 1024;
 const DEFAULT_MAX_SECONDS = 3600;
+// An audio album's recordings, at most (AUDIO_MAX_FILES, roadmap row 205):
+// what the server says, and never more than any server takes.
+const MAX_FILES_CEILING = 20;
 
 // What a browser may say a sound is, as the server takes it
 // (video-service constants.AudioTypes). The file picker is asked for these.
@@ -62,6 +65,28 @@ const maxSeconds = (nodeInfo) => {
   return Number(metadataOf(nodeInfo).audioMaxSeconds) || DEFAULT_MAX_SECONDS;
 };
 
+// How many recordings an audio album may hold here.
+const maxFiles = (nodeInfo) => {
+  const max = Number(metadataOf(nodeInfo).audioMaxFiles);
+  return max > 0 && max <= MAX_FILES_CEILING ? max : MAX_FILES_CEILING;
+};
+
+// A recording's name as it is shown before it is given one: its file's
+// name without its ending. The server reads the file's own title first.
+const nameOf = (file) => {
+  const name = String((file && file.name) || '').trim();
+  const dot = name.lastIndexOf('.');
+  return dot > 0 ? name.slice(0, dot) : name;
+};
+
+// An audio album's recordings, as a post carries them, or none: each
+// `{ name, duration, url, peaks }`, the first the post's own `url`.
+const recordingsOf = (audio) => {
+  return (audio && Array.isArray(audio.recordings) && audio.recordings.length > 1) ?
+    audio.recordings :
+    [];
+};
+
 // Why a sound cannot be sent, as a key of audio:problems, or '' when it
 // can. How long it plays is found out by the server.
 const problem = (file, nodeInfo) => {
@@ -91,6 +116,9 @@ export default {
   isAudioType,
   maxBytes,
   maxSeconds,
+  maxFiles,
+  nameOf,
+  recordingsOf,
   problem,
   of,
 };

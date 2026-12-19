@@ -9,6 +9,7 @@ export default {
     processing: 'Preparing your audio. It will be posted when it is ready, and you can leave this page.',
   },
   problems: {
+    albumTooLarge: 'This album has more recordings than can be posted here.',
     none: 'Choose a sound first.',
     notAudio: 'This file is not a sound that can be posted. Use MP3, M4A, AAC, Ogg, Opus, WAV or FLAC.',
     tooLarge: 'This sound is larger than {{size}}.',
@@ -24,10 +25,21 @@ export default {
   // sound is, for screen readers, the time left, and its settings behind
   // a cog: the speed.
   player: {
+    shuffle: 'Shuffle',
+    recordings: 'Recordings',
     position: 'Where it is',
     left: '{{time}} left',
     settings: 'Player settings',
     speed: 'Speed',
+  },
+  // An audio album (roadmap row 205): many recordings in one post.
+  album: {
+    recordings_one: '{{count}} recording',
+    recordings_other: '{{count}} recordings',
+    tooMany: 'An album holds up to {{max}} recordings.',
+    name: 'Name of recording {{number}}',
+    remove: 'Remove recording {{number}}',
+    postedWithout: 'Your album is posted without {{names}}, which could not be prepared.',
   },
   // An audio post's cover, in its menu (roadmap row 184, phase 2).
   cover: {

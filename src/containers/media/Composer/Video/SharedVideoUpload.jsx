@@ -39,8 +39,13 @@ const SharedVideoUpload = ({ children }) => {
       // With View, to the post, wherever the viewer is: a sound's at
       // /audio/ (roadmap row 137).
       const at = upload.kind === 'audio' ? 'audio' : 'videos';
+      // An audio album posted without a recording that failed says which
+      // (roadmap row 205).
+      const left = upload.left || [];
       dispatch(actions.app.alert.success(
-        i18n.t(wordsOf(upload.kind, 'upload.ready')),
+        left.length > 0 ?
+          i18n.t('audio:album.postedWithout', { names: left.join(', ') }) :
+          i18n.t(wordsOf(upload.kind, 'upload.ready')),
         id ? `/${at}/${id}/` : '',
       ));
       if (id) {

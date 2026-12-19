@@ -50,6 +50,10 @@ const useShortFiles = ({
   const [videoProblem, setVideoProblem] = useState('');
   // A sound's cover, chosen before it is posted (roadmap row 184).
   const [cover, setCover] = useState(null);
+  // An audio album (roadmap row 205): its recordings, each { key, file,
+  // name }, in order, the first also `video`, so that what is said and
+  // done of a sound is said and done of it; none for a sound alone.
+  const [album, setAlbum] = useState([]);
 
   const canPhotos = kinds.isOffered(takes, 'photo', nodeInfo);
   const canVideo = kinds.isOffered(takes, 'video', nodeInfo);
@@ -82,6 +86,7 @@ const useShortFiles = ({
     }
     setVideoProblem('');
     setVideo(chosen);
+    setAlbum([]);
     setCover(null);
     choices.noticeFiles([chosen]);
     setIsAddingPhotos(false);
@@ -89,6 +94,55 @@ const useShortFiles = ({
     if (upload.phase === 'ready' || upload.phase === 'failed') {
       upload.reset();
     }
+  };
+
+  // Sounds picked with the Audio button: one is a sound alone; more, an
+  // audio album, of as many as the server takes, each a sound it takes.
+  const takeSounds = (chosen) => {
+    if (chosen.length < 2) {
+      takeVideo(chosen[0]);
+      return;
+    }
+    if (videoBusy) {
+      setVideoProblem(onItsWay);
+      return;
+    }
+    const max = audioFiles.maxFiles(nodeInfo);
+    if (chosen.length > max) {
+      setVideoProblem(i18n.t('audio:album.tooMany', { max }));
+      return;
+    }
+    const refused = chosen.find((each) => {
+      return !audioFiles.isAudioType(each) || checkFile(each);
+    });
+    if (refused) {
+      setVideoProblem(`${refused.name}: ${checkFile(refused) || i18n.t('audio:problems.notAudio')}`);
+      return;
+    }
+    setVideoProblem('');
+    setAlbum(chosen.map((file, at) => {
+      return { key: `${at}-${file.name}-${file.size}`, file, name: '' };
+    }));
+    setVideo(chosen[0]);
+    setCover(null);
+    choices.noticeFiles(chosen);
+    setIsAddingPhotos(false);
+    if (upload.phase === 'ready' || upload.phase === 'failed') {
+      upload.reset();
+    }
+  };
+
+  // One of its recordings taken out: with one left, it is a sound alone.
+  const removeRecording = (at) => {
+    const rest = album.filter((each, index) => { return index !== at; });
+    setAlbum(rest.length > 1 ? rest : []);
+    setVideo(rest.length > 0 ? rest[0].file : null);
+  };
+
+  const renameRecording = (at, name) => {
+    setAlbum((current) => {
+      return current.map((each, index) => { return index === at ? { ...each, name } : each; });
+    });
   };
 
   // A sound recorded here (useVoiceRecorder), taken as one chosen is; at
@@ -104,10 +158,13 @@ const useShortFiles = ({
     }
   }, [open]);
 
-  // To listen to the sound before it is posted, from the file itself.
+  // To listen to the sound before it is posted, from the file itself; an
+  // album is its list.
+  const isAlbum = album.length > 1;
+  const albumBytes = album.reduce((sum, each) => { return sum + each.file.size; }, 0);
   const listenTo = useMemo(() => {
-    return isSound ? URL.createObjectURL(video) : '';
-  }, [video, isSound]);
+    return isSound && !isAlbum ? URL.createObjectURL(video) : '';
+  }, [video, isSound, isAlbum]);
   useEffect(() => {
     return () => {
       if (listenTo) {
@@ -167,6 +224,12 @@ const useShortFiles = ({
     setIsTagging,
     video,
     isSound,
+    album,
+    isAlbum,
+    albumBytes,
+    takeSounds,
+    removeRecording,
+    renameRecording,
     listenTo,
     videoProblem,
     videoBusy,
@@ -198,6 +261,7 @@ const useShortFiles = ({
     },
     removeVideo: () => {
       setVideo(null);
+      setAlbum([]);
       setCover(null);
     },
     cover,
@@ -225,6 +289,7 @@ const useShortFiles = ({
       setIsAddingPhotos(false);
       setIncoming(null);
       setVideo(null);
+      setAlbum([]);
       setVideoProblem('');
     },
   };

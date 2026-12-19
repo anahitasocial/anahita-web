@@ -56,7 +56,32 @@ const failureOf = (upload) => {
     // or one before it failed, so the thread stopped there.
     thread_notes: 'threadNotes',
     thread_stopped: 'threadStopped',
+    // An audio album given up, or posted already (roadmap row 205).
+    album_stopped: 'failed',
+    album_too_large: 'albumTooLarge',
   }[upload && upload.error] || 'failed';
+};
+
+// How an audio album stands, from its uploads as last read (roadmap row
+// 205): posted, once any of them is, with those that failed left out;
+// failed, once none is still on its way and none was posted; or on its
+// way. `left` names those left out, in order.
+const albumStateOf = (sent, names) => {
+  const posted = sent.find((each) => { return each && each.status === 'ready'; });
+  const left = [];
+  sent.forEach((each, at) => {
+    if (each && each.status === 'failed') {
+      left.push(names[at]);
+    }
+  });
+  if (posted) {
+    return { phase: 'ready', upload: posted, left };
+  }
+  if (sent.some((each) => { return videos.isInHand(each); })) {
+    return { phase: 'processing', left };
+  }
+  const why = sent.find((each) => { return each && each.status === 'failed'; });
+  return { phase: 'failed', upload: why || sent[0], left };
 };
 
 const wait = (ms) => {
@@ -134,6 +159,8 @@ const useVideoUpload = () => {
     upload: null,
     problem: '',
     kind: 'video',
+    // Of an audio album posted, the names of the recordings left out.
+    left: [],
   });
   const controller = useRef(null);
   // What was last begun, to begin again with Try again.
@@ -202,6 +229,35 @@ const useVideoUpload = () => {
       }
     }
     set({ phase: 'failed', upload: current, problem: failureOf(why) });
+  };
+
+  // An audio album's uploads, asked after together until its post is
+  // made, or none of them can be.
+  const followAlbum = async (sent, names) => {
+    let current = sent;
+    for (;;) {
+      const now = albumStateOf(current, names);
+      if (now.phase === 'ready') {
+        set({ phase: 'ready', upload: now.upload, left: now.left });
+        return;
+      }
+      if (now.phase === 'failed') {
+        set({
+          phase: 'failed', upload: now.upload, problem: failureOf(now.upload), left: now.left,
+        });
+        return;
+      }
+      // eslint-disable-next-line no-await-in-loop
+      await wait(ASK_EVERY);
+      if (!alive.current) {
+        return;
+      }
+      // eslint-disable-next-line no-await-in-loop
+      current = await Promise.all(current.map((each) => {
+        // Asked again in a moment, when not answered.
+        return api.read(each.id).then(({ data }) => { return data; }, () => { return each; });
+      }));
+    }
   };
 
   // `before` and `total` are the bytes of a thread's files sent before
@@ -348,6 +404,87 @@ const useVideoUpload = () => {
     return true;
   };
 
+  // Begins an audio album (roadmap row 205): `recordings`, each
+  // { file, name }, in order, the first carrying the post and saying how
+  // many there are, each after naming it and its place. Sent one after
+  // another, the progress the album's; the post is made by the server once
+  // the last is ready. A name left empty is the server's to find: the
+  // file's own title, or its name.
+  const startAlbum = async (owner, post, recordings, cover = null) => {
+    last.current = null;
+    begun.current = [];
+    controller.current = new AbortController();
+    const { signal } = controller.current;
+    set({
+      phase: 'uploading',
+      percent: 0,
+      minutes: null,
+      caption: (post && post.content) || '',
+      upload: null,
+      problem: '',
+      kind: 'audio',
+      left: [],
+    });
+    awake.hold();
+
+    const total = recordings.reduce((sum, each) => { return sum + each.file.size; }, 0);
+    const names = recordings.map((each) => { return each.name.trim() || audio.nameOf(each.file); });
+    let first = null;
+    let sent = 0;
+    try {
+      for (let at = 0; at < recordings.length; at += 1) {
+        const { file, name } = recordings[at];
+        const said = {
+          recordingName: name.trim(),
+          fileName: file.name || '',
+          ...(at === 0 ?
+            { ...post, albumSize: recordings.length } :
+            { album: first.id, position: at }),
+        };
+        // eslint-disable-next-line no-await-in-loop
+        let upload = (await api.start(owner, said, file)).data;
+        begun.current.push(upload);
+        if (at === 0) {
+          first = upload;
+          if (cover) {
+            // eslint-disable-next-line no-await-in-loop
+            await api.cover(upload, cover).catch((failure) => {
+              dispatch(appActions.alert.error(`${i18n.t(uploads.refusalKey(failure))} ${i18n.t('audio:cover.refused')}`));
+            });
+          }
+          set({ upload });
+        }
+        // eslint-disable-next-line no-await-in-loop
+        await sendParts(upload, file, signal, sent, total);
+        // eslint-disable-next-line no-await-in-loop
+        upload = (await api.complete(upload)).data;
+        begun.current[at] = upload;
+        sent += file.size;
+      }
+    } catch (error) {
+      awake.release();
+      if (signal.aborted) {
+        return false;
+      }
+      // Its first given up, the whole album is, on the server too.
+      if (first) {
+        api.cancel(first).catch(() => {});
+      }
+      set({ phase: 'failed', problem: refusalOf(error) });
+      return false;
+    }
+
+    awake.release();
+    set({
+      phase: 'processing',
+      percent: 100,
+      minutes: null,
+      upload: first,
+    });
+    followAlbum(begun.current, names);
+    return true;
+  };
+
   // Gives up what is being sent or prepared.
   const cancel = () => {
     awake.release();
@@ -370,6 +507,7 @@ const useVideoUpload = () => {
       caption: '',
       upload: null,
       problem: '',
+      left: [],
     });
   };
 
@@ -396,6 +534,7 @@ const useVideoUpload = () => {
   return {
     ...state,
     start,
+    startAlbum,
     cancel,
     retry,
     reset,
@@ -431,7 +570,7 @@ const problemOf = (kind, problem, nodeInfo) => {
 };
 
 export {
-  failureOf, progressOf, problemOf, wordsOf,
+  albumStateOf, failureOf, progressOf, problemOf, wordsOf,
 };
 
 export default useVideoUpload;

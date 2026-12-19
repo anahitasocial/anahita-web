@@ -70,7 +70,8 @@ const useShortComposer = ({
   const text = body.trim();
   // A thread is of notes, each with words, pictures or both, or a GIF, a
   // video or a sound (roadmap row 143).
-  const canThread = canWords;
+  // Not with an audio album, a post of its own (roadmap row 205).
+  const canThread = canWords && !files.isAlbum;
   const threadParts = canThread ? moreParts.filter(threadNotes.hasSomething) : [];
   const photosReady = hasPhotos && photoFiles.canSubmit(photoItems);
   // A thread with a file in a note after the first, which the app sends too.
@@ -139,6 +140,7 @@ const useShortComposer = ({
       photosReady,
       people: files.people,
       video,
+      album: files.isAlbum ? files.album : [],
       cover: files.cover,
       linkPreviewUrl: linkPreview.url,
       threadParts,

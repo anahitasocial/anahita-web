@@ -1416,6 +1416,25 @@ own, because a video is too big to be sent with the post (the services'
     custom feeds. It is downloaded as a video is. Uploads the server lists
     (`Composer/VideoUploads.jsx`) do not say their kind, so they are worded
     as videos.
+    **An audio album** (roadmap row 205) is an audio post of up to 20
+    recordings (`audioMaxFiles` in NodeInfo, `utils/audio.js#maxFiles`):
+    sounds picked together with the Audio button, several at once
+    (`AttachButtons`' `onSounds`, `useShortFiles`' `takeSounds`), listed
+    under the file's line, each with a name field whose placeholder is its
+    file's name, and ✕ to take one out (`Composer/AlbumRecordings.jsx`);
+    with one left it is a sound alone. Not in a thread: Add to thread is
+    off while it is there. Sent one after another with one progress
+    (`useVideoUpload`'s `startAlbum`): the first carries the post and
+    `album_size`, each after `album` and `position`; the post is made by
+    the server once the last is ready, and is followed until any upload is
+    `ready` (`albumStateOf`), the ones that failed named in the notice
+    that it is posted. It plays in the same player, with its recordings
+    listed under it, each with its name and length, the one playing
+    marked: tapped, one plays; one ended, the next, in order or, with
+    shuffle on (beside the cog), one not yet played
+    (`utils/audioPlayer.js#nextOf`). Edit renames its recordings, one
+    field each, sent as `recordings`, none empty; the recordings
+    themselves are final.
 
 ### Downloading
 

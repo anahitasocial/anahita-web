@@ -34,9 +34,13 @@ const read = (namespace) => {
 // carries (photo-service's PATCH /photos/{id}).
 const edit = (namespace) => {
   return (node) => {
-    const { pictures, ...rest } = node;
+    const { pictures, recordings, ...rest } = node;
     if (Array.isArray(pictures)) {
       return axios.patch(`/${namespace}/${node.id}`, { ...rest, files: pictures });
+    }
+    // An audio album's recordings' names, in order (roadmap row 205).
+    if (Array.isArray(recordings)) {
+      return axios.patch(`/${namespace}/${node.id}`, { ...rest, recordings });
     }
     return axios.patch(`/${namespace}/${node.id}`, constructFormData(rest));
   };

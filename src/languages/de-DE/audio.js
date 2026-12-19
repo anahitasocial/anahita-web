@@ -9,6 +9,7 @@ export default {
     processing: 'Dein Audio wird vorbereitet. Es wird veröffentlicht, sobald es fertig ist, und du kannst diese Seite verlassen.',
   },
   problems: {
+    albumTooLarge: 'Dieses Album hat mehr Aufnahmen, als hier veröffentlicht werden können.',
     none: 'Wähle zuerst eine Audiodatei.',
     notAudio: 'Diese Datei ist kein Audio, das veröffentlicht werden kann. Verwende MP3, M4A, AAC, Ogg, Opus, WAV oder FLAC.',
     tooLarge: 'Diese Audiodatei ist größer als {{size}}.',
@@ -24,10 +25,21 @@ export default {
   // sound is, for screen readers, the time left, and its settings behind
   // a cog: the speed.
   player: {
+    shuffle: 'Zufallswiedergabe',
+    recordings: 'Aufnahmen',
     position: 'Position',
     left: 'noch {{time}}',
     settings: 'Player-Einstellungen',
     speed: 'Tempo',
+  },
+  // An audio album (roadmap row 205): many recordings in one post.
+  album: {
+    recordings_one: '{{count}} Aufnahme',
+    recordings_other: '{{count}} Aufnahmen',
+    tooMany: 'Ein Album umfasst höchstens {{max}} Aufnahmen.',
+    name: 'Name von Aufnahme {{number}}',
+    remove: 'Aufnahme {{number}} entfernen',
+    postedWithout: 'Dein Album ist veröffentlicht, ohne {{names}}: Ihre Vorbereitung ist fehlgeschlagen.',
   },
   // An audio post's cover, in its menu (roadmap row 184, phase 2).
   cover: {
