@@ -236,6 +236,26 @@ meant, and what goes with them, as text messages (SMS): `SUPPORT_PHONE`,
    three or fewer are bullets. `yarn test` names a list that is not
    (`src/__tests__/docsLists.test.js`).
 
+## Steps, in docs people follow
+
+Some pages are followed one step at a time: getting started, deploying,
+upgrading, configuration, each recipe's README, and a release's steps to do
+by hand. Many who read them read English as a second language, or through a
+translator. Those pages follow these rules, taken from ASD-STE100
+(Simplified Technical English) without its dictionary. Nothing else is
+written to them; anahita.io keeps the tone above.
+
+1. One instruction in each sentence, in the imperative: "Run `make
+   apply`." What it does is a sentence of its own after it.
+2. At most 20 words in an instruction, and 25 in a sentence that
+   describes; at most six sentences in a paragraph. A command, a path or a
+   setting counts as one word.
+3. The active voice: "`make backup` copies the database", not "the database
+   is copied".
+4. One verb, not a phrasal verb: "start", not "spin up"; "remove", not "get
+   rid of"; "publish", not "put live".
+5. A warning comes before the step it is about, never after it.
+
 ## Commits and branches
 
 - One branch per milestone or feature, from an up-to-date `main`
