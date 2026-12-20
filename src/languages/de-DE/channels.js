@@ -8,7 +8,10 @@ export default {
   add: {
     cTitle: 'Kanal erstellen',
     mTitle: 'Kanal erstellen',
-    subheader: 'Du verwaltest ihn von Anfang an. Nur der Kanal veröffentlicht dort; seine Follower antworten.',
+    subheader: 'Du verwaltest ihn von Anfang an.',
+    about: [
+      'Nur der Kanal veröffentlicht dort; seine Follower antworten.',
+    ],
     nameHelp: 'Sein Handle wird aus seinem Namen gebildet.',
     bodyHelp: 'Worum es geht, auf seiner Über-Karte.',
     websiteHelp: 'Ein Link, auf seiner Über-Karte.',
@@ -83,7 +86,11 @@ export default {
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'Was er veröffentlicht',
-    subheader: 'Notizen, Fotos und Videos sind immer an. Schalte die längeren Arten ein, wenn der Kanal sie braucht.',
+    subheader: 'Schalte längere Arten ein.',
+    about: [
+      'Notizen, Fotos und Videos sind immer an.',
+      'Schalte die längeren Arten ein, wenn der Kanal sie braucht.',
+    ],
     article: 'Artikel',
     articleHelp: 'Lange Texte, mit Titel und Titelbild.',
     topic: 'Themen',

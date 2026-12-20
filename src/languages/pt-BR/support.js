@@ -1,6 +1,6 @@
 export default {
   cTitle: 'Obter ajuda',
-  cDesc: 'Problemas para entrar em {{site}}, ou uma dúvida sobre sua conta?',
+  cDesc: 'Problemas para entrar, ou dúvidas?',
   email: {
     title: 'Envie um e-mail',
   },

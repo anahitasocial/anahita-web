@@ -128,7 +128,7 @@ export default {
       other: 'No se pudo publicar tu cita.',
     },
     policy: {
-      title: 'Quién puede citar mis publicaciones',
+      title: 'Quién puede citarme',
       who: 'Quién puede citar',
       anyone: 'Cualquiera',
       followers: 'Tus seguidores',

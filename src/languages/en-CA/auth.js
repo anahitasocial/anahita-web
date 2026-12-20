@@ -42,7 +42,7 @@ export default {
       added: 'Passkey added',
     },
     cTitle: 'Passkeys',
-    cDesc: 'Sign in with your fingerprint, face, or device PIN instead of your password',
+    cDesc: 'Fingerprint, face or device PIN',
     add: 'Add',
     adding: 'Waiting for your device…',
     empty: {
@@ -140,9 +140,9 @@ export default {
       action: 'Enable',
       disable: 'Disable',
       disabled: 'Two-factor authentication has been turned off. A confirmation email has been sent.',
-      on: 'Two-factor authentication is on',
+      on: 'On',
       onDesc: 'You will be asked for a code from your authenticator app when you sign in.',
-      off: 'Two-factor authentication is off',
+      off: 'Off',
     },
     verify: {
       cTitle: 'Two-Factor Auth',

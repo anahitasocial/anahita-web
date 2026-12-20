@@ -24,7 +24,7 @@ export default {
     title: 'Servidores bloqueados',
     count_one: '1 servidor',
     count_other: '{{count}} servidores',
-    none: 'Você não bloqueou nenhum servidor.',
+    none: 'Nenhum servidor bloqueado.',
     add: 'Bloquear um servidor',
     placeholder: 'server.example',
     block: 'Bloquear',
@@ -39,7 +39,11 @@ export default {
   // Who may see the lists (roadmap row 151).
   graphAccess: {
     title: 'Seguidores e seguindo',
-    cDescription: 'Quem pode ver as listas de seguidores e de quem segue. Os números continuam no perfil.',
+    cDescription: 'Quem pode ver estas listas.',
+    about: [
+      'Quem pode ver as listas de seguidores e de quem segue.',
+      'Os números continuam no perfil.',
+    ],
     same: 'Igual a este perfil',
     sameDescription: 'Quem pode ver este perfil',
     whoCanSee: 'Quem pode vê-las?',

@@ -24,8 +24,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
-- Server settings › Federated, and Sign-up rules: each card says what it
-  is in one short line, and the (i) beside its title opens the rest.
+- Cards say what they are in one short line that fits a mobile, in
+  every language, and the (i) beside a title opens the rest: Server
+  settings, Administration, a person's and a channel's settings, Create
+  channel and Support.
 
 ## v1.13.0 Birth, 2026-12-19
 

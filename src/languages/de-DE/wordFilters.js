@@ -1,7 +1,7 @@
 // Wortfilter (anahita-services, Zeile 211).
 export default {
   title: 'Wortfilter',
-  help: 'Beiträge mit Wörtern, die du lieber nicht siehst',
+  help: 'Wörter, die du meiden willst',
   add: 'Filter hinzufügen',
   edit: 'Filter bearbeiten',
   none: 'Noch keine Filter.',

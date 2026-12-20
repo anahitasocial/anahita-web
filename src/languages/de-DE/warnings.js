@@ -38,7 +38,7 @@ export default {
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Inhaltswarnungen',
-    help: 'Was du von einem Beitrag mit einer Warnung siehst',
+    help: 'Beiträge mit einer Warnung',
     show: 'Zeigen',
     warn: 'Warnen',
     hide: 'Ausblenden',

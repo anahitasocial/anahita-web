@@ -283,7 +283,10 @@ export default {
   privacy: {
     mTitle: 'Privacidade',
     cTitle: 'Privacidade deste servidor',
-    cDescription: 'O que quem não está conectado pode ler, e se algo novo pode ser público.',
+    cDescription: 'Para quem não está conectado.',
+    about: [
+      'O que quem não está conectado pode ler, e se algo novo pode ser público.',
+    ],
     howToChange: 'Isso é definido no servidor, com SITE_READ_ACCESS e MIN_CONTENT_ACCESS, e passa a valer quando ele é reiniciado.',
     readAccess: {
       label: 'Quem não está conectado',
@@ -317,7 +320,7 @@ export default {
   oauthClients: {
     mTitle: 'Clientes OAuth',
     cTitle: 'Clientes OAuth',
-    cDescription: 'Clientes OAuth que podem conectar pessoas a este servidor.',
+    cDescription: 'Apps que conectam pessoas aqui.',
     empty: 'Nenhum cliente OAuth adicionado.',
     confidential: 'Confidencial',
     public: 'Público',
@@ -395,7 +398,7 @@ export default {
     cTitle: 'Chaves de assinatura OAuth',
     // "Created at deployment" is doing work: it explains why there is
     // no add button, which is otherwise a conspicuous absence.
-    cDescription: 'Chaves que assinam os tokens deste servidor. Criadas na implantação.',
+    cDescription: 'Chaves que assinam seus tokens.',
     empty: 'Nenhuma chave de assinatura. Este servidor não pode emitir tokens.',
     expired: 'Expirada',
     expiringSoon: 'Expira em breve',

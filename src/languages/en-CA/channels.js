@@ -9,7 +9,10 @@ export default {
   add: {
     cTitle: 'Create channel',
     mTitle: 'Create channel',
-    subheader: 'You will be its first admin. Only the channel posts on it; its followers reply.',
+    subheader: 'You will be its first admin.',
+    about: [
+      'Only the channel posts on it; its followers reply.',
+    ],
     nameHelp: 'Its handle is made from its name.',
     bodyHelp: 'What it is about, on its About card.',
     websiteHelp: 'One link, on its About card.',
@@ -84,7 +87,11 @@ export default {
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'What it posts',
-    subheader: 'Notes, photos and videos are always on. Turn on the longer kinds when the channel needs them.',
+    subheader: 'Turn on the longer kinds.',
+    about: [
+      'Notes, photos and videos are always on.',
+      'Turn on the longer kinds when the channel needs them.',
+    ],
     article: 'Articles',
     articleHelp: 'Long pieces, with a title and a cover.',
     topic: 'Topics',

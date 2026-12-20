@@ -27,6 +27,7 @@ import ScheduledDeletion from '../../../components/ScheduledDeletion';
 import actions from '../../../actions';
 import api from '../../../api';
 import deletion from '../../../utils/deletion';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 
 // The kinds of profile that can be scheduled for deletion, with their icon.
@@ -106,9 +107,10 @@ const Scheduled = ({ alertError }) => {
           </Avatar>
         }
         title={
-          <Typography variant="h6">
-            {i18n.t('admin:scheduled.title')}
-          </Typography>
+          <TitleWithInfo
+            title={i18n.t('admin:scheduled.title')}
+            points={i18n.t('admin:scheduled.about', { returnObjects: true })}
+          />
         }
         subheader={i18n.t('admin:scheduled.description')}
       />

@@ -25,6 +25,7 @@ import ChannelIcon from '@mui/icons-material/RssFeed';
 import PageColumn from '../../../components/PageColumn';
 import actions from '../../../actions';
 import api from '../../../api';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 import utils from '../../../utils';
 import audience from '../../../utils/audience';
@@ -83,6 +84,8 @@ const ActorAdd = ({ namespace = 'groups' }) => {
     });
   };
 
+  const hasAbout = i18n.exists(`${namespace}:add.about`);
+
   return (
     <>
       <Helmet>
@@ -92,9 +95,16 @@ const ActorAdd = ({ namespace = 'groups' }) => {
         <Card component="form" onSubmit={handleSubmit} noValidate>
           <CardHeader
             avatar={namespace === 'channels' ? <ChannelIcon color="action" /> : <GroupAddIcon color="action" />}
-            title={i18n.t(`${namespace}:add.cTitle`)}
+            // A channel's says more, behind the (i), whose title is the h1.
+            title={hasAbout ?
+              <TitleWithInfo
+                component="h1"
+                title={i18n.t(`${namespace}:add.cTitle`)}
+                points={i18n.t(`${namespace}:add.about`, { returnObjects: true })}
+              /> :
+              i18n.t(`${namespace}:add.cTitle`)}
             subheader={i18n.t(`${namespace}:add.subheader`)}
-            slotProps={{ title: { variant: 'h6', component: 'h1' } }}
+            slotProps={{ title: hasAbout ? { component: 'div' } : { variant: 'h6', component: 'h1' } }}
           />
           <CardContent sx={{ pt: 0 }}>
             <Stack spacing={2}>

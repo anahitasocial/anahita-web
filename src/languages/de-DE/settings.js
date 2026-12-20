@@ -283,7 +283,10 @@ export default {
   privacy: {
     mTitle: 'Privatsphäre',
     cTitle: 'Privatsphäre dieses Servers',
-    cDescription: 'Was Personen lesen können, die nicht angemeldet sind, und ob Neues öffentlich sein darf.',
+    cDescription: 'Für nicht Angemeldete.',
+    about: [
+      'Was Personen lesen können, die nicht angemeldet sind, und ob Neues öffentlich sein darf.',
+    ],
     howToChange: 'Das wird auf dem Server mit SITE_READ_ACCESS und MIN_CONTENT_ACCESS eingestellt und gilt nach einem Neustart.',
     readAccess: {
       label: 'Personen, die nicht angemeldet sind',
@@ -317,7 +320,7 @@ export default {
   oauthClients: {
     mTitle: 'OAuth-Clients',
     cTitle: 'OAuth-Clients',
-    cDescription: 'OAuth-Clients, über die sich Personen bei diesem Server anmelden können.',
+    cDescription: 'Apps, die hier anmelden.',
     empty: 'Keine OAuth-Clients hinzugefügt.',
     confidential: 'Vertraulich',
     public: 'Öffentlich',
@@ -395,7 +398,7 @@ export default {
     cTitle: 'OAuth-Signaturschlüssel',
     // "Created at deployment" is doing work: it explains why there is
     // no add button, which is otherwise a conspicuous absence.
-    cDescription: 'Schlüssel, die die Tokens dieses Servers signieren. Beim Deployment erstellt.',
+    cDescription: 'Schlüssel für seine Tokens.',
     empty: 'Keine Signaturschlüssel. Dieser Server kann keine Tokens ausstellen.',
     expired: 'Abgelaufen',
     expiringSoon: 'Läuft bald ab',

@@ -62,7 +62,7 @@ export default {
   markRead: 'Marcar como leída',
   choices: {
     title: 'De qué te avisamos',
-    help: 'Si lo desactivas, no te avisaremos de nada de ese tipo.',
+    help: 'Desactivado: ningún aviso.',
     topics: {
       likes: 'Me gusta',
       reposts: 'Compartidos, citas y colecciones',

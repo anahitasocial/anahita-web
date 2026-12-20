@@ -283,7 +283,10 @@ export default {
   privacy: {
     mTitle: 'Privacidad',
     cTitle: 'Privacidad de este servidor',
-    cDescription: 'Qué pueden leer quienes no han iniciado sesión, y si algo nuevo puede ser público.',
+    cDescription: 'Para quien no inició sesión.',
+    about: [
+      'Qué pueden leer quienes no han iniciado sesión, y si algo nuevo puede ser público.',
+    ],
     howToChange: 'Esto se configura en el servidor, con SITE_READ_ACCESS y MIN_CONTENT_ACCESS, y se aplica cuando se reinicia.',
     readAccess: {
       label: 'Quienes no han iniciado sesión',
@@ -317,7 +320,7 @@ export default {
   oauthClients: {
     mTitle: 'Clientes OAuth',
     cTitle: 'Clientes OAuth',
-    cDescription: 'Clientes OAuth con los que las personas pueden iniciar sesión en este servidor.',
+    cDescription: 'Apps que inician sesión aquí.',
     empty: 'No se agregaron clientes OAuth.',
     confidential: 'Confidencial',
     public: 'Público',
@@ -395,7 +398,7 @@ export default {
     cTitle: 'Claves de firma OAuth',
     // "Created at deployment" is doing work: it explains why there is
     // no add button, which is otherwise a conspicuous absence.
-    cDescription: 'Claves que firman los tokens de este servidor. Se crean al desplegarlo.',
+    cDescription: 'Claves que firman sus tokens.',
     empty: 'No hay claves de firma. Este servidor no puede emitir tokens.',
     expired: 'Vencida',
     expiringSoon: 'Vence pronto',

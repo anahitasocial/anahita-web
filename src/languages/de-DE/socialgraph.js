@@ -39,7 +39,11 @@ export default {
   // Who may see the lists (roadmap row 151).
   graphAccess: {
     title: 'Follower und Gefolgte',
-    cDescription: 'Wer die Listen der Follower und Gefolgten sehen kann. Die Zahlen bleiben auf dem Profil.',
+    cDescription: 'Wer diese Listen sehen kann.',
+    about: [
+      'Wer die Listen der Follower und Gefolgten sehen kann.',
+      'Die Zahlen bleiben auf dem Profil.',
+    ],
     same: 'Wie dieses Profil',
     sameDescription: 'Wer dieses Profil sehen kann',
     whoCanSee: 'Wer kann sie sehen?',
@@ -150,7 +154,7 @@ export default {
     title: 'Leute, die du stummgeschaltet hast',
     search: 'Jemanden finden, den du stummgeschaltet hast',
     noMatch: 'Niemand, den du stummgeschaltet hast, heißt so.',
-    none: 'Du hast niemanden stummgeschaltet.',
+    none: 'Niemand stummgeschaltet.',
     failed: 'Das hat nicht geklappt.',
     until: 'Bis {{when}}',
   },

@@ -23,6 +23,7 @@ import ConvertIcon from '@mui/icons-material/LockPerson';
 import StepUp from '../auth/StepUp';
 import actions from '../../actions';
 import api from '../../api';
+import TitleWithInfo from '../../components/TitleWithInfo';
 import i18n from '../../languages';
 
 import useStepUp from './useStepUp';
@@ -143,9 +144,10 @@ const SettingsPrivacy = ({
               </Avatar>
             }
             title={
-              <Typography variant="h6">
-                {i18n.t('settings:privacy.cTitle')}
-              </Typography>
+              <TitleWithInfo
+                title={i18n.t('settings:privacy.cTitle')}
+                points={i18n.t('settings:privacy.about', { returnObjects: true })}
+              />
             }
             subheader={i18n.t('settings:privacy.cDescription')}
           />

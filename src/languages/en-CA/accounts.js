@@ -3,7 +3,11 @@
 export default {
   mTitle: 'Accounts',
   cTitle: 'Accounts',
-  cDescription: 'Every person and group, least recently active first. For finding accounts nobody uses and removing them.',
+  cDescription: 'Least recently active first.',
+  about: [
+    'Every person and group, least recently active first.',
+    'For finding accounts nobody uses and removing them.',
+  ],
   kinds: {
     person: 'People',
     group: 'Groups',

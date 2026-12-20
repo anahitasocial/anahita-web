@@ -39,7 +39,11 @@ export default {
   // Who may see the lists (roadmap row 151).
   graphAccess: {
     title: 'Abonnés et abonnements',
-    cDescription: 'Qui peut voir les listes d’abonnés et d’abonnements. Les nombres restent sur le profil.',
+    cDescription: 'Qui peut voir ces listes.',
+    about: [
+      'Qui peut voir les listes d’abonnés et d’abonnements.',
+      'Les nombres restent sur le profil.',
+    ],
     same: 'Comme ce profil',
     sameDescription: 'Quiconque peut voir ce profil',
     whoCanSee: 'Qui peut les voir ?',

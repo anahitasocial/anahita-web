@@ -62,7 +62,7 @@ export default {
   markRead: 'Marquer comme lu',
   choices: {
     title: 'Ce dont vous êtes averti',
-    help: 'Désactivé, vous n’êtes plus averti de ce genre de chose.',
+    help: 'Désactivé : plus aucun avis.',
     topics: {
       likes: 'Mentions j’aime',
       reposts: 'Repartages, citations et collections',

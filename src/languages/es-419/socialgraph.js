@@ -39,7 +39,11 @@ export default {
   // Who may see the lists (roadmap row 151).
   graphAccess: {
     title: 'Seguidores y seguidos',
-    cDescription: 'Quién puede ver las listas de seguidores y seguidos. Las cifras siguen en el perfil.',
+    cDescription: 'Quién puede ver estas listas.',
+    about: [
+      'Quién puede ver las listas de seguidores y seguidos.',
+      'Las cifras siguen en el perfil.',
+    ],
     same: 'Igual que este perfil',
     sameDescription: 'Quien pueda ver este perfil',
     whoCanSee: '¿Quién puede verlas?',

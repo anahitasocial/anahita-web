@@ -42,7 +42,7 @@ export default {
       added: 'Chave de acesso adicionada',
     },
     cTitle: 'Chaves de acesso',
-    cDesc: 'Entre com sua digital, seu rosto ou o PIN do dispositivo, em vez da senha',
+    cDesc: 'Digital, rosto ou PIN',
     add: 'Adicionar',
     adding: 'Aguardando seu dispositivo…',
     empty: {
@@ -140,9 +140,9 @@ export default {
       action: 'Ativar',
       disable: 'Desativar',
       disabled: 'A autenticação de dois fatores foi desativada. Enviamos um e-mail de confirmação.',
-      on: 'A autenticação de dois fatores está ativada',
+      on: 'Ativada',
       onDesc: 'Pediremos um código do seu aplicativo autenticador quando você entrar.',
-      off: 'A autenticação de dois fatores está desativada',
+      off: 'Desativada',
     },
     verify: {
       cTitle: 'Autenticação de dois fatores',

@@ -101,7 +101,7 @@ export default {
   // Saving a post to find it again. Private to whoever saved it.
   saved: {
     title: 'Gespeichert',
-    private: 'Nur du kannst deine gespeicherten Beiträge sehen',
+    private: 'Nur für dich sichtbar',
     save: 'Speichern',
     remove: 'Nicht mehr speichern',
     saved: 'Gespeichert. Du findest es im Menü unter Gespeichert.',

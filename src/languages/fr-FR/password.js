@@ -1,7 +1,7 @@
 export default {
   mTitle: 'Mot de passe',
   cTitle: 'Mot de passe',
-  cDesc: 'Changez le mot de passe que vous utilisez pour vous connecter.',
+  cDesc: 'Changez votre mot de passe.',
   description: 'Votre nouveau mot de passe doit compter au moins {{count}} caractères. Choisissez une phrase de passe que vous n’utilisez nulle part ailleurs.',
   fields: {
     new: 'Nouveau mot de passe',

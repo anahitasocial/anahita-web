@@ -77,7 +77,11 @@ export default {
   },
   permissions: {
     title: 'Permissões',
-    cDescription: 'Quem pode publicar, responder e curtir aqui. Até que isto seja salvo, valem os padrões deste servidor.',
+    cDescription: 'Quem pode fazer o quê aqui.',
+    about: [
+      'Quem pode publicar, responder e curtir aqui.',
+      'Até que isto seja salvo, valem os padrões deste servidor.',
+    ],
     empty: 'Não há nada aqui com permissões para definir.',
     restoreDefaults: 'Restaurar os padrões',
     // Per actor type, because "Admins" of a person is that person.

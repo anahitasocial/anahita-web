@@ -8,7 +8,10 @@ export default {
   add: {
     cTitle: 'Créer une chaîne',
     mTitle: 'Créer une chaîne',
-    subheader: 'Vous l’administrerez dès sa création. Seule la chaîne y publie ; ses abonnés répondent.',
+    subheader: 'Vous l’administrerez dès sa création.',
+    about: [
+      'Seule la chaîne y publie ; ses abonnés répondent.',
+    ],
     nameHelp: 'Son identifiant est formé à partir de son nom.',
     bodyHelp: 'Ce dont elle traite, dans sa carte À propos.',
     websiteHelp: 'Un lien, dans sa carte À propos.',
@@ -83,7 +86,11 @@ export default {
   // Its Posts tab (roadmap row 147, phase 3): the kinds its admins turn on.
   postKinds: {
     title: 'Ce qu’elle publie',
-    subheader: 'Les notes, les photos et les vidéos sont toujours activées. Activez les formes plus longues quand la chaîne en a besoin.',
+    subheader: 'Activez les formes longues.',
+    about: [
+      'Les notes, les photos et les vidéos sont toujours activées.',
+      'Activez les formes plus longues quand la chaîne en a besoin.',
+    ],
     article: 'Articles',
     articleHelp: 'Des textes longs, avec un titre et une image de couverture.',
     topic: 'Sujets',

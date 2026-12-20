@@ -42,7 +42,7 @@ export default {
       added: 'Passkey ajoutée',
     },
     cTitle: 'Passkeys',
-    cDesc: 'Connectez-vous avec votre empreinte, votre visage ou le code PIN de votre appareil au lieu de votre mot de passe',
+    cDesc: 'Empreinte, visage ou code PIN',
     add: 'Ajouter',
     adding: 'En attente de votre appareil…',
     empty: {
@@ -137,9 +137,9 @@ export default {
       action: 'Activer',
       disable: 'Désactiver',
       disabled: 'L’authentification à deux facteurs a été désactivée. Un email de confirmation a été envoyé.',
-      on: 'L’authentification à deux facteurs est activée',
+      on: 'Activée',
       onDesc: 'Un code de votre application d’authentification vous sera demandé lors de la connexion.',
-      off: 'L’authentification à deux facteurs est désactivée',
+      off: 'Désactivée',
     },
     verify: {
       cTitle: 'Authentification à deux facteurs',

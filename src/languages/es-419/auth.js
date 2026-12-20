@@ -42,7 +42,7 @@ export default {
       added: 'Llave de acceso agregada',
     },
     cTitle: 'Llaves de acceso',
-    cDesc: 'Inicia sesión con tu huella, tu rostro o el PIN de tu dispositivo en lugar de tu contraseña',
+    cDesc: 'Huella, rostro o PIN',
     add: 'Agregar',
     adding: 'Esperando a tu dispositivo…',
     empty: {
@@ -140,9 +140,9 @@ export default {
       action: 'Activar',
       disable: 'Desactivar',
       disabled: 'Se desactivó la autenticación de dos factores. Te enviamos un correo de confirmación.',
-      on: 'La autenticación de dos factores está activada',
+      on: 'Activada',
       onDesc: 'Se te pedirá un código de tu app de autenticación al iniciar sesión.',
-      off: 'La autenticación de dos factores está desactivada',
+      off: 'Desactivada',
     },
     verify: {
       cTitle: 'Autenticación de dos factores',

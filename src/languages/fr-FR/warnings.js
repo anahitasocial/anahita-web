@@ -38,7 +38,7 @@ export default {
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Avertissements',
-    help: 'Ce que vous voyez d’une publication avec un avertissement',
+    help: 'Publications avec avertissement',
     show: 'Afficher',
     warn: 'Avertir',
     hide: 'Masquer',

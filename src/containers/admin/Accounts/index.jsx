@@ -20,6 +20,7 @@ import AccountsIcon from '@mui/icons-material/ManageAccounts';
 
 import actions from '../../../actions';
 import api from '../../../api';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 import PersonType from '../../../proptypes/Person';
 
@@ -71,9 +72,10 @@ const Accounts = ({
             </Avatar>
           }
           title={
-            <Typography variant="h6">
-              {i18n.t('accounts:cTitle')}
-            </Typography>
+            <TitleWithInfo
+              title={i18n.t('accounts:cTitle')}
+              points={i18n.t('accounts:about', { returnObjects: true })}
+            />
           }
           subheader={i18n.t('accounts:cDescription')}
         />

@@ -77,7 +77,11 @@ export default {
   },
   permissions: {
     title: 'Permisos',
-    cDescription: 'Quién puede publicar, responder y dar Me gusta aquí. Hasta que se guarden, se aplican los valores predeterminados de este servidor.',
+    cDescription: 'Quién puede hacer qué aquí.',
+    about: [
+      'Quién puede publicar, responder y dar Me gusta aquí.',
+      'Hasta que se guarden, se aplican los valores predeterminados de este servidor.',
+    ],
     empty: 'Aquí no hay nada con permisos que configurar.',
     restoreDefaults: 'Restablecer valores predeterminados',
     // Per actor type, because "Admins" of a person is that person.

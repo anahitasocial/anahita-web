@@ -9,6 +9,7 @@ import List from '@mui/material/List';
 import FollowsIcon from '@mui/icons-material/People';
 
 import api from '../../../api';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 import utils from '../../../utils';
 import graphAccess from '../../../utils/graphAccess';
@@ -70,7 +71,13 @@ const ActorsSettingsGraphAccess = ({ namespace }) => {
             <FollowsIcon />
           </Avatar>
         }
-        title={i18n.t('socialgraph:graphAccess.title')}
+        title={
+          <TitleWithInfo
+            small
+            title={i18n.t('socialgraph:graphAccess.title')}
+            points={i18n.t('socialgraph:graphAccess.about', { returnObjects: true })}
+          />
+        }
         subheader={i18n.t('socialgraph:graphAccess.cDescription')}
         slotProps={{
           title: { variant: 'subtitle1', sx: { fontWeight: 500 } },

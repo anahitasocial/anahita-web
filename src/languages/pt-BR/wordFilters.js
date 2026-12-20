@@ -1,7 +1,7 @@
 // Filtros de palavras (anahita-services, linha 211).
 export default {
   title: 'Filtros de palavras',
-  help: 'Publicações com palavras que você prefere não ver',
+  help: 'Palavras que prefere não ver',
   add: 'Adicionar filtro',
   edit: 'Editar filtro',
   none: 'Nenhum filtro ainda.',

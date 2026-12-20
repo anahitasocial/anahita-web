@@ -62,7 +62,7 @@ export default {
   markRead: 'Mark as read',
   choices: {
     title: "What you're told about",
-    help: 'Turned off, you are not told about that kind of thing at all.',
+    help: 'Off: you are not told at all.',
     topics: {
       likes: 'Likes',
       reposts: 'Reposts, quotes and collections',

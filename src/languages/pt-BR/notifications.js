@@ -62,7 +62,7 @@ export default {
   markRead: 'Marcar como lida',
   choices: {
     title: 'Do que você é avisado',
-    help: 'Desativado, você não é mais avisado sobre esse tipo de coisa.',
+    help: 'Desativado: nenhum aviso.',
     topics: {
       likes: 'Curtidas',
       reposts: 'Repostagens, citações e coleções',

@@ -1,7 +1,7 @@
 export default {
   mTitle: 'Passwort',
   cTitle: 'Passwort',
-  cDesc: 'Ändere das Passwort, mit dem du dich anmeldest.',
+  cDesc: 'Ändere dein Passwort.',
   description: 'Dein neues Passwort muss mindestens {{count}} Zeichen lang sein. Nimm eine eigene Passphrase, die du sonst nirgends verwendest.',
   fields: {
     new: 'Neues Passwort',

@@ -38,7 +38,7 @@ export default {
   // What each reader chooses, in their settings (row 122, phase 2).
   choices: {
     title: 'Advertencias',
-    help: 'Lo que ves de una publicación con una advertencia',
+    help: 'Publicaciones con advertencia',
     show: 'Mostrar',
     warn: 'Advertir',
     hide: 'Ocultar',

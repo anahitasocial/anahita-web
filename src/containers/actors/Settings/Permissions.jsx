@@ -20,6 +20,7 @@ import AccessRow from '../../../components/AccessRow';
 
 import ActorType from '../../../proptypes/Actor';
 import actions from '../../../actions';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 import utils from '../../../utils';
 import {
@@ -98,7 +99,13 @@ const ActorsSettingsPermissions = (props) => {
               <PermissionsIcon />
             </Avatar>
           }
-          title={i18n.t('actor:permissions.title')}
+          title={
+            <TitleWithInfo
+              small
+              title={i18n.t('actor:permissions.title')}
+              points={i18n.t('actor:permissions.about', { returnObjects: true })}
+            />
+          }
           subheader={i18n.t('actor:permissions.cDescription')}
           slotProps={{
             title: { variant: 'subtitle1', sx: { fontWeight: 500 } },

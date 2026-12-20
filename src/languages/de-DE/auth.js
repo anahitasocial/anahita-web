@@ -42,7 +42,7 @@ export default {
       added: 'Passkey hinzugefügt',
     },
     cTitle: 'Passkeys',
-    cDesc: 'Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN an statt mit deinem Passwort',
+    cDesc: 'Fingerabdruck, Gesicht oder PIN',
     add: 'Hinzufügen',
     adding: 'Warte auf dein Gerät …',
     empty: {
@@ -140,9 +140,9 @@ export default {
       action: 'Einschalten',
       disable: 'Ausschalten',
       disabled: 'Die Zwei-Faktor-Authentifizierung wurde ausgeschaltet. Wir haben dir eine Bestätigung per E-Mail geschickt.',
-      on: 'Die Zwei-Faktor-Authentifizierung ist eingeschaltet',
+      on: 'Eingeschaltet',
       onDesc: 'Bei der Anmeldung wirst du nach einem Code aus deiner Authenticator-App gefragt.',
-      off: 'Die Zwei-Faktor-Authentifizierung ist ausgeschaltet',
+      off: 'Ausgeschaltet',
     },
     verify: {
       cTitle: 'Zwei-Faktor-Authentifizierung',

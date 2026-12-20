@@ -285,7 +285,10 @@ export default {
   privacy: {
     mTitle: 'Privacy',
     cTitle: 'Privacy of this server',
-    cDescription: 'What people who are not signed in can read, and whether anything new can be public.',
+    cDescription: 'For people not signed in.',
+    about: [
+      'What people who are not signed in can read, and whether anything new can be public.',
+    ],
     howToChange: 'These are set on the server, with SITE_READ_ACCESS and MIN_CONTENT_ACCESS, and take effect when it is restarted.',
     readAccess: {
       label: 'People who are not signed in',
@@ -319,7 +322,7 @@ export default {
   oauthClients: {
     mTitle: 'OAuth Clients',
     cTitle: 'OAuth Clients',
-    cDescription: 'OAuth clients that can sign people in to this server.',
+    cDescription: 'Apps that sign people in here.',
     empty: 'No OAuth clients added.',
     confidential: 'Confidential',
     public: 'Public',
@@ -397,7 +400,7 @@ export default {
     cTitle: 'OAuth Signing Keys',
     // "Created at deployment" is doing work: it explains why there is
     // no add button, which is otherwise a conspicuous absence.
-    cDescription: "Keys that sign this server's tokens. Created at deployment.",
+    cDescription: 'Keys that sign its tokens.',
     empty: 'No signing keys. This server cannot issue tokens.',
     expired: 'Expired',
     expiringSoon: 'Expires soon',

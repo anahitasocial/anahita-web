@@ -1,7 +1,7 @@
 export default {
   mTitle: 'Contraseña',
   cTitle: 'Contraseña',
-  cDesc: 'Cambia la contraseña que usas para iniciar sesión.',
+  cDesc: 'Cambia tu contraseña.',
   description: 'Tu nueva contraseña debe tener al menos {{count}} caracteres. Usa una frase de contraseña única que no uses en otro lugar.',
   fields: {
     new: 'Nueva contraseña',

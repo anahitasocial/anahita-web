@@ -11,6 +11,7 @@ import Switch from '@mui/material/Switch';
 
 import ActorType from '../../../proptypes/Actor';
 import actions from '../../../actions';
+import TitleWithInfo from '../../../components/TitleWithInfo';
 import i18n from '../../../languages';
 import offers from '../../../utils/offers';
 import {
@@ -50,7 +51,13 @@ const ActorsSettingsPostKinds = ({
   return (
     <Card>
       <CardHeader
-        title={i18n.t('channels:postKinds.title')}
+        title={
+          <TitleWithInfo
+            small
+            title={i18n.t('channels:postKinds.title')}
+            points={i18n.t('channels:postKinds.about', { returnObjects: true })}
+          />
+        }
         subheader={i18n.t('channels:postKinds.subheader')}
         slotProps={{
           title: { variant: 'subtitle1', sx: { fontWeight: 500 } },

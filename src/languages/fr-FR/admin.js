@@ -11,7 +11,11 @@ export default {
   },
   scheduled: {
     title: 'Suppressions prévues',
-    description: 'Tous les profils sur le départ, les plus proches d’abord. Chacun peut être restauré ou supprimé définitivement depuis ses réglages tant qu’il lui reste des jours.',
+    description: 'Les profils sur le départ.',
+    about: [
+      'Tous les profils sur le départ, les plus proches d’abord.',
+      'Chacun peut être restauré ou supprimé définitivement depuis ses réglages tant qu’il lui reste des jours.',
+    ],
     empty: 'Aucune suppression n’est prévue.',
     settings: 'Réglages',
     loadError: 'Impossible de charger les suppressions prévues.',

@@ -62,7 +62,7 @@ export default {
   markRead: 'Als gelesen markieren',
   choices: {
     title: 'Worüber du benachrichtigt wirst',
-    help: 'Ausgeschaltet wirst du über so etwas gar nicht mehr benachrichtigt.',
+    help: 'Aus: keine Benachrichtigung.',
     topics: {
       likes: '„Gefällt mir“',
       reposts: 'Geteilte, zitierte und gesammelte Beiträge',

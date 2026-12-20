@@ -282,7 +282,10 @@ export default {
   privacy: {
     mTitle: 'Confidentialité',
     cTitle: 'Confidentialité de ce serveur',
-    cDescription: 'Ce que peuvent lire les personnes non connectées, et si une nouvelle publication peut être publique.',
+    cDescription: 'Pour qui n’est pas connecté.',
+    about: [
+      'Ce que peuvent lire les personnes non connectées, et si une nouvelle publication peut être publique.',
+    ],
     howToChange: 'Ces réglages se font sur le serveur, avec SITE_READ_ACCESS et MIN_CONTENT_ACCESS, et prennent effet à son redémarrage.',
     readAccess: {
       label: 'Les personnes non connectées',
@@ -316,7 +319,7 @@ export default {
   oauthClients: {
     mTitle: 'Clients OAuth',
     cTitle: 'Clients OAuth',
-    cDescription: 'Clients OAuth pouvant connecter des personnes à ce serveur.',
+    cDescription: 'Les applis qui connectent ici.',
     empty: 'Aucun client OAuth ajouté.',
     confidential: 'Confidentiel',
     public: 'Public',
@@ -391,7 +394,7 @@ export default {
   oauthSigningKeys: {
     mTitle: 'Clés OAuth',
     cTitle: 'Clés de signature OAuth',
-    cDescription: 'Clés qui signent les jetons de ce serveur. Créées au déploiement.',
+    cDescription: 'Clés qui signent ses jetons.',
     empty: 'Aucune clé de signature. Ce serveur ne peut émettre aucun jeton.',
     expired: 'Expirée',
     expiringSoon: 'Expire bientôt',

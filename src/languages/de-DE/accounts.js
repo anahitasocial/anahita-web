@@ -3,7 +3,11 @@
 export default {
   mTitle: 'Profile',
   cTitle: 'Profile',
-  cDescription: 'Alle Personen und Gruppen, die am längsten inaktiven zuerst. Um Profile zu finden, die niemand nutzt, und sie zu entfernen.',
+  cDescription: 'Die am längsten inaktiven zuerst.',
+  about: [
+    'Alle Personen und Gruppen, die am längsten inaktiven zuerst.',
+    'Um Profile zu finden, die niemand nutzt, und sie zu entfernen.',
+  ],
   kinds: {
     person: 'Personen',
     group: 'Gruppen',
