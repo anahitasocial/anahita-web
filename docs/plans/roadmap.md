@@ -237,6 +237,7 @@ Each milestone ends in a shippable state.
 | 229 | ⬜ | Unlisted posts from other servers respected, raised by the user on 2026-12-20: a post addressed to everybody only in `cc`, which the fediverse calls unlisted ("quiet public" on Mastodon), is kept here as public today, and so can be shown in Explore, a hashtag's and a location's posts, search, trending and other people's custom feeds, the places its author asked to be left out of. Such a post is marked as unlisted when it arrives, and is left out of those places for anybody who does not follow its author, with the same filters as limited servers (row 210). Somebody's home page, the author's profile and the post opened by its address stay as they are. Offering unlisted in the composer stays decided against (2026-11-22); `features.md` in services says that Anahita respects it but does not offer it | — | services | 1–2 | 210 |
 | 230 | ⬜ | Conversations that mix the two networks, raised by the user on 2026-12-20 while row 123 was planned: one conversation with people on the fediverse and on Bluesky, Anahita keeping the one whole record of it, and each network sent its part. Left out of row 123 for what it raises: who a message is sent as on the network its author did not write to, and whether they agreed to it; the conversation depending on whoever here joins the two; deletes, pictures, length, blocks and reports that differ between them; and no encryption end to end. Scope and time to be decided | — | services + web | to be decided | 123 |
 | 231 | ⬜ | Captions and subtitles for videos, raised by the user on 2026-12-20, put first of what is left the same day: the text tracks a video file carries (SRT, MP4's own, ASS, WebVTT) kept as WebVTT files beside its sizes, where the worker drops them today (`-sn`), with their language and whether they are captions (sounds described too) or subtitles; a caption file (`.srt` or `.vtt`) and its language added by the uploader in the composer; each shown by the browser's own controls as a `<track>`, which needs `crossOrigin` on the video and CORS on the storage for the files; and sent with a video to Bluesky, whose videos carry captions, and read from those that come from there. Subtitles that are pictures (PGS, DVD) and captions inside the picture (CEA-608) left out; automatic captions are Anahita AI's (row 117) | — | services + web | 2½–3 | — |
+| 232 | ⬜ | A moderation log, raised by the user on 2026-12-20, since FediDB shows it as "partly" for Anahita and "yes" for Mastodon and Pixelfed: one `moderation_log` table (who, the action as a short fixed word, what it was done to with its name at the time, details, when), written by a small writer in anahita-libs that each service calls once a change has succeeded, and started with what `node_deletion_logs` and `site_actions` hold today. Recorded besides what is now: sign-up requests approved or declined, email domains and address rules, servers allowed, limited or refused and changed or removed, federation settings, the server's rules edited, invites, OAuth clients, a report case reopened, and posts removed by an administrator outside a report. A Moderation log page in the server's settings, one list with infinite scroll, filtered by who and by action. To decide: whether moderators who are not administrators see it, and how long it is kept. `features.md` then says yes. Taken out of the list kept for later on 2026-11-22 | — | services + web | 3–4 | — |
 | 94 | ⬜ | 77 · An actor's own position, with consent, asked for by the user on 2026-10-18 as a plan of its own, for later: a profile that posts where it is, such as a device or an animal tracker, only with the consent of the person, or of the administrators of the profile. Everything row 82 left out belongs here: reading positions from posts, check-ins (`Arrive`), sending positions out, and the decisions row 82 listed on 2026-10-17 (whose positions, devices as accounts, consent per post, the operator's switch, precision and delays, who may see a trail and how long it is kept, readers hiding positions). Not planned yet | — | services + web | not estimated | 82 |
 | 61 | ✅ | 52 · Hashtags doubled by case: a hashtag arriving from another server in other capitals ("Anahita") is made anew beside the one there is ("anahita"), so its page and counts are split. Should find the existing one whatever its case, and the 14 doubles made on 2026-10-13 be merged. Found 2026-10-14 **Done 2026-10-14:** hashtags are matched whatever their capitals and their address kept in lower case; a migration merged the seven doubles that had an original and put the other seven's addresses in lower case | — | services | ½ | 25 |
 | 83 | ⬜ | 66 · More of a custom feed, **put off by the user on 2026-10-17** (not yet enough traffic for orders such as most cited or trending, and keywords already find mentions; nothing more for the feed builder for now), asked for by the user on 2026-10-17, from what was built that day: **orders** besides newest first (most cited; trending, by how many people engaged lately; the key `order` is there for them), and **filters**: posts that mention me, posts cited by people I follow, and posts that cite a given post. Each a value in the definition (`anahita-libs/feeds`), checked when saved and read again by the graph, and a choice in the builder | — | services + web | 1 | 80 |
@@ -359,12 +360,13 @@ first thing"):
     2026-12-18 (the user), done 2026-12-19.
 13. **231,** captions and subtitles for videos: put first of what is
     left on 2026-12-20 (the user).
-14. **131,** Content Credentials.
-15. **71,** licences on posts.
-16. **132,** deleting one's old posts.
-17. **62,** translating posts; placed here for now on 2026-12-12, until
+14. **232,** a moderation log, after captions (the user, 2026-12-20).
+15. **131,** Content Credentials.
+16. **71,** licences on posts.
+17. **132,** deleting one's old posts.
+18. **62,** translating posts; placed here for now on 2026-12-12, until
     the user settles where it goes.
-18. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
+19. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
     with few people followed yet, there is nobody to sort into lists or
     mute.
 
@@ -398,7 +400,7 @@ list is good"): small work that a site of 10 to 100 people uses first.
 Left out on 2026-11-22: lists, which custom feeds are already, and unlisted
 posts. Kept for later, for sites of thousands: limiting servers (row 210 since 2026-12-12, done
 2026-12-19), signed
-fetches (157), a full moderation log, appeals (158) and a timeline of
+fetches (157), a full moderation log (row 232 since 2026-12-20), appeals (158) and a timeline of
 everything from everywhere.
 
 **Mastodon's features kept for later,** not planned:
