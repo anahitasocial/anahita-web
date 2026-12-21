@@ -159,16 +159,19 @@ const CustomFeedRead = ({
               </Avatar>
               }
             title={feed.name}
-            subheader={feed.owner &&
+            // One line on a mobile: its owner sees who can see it, as
+            // in the list; anybody else, whose feed it is.
+            subheader={isOwn ? i18n.t(`customFeeds:access.${feed.access}`) : feed.owner &&
             <>
               {`${i18n.t('customFeeds:list.by', { name: '' }).trim()} `}
               <Link component={RouterLink} to={getURL(feed.owner)} underline="hover">
                 {getActorName(feed.owner)}
               </Link>
-              {` · ${i18n.t(`customFeeds:access.${feed.access}`)}`}
-              {customFeeds.madeOn(feed, i18n.language) &&
-                ` · ${i18n.t('customFeeds:made', { date: customFeeds.madeOn(feed, i18n.language) })}`}
             </>}
+            slotProps={{
+              title: { variant: 'h5', component: 'h1' },
+              subheader: { noWrap: true },
+            }}
             action={
               <>
                 {customFeeds.isShared(feed) && <ShareButton what={customFeeds.toShare(feed)} />}
@@ -181,7 +184,6 @@ const CustomFeedRead = ({
                 </IconButton>}
               </>
             }
-            slotProps={{ title: { variant: 'h5', component: 'h1' } }}
           />
           <CardContent sx={{ pt: 0 }}>
             <Stack spacing={2}>
