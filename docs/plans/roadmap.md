@@ -253,7 +253,7 @@ Each milestone ends in a shippable state.
 | 72 | ⬜ | 51 · Anahita as an AT Protocol server, as it is an ActivityPub one: Bluesky's own PDS run beside the services, so that members with no Bluesky account get one under the site's domain (`ana.your-site.example`), with a way to leave with their identity. About 5–7 sessions. Asked about by the user on 2026-10-14; **to be decided in the future**, perhaps as a repository of its own, and worth building when Bluesky lets independent servers grow | [atproto-server.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/atproto-server.md) | services | 5–7 | 26 |
 | 75 | ⬜ | 58 · Sharing documents: a service of its own for posting and reading documents (PDFs, Word and the like), asked for by the user on 2026-10-16 as later work. Not planned yet. The web app's leftover Documents composer and namespace were removed the same day, so it starts clean | — | services + web | not estimated | — |
 | 157 | ⬜ | Signed fetches (secure mode), asked for by the user on 2026-11-17, to be researched first: a site setting, off by default, by which other servers must sign every request to read (HTTP Signatures, as the inbox already asks), so that a server the site refuses, or somebody a person has blocked, cannot read public posts without saying who they are. Mastodon's "authorized fetch", named among phase 4's items in the federation plan. When it is built is to be decided after the user's research: with it on, servers and tools that do not sign read nothing, and each read costs a key lookup | — | services | not estimated | — |
-| 158 | ⬜ | Appealing a moderation decision, asked about by the user on 2026-11-17: somebody a decision was taken against, a post taken down, a content warning the administrators gave, or their account disabled, asks from within the app for it to be looked at again, and an administrator says yes or no, the person told either way. Today a post's author can only report their own post, which opens a case of its own, and a disabled account has no way at all. To be planned when asked for | — | services + web | not estimated | — |
+| 158 | ⬜ | Appealing a moderation decision, asked about by the user on 2026-11-17 and put after the moderation log on 2026-12-20: somebody a decision was taken against (a post taken down, a warning the administrators gave, their account disabled or removed as spam, a group archived) is told of it with the reason, sees it under a page of decisions about them, and asks once, within a time the server sets, with a few words, for it to be looked at again; an administrator says yes, which undoes it, or no, and the person is told either way. Today only a warning is told, a post's author can only report their own post, and a disabled account has no way at all. Built on the moderation log (row 232), whose entries are the decisions; an appeal opens a case in Administration › Reports, as a report does. To decide: how a disabled account appeals (proposed: the email that tells it, with a link that signs it in to that page alone, rather than a narrower sign-in), and how a deleted post comes back (proposed: a post an administrator deletes is hidden until the time to appeal is over, then deleted). People on other servers appeal to their own | — | services + web | 4–6 | 232 |
 | 160 | ⬜ | Bringing your posts from another Anahita, part 4 of row 124 until the user gave it a row of its own on 2026-11-18: the new installation imports a person's notes, articles, topics, photos and videos from their download, with their dates, audiences and pictures, through import-export-service, sent to no network; what points at the old installation (replies, mentions, likes) is decided when it is planned. Kept for when somebody moves between two Anahitas. Not planned yet | [moving.md, part 4](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/moving.md#part-4-bringing-your-posts) | services + web | 3–4 | 124 |
 | 161 | ✅ | Releases on anahita.io and in the Anahita channel, asked for by the user on 2026-11-18, nothing tied to GitHub: no webhooks and no bot, but anahita.io's own feed, which the channel reads already. Each day with Birth releases of anahita-services or anahita-web, read from their changelogs, is a page at `/releases/<date>/` with its own card (services, web or both) and listed at `/releases/`; it goes into `/feed.xml`, with the blog's posts, once the day is over in Vancouver, so the nightly build posts it the next morning, one post a day at most, with the blog's five hashtags. **Done 2026-11-18,** the first day in the feed that day's | [releases.md](https://github.com/anahitasocial/anahita.io/blob/main/docs/plans/done/releases.md) | anahita.io | 1 | 147 |
 
@@ -361,12 +361,14 @@ first thing"):
 13. **231,** captions and subtitles for videos: put first of what is
     left on 2026-12-20 (the user).
 14. **232,** a moderation log, after captions (the user, 2026-12-20).
-15. **131,** Content Credentials.
-16. **71,** licences on posts.
-17. **132,** deleting one's old posts.
-18. **62,** translating posts; placed here for now on 2026-12-12, until
+15. **158,** appealing a moderation decision, after the moderation log
+    (the user, 2026-12-20).
+16. **131,** Content Credentials.
+17. **71,** licences on posts.
+18. **132,** deleting one's old posts.
+19. **62,** translating posts; placed here for now on 2026-12-12, until
     the user settles where it goes.
-19. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
+20. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
     with few people followed yet, there is nobody to sort into lists or
     mute.
 
@@ -400,7 +402,7 @@ list is good"): small work that a site of 10 to 100 people uses first.
 Left out on 2026-11-22: lists, which custom feeds are already, and unlisted
 posts. Kept for later, for sites of thousands: limiting servers (row 210 since 2026-12-12, done
 2026-12-19), signed
-fetches (157), a full moderation log (row 232 since 2026-12-20), appeals (158) and a timeline of
+fetches (157), a full moderation log (row 232 since 2026-12-20), appeals (158, after it since 2026-12-20) and a timeline of
 everything from everywhere.
 
 **Mastodon's features kept for later,** not planned:
