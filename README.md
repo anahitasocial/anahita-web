@@ -152,7 +152,9 @@ a public issue.
 
 ## Licence
 
-[MIT](LICENSE). The services it talks to, anahita-services, are under the
+[MIT](LICENSE) for the code. The documentation, `docs/` and these pages, is
+under [CC BY 4.0](LICENSE-DOCS): copy, translate and adapt it, crediting rmd
+studio; the commands and code in it are under MIT too. The services it talks to, anahita-services, are under the
 GNU AGPL-3.0, and the definitions of the calls between them under Apache 2.0:
 see its [Licensing](https://github.com/anahitasocial/anahita-services/blob/main/docs/licensing.md).
 
