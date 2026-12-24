@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -63,6 +63,8 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
     };
   }, [playing, playable]);
   const stepped = played || given;
+  // Up next folded to one line, kept while it plays.
+  const [folded, setFolded] = useState(false);
 
   // A post taken out, or narrowed away, while the light box shows it closes
   // the light box; not before the posts are read, for an address that
@@ -80,6 +82,8 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
       byId: played.byId,
       currentId: viewing,
       shuffled: playing.shuffled,
+    folded,
+    fold: setFolded,
       // The next, when the one playing has played to its end; none after
       // the last: a playlist does not go round again.
       ended: () => {
@@ -93,7 +97,7 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
       shuffle: posts.shuffle,
       stop: () => { setViewing(null); },
     } : null;
-  }, [played, viewing, collection.title]);
+  }, [played, viewing, collection.title, folded]);
 
   // A post's own card, opening the light box.
   const card = (item) => {

@@ -123,5 +123,12 @@ export default {
   // A collection's audio and video, played in turn (roadmap row 245).
   playlist: {
     play: 'Tout lire',
+    label: 'Liste de lecture',
+    upNext: 'À suivre',
+    last: 'Dernier de la liste',
+    shuffle: 'Lecture aléatoire',
+    showList: 'Afficher la liste',
+    hideList: 'Masquer la liste',
+    stop: 'Arrêter la lecture',
   },
 };

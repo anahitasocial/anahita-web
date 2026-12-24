@@ -24,7 +24,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   sentence. It needs Anahita Services with `GET /moderation-log`.
 - A collection with audio or video has Play all: its audio and video
   posts play one after the other in the light box, each moving on when
-  it ends; photos and text are left out.
+  it ends; photos and text are left out. Up next, beside them, lists
+  what plays, numbered, with Shuffle, and folds to one line.
 
 ### Changed
 

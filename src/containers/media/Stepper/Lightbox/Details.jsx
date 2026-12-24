@@ -29,6 +29,7 @@ import { Blurred } from '../../../../components/WarningCover';
 import warnings from '../../../../utils/warnings';
 import WrittenBy from '../../../../components/WrittenBy';
 import StepButton from './StepButton';
+import UpNext from './UpNext';
 import useLocations from '../../../locations/useLocations';
 import PostDate from '../../../../components/PostDate';
 import ViewPostButton from '../../../../components/ViewPostButton';
@@ -89,6 +90,9 @@ const Details = ({
 
   return (
     <div className={hasPicture || part === 'about' ? undefined : classes.detailsInner}>
+      {/* A playlist's Up next first, where what is said about the post
+          is (roadmap row 245). */}
+      {showAbout && <UpNext />}
       {showPost &&
       <Card>
         {medium.owner && medium.owner.type &&

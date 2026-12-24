@@ -98,6 +98,6 @@ of videos, recordings and an audio album.
 | Design | ✅ | The user, 2026-12-24 |
 | 1. The queue | ✅ | 2026-12-24 |
 | 2. Play and the light box | ✅ | 2026-12-24: Play all at the left of the row at the foot of the card; a video started by the player itself once loaded, as the attribute alone did not start it |
-| 3. Up next on a wide screen | ⬜ | |
+| 3. Up next on a wide screen | ✅ | 2026-12-24: where one is left to the light box's bar, which says it already; a post with no title or words named by its first recording |
 | 4. Up next on a mobile | ⬜ | |
 | 5. Words and docs | ⬜ | |
