@@ -24,7 +24,7 @@ import ActorAvatar from '../../../components/ActorAvatar';
 import MenuItemLabel from '../../../components/MenuItemLabel';
 import ControlInviteAnswer from '../../controls/InviteAnswer';
 import NotificationActions from './Actions';
-import NotificationMessage from './NotificationMessage';
+import NotificationMessage, { decisionWhy } from './NotificationMessage';
 
 import NotificationType from '../../../proptypes/Notification';
 import timeAgo from '../../../utils/timeAgo';
@@ -204,6 +204,19 @@ const NotificationListItem = ({
         }
           secondary={
             <>
+              {/* Why the administrators decided, in two lines at most. */}
+              {decisionWhy(item) &&
+              <Box
+                component="span"
+                sx={{
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                }}
+              >
+                {decisionWhy(item)}
+              </Box>}
               {mobile ?
                 <Box
                   component="span"

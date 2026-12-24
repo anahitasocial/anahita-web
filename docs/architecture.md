@@ -481,7 +481,12 @@ and kept in the log for whoever it is about. It is asked in a post's and
 a reply's Delete, in a moderator's content warning once a kind is chosen
 (from a report's case, the reports' rule and reason are offered,
 `admin/Reports/target.js`, `whyOf`), in a dialog from Disable, and in
-Archive's and Delete's cards once the handle is typed.
+Archive's and Delete's cards once the handle is typed. Whoever it is about
+is told under the bell, by a `moderated` notification that carries the
+decision (`decision`): a sentence for each action
+(`notifications:moderatedPostDeleted`, and `...Profile` for a group's, an
+event's or a channel's, told to its admins), and the rule and the reason on
+the line under it (`Browse/NotificationMessage.jsx`, `decisionWhy`).
 
 Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
@@ -1076,7 +1081,8 @@ next note under it and "Show the thread" with how many notes it has
     warning and closes the case as `warned` (`admin/Reports/useCase.js`). The
     dialog then says its author is told and cannot take it off
     (`ContentWarningDialog`'s `moderator`), and the author's notification
-    is `medium_warned`. **Made with AI** (phase 5), the sixth kind, starts
+    is `moderated`, with the reason (`medium_warned` when the
+    administrator is an admin of the group the post is in). **Made with AI** (phase 5), the sixth kind, starts
     at Show and is said in a quiet line under the post (`WarningCover`).
     The short composer reads each photo or video chosen for IPTC's
     `trainedAlgorithmicMedia` in its XMP or C2PA manifest
@@ -1972,7 +1978,9 @@ emailed.
    words in `notifications` (`notifications:replyAdd` for `reply_add`), and
    `constants/notifications.js` lists the kinds the services send, which a
    test keeps in step with the words; a kind the app does not know says
-   `notifications:other`. Its links stay in the app, unread is said in
+   `notifications:other`. A decision of the administrators (`moderated`)
+   is said from the decision it carries, with its reason under it. Its
+   links stay in the app, unread is said in
    words to a screen reader, and the next page begins after what is on the
    page, so deleting one skips nothing.
 7. **Read when opened:** following any of a notification's links marks it

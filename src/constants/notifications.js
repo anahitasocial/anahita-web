@@ -48,8 +48,13 @@ const KINDS = [
   'event_changed',
   'event_cancelled',
   'event_reminder',
+  // The server's administrators decided something about the reader, or a
+  // profile they are an admin of, that can be appealed (anahita-services
+  // row 158): the decision comes with it.
+  'moderated',
   // The administrators gave the reader's post a content warning
-  // (anahita-services row 122, phase 4).
+  // (anahita-services row 122, phase 4): before row 158, and still when the
+  // administrator is an admin of the group the post is in.
   'medium_warned',
   // The reader's profile, or one they look after, is no longer verified:
   // its domain's record has been missing a week (anahita-services row 63).

@@ -34,6 +34,41 @@ To.propTypes = {
   children: PropTypes.node,
 };
 
+// A decision of the server's administrators (roadmap row 158 of
+// anahita-services), told as `moderated` with what was decided: words for
+// each action (`moderatedPostDeleted`), and for one about a group, an event
+// or a channel, not the reader themselves, its own (`...Profile`). The post
+// is named by its words then, being gone or warned; a warned one is linked.
+const decided = (notification) => {
+  const decision = notification.type === 'moderated' && notification.decision;
+  if (!decision) {
+    return null;
+  }
+  const action = `notifications:${_.camelCase(`moderated_${decision.action}`)}`;
+  const target = notification.target || {};
+  const aboutProfile = target.type && !target.type.includes('.person.');
+  const key = aboutProfile && i18n.exists(`${action}Profile`) ? `${action}Profile` : action;
+  const post = decision.action === 'warning-set' && decision.targetId ?
+    { id: decision.targetId, type: decision.targetType } :
+    {};
+  return {
+    key: i18n.exists(key) ? key : 'notifications:moderated',
+    object: post,
+    objectName: decision.targetName || '',
+  };
+};
+
+// Why, as the administrator said it: the rule and their words, either, or
+// nothing.
+export const decisionWhy = (notification) => {
+  const decision = notification.type === 'moderated' && notification.decision;
+  if (!decision) {
+    return '';
+  }
+  const why = [decision.rule, decision.reason].filter(Boolean).join(' — ');
+  return why ? i18n.t('notifications:decisionWhy', { why }) : '';
+};
+
 // What a notification says: who did what, to what, where, in the words for
 // its kind (`notifications:replyAdd` for `reply_add`), each a link. A kind
 // the app does not know says only who it is from (`notifications:other`).
@@ -47,9 +82,11 @@ const NotificationMessage = ({ notification }) => {
   const objectName = filter.action === wordFilters.WARN ?
     i18n.t('warnings:filtered', { name: filter.names }) :
     getStoryObjectName(notification) || '';
-  const object = notification.object || {};
+  const decision = decided(notification);
+  const object = decision ? decision.object : notification.object || {};
   const target = notification.target || {};
-  const targetName = target.id ? (target.title || getActorName(target)) : i18n.t('actor:unknown');
+  const targetName = target.id ? (target.title || getActorName(target)) :
+    (decision && decision.objectName) || i18n.t('actor:unknown');
 
   // Several who did the same (roadmap row 97, part 3): "Worf and 2
   // others liked your post", the others counted.
@@ -65,9 +102,12 @@ const NotificationMessage = ({ notification }) => {
   } else if (several > 0) {
     known = `${kind}Several`;
   }
-  const i18nKey = notification.type && (i18n.exists(known) || i18n.exists(`${known}_other`)) ?
+  let i18nKey = notification.type && (i18n.exists(known) || i18n.exists(`${known}_other`)) ?
     known :
     'notifications:other';
+  if (decision) {
+    i18nKey = decision.key;
+  }
   const count = others > 0 ? others : several || undefined;
 
   return (
@@ -77,7 +117,7 @@ const NotificationMessage = ({ notification }) => {
         count={count}
         values={{
           subject: subjectName,
-          object: objectName,
+          object: decision ? decision.objectName : objectName,
           target: targetName,
         }}
       >
@@ -85,7 +125,7 @@ const NotificationMessage = ({ notification }) => {
           {subjectName}
         </To>
         <To url={object.id ? getURL(object) : ''}>
-          {objectName}
+          {decision ? decision.objectName : objectName}
         </To>
         <To url={target.id ? getURL(target) : ''}>
           {targetName}

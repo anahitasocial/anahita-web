@@ -15,6 +15,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   or disabling, archiving or deleting a profile that is not theirs is
   asked why: the rule it breaks and a few words, both optional. It needs
   Anahita Services with `reason` and `rule` on those routes.
+- The bell tells of the administrators' decisions about the reader, or a
+  profile they look after: a post deleted or given a warning, an account
+  disabled or deleted, a group archived, each with the reason given. It
+  needs Anahita Services with the `moderated` notification.
 
 ### Changed
 
