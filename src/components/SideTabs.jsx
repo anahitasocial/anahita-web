@@ -81,9 +81,26 @@ export const useTabbedList = (above = 80) => {
   return [listRef, startList];
 };
 
+// The page's bounce at its ends, off while a column beside a feed is
+// shown: Safari moves what sticks with the bounce, and a fast scroll that
+// reaches the end of a feed before its next page sent the tabs up and down
+// (the user, 2026-12-24). Only on a wide screen, where the column is; a
+// mobile keeps its pull to refresh.
+const useNoBounce = () => {
+  useEffect(() => {
+    const root = document.documentElement;
+    const before = root.style.overscrollBehaviorY;
+    root.style.overscrollBehaviorY = 'none';
+    return () => {
+      root.style.overscrollBehaviorY = before;
+    };
+  }, []);
+};
+
 // The column beside a feed. It stays in view as the feed is scrolled, under
 // the top bar.
 const SideTabs = ({ width = sideWidth, children }) => {
+  useNoBounce();
   return (
     <Box sx={{ position: 'sticky', top: 80, width }}>
       {children}
