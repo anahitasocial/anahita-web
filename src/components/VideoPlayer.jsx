@@ -13,6 +13,7 @@ import QualityIcon from '@mui/icons-material/Settings';
 import ChosenIcon from '@mui/icons-material/Check';
 
 import LoopingClip from './LoopingClip';
+import useCaptionTracks from './useCaptionTracks';
 import i18n from '../languages';
 import videos from '../utils/videos';
 
@@ -48,6 +49,8 @@ const SizedPlayer = ({
   });
   const [anchorEl, setAnchorEl] = useState(null);
   const element = useRef(null);
+  // Its captions or subtitles, offered by the browser's own CC button.
+  const tracks = useCaptionTracks(video.captions);
   // Where to carry on from, and whether it was playing, across a change
   // of size.
   const resume = useRef(null);
@@ -127,7 +130,21 @@ const SizedPlayer = ({
             maxHeight: '80vh',
             aspectRatio: video.width && video.height ? `${video.width} / ${video.height}` : '16 / 9',
           }}
-        />
+        >
+          {/* Captions and subtitles are not told apart: no player asks
+              people to choose between them. */}
+          {tracks.map((track) => {
+            return (
+              <track
+                key={track.url}
+                kind="subtitles"
+                src={track.src}
+                srcLang={track.lang || undefined}
+                label={track.label}
+              />
+            );
+          })}
+        </Box>
         {/* The size, on the video: a cog in its corner that opens the sizes,
             the one playing ticked. In the top corner, clear of
             the browser's own controls along the bottom. */}
@@ -195,6 +212,12 @@ SizedPlayer.propTypes = {
     height: PropTypes.number,
     poster: PropTypes.string,
     files: PropTypes.arrayOf(PropTypes.object),
+    // Its captions or subtitles (roadmap row 231): `{ lang, label, url }`.
+    captions: PropTypes.arrayOf(PropTypes.shape({
+      lang: PropTypes.string,
+      label: PropTypes.string,
+      url: PropTypes.string.isRequired,
+    })),
   }).isRequired,
   title: PropTypes.string.isRequired,
   autoPlay: PropTypes.bool,
@@ -225,6 +248,7 @@ VideoPlayer.propTypes = {
     poster: PropTypes.string,
     files: PropTypes.arrayOf(PropTypes.object),
     loop: PropTypes.bool,
+    captions: PropTypes.arrayOf(PropTypes.object),
   }),
   title: PropTypes.string,
   autoPlay: PropTypes.bool,

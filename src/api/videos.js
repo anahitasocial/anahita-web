@@ -84,7 +84,15 @@ const readElsewhere = (postId) => {
   return axios.get(`/videos/elsewhere/${postId}`);
 };
 
+// A track of a video's words, as WebVTT (roadmap row 231): read as a file,
+// for the player to show from an address of the page's own. The API
+// answers with the file itself, for whoever may see the post.
+const captions = (path) => {
+  return axios.get(path, { responseType: 'blob' });
+};
+
 export default {
+  captions,
   cover,
   askElsewhere,
   readElsewhere,

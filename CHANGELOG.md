@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- A video plays with the captions or subtitles it was made with, chosen
+  in the player by their language.
+
 ### Changed
 
 - A feed's page says, in one line on a mobile, whose it is, or to its

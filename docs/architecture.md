@@ -661,6 +661,14 @@ then plays in place, from this server, with the post's picture as its poster;
 signed out, or when it cannot be had here, play leads to its page there.
 One copied already plays at once.
 
+A video's captions or subtitles (`captions` on the video, roadmap row 231)
+are tracks in `components/VideoPlayer.jsx`, chosen in the browser's own
+player. `components/useCaptionTracks.js` fetches each `.vtt` with the
+session's cookie (`api/videos.js`, `captions`) and gives the track a
+`blob:` address, so the video needs no `crossOrigin` and storage no CORS.
+A track is labelled with its title, else its language's name, else
+"Captions"; one that cannot be had is left out.
+
 **Right-to-left writing.** The interface is left to right and has no
 right-to-left layout. What people write is another matter: a post's title and
 text, and the fields they are typed into, carry `dir="auto"`, so Persian,

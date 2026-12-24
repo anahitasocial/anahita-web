@@ -47,6 +47,7 @@ export default {
   player: {
     qualityOf: 'Quality: {{label}}',
     quality: 'Quality',
+    captions: 'Captions',
     gif: 'GIF',
     play: 'Play',
     pause: 'Pause',
