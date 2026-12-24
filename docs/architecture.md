@@ -501,7 +501,8 @@ it can be until (`POST /abuse-reports/appeals`). The answer comes under the
 bell as `appeal_answered`, a sentence naming the post where there is one
 (`notifications:appealRejectedPostDeleted`), with the administrator's note
 under it. A decision's notification and an answer's have View, which leads
-to the tab (`Browse/Actions.jsx`, `decisionsLink`).
+to the tab (`Browse/Actions.jsx`, `decisionsLink`). What can be appealed,
+and how an appeal is answered, is in anahita-services' `docs/appeals.md`.
 
 Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
