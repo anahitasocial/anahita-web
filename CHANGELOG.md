@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.15.0 Birth, 2026-12-24
+
+Works with Anahita Services v1.18.4 or later: captions and the moderation
+log need it.
+
 ### Added
 
 - A video plays with the captions or subtitles it was made with, chosen
@@ -26,7 +31,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   posts play one after the other in the light box, each moving on when
   it ends; photos and text are left out. Up next, beside them, lists
   what plays, numbered, with Shuffle, and folds to one line; on a mobile,
-  one line opens the list in a sheet.
+  it is open under the video until ✕ folds it to that line.
 
 ### Changed
 
