@@ -577,8 +577,9 @@ deleting it closes its report.
 
 The Reports tab lists cases, filtered by status and by reason with two select
 lists, and adds more with a "Show more" button. It opens one case at a time. It records an
-administrator's decision; it does not delete or disable anything. "View"
-goes to the reported thing, where those controls already live. See
+administrator's decision, and does three things itself: Remove as spam,
+Refuse and Content warning. "View" goes to the reported thing, where the
+other controls live. See
 anahita-services' `docs/abuse-reports.md`.
 
 ## What a viewer may do

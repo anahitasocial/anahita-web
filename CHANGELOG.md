@@ -55,7 +55,8 @@ log need it.
   server open to the network could run code sent to it, and a crafted
   request path could reach another host.
 - In Safari, what stays in view as the page scrolls, as the tabs beside
-  Home's posts, no longer jumps up on a fast scroll.
+  Home's posts, no longer jumps up on a fast scroll, nor bounces when the
+  scroll reaches the end of a feed.
 - A list no longer opens with what was there before it: the post last
   read, or the posts of the hashtag or location seen before. A post's or
   a location's page shows that it is loading until the one asked for

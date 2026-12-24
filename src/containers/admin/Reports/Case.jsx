@@ -25,10 +25,10 @@ import useCase from './useCase';
 // One case: what was reported, who reported it and why, what was decided,
 // and the earlier cases the same thing has had.
 //
-// Nothing here deletes or disables anything. "View" goes to the thing
-// itself, where the controls that do that live, with their own
-// confirmations and their own rules about who may use them. This page
-// records the decision.
+// Three things are done from here: Remove as spam, Refuse and Content
+// warning (useCase.js). For the rest, "View" goes to the thing itself,
+// where the controls live, with their own confirmations and their own
+// rules about who may use them. This page records the decision.
 //
 // The case and every decision on it are useCase.js's; CaseTarget.jsx draws
 // what was reported, and CaseRecord.jsx the decision and the reports. This
