@@ -51,4 +51,53 @@ export default {
     already: 'This decision was appealed already.',
     failed: 'Could not send your appeal. Please try again.',
   },
+  // Appeals for administrators, in Administration › Reports: a select
+  // shows them instead of the reports.
+  admin: {
+    show: 'Show',
+    lists: {
+      reports: 'Reports',
+      appeals: 'Appeals',
+    },
+    statuses: {
+      open: 'Open',
+      accepted: 'Accepted',
+      rejected: 'Rejected',
+    },
+    empty: {
+      open: 'Nothing is waiting. No open appeals.',
+      accepted: 'No appeals have been accepted.',
+      rejected: 'No appeals have been rejected.',
+    },
+    of: {
+      'post-deleted': 'The deletion of the post “{{name}}”',
+      'warning-set': 'The content warning on the post “{{name}}”',
+      'profile-disabled': 'Disabling {{name}}',
+      'profile-deleted': 'Deleting {{name}}',
+      'profile-archived': 'Archiving {{name}}',
+    },
+    other: 'A decision',
+    by: 'Appealed by {{name}} on {{date}}',
+    decided: 'Decided by {{name}} on {{date}}',
+    why: 'Reason: {{why}}',
+    words: '“{{text}}”',
+    answeredBy: '{{status}} by {{name}} on {{date}}',
+    note: 'Their note: {{note}}',
+    ownDecision: 'Another administrator answers this: the decision was yours.',
+    accept: 'Accept',
+    reject: 'Reject',
+    loadError: 'Could not load the appeals. Please try again.',
+    dialog: {
+      acceptTitle: 'Accept the appeal',
+      rejectTitle: 'Reject the appeal',
+      acceptDescription: 'The decision is undone. {{name}} is told, with your note.',
+      acceptPostDeleted: 'The post comes back, on this server only. {{name}} is told, with your note.',
+      rejectDescription: 'The decision stands. {{name}} is told, with your note.',
+      note: 'Note (optional)',
+      answered: 'Another administrator answered it already.',
+      gone: 'What it was about is no longer there to bring back. The appeal stays open.',
+      own: 'The decision was yours: another administrator answers it.',
+      failed: 'Could not send the answer. Please try again.',
+    },
+  },
 };

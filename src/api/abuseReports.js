@@ -112,7 +112,31 @@ const appeal = (logId, text) => {
   return axios.post('/abuse-reports/appeals', { logId, text });
 };
 
+// For administrators: the appeals of a status, `open`, `accepted` or
+// `rejected`, newest first, each with its decision, who made it, who
+// appealed, and whether the viewer may answer it.
+const browseAppeals = ({ status = 'open', limit = 20, offset = 0 } = {}) => {
+  return axios.get('/abuse-reports/appeals', {
+    params: { status, limit, start: offset },
+  });
+};
+
+// Accept undoes the decision, then records the answer; reject leaves it.
+// Either way the person is told, with the note. 409 answered_already; 409
+// gone (accept) when what it was about is no longer there, the appeal left
+// open; 403 own_decision or own_appeal.
+const acceptAppeal = (id, note = '') => {
+  return axios.post(`/abuse-reports/appeals/${id}/accept`, { note });
+};
+
+const rejectAppeal = (id, note = '') => {
+  return axios.post(`/abuse-reports/appeals/${id}/reject`, { note });
+};
+
 export default {
+  browseAppeals,
+  acceptAppeal,
+  rejectAppeal,
   browseDecisions,
   appeal,
   browseProfileCases,

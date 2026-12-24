@@ -24,9 +24,15 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   and appeals one within the server's time; the answer comes under the
   bell. The tab is there only when there is a decision. It needs Anahita
   Services with appeals.
+- Administration › Reports shows the appeals too, with Show: Appeals:
+  each with the decision, its reason and the person's words, and Reject
+  and Accept, with a note the person is told. Open appeals count in the
+  Administration menu's number.
 
 ### Changed
 
+- The Reports list in the administration loads more as it is scrolled,
+  in place of Show more.
 - A timeline's card marks an album with the stacked-photos icon, as a
   profile's photos do.
 - In a timeline's light box, an album's photos are swiped through on its

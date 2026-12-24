@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Chip from '@mui/material/Chip';
@@ -22,13 +21,21 @@ import Typography from '@mui/material/Typography';
 
 import ReportsIcon from '@mui/icons-material/Flag';
 
+import Progress from '../../../components/Progress';
 import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../languages';
 
+import ReportsAppeals from './Appeals';
 import target from './target';
 
-const STATUSES = ['open', 'actioned', 'dismissed'];
+// What the list shows, reports or appeals (`?list=appeals`), and the
+// statuses of each.
+const LISTS = ['reports', 'appeals'];
+const STATUSES = {
+  reports: ['open', 'actioned', 'dismissed'],
+  appeals: ['open', 'accepted', 'rejected'],
+};
 const PAGE_SIZE = 20;
 
 // The filter's value for "every reason". Not '', which a select shows as
@@ -48,13 +55,19 @@ const formatDate = (value) => {
 // buttons already crowd a mobile's width, and a list of sixteen reasons
 // could not be buttons at any width.
 //
-// More cases are fetched by a "Show more" button that adds to the list,
-// not by pages. The open list shrinks as it is worked through, and with
-// pages every case closed would shift the rest up and hide one behind
-// the page boundary.
+// More cases come as the list is scrolled, added to it, not by pages.
+// The open list shrinks as it is worked through, and with pages every
+// case closed would shift the rest up and hide one behind the page
+// boundary.
+//
+// The first select shows the appeals instead (roadmap row 158 of
+// anahita-services): the other half of the same work, kept in the address
+// so that it can be linked to.
 const ReportsList = ({
   alertError,
 }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const list = searchParams.get('list') === 'appeals' ? 'appeals' : 'reports';
   const [status, setStatus] = useState('open');
   const [reason, setReason] = useState(ANY_REASON);
   const [reasons, setReasons] = useState([]);
@@ -107,9 +120,12 @@ const ReportsList = ({
   }, [alertError]);
 
   useEffect(() => {
+    if (list !== 'reports') {
+      return;
+    }
     setItems([]);
     fetchPage(0, status, reason);
-  }, [fetchPage, status, reason]);
+  }, [fetchPage, list, status, reason]);
 
   const filtered = reason !== ANY_REASON;
 
@@ -140,6 +156,27 @@ const ReportsList = ({
           <TextField
             select
             size="small"
+            name="list"
+            label={i18n.t('appeals:admin.show')}
+            value={list}
+            onChange={(event) => {
+              setStatus('open');
+              setSearchParams(event.target.value === 'appeals' ? { list: 'appeals' } : {});
+            }}
+            sx={{ minWidth: { sm: 180 } }}
+            fullWidth
+          >
+            {LISTS.map((value) => {
+              return (
+                <MenuItem key={value} value={value}>
+                  {i18n.t(`appeals:admin.lists.${value}`)}
+                </MenuItem>
+              );
+            })}
+          </TextField>
+          <TextField
+            select
+            size="small"
             name="status"
             label={i18n.t('abuseReports:list.status')}
             value={status}
@@ -149,14 +186,17 @@ const ReportsList = ({
             sx={{ minWidth: { sm: 180 } }}
             fullWidth
           >
-            {STATUSES.map((value) => {
+            {STATUSES[list].map((value) => {
               return (
                 <MenuItem key={value} value={value}>
-                  {i18n.t(`abuseReports:statuses.${value}`)}
+                  {list === 'appeals' ?
+                    i18n.t(`appeals:admin.statuses.${value}`) :
+                    i18n.t(`abuseReports:statuses.${value}`)}
                 </MenuItem>
               );
             })}
           </TextField>
+          {list === 'reports' &&
           <TextField
             select
             size="small"
@@ -184,14 +224,16 @@ const ReportsList = ({
                 </MenuItem>
               );
             })}
-          </TextField>
+          </TextField>}
         </Box>
       </CardContent>
 
-      {isFetching && <LinearProgress />}
+      {list === 'appeals' && <ReportsAppeals key={status} status={status} />}
+
+      {list === 'reports' && isFetching && items.length === 0 && <LinearProgress />}
 
       {/* An empty open list is the good state, and says so. */}
-      {!isFetching && items.length === 0 &&
+      {list === 'reports' && !isFetching && items.length === 0 &&
         <CardContent>
           <Typography variant="body2" color="textSecondary">
             {filtered ?
@@ -200,61 +242,69 @@ const ReportsList = ({
           </Typography>
         </CardContent>}
 
-      {items.length > 0 &&
-        <List disablePadding>
-          {items.map((item) => {
-            return (
-              <ListItemButton
-                key={item.id}
-                component={Link}
-                to={`/admin/reports/${item.id}`}
-                divider
-                alignItems="flex-start"
-              >
-                <ListItemText
-                  disableTypography
-                  primary={
-                    <Typography variant="subtitle1">
-                      {target.title(item)}
-                    </Typography>
-                  }
-                  secondary={
-                    <>
-                      <Typography variant="body2" color="textSecondary">
-                        {target.kind(item.targetType)}
-                        {item.targetOwner && item.targetOwner.id !== item.targetId &&
-                          ` · ${i18n.t('abuseReports:list.by', { name: item.targetOwner.name })}`}
-                        {` · ${i18n.t('abuseReports:list.reports', { count: item.reportCount })}`}
-                        {` · ${i18n.t('abuseReports:list.lastReported', {
-                          date: formatDate(item.lastReportedAt),
-                        })}`}
+      {list === 'reports' && items.length > 0 &&
+        <InfiniteScroll
+          dataLength={items.length}
+          next={() => { return fetchPage(items.length, status, reason); }}
+          hasMore={items.length < total}
+          loader={<Progress key="reports-progress" />}
+          style={{ overflow: 'visible' }}
+        >
+          <List disablePadding>
+            {items.map((item) => {
+              return (
+                <ListItemButton
+                  key={item.id}
+                  component={Link}
+                  to={`/admin/reports/${item.id}`}
+                  divider
+                  alignItems="flex-start"
+                >
+                  <ListItemText
+                    disableTypography
+                    primary={
+                      <Typography variant="subtitle1">
+                        {target.title(item)}
                       </Typography>
-                      <Box sx={{ mt: 0.5 }}>
-                        {(item.reasons || []).map((given) => {
-                          return (
-                            <Chip
-                              key={given.key}
-                              size="small"
-                              variant="outlined"
-                              sx={{ mr: 0.5, mb: 0.5 }}
-                              label={given.count > 1 ?
-                                `${target.reasonLabel(given)} × ${given.count}` :
-                                target.reasonLabel(given)}
-                            />
-                          );
-                        })}
-                      </Box>
-                    </>
-                  }
-                />
-              </ListItemButton>
-            );
-          })}
-        </List>}
+                    }
+                    secondary={
+                      <>
+                        <Typography variant="body2" color="textSecondary">
+                          {target.kind(item.targetType)}
+                          {item.targetOwner && item.targetOwner.id !== item.targetId &&
+                            ` · ${i18n.t('abuseReports:list.by', { name: item.targetOwner.name })}`}
+                          {` · ${i18n.t('abuseReports:list.reports', { count: item.reportCount })}`}
+                          {` · ${i18n.t('abuseReports:list.lastReported', {
+                            date: formatDate(item.lastReportedAt),
+                          })}`}
+                        </Typography>
+                        <Box sx={{ mt: 0.5 }}>
+                          {(item.reasons || []).map((given) => {
+                            return (
+                              <Chip
+                                key={given.key}
+                                size="small"
+                                variant="outlined"
+                                sx={{ mr: 0.5, mb: 0.5 }}
+                                label={given.count > 1 ?
+                                  `${target.reasonLabel(given)} × ${given.count}` :
+                                  target.reasonLabel(given)}
+                              />
+                            );
+                          })}
+                        </Box>
+                      </>
+                    }
+                  />
+                </ListItemButton>
+              );
+            })}
+          </List>
+        </InfiniteScroll>}
 
       {/* How much of the list is on screen, so the size of the queue is
           known without reaching its end. */}
-      {items.length > 0 &&
+      {list === 'reports' && items.length > 0 &&
         <CardContent>
           <Typography variant="caption" color="textSecondary">
             {i18n.t('abuseReports:list.showing', {
@@ -263,19 +313,6 @@ const ReportsList = ({
             })}
           </Typography>
         </CardContent>}
-
-      {items.length < total &&
-        <CardActions>
-          <Button
-            fullWidth
-            disabled={isFetching}
-            onClick={() => {
-              fetchPage(items.length, status, reason);
-            }}
-          >
-            {i18n.t('abuseReports:list.more')}
-          </Button>
-        </CardActions>}
     </Card>
   );
 };

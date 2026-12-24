@@ -51,4 +51,53 @@ export default {
     already: 'Esta decisión ya fue apelada.',
     failed: 'No se pudo enviar tu apelación. Inténtalo de nuevo.',
   },
+  // Appeals for administrators, in Administration › Reports: a select
+  // shows them instead of the reports.
+  admin: {
+    show: 'Mostrar',
+    lists: {
+      reports: 'Denuncias',
+      appeals: 'Apelaciones',
+    },
+    statuses: {
+      open: 'Abiertas',
+      accepted: 'Aceptadas',
+      rejected: 'Rechazadas',
+    },
+    empty: {
+      open: 'Nada en espera. No hay apelaciones abiertas.',
+      accepted: 'No se aceptó ninguna apelación.',
+      rejected: 'No se rechazó ninguna apelación.',
+    },
+    of: {
+      'post-deleted': 'La eliminación de la publicación “{{name}}”',
+      'warning-set': 'La advertencia de contenido en la publicación “{{name}}”',
+      'profile-disabled': 'La desactivación de {{name}}',
+      'profile-deleted': 'La eliminación de {{name}}',
+      'profile-archived': 'El archivo de {{name}}',
+    },
+    other: 'Una decisión',
+    by: 'Apelada por {{name}} el {{date}}',
+    decided: 'Decidida por {{name}} el {{date}}',
+    why: 'Motivo: {{why}}',
+    words: '“{{text}}”',
+    answeredBy: '{{status}} por {{name}} el {{date}}',
+    note: 'Su nota: {{note}}',
+    ownDecision: 'Otro administrador la responde: la decisión fue tuya.',
+    accept: 'Aceptar',
+    reject: 'Rechazar',
+    loadError: 'No se pudieron cargar las apelaciones. Inténtalo de nuevo.',
+    dialog: {
+      acceptTitle: 'Aceptar la apelación',
+      rejectTitle: 'Rechazar la apelación',
+      acceptDescription: 'La decisión se deshace. Se le avisa a {{name}}, con tu nota.',
+      acceptPostDeleted: 'La publicación vuelve, solo en este servidor. Se le avisa a {{name}}, con tu nota.',
+      rejectDescription: 'La decisión se mantiene. Se le avisa a {{name}}, con tu nota.',
+      note: 'Nota (opcional)',
+      answered: 'Otro administrador ya la respondió.',
+      gone: 'Aquello de lo que trataba ya no está para recuperarlo. La apelación sigue abierta.',
+      own: 'La decisión fue tuya: otro administrador la responde.',
+      failed: 'No se pudo enviar la respuesta. Inténtalo de nuevo.',
+    },
+  },
 };

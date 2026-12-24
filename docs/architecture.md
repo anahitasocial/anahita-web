@@ -551,10 +551,12 @@ A tab the viewer may not see is not drawn, and its address lands on the first
 tab they may. Somebody with no tabs sees a "restricted" message, and has no
 Administration entry in the left menu.
 
-The menu entry carries the number of things waiting: open reports plus pending
-signup requests. The app reads it when an administrator's session is known,
-every five minutes, when the window regains focus, and after a request is
-approved or rejected (`actions.admin.readCounts`, `state.admin.counts`).
+The menu entry carries the number of things waiting: open reports and open
+appeals, which the Reports tab counts together, plus pending signup
+requests. The app reads it when an administrator's session is known, every
+five minutes, when the window regains focus, after a request is approved or
+rejected, and after an appeal is answered (`actions.admin.readCounts`,
+`state.admin.counts`).
 
 ### Reporting
 
@@ -606,11 +608,21 @@ itself or on what the viewer wrote. **View** goes to the post, where
 deleting it closes its report.
 
 The Reports tab lists cases, filtered by status and by reason with two select
-lists, and adds more with a "Show more" button. It opens one case at a time. It records an
+lists, and adds more as it is scrolled. It opens one case at a time. It records an
 administrator's decision, and does three things itself: Remove as spam,
 Refuse and Content warning. "View" goes to the reported thing, where the
 other controls live. See
 anahita-services' `docs/abuse-reports.md`.
+
+A first select, Show, lists the appeals instead (`admin/Reports/Appeals.jsx`,
+`GET /abuse-reports/appeals`, `?list=appeals` in the address), open,
+accepted or rejected. Each is what was decided ("The deletion of the post
+…"), who appealed and who decided, the reason, the person's words, and the
+answer once there is one. An open appeal has Reject and Accept under it,
+each opening a dialog with a note the person is told; an administrator's
+own decision is answered by another, unless there is none. Accept undoes
+the decision; when what it was about is gone, the dialog says so and the
+appeal stays open.
 
 ## What a viewer may do
 

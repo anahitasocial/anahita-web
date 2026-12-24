@@ -51,4 +51,53 @@ export default {
     already: 'Já houve recurso desta decisão.',
     failed: 'Não foi possível enviar seu recurso. Tente novamente.',
   },
+  // Appeals for administrators, in Administration › Reports: a select
+  // shows them instead of the reports.
+  admin: {
+    show: 'Mostrar',
+    lists: {
+      reports: 'Denúncias',
+      appeals: 'Recursos',
+    },
+    statuses: {
+      open: 'Abertos',
+      accepted: 'Aceitos',
+      rejected: 'Recusados',
+    },
+    empty: {
+      open: 'Nada aguardando. Nenhum recurso aberto.',
+      accepted: 'Nenhum recurso foi aceito.',
+      rejected: 'Nenhum recurso foi recusado.',
+    },
+    of: {
+      'post-deleted': 'A exclusão da publicação “{{name}}”',
+      'warning-set': 'O aviso de conteúdo na publicação “{{name}}”',
+      'profile-disabled': 'A desativação de {{name}}',
+      'profile-deleted': 'A exclusão de {{name}}',
+      'profile-archived': 'O arquivamento de {{name}}',
+    },
+    other: 'Uma decisão',
+    by: 'Recurso de {{name}} em {{date}}',
+    decided: 'Decidido por {{name}} em {{date}}',
+    why: 'Motivo: {{why}}',
+    words: '“{{text}}”',
+    answeredBy: '{{status}} por {{name}} em {{date}}',
+    note: 'Nota: {{note}}',
+    ownDecision: 'Outro administrador responde: a decisão foi sua.',
+    accept: 'Aceitar',
+    reject: 'Recusar',
+    loadError: 'Não foi possível carregar os recursos. Tente novamente.',
+    dialog: {
+      acceptTitle: 'Aceitar o recurso',
+      rejectTitle: 'Recusar o recurso',
+      acceptDescription: 'A decisão é desfeita. {{name}} é avisado, com sua nota.',
+      acceptPostDeleted: 'A publicação volta, apenas neste servidor. {{name}} é avisado, com sua nota.',
+      rejectDescription: 'A decisão continua valendo. {{name}} é avisado, com sua nota.',
+      note: 'Nota (opcional)',
+      answered: 'Outro administrador já respondeu.',
+      gone: 'Aquilo de que tratava não existe mais para ser trazido de volta. O recurso continua aberto.',
+      own: 'A decisão foi sua: outro administrador responde.',
+      failed: 'Não foi possível enviar a resposta. Tente novamente.',
+    },
+  },
 };

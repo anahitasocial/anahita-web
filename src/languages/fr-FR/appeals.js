@@ -51,4 +51,53 @@ export default {
     already: 'Cette décision a déjà fait l’objet d’un appel.',
     failed: 'Impossible d’envoyer votre appel. Veuillez réessayer.',
   },
+  // Appeals for administrators, in Administration › Reports: a select
+  // shows them instead of the reports.
+  admin: {
+    show: 'Afficher',
+    lists: {
+      reports: 'Signalements',
+      appeals: 'Appels',
+    },
+    statuses: {
+      open: 'Ouverts',
+      accepted: 'Acceptés',
+      rejected: 'Refusés',
+    },
+    empty: {
+      open: 'Rien en attente. Aucun appel ouvert.',
+      accepted: 'Aucun appel n’a été accepté.',
+      rejected: 'Aucun appel n’a été refusé.',
+    },
+    of: {
+      'post-deleted': 'La suppression de la publication « {{name}} »',
+      'warning-set': 'L’avertissement sur la publication « {{name}} »',
+      'profile-disabled': 'La désactivation de {{name}}',
+      'profile-deleted': 'La suppression de {{name}}',
+      'profile-archived': 'L’archivage de {{name}}',
+    },
+    other: 'Une décision',
+    by: 'Appel de {{name}} le {{date}}',
+    decided: 'Décidé par {{name}} le {{date}}',
+    why: 'Raison : {{why}}',
+    words: '« {{text}} »',
+    answeredBy: '{{status}} par {{name}} le {{date}}',
+    note: 'Sa note : {{note}}',
+    ownDecision: 'Un autre administrateur y répond : la décision était la vôtre.',
+    accept: 'Accepter',
+    reject: 'Refuser',
+    loadError: 'Impossible de charger les appels. Veuillez réessayer.',
+    dialog: {
+      acceptTitle: 'Accepter l’appel',
+      rejectTitle: 'Refuser l’appel',
+      acceptDescription: 'La décision est annulée. {{name}} en est informé, avec votre note.',
+      acceptPostDeleted: 'La publication est rétablie, sur ce serveur seulement. {{name}} en est informé, avec votre note.',
+      rejectDescription: 'La décision est maintenue. {{name}} en est informé, avec votre note.',
+      note: 'Note (facultative)',
+      answered: 'Un autre administrateur y a déjà répondu.',
+      gone: 'Ce qu’elle concernait n’existe plus et ne peut être rétabli. L’appel reste ouvert.',
+      own: 'La décision était la vôtre : un autre administrateur y répond.',
+      failed: 'Impossible d’envoyer la réponse. Veuillez réessayer.',
+    },
+  },
 };

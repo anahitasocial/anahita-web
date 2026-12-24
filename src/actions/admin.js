@@ -5,7 +5,8 @@ import { Admin as ADMIN } from '../constants';
 // on the Administration menu entry and on its tabs.
 //
 // One request per kind of thing: pending signup requests (the total in
-// the pagination of a one-row page) and open reports.
+// the pagination of a one-row page) and open reports, with the open
+// appeals counted in, as both are worked through on the Reports tab.
 //
 // A failure leaves the previous counts in place. A number that is a few
 // minutes old is more use than a badge that blinks out whenever a
@@ -23,7 +24,9 @@ function readCounts() {
 
     const reports = apis.abuseReports.summary()
       .then(({ data }) => {
-        return { reports: Number(data && data.open) || 0 };
+        const open = Number(data && data.open) || 0;
+        const appeals = Number(data && data.appeals) || 0;
+        return { reports: open + appeals };
       });
 
     return Promise.allSettled([signupRequests, reports])
