@@ -44,6 +44,17 @@ export default {
     network: 'O envio não foi concluído. Verifique sua conexão e tente de novo.',
     failed: 'Algo deu errado e não foi possível publicar o vídeo.',
   },
+  captions: {
+    title: 'Legendas',
+    add: 'Adicionar legendas',
+    remove: 'Remover {{name}}',
+    notCaptions: 'Escolha um arquivo .vtt ou .srt.',
+    tooLarge: 'Maior que {{size}}.',
+    tooLargeBluesky: 'Maior do que o Bluesky aceita, {{size}}.',
+    tooMany: 'Este vídeo já tem todas as legendas que pode ter.',
+    failed: 'Não foi possível adicionar.',
+    refused: '{{name}}: {{why}} O vídeo é publicado sem este arquivo.',
+  },
   player: {
     qualityOf: 'Qualidade: {{label}}',
     quality: 'Qualidade',

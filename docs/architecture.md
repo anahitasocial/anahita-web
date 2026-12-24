@@ -669,6 +669,17 @@ session's cookie (`api/videos.js`, `captions`) and gives the track a
 A track is labelled with its title, else its language's name, else
 "Captions"; one that cannot be had is left out.
 
+Caption files made elsewhere, `.vtt` or `.srt`, are added in the short
+composer with the CC button beside the chosen video
+(`Composer/CaptionFiles.jsx`, `utils/captionFiles.js`): each a row with
+its name, its language (`LanguageButton`; the one its name says,
+`holden.fr.srt`, else the post's) and a remove button. One larger than
+the post may have says so under it: 20,000 bytes, Bluesky's, when the post
+goes there (`goesToBluesky`), else 1 MB. They are sent with the upload,
+before it is complete (`api/videos.js`, `addCaptions`, from
+`useVideoUpload`'s `start`); one the server refuses is said, and the video
+posted without it. None for a sound or a GIF.
+
 **Right-to-left writing.** The interface is left to right and has no
 right-to-left layout. What people write is another matter: a post's title and
 text, and the fields they are typed into, carry `dir="auto"`, so Persian,

@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import api from '../../../../api/videos';
 import appActions from '../../../../actions/app';
 import audio from '../../../../utils/audio';
+import captionFiles from '../../../../utils/captionFiles';
 import uploads from '../../../../utils/upload';
 import videos from '../../../../utils/videos';
 import i18n from '../../../../languages';
@@ -44,6 +45,22 @@ const refusalOf = (error) => {
 };
 
 // Why preparing it failed, as the server says, as a key of videos:problems.
+// Why a caption file was refused, as the key of its wording, and the
+// largest it may be.
+const captionRefusalKey = (failure) => {
+  const data = (failure && failure.response && failure.response.data) || {};
+  return {
+    captions_too_large: 'videos:captions.tooLarge',
+    not_captions: 'videos:captions.notCaptions',
+    too_many_captions: 'videos:captions.tooMany',
+  }[data.error] || 'videos:captions.failed';
+};
+
+const captionMaxOf = (failure) => {
+  const data = (failure && failure.response && failure.response.data) || {};
+  return Number(data.max_bytes) || captionFiles.MAX_BYTES;
+};
+
 const failureOf = (upload) => {
   return {
     not_a_video: 'notAVideo',
@@ -360,8 +377,11 @@ const useVideoUpload = () => {
   // when any before it does.
   // `cover`, a picture its author chose for the first file when it is a
   // sound (roadmap row 184), sent with it before it is complete; one the
-  // server refuses leaves the sound to go without it.
-  const start = async (owner, post, file, more = [], cover = null) => {
+  // server refuses leaves the sound to go without it. `captions`, the
+  // caption files added to the first file when it is a video (row 231),
+  // each { file, lang }, sent the same way; one refused is said, and the
+  // video goes without it.
+  const start = async (owner, post, file, more = [], cover = null, captions = []) => {
     // Only a single upload is begun again with Try again: of a thread, some
     // may be posted already.
     last.current = more.length === 0 ? { owner, post, file } : null;
@@ -398,6 +418,17 @@ const useVideoUpload = () => {
             // Said, not lost: the sound goes without it (the user,
             // 2026-11-30, after a photo just taken went missing).
             dispatch(appActions.alert.error(`${i18n.t(uploads.refusalKey(failure))} ${i18n.t('audio:cover.refused')}`));
+          });
+        }
+        for (let each = 0; at === 0 && each < captions.length; each += 1) {
+          const caption = captions[each];
+          // eslint-disable-next-line no-await-in-loop
+          await api.addCaptions(upload, caption.file, caption.lang).catch((failure) => {
+            const size = captionFiles.sizeOf(captionMaxOf(failure));
+            dispatch(appActions.alert.error(i18n.t('videos:captions.refused', {
+              name: caption.file.name,
+              why: i18n.t(captionRefusalKey(failure), { size }),
+            })));
           });
         }
         set({ upload });

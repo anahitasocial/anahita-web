@@ -13,6 +13,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - A video plays with the captions or subtitles it was made with, chosen
   in the player by their language.
+- Caption files made elsewhere, `.vtt` or `.srt`, can be added to a video
+  in the composer, each with its language, read from the file's name when
+  it says one. One larger than Bluesky takes says so before the post is
+  sent, where the post goes there.
 
 ### Changed
 

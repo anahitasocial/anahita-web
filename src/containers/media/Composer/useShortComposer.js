@@ -142,6 +142,7 @@ const useShortComposer = ({
       video,
       album: files.isAlbum ? files.album : [],
       cover: files.cover,
+      captions: files.captions,
       linkPreviewUrl: linkPreview.url,
       threadParts,
     }, {

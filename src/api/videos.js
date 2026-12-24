@@ -51,6 +51,18 @@ const cover = (upload, file) => {
   });
 };
 
+// A caption file added to a video in the composer, with its language
+// (roadmap row 231), sent while the video is: the server checks it, makes
+// SRT into WebVTT and keeps it with the video.
+const addCaptions = (upload, file, lang) => {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('lang', lang);
+  return axios.post(`/videos/uploads/${upload.id}/captions`, form, {
+    headers: { 'content-type': 'multipart/form-data' },
+  });
+};
+
 // Everything sent: the server makes one file of it and prepares the video.
 const complete = (upload) => {
   return axios.post(`/videos/uploads/${upload.id}/complete`);
@@ -92,6 +104,7 @@ const captions = (path) => {
 };
 
 export default {
+  addCaptions,
   captions,
   cover,
   askElsewhere,

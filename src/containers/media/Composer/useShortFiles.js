@@ -4,10 +4,12 @@ import {
 
 import i18n from '../../../languages';
 import audioFiles from '../../../utils/audio';
+import captionFiles from '../../../utils/captionFiles';
 import chosenMedia from '../../../utils/chosenMedia';
 import photoPosition from '../../../utils/photoPosition';
 import { preparePhoto } from '../../../utils/preparePhoto';
 import kinds from '../../../utils/postKinds';
+import videos from '../../../utils/videos';
 import useVoiceRecorder, { canRecord } from './useVoiceRecorder';
 
 // What is put with the short box's first note (useShortComposer): photos,
@@ -50,6 +52,9 @@ const useShortFiles = ({
   const [videoProblem, setVideoProblem] = useState('');
   // A sound's cover, chosen before it is posted (roadmap row 184).
   const [cover, setCover] = useState(null);
+  // A video's caption files, each { key, file, lang }, made elsewhere and
+  // sent with it (roadmap row 231).
+  const [captions, setCaptions] = useState([]);
   // An audio album (roadmap row 205): its recordings, each { key, file,
   // name }, in order, the first also `video`, so that what is said and
   // done of a sound is said and done of it; none for a sound alone.
@@ -88,6 +93,7 @@ const useShortFiles = ({
     setVideo(chosen);
     setAlbum([]);
     setCover(null);
+    setCaptions([]);
     choices.noticeFiles([chosen]);
     setIsAddingPhotos(false);
     // A video posted earlier that is done, or failed, is let go.
@@ -125,6 +131,7 @@ const useShortFiles = ({
     }));
     setVideo(chosen[0]);
     setCover(null);
+    setCaptions([]);
     choices.noticeFiles(chosen);
     setIsAddingPhotos(false);
     if (upload.phase === 'ready' || upload.phase === 'failed') {
@@ -263,6 +270,39 @@ const useShortFiles = ({
       setVideo(null);
       setAlbum([]);
       setCover(null);
+      setCaptions([]);
+    },
+    // A video's caption files (roadmap row 231): a .vtt or .srt file
+    // chosen, in the language its name says, else the post's, until
+    // another is chosen for it.
+    captions,
+    canCaptions: Boolean(video) && !isSound && !videos.isAnimation(video),
+    addCaptions: (chosen) => {
+      if (!chosen) {
+        return;
+      }
+      if (!captionFiles.isCaptionFile(chosen)) {
+        setVideoProblem(i18n.t('videos:captions.notCaptions'));
+        return;
+      }
+      if (chosen.size > captionFiles.MAX_BYTES) {
+        setVideoProblem(i18n.t('videos:captions.tooLarge', { size: captionFiles.sizeOf(captionFiles.MAX_BYTES) }));
+        return;
+      }
+      setVideoProblem('');
+      setCaptions((before) => {
+        return [...before, { key: `${Date.now()}-${chosen.name}`, file: chosen, lang: captionFiles.languageOf(chosen, choices.language) }];
+      });
+    },
+    captionLanguage: (at, lang) => {
+      setCaptions((before) => {
+        return before.map((each, i) => { return i === at ? { ...each, lang } : each; });
+      });
+    },
+    removeCaptions: (at) => {
+      setCaptions((before) => {
+        return before.filter((each, i) => { return i !== at; });
+      });
     },
     cover,
     coverUrl,
@@ -283,6 +323,7 @@ const useShortFiles = ({
     // All of it let go, once the post is made.
     clear: () => {
       setCover(null);
+      setCaptions([]);
       setPhotoItems([]);
       setPeople([]);
       setPhotoPoint(null);

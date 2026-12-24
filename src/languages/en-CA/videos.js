@@ -44,6 +44,17 @@ export default {
     network: 'The upload did not go through. Check your connection and try again.',
     failed: 'Something went wrong and the video could not be posted.',
   },
+  captions: {
+    title: 'Captions',
+    add: 'Add captions',
+    remove: 'Remove {{name}}',
+    notCaptions: 'Choose a .vtt or .srt file.',
+    tooLarge: 'Larger than {{size}}.',
+    tooLargeBluesky: 'Larger than Bluesky takes, {{size}}.',
+    tooMany: 'This video has as many captions as it can.',
+    failed: 'It could not be added.',
+    refused: '{{name}}: {{why}} The video is posted without it.',
+  },
   player: {
     qualityOf: 'Quality: {{label}}',
     quality: 'Quality',

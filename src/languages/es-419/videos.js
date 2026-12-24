@@ -44,6 +44,17 @@ export default {
     network: 'La subida no se completó. Revisa tu conexión e inténtalo de nuevo.',
     failed: 'Algo salió mal y no se pudo publicar el video.',
   },
+  captions: {
+    title: 'Subtítulos',
+    add: 'Agregar subtítulos',
+    remove: 'Quitar {{name}}',
+    notCaptions: 'Elige un archivo .vtt o .srt.',
+    tooLarge: 'Pesa más de {{size}}.',
+    tooLargeBluesky: 'Pesa más de lo que Bluesky acepta, {{size}}.',
+    tooMany: 'Este video ya tiene todos los subtítulos que puede tener.',
+    failed: 'No se pudo agregar.',
+    refused: '{{name}}: {{why}} El video se publica sin este archivo.',
+  },
   player: {
     qualityOf: 'Calidad: {{label}}',
     quality: 'Calidad',

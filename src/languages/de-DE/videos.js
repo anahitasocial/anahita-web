@@ -44,6 +44,17 @@ export default {
     network: 'Das Hochladen hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.',
     failed: 'Etwas ist schiefgelaufen, und das Video konnte nicht veröffentlicht werden.',
   },
+  captions: {
+    title: 'Untertitel',
+    add: 'Untertitel hinzufügen',
+    remove: '{{name}} entfernen',
+    notCaptions: 'Wähle eine .vtt- oder .srt-Datei.',
+    tooLarge: 'Größer als {{size}}.',
+    tooLargeBluesky: 'Größer, als Bluesky annimmt: {{size}}.',
+    tooMany: 'Dieses Video hat schon so viele Untertitel wie möglich.',
+    failed: 'Die Datei konnte nicht hinzugefügt werden.',
+    refused: '{{name}}: {{why}} Das Video wird ohne sie veröffentlicht.',
+  },
   player: {
     qualityOf: 'Qualität: {{label}}',
     quality: 'Qualität',

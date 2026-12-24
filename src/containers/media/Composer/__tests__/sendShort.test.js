@@ -140,7 +140,7 @@ describe('sendShort', () => {
     sendShort(written({ video }), to);
     expect(to.upload.start).toHaveBeenCalledWith(actor, {
       title: '', content: 'Hello', access: 'public', language: 'en', allowDownload: true,
-    }, video, [], null);
+    }, video, [], null, []);
     expect(added()).toEqual([]);
     expect(to.reset).toHaveBeenCalled();
   });
@@ -151,6 +151,12 @@ describe('sendShort', () => {
     const call = to.upload.start.mock.calls[0];
     expect(call[2]).toBe(video);
     expect(call[4]).toBe(cover);
+  });
+
+  it('sends a video with the caption files added to it (roadmap row 231)', () => {
+    const captions = [{ key: '1', file: new File(['WEBVTT'], 'en.vtt'), lang: 'en' }];
+    sendShort(written({ video, captions }), to);
+    expect(to.upload.start.mock.calls[0][5]).toBe(captions);
   });
 
   it('makes a thread together, the first note taking what a post takes', async () => {

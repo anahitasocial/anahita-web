@@ -44,6 +44,17 @@ export default {
     network: 'Le téléversement n’a pas abouti. Vérifiez votre connexion et réessayez.',
     failed: 'Une erreur est survenue et la vidéo n’a pas pu être publiée.',
   },
+  captions: {
+    title: 'Sous-titres',
+    add: 'Ajouter des sous-titres',
+    remove: 'Retirer {{name}}',
+    notCaptions: 'Choisissez un fichier .vtt ou .srt.',
+    tooLarge: 'Plus de {{size}}.',
+    tooLargeBluesky: 'Plus que ce que Bluesky accepte, {{size}}.',
+    tooMany: 'Cette vidéo a déjà autant de sous-titres que possible.',
+    failed: 'Le fichier n’a pas pu être ajouté.',
+    refused: '{{name}} : {{why}} La vidéo est publiée sans ce fichier.',
+  },
   player: {
     qualityOf: 'Qualité : {{label}}',
     quality: 'Qualité',

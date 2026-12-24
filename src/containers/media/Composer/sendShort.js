@@ -124,9 +124,13 @@ const sendThreadWithFiles = (post, to) => {
     return { owner: viewer, post: fileStep(segment), file: segment.note.video };
   });
   const [first] = segments;
-  // The cover chosen is the first note's sound's (roadmap row 184).
+  // The cover chosen is the first note's sound's (roadmap row 184), and
+  // the caption files its video's (row 231).
   const coverOf = (segment) => {
     return segment.note.video === post.video ? post.cover || null : null;
+  };
+  const captionsOf = (segment) => {
+    return segment.note.video === post.video ? post.captions || [] : [];
   };
 
   // The first note has the file: it is the post, with all a post takes.
@@ -135,7 +139,7 @@ const sendThreadWithFiles = (post, to) => {
       ...choices.request(),
       ...fileStep(first),
       allowDownload: choices.allowDownload,
-    }, first.note.video, more, coverOf(first));
+    }, first.note.video, more, coverOf(first), captionsOf(first));
     to.reset();
     return null;
   }
@@ -149,7 +153,7 @@ const sendThreadWithFiles = (post, to) => {
     upload.start(viewer, {
       ...fileStep(first),
       parentId: made[made.length - 1].id,
-    }, first.note.video, more, coverOf(first));
+    }, first.note.video, more, coverOf(first), captionsOf(first));
     to.reset();
   }));
 };
@@ -237,7 +241,7 @@ const sendShort = (post, to) => {
       content: post.text,
       ...to.choices.request(),
       allowDownload: to.choices.allowDownload,
-    }, post.video, [], post.cover || null);
+    }, post.video, [], post.cover || null, post.captions || []);
     to.reset();
     return null;
   }

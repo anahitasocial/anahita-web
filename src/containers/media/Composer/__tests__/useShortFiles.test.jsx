@@ -24,7 +24,7 @@ describe('useShortFiles', () => {
 
   beforeEach(() => {
     hook = drawHook(useShortFiles);
-    choices = { noticeFiles: vi.fn() };
+    choices = { noticeFiles: vi.fn(), language: 'en' };
     upload = { phase: 'idle', kind: 'video', reset: vi.fn() };
   });
 
@@ -53,6 +53,35 @@ describe('useShortFiles', () => {
     expect(files.videoProblem).toBe('');
     expect(choices.noticeFiles).toHaveBeenCalledWith([video]);
     expect(files.offers).toMatchObject({ photos: false, video: false, audio: false });
+  });
+
+  // Roadmap row 231: caption files made elsewhere, .vtt or .srt, each in
+  // the post's language until another is chosen; none for a sound or a GIF.
+  it('takes caption files for a video, each with its language', () => {
+    draw();
+    act(() => { hook.result.current.takeVideo(video); });
+    expect(hook.result.current.canCaptions).toBe(true);
+    const english = new File(['WEBVTT'], 'rimmer.en.vtt');
+    const french = new File(['1'], 'rimmer.fr.srt');
+    act(() => { hook.result.current.addCaptions(english); });
+    const plain = new File(['1'], 'rimmer.srt');
+    act(() => { hook.result.current.addCaptions(french); });
+    act(() => { hook.result.current.addCaptions(plain); });
+    act(() => { hook.result.current.captionLanguage(2, 'de'); });
+    expect(hook.result.current.captions.map((each) => { return [each.file, each.lang]; }))
+      .toEqual([[english, 'en'], [french, 'fr'], [plain, 'de']]);
+
+    act(() => { hook.result.current.addCaptions(new File(['x'], 'notes.txt')); });
+    expect(hook.result.current.captions).toHaveLength(3);
+    expect(hook.result.current.videoProblem).not.toBe('');
+
+    act(() => { hook.result.current.removeCaptions(0); });
+    expect(hook.result.current.captions.map((each) => { return each.lang; })).toEqual(['fr', 'de']);
+    act(() => { hook.result.current.removeVideo(); });
+    expect(hook.result.current.captions).toEqual([]);
+
+    act(() => { hook.result.current.takeVideo(new File(['x'], 'jaffa.gif', { type: 'image/gif' })); });
+    expect(hook.result.current.canCaptions).toBe(false);
   });
 
   it('takes no video while another is on its way, and says so', () => {

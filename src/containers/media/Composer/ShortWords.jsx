@@ -8,6 +8,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import AddCoverIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import AudioIcon from '@mui/icons-material/HeadphonesOutlined';
+import CaptionsIcon from '@mui/icons-material/ClosedCaptionOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import RemoveCoverIcon from '@mui/icons-material/HideImageOutlined';
 import VideoIcon from '@mui/icons-material/VideocamOutlined';
@@ -23,7 +24,9 @@ import utils from '../../../utils';
 import photoFiles from '../../../utils/photoFiles';
 import { PHOTO_TYPES } from '../../../utils/preparePhoto';
 import videos from '../../../utils/videos';
+import captionFiles from '../../../utils/captionFiles';
 import AlbumRecordings from './AlbumRecordings';
+import CaptionFiles from './CaptionFiles';
 import AttachButtons from './AttachButtons';
 import RecordingPlayer from './RecordingPlayer';
 import useSoundPeaks from './useSoundPeaks';
@@ -166,6 +169,27 @@ const ShortWords = ({ composer, thread }) => {
             >
               <RemoveCoverIcon fontSize="small" />
             </IconButton>}
+          {/* A video's captions, made elsewhere, as a .vtt or .srt file
+              (roadmap row 231): one for each language. */}
+          {!busy && files.canCaptions &&
+            <IconButton
+              size="small"
+              component="label"
+              aria-label={i18n.t('videos:captions.add')}
+              title={i18n.t('videos:captions.add')}
+            >
+              <CaptionsIcon fontSize="small" />
+              <input
+                type="file"
+                accept={captionFiles.ACCEPT}
+                hidden
+                onChange={(event) => {
+                  files.addCaptions(event.target.files && event.target.files[0]);
+                  // eslint-disable-next-line no-param-reassign
+                  event.target.value = '';
+                }}
+              />
+            </IconButton>}
           {!busy &&
             <IconButton
               size="small"
@@ -175,6 +199,14 @@ const ShortWords = ({ composer, thread }) => {
               <CloseIcon fontSize="small" />
             </IconButton>}
         </Stack>}
+      {files.canCaptions && files.captions.length > 0 &&
+        <CaptionFiles
+          captions={files.captions}
+          maxBytes={captionFiles.maxFor(composer.goesToBluesky)}
+          onLanguage={files.captionLanguage}
+          onRemove={files.removeCaptions}
+          disabled={busy}
+        />}
       {/* An audio album's cover image, once chosen, as the post will show
           it (roadmap row 226): a sound alone shows it in its player. */}
       {files.isAlbum && files.coverUrl &&
