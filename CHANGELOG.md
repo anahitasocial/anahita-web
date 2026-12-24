@@ -19,6 +19,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   sent, where the post goes there.
 - A posted video's captions can be changed from its menu, Captions:
   tracks taken off and files added, saved together.
+- Administration has a Log tab, the moderation log: what every
+  administrator has done, newest first, by who and by kind, each in one
+  sentence. It needs Anahita Services with `GET /moderation-log`.
 
 ### Changed
 

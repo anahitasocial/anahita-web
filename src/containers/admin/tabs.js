@@ -69,12 +69,21 @@ const TABS = [
   {
     // Every person and group, for clearing out the ones nobody uses.
     // Super administrators only: what this tab is for is removing
-    // accounts for good, which an administrator may not do. Last, because
+    // accounts for good, which an administrator may not do. Late, because
     // it is the one tab most administrators never see.
     key: 'accounts',
     title: 'accounts:mTitle',
     canView: (viewer) => {
       return permissions.account.canBrowse(viewer);
+    },
+  },
+  {
+    // What every administrator has done (roadmap row 232), for every
+    // administrator: the record of the other tabs, so last.
+    key: 'log',
+    title: 'moderationLog:mTitle',
+    canView: (viewer) => {
+      return isAdmin(viewer);
     },
   },
 ];

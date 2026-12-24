@@ -25,6 +25,7 @@ import Invites from '../auth/Invites';
 import Accounts from './Accounts';
 import Reports from './Reports';
 import Scheduled from './Scheduled';
+import Log from './Log';
 
 import tabs from './tabs';
 
@@ -38,6 +39,7 @@ const PANELS = {
   invites: Invites,
   scheduled: Scheduled,
   accounts: Accounts,
+  log: Log,
 };
 
 // The administration area: one home for the pages only administrators

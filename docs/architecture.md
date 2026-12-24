@@ -441,6 +441,7 @@ failure is left to be seen.
 | Invites | `/admin/invites` | Administrators and super administrators |
 | Scheduled for deletion | `/admin/scheduled` | Super administrators only |
 | Accounts | `/admin/accounts` | Super administrators only |
+| Log | `/admin/log` | Administrators and super administrators |
 
 **Signup requests** (`containers/auth/SignupRequests`) is the approval
 queue, read fifty at a time as it is scrolled. Each request shows its email
@@ -461,6 +462,15 @@ in anahita-services' `docs/registration.md`, "Who may sign up".
 on its way out, people, groups, events and channels together, soonest first,
 each with its days left and a Settings button to restore it or remove it for
 good. It asks `GET /accounts` for the deleted of each kind.
+
+**Log** (`containers/admin/Log`) is the moderation log: what every
+administrator has done, newest first, read as it is scrolled, with two
+selects, who did it and the kind of action. Each entry is one sentence
+(`utils/moderationLog.js`, `moderationLog:actions`), what it was done to a
+link while it is there and its name alone once it is gone, with when and
+what else was kept under it. It asks `GET /moderation-log` and `GET
+/moderation-log/actors`; what is recorded is in anahita-services'
+`docs/moderation-log.md`.
 
 Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
