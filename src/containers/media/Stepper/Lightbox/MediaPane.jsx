@@ -63,6 +63,11 @@ ZoomButton.propTypes = {
 // size, as for any photo. Nothing for a post with neither.
 //
 // What it draws comes from usePortrait (`picture`) and useSwipe (`swipe`).
+// A video's width over its height, 16:9 when it is not known.
+export const ratioOf = (video) => {
+  return video.width && video.height ? video.width / video.height : 16 / 9;
+};
+
 const MediaPane = ({
   classes,
   medium,
@@ -160,18 +165,24 @@ const MediaPane = ({
       <Grid
         // Keyed, so that a video and a photo are never the same pane.
         key="video"
-        className={classes.mediaPane}
+        className={clsx(classes.mediaPane, immersive && classes.mediaPaneImmersive)}
         size={{ xs: 12, md: 8 }}
+        // On a mobile, the whole space between the bars is the video's, as
+        // a photo's is: the pane is a container, the video as wide as it or
+        // as tall, whichever comes first, its cog on the picture (the user,
+        // 2026-12-24).
+        sx={immersive ? { containerType: 'size' } : undefined}
       >
         <Box
           sx={{
-            width: '100%',
+            width: immersive ? `min(100cqw, calc(100cqh * ${ratioOf(medium.video)}))` : '100%',
+            mx: 'auto',
             // As tall as the pane at most, so a portrait video keeps its
             // controls in view (styles.js: the pane's two heights).
             '& video': {
               display: 'block',
               width: '100%',
-              maxHeight: { xs: '60vh', md: 'calc(100vh - 49px)' },
+              maxHeight: immersive ? '100cqh' : { xs: '60vh', md: 'calc(100vh - 49px)' },
               objectFit: 'contain',
             },
           }}

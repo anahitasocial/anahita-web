@@ -9,7 +9,6 @@ import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
-import SwipeableDrawer from '@mui/material/SwipeableDrawer';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -30,11 +29,24 @@ import summary from '../../../../utils/summary';
 import utils from '../../../../utils';
 import videos from '../../../../utils/videos';
 import { usePlaylist } from '../playlistContext';
-import useSheet from './useSheet';
 
 // How tall the list is at most before it scrolls within itself, so the
 // replies stay just under it.
 const LIST_HEIGHT = 320;
+
+// It meets the post under it at a line, as the post meets its tabs: no
+// space kept between them (the user, 2026-12-24).
+const UP_NEXT_CARD = {
+  borderBottom: 1,
+  borderColor: 'divider',
+  borderRadius: 0,
+};
+
+// Which is playing, of how many, "12 / 50"; nothing when none is.
+const positionOf = (list) => {
+  const index = list.ids.findIndex((id) => { return String(id) === String(list.currentId); });
+  return index < 0 ? '' : i18n.t('collections:playlist.position', { index: index + 1, total: list.ids.length });
+};
 
 // Who posted it, by name.
 const authorOf = (post) => {
@@ -83,10 +95,12 @@ const nextLine = (list) => {
     i18n.t('collections:playlist.last');
 };
 
-// Shuffle, and ✕ to stop playing, the light box closing.
-const Buttons = ({ list, children = null }) => {
+// Shuffle, and ✕: on the card it stops playing, the light box closing; on
+// a mobile it folds the list to its line, the light box's own ✕ being the
+// way to stop (the user, 2026-12-24).
+const Buttons = ({ list, children = null, onClose = null }) => {
   const shuffleLabel = i18n.t('collections:playlist.shuffle');
-  const stopLabel = i18n.t('collections:playlist.stop');
+  const stopLabel = i18n.t(onClose ? 'commons:close' : 'collections:playlist.stop');
   return (
     <Box sx={{ display: 'flex', alignItems: 'center' }}>
       <Tooltip title={shuffleLabel}>
@@ -101,7 +115,7 @@ const Buttons = ({ list, children = null }) => {
       </Tooltip>
       {children}
       <Tooltip title={stopLabel}>
-        <IconButton aria-label={stopLabel} onClick={list.stop}>
+        <IconButton aria-label={stopLabel} onClick={onClose || list.stop}>
           <CloseIcon />
         </IconButton>
       </Tooltip>
@@ -113,12 +127,14 @@ Buttons.propTypes = {
   list: PropTypes.object.isRequired,
   // Between the two: the card's fold.
   children: PropTypes.node,
+  // On a mobile: folds the list, in place of stopping.
+  onClose: PropTypes.func,
 };
 
 // The posts, numbered, each with its picture, its name, who posted it and
 // how long it plays, the one playing marked and kept in view; each played
 // when chosen.
-const Items = ({ list, maxHeight = null, onChosen = null }) => {
+const Items = ({ list, maxHeight = null }) => {
   const current = useRef(null);
   useEffect(() => {
     if (current.current && current.current.scrollIntoView) {
@@ -141,10 +157,7 @@ const Items = ({ list, maxHeight = null, onChosen = null }) => {
             ref={isCurrent ? current : null}
             selected={isCurrent}
             aria-current={isCurrent ? 'true' : undefined}
-            onClick={() => {
-              list.playAt(id);
-              if (onChosen) onChosen();
-            }}
+            onClick={() => { list.playAt(id); }}
             sx={{ gap: 1, py: 1 }}
           >
             <Typography variant="body2" color="text.secondary" sx={{ width: 24, flexShrink: 0, textAlign: 'right' }}>
@@ -165,7 +178,7 @@ const Items = ({ list, maxHeight = null, onChosen = null }) => {
               }}
             >
               {picture ?
-                <Box component="img" src={picture} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> :
+                <Box component="img" src={picture} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> :
                 <SoundIcon fontSize="small" />}
             </Box>
             <ListItemText
@@ -192,21 +205,19 @@ const Items = ({ list, maxHeight = null, onChosen = null }) => {
 Items.propTypes = {
   list: PropTypes.object.isRequired,
   maxHeight: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  // Told when one is chosen: the sheet closes.
-  onChosen: PropTypes.func,
 };
 
-// On a mobile, one line, "Up next" and what comes next, which opens the
-// list in a sheet (UpNextSheet), as Reply opens the replies.
-export const UpNextLine = ({ onOpen }) => {
+// On a mobile, Up next folded to one line, "Up next" and what comes next,
+// which opens the list again (UpNextPanel).
+export const UpNextLine = () => {
   const list = usePlaylist();
   if (!list) {
     return null;
   }
   return (
     <ButtonBase
-      onClick={onOpen}
-      aria-haspopup="dialog"
+      onClick={() => { list.fold(false); }}
+      aria-expanded="false"
       aria-label={`${i18n.t('collections:playlist.label')}: ${nextLine(list)}`}
       sx={{
         width: '100%',
@@ -225,76 +236,59 @@ export const UpNextLine = ({ onOpen }) => {
   );
 };
 
-UpNextLine.propTypes = {
-  onOpen: PropTypes.func.isRequired,
-};
-
-// The list in a sheet over the light box, on a mobile: the collection's
-// title, Shuffle and ✕ to stop, then its posts; one chosen plays and the
-// sheet closes. Pulled down or gone back from, it closes too.
-export const UpNextSheet = ({ open, onClose }) => {
+// On a mobile, the list open under the video, as it is when a playlist
+// starts, until ✕ folds it to its line (the user, 2026-12-24): the
+// collection's title, Shuffle and ✕, then its posts. `fill`: all the
+// height it is given, in the full-screen light box; else as tall as
+// LIST_HEIGHT at most, above the post.
+export const UpNextPanel = ({ fill = false }) => {
   const list = usePlaylist();
   if (!list) {
     return null;
   }
   return (
-    <SwipeableDrawer
-      anchor="bottom"
-      open={open}
-      onOpen={() => {}}
-      onClose={onClose}
-      disableSwipeToOpen
-      sx={{ zIndex: (theme) => { return theme.zIndex.modal + 1; } }}
-      slotProps={{
-        paper: {
-          'aria-label': i18n.t('collections:playlist.label'),
-          sx: {
-            maxHeight: '75dvh',
-            borderTopLeftRadius: (theme) => { return theme.shape.borderRadius * 2; },
-            borderTopRightRadius: (theme) => { return theme.shape.borderRadius * 2; },
-            pb: 'env(safe-area-inset-bottom)',
-          },
-        },
+    <Box
+      component="section"
+      aria-label={i18n.t('collections:playlist.label')}
+      sx={{
+        display: 'flex', flexDirection: 'column', minHeight: 0, flex: fill ? 1 : undefined,
       }}
     >
-      {/* The handle it is pulled down by. */}
-      <Box
-        aria-hidden
-        sx={{
-          position: 'absolute', top: 8, left: '50%', ml: -2, width: 32, height: 4, borderRadius: 2, bgcolor: 'divider',
-        }}
-      />
       <Box sx={{
-        display: 'flex', alignItems: 'center', gap: 1, pl: 2, pr: 1, pt: 2, flexShrink: 0,
+        display: 'flex', alignItems: 'center', gap: 1, pl: 2, pr: 1, pt: 1, flexShrink: 0,
       }}
       >
-        <Typography variant="subtitle1" component="h2" noWrap sx={{ flex: 1, minWidth: 0, fontWeight: 500 }}>
+        <Typography variant="subtitle1" component="h2" noWrap sx={{ minWidth: 0, fontWeight: 500 }}>
           {list.title}
         </Typography>
-        <Buttons list={list} />
+        {/* Which is playing, of how many, where nothing else says it: the
+            full-screen light box's bar does not (the user, 2026-12-24). */}
+        <Typography variant="body2" color="text.secondary" sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+          {fill && positionOf(list)}
+        </Typography>
+        <Box sx={{ flex: 1 }} />
+        <Buttons list={list} onClose={() => { list.fold(true); }} />
       </Box>
-      <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        {open && <Items list={list} onChosen={onClose} />}
+      <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', pb: 'env(safe-area-inset-bottom)' }}>
+        <Items list={list} maxHeight={fill ? null : LIST_HEIGHT} />
       </Box>
-    </SwipeableDrawer>
+    </Box>
   );
 };
 
-UpNextSheet.propTypes = {
-  open: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
+UpNextPanel.propTypes = {
+  fill: PropTypes.bool,
 };
 
 // Up next while a collection's playlist plays (roadmap row 245). On a wide
 // screen, a card at the top of the light box's side panel: the
 // collection's title, Shuffle, the list folded or not, and ✕ to stop;
 // under them its audio and video posts; folded, one line says what comes
-// next. Where the light box is stacked on a mobile, the line and its
-// sheet; the full-screen light box has them in its bar (Immersive.jsx).
+// next. Where the light box is stacked on a mobile, the list open or its
+// line; the full-screen light box has them itself (Immersive.jsx).
 const UpNext = () => {
   const list = usePlaylist();
   const isStacked = useMediaQuery(useTheme().breakpoints.down('md'));
-  const [isSheetOpen, setIsSheetOpen] = useSheet();
 
   if (!list) {
     return null;
@@ -302,12 +296,9 @@ const UpNext = () => {
 
   if (isStacked) {
     return (
-      <>
-        <Card component="section" aria-label={i18n.t('collections:playlist.label')} sx={{ mb: 2 }}>
-          <UpNextLine onOpen={() => { setIsSheetOpen(true); }} />
-        </Card>
-        <UpNextSheet open={isSheetOpen} onClose={() => { setIsSheetOpen(false); }} />
-      </>
+      <Card sx={UP_NEXT_CARD}>
+        {list.folded ? <UpNextLine /> : <UpNextPanel />}
+      </Card>
     );
   }
 
@@ -315,7 +306,7 @@ const UpNext = () => {
   const foldLabel = i18n.t(folded ? 'collections:playlist.showList' : 'collections:playlist.hideList');
 
   return (
-    <Card component="section" aria-label={i18n.t('collections:playlist.label')} sx={{ mb: 2 }}>
+    <Card component="section" aria-label={i18n.t('collections:playlist.label')} sx={UP_NEXT_CARD}>
       <CardHeader
         title={list.title}
         slotProps={{

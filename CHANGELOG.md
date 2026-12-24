@@ -32,6 +32,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - Add to collection and Add to timeline end with Done, which closes
   them; each tick is saved as it is made.
+- On a mobile, a video in the light box fills the whole space between
+  its bars, edge to edge when it is wide.
 - A feed's page says, in one line on a mobile, whose it is, or to its
   owner, who can see it; when it was made is no longer there.
 

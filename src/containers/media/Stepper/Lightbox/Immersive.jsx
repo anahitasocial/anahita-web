@@ -29,9 +29,10 @@ import i18n from '../../../../languages';
 import photoFiles from '../../../../utils/photoFiles';
 import utils from '../../../../utils';
 import warnings from '../../../../utils/warnings';
-import MediaPane from './MediaPane';
+import MediaPane, { ratioOf } from './MediaPane';
 import useSheet from './useSheet';
-import { UpNextLine, UpNextSheet } from './UpNext';
+import { UpNextLine, UpNextPanel } from './UpNext';
+import { usePlaylist } from '../playlistContext';
 import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
@@ -119,14 +120,16 @@ const Immersive = ({
   // Back closes it: the stepper's step in the history (useBackToClose).
   const close = handleClose;
   const [isSheetOpen, setIsSheetOpen] = useSheet(medium.id);
-  // A playlist's Up next (roadmap row 245): a line in the bar, its list in
-  // a sheet of its own, open while the playlist goes on.
-  const [isUpNextOpen, setIsUpNextOpen] = useSheet();
+  // A playlist's Up next (roadmap row 245): its list open under the video
+  // when it starts, the post's words and actions out of the way, until ✕
+  // folds it to a line in the bar (the user, 2026-12-24).
+  const list = usePlaylist();
+  const isListOpen = Boolean(list) && !list.folded;
 
   // The bars over the picture, shown until a tap hides them. Where there is
   // no picture, a video or words alone, they stay, above and below.
   const [showBars, setShowBars] = useState(true);
-  const overlay = picture.hasPortrait;
+  const overlay = picture.hasPortrait && !isListOpen;
   const bars = showBars || !overlay;
   // The words in two lines, or all of them, a tap apart; each post opens
   // on two.
@@ -306,7 +309,12 @@ const Immersive = ({
             sx={{
               position: overlay ? 'absolute' : 'relative',
               inset: overlay ? 0 : undefined,
-              flex: overlay ? undefined : 1,
+              flex: overlay || isListOpen ? 'none' : 1,
+              // With the list open, as tall as the video is at the full
+              // width, but no more than 40% of the screen.
+              height: isListOpen ?
+                `min(calc(100vw / ${medium.video ? ratioOf(medium.video) : 1}), 40dvh)` :
+                undefined,
               minHeight: 0,
               display: 'flex',
               alignItems: 'center',
@@ -336,7 +344,8 @@ const Immersive = ({
               onTap={onTap}
             />
           </Box>
-          {bars &&
+          {isListOpen && <UpNextPanel fill />}
+          {bars && !isListOpen &&
           <Box
             ref={wordsRef}
             sx={{
@@ -347,7 +356,7 @@ const Immersive = ({
               overflowY: 'auto',
             }}
           >
-            <UpNextLine onOpen={() => { setIsUpNextOpen(true); }} />
+            <UpNextLine />
             <Box sx={{
               display: 'flex', alignItems: 'center', gap: 1, px: 2, pt: 2,
             }}
@@ -412,8 +421,6 @@ const Immersive = ({
           </Box>}
         </Box>
       </ThemeProvider>
-      {/* In the reader's own colours, light or dark, over the lightbox. */}
-      <UpNextSheet open={isUpNextOpen} onClose={() => { setIsUpNextOpen(false); }} />
       {replies &&
       <SwipeableDrawer
         anchor="bottom"

@@ -5,7 +5,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
 
 import PlaylistContext from '../../playlistContext';
-import UpNext, { UpNextLine, nameOf } from '../UpNext';
+import UpNext, { UpNextLine, UpNextPanel, nameOf } from '../UpNext';
 
 const amos = { id: 9, name: 'Amos Burton', alias: 'amos' };
 const video = { id: 1, title: 'Ceres at dawn', author: amos, video: { duration: 65, poster: 'poster.jpg' } };
@@ -115,21 +115,45 @@ describe('Up next', () => {
     expect(box.textContent).toContain('Last in the list');
   });
 
-  // On a mobile, one line that opens the list in a sheet.
-  it('on a mobile, says what comes next in a line that opens the list', () => {
-    const onOpen = vi.fn();
+  // On a mobile, the list open under the video until ✕ folds it to a line,
+  // which opens it again.
+  const drawMobile = (part, extra = {}) => {
+    const value = {
+      title: 'Belt songs', ids: [1, 2, 3], byId: { 1: video, 2: sound, 3: album }, currentId: 1, folded: false, fold: vi.fn(), shuffle: vi.fn(), playAt: vi.fn(), stop: vi.fn(), ...extra,
+    };
     act(() => {
       root.render(
         <ThemeProvider theme={createTheme()}>
-          <PlaylistContext.Provider value={{ title: 'Belt songs', ids: [1, 2, 3], byId: { 1: video, 2: sound, 3: album }, currentId: 1 }}>
-            <UpNextLine onOpen={onOpen} />
+          <PlaylistContext.Provider value={value}>
+            {part}
           </PlaylistContext.Provider>
         </ThemeProvider>,
       );
     });
-    const line = box.querySelector('button[aria-haspopup="dialog"]');
+    return value;
+  };
+
+  it('on a mobile, folds the open list with ✕, not stopping', () => {
+    const value = drawMobile(<UpNextPanel fill />);
+    expect(box.querySelectorAll('.MuiListItemButton-root').length).toBe(3);
+    // Where it is in the list, the full-screen bar not saying it.
+    expect(box.querySelector('h2').parentNode.textContent).toContain('1 / 3');
+    expect(box.querySelector('img').getAttribute('loading')).toBe('lazy');
+    act(() => { box.querySelector('button[aria-label="Close"]').click(); });
+    expect(value.fold).toHaveBeenCalledWith(true);
+    expect(value.stop).not.toHaveBeenCalled();
+  });
+
+  it('above the post, says no position: the bar says it', () => {
+    drawMobile(<UpNextPanel />, { currentId: 2 });
+    expect(box.querySelector('h2').parentNode.textContent).not.toContain('2 / 3');
+  });
+
+  it('on a mobile, folded, says what comes next in a line that opens the list', () => {
+    const value = drawMobile(<UpNextLine />, { folded: true });
+    const line = box.querySelector('button[aria-expanded="false"]');
     expect(line.textContent).toBe('Up next: The drive humming on the Rocinante');
     act(() => { line.click(); });
-    expect(onOpen).toHaveBeenCalled();
+    expect(value.fold).toHaveBeenCalledWith(false);
   });
 });

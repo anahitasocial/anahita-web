@@ -130,5 +130,7 @@ export default {
     showList: 'Liste zeigen',
     hideList: 'Liste ausblenden',
     stop: 'Wiedergabe beenden',
+    // Which is playing, of how many: "12 / 50".
+    position: '{{index}} / {{total}}',
   },
 };
