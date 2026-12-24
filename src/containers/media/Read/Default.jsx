@@ -8,6 +8,7 @@ import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import CardContent from '@mui/material/CardContent';
@@ -15,6 +16,7 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import StepperIcon from '@mui/icons-material/ViewCarouselOutlined';
+import PlayIcon from '@mui/icons-material/PlayArrow';
 import PostActionsRow from '../../../components/PostActionsRow';
 import MediumType from '../../../proptypes/Medium';
 import ActorTitle from '../../../components/ActorTitle';
@@ -174,6 +176,22 @@ const MediumReadDefault = ({
       <StepperIcon fontSize="small" />
     </IconButton>
   ) : null;
+  // Its audio and video, played one after the other in the light box
+  // (roadmap row 245), at the left of the row: a collection's, never a
+  // timeline's, which has its own viewer.
+  const playButton = items && !collectionKinds.of(medium)?.dated &&
+    collectionPosts.playable.allIds.length > 0 ? (
+      <Button
+        size="small"
+        startIcon={<PlayIcon />}
+        onClick={() => {
+          setCollectionTab('posts');
+          collectionPosts.play();
+        }}
+      >
+        {i18n.t('collections:playlist.play')}
+      </Button>
+    ) : null;
   // Which posts, then how they are seen (the user, 2026-12-08): Narrow
   // first, a line, then the two views and the lightbox, the third way, at
   // the end.
@@ -339,8 +357,18 @@ const MediumReadDefault = ({
             {/* A collection's views, at the foot of its card, at the
                 right, as a profile's are (the user, 2026-12-07). */}
             {/* A photo post's, there too. */}
-            {(switcher || photoSwitcher) &&
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
+            {/* A collection's Play all at the left of it. */}
+            {(playButton || switcher || photoSwitcher) &&
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: playButton ? 'space-between' : 'flex-end',
+                gap: 1,
+                mt: 2,
+              }}
+            >
+              {playButton}
               {switcher || photoSwitcher}
             </Box>}
           </CardContent>

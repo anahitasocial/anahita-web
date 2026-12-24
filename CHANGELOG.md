@@ -22,6 +22,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Administration has a Log tab, the moderation log: what every
   administrator has done, newest first, by who and by kind, each in one
   sentence. It needs Anahita Services with `GET /moderation-log`.
+- A collection with audio or video has Play all: its audio and video
+  posts play one after the other in the light box, each moving on when
+  it ends; photos and text are left out.
 
 ### Changed
 

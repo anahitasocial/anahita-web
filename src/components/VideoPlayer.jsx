@@ -35,6 +35,7 @@ const SizedPlayer = ({
   video,
   title,
   autoPlay = false,
+  onEnded = null,
 }) => {
   const files = useMemo(() => {
     return videos.filesOf(video);
@@ -95,6 +96,13 @@ const SizedPlayer = ({
   const handleLoaded = () => {
     const node = element.current;
     const from = resume.current;
+    // Asked to start by itself (a playlist's, row 245): started here, once
+    // it is loaded, as the attribute alone does not always.
+    if (node && !from && autoPlay && node.paused) {
+      node.play().catch(() => {
+        // The browser would not start it by itself. The button is there.
+      });
+    }
     if (!node || !from) {
       return;
     }
@@ -124,6 +132,7 @@ const SizedPlayer = ({
           autoPlay={autoPlay}
           preload={resume.current || autoPlay ? 'auto' : 'metadata'}
           onLoadedMetadata={handleLoaded}
+          onEnded={onEnded || undefined}
           sx={{
             display: 'block',
             width: '100%',
@@ -221,6 +230,7 @@ SizedPlayer.propTypes = {
   }).isRequired,
   title: PropTypes.string.isRequired,
   autoPlay: PropTypes.bool,
+  onEnded: PropTypes.func,
 };
 
 const VideoPlayer = ({
@@ -229,6 +239,8 @@ const VideoPlayer = ({
   // Started at once: a video from elsewhere whose play was pressed before
   // it was here (components/VideoElsewhere.jsx).
   autoPlay = false,
+  // Told when it has played to its end: a playlist's next (row 245).
+  onEnded = null,
 }) => {
   if (!video) {
     return null;
@@ -236,7 +248,7 @@ const VideoPlayer = ({
   if (videos.isLoop(video)) {
     return <LoopingClip video={video} title={title} />;
   }
-  return <SizedPlayer video={video} title={title} autoPlay={autoPlay} />;
+  return <SizedPlayer video={video} title={title} autoPlay={autoPlay} onEnded={onEnded} />;
 };
 
 VideoPlayer.propTypes = {
@@ -252,6 +264,7 @@ VideoPlayer.propTypes = {
   }),
   title: PropTypes.string,
   autoPlay: PropTypes.bool,
+  onEnded: PropTypes.func,
 };
 
 export default VideoPlayer;

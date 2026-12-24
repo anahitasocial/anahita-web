@@ -120,4 +120,8 @@ export default {
     beside: 'Nebeneinander',
     masonry: 'Mosaik',
   },
+  // A collection's audio and video, played in turn (roadmap row 245).
+  playlist: {
+    play: 'Alle abspielen',
+  },
 };

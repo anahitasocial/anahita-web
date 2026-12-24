@@ -17,6 +17,7 @@ import TimelineList from './TimelineList';
 import TimelineViewer from './TimelineViewer';
 import InCollection from './inCollection';
 import { announceItemsChanged } from './itemsChanged';
+import PlaylistContext from '../media/Stepper/playlistContext';
 
 // The posts in a collection, in its order (roadmap row 66), each as its own
 // card, in the masonry the other lists use. Each is shown only to somebody
@@ -48,15 +49,51 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
       byId: Object.fromEntries(list.map((item) => { return [item.id, item]; })),
     };
   }, [shown]);
+  // While its playlist plays (roadmap row 245), the light box steps
+  // through its audio and video posts alone, in the order they play.
+  const playing = posts ? posts.playing : null;
+  const playable = posts ? posts.playable : null;
+  const played = useMemo(() => {
+    if (!playing || !playable) {
+      return null;
+    }
+    return {
+      allIds: playing.order.filter((id) => { return playable.byId[id]; }),
+      byId: playable.byId,
+    };
+  }, [playing, playable]);
+  const stepped = played || given;
 
   // A post taken out, or narrowed away, while the light box shows it closes
   // the light box; not before the posts are read, for an address that
   // opens it on one.
   useEffect(() => {
-    if (items && viewing && !given.byId[viewing]) {
+    if (items && viewing && !stepped.byId[viewing]) {
       setViewing(null);
     }
-  }, [items, viewing, given]);
+  }, [items, viewing, stepped]);
+
+  const playlistValue = useMemo(() => {
+    return played ? {
+      title: collection.title || '',
+      ids: played.allIds,
+      byId: played.byId,
+      currentId: viewing,
+      shuffled: playing.shuffled,
+      // The next, when the one playing has played to its end; none after
+      // the last: a playlist does not go round again.
+      ended: () => {
+        const at = played.allIds.findIndex((id) => { return String(id) === String(viewing); });
+        const next = at > -1 ? played.allIds[at + 1] : undefined;
+        if (next !== undefined) {
+          setViewing(next);
+        }
+      },
+      playAt: (id) => { setViewing(id); },
+      shuffle: posts.shuffle,
+      stop: () => { setViewing(null); },
+    } : null;
+  }, [played, viewing, collection.title]);
 
   // A post's own card, opening the light box.
   const card = (item) => {
@@ -97,19 +134,21 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
             onView={(id) => { setViewing(id); }}
             onClose={() => { setViewing(null); }}
           />}
-        {viewing && given.byId[viewing] && !dated &&
+        {viewing && stepped.byId[viewing] && !dated &&
+        <PlaylistContext.Provider value={playlistValue}>
           <Stepper
             mediumId={viewing}
             startFile={viewingPhoto}
             onStep={(id, at) => { setViewing(id, at); }}
-            items={given}
+            items={stepped}
             origin={collection.title || ''}
             // Edit in its ⋮ saves the post through its own kind, then the
             // collection's posts are read again.
             onEdited={() => { announceItemsChanged(collection.id); }}
             open
             handleClose={() => { setViewing(null); }}
-          />}
+          />
+        </PlaylistContext.Provider>}
         {dated &&
           <TimelineList
             posts={shown}

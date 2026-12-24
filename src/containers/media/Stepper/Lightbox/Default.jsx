@@ -9,6 +9,7 @@ import { useTheme } from '@mui/material/styles';
 import MediumType from '../../../../proptypes/Medium';
 import photoFiles from '../../../../utils/photoFiles';
 import { useWarning } from '../../../../components/WarningCover';
+import usePlaylistAudio from './usePlaylistAudio';
 import Details from './Details';
 import Immersive from './Immersive';
 import MediaPane from './MediaPane';
@@ -60,6 +61,7 @@ const MediumStepperLightboxDefault = ({
   // Its content warning (row 122): a veil over the picture, its words
   // blurred, until View; each post of the theatre behind its own.
   const warned = useWarning(medium);
+  usePlaylistAudio(medium, warned.hidden);
 
   const picture = usePortrait({ medium, fileIndex });
   const swipe = useSwipe({

@@ -120,4 +120,8 @@ export default {
     beside: 'Side by side',
     masonry: 'Masonry',
   },
+  // A collection's audio and video, played in turn (roadmap row 245).
+  playlist: {
+    play: 'Play all',
+  },
 };

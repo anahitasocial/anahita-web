@@ -24,6 +24,7 @@ import photoFiles from '../../../../utils/photoFiles';
 import StepButton, { labelOf } from './StepButton';
 import useFullScreen, { tooltipInFullScreen } from './useFullScreen';
 import { isTypingTarget } from './useAlone';
+import { usePlaylist } from '../playlistContext';
 
 // How long the mouse is still before what is over a picture alone fades.
 const IDLE_AFTER = 2500;
@@ -83,6 +84,7 @@ const MediaPane = ({
   // On a mobile (Immersive.jsx) the screen is the picture's: a tap is the
   // lightbox's to answer, and what is over the picture is in its bars.
   const immersive = Boolean(onTap);
+  const playlist = usePlaylist();
   const {
     hasPortrait,
     src,
@@ -174,7 +176,14 @@ const MediaPane = ({
             },
           }}
         >
-          <VideoPlayer video={medium.video} title={medium.title} />
+          <VideoPlayer
+            video={medium.video}
+            title={medium.title}
+            // In a playlist (row 245), it starts by itself, unless a
+            // content warning is over it, and the next follows its end.
+            autoPlay={Boolean(playlist) && !warned.hidden}
+            onEnded={playlist ? playlist.ended : null}
+          />
         </Box>
         {/* Its content warning over it (row 122), for each post. */}
         <WarningVeil state={warned} />

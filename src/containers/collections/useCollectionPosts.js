@@ -5,6 +5,7 @@ import {
 } from 'react';
 
 import apis from '../../api';
+import playlist from '../../utils/playlist';
 import utils from '../../utils';
 import { ITEMS_CHANGED, announceItemsCounted } from './itemsChanged';
 import useLightboxParam from '../media/useLightboxParam';
@@ -84,6 +85,9 @@ const useCollectionPosts = (collection, enabled = true, inAddress = true) => {
     });
   }, [tags]);
   const shown = useMemo(() => { return narrow(items, chosen); }, [items, chosen]);
+  // Its playlist (roadmap row 245): the audio and video posts of those
+  // that stay, as the light box takes them.
+  const playable = useMemo(() => { return playlist.of(shown); }, [shown]);
   // The post open in the light box, if any, and which of its photos.
   const lightbox = useLightboxParam(enabled && inAddress);
   const viewing = enabled ? lightbox.id : null;
@@ -93,6 +97,34 @@ const useCollectionPosts = (collection, enabled = true, inAddress = true) => {
     } else {
       lightbox.close();
     }
+  };
+  // While it plays, the order its posts play in, and whether shuffled; null
+  // when the light box steps through every post, as it always has. Closing
+  // the light box ends it. Kept here alone, not in the address.
+  const [playing, setPlaying] = useState(null);
+  useEffect(() => {
+    if (!viewing && playing) {
+      setPlaying(null);
+    }
+  }, [viewing]);
+  // Plays them from the first, or from the one given.
+  const play = (fromId = null) => {
+    const order = playable.allIds;
+    if (order.length === 0) {
+      return;
+    }
+    setPlaying({ order, shuffled: false });
+    setViewing(fromId || order[0]);
+  };
+  // Shuffled from the one playing on, or back in the collection's order.
+  const shuffle = (on) => {
+    setPlaying((current) => {
+      if (!current) {
+        return current;
+      }
+      const order = on ? playlist.shuffled(playable.allIds, viewing) : playable.allIds;
+      return { order, shuffled: Boolean(on) };
+    });
   };
 
   return {
@@ -104,6 +136,10 @@ const useCollectionPosts = (collection, enabled = true, inAddress = true) => {
     viewing,
     viewingPhoto: lightbox.photo,
     setViewing,
+    playable,
+    playing,
+    play,
+    shuffle,
     // Whether there is anything to narrow: more than one post, and a tag.
     narrowable: Boolean(items) && items.length > 1 && hasTags(tags),
   };
