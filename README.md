@@ -27,9 +27,9 @@ use it to run the installation.
 
 ## Part of the fediverse
 
-An Anahita site is not an island. It speaks to the two open social networks,
-each in its own protocol, and people take part in both without leaving the
-site they are on.
+An Anahita server is not an island. It speaks to the two networks of the
+decentralized and federated social web, each in its own protocol, and people
+take part in both without leaving the server they are on.
 
 | | The fediverse | Bluesky |
 | --- | --- | --- |
