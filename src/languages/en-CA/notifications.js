@@ -59,6 +59,8 @@ export default {
   moderatedProfileDeletedProfile: 'The administrators deleted <2>{{target}}</2>',
   moderatedProfileArchived: 'The administrators archived <2>{{target}}</2>',
   decisionWhy: 'Reason: {{why}}',
+  removedByGroup: '<0>{{subject}}</0> removed your post “{{object}}”',
+  removedByGroupUntitled: '<0>{{subject}}</0> removed your post',
   // An appeal of such a decision answered (row 158).
   appealAnswered: 'The administrators answered your appeal',
   appealAccepted: 'The administrators accepted your appeal and undid their decision',
@@ -91,6 +93,7 @@ export default {
       posts: 'New posts from what you follow',
       events: 'Events you answered or look after',
       invitations: 'Invitations and administration',
+      removals: 'Posts removed from groups and events',
     },
   },
   seeAll: 'See all',

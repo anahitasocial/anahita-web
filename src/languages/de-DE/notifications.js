@@ -59,6 +59,8 @@ export default {
   moderatedProfileDeletedProfile: 'Die Administratoren haben <2>{{target}}</2> gelöscht',
   moderatedProfileArchived: 'Die Administratoren haben <2>{{target}}</2> archiviert',
   decisionWhy: 'Grund: {{why}}',
+  removedByGroup: '<0>{{subject}}</0> hat deinen Beitrag „{{object}}“ entfernt',
+  removedByGroupUntitled: '<0>{{subject}}</0> hat deinen Beitrag entfernt',
   // An appeal of such a decision answered (row 158).
   appealAnswered: 'Die Administratoren haben auf deinen Einspruch geantwortet',
   appealAccepted: 'Die Administratoren haben deinen Einspruch angenommen und ihre Entscheidung rückgängig gemacht',
@@ -91,6 +93,7 @@ export default {
       posts: 'Neue Beiträge von dem, dem du folgst',
       events: 'Veranstaltungen, auf die du geantwortet hast oder die du betreust',
       invitations: 'Einladungen und Verwaltung',
+      removals: 'Aus Gruppen und Veranstaltungen entfernte Beiträge',
     },
   },
   seeAll: 'Alle ansehen',

@@ -28,6 +28,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   each with the decision, its reason and the person's words, and Reject
   and Accept, with a note the person is told. Open appeals count in the
   Administration menu's number.
+- The bell tells a person when a group's admins or an event's hosts
+  removed their post, here or on another server, with the reason a group
+  elsewhere gave. Settings › Notifications has a ninth choice for it,
+  Posts removed from groups and events.
 
 ### Changed
 

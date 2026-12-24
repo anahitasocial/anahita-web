@@ -59,6 +59,8 @@ export default {
   moderatedProfileDeletedProfile: 'Los administradores eliminaron <2>{{target}}</2>',
   moderatedProfileArchived: 'Los administradores archivaron <2>{{target}}</2>',
   decisionWhy: 'Motivo: {{why}}',
+  removedByGroup: '<0>{{subject}}</0> quitó tu publicación “{{object}}”',
+  removedByGroupUntitled: '<0>{{subject}}</0> quitó tu publicación',
   // An appeal of such a decision answered (row 158).
   appealAnswered: 'Los administradores respondieron tu apelación',
   appealAccepted: 'Los administradores aceptaron tu apelación y deshicieron su decisión',
@@ -91,6 +93,7 @@ export default {
       posts: 'Publicaciones nuevas de lo que sigues',
       events: 'Eventos que respondiste o administras',
       invitations: 'Invitaciones y administración',
+      removals: 'Publicaciones quitadas de grupos y eventos',
     },
   },
   seeAll: 'Ver todas',

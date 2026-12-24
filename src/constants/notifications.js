@@ -55,6 +55,11 @@ const KINDS = [
   // The administrators answered the reader's appeal of such a decision:
   // the decision comes with it, with the answer (`appeal`, `appealNote`).
   'appeal_answered',
+  // A group's admins, or an event's hosts, removed the reader's post or
+  // reply from it, here or on another server (anahita-services row 158,
+  // item 9): the removal comes with it (`removal`), with the post's
+  // opening words and, from another server, why. Not appealed here.
+  'removed_by_group',
   // The administrators gave the reader's post a content warning
   // (anahita-services row 122, phase 4): before row 158, and still when the
   // administrator is an admin of the group the post is in.

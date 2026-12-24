@@ -159,4 +159,30 @@ describe('a decision, told', () => {
       id: 13, action: 'post-deleted', appeal: 'accepted', targetName: 'Qapla',
     })[0]).toBe('The administrators accepted your appeal: your post “Qapla” is back, on this server only');
   });
+
+  // A group's removal (row 158, item 9): the group, the post's words, and
+  // why, when a group of another server said.
+  const removed = (removal) => {
+    const notification = {
+      type: 'removed_by_group',
+      subject: rocinante,
+      object: { id: removal.id, type: 'group-removal' },
+      target: rocinante,
+      removal,
+    };
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <NotificationMessage notification={notification} />
+        </MemoryRouter>,
+      );
+    });
+    return [box.textContent, decisionWhy(notification), box.querySelectorAll('a').length];
+  };
+
+  it('says which group removed a post, and why', () => {
+    expect(removed({ id: 16, targetName: 'Burn the Ring', reason: 'Off topic' }))
+      .toEqual(['Rocinante removed your post “Burn the Ring”', 'Reason: Off topic', 1]);
+    expect(removed({ id: 17 })).toEqual(['Rocinante removed your post', '', 1]);
+  });
 });

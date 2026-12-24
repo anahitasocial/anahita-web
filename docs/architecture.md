@@ -2004,15 +2004,21 @@ emailed.
    read and See all. Following a link in it reads that one and closes it. On
    a mobile the bell goes to the page.
 5. **What one is told about** is a person's own Notifications section in
-   settings (`actors/Settings/NotificationChoices.jsx`): eight kinds of
-   thing, on or off, each saved as it is switched.
+   settings (`actors/Settings/NotificationChoices.jsx`): nine kinds of
+   thing, as the server lists them, on or off, each saved as it is
+   switched; the ninth, `removals`, is for posts removed from groups and
+   events.
 6. **The list** is `containers/notifications/Browse/`. Each kind has its
    words in `notifications` (`notifications:replyAdd` for `reply_add`), and
    `constants/notifications.js` lists the kinds the services send, which a
    test keeps in step with the words; a kind the app does not know says
    `notifications:other`. A decision of the administrators (`moderated`)
    is said from the decision it carries, with its reason under it, and an
-   appeal's answer (`appeal_answered`) with the administrator's note. Its
+   appeal's answer (`appeal_answered`) with the administrator's note. A
+   post a group's admins or an event's hosts removed (`removed_by_group`)
+   is named by the opening words its `removal` carries, not linked, the
+   group first, with the reason a group on another server gave under it
+   (anahita-services row 158, item 9). Its
    links stay in the app, unread is said in
    words to a screen reader, and the next page begins after what is on the
    page, so deleting one skips nothing.

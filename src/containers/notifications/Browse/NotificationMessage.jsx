@@ -72,11 +72,34 @@ const decided = (notification) => {
   };
 };
 
+// A post a group's admins, or an event's hosts, removed (anahita-services
+// row 158, item 9), told as `removed_by_group` with the removal: the group
+// is its subject, and the post is named by its opening words, not linked,
+// being gone.
+const removed = (notification) => {
+  const removal = notification.type === 'removed_by_group' && notification.removal;
+  if (!removal) {
+    return null;
+  }
+  return {
+    key: removal.targetName ?
+      'notifications:removedByGroup' :
+      'notifications:removedByGroupUntitled',
+    object: {},
+    objectName: removal.targetName || '',
+  };
+};
+
 // Why, as the administrator said it: the rule and their words, either, or
 // nothing.
 //
-// For an appeal answered, what the administrator said with the answer.
+// For an appeal answered, what the administrator said with the answer; for
+// a removal, why, as a group of another server said it.
 export const decisionWhy = (notification) => {
+  if (notification.type === 'removed_by_group') {
+    const reason = notification.removal && notification.removal.reason;
+    return reason ? i18n.t('notifications:decisionWhy', { why: reason }) : '';
+  }
   const decision = ['moderated', 'appeal_answered'].includes(notification.type) &&
     notification.decision;
   if (!decision) {
@@ -104,7 +127,7 @@ const NotificationMessage = ({ notification }) => {
   const objectName = filter.action === wordFilters.WARN ?
     i18n.t('warnings:filtered', { name: filter.names }) :
     getStoryObjectName(notification) || '';
-  const decision = decided(notification);
+  const decision = decided(notification) || removed(notification);
   const object = decision ? decision.object : notification.object || {};
   const target = notification.target || {};
   const targetName = target.id ? (target.title || getActorName(target)) :
