@@ -3,8 +3,10 @@ import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
 import List from '@mui/material/List';
@@ -454,6 +456,13 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
               </ListItem>}
           </List>}
       </DialogContent>
+      {/* Each tick is saved as it is made: Done only closes it, a button
+          alone at the right, its own size (the user, 2026-12-24). */}
+      <DialogActions>
+        <Button variant="contained" onClick={onClose}>
+          {i18n.t('actions:done')}
+        </Button>
+      </DialogActions>
     </Dialog>
   );
 };
