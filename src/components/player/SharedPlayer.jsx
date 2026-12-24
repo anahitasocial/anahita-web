@@ -33,6 +33,9 @@ const SharedPlayer = ({ children }) => {
   // Set when something is chosen: it plays once its file is in place.
   const playWhenSet = useRef(false);
   const startAt = useRef(0);
+  // Told when a post has played to its end, an album after its last
+  // recording: a playlist (roadmap row 245) goes on to its next.
+  const endListeners = useRef(new Set());
 
   const recordings = now ? audioFiles.recordingsOf(now.audio) : [];
   const current = now && (recordings.length > 0 ?
@@ -152,6 +155,12 @@ const SharedPlayer = ({ children }) => {
     seek(0);
   };
 
+  // Listens for a post played to its end; returns how to stop listening.
+  const whenPostEnds = (listener) => {
+    endListeners.current.add(listener);
+    return () => { endListeners.current.delete(listener); };
+  };
+
   const close = () => {
     const sound = element.current;
     if (sound) {
@@ -232,6 +241,7 @@ const SharedPlayer = ({ children }) => {
     next,
     previous,
     close,
+    whenPostEnds,
     // Where the post is: its page, for the bar's name.
     pageOf: (post) => { return utils.node.getURL(post); },
   };
@@ -254,6 +264,7 @@ const SharedPlayer = ({ children }) => {
               setTime(0);
               played.current = [now.at];
               audioPlayer.stopped(element.current);
+              [...endListeners.current].forEach((listener) => { listener(now.post); });
             }
           }}
           onTimeUpdate={(event) => { setTime(event.currentTarget.currentTime); }}

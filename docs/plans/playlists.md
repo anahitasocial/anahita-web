@@ -69,9 +69,12 @@ Settled with the user on 2026-12-24.
 
 ## Items
 
-1. **The queue.** The shared player holds a list of posts, not one: the
-   next of an audio album's recordings, then the next post; shuffled, each
-   once. A video ending in the light box asks it for the next item.
+1. **The queue.** The playlist's posts (`utils/playlist.js`): those that
+   play, in the collection's order, shuffled from the one playing on, and
+   how long each plays. The light box steps through them as it steps
+   through any list; the shared player says when a post has played to its
+   end (`whenPostEnds`), an album after its last recording, and a video
+   ending in the light box does the same, for the next to begin.
 2. **Play and the light box.** Play on a collection that has audio or
    video; the light box opened on the first, stepping through the
    playlist; a video playing on its own and moving on when it ends.
@@ -93,7 +96,7 @@ of videos, recordings and an audio album.
 | Item | Done | Notes |
 | --- | --- | --- |
 | Design | ✅ | The user, 2026-12-24 |
-| 1. The queue | ⬜ | |
+| 1. The queue | ✅ | 2026-12-24 |
 | 2. Play and the light box | ⬜ | |
 | 3. Up next on a wide screen | ⬜ | |
 | 4. Up next on a mobile | ⬜ | |

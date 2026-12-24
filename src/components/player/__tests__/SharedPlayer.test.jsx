@@ -7,7 +7,7 @@ import { vi } from 'vitest';
 
 import AudioPlayer from '../../AudioPlayer';
 import NowPlaying from '../NowPlaying';
-import SharedPlayer from '../SharedPlayer';
+import SharedPlayer, { useSharedPlayer } from '../SharedPlayer';
 
 const post = {
   id: 7,
@@ -117,5 +117,35 @@ describe('the app\'s one player', () => {
     });
     act(() => { box.querySelector('button[aria-label^="Play"]').click(); });
     expect(bar().querySelector('img').getAttribute('src')).toContain('/videos/7/files/cover.jpg');
+  });
+
+  // A playlist (roadmap row 245) goes on when a post has played to its
+  // end: an album after its last recording, not after each one.
+  it('tells when a post has played to its end', () => {
+    const ended = vi.fn();
+    const Listener = () => {
+      const shared = useSharedPlayer();
+      React.useEffect(() => { return shared.whenPostEnds(ended); }, []);
+      return null;
+    };
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>
+            <SharedPlayer>
+              <AudioPlayer audio={post.audio} post={post} title={post.title} />
+              <Listener />
+            </SharedPlayer>
+          </ThemeProvider>
+        </MemoryRouter>,
+      );
+    });
+    act(() => { box.querySelector('button[aria-label^="Play"]').click(); });
+    act(() => { audios()[0].dispatchEvent(new Event('ended')); });
+    expect(ended).not.toHaveBeenCalled();
+    expect(audios()[0].getAttribute('src')).toContain('audio-2.m4a');
+    act(() => { audios()[0].dispatchEvent(new Event('ended')); });
+    expect(ended).toHaveBeenCalledTimes(1);
+    expect(ended.mock.calls[0][0].id).toBe(7);
   });
 });
