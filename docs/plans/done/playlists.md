@@ -50,9 +50,10 @@ Settled with the user on 2026-12-24.
    playing marked. It scrolls within its own height, so the replies stay
    just under it, and folds to one line, "Up next" and the next title, to
    give them more room. Any item in it is tapped to play from there.
-5. **On a mobile,** a line above the writer in the full-screen light box,
-   "Up next" with the next title and "3 / 12", opens the list in a sheet,
-   as Reply opens the replies. Swiping moves through the playlist.
+5. **On a mobile,** the list is open under the video when the playlist
+   starts, as on the best-known video sites; ✕ folds it to a line, "Up
+   next" and the next title, which opens it again (the user, 2026-12-24).
+   Swiping moves through the playlist.
 6. **Each moves on by itself:** a video when it ends, an audio post or
    album after its last recording. The arrows, the keyboard and the swipe
    step through the playlist alone while it plays.
@@ -80,8 +81,8 @@ Settled with the user on 2026-12-24.
    playlist; a video playing on its own and moving on when it ends.
 3. **Up next on a wide screen.** The card in the side panel, folded and
    open, with Shuffle, ✕ and the list; the keyboard.
-4. **Up next on a mobile.** The line in the full-screen light box and its
-   sheet.
+4. **Up next on a mobile.** The list open under the video, folded to a
+   line by ✕.
 5. **Words and docs.** Every string in the five bases; `docs/architecture.md`;
    anahita-services `docs/collections.md` and `docs/features.md`
    ("Playlists", yes); the videothèque recipe's "Still to come" line;
@@ -97,7 +98,7 @@ of videos, recordings and an audio album.
 | --- | --- | --- |
 | Design | ✅ | The user, 2026-12-24 |
 | 1. The queue | ✅ | 2026-12-24 |
-| 2. Play and the light box | ✅ | 2026-12-24: Play all at the left of the row at the foot of the card; a video started by the player itself once loaded, as the attribute alone did not start it |
+| 2. Play and the light box | ✅ | 2026-12-24: Play all, a play button after the light box's at the foot of the card, on a mobile too (the user, after trying a labelled button at the left); a video started by the player itself once loaded, as the attribute alone did not start it |
 | 3. Up next on a wide screen | ✅ | 2026-12-24: where one is left to the light box's bar, which says it already; a post with no title or words named by its first recording |
-| 4. Up next on a mobile | ✅ | 2026-12-24: in the full-screen light box and in the stacked one, a sound with no picture; the sheet keeps its step in the history, as the replies' does (`useSheet.js`) |
-| 5. Words and docs | ⬜ | |
+| 4. Up next on a mobile | ✅ | 2026-12-24: in the full-screen light box and in the stacked one, a sound with no picture; first a sheet, then, the same day, the list open under the video until ✕ folds it to a line (the user) |
+| 5. Words and docs | ✅ | 2026-12-24: anahita-services `docs/collections.md` (Playing a collection) and `docs/features.md` (Playlists, and Subtitles and captions, missed at row 231, yes); the test posts deleted. At the web release that brings it: the videothèque's "Still to come", anahita.io, and FediDB with captions and the moderation log in one request |
