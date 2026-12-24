@@ -7,6 +7,7 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import AlbumIcon from '@mui/icons-material/CollectionsOutlined';
 import Timeline from '@mui/lab/Timeline';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
@@ -20,6 +21,8 @@ import { nameOf, pictureOf } from './ArrangeDialog';
 import { AddedBy } from '../../components/WrittenBy';
 import TimelineItemMenu from './TimelineItemMenu';
 import PostDate from '../../components/PostDate';
+import i18n from '../../languages';
+import photoFiles from '../../utils/photoFiles';
 import utils from '../../utils';
 
 // The lines a post's name may take in its card before it is cut short.
@@ -84,17 +87,38 @@ export const TimelineCard = ({
         }}
       >
         {picture &&
-          <Box
-            component="img"
-            src={picture}
-            alt=""
-            loading="lazy"
-            sx={stacked ? {
-              width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block',
-            } : {
-              width: size, height: size, objectFit: 'cover', flexShrink: 0, display: 'block',
-            }}
-          />}
+          <Box sx={{ position: 'relative', flexShrink: 0, ...(stacked ? { width: '100%' } : {}) }}>
+            <Box
+              component="img"
+              src={picture}
+              alt=""
+              loading="lazy"
+              sx={stacked ? {
+                width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block',
+              } : {
+                width: size, height: size, objectFit: 'cover', display: 'block',
+              }}
+            />
+            {/* An album, marked as on a profile's slides: its first photo
+                stands for the rest, which the light box steps through (the
+                user, 2026-12-24). On the card's outer corner, away from
+                its ⋮. */}
+            {photoFiles.countOf(post) > 1 &&
+              <AlbumIcon
+                titleAccess={i18n.t('photos:slides.album')}
+                sx={{
+                  position: 'absolute',
+                  top: 8,
+                  [flip && !stacked ? 'right' : 'left']: 8,
+                  boxSizing: 'content-box',
+                  fontSize: 14,
+                  p: 0.5,
+                  borderRadius: '12px',
+                  color: 'common.white',
+                  bgcolor: 'rgba(0, 0, 0, 0.6)',
+                }}
+              />}
+          </Box>}
         <Box
           sx={{
             p: 2,

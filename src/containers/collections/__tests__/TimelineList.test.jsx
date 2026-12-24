@@ -78,6 +78,32 @@ describe('a timeline in one column', () => {
     act(() => { items[1].querySelector('button').click(); });
     expect(onOpen).toHaveBeenCalledWith(2);
   });
+
+  it('marks an album with the stacked-photos icon, and a single photo with none', () => {
+    const photo = 'node.medium.photo-service.photo.v1';
+    const portraitUrls = { medium: { url: 'https://social.example/rocinante.jpg' } };
+    const shots = [
+      {
+        id: 3, type: photo, alias: 'eros', title: 'Eros', portraitUrls, files: [{}, {}, {}], dated: { date: '2350', precision: 'year' },
+      },
+      {
+        id: 4, type: photo, alias: 'ganymede', title: 'Ganymede', portraitUrls, files: [{}], dated: { date: '2351', precision: 'year' },
+      },
+    ];
+    act(() => {
+      root.render(
+        <Provider store={createStore(() => { return { session: { viewer: null } }; })}>
+          <ThemeProvider theme={createTheme()}>
+            <TimelineList posts={shots} onOpen={() => {}} />
+          </ThemeProvider>
+        </Provider>,
+      );
+    });
+
+    const items = [...box.querySelectorAll('.MuiTimelineItem-root')];
+    expect(items[0].querySelector('svg title').textContent).toBe('Several photos');
+    expect(items[1].querySelector('svg title')).toBe(null);
+  });
 });
 
 describe('a post in a timeline, edited', () => {

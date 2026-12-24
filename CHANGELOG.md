@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- A timeline's card marks an album with the stacked-photos icon, as a
+  profile's photos do.
+
 ## v1.15.0 Birth, 2026-12-24
 
 Works with Anahita Services v1.18.4 or later: captions and the moderation

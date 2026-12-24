@@ -2193,7 +2193,9 @@ square beside its caption (160 pixels in the Timeline view on a wide
 screen, 120 in Side by side, 96 on a mobile, cropped from the photo's medium size, for the
 squares of photos brought from the PHP site are only 100 pixels), whole and with its lines, or else what the
 post is called, cut at three lines, so that the events are followed at
-a glance (the user, 2026-12-08). A card pressed opens the timeline's own
+a glance (the user, 2026-12-08). An album is marked on its square, in the corner away from
+the card's ⋮, with the stacked-photos icon a profile's photos carry (the
+user, 2026-12-24). A card pressed opens the timeline's own
 light box, a carousel (`collections/TimelineViewer.jsx`): on the stage,
 the card on show, its picture at 480 pixels where the window is tall
 enough, else 320, its caption beside it, and on a mobile its picture
