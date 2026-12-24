@@ -93,7 +93,28 @@ const browseProfileCases = (profileId, { limit = 20, offset = 0 } = {}) => {
   });
 };
 
+// --- appeals (roadmap row 158 of anahita-services) ---
+
+// The decisions of the server's administrators about the viewer, newest
+// first; with profileId, about a group, an event or a channel they are an
+// admin of (403 when they are not). Each says whether it can be appealed
+// now, until when, and its appeal.
+const browseDecisions = ({ profileId = 0, limit = 20, offset = 0 } = {}) => {
+  return axios.get('/abuse-reports/decisions', {
+    params: { profile_id: profileId || undefined, limit, start: offset },
+  });
+};
+
+// Appeal a decision, once, in a few words. 201 the appeal; 400
+// appeal_closed when the time is over; 404 not the viewer's to appeal; 409
+// appealed_already.
+const appeal = (logId, text) => {
+  return axios.post('/abuse-reports/appeals', { logId, text });
+};
+
 export default {
+  browseDecisions,
+  appeal,
   browseProfileCases,
   reasons,
   add,

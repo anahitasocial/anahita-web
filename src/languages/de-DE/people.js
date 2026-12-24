@@ -80,6 +80,8 @@ export default {
       },
       description: 'Löschen entfernt dieses Profil und alles darauf: Beiträge, Antworten, Fotos, Follower und die Gruppen, denen es folgt. Antworten, die andere unter diesen Inhalten hinterlassen haben, verschwinden mit.',
       reversible: 'Das passiert nicht sofort. Das Profil wird gleich verborgen und nach {{ count }} Tagen endgültig gelöscht. Wer sich vorher anmeldet, kann es wiederherstellen.',
+      // An administrator deleting somebody else's (row 158).
+      reversibleModerated: 'Das geschieht nicht sofort. Das Profil wird sofort verborgen und nach {{ count }} Tagen endgültig gelöscht. Wer es besitzt, kann sich bis dahin anmelden und Einspruch erheben, es aber nicht wiederherstellen.',
       revoked: 'Die Sitzungen auf allen Geräten enden jetzt, und alle Passkeys werden entfernt. Wiederherstellen bringt sie nicht zurück.',
       handle: 'Das Handle {{ alias }} bleibt danach reserviert, sodass niemand anders es nehmen kann.',
       scheduled: 'Dieses Profil ist zum Löschen vorgemerkt. Melde dich vor dem {{ date }} an, um es wiederherzustellen.',
@@ -88,6 +90,8 @@ export default {
     password: 'Passwort',
     email: 'E-Mail',
     username: 'Benutzername',
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Entscheidungen',
     // Section labels for the grouped person settings page. The keys above
     // are still used as the per-card titles inside a section.
     sections: {
@@ -99,6 +103,7 @@ export default {
       notifications: 'Benachrichtigungen',
       content: 'Inhalte',
       data: 'Deine Daten',
+      decisions: 'Entscheidungen',
       administration: 'Verwaltung',
       danger: 'Gefahrenbereich',
     },

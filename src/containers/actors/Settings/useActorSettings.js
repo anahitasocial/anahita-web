@@ -13,6 +13,7 @@ import {
   resolveSection,
   ITEMS,
 } from './sections';
+import useHasDecisions from './useHasDecisions';
 
 // A profile's settings page, apart from how it is drawn: the profile read
 // once if the store does not hold it, an alert when an edit is saved or
@@ -75,6 +76,18 @@ const useActorSettings = (namespace, selectedTab = ITEMS.INFO) => {
 
   const canDelete = permissions.canDelete(actor);
 
+  // The Decisions tab, there only when there is a decision: asked of the
+  // viewer's own profile, and of a group, an event or a channel they are an
+  // admin of. While it is asked, an address that names the tab keeps it,
+  // so that a link to it does not fall back to another tab and then jump.
+  const isOwn = isPerson && Boolean(actor.id) && actor.id === viewer.id;
+  const decided = useHasDecisions({
+    ask: Boolean(actor.id) && (isOwn || (!isPerson && permissions.canAdminister(actor))),
+    profileId: isPerson ? 0 : actor.id,
+  });
+  const askedFor = isPerson ? params.section === ITEMS.DECISIONS : tab === ITEMS.DECISIONS;
+  const hasDecisions = decided === true || (decided === null && askedFor);
+
   // Site administrator, from the VIEWER rather than from the actor's
   // authorized block. Disabling is a moderation action taken against somebody,
   // so it is the viewer's standing that decides it — actor.authorized answers
@@ -97,7 +110,7 @@ const useActorSettings = (namespace, selectedTab = ITEMS.INFO) => {
     // only makes sense on the viewer's own profile.
     const isViewer = actor.id === viewer.id;
     const sections = getPersonSections({
-      isViewer, canDelete, isAdmin, isSuperAdmin,
+      isViewer, canDelete, isAdmin, isSuperAdmin, hasDecisions,
     });
 
     return {
@@ -121,6 +134,7 @@ const useActorSettings = (namespace, selectedTab = ITEMS.INFO) => {
     canCancel,
     isChannel,
     isEvent,
+    hasDecisions,
   });
 
   return {

@@ -79,6 +79,8 @@ export default {
       },
       description: 'Deleting removes this profile and everything on it: posts, replies, photos, followers and the groups they follow. Replies other people left on this content go with it.',
       reversible: 'This is not immediate. The profile is hidden straight away and permanently erased after {{ count }} days. Signing in before then will offer to restore it.',
+      // An administrator deleting somebody else's (row 158).
+      reversibleModerated: 'This is not immediate. The profile is hidden straight away and permanently erased after {{ count }} days. Signing in before then offers its owner an appeal, not the restore.',
       revoked: 'Sessions on every device end now, and any passkeys are removed. Restoring does not bring those back.',
       handle: 'The handle {{ alias }} stays reserved afterwards, so nobody else can take it.',
       scheduled: 'This profile is scheduled for deletion. Sign in before {{ date }} to restore it.',
@@ -87,6 +89,8 @@ export default {
     password: 'Password',
     email: 'Email',
     username: 'Username',
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisions',
     // Section labels for the grouped person settings page. The keys above
     // are still used as the per-card titles inside a section.
     sections: {
@@ -98,6 +102,7 @@ export default {
       notifications: 'Notifications',
       content: 'Content',
       data: 'Your data',
+      decisions: 'Decisions',
       administration: 'Administration',
       danger: 'Danger zone',
     },

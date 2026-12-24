@@ -166,6 +166,8 @@ export default {
         restoreFailed: 'Dieser Kanal konnte nicht wiederhergestellt werden. Vielleicht wurde er schon endgültig gelöscht.',
       },
     },
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Entscheidungen',
     sections: {
       danger: 'Gefahrenbereich',
     },

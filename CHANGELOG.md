@@ -19,6 +19,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   profile they look after: a post deleted or given a warning, an account
   disabled or deleted, a group archived, each with the reason given. It
   needs Anahita Services with the `moderated` notification.
+- Settings › Decisions lists the administrators' decisions about a person,
+  or about a group, an event or a channel for its admins, with the reason,
+  and appeals one within the server's time; the answer comes under the
+  bell. The tab is there only when there is a decision. It needs Anahita
+  Services with appeals.
 
 ### Changed
 

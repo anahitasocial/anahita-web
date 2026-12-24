@@ -52,6 +52,9 @@ const KINDS = [
   // profile they are an admin of, that can be appealed (anahita-services
   // row 158): the decision comes with it.
   'moderated',
+  // The administrators answered the reader's appeal of such a decision:
+  // the decision comes with it, with the answer (`appeal`, `appealNote`).
+  'appeal_answered',
   // The administrators gave the reader's post a content warning
   // (anahita-services row 122, phase 4): before row 158, and still when the
   // administrator is an admin of the group the post is in.

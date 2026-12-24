@@ -29,6 +29,9 @@ const GROUP_TABS = [
   // What was reported against those rules, for its administrators to act
   // on where it is.
   { key: ITEMS.REPORTS, bare: true },
+  // What the server's administrators decided about it, for its admins to
+  // appeal (roadmap row 158 of anahita-services); only while there is one.
+  { key: ITEMS.DECISIONS, bare: true, requiresDecisions: true },
   // Whether it is on the fediverse, as a channel's tab says (anahita-services
   // roadmap row 73, phase 5). A group's alone: an event is not on it.
   { key: ITEMS.FEDIVERSE, bare: false, notEvent: true },
@@ -61,6 +64,7 @@ const CHANNEL_TABS = [
   // the fediverse, off until turned on, and its own Bluesky account,
   // where its notes are posted too. Both bring their own Card.
   { key: ITEMS.FEDIVERSE, bare: false },
+  { key: ITEMS.DECISIONS, bare: true, requiresDecisions: true },
   { key: ITEMS.DANGER, bare: true, requiresDanger: true },
 ];
 
@@ -91,13 +95,15 @@ export const getGroupTabs = ({
   canCancel = false,
   isChannel = false,
   isEvent = false,
+  hasDecisions = false,
 }) => {
   const tabs = isChannel ? CHANNEL_TABS : GROUP_TABS;
   const hasDanger = canDelete || isAdmin || (!isChannel && canCancel);
 
   return tabs
     .filter((item) => {
-      return (!item.requiresDanger || hasDanger) && !(item.notEvent && isEvent);
+      return (!item.requiresDanger || hasDanger) && !(item.notEvent && isEvent) &&
+        (!item.requiresDecisions || hasDecisions);
     })
     .map((item) => {
       return { ...item };

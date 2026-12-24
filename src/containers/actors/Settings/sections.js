@@ -54,6 +54,10 @@ export const SECTIONS = {
   // (roadmap row 124). "Your data", the user's word (2026-11-08), where
   // Mastodon says "Import and export".
   DATA: 'data',
+  // What the server's administrators decided about them, and appealing
+  // it (roadmap row 158 of anahita-services). Theirs, and only while there
+  // is a decision.
+  DECISIONS: 'decisions',
   // Looking at somebody else's account as an administrator. Never the
   // viewer's own — see the notViewer flag below.
   ADMINISTRATION: 'administration',
@@ -178,6 +182,14 @@ const ALL_SECTIONS = [
     ],
   },
   {
+    key: SECTIONS.DECISIONS,
+    items: [
+      {
+        key: ITEMS.DECISIONS, bare: true, viewerOnly: true, requiresDecisions: true,
+      },
+    ],
+  },
+  {
     key: SECTIONS.ADMINISTRATION,
     // Administrators only, and NEVER your own profile.
     //
@@ -272,10 +284,10 @@ const ALL_SECTIONS = [
 // The flags each item carries are read by isOffered (items.js), which is also
 // what a group's Danger zone is filtered by.
 export const getPersonSections = ({
-  isViewer, canDelete, isAdmin, isSuperAdmin = false,
+  isViewer, canDelete, isAdmin, isSuperAdmin = false, hasDecisions = false,
 }) => {
   const can = {
-    isViewer, canDelete, isAdmin, isSuperAdmin,
+    isViewer, canDelete, isAdmin, isSuperAdmin, hasDecisions,
   };
 
   return ALL_SECTIONS

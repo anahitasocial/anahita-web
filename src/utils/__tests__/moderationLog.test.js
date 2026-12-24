@@ -71,4 +71,20 @@ describe('moderation log', () => {
       details: { status: 'actioned', decision: 'deleted', note: 'Gone' },
     })).toEqual(['Actioned', 'It was deleted', 'Gone']);
   });
+
+  it('says what an appeal answered was of, and the note', () => {
+    const entry = {
+      ...limited,
+      action: 'appeal-rejected',
+      kind: 'reports',
+      target: { type: 'appeal', id: 4, name: 'dax' },
+      subject: {
+        id: 20, type: 'node.actor.person-service.person.v1', name: 'Jadzia Dax', alias: 'dax',
+      },
+      details: { log_id: 566, decision: 'profile-disabled', note: 'The replies were yours.' },
+    };
+    expect(moderationLog.i18nKey(entry)).toBe('moderationLog:actions.appeal-rejected');
+    expect(moderationLog.detailParts(entry)).toEqual(['Of turning off dax', 'The replies were yours.']);
+    expect(moderationLog.targetPath(entry)).toBe('');
+  });
 });

@@ -166,6 +166,8 @@ export default {
         restoreFailed: 'Não foi possível restaurar este canal. Talvez ele já tenha sido apagado definitivamente.',
       },
     },
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisões',
     sections: {
       danger: 'Zona de perigo',
     },

@@ -167,6 +167,8 @@ export default {
         restoreFailed: 'Could not restore this channel. It may already have been permanently erased.',
       },
     },
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisions',
     sections: {
       danger: 'Danger zone',
     },

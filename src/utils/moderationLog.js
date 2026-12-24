@@ -117,6 +117,13 @@ const detailParts = (entry) => {
       status: i18n.t(`abuseReports:statuses.${details.status}`, { defaultValue: details.status }),
     });
   }
+  // An appeal answered: what it was of, the decision and its name.
+  if (details.decision && ['appeal-accepted', 'appeal-rejected'].includes(entry.action)) {
+    const key = `moderationLog:details.appealOf.${details.decision}`;
+    if (i18n.exists(key)) {
+      parts.push(i18n.t(key, { name: (entry.target && entry.target.name) || '' }));
+    }
+  }
   if (details.action && entry.kind === 'signups') {
     parts.push(i18n.t(`signupRules:actions.${details.action}`, { defaultValue: details.action }));
   }

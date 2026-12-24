@@ -119,4 +119,44 @@ describe('a decision, told', () => {
   it('says nothing of why when no reason was given', () => {
     expect(decided({ id: 10, action: 'profile-archived' }, rocinante)[1]).toBe('');
   });
+
+  // An appeal answered comes with the decision and the answer.
+  const answered = (decision) => {
+    const notification = {
+      type: 'appeal_answered',
+      object: { id: decision.id, type: 'moderation-log' },
+      decision,
+    };
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <NotificationMessage notification={notification} />
+        </MemoryRouter>,
+      );
+    });
+    return [box.textContent, decisionWhy(notification)];
+  };
+
+  it('says whether an appeal was accepted, and the answer', () => {
+    expect(answered({
+      id: 11, action: 'profile-disabled', appeal: 'rejected', appealNote: 'The replies were yours.',
+    })).toEqual(['The administrators did not accept your appeal', 'Their answer: The replies were yours.']);
+    expect(answered({ id: 12, action: 'profile-archived', appeal: 'accepted' }))
+      .toEqual(['The administrators accepted your appeal and undid their decision', '']);
+  });
+
+  it('names the post an answer is about', () => {
+    expect(answered({
+      id: 14, action: 'post-deleted', appeal: 'rejected', targetName: 'Qapla',
+    })[0]).toBe('The administrators did not accept your appeal about your post “Qapla”');
+    expect(answered({
+      id: 15, action: 'warning-set', appeal: 'accepted', targetName: 'Qapla',
+    })[0]).toBe('The administrators accepted your appeal: the content warning on your post “Qapla” is gone');
+  });
+
+  it('says a post brought back is back on this server only', () => {
+    expect(answered({
+      id: 13, action: 'post-deleted', appeal: 'accepted', targetName: 'Qapla',
+    })[0]).toBe('The administrators accepted your appeal: your post “Qapla” is back, on this server only');
+  });
 });

@@ -58,6 +58,7 @@ describe('settings tabs and panels agree', () => {
       isViewer: true,
       canDelete: true,
       isAdmin: true,
+      hasDecisions: true,
     });
 
     sections.forEach((section) => {
@@ -70,7 +71,7 @@ describe('settings tabs and panels agree', () => {
 
   it('every group tab has a panel', () => {
     const panelKeys = panelKeysIn(indexSource, 'groupPanels');
-    const tabs = getGroupTabs({ canDelete: true, isAdmin: true });
+    const tabs = getGroupTabs({ canDelete: true, isAdmin: true, hasDecisions: true });
 
     tabs.forEach((tab) => {
       const name = keyNameFor(tab.key);
@@ -268,5 +269,32 @@ describe('getGroupDangerItems for a profile scheduled for deletion', () => {
     };
     expect(keys(false)).toEqual([ITEMS.DELETE]);
     expect(keys(true)).toEqual([ITEMS.DELETE, ITEMS.PURGE]);
+  });
+});
+
+// The Decisions tab (roadmap row 158 of anahita-services) is there only
+// when the administrators decided something, and a person's only on their
+// own settings.
+describe('the Decisions tab', () => {
+  const keys = (list) => { return list.map((each) => { return each.key; }); };
+
+  it('is a person\'s own, and only when there is a decision', () => {
+    const own = { isViewer: true, canDelete: true, isAdmin: false };
+    expect(keys(getPersonSections(own))).not.toContain('decisions');
+    expect(keys(getPersonSections({ ...own, hasDecisions: true }))).toContain('decisions');
+    expect(keys(getPersonSections({ ...own, isViewer: false, hasDecisions: true })))
+      .not.toContain('decisions');
+  });
+
+  it('is a group\'s, an event\'s and a channel\'s, only when there is a decision', () => {
+    expect(keys(getGroupTabs({ canDelete: true, isAdmin: false }))).not.toContain('decisions');
+    expect(keys(getGroupTabs({ canDelete: true, isAdmin: false, hasDecisions: true })))
+      .toContain('decisions');
+    expect(keys(getGroupTabs({
+      canDelete: true, isAdmin: false, isEvent: true, hasDecisions: true,
+    }))).toContain('decisions');
+    expect(keys(getGroupTabs({
+      canDelete: true, isAdmin: false, isChannel: true, hasDecisions: true,
+    }))).toContain('decisions');
   });
 });

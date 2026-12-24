@@ -312,8 +312,8 @@ history. The main paths:
 | `/people/:id/settings/password` | The old address of the password form, linked from older emails. Sends to Security |
 | `/people/:id/settings/:section` | A person's settings, grouped into sections |
 | `/groups`, `/groups/:id` | Groups, and a group. `:id` is `<id>-<slug>`. A group's page has an Events tab where the server offers events; a group from another server has none: an event from elsewhere is hosted by its organiser (roadmap row 200) |
-| `/groups/:id/settings` | A group's settings, for its admins: Info, Admins, Privacy, Permissions, Rules, Reports, Federated (whether it is on the fediverse), Danger zone. An event's have no Federated tab |
-| `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
+| `/groups/:id/settings` | A group's settings, for its admins: Info, Admins, Privacy, Permissions, Rules, Reports, Decisions (only when the administrators decided something about it), Federated (whether it is on the fediverse), Danger zone. An event's have no Federated tab |
+| `/channels`, `/channels/:id`, `/channels/:id/settings` | Channels, a channel (a profile its admins post on as it, roadmap row 147), and its settings: Info (with its Domain card), Admins, Privacy (as a group's), Posts (articles and topics turned on, `ChannelPostKinds.jsx`; downloads), On your site (its website's feed, `channels/FeedCard.jsx` and `ConnectFeedDialog.jsx`, and the lines for its site), Federated, Decisions (as a group's), Danger zone. A channel's page has an Events tab as a group's has; under its posts and replies, its admins see Written by (`components/WrittenBy.jsx`). Its page is at `/@alias` like any profile. The old `/websites…` addresses lead here |
 | `/channels/add` | Create channel, the group's form shared (`actors/Add`), for those the installation's `channelsFrom` allows; a website's feed is connected afterwards, in its settings. `/channels/connect`, where a channel was once made of a feed, leads here. See [Channels](https://github.com/anahitasocial/anahita-services/blob/main/docs/channels.md) in anahita-services |
 | `/notes/:id`, `/articles/:id`, `/topics/:id`, `/photos/:id`, `/videos/:id`, `/audio/:id`, `/collections/:id` | One post. There is no page listing every post of a type; the bare paths send an old bookmark home. A collection's page is laid out as a profile is: the collection across the page, its cover a band, how many of its posts the viewer may see beside its date (`item_count`), then by the viewer's choice (Side by side and Masonry, icons at the foot of its card on the right, `useFeedView`'s `COLLECTIONS`, kept in the browser) one of two views, each about one thing: Side by side is the collection itself, its posts in one column on the left and on the right its replies first, then its Locations and Cited by; Masonry is its posts alone, in three columns, a column fewer below 1200 pixels. On a mobile, tabs under the collection: Posts first, then Replies, Locations and Cited by, the last two only when they have something, so the reply box is a tap away; a swipe left or right opens the next tab or the one before, as on Home. Narrow, on the collection's card, narrows its posts in both views. Back to top, as in a feed. Its Locations map is wider than tall by the golden ratio, as everywhere (`collections/Layout.jsx`; roadmap row 66) |
 | `/hashtags`, `/hashtags/:alias`, `/locations`, `/locations/:id` | Hashtags and places, the lists and each one. The Hashtags page has Trending and All; the hashtags one follows are the ones in one's custom feeds, read there, not listed here (`containers/hashtags`). A hashtag's page asks for the hashtag and its posts at once, its posts by its name (`by=alias`, `api/inbounds.js`). The old `/tags/:alias` sends to `/hashtags/:alias` |
@@ -487,6 +487,21 @@ decision (`decision`): a sentence for each action
 (`notifications:moderatedPostDeleted`, and `...Profile` for a group's, an
 event's or a channel's, told to its admins), and the rule and the reason on
 the line under it (`Browse/NotificationMessage.jsx`, `decisionWhy`).
+
+The decisions themselves are a tab of their own, **Decisions**, in a
+person's settings and in a group's, an event's or a channel's for its admins
+(`actors/Settings/Decisions.jsx`, `GET /abuse-reports/decisions`). It is
+there only when there is one: `useHasDecisions.js` asks for one first, and
+an address that names the tab keeps it while that is asked. One flat list:
+a sentence for each (a profile named by its name while it is there, the log
+keeping its handle), the reason, the date, and the appeal and its answer
+under them, with a status chip (Appealed, Accepted, Rejected). Appeal, while
+it can be, opens a dialog of one field, up to 1,000 letters, with the date
+it can be until (`POST /abuse-reports/appeals`). The answer comes under the
+bell as `appeal_answered`, a sentence naming the post where there is one
+(`notifications:appealRejectedPostDeleted`), with the administrator's note
+under it. A decision's notification and an answer's have View, which leads
+to the tab (`Browse/Actions.jsx`, `decisionsLink`).
 
 Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
@@ -1979,7 +1994,8 @@ emailed.
    `constants/notifications.js` lists the kinds the services send, which a
    test keeps in step with the words; a kind the app does not know says
    `notifications:other`. A decision of the administrators (`moderated`)
-   is said from the decision it carries, with its reason under it. Its
+   is said from the decision it carries, with its reason under it, and an
+   appeal's answer (`appeal_answered`) with the administrator's note. Its
    links stay in the app, unread is said in
    words to a screen reader, and the next page begins after what is on the
    page, so deleting one skips nothing.

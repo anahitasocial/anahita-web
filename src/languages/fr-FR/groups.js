@@ -103,6 +103,8 @@ export default {
       },
     },
     // Labels the tab; the card inside it still reads "Delete".
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Décisions',
     sections: {
       danger: 'Zone de danger',
     },

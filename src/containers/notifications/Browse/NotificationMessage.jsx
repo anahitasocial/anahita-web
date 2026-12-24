@@ -39,10 +39,24 @@ To.propTypes = {
 // each action (`moderatedPostDeleted`), and for one about a group, an event
 // or a channel, not the reader themselves, its own (`...Profile`). The post
 // is named by its words then, being gone or warned; a warned one is linked.
+//
+// An appeal answered, `appeal_answered`, comes with the decision too, and
+// says whether the appeal was accepted (`appealAccepted`), with its own
+// words for a post brought back on this server only.
 const decided = (notification) => {
-  const decision = notification.type === 'moderated' && notification.decision;
+  const decision = ['moderated', 'appeal_answered'].includes(notification.type) &&
+    notification.decision;
   if (!decision) {
     return null;
+  }
+  if (notification.type === 'appeal_answered') {
+    const answer = decision.appeal === 'accepted' ? 'appealAccepted' : 'appealRejected';
+    const own = `notifications:${_.camelCase(`${answer}_${decision.action}`)}`;
+    return {
+      key: i18n.exists(own) ? own : `notifications:${answer}`,
+      object: {},
+      objectName: decision.targetName || '',
+    };
   }
   const action = `notifications:${_.camelCase(`moderated_${decision.action}`)}`;
   const target = notification.target || {};
@@ -60,10 +74,18 @@ const decided = (notification) => {
 
 // Why, as the administrator said it: the rule and their words, either, or
 // nothing.
+//
+// For an appeal answered, what the administrator said with the answer.
 export const decisionWhy = (notification) => {
-  const decision = notification.type === 'moderated' && notification.decision;
+  const decision = ['moderated', 'appeal_answered'].includes(notification.type) &&
+    notification.decision;
   if (!decision) {
     return '';
+  }
+  if (notification.type === 'appeal_answered') {
+    return decision.appealNote ?
+      i18n.t('notifications:appealNote', { note: decision.appealNote }) :
+      '';
   }
   const why = [decision.rule, decision.reason].filter(Boolean).join(' — ');
   return why ? i18n.t('notifications:decisionWhy', { why }) : '';

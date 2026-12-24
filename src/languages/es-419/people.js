@@ -80,6 +80,8 @@ export default {
       },
       description: 'Al eliminar este perfil, se quita junto con todo lo que contiene: publicaciones, respuestas, fotos, seguidores y los grupos que sigue. Las respuestas que otras personas dejaron en este contenido también se eliminan.',
       reversible: 'No es inmediato. El perfil se oculta de inmediato y se borra de forma permanente después de {{ count }} días. Si se inicia sesión antes, se ofrecerá restaurarlo.',
+      // An administrator deleting somebody else's (row 158).
+      reversibleModerated: 'No es inmediato. El perfil se oculta enseguida y se borra definitivamente después de {{ count }} días. Si su dueño inicia sesión antes, puede apelar, pero no restaurarlo.',
       revoked: 'Las sesiones en todos los dispositivos terminan ahora, y se quitan las llaves de acceso. Restaurar el perfil no las recupera.',
       handle: 'El identificador {{ alias }} queda reservado después, para que nadie más pueda usarlo.',
       scheduled: 'Este perfil tiene la eliminación programada. Inicia sesión antes del {{ date }} para restaurarlo.',
@@ -88,6 +90,8 @@ export default {
     password: 'Contraseña',
     email: 'Correo electrónico',
     username: 'Nombre de usuario',
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisiones',
     // Section labels for the grouped person settings page. The keys above
     // are still used as the per-card titles inside a section.
     sections: {
@@ -99,6 +103,7 @@ export default {
       notifications: 'Notificaciones',
       content: 'Contenido',
       data: 'Tus datos',
+      decisions: 'Decisiones',
       administration: 'Administración',
       danger: 'Zona de peligro',
     },

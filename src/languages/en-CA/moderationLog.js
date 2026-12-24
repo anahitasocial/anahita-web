@@ -28,6 +28,14 @@ export default {
   somebody: 'Somebody',
   unnamed: 'something',
   details: {
+    // What an appeal was of (row 158 of anahita-services).
+    appealOf: {
+      'post-deleted': 'Of a post deleted',
+      'warning-set': 'Of a content warning',
+      'profile-disabled': 'Of turning off {{name}}',
+      'profile-deleted': 'Of deleting {{name}}',
+      'profile-archived': 'Of archiving {{name}}',
+    },
     quoted: '“{{words}}”',
     to: 'Now {{type}}',
     admin: 'Admin: {{handle}}',
@@ -60,6 +68,8 @@ export default {
     'location-deleted': '<0>{{actor}}</0> deleted the location <1>{{target}}</1>',
     'case-decided': '<0>{{actor}}</0> closed <1>a report</1> on {{target}}',
     'case-reopened': '<0>{{actor}}</0> reopened <1>a report</1> on {{target}}',
+    'appeal-accepted': '<0>{{actor}}</0> accepted an appeal by <2>{{subject}}</2>',
+    'appeal-rejected': '<0>{{actor}}</0> turned down an appeal by <2>{{subject}}</2>',
     'signup-approved': '<0>{{actor}}</0> approved the request of <1>{{target}}</1> to join',
     'signup-declined': '<0>{{actor}}</0> turned down the request of <1>{{target}}</1> to join',
     'domain-rule-set': '<0>{{actor}}</0> set a sign-up rule for <1>{{target}}</1>',

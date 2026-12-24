@@ -164,6 +164,8 @@ export default {
         restoreFailed: 'Impossible de restaurer cette chaîne. Elle a peut-être déjà été effacée définitivement.',
       },
     },
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Décisions',
     sections: {
       danger: 'Zone de danger',
     },

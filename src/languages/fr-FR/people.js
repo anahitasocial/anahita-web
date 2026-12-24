@@ -72,6 +72,8 @@ export default {
       },
       description: 'La suppression retire ce profil et tout ce qu\'il contient : publications, réponses, photos, abonnés et groupes suivis. Les réponses laissées par d\'autres personnes sur ce contenu sont également supprimées.',
       reversible: 'Ce n\'est pas immédiat. Le profil est masqué aussitôt puis définitivement effacé après {{ count }} jours. En vous connectant avant cette date, vous pourrez le restaurer.',
+      // An administrator deleting somebody else's (row 158).
+      reversibleModerated: 'Ce n’est pas immédiat. Le profil est masqué tout de suite et effacé définitivement après {{ count }} jours. En se connectant d’ici là, son propriétaire peut faire appel, mais pas le restaurer.',
       revoked: 'Les sessions sur tous les appareils prennent fin immédiatement et les clés d\'accès sont supprimées. La restauration ne les rétablit pas.',
       handle: 'Le nom {{ alias }} reste réservé, personne d\'autre ne pourra le prendre.',
       scheduled: 'Ce profil est programmé pour suppression. Connectez-vous avant le {{ date }} pour le restaurer.',
@@ -82,6 +84,8 @@ export default {
     password: 'Mot de passe',
     email: 'Email',
     username: "Nom d'utilisateur",
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Décisions',
     // Section labels for the grouped person settings page.
     sections: {
       account: 'Compte',
@@ -92,6 +96,7 @@ export default {
       notifications: 'Notifications',
       content: 'Contenu',
       data: 'Vos données',
+      decisions: 'Décisions',
       administration: 'Administration',
       danger: 'Zone de danger',
     },

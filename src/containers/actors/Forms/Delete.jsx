@@ -206,13 +206,17 @@ const ActorDeleteForm = (props) => {
 
         {/* And what is not. Naming the grace period is the point of this card
             existing at all — without it the recovery path we built is
-            invisible to the only person who needs it. */}
+            invisible to the only person who needs it. An administrator
+            deleting a person's is told that signing in offers its owner an
+            appeal, not the restore (roadmap row 158). */}
         <Typography
           variant="body2"
           color="textSecondary"
           sx={{ marginBottom: '16px' }}
         >
-          {copy('reversible', { count: grace })}
+          {why && i18n.exists(`${namespace}:settings.deletePrompts.reversibleModerated`) ?
+            copy('reversibleModerated', { count: grace }) :
+            copy('reversible', { count: grace })}
         </Typography>
 
         <Typography

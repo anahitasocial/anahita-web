@@ -28,6 +28,24 @@ import utils from '../../../utils';
 const PAIRS = ['answer_request', 'answer_tag', 'answer_item'];
 const SINGLES = ['follow', 'reply'];
 
+// Where a decision of the server's administrators, or the answer to an
+// appeal of one, is seen and appealed (roadmap row 158 of
+// anahita-services): the Decisions tab of the reader's settings, or of the
+// group's, the event's or the channel's it was about. View leads there, at
+// the row's end, as Reply does.
+export const decisionsLink = (item, viewer) => {
+  const decision = ['moderated', 'appeal_answered'].includes(item.type) && item.decision;
+  if (!decision || !viewer || !viewer.alias) {
+    return null;
+  }
+  const target = item.target || {};
+  if (target.id && target.type && target.type.includes('.actor.') &&
+    !target.type.includes('.person.')) {
+    return { to: `${utils.node.getKindURL(target)}settings`, state: { tab: 'decisions' } };
+  }
+  return { to: `/people/${viewer.alias}/settings/decisions`, state: undefined };
+};
+
 const NotificationActions = ({
   item,
   viewer,
@@ -39,8 +57,9 @@ const NotificationActions = ({
   const [waiting, setWaiting] = useState(false);
   const here = at === 'end' ? SINGLES : PAIRS;
   const can = (item.actions || []).filter((each) => { return here.includes(each); });
+  const decisions = at === 'end' ? decisionsLink(item, viewer) : null;
 
-  if (can.length === 0) {
+  if (can.length === 0 && !decisions) {
     return null;
   }
 
@@ -125,6 +144,18 @@ const NotificationActions = ({
             }}
           >
             {i18n.t('replies:reply')}
+          </Button>}
+        {decisions &&
+          <Button
+            component={RouterLink}
+            to={decisions.to}
+            state={decisions.state}
+            size="small"
+            onClick={() => {
+              onActed(item);
+            }}
+          >
+            {i18n.t('actions:view')}
           </Button>}
       </>
     );

@@ -13,6 +13,7 @@ import DangerIcon from '@mui/icons-material/Warning';
 import WebsiteIcon from '@mui/icons-material/Code';
 import RulesIcon from '@mui/icons-material/Rule';
 import ReportsIcon from '@mui/icons-material/OutlinedFlag';
+import DecisionsIcon from '@mui/icons-material/Gavel';
 
 import Admins from './admins/Browse';
 import AuthLogs from '../../auth/AuthLogs';
@@ -33,6 +34,7 @@ import Permissions from './Permissions';
 import PostKinds from './ChannelPostKinds';
 import ActorRules from './Rules';
 import ActorReports from './Reports';
+import ActorDecisions from './Decisions';
 import RepostsOnProfile from './RepostsOnProfile';
 import DownloadDefault from './DownloadDefault';
 import QuotePolicy from './QuotePolicy';
@@ -88,6 +90,7 @@ export const ITEM_ICONS = {
   [ITEMS.WEBSITE]: <WebsiteIcon />,
   [ITEMS.RULES]: <RulesIcon />,
   [ITEMS.REPORTS]: <ReportsIcon />,
+  [ITEMS.DECISIONS]: <DecisionsIcon />,
 };
 
 // The cards for one namespace, built once and kept.
@@ -171,6 +174,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
     [ITEMS.BLOCKED_SERVERS]: <BlockedServers />,
     [ITEMS.DATA_EXPORT]: <DataExport />,
     [ITEMS.DATA_IMPORT]: <DataImport />,
+    [ITEMS.DECISIONS]: <ActorDecisions />,
     [ITEMS.SUGGESTIONS]: <ActorSuggestions />,
     [ITEMS.FEDIVERSE]: <ActorFediverse />,
     [ITEMS.MOVING]: <ActorMoving />,
@@ -264,6 +268,7 @@ export const panelsOfGroup = ({
     ),
     [ITEMS.RULES]: <ActorRules actor={actor} />,
     [ITEMS.REPORTS]: <ActorReports actor={actor} />,
+    [ITEMS.DECISIONS]: <ActorDecisions profileId={actor.id} />,
     // Whether it is on the fediverse, and a channel's own Bluesky account,
     // as a person's tab holds both. A group is not on Bluesky.
     [ITEMS.FEDIVERSE]: (

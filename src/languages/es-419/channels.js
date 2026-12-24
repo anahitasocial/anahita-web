@@ -166,6 +166,8 @@ export default {
         restoreFailed: 'No se pudo restaurar este canal. Puede que ya se haya borrado definitivamente.',
       },
     },
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisiones',
     sections: {
       danger: 'Zona de peligro',
     },

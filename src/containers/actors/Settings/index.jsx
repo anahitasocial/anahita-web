@@ -230,6 +230,7 @@ export default (namespace) => {
       ITEMS.ACCESS,
       ITEMS.PERMISSIONS,
       ITEMS.WEBSITE,
+      ITEMS.DECISIONS,
       ITEMS.DANGER,
     ]),
   };

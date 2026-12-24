@@ -57,6 +57,10 @@ export const ITEMS = {
   RULES: 'rules',
   // A group's or an event's reports against its rules.
   REPORTS: 'reports',
+  // The decisions of the server's administrators about the person, or
+  // about a group, an event or a channel, and appealing them (roadmap row
+  // 158 of anahita-services). Only while there is one.
+  DECISIONS: 'decisions',
   AGREEMENTS: 'agreements',
   // A person's account type: registered, administrator or super
   // administrator, and changing it.
@@ -85,6 +89,8 @@ export const ITEMS = {
 //   requiresSuperAdmin  the viewer is a super administrator (`isSuperAdmin`)
 //   requiresCancel      the viewer may call an event off (`canCancel`)
 //   requiresArchive     the profile may be archived (`canArchive`)
+//   requiresDecisions   the administrators decided something about it
+//                       (`hasDecisions`)
 //
 // An item with none of them is always offered.
 export const isOffered = (item, {
@@ -94,6 +100,7 @@ export const isOffered = (item, {
   isSuperAdmin = false,
   canCancel = false,
   canArchive = true,
+  hasDecisions = false,
 }) => {
   const unmet = [
     item.viewerOnly && !isViewer,
@@ -103,6 +110,7 @@ export const isOffered = (item, {
     item.requiresSuperAdmin && !isSuperAdmin,
     item.requiresCancel && !canCancel,
     item.requiresArchive && !canArchive,
+    item.requiresDecisions && !hasDecisions,
   ];
 
   return !unmet.some(Boolean);

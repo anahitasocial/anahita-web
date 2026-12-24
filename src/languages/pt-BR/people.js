@@ -80,6 +80,8 @@ export default {
       },
       description: 'Excluir remove este perfil e tudo o que há nele: publicações, respostas, fotos, seguidores e os grupos que ele segue. As respostas que outras pessoas deixaram nesse conteúdo vão junto.',
       reversible: 'Não é imediato. O perfil fica oculto na hora e é apagado de vez depois de {{ count }} dias. Quem entrar antes disso poderá restaurá-lo.',
+      // An administrator deleting somebody else's (row 158).
+      reversibleModerated: 'Não é imediato. O perfil é ocultado na hora e apagado definitivamente após {{ count }} dias. Se o dono entrar antes disso, pode recorrer, mas não restaurá-lo.',
       revoked: 'As sessões em todos os dispositivos terminam agora, e todas as chaves de acesso são removidas. Restaurar não as traz de volta.',
       handle: 'O identificador {{ alias }} continua reservado depois, para que ninguém mais possa usá-lo.',
       scheduled: 'Este perfil está com exclusão agendada. Entre antes de {{ date }} para restaurá-lo.',
@@ -88,6 +90,8 @@ export default {
     password: 'Senha',
     email: 'E-mail',
     username: 'Nome de usuário',
+    // What the server's administrators decided about it (row 158).
+    decisions: 'Decisões',
     // Section labels for the grouped person settings page. The keys above
     // are still used as the per-card titles inside a section.
     sections: {
@@ -99,6 +103,7 @@ export default {
       notifications: 'Notificações',
       content: 'Conteúdo',
       data: 'Seus dados',
+      decisions: 'Decisões',
       administration: 'Administração',
       danger: 'Zona de perigo',
     },
