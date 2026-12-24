@@ -101,6 +101,7 @@ export default {
       },
       description: 'Löschen entfernt diese Gruppe und alles darin: Beiträge, Fotos, Antworten und die Liste der Follower. Was ihre Follower beigetragen haben, verschwindet mit.',
       reversible: 'Das passiert nicht sofort. Die Gruppe wird sofort verborgen und nach {{ count }} Tagen endgültig gelöscht. Bis dahin können alle Admins sie auf dieser Seite wiederherstellen.',
+      byAdministrators: 'Die Administratoren des Servers haben diese Gruppe gelöscht. Ihre Admins können sie nicht wiederherstellen, aber Einspruch gegen die Entscheidung einlegen.',
       revoked: 'Follower verlieren sofort den Zugriff, und die Gruppe verschwindet aus ihren Profilen und Feeds.',
       handle: 'Der Name {{ alias }} bleibt danach reserviert, sodass keine andere Gruppe ihn nehmen kann.',
       scheduled: 'Diese Gruppe ist zum Löschen vorgemerkt und wird am {{ date }} gelöscht.',

@@ -98,6 +98,7 @@ export default {
       },
       description: 'Al eliminar este evento, se quita junto con todo lo que contiene: publicaciones, fotos, respuestas y la lista de seguidores. Lo que aportaron sus seguidores también se elimina.',
       reversible: 'No es inmediato. El evento se oculta de inmediato y se borra de forma permanente después de {{ count }} días. Hasta entonces, cualquier anfitrión puede restaurarlo desde esta página.',
+      byAdministrators: 'Los administradores del servidor eliminaron este evento. Sus anfitriones no pueden restaurarlo, pero pueden apelar la decisión.',
       revoked: 'Sus seguidores pierden el acceso de inmediato, y el evento desaparece de sus perfiles y feeds.',
       handle: 'El nombre {{ alias }} queda reservado después, para que ningún otro evento pueda usarlo.',
       scheduled: 'Este evento tiene la eliminación programada y se borrará el {{ date }}.',

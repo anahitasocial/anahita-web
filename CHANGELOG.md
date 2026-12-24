@@ -33,6 +33,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - The Reports list in the administration loads more as it is scrolled,
   in place of Show more.
+- A group, an event or a channel the server's administrators deleted
+  offers its admins Appeal in place of Restore, in its Danger zone. It
+  needs Anahita Services that refuses their restore.
 - A timeline's card marks an album with the stacked-photos icon, as a
   profile's photos do.
 - In a timeline's light box, an album's photos are swiped through on its

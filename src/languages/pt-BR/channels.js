@@ -157,6 +157,7 @@ export default {
       },
       description: 'Excluir remove este canal daqui, as publicações dele e as respostas a elas. Um site cujo feed ele lê não é afetado.',
       reversible: 'Isso não é imediato. Ele fica oculto na hora e é apagado definitivamente depois de {{ count }} dias. Qualquer admin pode restaurá-lo nesta página antes disso.',
+      byAdministrators: 'Os administradores do servidor excluíram este canal. Seus admins não podem restaurá-lo, mas podem recorrer da decisão.',
       revoked: 'Os seguidores dele aqui e no fediverso o perdem na hora.',
       handle: 'O identificador {{ alias }} continua reservado depois.',
       scheduled: 'Este canal está programado para exclusão e será apagado em {{ date }}.',

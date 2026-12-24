@@ -93,6 +93,7 @@ export default {
       },
       description: 'La suppression retire ce groupe et tout ce qu\'il contient : publications, photos, réponses et la liste des abonnés. Le contenu apporté par ses abonnés est également supprimé.',
       reversible: 'Ce n\'est pas immédiat. Le groupe est masqué aussitôt puis définitivement effacé après {{ count }} jours. Tout admin peut le restaurer depuis cette page avant cette date.',
+      byAdministrators: 'Les administrateurs du serveur ont supprimé ce groupe. Ses admins ne peuvent pas le restaurer, mais peuvent faire appel de la décision.',
       revoked: 'Les abonnés perdent l\'accès immédiatement et le groupe disparaît de leurs profils et de leurs fils.',
       handle: 'Le nom {{ alias }} reste réservé, aucun autre groupe ne pourra le prendre.',
       scheduled: 'Ce groupe est programmé pour suppression et sera effacé le {{ date }}.',

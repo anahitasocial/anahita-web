@@ -155,6 +155,7 @@ export default {
       },
       description: 'Supprimer retire cette chaîne d’ici, ses publications et les réponses en dessous. Un site dont elle lit le fil n’est pas touché.',
       reversible: 'Ce n’est pas immédiat. Il est caché tout de suite et effacé définitivement après {{ count }} jours. Tout admin peut le restaurer depuis cette page d’ici là.',
+      byAdministrators: 'Les administrateurs du serveur ont supprimé cette chaîne. Ses admins ne peuvent pas la restaurer, mais peuvent faire appel de la décision.',
       revoked: 'Ses abonnés ici et sur le fédivers le perdent aussitôt.',
       handle: 'L’identifiant {{ alias }} reste réservé ensuite.',
       scheduled: 'Cette chaîne doit être supprimée et sera effacée le {{ date }}.',

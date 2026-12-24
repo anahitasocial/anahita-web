@@ -11,6 +11,7 @@ import actions from '../../../actions';
 import { graceDays } from '../../../utils/deletion';
 import form from '../../../utils/form';
 import i18n from '../../../languages';
+import utils from '../../../utils';
 
 import ActorType from '../../../proptypes/Actor';
 import { isModerating } from '../../../permissions/moderation';
@@ -49,6 +50,7 @@ const ActorsSettingsDelete = (props) => {
     viewer,
     isFetching,
     namespace,
+    onAppeal,
   } = props;
   const grace = useSelector((state) => { return graceDays(state.app.nodeInfo); });
   const navigate = useNavigate();
@@ -58,6 +60,38 @@ const ActorsSettingsDelete = (props) => {
   // (roadmap row 158): its owner, or its admins, read it.
   const [why, setWhy] = useState(EMPTY);
   const asksWhy = isModerating(viewer, actor);
+
+  // Whether the server's administrators deleted it (roadmap row 158): then
+  // its admins appeal, and only an administrator restores. Their decision
+  // is the newest, made as it was deleted; a deletion of its admins' own
+  // since then, after a restore, is theirs to undo again. An administrator
+  // is not asked: they may restore it.
+  const [byAdministrators, setByAdministrators] = useState(false);
+  const { deletedAt } = actor;
+  useEffect(() => {
+    let live = true;
+    setByAdministrators(false);
+    if (actor.id && deletedAt && namespace !== 'people' && !utils.node.isAdmin(viewer)) {
+      api.abuseReports.browseDecisions({ profileId: actor.id, limit: 1 })
+        .then(({ data }) => {
+          const newest = (data.data || [])[0];
+          const accepted = newest && newest.appeal && newest.appeal.status === 'accepted';
+          // A minute's slack: the decision is logged just after the deletion.
+          const asDeleted = newest &&
+            new Date(newest.createdAt).getTime() >= new Date(deletedAt).getTime() - 60000;
+          if (live) {
+            setByAdministrators(Boolean(newest && newest.action === 'profile-deleted' &&
+              asDeleted && !accepted));
+          }
+        })
+        .catch(() => {
+          return null;
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [actor.id, deletedAt, namespace, viewer]);
 
   // What the deletion would cost. null while unknown, and the form renders
   // without it rather than blocking — the figures make the warning concrete,
@@ -112,7 +146,15 @@ const ActorsSettingsDelete = (props) => {
         alertSuccess(i18n.t(`${namespace}:settings.deletePrompts.restored`));
         return readActor(actor.id, namespace);
       })
-      .catch(() => {
+      .catch((failure) => {
+        const reason = failure && failure.response && failure.response.data &&
+          failure.response.data.error;
+        // The administrators deleted it: appealed, not restored.
+        if (reason === 'deleted_by_administrators') {
+          setByAdministrators(true);
+          alertError(i18n.t(`${namespace}:settings.deletePrompts.byAdministrators`));
+          return;
+        }
         // 404 means the sweeper reached it first. There is no second chance,
         // so the message says so rather than inviting a retry.
         alertError(i18n.t(`${namespace}:settings.deletePrompts.errors.restoreFailed`));
@@ -212,6 +254,8 @@ const ActorsSettingsDelete = (props) => {
         handleOnChange={handleOnChange}
         handleOnSubmit={handleOnSubmit}
         handleOnRestore={handleOnRestore}
+        byAdministrators={byAdministrators}
+        onAppeal={onAppeal}
         why={asksWhy ?
           <ModerationWhy value={why} onChange={setWhy} disabled={isFetching} /> :
           null}
@@ -241,6 +285,7 @@ ActorsSettingsDelete.propTypes = {
   viewer: PersonType.isRequired,
   namespace: PropTypes.string.isRequired,
   isFetching: PropTypes.bool.isRequired,
+  onAppeal: PropTypes.func,
 };
 
 const mapStateToProps = (namespace) => {

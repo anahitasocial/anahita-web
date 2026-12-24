@@ -101,6 +101,7 @@ export default {
       },
       description: 'Deleting removes this group and everything in it: posts, photos, replies and the list of followers. Content its followers contributed goes with it.',
       reversible: 'This is not immediate. The group is hidden straight away and permanently erased after {{ count }} days. Any admin can restore it from this page before then.',
+      byAdministrators: 'The server’s administrators deleted this group. Its admins cannot restore it, but can appeal the decision.',
       revoked: 'Followers lose access immediately, and the group disappears from their profiles and feeds.',
       handle: 'The name {{ alias }} stays reserved afterwards, so no other group can take it.',
       scheduled: 'This group is scheduled for deletion and will be erased on {{ date }}.',

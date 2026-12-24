@@ -157,6 +157,7 @@ export default {
       },
       description: 'Beim Löschen werden dieser Kanal hier, seine Beiträge und die Antworten darunter entfernt. Eine Website, deren Feed er liest, bleibt unberührt.',
       reversible: 'Das passiert nicht sofort. Sie wird gleich verborgen und nach {{ count }} Tagen endgültig gelöscht. Bis dahin können alle Admins sie auf dieser Seite wiederherstellen.',
+      byAdministrators: 'Die Administratoren des Servers haben diesen Kanal gelöscht. Seine Admins können ihn nicht wiederherstellen, aber Einspruch gegen die Entscheidung einlegen.',
       revoked: 'Ihre Follower hier und im Fediverse verlieren sie sofort.',
       handle: 'Das Handle {{ alias }} bleibt danach reserviert.',
       scheduled: 'Dieser Kanal ist zum Löschen vorgemerkt und wird am {{ date }} gelöscht.',

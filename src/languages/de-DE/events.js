@@ -98,6 +98,7 @@ export default {
       },
       description: 'Löschen entfernt diese Veranstaltung und alles darin: Beiträge, Fotos, Antworten und die Liste der Follower. Was ihre Follower beigetragen haben, verschwindet mit.',
       reversible: 'Das passiert nicht sofort. Die Veranstaltung wird gleich verborgen und nach {{ count }} Tagen endgültig gelöscht. Bis dahin können alle Gastgeber sie auf dieser Seite wiederherstellen.',
+      byAdministrators: 'Die Administratoren des Servers haben diese Veranstaltung gelöscht. Ihre Gastgeber können sie nicht wiederherstellen, aber Einspruch gegen die Entscheidung einlegen.',
       revoked: 'Follower verlieren sofort den Zugriff, und die Veranstaltung verschwindet aus ihren Profilen und Feeds.',
       handle: 'Der Name {{ alias }} bleibt danach reserviert, sodass keine andere Veranstaltung ihn nehmen kann.',
       scheduled: 'Diese Veranstaltung ist zum Löschen vorgemerkt und wird am {{ date }} endgültig gelöscht.',

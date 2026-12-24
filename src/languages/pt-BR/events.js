@@ -98,6 +98,7 @@ export default {
       },
       description: 'Excluir remove este evento e tudo o que há nele: publicações, fotos, respostas e a lista de seguidores. O conteúdo que os seguidores publicaram vai junto.',
       reversible: 'Não é imediato. O evento fica oculto na hora e é apagado de vez depois de {{ count }} dias. Até lá, qualquer anfitrião pode restaurá-lo nesta página.',
+      byAdministrators: 'Os administradores do servidor excluíram este evento. Seus anfitriões não podem restaurá-lo, mas podem recorrer da decisão.',
       revoked: 'Os seguidores perdem o acesso na hora, e o evento some dos perfis e dos feeds deles.',
       handle: 'O nome {{ alias }} continua reservado depois, então nenhum outro evento pode usá-lo.',
       scheduled: 'Este evento está com exclusão agendada e será apagado em {{ date }}.',

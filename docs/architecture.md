@@ -527,7 +527,12 @@ deletion · N days left** label (`components/ScheduledDeletion.jsx`,
 `utils/deletion.js`) on its page and in the lists of who somebody follows,
 which keep it for its followers and administrators only (graph-grpc-service,
 `setLiveNeighboursQuery`). Its Danger zone offers only Restore, for a group,
-an event or a channel, and Delete permanently.
+an event or a channel, and Delete permanently. Deleted by the server's
+administrators, it offers Appeal in place of Restore, which opens the
+Decisions tab: the newest decision, made as it was deleted, says so
+(`actors/Settings/Delete.jsx`), and a restore its admins try answers 403
+`deleted_by_administrators` (row 158). An administrator still sees
+Restore.
 
 The same purge for one account is the last card in a profile's Danger zone,
 "Delete permanently" (`containers/actors/Settings/Purge.jsx`), offered to

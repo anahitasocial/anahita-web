@@ -101,6 +101,7 @@ export default {
       },
       description: 'Eliminar quita este grupo y todo lo que contiene: publicaciones, fotos, respuestas y la lista de seguidores. El contenido que aportaron sus seguidores se va con él.',
       reversible: 'No es inmediato. El grupo se oculta enseguida y se borra definitivamente después de {{ count }} días. Hasta entonces, cualquier admin puede restaurarlo desde esta página.',
+      byAdministrators: 'Los administradores del servidor eliminaron este grupo. Sus admins no pueden restaurarlo, pero pueden apelar la decisión.',
       revoked: 'Sus seguidores pierden el acceso de inmediato, y el grupo desaparece de sus perfiles y feeds.',
       handle: 'El nombre {{ alias }} queda reservado después, para que ningún otro grupo pueda usarlo.',
       scheduled: 'Este grupo está programado para eliminarse y se borrará el {{ date }}.',

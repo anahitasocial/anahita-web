@@ -98,6 +98,7 @@ export default {
       },
       description: 'Deleting removes this event and everything in it: posts, photos, replies and the list of followers. Content its followers contributed goes with it.',
       reversible: 'This is not immediate. The event is hidden straight away and permanently erased after {{ count }} days. Any host can restore it from this page before then.',
+      byAdministrators: 'The server’s administrators deleted this event. Its hosts cannot restore it, but can appeal the decision.',
       revoked: 'Followers lose access immediately, and the event disappears from their profiles and feeds.',
       handle: 'The name {{ alias }} stays reserved afterwards, so no other event can take it.',
       scheduled: 'This event is scheduled for deletion and will be erased on {{ date }}.',

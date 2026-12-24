@@ -101,6 +101,7 @@ export default {
       },
       description: 'Excluir remove este grupo e tudo o que há nele: publicações, fotos, respostas e a lista de seguidores. O conteúdo que os seguidores contribuíram vai junto.',
       reversible: 'Isso não é imediato. O grupo é escondido na hora e apagado permanentemente depois de {{ count }} dias. Até lá, qualquer admin pode restaurá-lo nesta página.',
+      byAdministrators: 'Os administradores do servidor excluíram este grupo. Seus admins não podem restaurá-lo, mas podem recorrer da decisão.',
       revoked: 'Os seguidores perdem o acesso na hora, e o grupo some dos perfis e dos feeds deles.',
       handle: 'O nome {{ alias }} continua reservado depois, para que nenhum outro grupo possa usá-lo.',
       scheduled: 'Este grupo está com exclusão agendada e será apagado em {{ date }}.',

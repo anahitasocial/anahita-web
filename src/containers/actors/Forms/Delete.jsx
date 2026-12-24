@@ -39,6 +39,8 @@ const ActorDeleteForm = (props) => {
     namespace,
     isFetching,
     why = null,
+    byAdministrators = false,
+    onAppeal,
   } = props;
   // The days a deleted profile can be brought back: the site's
   // (ACCOUNT_GRACE_DAYS), from NodeInfo.
@@ -86,20 +88,25 @@ const ActorDeleteForm = (props) => {
             })}
           </Typography>
           <Typography variant="body2" color="textSecondary">
-            {copy('reversible', { count: grace })}
+            {byAdministrators ?
+              copy('byAdministrators') :
+              copy('reversible', { count: grace })}
           </Typography>
         </CardContent>
-        <CardActions sx={{ justifyContent: 'flex-end' }}>
-          <Button
-            fullWidth
-            onClick={handleOnRestore}
-            color="primary"
-            variant="contained"
-            disabled={isFetching}
-          >
-            {copy('restore')}
-          </Button>
-        </CardActions>
+        {/* The administrators' deletion is appealed, not restored (row
+            158): Appeal opens the Decisions tab, where it is. */}
+        {(!byAdministrators || onAppeal) &&
+          <CardActions sx={{ justifyContent: 'flex-end' }}>
+            <Button
+              fullWidth
+              onClick={byAdministrators ? onAppeal : handleOnRestore}
+              color="primary"
+              variant="contained"
+              disabled={isFetching}
+            >
+              {byAdministrators ? i18n.t('appeals:decisions.appeal') : copy('restore')}
+            </Button>
+          </CardActions>}
       </>
     );
   }
@@ -290,6 +297,9 @@ ActorDeleteForm.propTypes = {
   handleOnChange: PropTypes.func.isRequired,
   handleOnSubmit: PropTypes.func.isRequired,
   handleOnRestore: PropTypes.func.isRequired,
+  // The server's administrators deleted it: Appeal, not Restore.
+  byAdministrators: PropTypes.bool,
+  onAppeal: PropTypes.func,
   fields: PropTypes.objectOf(PropTypes.any).isRequired,
   actor: ActorType.isRequired,
   // null until the counts arrive, and null forever if the request failed —

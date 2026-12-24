@@ -158,6 +158,7 @@ const GroupSettings = ({
     isEvent: namespace === 'events',
     isChannel: namespace === 'channels',
     dangerItems,
+    chooseTab,
   });
 
   return (

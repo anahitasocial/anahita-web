@@ -158,6 +158,7 @@ export default {
       },
       description: 'Deleting removes this channel here, its posts, and the replies under them. A website it reads is not touched.',
       reversible: 'This is not immediate. It is hidden straight away and permanently erased after {{ count }} days. Any admin can restore it from this page before then.',
+      byAdministrators: 'The server’s administrators deleted this channel. Its admins cannot restore it, but can appeal the decision.',
       revoked: 'Its followers here and on the fediverse lose it at once.',
       handle: 'The handle {{ alias }} stays reserved afterwards.',
       scheduled: 'This channel is scheduled for deletion and will be erased on {{ date }}.',

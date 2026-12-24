@@ -216,6 +216,7 @@ export const panelsOfGroup = ({
   isEvent,
   isChannel,
   dangerItems,
+  chooseTab,
 }) => {
   const {
     ActorAdmins,
@@ -300,7 +301,13 @@ export const panelsOfGroup = ({
                 [ITEMS.CANCEL]: <EventCancelSetting />,
                 [ITEMS.DISABLE]: <ActorDisable />,
                 [ITEMS.ARCHIVE]: <ActorArchive />,
-                [ITEMS.DELETE]: <ActorDelete />,
+                // Deleted by the administrators, it is appealed, not
+                // restored: Appeal opens the Decisions tab (row 158).
+                [ITEMS.DELETE]: (
+                  <ActorDelete
+                    onAppeal={chooseTab ? () => { chooseTab(ITEMS.DECISIONS); } : undefined}
+                  />
+                ),
                 [ITEMS.PURGE]: <ActorPurge />,
               }[item.key]}
             </SettingsItem>

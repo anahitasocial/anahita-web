@@ -157,6 +157,7 @@ export default {
       },
       description: 'Al eliminarlo, se borran este canal aquí, sus publicaciones y las respuestas que tienen. Un sitio cuyo feed lee no se toca.',
       reversible: 'No es inmediato. Se oculta enseguida y se borra definitivamente después de {{ count }} días. Antes de eso, cualquier admin puede restaurarlo desde esta página.',
+      byAdministrators: 'Los administradores del servidor eliminaron este canal. Sus admins no pueden restaurarlo, pero pueden apelar la decisión.',
       revoked: 'Sus seguidores de aquí y del fediverso lo pierden de inmediato.',
       handle: 'El identificador {{ alias }} queda reservado después.',
       scheduled: 'Este canal está programado para eliminarse y se borrará el {{ date }}.',
