@@ -46,6 +46,8 @@ export default {
   },
   captions: {
     title: 'Legendas',
+    explain: 'Arquivos feitos em outro lugar, .vtt ou .srt. O Bluesky mantém as legendas com que o vídeo foi publicado.',
+    none: 'Ainda não há legendas.',
     add: 'Adicionar legendas',
     remove: 'Remover {{name}}',
     notCaptions: 'Escolha um arquivo .vtt ou .srt.',

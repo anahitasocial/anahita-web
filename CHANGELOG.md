@@ -17,6 +17,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   in the composer, each with its language, read from the file's name when
   it says one. One larger than Bluesky takes says so before the post is
   sent, where the post goes there.
+- A posted video's captions can be changed from its menu, Captions:
+  tracks taken off and files added, saved together.
 
 ### Changed
 

@@ -8,6 +8,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditIcon from '@mui/icons-material/EditOutlined';
 import RemoveIcon from '@mui/icons-material/PlaylistRemoveOutlined';
 import TagPeopleIcon from '@mui/icons-material/PersonAddOutlined';
+import CaptionsIcon from '@mui/icons-material/ClosedCaptionOutlined';
 import ActivityIcon from '@mui/icons-material/BarChartOutlined';
 import RepliesIcon from '@mui/icons-material/ForumOutlined';
 import ReportIcon from '@mui/icons-material/FlagOutlined';
@@ -40,6 +41,7 @@ import useAddLocation from '../locations/useAddLocation';
 import useArrange from '../collections/useArrange';
 import useCollectionPin from '../collections/useCollectionPin';
 import TagPeopleDialog from './TagPeopleDialog';
+import VideoCaptionsDialog from './VideoCaptionsDialog';
 
 import PersonType from '../../proptypes/Person';
 import MediumType from '../../proptypes/Medium';
@@ -66,6 +68,7 @@ const MediaMenu = ({
 }) => {
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
   const [isTagging, setIsTagging] = React.useState(false);
+  const [isCaptioning, setIsCaptioning] = React.useState(false);
   // Remove from collection, asked first (the user, 2026-12-07).
   const [isRemoving, setIsRemoving] = React.useState(false);
   const [isSettingReplies, setIsSettingReplies] = React.useState(false);
@@ -81,6 +84,9 @@ const MediaMenu = ({
   };
 
   const canEdit = permissions.canEdit(viewer, medium);
+  // A video of this server's, not a GIF made a clip (roadmap row 231).
+  const canCaptions = canEdit && Boolean(medium.video) && !medium.video.loop &&
+    !medium.audio && !utils.federation.isRemote(medium);
   // Who can reply is the post's own setting, changed by whoever may edit
   // the post.
   // Not on a reply, which follows the post at the top of its thread.
@@ -190,6 +196,18 @@ const MediaMenu = ({
           </MenuItem>}
         {canEdit && medium.audio && !utils.federation.isRemote(medium) &&
           <ControlAudioCover medium={medium} onDone={handleClose} />}
+        {/* A video's caption files, made elsewhere (roadmap row 231). */}
+        {canCaptions &&
+          <MenuItem
+            onClick={() => {
+              handleClose();
+              setIsCaptioning(true);
+            }}
+          >
+            <MenuItemLabel icon={<CaptionsIcon fontSize="small" />}>
+              {i18n.t('videos:captions.title')}
+            </MenuItemLabel>
+          </MenuItem>}
         {canTagPeople &&
           <MenuItem
             onClick={() => {
@@ -400,6 +418,14 @@ const MediaMenu = ({
           title={takeOut.confirmTitle}
           message={takeOut.confirmMessage}
           confirm={takeOut.confirmLabel}
+        />}
+      {canCaptions &&
+        <VideoCaptionsDialog
+          medium={medium}
+          open={isCaptioning}
+          onClose={() => {
+            setIsCaptioning(false);
+          }}
         />}
       {canTagPeople &&
         <TagPeopleDialog

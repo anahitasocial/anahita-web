@@ -63,6 +63,21 @@ const addCaptions = (upload, file, lang) => {
   });
 };
 
+// A posted video's caption files changed (roadmap row 231): `keep`, the
+// numbers of its tracks to keep, from 1, in the order `captions` lists
+// them; `added`, new files, each { file, lang }. Answers the post.
+const editCaptions = (id, keep, added) => {
+  const form = new FormData();
+  keep.forEach((n) => { form.append('keep', n); });
+  added.forEach((each) => {
+    form.append('file', each.file);
+    form.append('lang', each.lang);
+  });
+  return axios.put(`/videos/${id}/captions`, form, {
+    headers: { 'content-type': 'multipart/form-data' },
+  });
+};
+
 // Everything sent: the server makes one file of it and prepares the video.
 const complete = (upload) => {
   return axios.post(`/videos/uploads/${upload.id}/complete`);
@@ -105,6 +120,7 @@ const captions = (path) => {
 
 export default {
   addCaptions,
+  editCaptions,
   captions,
   cover,
   askElsewhere,

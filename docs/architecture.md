@@ -680,6 +680,14 @@ before it is complete (`api/videos.js`, `addCaptions`, from
 `useVideoUpload`'s `start`); one the server refuses is said, and the video
 posted without it. None for a sound or a GIF.
 
+After posting, whoever may edit the post changes them from its menu,
+Captions (`media/VideoCaptionsDialog.jsx`): its tracks, each with a remove
+button, and files added with the + in the title, as in the composer. Save
+sends it all at once (`api/videos.js`, `editCaptions`) and puts the post
+it answers in the store, so every player of it reads the new tracks; a
+track's address names its file, so a changed one is read again. Held to
+1 MB: the copy on Bluesky keeps the captions it was posted with.
+
 **Right-to-left writing.** The interface is left to right and has no
 right-to-left layout. What people write is another matter: a post's title and
 text, and the fields they are typed into, carry `dir="auto"`, so Persian,

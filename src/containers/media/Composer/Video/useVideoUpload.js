@@ -45,22 +45,6 @@ const refusalOf = (error) => {
 };
 
 // Why preparing it failed, as the server says, as a key of videos:problems.
-// Why a caption file was refused, as the key of its wording, and the
-// largest it may be.
-const captionRefusalKey = (failure) => {
-  const data = (failure && failure.response && failure.response.data) || {};
-  return {
-    captions_too_large: 'videos:captions.tooLarge',
-    not_captions: 'videos:captions.notCaptions',
-    too_many_captions: 'videos:captions.tooMany',
-  }[data.error] || 'videos:captions.failed';
-};
-
-const captionMaxOf = (failure) => {
-  const data = (failure && failure.response && failure.response.data) || {};
-  return Number(data.max_bytes) || captionFiles.MAX_BYTES;
-};
-
 const failureOf = (upload) => {
   return {
     not_a_video: 'notAVideo',
@@ -424,10 +408,9 @@ const useVideoUpload = () => {
           const caption = captions[each];
           // eslint-disable-next-line no-await-in-loop
           await api.addCaptions(upload, caption.file, caption.lang).catch((failure) => {
-            const size = captionFiles.sizeOf(captionMaxOf(failure));
             dispatch(appActions.alert.error(i18n.t('videos:captions.refused', {
               name: caption.file.name,
-              why: i18n.t(captionRefusalKey(failure), { size }),
+              why: captionFiles.refusalOf(failure, i18n),
             })));
           });
         }

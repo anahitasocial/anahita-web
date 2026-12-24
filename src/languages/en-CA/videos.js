@@ -46,6 +46,8 @@ export default {
   },
   captions: {
     title: 'Captions',
+    explain: 'Files made elsewhere, .vtt or .srt. Bluesky keeps the captions the video was posted with.',
+    none: 'No captions yet.',
     add: 'Add captions',
     remove: 'Remove {{name}}',
     notCaptions: 'Choose a .vtt or .srt file.',

@@ -46,6 +46,8 @@ export default {
   },
   captions: {
     title: 'Subtítulos',
+    explain: 'Archivos hechos en otro lugar, .vtt o .srt. Bluesky conserva los subtítulos con los que se publicó el video.',
+    none: 'Todavía no hay subtítulos.',
     add: 'Agregar subtítulos',
     remove: 'Quitar {{name}}',
     notCaptions: 'Elige un archivo .vtt o .srt.',
