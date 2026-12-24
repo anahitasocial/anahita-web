@@ -178,7 +178,8 @@ page joins its kind's list). It shows an error in an alert,
 unless the list says why itself (`failed`). `skip` asks for nothing, as a
 search with no words; `again()` asks once more for the page it is on; and
 `answered` says whether the server has answered, so that a list is called
-empty only then. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
+empty only then. A list counted by its `total`, with no `hasMore`, has more
+to come until that first answer, so that its progress shows meanwhile. Its test is `containers/browse/__tests__/useBrowse.test.jsx`.
 
 | List | Holds it | Draws it |
 | --- | --- | --- |
@@ -338,7 +339,11 @@ is on the screen until the page's code has come and then draws it at once: a fal
 follows it for 0.3 s. The code of the page the address leads to is
 fetched at start-up, with the session and NodeInfo (`preloadPage` in
 `routes/index.jsx`, which matches the address against the same routes;
-`lazyPage` gives each page its `preload`). Two more things wait until they
+`lazyPage` gives each page its `preload`). The search page's code is
+fetched too once the first page is drawn and the browser is idle: a move to
+another page is a transition as well, so until a page's code has come the
+page before stays, with no sign of waiting, which on the first search was a
+moment of nothing. Two more things wait until they
 are needed:
 
 - **Maps,** with leaflet: `components/Maps.jsx` (`AnahitaMap`,

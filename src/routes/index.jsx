@@ -644,6 +644,17 @@ const AppRoutes = () => {
     }
   }, [location]);
 
+  // The search page's code, fetched once the first page is drawn and the
+  // browser is idle. A page's code is otherwise fetched when it is first
+  // opened, and a move to another page is a transition, so the page before
+  // stays as it is meanwhile, with no sign of waiting: on the first search
+  // this was a moment of nothing before the results (the user, 2026-12-23).
+  useEffect(() => {
+    const whenIdle = window.requestIdleCallback ||
+      ((then) => { return window.setTimeout(then, 2000); });
+    whenIdle(() => { SearchPage.preload(); });
+  }, []);
+
   // Above the gates, so that it is already on the page when they let the
   // page in: React then keeps the gate's progress showing until the
   // page's code has come, where a boundary new at that moment showed its

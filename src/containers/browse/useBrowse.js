@@ -69,9 +69,6 @@ const useBrowse = ({
   const [page, setPage] = useState({ key: queryKey, start: 0 });
   const [tries, setTries] = useState(0);
   const start = page.key === queryKey ? page.start : 0;
-  // What the server left out is counted as read.
-  const hasMore = said === undefined ? total > items.allIds.length + skipped : said;
-
   // Whether the server has answered since the list was emptied: before that
   // it is empty because nothing has been read yet, not because there is
   // nothing.
@@ -83,6 +80,12 @@ const useBrowse = ({
     }
     wasFetching.current = isFetching;
   }, [isFetching]);
+
+  // What the server left out is counted as read. A list counted by its
+  // total has none before the first answer, which is not "no more": until
+  // then there is more to come, and the list shows that it is loading.
+  const counted = answered ? total > items.allIds.length + skipped : !skip;
+  const hasMore = said === undefined ? counted : said;
 
   // Emptied when the list is opened and when it is left. The store keeps
   // what was there since: a post read on its own page joins its kind's list,
@@ -125,8 +128,9 @@ const useBrowse = ({
     }
   }, [error]);
 
+  // Not before the first answer either: the first page is still to come.
   const next = () => {
-    if (isFetching || !hasMore) {
+    if (isFetching || !hasMore || !answered) {
       return;
     }
     const held = items.allIds.length + skipped;

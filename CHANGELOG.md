@@ -20,6 +20,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   read, or the posts of the hashtag or location seen before. A post's or
   a location's page shows that it is loading until the one asked for
   arrives, not the one seen before it.
+- The first search, and a list of people, of a hashtag's or a location's
+  posts, show that they are loading while their first page comes, where
+  nothing was shown for a moment.
 
 ## v1.14.0 Birth, 2026-12-19
 

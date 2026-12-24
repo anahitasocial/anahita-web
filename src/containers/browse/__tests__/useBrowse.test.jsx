@@ -214,6 +214,23 @@ describe('useBrowse', () => {
     expect(seen[seen.length - 1]).toEqual([]);
   });
 
+  // A list counted by its total, as search, has none before the first
+  // answer: it is loading then, not ended (the user, 2026-12-23).
+  it('has more to come until the server first answers, for a list counted by its total', () => {
+    const { store } = listStore();
+    draw(store);
+    expect(result.hasMore).toBe(true);
+    act(() => { store.dispatch({ type: 'ANSWER', ids: ids(1, 5), total: 5 }); });
+    expect(result.hasMore).toBe(false);
+    expect(result.isEmpty).toBe(false);
+  });
+
+  it('has nothing to come while there is nothing to ask for', () => {
+    const { store } = listStore();
+    draw(store, { skip: true });
+    expect(result.hasMore).toBe(false);
+  });
+
   it('empties the list when the page is left', () => {
     const { store, asked } = listStore();
     draw(store);
