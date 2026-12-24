@@ -58,8 +58,17 @@ const MediaRead = ({
   // on change, so every keystroke was rendered away.
   const [current, setCurrent] = useState({ ...MEDIUM_DEFAULT });
 
+  // The address whose post has been read or failed to be. Until then the
+  // store may hold the post read before it, which is not shown.
+  const [settled, setSettled] = useState(null);
   useEffect(() => {
-    readItem(id, namespace);
+    const done = () => { setSettled(id); };
+    const asked = readItem(id, namespace);
+    if (asked && asked.then) {
+      asked.then(done, done);
+    } else {
+      done();
+    }
   }, [readItem, id, namespace]);
 
   useEffect(() => {
@@ -172,6 +181,11 @@ const MediaRead = ({
 
     setFields({ ...newFields });
   };
+
+  const isOther = Boolean(medium.id) && String(medium.id) !== String(id).split('-')[0];
+  if (isOther && settled !== id && error === '') {
+    return <Progress />;
+  }
 
   if (!medium.id) {
     if (isFetching) {

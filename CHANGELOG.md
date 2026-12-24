@@ -14,6 +14,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - A feed's page says, in one line on a mobile, whose it is, or to its
   owner, who can see it; when it was made is no longer there.
 
+### Fixed
+
+- A list no longer opens with what was there before it: the post last
+  read, or the posts of the hashtag or location seen before. A post's or
+  a location's page shows that it is loading until the one asked for
+  arrives, not the one seen before it.
+
 ## v1.14.0 Birth, 2026-12-19
 
 Works with Anahita Services v1.18.3 or later: limited servers and the

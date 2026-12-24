@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  useEffect, useLayoutEffect, useRef, useState,
+} from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import actions from '../../actions';
@@ -82,17 +84,21 @@ const useBrowse = ({
     wasFetching.current = isFetching;
   }, [isFetching]);
 
-  // Emptied when the page is left.
-  useEffect(() => {
+  // Emptied when the list is opened and when it is left. The store keeps
+  // what was there since: a post read on its own page joins its kind's list,
+  // and a list left while a page was on its way gets that page. Emptied
+  // before anything is drawn (a layout effect), so that none of it is seen.
+  useLayoutEffect(() => {
+    dispatch(reset());
     return () => {
       dispatch(reset());
     };
   }, []);
 
-  // A new query empties the list first, ahead of the request for it, which
-  // also marks one still on its way as stale.
+  // A new query empties the list first, ahead of the request for it and
+  // before it is drawn, which also marks one still on its way as stale.
   const isMounted = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isMounted.current) {
       dispatch(reset());
       setAnswered(false);

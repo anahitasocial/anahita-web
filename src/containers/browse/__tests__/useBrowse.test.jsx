@@ -192,6 +192,28 @@ describe('useBrowse', () => {
     expect(asked.find((a) => { return a.type === 'PREPEND'; }).nodes).toEqual([{ id: 99 }]);
   });
 
+  // A post read on its own page joins its kind's list in the store; the
+  // list opened next must not begin with it (the user, 2026-12-23).
+  it('empties the list when it is opened, before it is drawn and asked for', () => {
+    const { store, asked } = listStore();
+    act(() => { store.dispatch({ type: 'ANSWER', ids: [264452], total: 1 }); });
+    asked.length = 0;
+    const seen = [];
+    const Watching = () => {
+      result = useBrowse({
+        browse, reset, prepend, select,
+      });
+      React.useLayoutEffect(() => { seen.push([...result.items.allIds]); });
+      return null;
+    };
+    act(() => {
+      root.render(<Provider store={store}><Watching /></Provider>);
+    });
+    expect(asked.map((a) => { return a.type; }).slice(0, 2)).toEqual(['RESET', 'BROWSE']);
+    expect(result.items.allIds).toEqual([]);
+    expect(seen[seen.length - 1]).toEqual([]);
+  });
+
   it('empties the list when the page is left', () => {
     const { store, asked } = listStore();
     draw(store);

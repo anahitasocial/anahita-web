@@ -70,8 +70,18 @@ const LocationsRead = ({
   // an edit that leaves it sends none, so a changed address is looked up.
   const [point, setPoint] = useState(null);
 
+  // The address whose location has been read or failed to be. Until then
+  // the store may hold the location read before it, which is not shown, nor
+  // its posts.
+  const [settled, setSettled] = useState(null);
   useEffect(() => {
-    readItem(id);
+    const done = () => { setSettled(id); };
+    const asked = readItem(id);
+    if (asked && asked.then) {
+      asked.then(done, done);
+    } else {
+      done();
+    }
   }, [readItem, id]);
 
   useEffect(() => {
@@ -135,7 +145,8 @@ const LocationsRead = ({
     setFields({ ...newFields });
   };
 
-  if (!location.id && isFetching) {
+  const isOther = Boolean(location.id) && String(location.id) !== String(id).split('-')[0];
+  if ((!location.id && isFetching) || (isOther && settled !== id && !error)) {
     return (
       <Progress key="location-progress" />
     );
