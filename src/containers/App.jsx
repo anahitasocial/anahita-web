@@ -98,9 +98,10 @@ const useStyles = makeStyles()((theme) => {
     appBarSpacer: theme.mixins.toolbar,
     content: {
       flexGrow: 1,
-      // Clipped and not `auto`: the window scrolls, and a box that scrolls
-      // here would hold back whatever sticks to the top of it.
-      overflowX: 'clip',
+      // Neither `auto` nor `clip`: the window scrolls, and a box that
+      // scrolls here would hold back whatever sticks to the top of it;
+      // clipped, Safari lets it jump on a fast scroll (WebKit bug 280316;
+      // the user, 2026-12-24). Nothing is wider than the page.
       minWidth: 0,
       // And room for what plays, at the bottom of the screen, while it
       // shows (roadmap row 226).
