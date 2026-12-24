@@ -2195,7 +2195,11 @@ squares of photos brought from the PHP site are only 100 pixels), whole and with
 post is called, cut at three lines, so that the events are followed at
 a glance (the user, 2026-12-08). An album is marked on its square, in the corner away from
 the card's ⋮, with the stacked-photos icon a profile's photos carry (the
-user, 2026-12-24). A card pressed opens the timeline's own
+user, 2026-12-24); in the light box its photos are a row on its card,
+"2 of 3" in that corner, swiped through before the next card: the row
+lets a swipe at its last photo go on to the stage (`AlbumRow` in
+`TimelineList.jsx`). The arrow keys and the buttons beside the stage step
+through it first too, as in the post light box. A card pressed opens the timeline's own
 light box, a carousel (`collections/TimelineViewer.jsx`): on the stage,
 the card on show, its picture at 480 pixels where the window is tall
 enough, else 320, its caption beside it, and on a mobile its picture

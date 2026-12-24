@@ -13,6 +13,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - A timeline's card marks an album with the stacked-photos icon, as a
   profile's photos do.
+- In a timeline's light box, an album's photos are swiped through on its
+  card, and the arrow keys step through them before the next card.
 
 ## v1.15.0 Birth, 2026-12-24
 

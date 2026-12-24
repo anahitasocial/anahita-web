@@ -206,6 +206,45 @@ describe('a timeline in the light box, as a carousel', () => {
     Element.prototype.scrollTo = own;
   });
 
+  // An album is swiped through on its card, and the keys step through its
+  // photos before the next card (the user, 2026-12-24).
+  it('steps through an album on show before the next card', () => {
+    const scrolled = vi.fn();
+    const own = Element.prototype.scrollTo;
+    Element.prototype.scrollTo = scrolled;
+    const portraitUrls = { medium: { url: 'https://social.example/eros.jpg' } };
+    const file = (name) => { return { urls: { medium: { url: `https://social.example/${name}.jpg` } } }; };
+    const album = [
+      {
+        id: 3, type: 'node.medium.photo-service.photo.v1', alias: 'eros', title: 'Eros', portraitUrls, files: [file('a'), file('b'), file('c')], dated: { date: '2350', precision: 'year' },
+      },
+      posts[1],
+    ];
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <ThemeProvider theme={createTheme()}>
+            <TimelineViewer title="The Belt" posts={album} viewing={3} onView={() => {}} onClose={() => {}} />
+          </ThemeProvider>
+        </MemoryRouter>,
+      );
+    });
+    const slide = document.querySelector('[aria-roledescription=slide]');
+    expect(slide.querySelectorAll('[data-album-row] img').length).toBe(3);
+    expect(slide.textContent).toContain('1 of 3');
+    const dialog = document.querySelector('[role=dialog]');
+    const press = (key) => {
+      act(() => { dialog.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); });
+    };
+    // On: the album's next photo, not the next card.
+    press('ArrowRight');
+    expect(scrolled.mock.contexts[0].hasAttribute('data-album-row')).toBe(true);
+    // Back, at its first photo: the stage, which is at its first card.
+    press('ArrowLeft');
+    expect(scrolled.mock.contexts[1].hasAttribute('data-timeline-row')).toBe(true);
+    Element.prototype.scrollTo = own;
+  });
+
   // The light box had no way to the post on show (the user, 2026-12-12):
   // a link on top of each card, to the post's own page; only the card on
   // show's is reached from the keyboard. Its icon alone, View its name;

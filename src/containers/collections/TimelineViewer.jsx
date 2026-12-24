@@ -227,6 +227,16 @@ const TimelineViewer = ({
   const frame = useRef(0);
   const placeRef = useRef(place);
   placeRef.current = place;
+  // Where the album on show is, told by its card (AlbumRow): its photo,
+  // how many, and how to go to another. Only the card on show's counts.
+  const [told, setTold] = useState(null);
+  const album = told && posts[place] && told.id === posts[place].id ? told : null;
+  const hasNextPhoto = Boolean(album) && album.index < album.count - 1;
+  const hasPrevPhoto = Boolean(album) && album.index > 0;
+  // A step on: the album's next photo first, then the next card; back, the
+  // same the other way, as in the post light box.
+  const next = () => { if (hasNextPhoto) { album.show(album.index + 1); } else { show(place + 1); } };
+  const prev = () => { if (hasPrevPhoto) { album.show(album.index - 1); } else { show(place - 1); } };
 
   useEffect(() => {
     const measure = () => { setLayout(layoutOf(mobile)); };
@@ -275,10 +285,10 @@ const TimelineViewer = ({
   const handleKey = (event) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      show(place + 1);
+      next();
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      show(place - 1);
+      prev();
     }
   };
 
@@ -455,6 +465,8 @@ const TimelineViewer = ({
                       post={post}
                       size={picture}
                       stacked={!picture}
+                      album
+                      onAlbum={current ? setTold : null}
                       showDate
                       dateTabIndex={current ? 0 : -1}
                     />
@@ -476,13 +488,13 @@ const TimelineViewer = ({
           {/* Beside the stage, each on its own round surface, so that the
               faded cards under it do not show through; none at either end,
               where it would do nothing, and none where there is no mouse. */}
-          {!mobile && place > 0 &&
+          {!mobile && (place > 0 || hasPrevPhoto) &&
             <Box sx={{ ...SIDE, left: 24 }}>
-              <StepButton way="prev" onClick={() => { show(place - 1); }} disabled={false} />
+              <StepButton way="prev" onClick={prev} disabled={false} />
             </Box>}
-          {!mobile && place < last &&
+          {!mobile && (place < last || hasNextPhoto) &&
             <Box sx={{ ...SIDE, right: 24 }}>
-              <StepButton way="next" onClick={() => { show(place + 1); }} disabled={false} />
+              <StepButton way="next" onClick={next} disabled={false} />
             </Box>}
         </Box>
         {/* The rail: the line through the thumbnails, faded at its ends,
