@@ -39,6 +39,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Fixed
 
+- Vite and axios are upgraded for two security advisories: a development
+  server open to the network could run code sent to it, and a crafted
+  request path could reach another host.
 - In Safari, what stays in view as the page scrolls, as the tabs beside
   Home's posts, no longer jumps up on a fast scroll.
 - A list no longer opens with what was there before it: the post last
