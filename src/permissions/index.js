@@ -4,6 +4,7 @@ import invite from './invite';
 import like from './like';
 import location from './location';
 import medium from './medium';
+import moderation from './moderation';
 import node from './node';
 import oauthClient from './oauthClient';
 import oauthSigningKey from './oauthSigningKey';
@@ -19,6 +20,7 @@ export default {
   like,
   location,
   medium,
+  moderation,
   node,
   oauthClient,
   oauthSigningKey,

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import utils from '../utils';
+import { toRequest } from '../utils/moderation';
 
 const { constructFormData } = utils.api;
 
@@ -66,9 +67,15 @@ const add = (namespace) => {
   };
 };
 
+// `why` is an administrator's reason, when they delete what is not theirs
+// (roadmap row 158): sent only when something was said.
 const deleteItem = (namespace) => {
-  return (node) => {
-    return axios.delete(`/${namespace}/${node.id}`);
+  return (node, why = null) => {
+    const body = toRequest(why);
+    if (Object.keys(body).length === 0) {
+      return axios.delete(`/${namespace}/${node.id}`);
+    }
+    return axios.delete(`/${namespace}/${node.id}`, { data: body });
   };
 };
 

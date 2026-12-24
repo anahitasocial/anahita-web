@@ -127,9 +127,9 @@ const useReplyItem = ({
     stopWarning: () => {
       setIsWarning(false);
     },
-    saveWarning: (chosen) => {
+    saveWarning: (chosen, why = null) => {
       setIsSavingWarning(true);
-      onWarning(reply, chosen).then(() => {
+      onWarning(reply, chosen, why).then(() => {
         setIsWarning(false);
       }).catch(() => {
         // Said by the thread; the dialog stays.

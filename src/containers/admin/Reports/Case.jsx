@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Link as RouterLink } from 'react-router-dom';
@@ -21,6 +21,7 @@ import warnings from '../../../utils/warnings';
 import CaseTarget from './CaseTarget';
 import { CaseDecision, CaseReports } from './CaseRecord';
 import useCase from './useCase';
+import target from './target';
 
 // One case: what was reported, who reported it and why, what was decided,
 // and the earlier cases the same thing has had.
@@ -52,6 +53,10 @@ const ReportsCase = ({
     canWarn,
     warning,
   } = report;
+  // Why, as the reports gave it, offered to whoever warns from here.
+  const initialWhy = useMemo(() => {
+    return target.whyOf(item);
+  }, [item]);
 
   const back = (
     <Box sx={{ mb: 1 }}>
@@ -109,6 +114,7 @@ const ReportsCase = ({
           value={warnings.of(reported)}
           saving={warning.saving}
           moderator
+          initialWhy={initialWhy}
           onClose={warning.close}
           onSave={warning.save}
         />}

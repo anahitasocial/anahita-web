@@ -28,6 +28,7 @@ import settings from './settings';
 import signupRequests from './signupRequests';
 import signupRules from './signupRules';
 import moderationLog from './moderationLog';
+import appeals from './appeals';
 import invites from './invites';
 import support from './support';
 import events from './events';
@@ -90,6 +91,7 @@ export default {
   signupRequests,
   signupRules,
   moderationLog,
+  appeals,
   invites,
   support,
   events,

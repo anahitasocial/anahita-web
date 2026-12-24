@@ -38,6 +38,7 @@ const ActorDeleteForm = (props) => {
     counts = null,
     namespace,
     isFetching,
+    why = null,
   } = props;
   // The days a deleted profile can be brought back: the site's
   // (ACCOUNT_GRACE_DAYS), from NodeInfo.
@@ -263,6 +264,8 @@ const ActorDeleteForm = (props) => {
             },
           }}
         />
+        {/* Asked once the handle is typed, when it is about to happen. */}
+        {enableDelete && why}
       </CardContent>
       <CardActions sx={{ justifyContent: 'flex-end' }}>
         <Button
@@ -298,6 +301,9 @@ ActorDeleteForm.propTypes = {
   }),
   namespace: PropTypes.string.isRequired,
   isFetching: PropTypes.bool.isRequired,
+  // What an administrator deleting a profile not theirs is asked: why
+  // (roadmap row 158).
+  why: PropTypes.node,
 };
 
 export default ActorDeleteForm;

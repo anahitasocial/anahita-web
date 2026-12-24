@@ -13,10 +13,14 @@ import NodeType from '../../proptypes/Node';
 import i18n from '../../languages';
 import utils from '../../utils';
 import DialogConfirm from '../../components/DialogConfirm';
+import { isModerating } from '../../permissions/moderation';
+import { EMPTY } from '../../utils/moderation';
+import ModerationWhy from '../moderation/ModerationWhy';
 
 const ControlsDelete = React.forwardRef(({
   deleteItem,
   node,
+  viewer = null,
   redirect = '',
   component = 'button',
   alertSuccess,
@@ -25,12 +29,16 @@ const ControlsDelete = React.forwardRef(({
   confirmMessage = i18n.t('prompts:confirm.message'),
 }, ref) => {
   const [waiting, setWaiting] = useState(false);
+  // A moderator deleting what is not theirs is asked why (roadmap row 158).
+  const moderating = isModerating(viewer, node);
+  const [why, setWhy] = useState(EMPTY);
+  const content = moderating ? <ModerationWhy value={why} onChange={setWhy} /> : null;
 
   const navigate = useNavigate();
 
   const handleDelete = () => {
     setWaiting(true);
-    deleteItem(node)
+    deleteItem(node, moderating ? why : null)
       .then(() => {
         alertSuccess(i18n.t('prompts:deleted.success'));
 
@@ -50,6 +58,7 @@ const ControlsDelete = React.forwardRef(({
       <DialogConfirm
         title={confirmTitle}
         message={confirmMessage}
+        content={content}
       >
         <MenuItem
           onClick={handleDelete}
@@ -69,6 +78,7 @@ const ControlsDelete = React.forwardRef(({
     <DialogConfirm
       title={confirmTitle}
       message={confirmMessage}
+      content={content}
     >
       <Button
         onClick={handleDelete}
@@ -87,21 +97,25 @@ ControlsDelete.propTypes = {
   alertError: PropTypes.func.isRequired,
   alertSuccess: PropTypes.func.isRequired,
   node: NodeType.isRequired,
+  viewer: PropTypes.shape({
+    id: PropTypes.number,
+    personType: PropTypes.string,
+  }),
   redirect: PropTypes.string,
   component: PropTypes.oneOf(['button', 'menuitem']),
   confirmTitle: PropTypes.string,
   confirmMessage: PropTypes.string,
 };
 
-const mapStateToProps = () => {
-  return {};
+const mapStateToProps = (state) => {
+  return { viewer: state.session.viewer };
 };
 
 const mapDispatchToProps = (dispatch) => {
   return {
-    deleteItem: (node) => {
+    deleteItem: (node, why) => {
       const namespace = utils.node.getNamespace(node);
-      return dispatch(actions[namespace].deleteItem(node));
+      return dispatch(actions[namespace].deleteItem(node, why));
     },
     alertSuccess: (message) => {
       return dispatch(actions.app.alert.success(message));

@@ -15,6 +15,8 @@ const DialogConfirm = (props) => {
     message = i18n.t('prompts:confirm.message'),
     confirm = i18n.t('actions:confirm'),
     dismiss = i18n.t('actions:cancel'),
+    // What else is asked, under the message: a moderator's why.
+    content = null,
     // Opened from outside, as from a menu, which unmounts what is in it
     // when it closes: `open` and `onClose` say whether it shows, and
     // `onConfirm` is what is confirmed. Without them, the child opens it.
@@ -71,9 +73,10 @@ const DialogConfirm = (props) => {
           {title}
         </DialogTitle>
         <DialogContent>
-          <DialogContentText>
+          <DialogContentText sx={content ? { mb: 2 } : {}}>
             {message}
           </DialogContentText>
+          {content}
         </DialogContent>
         <DialogActions>
           <Button
@@ -106,6 +109,7 @@ DialogConfirm.propTypes = {
   message: PropTypes.string,
   confirm: PropTypes.string,
   dismiss: PropTypes.string,
+  content: PropTypes.node,
 };
 
 export default DialogConfirm;

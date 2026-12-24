@@ -152,9 +152,9 @@ const useCase = ({
   const [isWarning, setIsWarning] = useState(false);
   const [savingWarning, setSavingWarning] = useState(false);
   const canWarn = Boolean(reported && utils.node.isMedium(reported));
-  const saveWarning = (warning) => {
+  const saveWarning = (warning, why = null) => {
     setSavingWarning(true);
-    api.warnings.edit(reported, warning).then(() => {
+    api.warnings.edit(reported, warning, why).then(() => {
       setIsWarning(false);
       if (warnings.has(warning)) {
         resolve({ status: 'actioned', action: 'warned', note: '' });

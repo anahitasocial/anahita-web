@@ -297,11 +297,11 @@ const deleteFailure = (response, namespace) => {
 };
 
 const deleteItem = (namespace, api) => {
-  return (node) => {
+  return (node, why = null) => {
     return (dispatch) => {
       dispatch(deleteRequest(node, namespace));
       return new Promise((resolve, reject) => {
-        api.deleteItem(node)
+        api.deleteItem(node, why)
           .then(() => {
             dispatch(deleteSuccess(node, namespace));
             announceNodeDeleted(namespace, node.id);

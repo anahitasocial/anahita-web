@@ -208,8 +208,8 @@ const useThread = ({ root, under = null }) => {
   };
 
   // A reply's content warning (row 122), given, changed or taken off.
-  const warn = (reply, warning) => {
-    return api.warnings.edit(reply, warning).then((result) => {
+  const warn = (reply, warning, why = null) => {
+    return api.warnings.edit(reply, warning, why).then((result) => {
       change({ id: reply.id, warning: result.data.warning || null });
       alertSuccess(i18n.t('warnings:saved'));
     }).catch((error) => {
@@ -218,12 +218,14 @@ const useThread = ({ root, under = null }) => {
     });
   };
 
-  const deleteItem = (reply) => {
+  // A moderator, deleting what is not theirs, is asked why (row 158).
+  const deleteItem = (reply, moderating = false) => {
     setAsking({
       message: i18n.t('replies:confirm.delete'),
       confirm: i18n.t('replies:actions.delete'),
-      run: () => {
-        return api.replies.deleteItem(reply).then(() => {
+      moderating,
+      run: (why) => {
+        return api.replies.deleteItem(reply, why).then(() => {
           setReplies((current) => { return thread.remove(current, reply.id); });
           alertSuccess(i18n.t('replies:prompts.deleted'));
         }).catch(() => {
@@ -340,10 +342,10 @@ const useThread = ({ root, under = null }) => {
     dismiss: () => {
       setAsking(null);
     },
-    confirm: () => {
+    confirm: (why = null) => {
       const { run } = asking;
       setAsking(null);
-      run();
+      run(why);
     },
     add,
     edit,

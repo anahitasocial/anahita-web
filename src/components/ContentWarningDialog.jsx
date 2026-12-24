@@ -15,7 +15,9 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
+import ModerationWhy from '../containers/moderation/ModerationWhy';
 import i18n from '../languages';
+import { EMPTY } from '../utils/moderation';
 import warnings from '../utils/warnings';
 
 // A post's content warning (anahita-services row 122): none, or one of the
@@ -32,10 +34,12 @@ const ContentWarningDialog = ({
   onSave,
   saving = false,
   moderator = false,
+  initialWhy = EMPTY,
 }) => {
   const [kind, setKind] = useState(value.kind || '');
   const [text, setText] = useState(value.text || '');
   const [tried, setTried] = useState(false);
+  const [why, setWhy] = useState(initialWhy);
 
   // Each time it is opened it starts from what is set now.
   useEffect(() => {
@@ -43,8 +47,9 @@ const ContentWarningDialog = ({
       setKind(value.kind || '');
       setText(value.text || '');
       setTried(false);
+      setWhy(initialWhy);
     }
-  }, [open, value.kind, value.text]);
+  }, [open, value.kind, value.text, initialWhy]);
 
   const chosen = { kind, text };
   const complete = warnings.isComplete(chosen);
@@ -123,6 +128,10 @@ const ContentWarningDialog = ({
               helperText={helper}
               slotProps={{ htmlInput: { maxLength: warnings.TEXT_MAX } }}
             />}
+          {/* Why, when an administrator gives one to what is not theirs
+              (roadmap row 158): its author reads it. */}
+          {moderator && kind !== '' &&
+            <ModerationWhy value={why} onChange={setWhy} disabled={saving} />}
           <Typography variant="body2" color="textSecondary">
             {i18n.t(moderator ? 'warnings:moderatorHelp' : 'warnings:help')}
           </Typography>
@@ -140,7 +149,8 @@ const ContentWarningDialog = ({
                   setTried(true);
                   return;
                 }
-                onSave(isOther ? { kind, text: text.trim() } : { kind, text: '' });
+                const warning = isOther ? { kind, text: text.trim() } : { kind, text: '' };
+                onSave(warning, moderator && kind !== '' ? why : null);
               }}
             >
               {!saving && i18n.t('actions:save')}
@@ -161,12 +171,18 @@ ContentWarningDialog.propTypes = {
     text: PropTypes.string,
   }).isRequired,
   onClose: PropTypes.func.isRequired,
-  // Called with { kind, text }.
+  // Called with { kind, text }, and why ({ reason, rule }) when given by a
+  // moderator, or null.
   onSave: PropTypes.func.isRequired,
   saving: PropTypes.bool,
   // Given by a site administrator as the site's (row 122, phase 4): its
   // help line says its author is told and may not take it off.
   moderator: PropTypes.bool,
+  // What a moderator's why starts as: from a report's case, its reason.
+  initialWhy: PropTypes.shape({
+    reason: PropTypes.string,
+    rule: PropTypes.string,
+  }),
 };
 
 export default ContentWarningDialog;

@@ -44,3 +44,21 @@ describe('describing what was reported', () => {
     expect(target.body(item)).toBe('');
   });
 });
+
+describe('whyOf', () => {
+  it('offers the server\'s rule and a listed reason from the reports', () => {
+    const item = {
+      reports: [
+        { reasonKey: 'rule', rule: 'A group rule', ruleProfileId: 7 },
+        { reasonKey: 'rule', rule: 'Be kind', ruleProfileId: 0 },
+        { reasonKey: 'from_server', reasonLabel: 'From another server' },
+        { reasonKey: 'spam', reasonLabel: 'Spam' },
+      ],
+    };
+    expect(target.whyOf(item)).toEqual({ rule: 'Be kind', reason: 'Spam' });
+  });
+
+  it('offers nothing without reports', () => {
+    expect(target.whyOf(null)).toEqual({ rule: '', reason: '' });
+  });
+});

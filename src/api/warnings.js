@@ -1,15 +1,18 @@
 import axios from 'axios';
 
 import utils from '../utils';
+import { toRequest } from '../utils/moderation';
 import warnings from '../utils/warnings';
 
 // A post's content warning (anahita-services row 122), given, changed or
-// taken off, under its own kind's address. `medium` needs its id and type.
-const edit = (medium, warning) => {
+// taken off, under its own kind's address. `medium` needs its id and type;
+// `why` is an administrator's reason, when it is not theirs (row 158).
+const edit = (medium, warning, why = null) => {
   const namespace = utils.node.getNamespace(medium);
   return axios.patch(`/${namespace}/${medium.id}/warning`, {
     warning: warning.kind || '',
     ...(warning.kind === warnings.OTHER ? { warningText: warning.text } : {}),
+    ...toRequest(why),
   });
 };
 

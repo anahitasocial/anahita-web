@@ -13,6 +13,10 @@ import utils from '../../../utils';
 import actions from '../../../actions';
 import i18n from '../../../languages';
 import ActorType from '../../../proptypes/Actor';
+import { isModerating } from '../../../permissions/moderation';
+import { EMPTY } from '../../../utils/moderation';
+import ModerationWhy from '../../moderation/ModerationWhy';
+import DialogConfirm from '../../../components/DialogConfirm';
 
 // Disable, and re-enable.
 //
@@ -29,12 +33,17 @@ const ActorsSettingsDisable = (props) => {
   const {
     actor,
     namespace,
+    viewer = null,
     alertSuccess,
     alertError,
     readActor,
   } = props;
 
   const [submitting, setSubmitting] = useState(false);
+  // Turning off a profile that is not theirs, an administrator says why
+  // (roadmap row 158): its owner, or its admins, read it.
+  const [why, setWhy] = useState(EMPTY);
+  const [asking, setAsking] = useState(false);
 
   const copy = (key, options) => {
     return i18n.t(`${namespace}:settings.disablePrompts.${key}`, options);
@@ -44,12 +53,13 @@ const ActorsSettingsDisable = (props) => {
   // MapNodeItem started assigning it — before that it was declared and never
   // populated, so this card would have read every actor as disabled.
   const isEnabled = actor.enabled !== false;
+  const asksWhy = isEnabled && isModerating(viewer, actor);
 
   const submit = () => {
     setSubmitting(true);
 
     return api[namespace][singularize(namespace)].lifecycle
-      .setEnabled(actor, !isEnabled)
+      .setEnabled(actor, !isEnabled, asksWhy ? why : null)
       .then((response) => {
         if (response.status === 204) {
           // Already in that state. Nothing to celebrate and nothing wrong.
@@ -104,7 +114,14 @@ const ActorsSettingsDisable = (props) => {
       <CardActions sx={{ justifyContent: 'flex-end' }}>
         <Button
           fullWidth
-          onClick={submit}
+          onClick={() => {
+            if (asksWhy) {
+              setWhy(EMPTY);
+              setAsking(true);
+              return;
+            }
+            submit();
+          }}
           color={isEnabled ? 'secondary' : 'primary'}
           variant="contained"
           disabled={submitting}
@@ -112,6 +129,20 @@ const ActorsSettingsDisable = (props) => {
           {copy(isEnabled ? 'action' : 'actionEnable')}
         </Button>
       </CardActions>
+      {/* Turning off what is not theirs, an administrator is asked why in
+          a dialog: the card has no step of its own to ask it in. */}
+      <DialogConfirm
+        open={asking}
+        onClose={() => { setAsking(false); }}
+        onConfirm={() => {
+          setAsking(false);
+          submit();
+        }}
+        title={copy('action')}
+        message={i18n.t('appeals:why.ask')}
+        confirm={copy('action')}
+        content={<ModerationWhy value={why} onChange={setWhy} />}
+      />
     </>
   );
 };
@@ -119,6 +150,10 @@ const ActorsSettingsDisable = (props) => {
 ActorsSettingsDisable.propTypes = {
   actor: ActorType.isRequired,
   namespace: PropTypes.string.isRequired,
+  viewer: PropTypes.shape({
+    id: PropTypes.number,
+    personType: PropTypes.string,
+  }),
   alertSuccess: PropTypes.func.isRequired,
   alertError: PropTypes.func.isRequired,
   readActor: PropTypes.func.isRequired,
@@ -127,7 +162,7 @@ ActorsSettingsDisable.propTypes = {
 const mapStateToProps = (namespace) => {
   return (state) => {
     const { [namespace]: { current: actor } } = state[namespace];
-    return { actor, namespace };
+    return { actor, namespace, viewer: state.session.viewer };
   };
 };
 

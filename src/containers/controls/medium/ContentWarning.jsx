@@ -24,9 +24,9 @@ const ControlsMediumContentWarning = ({
 }) => {
   const [isSaving, setIsSaving] = useState(false);
 
-  const handleSave = (warning) => {
+  const handleSave = (warning, why) => {
     setIsSaving(true);
-    api.warnings.edit(medium, warning).then(() => {
+    api.warnings.edit(medium, warning, why).then(() => {
       // Read again, so every place showing the post has it.
       return read(medium);
     }).then(() => {

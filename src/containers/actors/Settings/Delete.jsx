@@ -13,6 +13,9 @@ import form from '../../../utils/form';
 import i18n from '../../../languages';
 
 import ActorType from '../../../proptypes/Actor';
+import { isModerating } from '../../../permissions/moderation';
+import { EMPTY } from '../../../utils/moderation';
+import ModerationWhy from '../../moderation/ModerationWhy';
 import PersonType from '../../../proptypes/Person';
 
 const formFields = form.createFormFields(['alias']);
@@ -51,6 +54,10 @@ const ActorsSettingsDelete = (props) => {
   const navigate = useNavigate();
   const [fields, setFields] = useState(formFields);
   const [stepUpOpen, setStepUpOpen] = useState(false);
+  // Deleting a profile that is not theirs, an administrator says why
+  // (roadmap row 158): its owner, or its admins, read it.
+  const [why, setWhy] = useState(EMPTY);
+  const asksWhy = isModerating(viewer, actor);
 
   // What the deletion would cost. null while unknown, and the form renders
   // without it rather than blocking — the figures make the warning concrete,
@@ -116,7 +123,7 @@ const ActorsSettingsDelete = (props) => {
   // can run it once a proof arrives.
   const submitDelete = () => {
     const isViewer = actor.id === viewer.id;
-    return deleteActor(actor)
+    return deleteActor(actor, asksWhy ? why : null)
       .then(() => {
         // Deleting your own profile signs you out — every session was
         // revoked server-side the moment it was scheduled, so staying on
@@ -205,6 +212,9 @@ const ActorsSettingsDelete = (props) => {
         handleOnChange={handleOnChange}
         handleOnSubmit={handleOnSubmit}
         handleOnRestore={handleOnRestore}
+        why={asksWhy ?
+          <ModerationWhy value={why} onChange={setWhy} disabled={isFetching} /> :
+          null}
       />
       <StepUp
         open={stepUpOpen}
@@ -258,8 +268,8 @@ const mapStateToProps = (namespace) => {
 const mapDispatchToProps = (namespace) => {
   return (dispatch) => {
     return {
-      deleteActor: (actor) => {
-        return dispatch(actions[namespace].deleteItem(actor));
+      deleteActor: (actor, why) => {
+        return dispatch(actions[namespace].deleteItem(actor, why));
       },
       restoreActor: (actor) => {
         return dispatch(actions[namespace].restore(actor));

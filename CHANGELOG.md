@@ -9,6 +9,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- An administrator deleting a post or a reply, giving a content warning,
+  or disabling, archiving or deleting a profile that is not theirs is
+  asked why: the rule it breaks and a few words, both optional. It needs
+  Anahita Services with `reason` and `rule` on those routes.
+
 ### Changed
 
 - A timeline's card marks an album with the stacked-photos icon, as a

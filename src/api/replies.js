@@ -1,5 +1,6 @@
 import axios from 'axios';
 import utils from '../utils';
+import { toRequest } from '../utils/moderation';
 
 // Replies. A reply answers a post or another reply, and can itself be any
 // kind of post: a note, a photo post (a reply with pictures), or a video
@@ -43,9 +44,14 @@ const edit = (reply, { content, card = {} }) => {
   return axios.patch(`/notes/${reply.id}`, { content, ...card });
 };
 
-const deleteItem = (reply) => {
+// `why` is an administrator's reason, when it is not theirs (row 158).
+const deleteItem = (reply, why = null) => {
   const namespace = utils.node.getNamespace(reply) || 'notes';
-  return axios.delete(`/${namespace}/${reply.id}`);
+  const body = toRequest(why);
+  if (Object.keys(body).length === 0) {
+    return axios.delete(`/${namespace}/${reply.id}`);
+  }
+  return axios.delete(`/${namespace}/${reply.id}`, { data: body });
 };
 
 // Hides a reply from its thread for everybody, or shows it again.

@@ -85,7 +85,8 @@ const ReplyMenu = ({
       key: 'delete',
       icon: <DeleteIcon fontSize="small" />,
       label: i18n.t('replies:actions.delete'),
-      run: () => { onDelete(reply); },
+      // A moderator is asked why (roadmap row 158).
+      run: () => { onDelete(reply, item.moderating); },
       danger: true,
     },
   ].filter(Boolean);

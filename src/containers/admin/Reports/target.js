@@ -79,6 +79,23 @@ const reasonLabel = (given) => {
 };
 
 // One report's reason: with a rule, which, and whose.
+// What a moderator acting from a case is offered as why (roadmap row 158),
+// from what was reported: the server's rule broken, and a reason from the
+// list. Either may be changed before it is sent.
+const whyOf = (item) => {
+  const reports = (item && item.reports) || [];
+  const ruled = reports.find((report) => {
+    return report.reasonKey === 'rule' && !report.ruleProfileId && report.rule;
+  });
+  const listed = reports.find((report) => {
+    return !['rule', 'from_server'].includes(report.reasonKey) && report.reasonLabel;
+  });
+  return {
+    rule: ruled ? ruled.rule : '',
+    reason: listed ? listed.reasonLabel : '',
+  };
+};
+
 const reasonOf = (report) => {
   if (report.reasonKey === 'from_server') {
     return i18n.t('abuseReports:case.fromServer');
@@ -102,4 +119,5 @@ export default {
   url,
   reasonLabel,
   reasonOf,
+  whyOf,
 };

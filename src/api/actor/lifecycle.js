@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+import { toRequest } from '../../utils/moderation';
+
 // Archive: permanent, and destroys nothing.
 //
 // The content keeps its URLs forever; what stops is the actor being live. A
@@ -7,9 +9,12 @@ import axios from 'axios';
 //
 // There is no unarchive, and that is the design rather than a gap — see the
 // services. So the caller must treat a success here as final.
+//
+// `why`, here and below, is an administrator's reason when the profile is
+// not theirs (roadmap row 158).
 const archive = (namespace) => {
-  return (actor) => {
-    return axios.post(`/${namespace}/${actor.id}/archive`);
+  return (actor, why = null) => {
+    return axios.post(`/${namespace}/${actor.id}/archive`, toRequest(why));
   };
 };
 
@@ -18,8 +23,8 @@ const archive = (namespace) => {
 // PATCH rather than POST because it sets a value that can be set back, which is
 // the whole distinction between this and the two beside it.
 const setEnabled = (namespace) => {
-  return (actor, enabled) => {
-    return axios.patch(`/${namespace}/${actor.id}/enabled`, { enabled });
+  return (actor, enabled, why = null) => {
+    return axios.patch(`/${namespace}/${actor.id}/enabled`, { enabled, ...toRequest(why) });
   };
 };
 

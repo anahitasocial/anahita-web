@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { singularize } from 'inflection';
 
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
@@ -15,6 +16,9 @@ import utils from '../../../utils';
 import actions from '../../../actions';
 import i18n from '../../../languages';
 import ActorType from '../../../proptypes/Actor';
+import { isModerating } from '../../../permissions/moderation';
+import { EMPTY } from '../../../utils/moderation';
+import ModerationWhy from '../../moderation/ModerationWhy';
 
 // Archive.
 //
@@ -47,6 +51,10 @@ const ActorsSettingsArchive = (props) => {
   const [confirmation, setConfirmation] = useState('');
   const [stepUpOpen, setStepUpOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  // Archiving a profile that is not theirs, an administrator says why
+  // (roadmap row 158).
+  const [why, setWhy] = useState(EMPTY);
+  const asksWhy = isModerating(viewer, actor);
 
   const isPerson = namespace === 'people';
   const isSelf = actor.id === viewer.id;
@@ -65,7 +73,7 @@ const ActorsSettingsArchive = (props) => {
   const submit = () => {
     setSubmitting(true);
 
-    return api[namespace][singularize(namespace)].lifecycle.archive(actor)
+    return api[namespace][singularize(namespace)].lifecycle.archive(actor, asksWhy ? why : null)
       .then((response) => {
         // 204 means nothing happened: already archived, or on its way to being
         // deleted. Saying "archived" then would be a lie about a permanent
@@ -150,6 +158,11 @@ const ActorsSettingsArchive = (props) => {
           margin="normal"
           fullWidth
         />
+        {/* Asked once the handle is typed, when it is about to happen. */}
+        {asksWhy && typed !== '' && typed === expected &&
+          <Box sx={{ mt: 1 }}>
+            <ModerationWhy value={why} onChange={setWhy} disabled={submitting} />
+          </Box>}
       </CardContent>
       <CardActions sx={{ justifyContent: 'flex-end' }}>
         <Button

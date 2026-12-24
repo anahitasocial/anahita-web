@@ -473,6 +473,16 @@ what else was kept under it. It asks `GET /moderation-log` and `GET
 /moderation-log/actors`; what is recorded is in anahita-services'
 `docs/moderation-log.md`.
 
+**Why** (roadmap row 158). An administrator acting on what is not theirs
+(`permissions/moderation.js`, `isModerating`) is asked why: the server's
+rule it breaks and a few words, both optional
+(`containers/moderation/ModerationWhy.jsx`), sent as `reason` and `rule`
+and kept in the log for whoever it is about. It is asked in a post's and
+a reply's Delete, in a moderator's content warning once a kind is chosen
+(from a report's case, the reports' rule and reason are offered,
+`admin/Reports/target.js`, `whyOf`), in a dialog from Disable, and in
+Archive's and Delete's cards once the handle is typed.
+
 Server settings are not a tab. They configure the server, where this area
 looks after the people on it, so they keep their own page (`/settings`) and
 menu entry.
