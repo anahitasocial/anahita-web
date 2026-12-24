@@ -5,7 +5,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { vi } from 'vitest';
 
 import PlaylistContext from '../../playlistContext';
-import UpNext, { nameOf } from '../UpNext';
+import UpNext, { UpNextLine, nameOf } from '../UpNext';
 
 const amos = { id: 9, name: 'Amos Burton', alias: 'amos' };
 const video = { id: 1, title: 'Ceres at dawn', author: amos, video: { duration: 65, poster: 'poster.jpg' } };
@@ -113,5 +113,23 @@ describe('Up next', () => {
     expect(box.textContent).toContain('Up next: Tycho');
     draw({ folded: true, currentId: 3 });
     expect(box.textContent).toContain('Last in the list');
+  });
+
+  // On a mobile, one line that opens the list in a sheet.
+  it('on a mobile, says what comes next in a line that opens the list', () => {
+    const onOpen = vi.fn();
+    act(() => {
+      root.render(
+        <ThemeProvider theme={createTheme()}>
+          <PlaylistContext.Provider value={{ title: 'Belt songs', ids: [1, 2, 3], byId: { 1: video, 2: sound, 3: album }, currentId: 1 }}>
+            <UpNextLine onOpen={onOpen} />
+          </PlaylistContext.Provider>
+        </ThemeProvider>,
+      );
+    });
+    const line = box.querySelector('button[aria-haspopup="dialog"]');
+    expect(line.textContent).toBe('Up next: The drive humming on the Rocinante');
+    act(() => { line.click(); });
+    expect(onOpen).toHaveBeenCalled();
   });
 });

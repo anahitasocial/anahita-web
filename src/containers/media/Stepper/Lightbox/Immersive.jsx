@@ -30,6 +30,8 @@ import photoFiles from '../../../../utils/photoFiles';
 import utils from '../../../../utils';
 import warnings from '../../../../utils/warnings';
 import MediaPane from './MediaPane';
+import useSheet from './useSheet';
+import { UpNextLine, UpNextSheet } from './UpNext';
 import styles from './styles';
 import usePortrait from './usePortrait';
 import useSwipe from './useSwipe';
@@ -58,35 +60,6 @@ const BAND = 'rgba(0, 0, 0, 0.72)';
 const distanceOf = (touches) => {
   const [a, b] = [touches[0], touches[1]];
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-};
-
-// The replies over the picture, open or not, with a step in the history of
-// their own: the back gesture closes them first, then the lightbox.
-const useSheet = (postId) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    window.history.pushState({ ...(window.history.state || {}), sheet: true }, '');
-    let popped = false;
-    const onPop = () => {
-      if (window.history.state && window.history.state.sheet) return;
-      popped = true;
-      setIsOpen(false);
-    };
-    window.addEventListener('popstate', onPop);
-    return () => {
-      window.removeEventListener('popstate', onPop);
-      if (!popped && window.history.state && window.history.state.sheet) window.history.back();
-    };
-  }, [isOpen]);
-
-  // Another post stepped to: its replies are not these.
-  useEffect(() => {
-    setIsOpen(false);
-  }, [postId]);
-
-  return [isOpen, setIsOpen];
 };
 
 // The lightbox on a mobile (the user, 2026-11-22): the picture has the
@@ -146,6 +119,9 @@ const Immersive = ({
   // Back closes it: the stepper's step in the history (useBackToClose).
   const close = handleClose;
   const [isSheetOpen, setIsSheetOpen] = useSheet(medium.id);
+  // A playlist's Up next (roadmap row 245): a line in the bar, its list in
+  // a sheet of its own, open while the playlist goes on.
+  const [isUpNextOpen, setIsUpNextOpen] = useSheet();
 
   // The bars over the picture, shown until a tap hides them. Where there is
   // no picture, a video or words alone, they stay, above and below.
@@ -371,6 +347,7 @@ const Immersive = ({
               overflowY: 'auto',
             }}
           >
+            <UpNextLine onOpen={() => { setIsUpNextOpen(true); }} />
             <Box sx={{
               display: 'flex', alignItems: 'center', gap: 1, px: 2, pt: 2,
             }}
@@ -436,6 +413,7 @@ const Immersive = ({
         </Box>
       </ThemeProvider>
       {/* In the reader's own colours, light or dark, over the lightbox. */}
+      <UpNextSheet open={isUpNextOpen} onClose={() => { setIsUpNextOpen(false); }} />
       {replies &&
       <SwipeableDrawer
         anchor="bottom"

@@ -25,7 +25,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - A collection with audio or video has Play all: its audio and video
   posts play one after the other in the light box, each moving on when
   it ends; photos and text are left out. Up next, beside them, lists
-  what plays, numbered, with Shuffle, and folds to one line.
+  what plays, numbered, with Shuffle, and folds to one line; on a mobile,
+  one line opens the list in a sheet.
 
 ### Changed
 
