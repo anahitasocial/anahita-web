@@ -59,7 +59,7 @@ export default {
     cDescription: 'Cadastros por endereço.',
     about: [
       'Os cadastros a partir desses endereços e faixas.',
-      'Muitas pessoas podem compartilhar um, como uma escola ou uma rede móvel: uma regra de poucos dias costuma bastar.',
+      'Muitas pessoas podem compartilhar um, como um campus ou uma rede móvel: uma regra de poucos dias costuma bastar.',
     ],
     none: 'Nenhum endereço tem regra.',
     count: '{{ count }} regra',

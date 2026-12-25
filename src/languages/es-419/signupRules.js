@@ -59,7 +59,7 @@ export default {
     cDescription: 'Registros por dirección.',
     about: [
       'Los registros desde estas direcciones y rangos.',
-      'Muchas personas pueden compartir una, como una escuela o una red móvil: una regla de unos días suele bastar.',
+      'Muchas personas pueden compartir una, como un campus o una red móvil: una regla de unos días suele bastar.',
     ],
     none: 'Ninguna dirección tiene una regla.',
     count: '{{ count }} regla',

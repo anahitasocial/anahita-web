@@ -59,7 +59,7 @@ export default {
     cDescription: 'Regeln nach Adresse.',
     about: [
       'Registrierungen von diesen Adressen und Bereichen.',
-      'Viele Menschen können eine teilen, etwa eine Schule oder ein Mobilfunknetz: Eine Regel für ein paar Tage reicht oft.',
+      'Viele Menschen können eine teilen, etwa ein Campus oder ein Mobilfunknetz: Eine Regel für ein paar Tage reicht oft.',
     ],
     none: 'Keine Adresse hat eine Regel.',
     count: '{{ count }} Regel',

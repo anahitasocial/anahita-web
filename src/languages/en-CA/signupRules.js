@@ -59,7 +59,7 @@ export default {
     cDescription: 'Sign-up rules by address.',
     about: [
       'Sign-ups from these addresses and ranges.',
-      'Many people may share one, as a school or a mobile network does: a rule for a few days is often enough.',
+      'Many people may share one, as a campus or a mobile network does: a rule for a few days is often enough.',
     ],
     none: 'No address has a rule.',
     count: '{{ count }} rule',

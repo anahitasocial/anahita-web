@@ -148,8 +148,8 @@ The same in anahita-services' AGENTS.md.
 4. Old and useful counts as much as new: nothing is pushed down only for
    being old, and how fast the past fades is the operator's choice.
 5. The breadth (groups, events, articles, custom feeds) is the product, for
-   schools, newsrooms, libraries, research groups and non-profits leaving
-   Meta and X.
+   colleges and universities, newsrooms, libraries, research groups and
+   non-profits leaving Meta and X.
 6. Minimal: built for what people do often, not for every case that could
    arise. A rare need is met by what is there already (a username changed,
    not an account moved within the server), or waits until somebody asks for

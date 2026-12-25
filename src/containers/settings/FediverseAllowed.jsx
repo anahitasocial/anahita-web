@@ -52,8 +52,8 @@ const nameOf = (domain) => {
 
 // Only chosen servers (roadmap row 209), the Federated tab's Allowed
 // servers (Fediverse.jsx): a list of servers, and a switch by which this
-// server federates with them alone, for a school or an organisation that
-// wants a closed circle. Every other server is then refused, as a refused
+// server federates with them alone, for a university department or an
+// organisation that wants a closed circle. Every other server is then refused, as a refused
 // server is.
 //
 // The switch is above the list, and cannot be turned on while the list is
