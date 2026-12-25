@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.16.0 Birth, 2026-12-24
+
+Works with Anahita Services v1.19.0 or later: appeals and the server's
+numbers need it.
+
 ### Added
 
 - An administrator deleting a post or a reply, giving a content warning,

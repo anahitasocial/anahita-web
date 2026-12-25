@@ -22,10 +22,10 @@ the web app follows (the user, 2026-11-09).
 
 [www.anahita.io/releases](https://www.anahita.io/releases/) shows every
 release, with its notes. It reads them from the changelogs by their headings
-(`## v1.15.0 Birth, 2026-12-24`), so those headings keep their form.
+(`## v1.16.0 Birth, 2026-12-24`), so those headings keep their form.
 
 The `main` branch goes with the services' `main`. It can call routes that
-their last Birth release does not have. Build the tag, `v1.15.0` for example.
+their last Birth release does not have. Build the tag, `v1.16.0` for example.
 See
 [Releases](https://github.com/anahitasocial/anahita-services/blob/main/docs/releases.md#with-anahita-web).
 
