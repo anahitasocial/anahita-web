@@ -46,9 +46,6 @@ yarn build
 The result is a static site in `build/`: HTML, JavaScript, CSS and images. No
 server-side code runs.
 
-`DISABLE_ESLINT_PLUGIN=true` skips lint, and so makes production builds
-faster. Lint has already run during development.
-
 ## What the server needs to know
 
 The app and the API are usually on different domains, for example

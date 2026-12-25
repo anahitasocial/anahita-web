@@ -467,20 +467,11 @@ To get to federation sooner, you can move **M9 phase 0** right after M3 and do *
 
 ### Plan files
 
-**anahita-services** (`docs/plans/`), linked in the table above:
-1. scheduled: `auth-service-hardening.md` (items 0b and 0c);
-2. new: `feed-access-leak.md`, `remove-private-notes.md`, `recommendation-service.md`,
-   `abuse-report-service.md`, `actor-hard-delete.md`, `login-code.md`, `federation.md`,
-   `cloud-neutral.md`, `link-previews.md`, `actor-invitations.md`, `events.md`,
-   `instance-privacy.md`, `video-service.md`, `photo-albums.md`, `content-licences.md`,
-   `content-language.md`, `data-export.md`, `post-insights.md`, `profile-tabs-and-reposts.md`,
-   `quote-posts.md`, `verified-domains.md`, `migration-baseline.md`, `rules.md`, `people-in-media.md`, `tag-signals.md`;
-3. extended with a "Decisions and schedule" section: `notes-as-replies.md`, `feed-generators.md`;
-4. pointers added: `done/onboarding.md` (recommendations) and `actor-profile-management.md` §2 (hard delete).
-5. finished, in `done/`: `signup-and-onboarding.md`, `onboarding.md`, `dissolve-people-people.md`, `actor-lifecycle-states.md`, `remove-unused-node-columns.md`, `feed-access-leak.md`, `remove-private-notes.md`, `network-limits.md`, `thread-composer.md`, `rules.md`, `people-in-media.md`, `tag-signals.md`.
+**anahita-services** (`docs/plans/`), linked in the table above: plans
+still open there, finished ones in `done/`. Its `docs/README.md` lists them
+all, with each one's status.
 
-**anahita-web** (`docs/plans/`): this roadmap, `admin-area.md`,
-`open-graph.md`, `pinned-posts-and-activity-tray.md`, `share-button.md`; finished, in `done/`: `playlists.md`, `deps-upgrade.md`, `mui-upgrade.md`, `onboarding.md`, `remove-global-media-browse.md`.
-
-The operator guide `anahita-services/docs/deploying.md` (provider matrix and `STORAGE_*` settings)
-is written as part of item 9, once those settings exist.
+**anahita-web** (`docs/plans/`): this roadmap, `colours.md` and
+`graph-view.md`; finished, in `done/`: `playlists.md`, `deps-upgrade.md`,
+`mui-upgrade.md`, `onboarding.md`, `admin-area.md`, `open-graph.md`,
+`pinned-posts-and-activity-tray.md`, `share-button.md` and others.

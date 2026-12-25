@@ -88,8 +88,7 @@ be self-hosted. The app loads no fonts or scripts from a CDN.
 
 | Variable | Description |
 | --- | --- |
-| `ESLINT_NO_DEV_ERRORS` | `true` shows lint errors as warnings in development instead of failing the build |
-| `DISABLE_ESLINT_PLUGIN` | `true` skips linting during the build entirely, which is faster for production builds |
+| `GENERATE_SOURCEMAP` | `false` builds without source maps, which makes the build smaller and quicker. Made unless said (`vite.config.mjs`) |
 
 ## Settings that live on the server
 
