@@ -358,7 +358,8 @@ The documents are Markdown files in `src/statics/legal/`:
 | Privacy Policy | `privacy.md` | `/legal/privacy` |
 
 **The ones in this repository are boilerplate. Replace them with your own
-before going live.**
+before going live.** Both leave the minimum age blank, **[minimum age]**:
+fill it in with the age your law asks for.
 
 Each document has a version in `src/statics/legal/index.js`. **When you change
 a document, raise its version.** Every signed-in person whose accepted version
