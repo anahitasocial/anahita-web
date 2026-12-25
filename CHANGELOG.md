@@ -32,6 +32,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   removed their post, here or on another server, with the reason a group
   elsewhere gave. Settings › Notifications has a ninth choice for it,
   Posts removed from groups and events.
+- The home page of somebody not signed in says the server in numbers:
+  people here and on other servers, groups, events coming up, people
+  active this month, and things kept. The top then says only the networks.
 
 ### Changed
 

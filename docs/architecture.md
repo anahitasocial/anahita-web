@@ -2959,14 +2959,22 @@ thread once every fifteen minutes at most.
 `assets/default/home`, the theme's, drawn at `/` in place of the feeds. It is
 about the installation and not about Anahita: its name and description as
 its operator set them (NodeInfo's `nodeName` and `nodeDescription`, the
-build's until that has answered), how many people and posts are on it,
-whether it is federated, and the two ways in, Sign in
-and, where NodeInfo says profiles can be made, Join. It is one column, no
-wider than 960 pixels, on the page's own background: no box, cards or
-shadows. Under a hairline, what can be done here, three or four short items
-side by side (a fourth on an installation that federates); then tiles,
-two by two, for what may be looked at without a profile: people, groups,
-hashtags and About. That it runs on Anahita is one line at the foot. A members-only installation never draws it
+build's until that has answered), whether it is federated, and the two ways
+in, Sign in and, where NodeInfo says profiles can be made, Join. It is one
+column, no wider than 960 pixels, on the page's own background: no box,
+cards or shadows. Under a hairline, what can be done here, three or four
+short items side by side (a fourth on an installation that federates).
+Then **This server in numbers** (`home/Numbers.jsx`, roadmap row 233), five
+lines from NodeInfo's `metadata.stats`, each here and on other servers:
+people, the fediverse's and Bluesky's together; groups; events coming up;
+people active this month; and things kept. A count elsewhere that is
+nought is not said, and a line with nothing in it is left out. Where the
+server says no numbers (an older one, or before its first count), the
+section is not there, and the top says how many people and posts are on it
+instead, so that no count is said twice. Then tiles for what may be looked
+at without a profile: Explore and About this server, a half each, then
+Support, Terms and Privacy. That it runs on Anahita is one line at the
+foot. A members-only installation never draws it
 (`routes/MembersOnlyGate.jsx`).
 
 ### The fediverse

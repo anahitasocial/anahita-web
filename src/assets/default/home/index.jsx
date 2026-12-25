@@ -30,6 +30,7 @@ import i18n from '../../../languages';
 import siteLogo from '../../../utils/siteLogo';
 import rounder from '../../../utils/corners';
 import Hero from './Hero';
+import Numbers, { numberLines } from './Numbers';
 import Welcome from './Welcome';
 
 // What there is to do here, said in three cards. Each is true of any
@@ -77,10 +78,11 @@ const PLACES = [
   },
 ];
 
-// Anahita's own parts of the home page: what can be done here, and what may
-// be looked at without a profile. `ruled` is a hairline over them, which
-// a theme's own words, under one of their own, have no need of.
-const AnahitasOwn = ({ reasons, ruled }) => {
+// Anahita's own parts of the home page: what can be done here, the server
+// in numbers, and what may be looked at without a profile. `ruled` is a
+// hairline over them, which a theme's own words, under one of their own,
+// have no need of.
+const AnahitasOwn = ({ reasons, ruled, stats = null }) => {
   return (
     <>
       {/* What can be done here: side by side under a hairline, each a small
@@ -121,6 +123,8 @@ const AnahitasOwn = ({ reasons, ruled }) => {
           );
         })}
       </Grid>
+
+      <Numbers stats={stats} />
 
       {/* What may be looked at without a profile: quiet tiles, each where
       it leads and a chevron. */}
@@ -172,6 +176,8 @@ AnahitasOwn.propTypes = {
     key: PropTypes.string.isRequired,
   })).isRequired,
   ruled: PropTypes.bool.isRequired,
+  // NodeInfo's metadata.stats (roadmap row 233).
+  stats: PropTypes.object,
 };
 
 // The home page of somebody who is not signed in: calm, with room around
@@ -229,6 +235,11 @@ const Home = ({
   // `protocols`.
   const networks = Array.isArray(metadata.networks) ? metadata.networks : (protocols || []);
   const partOf = networksKey(networks);
+
+  // The server in numbers, a section of its own (roadmap row 233). Where it
+  // is, the top says only the networks, so that no count is said twice;
+  // where the server said none, the top keeps its people and posts.
+  const counted = numberLines(metadata.stats).length > 0;
 
   // A fourth card, on an installation that is part of other networks:
   // which, by the names people know them by, and by what they speak.
@@ -295,8 +306,8 @@ const Home = ({
             logo={siteLogo(nodeInfo, themeLogo, prefersDarkMode)}
             name={name}
             description={description}
-            people={Number((usage.users || {}).total) || 0}
-            posts={Number(usage.localPosts) || 0}
+            people={counted ? 0 : Number((usage.users || {}).total) || 0}
+            posts={counted ? 0 : Number(usage.localPosts) || 0}
             federated={networks.includes('activitypub')}
             onBluesky={networks.includes('atproto')}
             canJoin={Boolean(openRegistrations)}
@@ -307,7 +318,7 @@ const Home = ({
       <Box sx={{ ...column, pb: 4 }}>
         {ownPage && <Welcome markdown={ownPage} />}
 
-        <AnahitasOwn reasons={reasons} ruled={!ownPage} />
+        <AnahitasOwn reasons={reasons} ruled={!ownPage} stats={metadata.stats || null} />
 
         <Typography
           variant="body2"
