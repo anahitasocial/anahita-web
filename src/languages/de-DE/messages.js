@@ -29,11 +29,11 @@ export default {
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
     title: 'Wer diese Nachrichten lesen könnte',
-    both: '1. Wer sowohl die Datenbank dieses Servers oder eine Sicherung davon als auch den Schlüssel des Servers hat. Liegt der Schlüssel in den Einstellungen des Servers, ist das jeder, der diese Einstellungen und die Datenbank lesen kann; bei einem Schlüsseldienst in der Cloud nur, wen er fragen lässt, und jede Anfrage wird protokolliert.',
-    running: '2. Wer in den laufenden Server gelangt, der den Schlüssel eines Chats hält, solange er offen ist.',
-    admins: '3. Nicht Administratoren und Super-Administratoren als solche: Die App zeigt ihnen nur Nachrichten, die jemand meldet.',
-    backups: '4. Haben alle einen Chat verlassen, wird er mit seinem Schlüssel gelöscht. Eine vorher erstellte Sicherung bleibt mit dem Schlüssel des Servers lesbar, bis sie gelöscht ist.',
-    unsealed: '5. Nicht verschlüsselt: wer in einem Chat ist, wann jede Nachricht gesendet wurde und wie lang sie ist, sowie Name und Foto eines Chats.',
+    both: '1. Alle, die Zugriff sowohl auf die Datenbank dieses Servers (oder eine Sicherung) als auch auf seinen Verschlüsselungsschlüssel haben. Liegt der Schlüssel in den Einstellungen des Servers, kann jeder, der diese Einstellungen und die Datenbank lesen kann, die Nachrichten lesen. Wird der Schlüssel von einem Cloud-Dienst verwaltet, können ihn nur Personen anfordern, die der Dienst berechtigt, und jede Anfrage wird protokolliert.',
+    running: '2. Alle, die Zugriff auf den laufenden Server haben. Solange ein Chat offen ist, hat der Server seinen Schlüssel.',
+    admins: '3. Administratoren und Super-Administratoren können Nachrichten nicht allein wegen ihrer Rolle lesen. Sie sehen eine Nachricht nur, wenn jemand sie meldet.',
+    backups: '4. Wenn alle einen Chat verlassen, werden der Chat und sein Schlüssel gelöscht. Eine vorher erstellte Sicherung bleibt aber mit dem Schlüssel des Servers lesbar, bis sie gelöscht wird.',
+    unsealed: '5. Manche Informationen sind nicht verborgen: wer in einem Chat ist, wann Nachrichten gesendet wurden und wie lang sie sind, sowie Name und Foto des Chats.',
   },
 
   // The chat.

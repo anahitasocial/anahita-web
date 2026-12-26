@@ -29,11 +29,11 @@ export default {
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
     title: 'Who could read these messages',
-    both: '1. Whoever has both this server’s database, or a backup of it, and the server’s key. With a key kept in the server’s settings, that is anybody who can read those settings and the database; with a cloud key service, only those it lets ask, and each time is logged.',
-    running: '2. Whoever can get into the running server, which holds a chat’s key while it is open.',
-    admins: '3. Not administrators and super administrators as such: the app shows them only messages somebody reports.',
-    backups: '4. When everybody has left a chat, it is deleted with its key. A backup made before then can still be read with the server’s key, until that backup is gone.',
-    unsealed: '5. Not sealed: who is in a chat, when each message was sent and how long it is, and a chat’s name and photo.',
+    both: '1. Anyone with access to both this server’s database (or a backup) and its encryption key. If the key is stored in the server’s settings, anyone who can read those settings and the database can read the messages. If the key is managed by a cloud service, only people the service authorizes can request it, and each request is logged.',
+    running: '2. Anyone who can access the running server. While a chat is open, the server has its key.',
+    admins: '3. Administrators and super administrators can’t read messages just because of their roles. They can see a message only if someone reports it.',
+    backups: '4. When everyone leaves a chat, the chat and its key are deleted. But a backup made before that can still be read with the server’s key until the backup is deleted.',
+    unsealed: '5. Some information isn’t hidden: who’s in a chat, when messages were sent and their length, and the chat’s name and photo.',
   },
 
   // The chat.

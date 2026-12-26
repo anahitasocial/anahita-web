@@ -29,11 +29,11 @@ export default {
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
     title: 'Qui pourrait lire ces messages',
-    both: '1. Quiconque a à la fois la base de données de ce serveur, ou une sauvegarde, et la clé du serveur. Avec une clé gardée dans les réglages du serveur, c’est toute personne qui peut lire ces réglages et la base ; avec un service de clés dans le nuage, seules les personnes qu’il autorise, et chaque demande est consignée.',
-    running: '2. Quiconque peut entrer dans le serveur en marche, qui garde la clé d’une discussion pendant qu’elle est ouverte.',
-    admins: '3. Pas les administrateurs et super administrateurs en tant que tels : l’application ne leur montre que les messages signalés.',
-    backups: '4. Quand tout le monde a quitté une discussion, elle est supprimée avec sa clé. Une sauvegarde faite avant reste lisible avec la clé du serveur, tant qu’elle existe.',
-    unsealed: '5. Non chiffrés : qui est dans une discussion, quand chaque message a été envoyé et sa longueur, ainsi que le nom et la photo d’une discussion.',
+    both: '1. Toute personne qui a accès à la fois à la base de données de ce serveur (ou à une sauvegarde) et à sa clé de chiffrement. Si la clé est stockée dans les réglages du serveur, toute personne qui peut lire ces réglages et la base de données peut lire les messages. Si la clé est gérée par un service dans le nuage, seules les personnes que ce service autorise peuvent la demander, et chaque demande est consignée.',
+    running: '2. Toute personne qui a accès au serveur en marche. Pendant qu’une discussion est ouverte, le serveur a sa clé.',
+    admins: '3. Les administrateurs et super administrateurs ne peuvent pas lire les messages du seul fait de leur rôle. Ils ne voient un message que si quelqu’un le signale.',
+    backups: '4. Quand tout le monde quitte une discussion, la discussion et sa clé sont supprimées. Mais une sauvegarde faite avant reste lisible avec la clé du serveur, jusqu’à ce qu’elle soit supprimée.',
+    unsealed: '5. Certaines informations ne sont pas cachées : qui est dans une discussion, quand les messages ont été envoyés et leur longueur, ainsi que le nom et la photo de la discussion.',
   },
 
   // The chat.

@@ -29,11 +29,11 @@ export default {
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
     title: 'Quién podría leer estos mensajes',
-    both: '1. Quien tenga a la vez la base de datos de este servidor, o una copia de seguridad, y la clave del servidor. Con una clave guardada en la configuración del servidor, es cualquiera que pueda leer esa configuración y la base; con un servicio de claves en la nube, solo a quien este deje pedirla, y cada vez queda registrada.',
-    running: '2. Quien pueda entrar en el servidor en marcha, que guarda la clave de un chat mientras está abierto.',
-    admins: '3. No los administradores ni los superadministradores como tales: la app solo les muestra los mensajes que alguien denuncia.',
-    backups: '4. Cuando todos salen de un chat, se elimina con su clave. Una copia de seguridad hecha antes aún se puede leer con la clave del servidor, mientras exista.',
-    unsealed: '5. Sin cifrar: quién está en un chat, cuándo se envió cada mensaje y su longitud, y el nombre y la foto de un chat.',
+    both: '1. Cualquier persona con acceso tanto a la base de datos de este servidor (o a una copia de seguridad) como a su clave de cifrado. Si la clave está guardada en la configuración del servidor, cualquiera que pueda leer esa configuración y la base de datos puede leer los mensajes. Si la clave la administra un servicio en la nube, solo las personas que ese servicio autoriza pueden pedirla, y cada pedido queda registrado.',
+    running: '2. Cualquier persona que pueda acceder al servidor en funcionamiento. Mientras un chat está abierto, el servidor tiene su clave.',
+    admins: '3. Los administradores y superadministradores no pueden leer los mensajes solo por su rol. Ven un mensaje únicamente si alguien lo denuncia.',
+    backups: '4. Cuando todos salen de un chat, se eliminan el chat y su clave. Pero una copia de seguridad hecha antes todavía se puede leer con la clave del servidor hasta que se elimine.',
+    unsealed: '5. Hay información que no está oculta: quién está en un chat, cuándo se enviaron los mensajes y su longitud, y el nombre y la foto del chat.',
   },
 
   // The chat.

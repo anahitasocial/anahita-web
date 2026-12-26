@@ -29,11 +29,11 @@ export default {
   // Quem poderia ler as mensagens: o (i) ao lado da linha no início de um chat.
   who: {
     title: 'Quem poderia ler estas mensagens',
-    both: '1. Quem tiver ao mesmo tempo o banco de dados deste servidor, ou um backup dele, e a chave do servidor. Com a chave guardada nas configurações do servidor, é qualquer pessoa que possa ler essas configurações e o banco; com um serviço de chaves na nuvem, só quem ele deixa pedir, e cada pedido fica registrado.',
-    running: '2. Quem conseguir entrar no servidor em funcionamento, que guarda a chave de um chat enquanto ele está aberto.',
-    admins: '3. Não os administradores e superadministradores em si: o app mostra a eles só as mensagens que alguém denuncia.',
-    backups: '4. Quando todos saem de um chat, ele é apagado com a sua chave. Um backup feito antes ainda pode ser lido com a chave do servidor, enquanto existir.',
-    unsealed: '5. Sem criptografia: quem está num chat, quando cada mensagem foi enviada e o seu tamanho, e o nome e a foto de um chat.',
+    both: '1. Qualquer pessoa com acesso tanto ao banco de dados deste servidor (ou a um backup) quanto à sua chave de criptografia. Se a chave fica nas configurações do servidor, qualquer pessoa que consiga ler essas configurações e o banco de dados pode ler as mensagens. Se a chave é gerenciada por um serviço na nuvem, só as pessoas autorizadas por esse serviço podem pedi-la, e cada pedido fica registrado.',
+    running: '2. Qualquer pessoa que consiga acessar o servidor em funcionamento. Enquanto um chat está aberto, o servidor tem a chave dele.',
+    admins: '3. Administradores e superadministradores não podem ler mensagens só por causa do seu papel. Eles só veem uma mensagem se alguém a denunciar.',
+    backups: '4. Quando todos saem de um chat, o chat e a chave dele são apagados. Mas um backup feito antes ainda pode ser lido com a chave do servidor até ser apagado.',
+    unsealed: '5. Algumas informações não ficam ocultas: quem está num chat, quando as mensagens foram enviadas e o tamanho delas, e o nome e a foto do chat.',
   },
 
   // O chat.
