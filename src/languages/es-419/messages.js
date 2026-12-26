@@ -25,6 +25,13 @@ export default {
   today: 'Hoy',
   yesterday: 'Ayer',
   unread: 'Sin leer',
+  notFederating: 'Para escribir a personas de otros servidores, todos aquí en el chat deben tener activado el fediverso.',
+
+  // Where a chat reaches beyond this server, beside its title.
+  networks: {
+    fediverse: 'Llega al fediverso',
+    bluesky: 'Llega a Bluesky',
+  },
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
@@ -88,6 +95,7 @@ export default {
     decline: 'Rechazar',
     declined: 'Solicitud rechazada.',
     postUnavailable: 'Una publicación que no puedes ver',
+    elsewhere: 'Las personas de otros servidores guardan su propia copia, que los administradores de su servidor podrían leer.',
   },
 
   // Notices, written in the chat in the name of whoever did it.
@@ -112,11 +120,11 @@ export default {
   write: {
     title: 'Nuevo mensaje',
     to: 'Para',
-    toHelp: 'Hasta 9 personas de este servidor.',
+    toHelp: 'Hasta 9 personas, de aquí o de otros servidores.',
     chat: 'Chatear',
     failed: 'Tu mensaje no se envió.',
     cannotMessage: 'Alguien que elegiste no acepta mensajes tuyos.',
-    notFound: 'Alguien que elegiste no está en este servidor.',
+    notFound: 'No se encontró a alguien que elegiste.',
     tooMany: 'Empezaste muchos chats en esta hora. Inténtalo de nuevo más tarde.',
   },
 
@@ -242,7 +250,7 @@ export default {
     who: 'Quién puede enviarte mensajes',
     following: 'Personas que sigues',
     following_followers: 'Personas que sigues y tus seguidores',
-    anyone: 'Cualquier persona de este servidor',
+    anyone: 'Cualquier persona',
     nobody: 'Nadie',
     whoAbout: 'Cualquier otra persona puede enviarte una solicitud, que aceptas o rechazas. Con Nadie, nadie puede.',
     inDownloads: 'En las descargas de otras personas',

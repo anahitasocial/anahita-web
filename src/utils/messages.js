@@ -1,6 +1,7 @@
 import moment from 'moment';
 
 import i18n from '../languages';
+import federation from './federation';
 
 // What the Messages pages work out from a chat and its messages (roadmap
 // row 123). Plain functions, tested in __tests__/messages.test.js.
@@ -25,6 +26,23 @@ const mentionableOf = (chat, viewerId) => {
   return ((chat && chat.followers) || []).filter((follower) => {
     return follower.state === 'accepted' && follower.id !== viewerId && follower.alias;
   });
+};
+
+// Whether somebody in a chat is on another server.
+const isFromElsewhere = (person) => {
+  return federation.isRemote(person);
+};
+
+// Where a chat reaches beyond this server, by where its people are: the
+// fediverse, with people on other ActivityPub servers, other Anahita
+// servers among them; Bluesky, with people there; both; or neither, for
+// a chat that stays here (the user, 2026-12-26).
+const networksOf = (chat) => {
+  const elsewhere = peopleOf(chat).filter(isFromElsewhere);
+  return {
+    fediverse: elsewhere.some((person) => { return federation.fromFediverse(person); }),
+    bluesky: elsewhere.some((person) => { return !federation.fromFediverse(person); }),
+  };
 };
 
 // Those asking to join by its invite link, which only its admins are sent.
@@ -332,6 +350,8 @@ export default {
   isMissingScope,
   adderOf,
   peopleOf,
+  isFromElsewhere,
+  networksOf,
   mentionableOf,
   askingOf,
   titleOf,

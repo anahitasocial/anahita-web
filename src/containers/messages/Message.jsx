@@ -124,10 +124,12 @@ Quote.propTypes = {
 // last. Tapped, it opens what may be done with it (MessageMenu): when it
 // was sent, a reaction, Reply, Copy text, and Remove, Report or Delete.
 // Its reactions sit under it (Reactions), and the message it answers at
-// its top (Quote).
+// its top (Quote). One from somebody on another server is quieter, drawn
+// in a line, not filled: it is kept there as their server keeps it.
 const Message = ({
   message,
   mine,
+  fromElsewhere = false,
   author = '',
   first,
   last,
@@ -156,6 +158,12 @@ const Message = ({
   const reactions = message.reactions || [];
   const own = reactions.find((reaction) => { return reaction.personId === viewerId; });
   const kept = message.id > 0;
+  let fill = 'action.hover';
+  if (mine) {
+    fill = 'primary.main';
+  } else if (fromElsewhere) {
+    fill = 'transparent';
+  }
   const open = () => {
     if (kept) {
       setMenu(true);
@@ -192,7 +200,8 @@ const Message = ({
               py: 1,
               borderRadius: `${ROUND}px`,
               ...corners,
-              bgcolor: mine ? 'primary.main' : 'action.hover',
+              bgcolor: fill,
+              boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
               color: mine ? 'primary.contrastText' : 'text.primary',
               opacity: sending ? 0.6 : 1,
               transition: theme.transitions.create('opacity'),
@@ -275,6 +284,8 @@ Message.propTypes = {
     reactions: PropTypes.array,
   }).isRequired,
   mine: PropTypes.bool.isRequired,
+  // Somebody else's, written on another server.
+  fromElsewhere: PropTypes.bool,
   author: PropTypes.string,
   first: PropTypes.bool.isRequired,
   last: PropTypes.bool.isRequired,

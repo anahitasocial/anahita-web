@@ -25,6 +25,13 @@ export default {
   today: 'Heute',
   yesterday: 'Gestern',
   unread: 'Ungelesen',
+  notFederating: 'Um Personen auf anderen Servern zu schreiben, müssen alle hier im Chat das Fediverse eingeschaltet haben.',
+
+  // Where a chat reaches beyond this server, beside its title.
+  networks: {
+    fediverse: 'Reicht ins Fediverse',
+    bluesky: 'Reicht zu Bluesky',
+  },
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
@@ -88,6 +95,7 @@ export default {
     decline: 'Ablehnen',
     declined: 'Anfrage abgelehnt.',
     postUnavailable: 'Ein Beitrag, den du nicht sehen kannst',
+    elsewhere: 'Personen auf anderen Servern behalten ihre eigene Kopie, die die Administratoren ihres Servers lesen könnten.',
   },
 
   // Notices, written in the chat in the name of whoever did it.
@@ -112,11 +120,11 @@ export default {
   write: {
     title: 'Neue Nachricht',
     to: 'An',
-    toHelp: 'Bis zu 9 Personen auf diesem Server.',
+    toHelp: 'Bis zu 9 Personen, hier oder auf anderen Servern.',
     chat: 'Chatten',
     failed: 'Deine Nachricht wurde nicht gesendet.',
     cannotMessage: 'Jemand, den du gewählt hast, nimmt keine Nachrichten von dir an.',
-    notFound: 'Jemand, den du gewählt hast, ist nicht auf diesem Server.',
+    notFound: 'Jemand, den du gewählt hast, wurde nicht gefunden.',
     tooMany: 'Du hast in dieser Stunde viele Chats begonnen. Versuche es später noch einmal.',
   },
 
@@ -242,7 +250,7 @@ export default {
     who: 'Wer dir schreiben kann',
     following: 'Leute, denen du folgst',
     following_followers: 'Leute, denen du folgst, und deine Follower',
-    anyone: 'Alle auf diesem Server',
+    anyone: 'Alle',
     nobody: 'Niemand',
     whoAbout: 'Alle anderen können eine Anfrage senden, die du annimmst oder ablehnst. Mit Niemand kann es niemand.',
     inDownloads: 'In Downloads anderer',

@@ -1,4 +1,5 @@
-// Messages (roadmap row 123): chats between people on this server.
+// Messages (roadmap row 123): chats between people here, and with the
+// fediverse.
 export default {
   title: 'Messages',
   icon_one: 'Messages, {{count}} waiting',
@@ -25,6 +26,13 @@ export default {
   today: 'Today',
   yesterday: 'Yesterday',
   unread: 'Unread',
+  notFederating: 'Everybody here in the chat needs the fediverse turned on to message people on other servers.',
+
+  // Where a chat reaches beyond this server, beside its title.
+  networks: {
+    fediverse: 'Reaches the fediverse',
+    bluesky: 'Reaches Bluesky',
+  },
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
@@ -88,6 +96,7 @@ export default {
     decline: 'Decline',
     declined: 'Request declined.',
     postUnavailable: 'A post you can’t see',
+    elsewhere: 'People on other servers keep their own copy, which their server’s administrators could read.',
   },
 
   // Notices, written in the chat in the name of whoever did it.
@@ -112,11 +121,11 @@ export default {
   write: {
     title: 'New message',
     to: 'To',
-    toHelp: 'Up to 9 people on this server.',
+    toHelp: 'Up to 9 people, here or on other servers.',
     chat: 'Chat',
     failed: 'Your message was not sent.',
     cannotMessage: 'Somebody you chose doesn’t take messages from you.',
-    notFound: 'Somebody you chose isn’t on this server.',
+    notFound: 'Somebody you chose couldn’t be found.',
     tooMany: 'You’ve started many chats this hour. Try again later.',
   },
 
@@ -242,7 +251,7 @@ export default {
     who: 'Who can message you',
     following: 'People you follow',
     following_followers: 'People you follow and your followers',
-    anyone: 'Anyone on this server',
+    anyone: 'Anyone',
     nobody: 'Nobody',
     whoAbout: 'Anybody else can send a request, which you accept or decline. With Nobody, nobody can.',
     inDownloads: 'In other people’s downloads',

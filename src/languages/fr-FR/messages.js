@@ -25,6 +25,13 @@ export default {
   today: 'Aujourd’hui',
   yesterday: 'Hier',
   unread: 'Non lu',
+  notFederating: 'Pour écrire à des personnes d’autres serveurs, tout le monde ici dans la discussion doit avoir activé le fédivers.',
+
+  // Where a chat reaches beyond this server, beside its title.
+  networks: {
+    fediverse: 'Atteint le fédivers',
+    bluesky: 'Atteint Bluesky',
+  },
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
@@ -88,6 +95,7 @@ export default {
     decline: 'Refuser',
     declined: 'Demande refusée.',
     postUnavailable: 'Une publication que vous ne pouvez pas voir',
+    elsewhere: 'Les personnes d’autres serveurs gardent leur propre copie, que les administrateurs de leur serveur pourraient lire.',
   },
 
   // Notices, written in the chat in the name of whoever did it.
@@ -112,11 +120,11 @@ export default {
   write: {
     title: 'Nouveau message',
     to: 'À',
-    toHelp: 'Jusqu’à 9 personnes de ce serveur.',
+    toHelp: 'Jusqu’à 9 personnes, d’ici ou d’autres serveurs.',
     chat: 'Discuter',
     failed: 'Votre message n’a pas été envoyé.',
     cannotMessage: 'Une personne choisie n’accepte pas vos messages.',
-    notFound: 'Une personne choisie n’est pas sur ce serveur.',
+    notFound: 'Une personne choisie est introuvable.',
     tooMany: 'Vous avez commencé beaucoup de discussions cette heure-ci. Réessayez plus tard.',
   },
 
@@ -242,7 +250,7 @@ export default {
     who: 'Qui peut vous écrire',
     following: 'Les personnes que vous suivez',
     following_followers: 'Les personnes que vous suivez et vos abonnés',
-    anyone: 'Tout le monde sur ce serveur',
+    anyone: 'Tout le monde',
     nobody: 'Personne',
     whoAbout: 'Les autres peuvent envoyer une demande, que vous acceptez ou refusez. Avec Personne, nul ne le peut.',
     inDownloads: 'Dans les téléchargements des autres',

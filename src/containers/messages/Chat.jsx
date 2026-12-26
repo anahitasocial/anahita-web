@@ -26,6 +26,7 @@ import ProfileIcon from '@mui/icons-material/PersonOutlined';
 
 import ChatAvatar from './ChatAvatar';
 import EncryptedNote from './EncryptedNote';
+import NetworkMarks from './NetworkMarks';
 import Composer from './Composer';
 import Details from './Details';
 import GroupAsk from './GroupAsk';
@@ -212,8 +213,11 @@ const Chat = ({
       onBackOnList();
       beats.current.start();
     }).catch((error) => {
-      dispatch(actions.app.alert.error(i18n.t(refusalOf(error) === 'cannot_message' ?
-        'messages:chat.cannotMessage' : 'messages:chat.notSent')));
+      const refused = refusalOf(error);
+      dispatch(actions.app.alert.error(i18n.t({
+        cannot_message: 'messages:chat.cannotMessage',
+        not_federating: 'messages:notFederating',
+      }[refused] || 'messages:chat.notSent')));
       throw error;
     }).finally(() => {
       setPending((now) => { return now.filter((m) => { return m.id !== -key; }); });
@@ -347,7 +351,10 @@ const Chat = ({
   const subheader = other ?
     `@${other.alias}` :
     i18n.t('messages:followers', { count: people.length + 1 });
-  const mayAskGroup = admin && !chat.direct && !chat.group && !isRequest;
+  const networks = messages.networksOf(chat);
+  const elsewhere = networks.fediverse || networks.bluesky;
+  // A chat with people from other servers never becomes a group.
+  const mayAskGroup = admin && !chat.direct && !chat.group && !isRequest && !elsewhere;
   // Adding people is on the bar, where it is seen: with a chat of two, a
   // new chat; with more, theirs to do who are its admins, while there is
   // room.
@@ -393,7 +400,13 @@ const Chat = ({
         >
           <ChatAvatar chat={chat} />
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="subtitle1" component="h2" noWrap>{messages.titleOf(chat)}</Typography>
+            <Box sx={{
+              display: 'flex', alignItems: 'center', gap: 1, minWidth: 0,
+            }}
+            >
+              <Typography variant="subtitle1" component="h2" noWrap sx={{ minWidth: 0 }}>{messages.titleOf(chat)}</Typography>
+              <NetworkMarks chat={chat} />
+            </Box>
             <Typography variant="body2" color="textSecondary" noWrap>{subheader}</Typography>
           </Box>
         </ButtonBase>
@@ -493,6 +506,7 @@ const Chat = ({
                 key={item.key}
                 message={message}
                 mine={mine}
+                fromElsewhere={!mine && Boolean(author) && messages.isFromElsewhere(author)}
                 author={!mine && !chat.direct && author ? (author.name || author.alias) : ''}
                 first={item.first}
                 last={item.last}
@@ -511,7 +525,7 @@ const Chat = ({
             );
           })}
           {!hasMore && list.length > 0 &&
-            <EncryptedNote />}
+            <EncryptedNote elsewhere={elsewhere} />}
         </InfiniteScroll>
       </Box>
 

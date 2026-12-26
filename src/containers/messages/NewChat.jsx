@@ -71,7 +71,10 @@ const NewChat = ({
       close();
     }).catch((error) => {
       const refused = error && error.response && error.response.data && error.response.data.error;
-      dispatch(actions.app.alert.error(i18n.t(refused === 'full' ? 'messages:details.full' : 'messages:details.notAdded')));
+      dispatch(actions.app.alert.error(i18n.t({
+        full: 'messages:details.full',
+        not_federating: 'messages:notFederating',
+      }[refused] || 'messages:details.notAdded')));
     }).finally(() => {
       setIsOpening(false);
     });

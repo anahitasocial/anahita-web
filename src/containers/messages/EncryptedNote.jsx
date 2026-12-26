@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -9,8 +10,9 @@ import i18n from '../../languages';
 
 // At the start of a chat, centred: how its messages are kept, and an (i)
 // with exactly who could read them (anahita-services docs/messages.md,
-// "Kept encrypted").
-const EncryptedNote = () => {
+// "Kept encrypted"). With people from other servers in it, a line more:
+// their copy is their server's.
+const EncryptedNote = ({ elsewhere = false }) => {
   return (
     <Box sx={{
       px: 4, pt: 3, pb: 1, textAlign: 'center',
@@ -33,8 +35,16 @@ const EncryptedNote = () => {
           />
         </Box>
       </Typography>
+      {elsewhere &&
+        <Typography variant="caption" color="textSecondary" component="p" sx={{ maxWidth: 360, mx: 'auto', mt: 1 }}>
+          {i18n.t('messages:chat.elsewhere')}
+        </Typography>}
     </Box>
   );
+};
+
+EncryptedNote.propTypes = {
+  elsewhere: PropTypes.bool,
 };
 
 export default EncryptedNote;

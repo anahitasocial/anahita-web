@@ -49,6 +49,23 @@ describe('a chat', () => {
     expect(messages.previewOf(mine, viewer)).not.toBe('Agreed');
   });
 
+  it('says where it reaches beyond this server, by where its people are', () => {
+    const naomi = {
+      id: 8, name: 'Naomi Nagata', state: 'accepted', type: 'node.actor.activitypub-service.person.v1',
+    };
+    const amos = {
+      id: 9, name: 'Amos Burton', state: 'accepted', type: 'node.actor.atproto-service.person.v1',
+    };
+    const none = { fediverse: false, bluesky: false };
+    expect(messages.networksOf({ followers: [worf, dax] })).toEqual(none);
+    expect(messages.networksOf({ followers: [worf, naomi] })).toEqual({ ...none, fediverse: true });
+    expect(messages.networksOf({ followers: [amos] })).toEqual({ ...none, bluesky: true });
+    const both = messages.networksOf({ followers: [naomi, amos] });
+    expect(both).toEqual({ fediverse: true, bluesky: true });
+    // Somebody only asking to join is not in it yet.
+    expect(messages.networksOf({ followers: [{ ...naomi, state: 'asking' }] })).toEqual(none);
+  });
+
   it('says a post was shared when there are no words', () => {
     const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', post: { id: 9 } } };
     expect(messages.previewOf(chat, viewer)).not.toBe('');

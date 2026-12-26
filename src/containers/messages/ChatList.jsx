@@ -19,6 +19,7 @@ import BackIcon from '@mui/icons-material/ArrowBack';
 import ChevronIcon from '@mui/icons-material/ChevronRight';
 
 import ChatAvatar from './ChatAvatar';
+import NetworkMarks from './NetworkMarks';
 import Following from './Following';
 import useOpenWith from './useOpenWith';
 import actions from '../../actions';
@@ -31,7 +32,8 @@ const LIMIT = 30;
 
 // One chat in the list: its picture, what it is called, its newest
 // message in a line, and when. Unread, its title is heavier and a dot
-// sits by the time; nothing else changes.
+// sits by the time; nothing else changes. Beside its title, where it
+// reaches beyond this server (NetworkMarks).
 const ChatRow = ({ chat, viewer, selected }) => {
   const when = chat.updatedAt || chat.createdAt;
   return (
@@ -53,10 +55,12 @@ const ChatRow = ({ chat, viewer, selected }) => {
               component="span"
               variant="body1"
               noWrap
-              sx={{ flexGrow: 1, minWidth: 0, fontWeight: chat.unread ? 600 : 400 }}
+              sx={{ minWidth: 0, fontWeight: chat.unread ? 600 : 400 }}
             >
               {messages.titleOf(chat)}
             </Typography>
+            <NetworkMarks chat={chat} />
+            <Box component="span" sx={{ flexGrow: 1 }} />
             <Typography
               component="span"
               variant="caption"

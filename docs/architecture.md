@@ -2070,9 +2070,9 @@ emailed.
 
 ### Messages
 
-Direct messages and chats of up to ten people, on this server alone
-(anahita-services roadmap row 123, phase 1; the services' side is its
-`docs/messages.md`). Text and links, and a post shared, which shows as a
+Direct messages and chats of up to ten people, on this server and with
+people on other ActivityPub servers (anahita-services roadmap row 123,
+phases 1 and 2; the services' side is its `docs/messages.md`). Text and links, and a post shared, which shows as a
 card. The app offers them only where NodeInfo says so
 (`metadata.offers.messages`, `utils/offers.js#messages`), and asks for the
 scopes `messages:read` and `messages:write` (`constants/auth.js`): somebody
@@ -2186,13 +2186,26 @@ wrote what, how messages are run together, is `utils/messages.js`.
    (`ReportDialog.jsx`, `messages: { chatId, ids }`).
 11. **Settings › Privacy › Messages** (`actors/Settings/Messages.jsx`), on
     a person's own settings: who can message them (People you follow, the
-    default; People you follow and your followers; Anyone on this server;
+    default; People you follow and your followers; Anyone;
     Nobody) and whether their messages are in the data download of
     somebody in a chat with them, off by default. Each is saved as it is
     chosen.
 12. **Send in a message**, in the share dialog, sends a post to recent
     chats or to people, with a line if one likes (`Send.jsx`). See
     *Sharing*.
+13. **People from other servers** are in a chat as anybody is. Beside a
+    chat's title, in the list and its header, `NetworkMarks.jsx` shows
+    where it reaches beyond this server, by where its people are
+    (`utils/messages.js#networksOf`): the fediverse's mark (the hub icon)
+    with people on other ActivityPub servers, other Anahita servers among
+    them, Bluesky's with people on Bluesky, both, or none for a chat that
+    stays here (the user, 2026-12-26). Their bubbles are drawn in a line,
+    not filled (`Message.jsx`, `fromElsewhere`), and the line at the
+    chat's start says that their copy is kept on their server, where its
+    administrators could read it (`EncryptedNote.jsx`, `elsewhere`). Such
+    a chat never becomes a group: Make a group is not offered. Everybody
+    here in it must have the fediverse on; the server refuses otherwise
+    (`not_federating`), and the app says so.
 
 #### Making a group from a chat
 

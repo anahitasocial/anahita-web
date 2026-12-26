@@ -19,6 +19,7 @@ import i18n from '../../languages';
 const REFUSALS = {
   cannot_message: 'messages:write.cannotMessage',
   people_not_found: 'messages:write.notFound',
+  not_federating: 'messages:notFederating',
 };
 
 // A chat not begun yet (roadmap row 123): the people chosen, drawn as a
@@ -100,7 +101,7 @@ const Draft = ({ people, onBack = null, onMade }) => {
         pb: 1,
       }}
       >
-        <EncryptedNote />
+        <EncryptedNote elsewhere={people.some(messages.isFromElsewhere)} />
         {pending &&
           <Message
             message={pending}
