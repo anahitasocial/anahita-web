@@ -59,6 +59,18 @@ export default {
     connected: 'Your Bluesky account is connected.',
     disconnected: 'Your Bluesky account is disconnected.',
     broken: 'Bluesky no longer accepts this connection, perhaps because the app password was removed. Connect again with a new one.',
+    // Bluesky's chats in Messages, which need an app password that
+    // allows direct messages (roadmap row 123, phase 5).
+    messages: {
+      on: 'Your Bluesky chats are in Messages.',
+      off: 'Your Bluesky chats aren’t in Messages: this app password doesn’t allow them.',
+      allow: 'Allow messages',
+      title: 'Allow messages',
+      how: 'Make a new app password on Bluesky with “Allow access to your direct messages” turned on, and paste it here. Everything else stays as it is.',
+      confirm: 'Allow',
+      allowed: 'Your Bluesky chats are on their way to Messages.',
+      stillOff: 'That app password doesn’t allow direct messages. Make one that does.',
+    },
     handle: {
       label: 'Your Bluesky handle',
       help: 'For example, alice.bsky.social.',

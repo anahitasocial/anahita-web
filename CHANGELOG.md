@@ -16,6 +16,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- The Bluesky card says whether your app password allows direct
+  messages, and Allow messages connects again with one that does: the
+  first part of messages with Bluesky. Needs Anahita Services that say so.
 - Message, an icon beside + Follow on a person's profile, opens a chat
   with them. It shows only where you may write to them, in a chat or as a
   request. Needs Anahita Services with `GET /messages/people/{id}`.

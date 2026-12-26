@@ -59,6 +59,18 @@ export default {
     connected: 'Votre compte Bluesky est connecté.',
     disconnected: 'Votre compte Bluesky est déconnecté.',
     broken: 'Bluesky n’accepte plus cette connexion, peut-être parce que le mot de passe d’application a été supprimé. Connectez-vous de nouveau avec un autre.',
+    // Bluesky's chats in Messages, which need an app password that
+    // allows direct messages (roadmap row 123, phase 5).
+    messages: {
+      on: 'Vos discussions Bluesky sont dans Messages.',
+      off: 'Vos discussions Bluesky ne sont pas dans Messages : ce mot de passe d’application ne les autorise pas.',
+      allow: 'Autoriser les messages',
+      title: 'Autoriser les messages',
+      how: 'Créez sur Bluesky un nouveau mot de passe d’application avec « Autoriser l’accès à vos messages privés » activé, puis collez-le ici. Le reste ne change pas.',
+      confirm: 'Autoriser',
+      allowed: 'Vos discussions Bluesky arrivent dans Messages.',
+      stillOff: 'Ce mot de passe d’application n’autorise pas les messages privés. Créez-en un qui les autorise.',
+    },
     handle: {
       label: 'Votre identifiant Bluesky',
       help: 'Par exemple, alice.bsky.social.',

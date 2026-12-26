@@ -59,6 +59,18 @@ export default {
     connected: 'Sua conta do Bluesky está conectada.',
     disconnected: 'Sua conta do Bluesky está desconectada.',
     broken: 'O Bluesky não aceita mais esta conexão, talvez porque a senha de app foi removida. Conecte de novo com uma nova.',
+    // Bluesky's chats in Messages, which need an app password that
+    // allows direct messages (roadmap row 123, phase 5).
+    messages: {
+      on: 'Seus chats do Bluesky estão em Mensagens.',
+      off: 'Seus chats do Bluesky não estão em Mensagens: esta senha de app não os permite.',
+      allow: 'Permitir mensagens',
+      title: 'Permitir mensagens',
+      how: 'Crie no Bluesky uma nova senha de app com “Permitir acesso às suas mensagens diretas” ativado e cole aqui. O resto continua como está.',
+      confirm: 'Permitir',
+      allowed: 'Seus chats do Bluesky estão chegando em Mensagens.',
+      stillOff: 'Essa senha de app não permite mensagens diretas. Crie uma que permita.',
+    },
     handle: {
       label: 'Seu identificador no Bluesky',
       help: 'Por exemplo, alice.bsky.social.',

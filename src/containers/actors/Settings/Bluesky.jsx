@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 
 import Alert from '@mui/material/Alert';
 import Avatar from '@mui/material/Avatar';
@@ -27,6 +27,7 @@ import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../languages';
 import federation from '../../../utils/federation';
+import offers from '../../../utils/offers';
 import { rememberOnBluesky } from '../../media/Composer/useOnFediverse';
 import PasswordField from '../../../components/PasswordField';
 import useImportProgress from './useImportProgress';
@@ -236,6 +237,10 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
   const [password, setPassword] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
+  // Connecting again with an app password that allows direct messages.
+  const [isAllowing, setIsAllowing] = useState(false);
+  const [allowPassword, setAllowPassword] = useState('');
+  const nodeInfo = useSelector((state) => { return state.app.nodeInfo; });
   // The import whose dialog is open, FOLLOWERS or FOLLOWS.
   const [importing, setImporting] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -283,6 +288,33 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
       setHandle('');
       setPassword('');
       alertSuccess(i18n.t('federation:bluesky.connected'));
+    }).catch((error) => {
+      const reason = federation.reasonOf(error);
+      alertError(i18n.t(i18n.exists(`federation:bluesky.errors.${reason}`) ?
+        `federation:bluesky.errors.${reason}` :
+        'federation:bluesky.errors.failed'));
+    }).finally(() => {
+      setIsSaving(false);
+    });
+  };
+
+  // Connects the same account again, with an app password that allows
+  // direct messages (roadmap row 123, phase 5).
+  const handleAllow = (event) => {
+    event.preventDefault();
+    setIsSaving(true);
+    api.federation.connectBluesky({
+      handle: settings.handle,
+      appPassword: allowPassword.trim(),
+    }, profileId).then((result) => {
+      took(result.data);
+      setIsAllowing(false);
+      setAllowPassword('');
+      if (result.data && result.data.messages) {
+        alertSuccess(i18n.t('federation:bluesky.messages.allowed'));
+      } else {
+        alertError(i18n.t('federation:bluesky.messages.stillOff'));
+      }
     }).catch((error) => {
       const reason = federation.reasonOf(error);
       alertError(i18n.t(i18n.exists(`federation:bluesky.errors.${reason}`) ?
@@ -350,6 +382,10 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
   };
 
   const works = isWorking;
+  // Bluesky's chats in Messages: a person's own account, on a server with
+  // messages, whose services say whether its password allows them.
+  const showsMessages = works && !profile && typeof settings.messages === 'boolean' &&
+    offers.messages(nodeInfo && nodeInfo.metadata);
   const runningPart = (part) => {
     return Boolean(progress && progress[part] && progress[part].state === 'running');
   };
@@ -374,6 +410,20 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             {i18n.t('federation:bluesky.as')}
             {': '}
             <strong>{`@${settings.handle}`}</strong>
+          </Typography>}
+
+        {showsMessages &&
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
+            {i18n.t(settings.messages ? 'federation:bluesky.messages.on' : 'federation:bluesky.messages.off')}
+            {!settings.messages &&
+              <>
+                {' '}
+                {/* A link's look, a button's part: it opens a dialog. */}
+                {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
+                <Link component="button" type="button" variant="body2" onClick={() => { setIsAllowing(true); }}>
+                  {i18n.t('federation:bluesky.messages.allow')}
+                </Link>
+              </>}
           </Typography>}
 
         {/* What the imports do; while one runs, or after one stopped
@@ -557,6 +607,50 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             onClick={handleImport}
           >
             {i18n.t('federation:bluesky.import.confirm')}
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog
+        open={isAllowing}
+        onClose={() => { setIsAllowing(false); }}
+        fullWidth
+        maxWidth="sm"
+        aria-labelledby="bluesky-allow-title"
+        slotProps={{ paper: { component: 'form', onSubmit: handleAllow } }}
+      >
+        <DialogTitle id="bluesky-allow-title">{i18n.t('federation:bluesky.messages.title')}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            {i18n.t('federation:bluesky.messages.how')}
+            {' '}
+            <Link href={APP_PASSWORDS} target="_blank" rel="noopener noreferrer">
+              {i18n.t('federation:bluesky.password.where')}
+            </Link>
+          </DialogContentText>
+          <PasswordField
+            name="app_password"
+            label={i18n.t('federation:bluesky.password.label')}
+            helperText=" "
+            value={allowPassword}
+            onChange={(event) => { setAllowPassword(event.target.value); }}
+            autoComplete="off"
+            margin="normal"
+            required
+            fullWidth
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button fullWidth variant="outlined" onClick={() => { setIsAllowing(false); }}>
+            {i18n.t('actions:cancel')}
+          </Button>
+          <Button
+            fullWidth
+            type="submit"
+            variant="contained"
+            color="secondary"
+            disabled={isSaving || !allowPassword.trim()}
+          >
+            {i18n.t('federation:bluesky.messages.confirm')}
           </Button>
         </DialogActions>
       </Dialog>

@@ -3399,6 +3399,12 @@ draws nothing (`utils/federation.js#isAbsent`).
     all of them when there are fewer), and says what it does and that it is
     not undone in one step. The server carries on with it after answering.
     Nothing is drawn where the installation does not write to Bluesky.
+    On a person's own card, on a server with messages, a line says whether
+    their Bluesky chats are in Messages: the server says whether the app
+    password allows direct messages (`messages`). When it does not,
+    **Allow messages** beside it opens a dialog that connects the same
+    account again with a new app password made to allow them (roadmap row
+    123, phase 5). A server that does not say draws no line.
 
 ### Search
 
