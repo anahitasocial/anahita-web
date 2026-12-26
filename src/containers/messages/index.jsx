@@ -50,6 +50,7 @@ const Messages = ({ requests = false, draft = false }) => {
       <ChatList
         requests={requests}
         selectedId={id}
+        draftPersonId={draftPeople && draftPeople.length === 1 ? draftPeople[0].id : 0}
         scrollId={scrollId}
         onAdd={() => { setIsWriting(true); }}
         refreshKey={refreshKey}

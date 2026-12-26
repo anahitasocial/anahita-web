@@ -107,6 +107,7 @@ ChatRow.propTypes = {
 const ChatList = ({
   requests = false,
   selectedId = 0,
+  draftPersonId = 0,
   scrollId = '',
   onAdd,
   refreshKey = 0,
@@ -270,6 +271,7 @@ const ChatList = ({
         </InfiniteScroll>}
       {!isLoading && !hasFailed && !requests && !hasMore &&
         <Following
+          selectedId={draftPersonId}
           onChoose={(person) => { openWith([person]); }}
           scrollId={scrollId}
           without={withChats}
@@ -281,6 +283,8 @@ const ChatList = ({
 ChatList.propTypes = {
   requests: PropTypes.bool,
   selectedId: PropTypes.number,
+  // The person whose chat, not begun yet, is open beside the list.
+  draftPersonId: PropTypes.number,
   scrollId: PropTypes.string,
   onAdd: PropTypes.func.isRequired,
   refreshKey: PropTypes.number,

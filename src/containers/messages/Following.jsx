@@ -24,7 +24,8 @@ const LIMIT = 20;
 // chosen (`chosen`), and under the chats, where one tap opens a chat.
 // Nothing is drawn while there is nobody.
 const Following = ({
-  chosen = null, onChoose, scrollId = '', inset = 2, bleed = false, without = [],
+  chosen = null, selectedId = 0, onChoose, scrollId = '', inset = 2, bleed = false,
+  without = [],
 }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [people, setPeople] = useState([]);
@@ -79,7 +80,11 @@ const Following = ({
           const label = person.name || person.alias;
           return (
             <ListItem key={person.id} disablePadding>
-              <ListItemButton onClick={() => { onChoose(person); }} sx={{ px: inset }}>
+              <ListItemButton
+                selected={person.id === selectedId}
+                onClick={() => { onChoose(person); }}
+                sx={{ px: inset }}
+              >
                 <ListItemAvatar>
                   <ChatAvatar chat={messages.draftOf([person])} />
                 </ListItemAvatar>
@@ -109,6 +114,8 @@ const Following = ({
 Following.propTypes = {
   // The ids ticked, when people are chosen; left out, a tap opens a chat.
   chosen: PropTypes.arrayOf(PropTypes.number),
+  // The person whose chat, not begun yet, is open beside the list.
+  selectedId: PropTypes.number,
   onChoose: PropTypes.func.isRequired,
   // The box that scrolls, for the next page.
   scrollId: PropTypes.string,
