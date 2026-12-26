@@ -2167,7 +2167,11 @@ wrote what, how messages are run together, is `utils/messages.js`.
    profile, with Make admin, Remove as admin and Remove for an admin; Add
    people, also on the chat's bar beside its ⋮, for a chat of two and for
    a chat's admins; the people asking to join, with Accept; and the invite
-   link, made, copied, made anew or ended. In a chat of two, View profile
+   link, made, copied, made anew or ended. In a chat of two, who it is
+   with: their photo, their name, their alias opening their profile, and
+   what they say of themselves, read from it (`GET /people/{alias}`). A chat
+   not begun yet opens the same from its header, with nothing to change.
+   In a chat of two, View profile
    is first in the chat's ⋮. Leave is in the chat's ⋮, in red, last; in a
    chat of two it is Archive, not red and not asked, for the chat comes
    back when either writes.

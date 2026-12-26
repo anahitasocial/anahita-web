@@ -3,11 +3,13 @@ import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import BackIcon from '@mui/icons-material/ArrowBack';
 
 import ChatAvatar from './ChatAvatar';
+import Details from './Details';
 import EncryptedNote from './EncryptedNote';
 import Composer from './Composer';
 import Message from './Message';
@@ -27,11 +29,13 @@ const REFUSALS = {
 
 // A chat not begun yet (roadmap row 123): the people chosen, drawn as a
 // chat is, with nothing in it but the line on how messages are kept. The
-// first message sent makes it, and the chat takes its place.
+// first message sent makes it, and the chat takes its place. Its header
+// opens its details, as a chat's does: who it is with, and their profile.
 const Draft = ({ people, onBack = null, onMade }) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [pending, setPending] = useState(null);
+  const [details, setDetails] = useState(false);
   const draft = messages.draftOf(people);
   const other = messages.otherOf(draft);
 
@@ -76,9 +80,12 @@ const Draft = ({ people, onBack = null, onMade }) => {
           <IconButton onClick={onBack} aria-label={i18n.t('messages:back')}>
             <BackIcon />
           </IconButton>}
-        <Box sx={{
-          display: 'flex', alignItems: 'center', gap: 2, minWidth: 0, px: 1, py: 0.5,
-        }}
+        <ButtonBase
+          onClick={() => { setDetails(true); }}
+          sx={{
+            display: 'flex', alignItems: 'center', gap: 2, flexGrow: 1, minWidth: 0, justifyContent: 'flex-start', borderRadius: 1, px: 1, py: 0.5, textAlign: 'left',
+          }}
+          aria-label={i18n.t('messages:chat.details')}
         >
           <ChatAvatar chat={draft} />
           <Box sx={{ minWidth: 0 }}>
@@ -91,7 +98,7 @@ const Draft = ({ people, onBack = null, onMade }) => {
                 i18n.t('messages:followers', { count: people.length + 1 })}
             </Typography>
           </Box>
-        </Box>
+        </ButtonBase>
       </Box>
 
       <Box sx={{
@@ -119,6 +126,9 @@ const Draft = ({ people, onBack = null, onMade }) => {
       </Box>
 
       <Composer onSend={send} autoFocus={!onBack} disabled={Boolean(pending)} />
+
+      {details &&
+        <Details chat={draft} onClose={() => { setDetails(false); }} onChange={() => {}} />}
     </Box>
   );
 };

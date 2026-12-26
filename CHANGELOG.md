@@ -13,6 +13,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - On a mobile, Messages is in the bar at the foot of the screen, and the
   magnifying glass in the top bar, at its right.
+- Messages: a chat's details show what the other person in a chat of two
+  says of themselves, and a chat not begun yet opens its details from its
+  header too.
 
 ## v1.17.0 Birth, 2026-12-26
 

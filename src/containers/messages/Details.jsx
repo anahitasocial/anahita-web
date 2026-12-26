@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -36,6 +36,7 @@ import DialogConfirm from '../../components/DialogConfirm';
 import NewChat from './NewChat';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import MenuItemLabel from '../../components/MenuItemLabel';
+import NodeBody from '../../components/NodeBody';
 import messages from '../../utils/messages';
 import actions from '../../actions';
 import api from '../../api';
@@ -53,7 +54,8 @@ const inviteURL = (code) => {
 // A chat's details: what it is called and its photo, then everybody in it,
 // the viewer first, in one flat list; for its admins, adding people, what
 // each person is, and the invite link. A chat of two shows only who it is
-// with.
+// with, and what they say of themselves, read from their profile; a chat
+// not begun yet (Draft.jsx, id 0) shows the same, and nothing to change.
 const Details = ({ chat, onClose, onChange }) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
@@ -113,6 +115,23 @@ const Details = ({ chat, onClose, onChange }) => {
 
   const photoURL = chat.avatarUrls ? getAvatarURL(chat, 'medium') : '';
   const other = messages.otherOf(chat);
+  const otherAlias = (other && other.alias) || '';
+
+  // Who they are, in their own words: a chat keeps only their name, alias
+  // and photo, so their profile is read for it, by alias as a person is.
+  const [bio, setBio] = useState('');
+  useEffect(() => {
+    if (!otherAlias) {
+      return undefined;
+    }
+    let current = true;
+    api.people.read(otherAlias).then(({ data }) => {
+      if (current) {
+        setBio((data && data.body) || '');
+      }
+    }).catch(() => {});
+    return () => { current = false; };
+  }, [otherAlias]);
 
   const head = other ? (
     <Box sx={{
@@ -123,7 +142,11 @@ const Details = ({ chat, onClose, onChange }) => {
         {getActorInitials(other)}
       </Avatar>
       <Typography variant="subtitle1" component="p">{other.name}</Typography>
-      <Button size="small" href={getURL(other)} sx={{ textTransform: 'none' }}>{`@${other.alias}`}</Button>
+      <Button size="small" component={Link} to={getURL(other)} sx={{ textTransform: 'none' }}>{`@${other.alias}`}</Button>
+      {bio &&
+        <Box sx={{ alignSelf: 'stretch', px: 3 }}>
+          <NodeBody size="body2" contentFilter>{bio}</NodeBody>
+        </Box>}
     </Box>
   ) : (
     <Box sx={{
@@ -243,7 +266,7 @@ const Details = ({ chat, onClose, onChange }) => {
       <ListDialogHeader id="chat-details-title" title={i18n.t('messages:details.title')} onClose={onClose} />
       <DialogContent dividers sx={{ p: 0 }}>
         {head}
-        {chat.direct && chat.state === 'accepted' && !messages.isBlueskyChat(chat) &&
+        {chat.id > 0 && chat.direct && chat.state === 'accepted' && !messages.isBlueskyChat(chat) &&
           <List disablePadding>
             <ListItemButton onClick={() => { setAdding(true); }}>
               <ListItemAvatar>
