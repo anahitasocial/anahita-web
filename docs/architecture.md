@@ -320,6 +320,9 @@ history. The main paths:
 | `/explore`, `/explore/:tab`, `/explore/:tab/:sub` | What there is on the server, for somebody deciding whether to join. See *Explore* |
 | `/rules` | The server's rules, where somebody behind on them is sent to read them (`AgreementsGate`) |
 | `/notifications` | The viewer's notifications |
+| `/messages`, `/messages/requests`, `/messages/:id` | The viewer's chats, the requests waiting for them, and one chat. Signed in only, and only where the server offers messages. See *Messages* |
+| `/messages/invites/:code` | A chat's invite link: its name, how many followers, and Ask to join |
+| `/messages/:id/group` | Making a group of a chat, for its admins once the notice is over. See *Messages* |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
 | `/invites` | Invitations, for a member who may invite. An administrator is sent to `/admin/invites`. The People page's + leads here with the form already open (`{ invite: true }` in the router's state, kept through the redirect); the list's own + is in its header |
 | `/settings` | Server settings, for super administrators, and for administrators the Federated tab's refused profiles alone (`permissions/settings.js`). A page and a menu entry of its own: OAuth clients, signing keys, Privacy, which shows what the installation lets visitors read and can make everything public members-only, and Federated, what the server refuses or limits, the servers it may federate with, and who from other servers is kept, in four tabs: Servers, Allowed servers, Refused profiles and Remote profiles |
@@ -1818,12 +1821,17 @@ and the ways to send it: copy it, email it, post it on Mastodon or Bluesky,
 and, where the browser has one, the device's own share sheet ("More
 options"), which has every app the person uses. Mastodon asks for the
 person's server the first time and keeps it in the browser.
+Where the server offers messages, a post can be sent in a message too,
+first in the list: **Send in a message** opens `containers/messages/Send.jsx`,
+the latest chats to tick and a field for people, each sent to in the chat
+of two there is or a new one, and a line to go with it.
 
 On a mobile (below `sm`) with a share sheet of its own, Share opens that
 sheet at once, with no dialog: the sheet has copying, email, messages and
 the Mastodon and Bluesky apps already. The dialog stays for a desktop, where
 the sheet has no Mastodon or Bluesky; for something not public, whose note
-says who can open it; and when the sheet will not open.
+says who can open it; for a post somebody signed in can send in a message,
+which the sheet cannot do; and when the sheet will not open.
 
 1. **Anything on a page opens it** through `utils/share.js#open`:
    `ShareAction`, `ShareButton` and `ShareMenuItem` in
@@ -1835,8 +1843,9 @@ says who can open it; and when the sheet will not open.
 3. **Only what a visitor could open is sent beyond the server.** Something that
    is not public, and anything on a members-only server, is offered to copy and
    nothing else, with a note saying who can open the link.
-4. **Nothing is counted and nothing is sent to the server.** The links to
-   other networks are plain addresses, and no script of theirs is loaded.
+4. **Nothing is counted, and nothing is sent to the server** but a post
+   sent in a message. The links to other networks are plain addresses, and
+   no script of theirs is loaded.
 
 ### The width of a page
 
@@ -2057,6 +2066,96 @@ emailed.
     (`containers/controls/medium/NotificationSub.jsx`), and Unfollow post
     ends it. "Post" is in the label because the same menu has Follow for
     the profile the post is on; the code says subscription.
+
+### Messages
+
+Direct messages and chats of up to ten people, on this server alone
+(anahita-services roadmap row 123, phase 1; the services' side is its
+`docs/messages.md`). Text and links, and a post shared, which shows as a
+card. The app offers them only where NodeInfo says so
+(`metadata.offers.messages`, `utils/offers.js#messages`), and asks for the
+scopes `messages:read` and `messages:write` (`constants/auth.js`): somebody
+signed in before they were added signs in again to have them. The API
+client is `api/messages`; what is worked out from a chat, its title, who
+wrote what, how messages are run together, is `utils/messages.js`.
+
+1. **The icon in the top bar** (`containers/messages/Button.jsx`), before
+   the bell, says how many chats have something unread, with the requests
+   and the people asking to join chats the viewer is an admin of
+   (`GET /messages/unread`, `reducers/messagesUnread.js`). A new message
+   changes the count and nothing else: it is not a notification. It asks
+   as the bell does (`useUnreadCount` with its own name, so its own Web
+   Lock and `BroadcastChannel`), after 30 seconds, 45, then every minute.
+2. **The page** (`containers/messages/index.jsx`): from `md` up, the list
+   of chats on the left and the chat open on the right, in one card the
+   height of the window; below it, the list or the chat. On a mobile an
+   open chat is full screen, over the bars, and keeps above the keyboard
+   (`media/Composer/useKeyboardRoom.js`).
+3. **The list** (`ChatList.jsx`): a chat's picture (the other person's
+   photo, the chat's photo, or two photos overlapping), its title (its
+   name; the other person's name; or first names, "Worf, Jadzia and 2
+   more"), the latest message and when, and a dot when unread. Requests
+   are a row at its top, with how many; + in the header is New message.
+   Infinite scroll.
+4. **A chat** (`Chat.jsx`): bubbles, the viewer's on the right in the
+   primary colour, others' on the left; messages from one person within
+   five minutes run together, with the name over the first in a chat of
+   several and the time under the last, and a line for each day
+   (`utils/messages.js#layOut`). Tapping a message shows its full time and
+   Delete, for one's own, or Report. Links are links (`http` and `https`
+   only). At the start of the chat a line says that messages are kept
+   encrypted on the server but not end to end. While the chat is open it
+   asks for new messages after 3 seconds, then less often, to every 30
+   (`utils/heartbeat.js`); what the viewer sends shows at once and is put
+   in its place when the server answers.
+5. **Writing** (`Composer.jsx`) is one line that grows to six, and sends
+   on Enter, Shift and Enter a new line, with no send button; how much is
+   left shows near the 1,000 characters a message may have.
+6. **A request**: somebody the viewer's setting does not let write to them
+   at once sends a request. The chat shows what they wrote, with Decline
+   and Accept under it; declining tells nobody.
+7. **Details** (`Details.jsx`), from the chat's header: the chat's photo
+   and name, for its admins to change; its followers, each with Make
+   admin, Remove as admin and Remove for an admin; Add people; the people
+   asking to join, with Accept; and the invite link, made, copied, made
+   anew or ended. Leave is in the chat's ⋮, in red, last.
+8. **New message** (`NewChat.jsx`): up to nine people, a name when there
+   are several, and the first message. To one person with whom there is a
+   chat already, it is written there.
+9. **Reporting** a message opens the report dialog with the message; the
+   server sends the administrators the messages around it
+   (`ReportDialog.jsx`, `messages: { chatId, ids }`).
+10. **Settings › Privacy › Messages** (`actors/Settings/Messages.jsx`), on
+    a person's own settings: who can message them (People you follow, the
+    default; People you follow and your followers; Anyone on this server;
+    Nobody) and whether their messages are in the data download of
+    somebody in a chat with them, off by default. Each is saved as it is
+    chosen.
+11. **Send in a message**, in the share dialog, sends a post to recent
+    chats or to people, with a line if one likes (`Send.jsx`). See
+    *Sharing*.
+
+#### Making a group from a chat
+
+An admin of a chat of several may ask for it to become a group, from its
+⋮ (`GroupAsk.jsx`), and chooses whether its messages are kept in the group
+or deleted. Every follower then sees a card at the top of the chat
+(`GroupCard.jsx`): for 24 hours any one of them may stop it, and each may
+leave their own messages out. After that its admins have seven days to
+make the group (Continue), or the asking lapses.
+
+Continue opens `/messages/:id/group` (`GroupMake.jsx`), the steps of
+*Making a group* with what does not apply taken away: the name, what it is
+about and a link; then its profile photo, the chat's photo at first, and
+its cover photo; then a review. Who can see it is not asked: a group made
+from a chat is for its followers only, and stays so (`fromChat: true` on
+`POST /groups/`). Create makes the group, then moves the chat into it
+(`PUT /messages/chats/:id/group`): its followers follow the group, its
+admins are the group's, and messages kept become one topic with replies
+that only the group's followers see. The group made is kept in the tab
+(`sessionStorage`) until the chat has moved, so trying again does not make
+a second group. The new group's address is a random one until it is
+renamed; a name another profile has already is refused.
 
 ### Custom feeds
 

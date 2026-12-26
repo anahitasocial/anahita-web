@@ -31,6 +31,8 @@ import PasskeyOffer from './auth/WebAuthn/PasskeyOffer';
 import MenuLogo from '../components/Logo';
 import actions from '../actions';
 import NotificationButton from './notifications/Button';
+import MessagesButton from './messages/Button';
+import offers from '../utils/offers';
 import ComposeButton from './media/Composer/ComposeButton';
 import VideoOnItsWay from './media/Composer/VideoOnItsWay';
 import MobileBar, { MOBILE_BAR_HEIGHT } from './MobileBar';
@@ -306,6 +308,11 @@ const App = ({
             >
               <SearchIcon />
             </IconButton>}
+          {/* Messages beside the bell; on a mobile, at the bar's right,
+              where the bell's place is in the bar at the foot (roadmap
+              row 123). */}
+          {isAuthenticated && offers.messages(nodeInfo.metadata) &&
+            !(mobile && searching) && <MessagesButton />}
           {!mobile && isAuthenticated && <NotificationButton />}
           {!(mobile && searching) && !hasBar &&
             <Viewer

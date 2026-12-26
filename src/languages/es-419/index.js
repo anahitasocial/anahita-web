@@ -9,6 +9,7 @@ import social from './social';
 import feed from './feed';
 import customFeeds from './customFeeds';
 import share from './share';
+import messages from './messages';
 import colours from './colours';
 import linkPreviews from './linkPreviews';
 import federation from './federation';
@@ -72,6 +73,7 @@ export default {
   feed,
   customFeeds,
   share,
+  messages,
   colours,
   linkPreviews,
   federation,

@@ -17,7 +17,9 @@ const reasons = (type, lang) => {
 // With reasonKey 'rule', the rule broken by its title, and whose rule it is:
 // 0 for the site's, or the group's or event's id. With forward, a post or
 // a profile from another server is reported to that server as well
-// (roadmap row 177); the answer's forwardedTo says where it went.
+// (roadmap row 177); the answer's forwardedTo says where it went. With
+// messages, `{ chatId, ids }`, a person is reported for messages they
+// wrote, which go in the report with the few before them (row 123).
 const add = ({
   targetId,
   reasonKey,
@@ -25,6 +27,7 @@ const add = ({
   rule = '',
   ruleProfileId = 0,
   forward = false,
+  messages = null,
 }) => {
   return axios.post('/abuse-reports', {
     targetId,
@@ -33,6 +36,7 @@ const add = ({
     rule,
     ruleProfileId,
     forward,
+    ...(messages ? { messages } : {}),
   });
 };
 

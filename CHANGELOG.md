@@ -9,6 +9,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Messages: direct messages and chats of up to ten people on this server,
+  under the new icon beside the bell. Text, links and posts shared as
+  cards; requests from people one does not follow; photos, names, admins
+  and invite links for chats; reporting a message. A chat of several can
+  become a group, for its followers only. Settings › Privacy says who can
+  message you. Share has Send in a message. It needs Anahita Services with
+  message-service; somebody signed in already signs in again for it.
+
 ## v1.16.0 Birth, 2026-12-24
 
 Works with Anahita Services v1.19.0 or later: appeals and the server's

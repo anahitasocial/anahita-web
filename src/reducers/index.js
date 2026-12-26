@@ -10,6 +10,7 @@ import hashtags from './hashtags';
 import lastPosted from './lastPosted';
 import notifications from './notifications';
 import notificationsUnread from './notificationsUnread';
+import messagesUnread from './messagesUnread';
 import search from './search';
 import session from './session';
 import socialgraph from './socialgraph';
@@ -57,6 +58,7 @@ const reducers = {
   lastPosted,
   notifications,
   notificationsUnread,
+  messagesUnread,
   search,
   session,
   socialgraph,

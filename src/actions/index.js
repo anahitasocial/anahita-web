@@ -105,6 +105,29 @@ namespaces.feeds.forEach((namespace) => {
 
 actions.locationsGraph = createGraphAction('locations')(apis.tagGraph);
 
+// What waits in Messages (reducers/messagesUnread.js), counted by
+// message-service.
+actions.messagesUnread = {
+  set: ({ chats, requests, asking }) => {
+    return {
+      type: 'MESSAGES_UNREAD_SET', chats, requests, asking,
+    };
+  },
+  reset: () => {
+    return { type: 'MESSAGES_UNREAD_RESET' };
+  },
+  // Asks again now, after the viewer read or answered something.
+  refresh: () => {
+    return (dispatch) => {
+      return apis.messages.unread().then(({ data }) => {
+        dispatch(actions.messagesUnread.set(data || {}));
+      }).catch(() => {
+        // The next check will tell.
+      });
+    };
+  },
+};
+
 actions.notifications = {
   ...createAction('notifications')(apis.notifications),
   // Mark all read: every one of the viewer's, then the list and the bell.

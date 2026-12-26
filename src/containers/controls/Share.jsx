@@ -17,18 +17,19 @@ const { getActorName, getURL, isActor } = utils.node;
 
 // What to share of a node: where it is, what to call it, and who can see
 // it. A post is called by its title, or by the start of its text; a profile
-// by its name.
+// by its name. A post carries its id too, to be sent in a message.
 const ofNode = (node) => {
   return {
     path: getURL(node),
     title: isActor(node) ? getActorName(node) : (node.title || ''),
     text: isActor(node) ? '' : (node.content || ''),
     access: node.access,
+    post: isActor(node) ? null : { id: node.id },
   };
 };
 
 // Share, as a button: the paper plane. Opens the app's one share dialog on
-// `what` ({ path, title, text, access }).
+// `what` ({ path, title, text, access, post }).
 const ShareButton = ({ what, ...other }) => {
   const label = i18n.t('share:action');
 

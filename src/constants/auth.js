@@ -26,6 +26,8 @@ export default {
     'socialgraph:write',
     'notifications:read',
     'notifications:write',
+    'messages:read',
+    'messages:write',
     'taxonomy:write',
     'account:read',
     'account:write',

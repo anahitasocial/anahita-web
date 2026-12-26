@@ -1,0 +1,117 @@
+import moment from 'moment';
+
+import messages from '../messages';
+
+const worf = {
+  id: 2, name: 'Worf', state: 'accepted', role: 'follower',
+};
+const dax = {
+  id: 3, name: 'Jadzia Dax', state: 'accepted', role: 'admin',
+};
+const kira = {
+  id: 4, name: 'Kira', state: 'request', role: 'follower',
+};
+const odo = {
+  id: 5, name: 'Odo', state: 'asking', role: 'follower',
+};
+const viewer = { id: 1, name: 'Benjamin' };
+
+describe('a chat', () => {
+  it('is called by its name, or by the people in it', () => {
+    expect(messages.titleOf({ name: 'Ops', followers: [worf] })).toBe('Ops');
+    expect(messages.titleOf({ followers: [worf, dax] })).toBe('Worf, Jadzia');
+  });
+
+  it('counts those asked, never those asking', () => {
+    const ids = messages.peopleOf({ followers: [worf, kira, odo] }).map((p) => { return p.id; });
+    expect(ids).toEqual([2, 4]);
+    expect(messages.askingOf({ followers: [worf, odo] }).map((p) => { return p.id; })).toEqual([5]);
+  });
+
+  it('names a few, then how many more', () => {
+    const many = [worf, dax, kira, { id: 6, name: 'Quark', state: 'accepted' }, { id: 7, name: 'Rom', state: 'accepted' }];
+    expect(messages.titleOf({ followers: many })).toContain('2');
+    expect(messages.titleOf({ followers: many })).toContain('Worf, Jadzia, Kira');
+  });
+
+  it('says whose its newest message is', () => {
+    const chat = { direct: false, followers: [worf, dax], lastMessage: { authorId: 2, text: 'Today is a good day' } };
+    expect(messages.previewOf(chat, viewer)).toContain('Worf');
+    const mine = { ...chat, lastMessage: { authorId: 1, text: 'Agreed' } };
+    expect(messages.previewOf(mine, viewer)).toContain('Agreed');
+    expect(messages.previewOf(mine, viewer)).not.toBe('Agreed');
+  });
+
+  it('says a post was shared when there are no words', () => {
+    const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', post: { id: 9 } } };
+    expect(messages.previewOf(chat, viewer)).not.toBe('');
+  });
+});
+
+describe('laying out messages', () => {
+  const at = (minutes) => { return moment('2026-12-20T10:00:00Z').add(minutes, 'minutes').toISOString(); };
+
+  it('joins one person’s messages close together into a run', () => {
+    const list = [
+      { id: 4, authorId: 2, createdAt: at(3) },
+      { id: 3, authorId: 2, createdAt: at(2) },
+      { id: 2, authorId: 2, createdAt: at(1) },
+      { id: 1, authorId: 1, createdAt: at(0) },
+    ];
+    const items = messages.layOut(list).filter((item) => { return item.kind === 'message'; });
+    expect(items.map((item) => { return [item.message.id, item.first, item.last]; })).toEqual([
+      [4, false, true],
+      [3, false, false],
+      [2, true, false],
+      [1, true, true],
+    ]);
+  });
+
+  it('breaks a run after a pause and puts a line before each day', () => {
+    const list = [
+      { id: 3, authorId: 2, createdAt: at(60 * 24) },
+      { id: 2, authorId: 2, createdAt: at(10) },
+      { id: 1, authorId: 2, createdAt: at(0) },
+    ];
+    const items = messages.layOut(list);
+    expect(items.filter((item) => { return item.kind === 'day'; })).toHaveLength(2);
+    const two = items.find((item) => { return item.key === 'm-2'; });
+    expect(two.first).toBe(true);
+  });
+
+  it('keeps a notice out of runs', () => {
+    const list = [
+      {
+        id: 2, authorId: 2, createdAt: at(1), notice: 'group_asked',
+      },
+      { id: 1, authorId: 2, createdAt: at(0) },
+    ];
+    const items = messages.layOut(list);
+    expect(items.find((item) => { return item.key === 'm-2'; }).kind).toBe('notice');
+    expect(items.find((item) => { return item.key === 'm-1'; }).last).toBe(true);
+  });
+});
+
+describe('links in a message', () => {
+  it('are found, without the full stop after them', () => {
+    expect(messages.linkParts('See https://social.example/a. Then')).toEqual([
+      { text: 'See ' },
+      { text: 'https://social.example/a', href: 'https://social.example/a' },
+      { text: '. Then' },
+    ]);
+  });
+
+  it('are only http and https', () => {
+    // eslint-disable-next-line no-script-url
+    const script = 'javascript:alert(1)';
+    expect(messages.linkParts(script)).toEqual([{ text: script }]);
+  });
+});
+
+describe('a fresh page', () => {
+  it('adds what is new, drops what was deleted, and keeps older pages', () => {
+    const held = [{ id: 5 }, { id: 4 }, { id: 3 }, { id: 2 }, { id: 1 }];
+    const fresh = [{ id: 6 }, { id: 5 }, { id: 3 }];
+    expect(messages.merge(held, fresh).map((m) => { return m.id; })).toEqual([6, 5, 3, 2, 1]);
+  });
+});

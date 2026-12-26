@@ -48,6 +48,7 @@ import ActorBlocked from './Blocked';
 import DataExport from './DataExport';
 import DataImport from './DataImport';
 import ActorSuggestions from './Suggestions';
+import ActorMessages from './Messages';
 import ActorNotificationChoices from './NotificationChoices';
 import ActorFediverse from './Fediverse';
 import ActorMoving from './Moving';
@@ -176,6 +177,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
     [ITEMS.DATA_IMPORT]: <DataImport />,
     [ITEMS.DECISIONS]: <ActorDecisions />,
     [ITEMS.SUGGESTIONS]: <ActorSuggestions />,
+    [ITEMS.MESSAGES]: <ActorMessages />,
     [ITEMS.FEDIVERSE]: <ActorFediverse />,
     [ITEMS.MOVING]: <ActorMoving />,
     [ITEMS.NOTIFICATIONS]: <ActorNotificationChoices />,

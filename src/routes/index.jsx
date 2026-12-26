@@ -68,6 +68,9 @@ const Locations = lazyPage(() => { return import('../containers/locations'); });
 const LocationsRead = lazyPage(() => { return import('../containers/locations/Read'); });
 
 const Notifications = lazyPage(() => { return import('../containers/notifications/Browse'); });
+const Messages = lazyPage(() => { return import('../containers/messages'); });
+const MessagesInvite = lazyPage(() => { return import('../containers/messages/Invite'); });
+const MessagesGroup = lazyPage(() => { return import('../containers/messages/GroupMake'); });
 
 const OAuthCallback = lazyPage(() => { return import('../containers/OAuthCallback'); });
 
@@ -429,6 +432,13 @@ const pageRoutes = (isAuthenticated) => {
           </AuthenticatedRoute>
   }
       />
+      {/* Messages (roadmap row 123): the chats, the requests, one chat,
+          an invite link, and a chat's steps to become a group. */}
+      <Route path="/messages" element={<AuthenticatedRoute><Messages /></AuthenticatedRoute>} />
+      <Route path="/messages/requests" element={<AuthenticatedRoute><Messages requests /></AuthenticatedRoute>} />
+      <Route path="/messages/invites/:code" element={<AuthenticatedRoute><MessagesInvite /></AuthenticatedRoute>} />
+      <Route path="/messages/:id/group" element={<AuthenticatedRoute><MessagesGroup /></AuthenticatedRoute>} />
+      <Route path="/messages/:id" element={<AuthenticatedRoute><Messages /></AuthenticatedRoute>} />
       {/* The administration area. One page, with the tab in the address
     so an email can link to the tab it is about. Which tabs appear,
     and whether the page opens at all, is decided by who is looking:

@@ -133,6 +133,7 @@ const fromBluesky = (node) => {
 // Rendered only while open, so every opening starts from an empty form.
 const ReportDialog = ({
   node,
+  messages = null,
   onClose,
   alertError,
   alertSuccess,
@@ -261,6 +262,7 @@ const ReportDialog = ({
       rule: chosenRule ? chosenRule.title : '',
       ruleProfileId: chosenRule ? chosenRule.profileId : 0,
       forward: Boolean(server) && forward,
+      messages,
     })
       .then((response) => {
         const sentTo = response.data && response.data.forwardedTo;
@@ -474,6 +476,11 @@ ReportDialog.propTypes = {
     id: PropTypes.number.isRequired,
     type: PropTypes.string.isRequired,
   }).isRequired,
+  // A person's messages being reported: the chat, and those picked.
+  messages: PropTypes.shape({
+    chatId: PropTypes.number.isRequired,
+    ids: PropTypes.arrayOf(PropTypes.number).isRequired,
+  }),
   onClose: PropTypes.func.isRequired,
   alertError: PropTypes.func.isRequired,
   alertSuccess: PropTypes.func.isRequired,

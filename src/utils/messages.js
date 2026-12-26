@@ -1,0 +1,234 @@
+import moment from 'moment';
+
+import i18n from '../languages';
+
+// What the Messages pages work out from a chat and its messages (roadmap
+// row 123). Plain functions, tested in __tests__/messages.test.js.
+
+// A run of messages by one person breaks after this long a pause.
+const RUN_GAP_MINUTES = 5;
+
+// The most names a chat with no name of its own is called by.
+const NAMES_SHOWN = 3;
+
+// The people in a chat besides the viewer: those in it and those asked,
+// never those asking to join by its link, who are not in it yet.
+const peopleOf = (chat) => {
+  return ((chat && chat.followers) || []).filter((follower) => {
+    return follower.state === 'accepted' || follower.state === 'request';
+  });
+};
+
+// Those asking to join by its invite link, which only its admins are sent.
+const askingOf = (chat) => {
+  return ((chat && chat.followers) || []).filter((follower) => {
+    return follower.state === 'asking';
+  });
+};
+
+const fullName = (person) => {
+  return ((person && (person.name || person.alias)) || '').trim();
+};
+
+// The first word of a name, as a chat of several calls people.
+const firstName = (person) => {
+  return fullName(person).split(/\s+/)[0] || '';
+};
+
+// What a chat is called: its own name, the other person's in a chat of two,
+// or the first few people's.
+const titleOf = (chat) => {
+  if (chat && chat.name) {
+    return chat.name;
+  }
+  const people = peopleOf(chat);
+  if (people.length === 0) {
+    return i18n.t('messages:onlyYou');
+  }
+  if (people.length === 1) {
+    return fullName(people[0]);
+  }
+  const names = people.slice(0, NAMES_SHOWN).map(firstName);
+  const more = people.length - names.length;
+  return more > 0 ?
+    i18n.t('messages:namesAndMore', { names: names.join(', '), count: more }) :
+    names.join(', ');
+};
+
+// The other person in a chat of two.
+const otherOf = (chat) => {
+  if (!chat || !chat.direct) {
+    return null;
+  }
+  return peopleOf(chat)[0] || null;
+};
+
+const isAdmin = (chat) => {
+  return Boolean(chat && chat.role === 'admin' && chat.state === 'accepted');
+};
+
+// Who wrote a message, from the chat's followers or the viewer.
+const authorOf = (chat, message, viewer) => {
+  if (viewer && message.authorId === viewer.id) {
+    return viewer;
+  }
+  return ((chat && chat.followers) || []).find((follower) => {
+    return follower.id === message.authorId;
+  }) || null;
+};
+
+// A notice, in words: who did it and what.
+const noticeText = (chat, message, viewer) => {
+  const mine = Boolean(viewer && message.authorId === viewer.id);
+  const name = mine ? '' : firstName(authorOf(chat, message, viewer));
+  const who = mine ? 'you' : 'them';
+  switch (message.notice) {
+    case 'group_asked':
+      return i18n.t(`messages:notice.asked.${who}.${message.keep ? 'kept' : 'deleted'}`, { name });
+    case 'group_stopped':
+      return i18n.t(`messages:notice.stopped.${who}`, { name });
+    default:
+      return '';
+  }
+};
+
+// One line for a chat's newest message, as the list shows it.
+const previewOf = (chat, viewer) => {
+  const message = chat && chat.lastMessage;
+  if (!message) {
+    return '';
+  }
+  if (message.notice) {
+    return noticeText(chat, message, viewer);
+  }
+  const words = (message.text || '').replace(/\s+/g, ' ').trim();
+  const said = words || i18n.t('messages:sharedAPost');
+  const mine = Boolean(viewer && message.authorId === viewer.id);
+  if (mine) {
+    return i18n.t('messages:youSaid', { words: said });
+  }
+  // In a chat of more than two, whose it is.
+  if (!chat.direct) {
+    const name = firstName(authorOf(chat, message, viewer));
+    if (name) {
+      return i18n.t('messages:theySaid', { name, words: said });
+    }
+  }
+  return said;
+};
+
+// When a chat last moved, as its row shows it: the time today, the day this
+// week, the date otherwise.
+const shortWhen = (value, now = moment()) => {
+  const when = moment(value);
+  if (!when.isValid()) {
+    return '';
+  }
+  if (when.isSame(now, 'day')) {
+    return when.format('LT');
+  }
+  if (now.diff(when, 'days') < 7) {
+    return when.format('ddd');
+  }
+  if (when.isSame(now, 'year')) {
+    return when.format('MMM D');
+  }
+  return when.format('ll');
+};
+
+// The line between days in a chat.
+const dayLabel = (value, now = moment()) => {
+  const when = moment(value);
+  if (when.isSame(now, 'day')) {
+    return i18n.t('messages:today');
+  }
+  if (when.isSame(moment(now).subtract(1, 'day'), 'day')) {
+    return i18n.t('messages:yesterday');
+  }
+  if (when.isSame(now, 'year')) {
+    return when.format('dddd, MMMM D');
+  }
+  return when.format('LL');
+};
+
+// A chat's messages, newest first as the server sends them, laid out
+// newest first too, for a column drawn from the bottom up: each message
+// with whether it begins and ends a run of one person's, and a line for
+// each day before its first message.
+const layOut = (messages = []) => {
+  const items = [];
+  messages.forEach((message, index) => {
+    const older = messages[index + 1] || null;
+    const newer = messages[index - 1] || null;
+    const at = moment(message.createdAt);
+    const sameRun = (other) => {
+      return Boolean(other) &&
+        !other.notice && !message.notice &&
+        other.authorId === message.authorId &&
+        moment(other.createdAt).isSame(at, 'day') &&
+        Math.abs(moment(other.createdAt).diff(at, 'minutes')) < RUN_GAP_MINUTES;
+    };
+    items.push({
+      kind: message.notice ? 'notice' : 'message',
+      key: `m-${message.id}`,
+      message,
+      first: !sameRun(older),
+      last: !sameRun(newer),
+    });
+    if (!older || !moment(older.createdAt).isSame(at, 'day')) {
+      items.push({ kind: 'day', key: `d-${at.format('YYYY-MM-DD')}`, date: message.createdAt });
+    }
+  });
+  return items;
+};
+
+// Words and links, for a message's text: each part either plain or a link.
+// Only http and https addresses are links; nothing is fetched for them.
+const LINK = /\bhttps?:\/\/[^\s<]+[^\s<.,:;"')\]!?]/gi;
+
+const linkParts = (text = '') => {
+  const parts = [];
+  let from = 0;
+  text.replace(LINK, (href, at) => {
+    if (at > from) {
+      parts.push({ text: text.slice(from, at) });
+    }
+    parts.push({ text: href, href });
+    from = at + href.length;
+    return href;
+  });
+  if (from < text.length) {
+    parts.push({ text: text.slice(from) });
+  }
+  return parts;
+};
+
+// Merges a fresh first page into what is held: new messages added, those
+// deleted since taken out, older pages kept.
+const merge = (held = [], fresh = []) => {
+  if (fresh.length === 0) {
+    return held;
+  }
+  const oldestFresh = fresh[fresh.length - 1].id;
+  const older = held.filter((message) => {
+    return message.id < oldestFresh;
+  });
+  return [...fresh, ...older];
+};
+
+export default {
+  RUN_GAP_MINUTES,
+  peopleOf,
+  askingOf,
+  titleOf,
+  otherOf,
+  isAdmin,
+  authorOf,
+  noticeText,
+  previewOf,
+  shortWhen,
+  dayLabel,
+  layOut,
+  linkParts,
+  merge,
+};

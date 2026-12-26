@@ -40,6 +40,7 @@ export const ITEMS = {
   BLOCKED_SERVERS: 'blockedServers',
   // What the viewer chose about suggestions of who to follow.
   SUGGESTIONS: 'suggestions',
+  MESSAGES: 'messages',
   FEDIVERSE: 'fediverse',
   // Moving one's account here from elsewhere, or away (roadmap row 124).
   MOVING: 'moving',

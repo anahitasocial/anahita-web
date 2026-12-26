@@ -11,6 +11,7 @@ import replies from './replies';
 import warnings from './warnings';
 import wordFilters from './wordFilters';
 import saved from './saved';
+import messages from './messages';
 import citations from './citations';
 import collections from './collections';
 import collectionKinds from '../utils/collectionKinds';
@@ -173,6 +174,7 @@ const apis = {
   locations,
   node,
   nodeInfo,
+  messages,
   notifications,
   notificationsSub,
   onboarding,

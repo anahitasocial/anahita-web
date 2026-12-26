@@ -1,0 +1,172 @@
+import axios from 'axios';
+
+// Messages (roadmap row 123): message-service, at /messages/. The routes
+// and what they answer are in anahita-services' API reference and
+// docs/messages.md. Keys go out snake_cased and come back camelCased, as
+// everywhere (api/index.js).
+
+// Leaves out what is not given: the request interceptor's snake_casing
+// cannot read an undefined value.
+function given(body) {
+  return Object.fromEntries(Object.entries(body).filter(([, value]) => {
+    return value !== undefined;
+  }));
+}
+
+// The viewer's chats, newest message first; `state: 'request'` the requests
+// waiting for them.
+function browse(params) {
+  return axios.get('/messages/chats', { params });
+}
+
+function read(id) {
+  return axios.get(`/messages/chats/${id}`);
+}
+
+// Writes to people: begins a chat, or writes in the chat of two there is.
+function add({
+  people, name, text, post,
+}) {
+  return axios.post('/messages/chats', given({
+    people, name, text, post,
+  }));
+}
+
+// Names a chat, or takes its name away with ''.
+function edit(id, name) {
+  return axios.patch(`/messages/chats/${id}`, { name });
+}
+
+function accept(id) {
+  return axios.post(`/messages/chats/${id}/accept`);
+}
+
+function decline(id) {
+  return axios.post(`/messages/chats/${id}/decline`);
+}
+
+function leave(id) {
+  return axios.post(`/messages/chats/${id}/leave`);
+}
+
+// The newest message the viewer has read.
+function markRead(id, messageId) {
+  return axios.post(`/messages/chats/${id}/read`, { messageId });
+}
+
+// { chats, requests, asking }.
+function unread() {
+  return axios.get('/messages/unread');
+}
+
+// A chat's photo.
+function addAvatar(id, file) {
+  const formData = new FormData();
+  formData.append('avatar', file);
+  return axios.post(`/messages/chats/${id}/avatar`, formData, {
+    headers: { 'content-type': 'multipart/form-data' },
+  });
+}
+
+function deleteAvatar(id) {
+  return axios.delete(`/messages/chats/${id}/avatar`);
+}
+
+// Its followers: added, taken out, made admins.
+function addFollowers(id, people) {
+  return axios.post(`/messages/chats/${id}/followers`, { people });
+}
+
+function deleteFollower(id, personId) {
+  return axios.delete(`/messages/chats/${id}/followers/${personId}`);
+}
+
+function editRole(id, personId, role) {
+  return axios.put(`/messages/chats/${id}/followers/${personId}/role`, { role });
+}
+
+// Its invite link.
+function addInvite(id) {
+  return axios.post(`/messages/chats/${id}/invite`);
+}
+
+function deleteInvite(id) {
+  return axios.delete(`/messages/chats/${id}/invite`);
+}
+
+function readInvite(code) {
+  return axios.get(`/messages/invites/${encodeURIComponent(code)}`);
+}
+
+function join(code) {
+  return axios.post(`/messages/invites/${encodeURIComponent(code)}/join`);
+}
+
+// Becoming a group.
+function askGroup(id, keep) {
+  return axios.post(`/messages/chats/${id}/group`, { keep });
+}
+
+function stopGroup(id) {
+  return axios.delete(`/messages/chats/${id}/group`);
+}
+
+function keepOut(id, out) {
+  return axios.put(`/messages/chats/${id}/group/kept-out`, { out });
+}
+
+function moveToGroup(id, groupId) {
+  return axios.put(`/messages/chats/${id}/group`, { groupId });
+}
+
+// A chat's messages, newest first; `before` a message's id for older ones.
+function browseMessages(id, params) {
+  return axios.get(`/messages/chats/${id}/messages`, { params });
+}
+
+function addMessage(id, { text, post }) {
+  return axios.post(`/messages/chats/${id}/messages`, given({ text, post }));
+}
+
+function deleteMessage(id, messageId) {
+  return axios.delete(`/messages/chats/${id}/messages/${messageId}`);
+}
+
+// { allow, inDownloads, choices }.
+function settings() {
+  return axios.get('/messages/settings');
+}
+
+function editSettings(changes) {
+  return axios.put('/messages/settings', changes);
+}
+
+export default {
+  browse,
+  read,
+  add,
+  edit,
+  accept,
+  decline,
+  leave,
+  markRead,
+  unread,
+  addAvatar,
+  deleteAvatar,
+  addFollowers,
+  deleteFollower,
+  editRole,
+  addInvite,
+  deleteInvite,
+  readInvite,
+  join,
+  askGroup,
+  stopGroup,
+  keepOut,
+  moveToGroup,
+  browseMessages,
+  addMessage,
+  deleteMessage,
+  settings,
+  editSettings,
+};

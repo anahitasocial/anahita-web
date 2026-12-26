@@ -129,6 +129,8 @@ const ALL_SECTIONS = [
       { key: ITEMS.MUTED, bare: false, viewerOnly: true },
       { key: ITEMS.BLOCKED_SERVERS, bare: false, viewerOnly: true },
       { key: ITEMS.SUGGESTIONS, bare: false, viewerOnly: true },
+      // Who can message them (row 123): drawn only where messages are offered.
+      { key: ITEMS.MESSAGES, bare: false, viewerOnly: true },
     ],
   },
   {

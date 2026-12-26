@@ -24,4 +24,12 @@ const post = (metadata, kind) => {
   return !offers || (offers.posts || []).includes(kind);
 };
 
-export default { profile, post };
+// Whether this server has messages (roadmap row 123). Unlike the two
+// above, only where NodeInfo says so: a server older than them says
+// nothing, and has none.
+const messages = (metadata) => {
+  const offers = offersOf(metadata);
+  return Boolean(offers && offers.messages === true);
+};
+
+export default { profile, post, messages };

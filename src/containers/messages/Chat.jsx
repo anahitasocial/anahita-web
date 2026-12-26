@@ -1,0 +1,443 @@
+import React, {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
+import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
+import InfiniteScroll from 'react-infinite-scroll-component';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import ButtonBase from '@mui/material/ButtonBase';
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Typography from '@mui/material/Typography';
+import BackIcon from '@mui/icons-material/ArrowBack';
+import DetailsIcon from '@mui/icons-material/InfoOutlined';
+import GroupsIcon from '@mui/icons-material/GroupsOutlined';
+import LeaveIcon from '@mui/icons-material/LogoutOutlined';
+import LockIcon from '@mui/icons-material/LockOutlined';
+import MoreIcon from '@mui/icons-material/MoreVert';
+
+import ChatAvatar from './ChatAvatar';
+import Composer from './Composer';
+import Details from './Details';
+import GroupAsk from './GroupAsk';
+import GroupCard from './GroupCard';
+import Message from './Message';
+import DialogConfirm from '../../components/DialogConfirm';
+import MenuItemLabel from '../../components/MenuItemLabel';
+import Progress from '../../components/Progress';
+import ReportDialog from '../reports/ReportDialog';
+import heartbeat from '../../utils/heartbeat';
+import messages from '../../utils/messages';
+import actions from '../../actions';
+import api from '../../api';
+import i18n from '../../languages';
+
+const LIMIT = 30;
+
+// While a chat is open its newest page is asked for again, every few
+// seconds and less often while nothing comes, never while the page is
+// hidden (Part 3, item 12).
+const WAITS = [3000, 3000, 5000, 8000, 15000, 30000];
+
+const refusalOf = (error) => {
+  return (error && error.response && error.response.data && error.response.data.error) || '';
+};
+
+// One chat: who it is with at the top, its messages from the bottom up,
+// and the line to write in at the foot. A request has Decline and Accept
+// in the line's place. `onBack` is the way back to the list, on a mobile.
+const Chat = ({ id, onBack = null, onGone }) => {
+  const dispatch = useDispatch();
+  const viewer = useSelector((state) => { return state.session.viewer; });
+  const [chat, setChat] = useState(null);
+  const [notFound, setNotFound] = useState(false);
+  const [list, setList] = useState([]);
+  const [hasMore, setHasMore] = useState(false);
+  const [pending, setPending] = useState([]);
+  const [selected, setSelected] = useState(0);
+  const [menuAt, setMenuAt] = useState(null);
+  const [open, setOpen] = useState('');
+  const [toDelete, setToDelete] = useState(null);
+  const [toReport, setToReport] = useState(null);
+  const [isAnswering, setIsAnswering] = useState(false);
+  const lastRead = useRef(0);
+  const beats = useRef(null);
+  const scrollId = `chat-${id}`;
+
+  const readChat = () => {
+    return api.messages.read(id).then(({ data }) => {
+      setChat(data);
+    }).catch((error) => {
+      if (error.response && error.response.status === 404) {
+        setNotFound(true);
+      }
+    });
+  };
+
+  const newest = () => {
+    return api.messages.browseMessages(id, { limit: LIMIT }).then(({ data }) => {
+      const page = data.data || [];
+      let fresh = false;
+      setList((held) => {
+        fresh = held.length > 0 && page.length > 0 && page[0].id !== held[0].id;
+        if (held.length === 0) {
+          setHasMore(Boolean(data.hasMore));
+        }
+        return messages.merge(held, page);
+      });
+      return fresh;
+    });
+  };
+
+  const older = () => {
+    const oldest = list[list.length - 1];
+    if (!oldest) {
+      return;
+    }
+    api.messages.browseMessages(id, { limit: LIMIT, before: oldest.id }).then(({ data }) => {
+      const page = data.data || [];
+      setList((held) => {
+        const known = new Set(held.map((message) => { return message.id; }));
+        return [...held, ...page.filter((message) => { return !known.has(message.id); })];
+      });
+      setHasMore(Boolean(data.hasMore));
+    });
+  };
+
+  useEffect(() => {
+    setChat(null);
+    setNotFound(false);
+    setList([]);
+    setPending([]);
+    setSelected(0);
+    lastRead.current = 0;
+    readChat();
+    newest().catch(() => {});
+
+    beats.current = heartbeat.createHeartbeat({
+      waits: WAITS,
+      holdLast: true,
+      beat: () => {
+        return newest().then((fresh) => {
+          if (fresh) {
+            readChat();
+          }
+          return fresh;
+        });
+      },
+    });
+    beats.current.start();
+    const seen = () => {
+      if (!document.hidden) {
+        beats.current.wake();
+      }
+    };
+    document.addEventListener('visibilitychange', seen);
+    return () => {
+      beats.current.stop();
+      document.removeEventListener('visibilitychange', seen);
+    };
+  }, [id]);
+
+  // What is shown is read: the newest message, once the page is looked
+  // at, and the count in the top bar with it.
+  useEffect(() => {
+    const top = list[0];
+    if (!top || !chat || chat.state !== 'accepted' || document.hidden) {
+      return;
+    }
+    if (top.id > lastRead.current) {
+      lastRead.current = top.id;
+      api.messages.markRead(id, top.id).then(() => {
+        dispatch(actions.messagesUnread.refresh());
+      }).catch(() => {});
+    }
+  }, [list, chat]);
+
+  const send = (text) => {
+    const key = Date.now();
+    setPending((now) => {
+      return [{
+        id: -key, authorId: viewer.id, text, createdAt: new Date().toISOString(),
+      }, ...now];
+    });
+    return api.messages.addMessage(id, { text }).then(({ data }) => {
+      setList((held) => {
+        if (held.some((m) => { return m.id === data.id; })) {
+          return held;
+        }
+        return [data, ...held].sort((a, b) => { return b.id - a.id; });
+      });
+      if (chat && chat.state === 'request') {
+        readChat();
+      }
+      beats.current.start();
+    }).catch((error) => {
+      dispatch(actions.app.alert.error(i18n.t(refusalOf(error) === 'cannot_message' ?
+        'messages:chat.cannotMessage' : 'messages:chat.notSent')));
+      throw error;
+    }).finally(() => {
+      setPending((now) => { return now.filter((m) => { return m.id !== -key; }); });
+    });
+  };
+
+  const answer = (accept) => {
+    setIsAnswering(true);
+    const request = accept ? api.messages.accept(id) : api.messages.decline(id);
+    request.then(() => {
+      dispatch(actions.messagesUnread.refresh());
+      if (accept) {
+        readChat();
+      } else {
+        dispatch(actions.app.alert.success(i18n.t('messages:chat.declined')));
+        onGone();
+      }
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    }).finally(() => {
+      setIsAnswering(false);
+    });
+  };
+
+  const leave = () => {
+    api.messages.leave(id).then(() => {
+      dispatch(actions.app.alert.success(i18n.t('messages:chat.left')));
+      dispatch(actions.messagesUnread.refresh());
+      onGone();
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    });
+  };
+
+  const deleteMessage = (message) => {
+    api.messages.deleteMessage(id, message.id).then(() => {
+      setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
+      setSelected(0);
+      dispatch(actions.app.alert.success(i18n.t('messages:chat.deleted')));
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    });
+  };
+
+  const items = useMemo(() => {
+    return messages.layOut([...pending, ...list]);
+  }, [pending, list]);
+
+  if (notFound) {
+    return (
+      <Box sx={{ p: 3 }}>
+        <Typography variant="body2" color="textSecondary">{i18n.t('messages:chat.notFound')}</Typography>
+        {onBack &&
+          <Button sx={{ mt: 2 }} onClick={onBack} startIcon={<BackIcon />}>{i18n.t('messages:back')}</Button>}
+      </Box>
+    );
+  }
+
+  if (!chat) {
+    return <Progress />;
+  }
+
+  const admin = messages.isAdmin(chat);
+  const other = messages.otherOf(chat);
+  const people = messages.peopleOf(chat);
+  const isRequest = chat.state === 'request';
+  const subheader = other ?
+    `@${other.alias}` :
+    i18n.t('messages:followers', { count: people.length + 1 });
+  const mayAskGroup = admin && !chat.direct && !chat.group && !isRequest;
+
+  return (
+    <Box sx={{
+      display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+    }}
+    >
+      <Box
+        component="header"
+        sx={{
+          display: 'flex', alignItems: 'center', gap: 1, px: 1, py: 1, borderBottom: 1, borderColor: 'divider', minHeight: 64,
+        }}
+      >
+        {onBack &&
+          <IconButton onClick={onBack} aria-label={i18n.t('messages:back')}>
+            <BackIcon />
+          </IconButton>}
+        <ButtonBase
+          onClick={() => { setOpen('details'); }}
+          sx={{
+            display: 'flex', alignItems: 'center', gap: 2, flexGrow: 1, minWidth: 0, justifyContent: 'flex-start', borderRadius: 1, px: 1, py: 0.5, textAlign: 'left',
+          }}
+          aria-label={i18n.t('messages:chat.details')}
+        >
+          <ChatAvatar chat={chat} size="small" />
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="subtitle1" component="h2" noWrap>{messages.titleOf(chat)}</Typography>
+            <Typography variant="body2" color="textSecondary" noWrap>{subheader}</Typography>
+          </Box>
+        </ButtonBase>
+        <IconButton
+          aria-label={i18n.t('actions:more')}
+          aria-haspopup="menu"
+          onClick={(event) => { setMenuAt(event.currentTarget); }}
+        >
+          <MoreIcon />
+        </IconButton>
+        <Menu anchorEl={menuAt} open={Boolean(menuAt)} onClose={() => { setMenuAt(null); }}>
+          <MenuItem onClick={() => { setMenuAt(null); setOpen('details'); }}>
+            <MenuItemLabel icon={<DetailsIcon fontSize="small" />}>{i18n.t('messages:chat.details')}</MenuItemLabel>
+          </MenuItem>
+          {mayAskGroup &&
+            <MenuItem onClick={() => { setMenuAt(null); setOpen('group'); }}>
+              <MenuItemLabel icon={<GroupsIcon fontSize="small" />}>{i18n.t('messages:group.make')}</MenuItemLabel>
+            </MenuItem>}
+          {!isRequest &&
+            <MenuItem onClick={() => { setMenuAt(null); setOpen('leave'); }}>
+              <MenuItemLabel icon={<LeaveIcon fontSize="small" />} danger>{i18n.t('messages:chat.leave')}</MenuItemLabel>
+            </MenuItem>}
+        </Menu>
+      </Box>
+
+      <GroupCard chat={chat} onChange={(now) => { return now ? setChat(now) : readChat(); }} />
+
+      <Box
+        id={scrollId}
+        sx={{
+          flexGrow: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column-reverse', pb: 1,
+        }}
+      >
+        <InfiniteScroll
+          dataLength={list.length}
+          next={older}
+          hasMore={hasMore}
+          inverse
+          loader={<Progress key="older" />}
+          scrollableTarget={scrollId}
+          style={{ display: 'flex', flexDirection: 'column-reverse', overflow: 'visible' }}
+        >
+          {items.map((item) => {
+            if (item.kind === 'day') {
+              return (
+                <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', mt: 3, mb: 1 }}>
+                  {messages.dayLabel(item.date)}
+                </Typography>
+              );
+            }
+            if (item.kind === 'notice') {
+              return (
+                <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', px: 4, my: 1 }}>
+                  {messages.noticeText(chat, item.message, viewer)}
+                </Typography>
+              );
+            }
+            const { message } = item;
+            const mine = message.authorId === viewer.id;
+            const author = messages.authorOf(chat, message, viewer);
+            return (
+              <Message
+                key={item.key}
+                message={message}
+                mine={mine}
+                author={!mine && !chat.direct && author ? (author.name || author.alias) : ''}
+                first={item.first}
+                last={item.last}
+                sending={message.id < 0}
+                selected={selected === message.id}
+                onSelect={() => {
+                  setSelected((now) => { return now === message.id ? 0 : message.id; });
+                }}
+                onDelete={mine && message.id > 0 ? () => { setToDelete(message); } : null}
+                onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
+              />
+            );
+          })}
+          {!hasMore && list.length > 0 &&
+            <Box sx={{
+              display: 'flex', gap: 1, justifyContent: 'center', alignItems: 'flex-start', px: 4, pt: 3, pb: 1,
+            }}
+            >
+              <LockIcon sx={{ fontSize: 16, mt: 0.25 }} color="action" />
+              <Typography variant="caption" color="textSecondary" sx={{ maxWidth: 360 }}>
+                {i18n.t('messages:chat.encrypted')}
+              </Typography>
+            </Box>}
+        </InfiniteScroll>
+      </Box>
+
+      {isRequest ? (
+        <Box sx={{
+          px: 2, py: 2, borderTop: 1, borderColor: 'divider',
+        }}
+        >
+          <Typography variant="body1">
+            {i18n.t(chat.direct ? 'messages:chat.request' : 'messages:chat.requestGroup', {
+              name: (other && other.name) || messages.titleOf(chat),
+            })}
+          </Typography>
+          <Typography variant="body2" color="textSecondary">{i18n.t('messages:chat.requestAbout')}</Typography>
+          <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+            <Button fullWidth variant="outlined" disabled={isAnswering} onClick={() => { answer(false); }}>
+              {i18n.t('messages:chat.decline')}
+            </Button>
+            <Button fullWidth variant="contained" disabled={isAnswering} onClick={() => { answer(true); }}>
+              {i18n.t('messages:chat.accept')}
+            </Button>
+          </Box>
+        </Box>
+      ) : (
+        <Composer key={id} onSend={send} autoFocus={!onBack} />
+      )}
+
+      {open === 'details' &&
+        <Details
+          chat={chat}
+          onClose={() => { setOpen(''); }}
+          onChange={(now) => { return now ? setChat(now) : readChat(); }}
+        />}
+      {mayAskGroup &&
+        <GroupAsk
+          chat={chat}
+          open={open === 'group'}
+          onClose={() => { setOpen(''); }}
+          onAsked={(now) => {
+            if (now && now.id) {
+              setChat(now);
+            }
+            newest().catch(() => {});
+          }}
+        />}
+      <DialogConfirm
+        open={open === 'leave'}
+        onClose={() => { setOpen(''); }}
+        onConfirm={() => { setOpen(''); leave(); }}
+        title={i18n.t('messages:chat.leaveTitle')}
+        message={i18n.t('messages:chat.leaveMessage')}
+        confirm={i18n.t('messages:chat.leave')}
+      />
+      <DialogConfirm
+        open={Boolean(toDelete)}
+        onClose={() => { setToDelete(null); }}
+        onConfirm={() => { const message = toDelete; setToDelete(null); deleteMessage(message); }}
+        title={i18n.t('messages:chat.deleteTitle')}
+        message={i18n.t('messages:chat.deleteMessage')}
+        confirm={i18n.t('messages:chat.delete')}
+      />
+      {toReport &&
+        <ReportDialog
+          node={{ id: toReport.author.id, type: toReport.author.type || 'node.actor.person-service.person.v1' }}
+          messages={{ chatId: chat.id, ids: [toReport.message.id] }}
+          onClose={() => { setToReport(null); }}
+        />}
+    </Box>
+  );
+};
+
+Chat.propTypes = {
+  id: PropTypes.number.isRequired,
+  onBack: PropTypes.func,
+  // The chat is gone from the viewer's list: left, or declined.
+  onGone: PropTypes.func.isRequired,
+};
+
+export default Chat;

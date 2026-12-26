@@ -14,9 +14,9 @@ export const WAITS = [15000, 30000, 60000, 120000].filter((wait) => {
 }).concat([LONGEST]);
 
 // The tabs of one browser share the asking: one of them checks and tells the
-// others.
-const LOCK = 'anahita-notifications-check';
-const CHANNEL = 'anahita-notifications';
+// others, for each count by its own name (`notifications`, `messages`).
+const lockOf = (name) => { return `anahita-${name}-check`; };
+const channelOf = (name) => { return `anahita-${name}`; };
 
 const looked = () => {
   return typeof document === 'undefined' || !document.hidden;
@@ -47,8 +47,12 @@ export const isAnAction = (config = {}) => {
 // 6. A failure keeps the last count and waits longer.
 //
 // `ask` answers with a promise of { count, newestAt }. `onCount` is given
-// each answer, this tab's or another's.
-const useUnreadCount = ({ ask, onCount }) => {
+// each answer, this tab's or another's. `name` keeps one count's tabs and
+// lock apart from another's, and `waits` may be other than the bell's:
+// Messages asks every 30 to 60 seconds (roadmap row 123).
+const useUnreadCount = ({
+  ask, onCount, name = 'notifications', waits = WAITS,
+}) => {
   const now = useRef({});
   now.current = { ask, onCount };
 
@@ -60,7 +64,7 @@ const useUnreadCount = ({ ask, onCount }) => {
     let last = null;
 
     const channel = typeof BroadcastChannel !== 'undefined' ?
-      new BroadcastChannel(CHANNEL) : null;
+      new BroadcastChannel(channelOf(name)) : null;
     const locks = typeof navigator !== 'undefined' && navigator.locks ?
       navigator.locks : null;
 
@@ -71,7 +75,7 @@ const useUnreadCount = ({ ask, onCount }) => {
     };
 
     const beats = heartbeat.createHeartbeat({
-      waits: WAITS,
+      waits,
       holdLast: true,
       spread: 0.2,
       beat: () => {
@@ -118,7 +122,7 @@ const useUnreadCount = ({ ask, onCount }) => {
       }
       tell({ type: 'wake' });
       waiting = new AbortController();
-      locks.request(LOCK, { signal: waiting.signal }, () => {
+      locks.request(lockOf(name), { signal: waiting.signal }, () => {
         waiting = null;
         if (!alive || !looked()) {
           return undefined;

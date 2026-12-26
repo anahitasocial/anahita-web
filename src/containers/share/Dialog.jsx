@@ -22,9 +22,12 @@ import CopyIcon from '@mui/icons-material/ContentCopyOutlined';
 import DeviceIcon from '@mui/icons-material/IosShareOutlined';
 import EmailIcon from '@mui/icons-material/EmailOutlined';
 import MastodonIcon from '@mui/icons-material/AlternateEmailOutlined';
+import MessageIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 
+import Send from '../messages/Send';
 import actions from '../../actions';
 import i18n from '../../languages';
+import offers from '../../utils/offers';
 import share from '../../utils/share';
 import visitor from '../../utils/visitor';
 
@@ -35,7 +38,9 @@ import visitor from '../../utils/visitor';
 // and no dialog: it has copying, email, messages and the Mastodon and
 // Bluesky apps already, and whatever else the person uses (the user,
 // 2026-11-22). Not for something that is not public, which the dialog says
-// who can open; and the dialog after all when the sheet will not open.
+// who can open; not for a post somebody signed in can send in a message,
+// which the sheet cannot do; and the dialog after all when the sheet will
+// not open.
 //
 // It shows the link and the ways to send it: copy it, email it, post it on
 // Mastodon or Bluesky, or hand it to the device's own share sheet where
@@ -43,21 +48,29 @@ import visitor from '../../utils/visitor';
 // public, or anything on a members-only site, is offered to copy and
 // nothing else, with a note saying who can open it.
 //
+// A post can be sent in a message too, where messages are offered, to
+// somebody signed in (row 123): first in the list, as it stays on this
+// server. Whether it may be read is the server's to say, as for a link.
+//
 // Nothing is sent to the server and nothing is counted.
 const ShareDialog = ({
   readAccess,
+  canMessage,
   alertSuccess,
 }) => {
-  // What is being shared: { path, title, text, access }. Null when closed.
+  // What is being shared: { path, title, text, access, post }. Null when
+  // closed.
   const [what, setWhat] = useState(null);
+  // The post being sent in a message, once Send in a message is chosen.
+  const [sending, setSending] = useState(null);
   const [server, setServer] = useState('');
   const [isAskingServer, setIsAskingServer] = useState(false);
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   // Read when Share is pressed, by the listener made once below.
-  const now = useRef({ isMobile, readAccess });
-  now.current = { isMobile, readAccess };
+  const now = useRef({ isMobile, readAccess, canMessage });
+  now.current = { isMobile, readAccess, canMessage };
 
   useEffect(() => {
     const showDialog = (asked) => {
@@ -67,7 +80,8 @@ const ShareDialog = ({
     };
     return share.listen((asked) => {
       const sheetFirst = now.current.isMobile && typeof navigator.share === 'function' &&
-        share.isOpen(asked.access, now.current.readAccess);
+        share.isOpen(asked.access, now.current.readAccess) &&
+        !(now.current.canMessage && asked.post);
       if (!sheetFirst) {
         showDialog(asked);
         return;
@@ -83,6 +97,10 @@ const ShareDialog = ({
       });
     });
   }, []);
+
+  if (sending) {
+    return <Send post={sending} onClose={() => { setSending(null); }} />;
+  }
 
   if (!what) {
     return null;
@@ -154,6 +172,18 @@ const ShareDialog = ({
             </Typography>}
         </Stack>
         <List sx={{ mx: -2 }}>
+          {canMessage && what.post &&
+            <ListItemButton
+              onClick={() => {
+                setSending(what.post);
+                close();
+              }}
+            >
+              <ListItemIcon>
+                <MessageIcon />
+              </ListItemIcon>
+              <ListItemText primary={i18n.t('messages:send.action')} />
+            </ListItemButton>}
           {canCopy &&
             <ListItemButton onClick={handleCopy}>
               <ListItemIcon>
@@ -238,12 +268,16 @@ const ShareDialog = ({
 ShareDialog.propTypes = {
   // What a visitor may read on this site: public, preview or registered.
   readAccess: PropTypes.string.isRequired,
+  // Signed in, on a server that offers messages.
+  canMessage: PropTypes.bool.isRequired,
   alertSuccess: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = (state) => {
   return {
     readAccess: visitor.readAccessOf(state),
+    canMessage: state.session.isAuthenticated &&
+      offers.messages(state.app.nodeInfo.metadata),
   };
 };
 
