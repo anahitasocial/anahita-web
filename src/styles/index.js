@@ -172,6 +172,9 @@ const v4Look = (prefersDarkMode) => {
       // of the row, so that a row's button, and its hover, reach the edge
       // of the card as MUI's lists do: an IconButton, or a control of ours
       // that is one and says so with `iconAction` (a location's Remove).
+      // Beside the action, the button's hover stops short of the row's end,
+      // so a row that holds a button takes the hover itself, under the
+      // action too.
       MuiListItem: {
         styleOverrides: {
           root: ({ ownerState, theme }) => {
@@ -184,6 +187,17 @@ const v4Look = (prefersDarkMode) => {
               paddingRight: inset ? theme.spacing(2) : 0,
               [`& > .${listItemButtonClasses.root}`]: {
                 paddingRight: theme.spacing(2),
+                '&:hover': { backgroundColor: 'transparent' },
+              },
+              [`&:has(> .${listItemButtonClasses.root})`]: {
+                transition: theme.transitions.create('background-color', {
+                  duration: theme.transitions.duration.shortest,
+                }),
+              },
+              '@media (hover: hover)': {
+                [`&:has(> .${listItemButtonClasses.root}):hover`]: {
+                  backgroundColor: theme.palette.action.hover,
+                },
               },
               [`& > .${listItemSecondaryActionClasses.root}`]: {
                 position: 'static',

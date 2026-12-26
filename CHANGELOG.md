@@ -62,6 +62,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   desktop, an emoji button beside send opens standard emojis to write
   with.
 
+### Fixed
+
+- In a list where a row has a button at its end, as Follow in a post's
+  Interactions, the row's highlight under the pointer now reaches the
+  end of the row, under the button too.
+
 ## v1.16.0 Birth, 2026-12-24
 
 Works with Anahita Services v1.19.0 or later: appeals and the server's
