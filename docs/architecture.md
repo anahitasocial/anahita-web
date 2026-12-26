@@ -2112,10 +2112,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
    several and the time under the last, a line for each day, and "New
    messages" above the first message from somebody else since the viewer
    last read the chat, as it opened (`read_message_id`; gone once they
-   write) (`utils/messages.js#layOut`). Tapping a message shows its full time and
-   Delete, for one's own, or Remove and Report, for somebody else's:
-   Remove takes it out of one's own view, the others still seeing it. Links are links (`http` and `https`
-   only). At the start of the chat a line says that messages are kept
+   write) (`utils/messages.js#layOut`). Tapping a message opens its menu
+   (item 6). Links are links (`http` and `https` only). At the start of the chat a line says that messages are kept
    encrypted on the server but not end to end, so that the people who run
    it could read them, centred, with an (i) that says exactly who could
    (`EncryptedNote.jsx`, `components/InfoButton.jsx`, which
@@ -2147,7 +2145,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
 6. **A message tapped** opens `MessageMenu.jsx` at its bubble: when it was
    sent, five reactions a tap away (`QUICK`), any other emoji behind +,
    then Reply, Copy text, and Remove and Report for somebody else's or
-   Delete, last and in red, for one's own. One reaction each, the same
+   Delete, last and in red, for one's own. Remove takes it out of one's
+   own view, the others still seeing it. One reaction each, the same
    again taking it off, shown at once and kept by `api.messages.addReaction`.
    Under the bubble `Reactions.jsx` shows a few of them and how many;
    tapped, who reacted with what, one's own to take off. A reply quotes
