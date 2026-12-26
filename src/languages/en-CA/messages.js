@@ -28,7 +28,7 @@ export default {
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
-    title: 'Who could read these messages',
+    title: 'Who could read these messages?',
     both: '1. Anyone with access to both this server’s database (or a backup) and its encryption key. If the key is stored in the server’s settings, anyone who can read those settings and the database can read the messages. If the key is managed by a cloud service, only people the service authorizes can request it, and each request is logged.',
     running: '2. Anyone who can access the running server. While a chat is open, the server has its key.',
     admins: '3. Administrators and super administrators can’t read messages just because of their roles. They can see a message only if someone reports it.',

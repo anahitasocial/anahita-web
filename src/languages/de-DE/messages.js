@@ -28,7 +28,7 @@ export default {
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
-    title: 'Wer diese Nachrichten lesen könnte',
+    title: 'Wer könnte diese Nachrichten lesen?',
     both: '1. Alle, die Zugriff sowohl auf die Datenbank dieses Servers (oder eine Sicherung) als auch auf seinen Verschlüsselungsschlüssel haben. Liegt der Schlüssel in den Einstellungen des Servers, kann jeder, der diese Einstellungen und die Datenbank lesen kann, die Nachrichten lesen. Wird der Schlüssel von einem Cloud-Dienst verwaltet, können ihn nur Personen anfordern, die der Dienst berechtigt, und jede Anfrage wird protokolliert.',
     running: '2. Alle, die Zugriff auf den laufenden Server haben. Solange ein Chat offen ist, hat der Server seinen Schlüssel.',
     admins: '3. Administratoren und Super-Administratoren können Nachrichten nicht allein wegen ihrer Rolle lesen. Sie sehen eine Nachricht nur, wenn jemand sie meldet.',

@@ -28,7 +28,7 @@ export default {
 
   // Who could read the messages: the (i) beside the line at a chat's start.
   who: {
-    title: 'Qui pourrait lire ces messages',
+    title: 'Qui pourrait lire ces messages ?',
     both: '1. Toute personne qui a accès à la fois à la base de données de ce serveur (ou à une sauvegarde) et à sa clé de chiffrement. Si la clé est stockée dans les réglages du serveur, toute personne qui peut lire ces réglages et la base de données peut lire les messages. Si la clé est gérée par un service dans le nuage, seules les personnes que ce service autorise peuvent la demander, et chaque demande est consignée.',
     running: '2. Toute personne qui a accès au serveur en marche. Pendant qu’une discussion est ouverte, le serveur a sa clé.',
     admins: '3. Les administrateurs et super administrateurs ne peuvent pas lire les messages du seul fait de leur rôle. Ils ne voient un message que si quelqu’un le signale.',

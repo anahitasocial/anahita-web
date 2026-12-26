@@ -28,7 +28,7 @@ export default {
 
   // Quem poderia ler as mensagens: o (i) ao lado da linha no início de um chat.
   who: {
-    title: 'Quem poderia ler estas mensagens',
+    title: 'Quem poderia ler estas mensagens?',
     both: '1. Qualquer pessoa com acesso tanto ao banco de dados deste servidor (ou a um backup) quanto à sua chave de criptografia. Se a chave fica nas configurações do servidor, qualquer pessoa que consiga ler essas configurações e o banco de dados pode ler as mensagens. Se a chave é gerenciada por um serviço na nuvem, só as pessoas autorizadas por esse serviço podem pedi-la, e cada pedido fica registrado.',
     running: '2. Qualquer pessoa que consiga acessar o servidor em funcionamento. Enquanto um chat está aberto, o servidor tem a chave dele.',
     admins: '3. Administradores e superadministradores não podem ler mensagens só por causa do seu papel. Eles só veem uma mensagem se alguém a denunciar.',
