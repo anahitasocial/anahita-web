@@ -61,6 +61,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   or to copy its text; Remove, Report and Delete are there too. On a
   desktop, an emoji button beside send opens standard emojis to write
   with.
+- Messages: View profile, first in a chat's menu, opens the profile of
+  the person a chat of two is with; in a chat's details, each person
+  opens their profile.
 
 ### Fixed
 

@@ -2160,14 +2160,14 @@ wrote what, how messages are run together, is `utils/messages.js`.
    Leaving a chat of two only takes it off the list: opened again from
    the person it has its history, and writing in it puts it back.
 8. **Details** (`Details.jsx`), from the chat's header: the chat's photo
-   and name, for its admins to change; its followers, each with Make
-   admin, Remove as admin and Remove for an admin; Add people, also on the
-   chat's bar beside its ⋮, for a chat of two and for a chat's admins; the
-   people
-   asking to join, with Accept; and the invite link, made, copied, made
-   anew or ended. Leave is in the chat's ⋮, in red, last; in a chat of two
-   it is Archive, not red and not asked, for the chat comes back when
-   either writes.
+   and name, for its admins to change; its followers, each opening their
+   profile, with Make admin, Remove as admin and Remove for an admin; Add
+   people, also on the chat's bar beside its ⋮, for a chat of two and for
+   a chat's admins; the people asking to join, with Accept; and the invite
+   link, made, copied, made anew or ended. In a chat of two, View profile
+   is first in the chat's ⋮. Leave is in the chat's ⋮, in red, last; in a
+   chat of two it is Archive, not red and not asked, for the chat comes
+   back when either writes.
 9. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
    with one person, the chat of two there is between them
    (`GET /messages/chats?with=`); otherwise, or with several, a chat not

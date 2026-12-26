@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Avatar from '@mui/material/Avatar';
@@ -193,16 +194,18 @@ const Details = ({ chat, onClose, onChange }) => {
 
   const personRow = (person, secondary, action = null) => {
     return (
-      <ListItem key={person.id} secondaryAction={action}>
-        <ListItemAvatar>
-          <ActorAvatar actor={person} />
-        </ListItemAvatar>
-        <ListItemText
-          sx={{ minWidth: 0 }}
-          primary={person.name || person.alias}
-          secondary={secondary}
-          slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
-        />
+      <ListItem key={person.id} secondaryAction={action} disablePadding>
+        <ListItemButton component={Link} to={getURL(person)}>
+          <ListItemAvatar>
+            <ActorAvatar actor={person} />
+          </ListItemAvatar>
+          <ListItemText
+            sx={{ minWidth: 0 }}
+            primary={person.name || person.alias}
+            secondary={secondary}
+            slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
+          />
+        </ListItemButton>
       </ListItem>
     );
   };

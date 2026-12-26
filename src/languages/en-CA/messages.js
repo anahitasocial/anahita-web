@@ -40,6 +40,7 @@ export default {
   chat: {
     newMessages: 'New messages',
     details: 'Details',
+    profile: 'View profile',
     archive: 'Archive',
     archived: 'Chat archived. It comes back when either of you writes.',
     sent: 'Sent',

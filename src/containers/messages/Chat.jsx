@@ -2,6 +2,7 @@ import React, {
   useEffect, useMemo, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
@@ -21,6 +22,7 @@ import GroupsIcon from '@mui/icons-material/GroupsOutlined';
 import ArchiveIcon from '@mui/icons-material/ArchiveOutlined';
 import LeaveIcon from '@mui/icons-material/LogoutOutlined';
 import MoreIcon from '@mui/icons-material/MoreVert';
+import ProfileIcon from '@mui/icons-material/PersonOutlined';
 
 import ChatAvatar from './ChatAvatar';
 import EncryptedNote from './EncryptedNote';
@@ -36,6 +38,7 @@ import Progress from '../../components/Progress';
 import ReportDialog from '../reports/ReportDialog';
 import heartbeat from '../../utils/heartbeat';
 import messages from '../../utils/messages';
+import utils from '../../utils';
 import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
@@ -384,6 +387,14 @@ const Chat = ({
           <MoreIcon />
         </IconButton>
         <Menu anchorEl={menuAt} open={Boolean(menuAt)} onClose={() => { setMenuAt(null); }}>
+          {other &&
+            <MenuItem
+              component={Link}
+              to={utils.node.getURL(other)}
+              onClick={() => { setMenuAt(null); }}
+            >
+              <MenuItemLabel icon={<ProfileIcon fontSize="small" />}>{i18n.t('messages:chat.profile')}</MenuItemLabel>
+            </MenuItem>}
           <MenuItem onClick={() => { setMenuAt(null); setOpen('details'); }}>
             <MenuItemLabel icon={<DetailsIcon fontSize="small" />}>{i18n.t('messages:chat.details')}</MenuItemLabel>
           </MenuItem>
