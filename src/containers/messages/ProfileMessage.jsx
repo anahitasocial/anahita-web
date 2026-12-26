@@ -15,7 +15,8 @@ import utils from '../../utils';
 // Message, on a person's profile beside + Follow: an icon that opens the
 // chat of two with them, or a new one (roadmap row 123). Shown only where
 // the viewer may write to them, in a chat or as a request, as
-// message-service answers (GET /messages/people/{id}); never on one's own
+// message-service answers (GET /messages/people/{id}), which for somebody
+// on Bluesky asks Bluesky as the viewer's own account; never on one's own
 // profile, signed out, on a group, or where the server has no messages.
 const ProfileMessage = ({ actor }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });

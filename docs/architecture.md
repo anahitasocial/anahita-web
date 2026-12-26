@@ -2226,6 +2226,18 @@ wrote what, how messages are run together, is `utils/messages.js`.
     a chat never becomes a group: Make a group is not offered. Everybody
     here in it must have the fediverse on; the server refuses otherwise
     (`not_federating`), and the app says so.
+14. **Chats on Bluesky** (`network` `atproto`, `utils/messages.js#isBlueskyChat`)
+    are written in as the viewer's own Bluesky account. Somebody on
+    Bluesky is written to alone: New message offers them for a chat of
+    two, asking the server whether Bluesky lets the viewer's account
+    write to them, and never ticks them for Several people
+    (`isWritable` with `alone`, `isOnBluesky`). In such a chat a message
+    is removed, one's own too, never deleted; there are no reactions, and
+    nobody is added. When the viewer's own account cannot write there
+    (`GET /atproto/settings`: not connected, broken, or without
+    `messages`), a line and Settings, which opens the Federated tab, take
+    the place of the reply box, and Reply is not offered. The server's
+    `bluesky_account`, `bluesky_alone` and `not_sent` are said in words.
 
 #### Making a group from a chat
 

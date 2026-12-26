@@ -33,14 +33,35 @@ const isFromElsewhere = (person) => {
   return federation.isRemote(person);
 };
 
+const isPerson = (node) => {
+  return Boolean(node && typeof node.type === 'string' && node.type.includes('person'));
+};
+
+// Whether somebody is on Bluesky: written to through the viewer's own
+// Bluesky account, in a chat of two (anahita-services docs/messages.md,
+// "Bluesky").
+const isOnBluesky = (node) => {
+  return isPerson(node) && federation.isRemote(node) && !federation.fromFediverse(node);
+};
+
 // Whether a chat can be begun with somebody: a person here, or on a
-// server of the fediverse. Not a group, and not somebody on Bluesky, whom
-// messages do not reach yet (anahita-services docs/messages.md).
-const isWritable = (node) => {
-  if (!node || typeof node.type !== 'string' || !node.type.includes('person')) {
+// server of the fediverse; with `alone`, a chat of two with them only,
+// somebody on Bluesky too. Never a group.
+const isWritable = (node, { alone = false } = {}) => {
+  if (!isPerson(node)) {
     return false;
   }
-  return !federation.isRemote(node) || federation.fromFediverse(node);
+  if (!federation.isRemote(node) || federation.fromFediverse(node)) {
+    return true;
+  }
+  return alone && isOnBluesky(node);
+};
+
+// Whether a chat is a chat on Bluesky: written in as the viewer's own
+// Bluesky account; what Bluesky's app manages, its people, its name and
+// reactions, is not done here, and a message is removed, never deleted.
+const isBlueskyChat = (chat) => {
+  return Boolean(chat && chat.network === 'atproto');
 };
 
 // Whether somebody's messages are drawn quieter: on another server that
@@ -369,6 +390,8 @@ export default {
   peopleOf,
   isFromElsewhere,
   isWritable,
+  isOnBluesky,
+  isBlueskyChat,
   isQuieter,
   networksOf,
   mentionableOf,

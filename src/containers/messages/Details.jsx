@@ -243,7 +243,7 @@ const Details = ({ chat, onClose, onChange }) => {
       <ListDialogHeader id="chat-details-title" title={i18n.t('messages:details.title')} onClose={onClose} />
       <DialogContent dividers sx={{ p: 0 }}>
         {head}
-        {chat.direct && chat.state === 'accepted' &&
+        {chat.direct && chat.state === 'accepted' && !messages.isBlueskyChat(chat) &&
           <List disablePadding>
             <ListItemButton onClick={() => { setAdding(true); }}>
               <ListItemAvatar>

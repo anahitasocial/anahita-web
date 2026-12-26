@@ -79,6 +79,10 @@ const Chat = ({
   const lastRead = useRef(0);
   const beats = useRef(null);
   const [readAt, setReadAt] = useState(null);
+  // In a chat on Bluesky, whether the viewer's own Bluesky account can
+  // write in it: connected, working and allowing messages. Null until
+  // known.
+  const [canBluesky, setCanBluesky] = useState(null);
   const scrollId = `chat-${id}`;
 
   const readChat = () => {
@@ -159,6 +163,18 @@ const Chat = ({
     };
   }, [id]);
 
+  const onBluesky = messages.isBlueskyChat(chat);
+  useEffect(() => {
+    if (!onBluesky) {
+      return;
+    }
+    api.federation.blueskySettings().then(({ data }) => {
+      setCanBluesky(Boolean(data && data.connected && !data.broken && data.messages));
+    }).catch(() => {
+      setCanBluesky(false);
+    });
+  }, [onBluesky]);
+
   // What is shown is read: the newest message, once the page is looked
   // at, and the count in the top bar with it.
   useEffect(() => {
@@ -214,9 +230,13 @@ const Chat = ({
       beats.current.start();
     }).catch((error) => {
       const refused = refusalOf(error);
+      if (refused === 'bluesky_account') {
+        setCanBluesky(false);
+      }
       dispatch(actions.app.alert.error(i18n.t({
         cannot_message: 'messages:chat.cannotMessage',
         not_federating: 'messages:notFederating',
+        bluesky_account: 'messages:blueskyAccount',
       }[refused] || 'messages:chat.notSent')));
       throw error;
     }).finally(() => {
@@ -351,6 +371,9 @@ const Chat = ({
   const subheader = other ?
     `@${other.alias}` :
     i18n.t('messages:followers', { count: people.length + 1 });
+  // In a chat on Bluesky, nothing is written without the viewer's own
+  // account allowing messages.
+  const mayWrite = !(onBluesky && canBluesky === false);
   const networks = messages.networksOf(chat);
   const elsewhere = networks.fediverse || networks.bluesky;
   // A chat with people from other servers never becomes a group.
@@ -358,7 +381,7 @@ const Chat = ({
   // Adding people is on the bar, where it is seen: with a chat of two, a
   // new chat; with more, theirs to do who are its admins, while there is
   // room.
-  const mayAdd = chat.state === 'accepted' && !chat.group &&
+  const mayAdd = chat.state === 'accepted' && !chat.group && !onBluesky &&
     (chat.direct || (admin && messages.peopleOf(chat).length + 1 < messages.MOST));
 
   // A request says who asked: the other person in a chat of two; in a
@@ -501,6 +524,10 @@ const Chat = ({
             const { message } = item;
             const mine = message.authorId === viewer.id;
             const author = messages.authorOf(chat, message, viewer);
+            // On Bluesky a message is removed from one's own view, one's
+            // own too: Bluesky deletes for nobody else.
+            const deletable = mine && message.id > 0 && !onBluesky;
+            const removable = (!mine || onBluesky) && message.id > 0;
             return (
               <Message
                 key={item.key}
@@ -514,12 +541,12 @@ const Chat = ({
                 sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
                 viewerId={viewer.id}
                 nameOf={nameOf}
-                onReact={!isRequest ? (emoji) => { react(message, emoji); } : null}
-                onReply={!isRequest ? () => { setReplyTo(message); } : null}
+                onReact={!isRequest && !onBluesky ? (emoji) => { react(message, emoji); } : null}
+                onReply={!isRequest && mayWrite ? () => { setReplyTo(message); } : null}
                 onCopy={() => { copy(message); }}
                 onOpenQuote={openQuote}
-                onDelete={mine && message.id > 0 ? () => { setToDelete(message); } : null}
-                onRemove={!mine ? () => { setToRemove(message); } : null}
+                onDelete={deletable ? () => { setToDelete(message); } : null}
+                onRemove={removable ? () => { setToRemove(message); } : null}
                 onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
               />
             );
@@ -547,7 +574,20 @@ const Chat = ({
             </Button>
           </Box>
         </Box>
-      ) : (
+      ) : null}
+      {!isRequest && !mayWrite &&
+        <Box sx={{
+          px: 2, py: 2, borderTop: 1, borderColor: 'divider',
+        }}
+        >
+          <Typography variant="body2" color="textSecondary">{i18n.t('messages:blueskyAccount')}</Typography>
+          <Box sx={{ display: 'flex', mt: 2 }}>
+            <Button fullWidth variant="outlined" component={Link} to={`/people/${viewer.id}/settings/fediverse`}>
+              {i18n.t('messages:chat.blueskySettings')}
+            </Button>
+          </Box>
+        </Box>}
+      {!isRequest && mayWrite &&
         <Composer
           key={id}
           onSend={send}
@@ -557,8 +597,7 @@ const Chat = ({
             name: nameOf(replyTo.authorId), text: replyTo.text, post: Boolean(replyTo.post),
           } : null}
           onCancelReply={() => { setReplyTo(null); }}
-        />
-      )}
+        />}
 
       {mayAdd &&
         <NewChat

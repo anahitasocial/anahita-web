@@ -22,6 +22,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- Messages with Bluesky: chats on Bluesky are answered from Messages, as
+  your own Bluesky account, and somebody on Bluesky can be written to in
+  a chat of two, from New message or their profile. In a chat on Bluesky
+  a message is removed, never deleted, and has no reactions; without a
+  Bluesky account that allows messages, a line and Settings take the
+  place of the reply box. Needs Anahita Services that write to Bluesky's
+  chat.
 - The Bluesky card says whether your app password allows direct
   messages, and Allow messages connects again with one that does: the
   first part of messages with Bluesky. Needs Anahita Services that say so.

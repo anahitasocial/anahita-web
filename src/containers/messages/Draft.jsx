@@ -20,6 +20,9 @@ const REFUSALS = {
   cannot_message: 'messages:write.cannotMessage',
   people_not_found: 'messages:write.notFound',
   not_federating: 'messages:notFederating',
+  bluesky_account: 'messages:blueskyAccount',
+  bluesky_alone: 'messages:write.blueskyAlone',
+  not_sent: 'messages:chat.notSent',
 };
 
 // A chat not begun yet (roadmap row 123): the people chosen, drawn as a

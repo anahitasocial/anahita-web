@@ -45,9 +45,11 @@ const WAIT = 300;
 // instead, and Chat opens a chat with them all.
 //
 // Somebody found who can't be messaged is shown all the same, quieter,
-// and says so: by where they are (Bluesky, for now), or by what
-// message-service answers for them (`GET /messages/people/{id}`), which
-// minds their choice of who may write to them and any block.
+// and says so: by what message-service answers for them (`GET
+// /messages/people/{id}`), which minds their choice of who may write to
+// them and any block, and, for somebody on Bluesky, asks Bluesky as the
+// viewer's own account. Somebody on Bluesky is written to alone, never
+// ticked for a group nor added to a chat.
 //
 // Given a chat, it adds people to it, those in it already left out, ticked
 // as for a group. Nobody is added to a chat of two: with them, Chat opens
@@ -99,7 +101,7 @@ const NewChat = ({
   const askAbout = (nodes, mine) => {
     const known = {};
     nodes.forEach((node) => {
-      if (!messages.isWritable(node)) {
+      if (!messages.isWritable(node, { alone: true })) {
         known[node.id] = true;
       }
     });
@@ -301,7 +303,7 @@ const NewChat = ({
                   person={person}
                   onChoose={choose}
                   checked={ticks ? isChosen(person) : null}
-                  cannot={Boolean(cannot[person.id])}
+                  cannot={Boolean(cannot[person.id]) || (ticks && messages.isOnBluesky(person))}
                 />
               );
             })}

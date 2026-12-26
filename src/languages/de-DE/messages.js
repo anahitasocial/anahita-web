@@ -28,6 +28,7 @@ export default {
   yesterday: 'Gestern',
   unread: 'Ungelesen',
   notFederating: 'Um Personen auf anderen Servern zu schreiben, müssen alle hier im Chat das Fediverse eingeschaltet haben.',
+  blueskyAccount: 'Um von hier aus auf Bluesky zu schreiben, verbinde dein Bluesky-Konto mit erlaubten Nachrichten.',
 
   // Where a chat reaches beyond this server, beside its title.
   networks: {
@@ -78,6 +79,7 @@ export default {
     tooLong: '{{count}} Zeichen zu viel',
     notSent: 'Deine Nachricht wurde nicht gesendet.',
     cannotMessage: 'Du kannst ihnen keine Nachricht senden.',
+    blueskySettings: 'Einstellungen',
     delete: 'Löschen',
     deleteTitle: 'Diese Nachricht löschen?',
     deleteMessage: 'Sie wird für alle im Chat gelöscht.',
@@ -130,6 +132,7 @@ export default {
     nobody: 'Niemand gefunden.',
     failed: 'Deine Nachricht wurde nicht gesendet.',
     cannotMessage: 'Jemand, den du gewählt hast, nimmt keine Nachrichten von dir an.',
+    blueskyAlone: 'Jemandem auf Bluesky schreibst du allein, nicht mit anderen.',
     notFound: 'Jemand, den du gewählt hast, wurde nicht gefunden.',
     tooMany: 'Du hast in dieser Stunde viele Chats begonnen. Versuche es später noch einmal.',
   },

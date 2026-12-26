@@ -73,12 +73,22 @@ describe('a chat', () => {
     expect(messages.isQuieter(worf)).toBe(false);
   });
 
-  it('begins chats with people here and on the fediverse, not groups or Bluesky', () => {
+  it('begins chats with people here and on the fediverse, and with Bluesky alone, never groups', () => {
+    const bluesky = { id: 9, type: 'node.actor.atproto-service.person.v1' };
     expect(messages.isWritable({ id: 7, type: 'node.actor.person-service.person.v1' })).toBe(true);
     expect(messages.isWritable({ id: 8, type: 'node.actor.activitypub-service.person.v1' })).toBe(true);
-    expect(messages.isWritable({ id: 9, type: 'node.actor.atproto-service.person.v1' })).toBe(false);
-    expect(messages.isWritable({ id: 10, type: 'node.actor.group-service.group.v1' })).toBe(false);
+    expect(messages.isWritable(bluesky)).toBe(false);
+    expect(messages.isWritable(bluesky, { alone: true })).toBe(true);
+    expect(messages.isOnBluesky(bluesky)).toBe(true);
+    expect(messages.isOnBluesky({ id: 8, type: 'node.actor.activitypub-service.person.v1' })).toBe(false);
+    expect(messages.isWritable({ id: 10, type: 'node.actor.group-service.group.v1' }, { alone: true })).toBe(false);
     expect(messages.isWritable(null)).toBe(false);
+  });
+
+  it('knows a chat on Bluesky by its network', () => {
+    expect(messages.isBlueskyChat({ id: 1, network: 'atproto' })).toBe(true);
+    expect(messages.isBlueskyChat({ id: 2, network: 'activitypub' })).toBe(false);
+    expect(messages.isBlueskyChat(null)).toBe(false);
   });
 
   it('says a post was shared when there are no words', () => {
