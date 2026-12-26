@@ -8,6 +8,7 @@ import ActorType from '../proptypes/Actor';
 import EventDateTile from './EventDateTile';
 import events from '../utils/events';
 import utils from '../utils';
+import avatarSize from '../utils/avatarSize';
 
 const {
   getActorName,
@@ -24,16 +25,9 @@ const styles = (theme) => {
       height: theme.spacing(20),
       fontSize: 48,
     },
-    smallAvatar: {
-      width: theme.spacing(3),
-      height: theme.spacing(3),
-      fontSize: 12,
-    },
-    defaultAvatar: {
-      width: theme.spacing(6),
-      height: theme.spacing(6),
-      fontSize: 20,
-    },
+    // The initials 40% of the circle (utils/avatarSize).
+    smallAvatar: avatarSize(24),
+    defaultAvatar: avatarSize(48),
     avatar: {
       // color: theme.palette.text.primary,
     },

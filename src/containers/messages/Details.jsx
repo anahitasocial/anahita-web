@@ -34,6 +34,7 @@ import RemoveIcon from '@mui/icons-material/PersonRemoveOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import DialogConfirm from '../../components/DialogConfirm';
+import useOpenWith from './useOpenWith';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import NodesField from '../../components/NodesField';
@@ -72,6 +73,7 @@ const Details = ({ chat, onClose, onChange }) => {
   const people = messages.peopleOf(chat);
   const asking = admin ? messages.askingOf(chat) : [];
   const room = MOST - 1 - people.length;
+  const openWith = useOpenWith();
 
   const failed = (key = 'messages:details.failed') => {
     dispatch(actions.app.alert.error(i18n.t(key)));
@@ -111,6 +113,13 @@ const Details = ({ chat, onClose, onChange }) => {
     const ids = chosen.map((person) => { return person.id; });
     setAdding(false);
     setChosen([]);
+    // Nobody is added to a chat of two: a third person makes a new chat,
+    // and this one stays as it is (message-service, docs/messages.md).
+    if (chat.direct) {
+      onClose();
+      openWith([...people, ...chosen]);
+      return;
+    }
     act(() => { return api.messages.addFollowers(chat.id, ids); }, (error) => {
       const refused = error && error.response && error.response.data && error.response.data.error;
       failed(refused === 'full' ? 'messages:details.full' : 'messages:details.notAdded');
@@ -136,7 +145,7 @@ const Details = ({ chat, onClose, onChange }) => {
         {getActorInitials(other)}
       </Avatar>
       <Typography variant="subtitle1" component="p">{other.name}</Typography>
-      <Button size="small" href={getURL(other)}>{`@${other.alias}`}</Button>
+      <Button size="small" href={getURL(other)} sx={{ textTransform: 'none' }}>{`@${other.alias}`}</Button>
     </Box>
   ) : (
     <Box sx={{
@@ -254,6 +263,15 @@ const Details = ({ chat, onClose, onChange }) => {
       <ListDialogHeader id="chat-details-title" title={i18n.t('messages:details.title')} onClose={onClose} />
       <DialogContent dividers sx={{ p: 0 }}>
         {head}
+        {chat.direct && chat.state === 'accepted' &&
+          <List disablePadding>
+            <ListItemButton onClick={() => { setAdding(true); }}>
+              <ListItemAvatar>
+                <Avatar sx={{ bgcolor: 'action.selected', color: 'text.primary' }}><AddPersonIcon /></Avatar>
+              </ListItemAvatar>
+              <ListItemText primary={i18n.t('messages:details.add')} />
+            </ListItemButton>
+          </List>}
         {!chat.direct &&
           <List disablePadding subheader={<ListSubheader disableSticky>{i18n.t('messages:followers', { count: people.length + 1 })}</ListSubheader>}>
             {admin && room > 0 &&
@@ -379,6 +397,10 @@ const Details = ({ chat, onClose, onChange }) => {
       <Dialog open={adding} onClose={() => { setAdding(false); }} fullWidth maxWidth="xs" aria-labelledby="chat-add-title">
         <DialogTitle id="chat-add-title">{i18n.t('messages:details.addTitle')}</DialogTitle>
         <DialogContent>
+          {chat.direct &&
+            <Typography variant="body2" color="textSecondary">
+              {i18n.t('messages:details.addNew')}
+            </Typography>}
           <Box sx={{ pt: 1 }}>
             <NodesField
               label={i18n.t('messages:write.to')}
@@ -398,7 +420,7 @@ const Details = ({ chat, onClose, onChange }) => {
         <DialogActions>
           <Button fullWidth onClick={() => { setAdding(false); }}>{i18n.t('actions:cancel')}</Button>
           <Button fullWidth variant="contained" disabled={chosen.length === 0} onClick={add}>
-            {i18n.t('messages:details.add')}
+            {i18n.t(chat.direct ? 'messages:write.chat' : 'messages:details.add')}
           </Button>
         </DialogActions>
       </Dialog>

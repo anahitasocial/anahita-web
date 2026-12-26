@@ -17,6 +17,7 @@ import ActorAvatar from '../../components/ActorAvatar';
 import ControlFollow from '../controls/Follow';
 import i18n from '../../languages';
 import utils from '../../utils';
+import avatarSize from '../../utils/avatarSize';
 
 const { getActorName, getURL } = utils.node;
 
@@ -70,7 +71,7 @@ const SuggestionRow = ({
       <ListItemAvatar
         sx={{
           minWidth: 56,
-          '& .MuiAvatar-root': { width: 40, height: 40, fontSize: 16 },
+          '& .MuiAvatar-root': avatarSize(40),
         }}
       >
         <ActorAvatar actor={profile} linked />
@@ -82,7 +83,8 @@ const SuggestionRow = ({
             {getActorName(profile)}
           </Link>
         }
-        secondary={secondary === null ? utils.federation.displayHandle(profile, slugify) : secondary}
+        secondary={secondary === null ?
+          utils.federation.displayHandle(profile, slugify) : secondary}
         slotProps={{
           primary: { noWrap: true },
           secondary: { noWrap: true, dir: secondary === null ? 'ltr' : undefined },

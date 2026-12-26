@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- The initials in a small round picture are smaller with it, 40% of
+  the circle, everywhere.
+
 ### Added
 
 - Messages: direct messages and chats of up to ten people on this server,
@@ -18,6 +23,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   become a group, for its followers only. Settings › Privacy says who can
   message you. Share has Send in a message. It needs Anahita Services with
   message-service; somebody signed in already signs in again for it.
+- Messages: a person is chosen before anything is written, as in an app
+  for messages. With no chats yet, the people you follow are listed, and a
+  tap opens your chat with them, or an empty one that your first message
+  begins. New message chooses people, then Chat; Add people in a chat of
+  two begins a new chat. A session from before messages says to sign in
+  again.
 
 ## v1.16.0 Birth, 2026-12-24
 

@@ -436,6 +436,7 @@ const pageRoutes = (isAuthenticated) => {
           an invite link, and a chat's steps to become a group. */}
       <Route path="/messages" element={<AuthenticatedRoute><Messages /></AuthenticatedRoute>} />
       <Route path="/messages/requests" element={<AuthenticatedRoute><Messages requests /></AuthenticatedRoute>} />
+      <Route path="/messages/new" element={<AuthenticatedRoute><Messages draft /></AuthenticatedRoute>} />
       <Route path="/messages/invites/:code" element={<AuthenticatedRoute><MessagesInvite /></AuthenticatedRoute>} />
       <Route path="/messages/:id/group" element={<AuthenticatedRoute><MessagesGroup /></AuthenticatedRoute>} />
       <Route path="/messages/:id" element={<AuthenticatedRoute><Messages /></AuthenticatedRoute>} />

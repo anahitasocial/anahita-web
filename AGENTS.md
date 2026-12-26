@@ -104,7 +104,11 @@ tone made specific; where they are silent, follow it.
 15. A person's settings have a Federated tab for the networks it reaches,
     the fediverse and Bluesky; "Fediverse" is ActivityPub's alone (the
     user, 2026-11-23). A channel's and the server's settings have one too.
-16. Every string is in every base, `src/languages/en-CA`, `fr-FR`, `de-DE`,
+16. A round picture sized by hand has its initials at 40% of the
+    circle (`utils/avatarSize.js`), so that they keep their room as it
+    gets smaller; too small for two letters, it has one (the user,
+    2026-12-26).
+17. Every string is in every base, `src/languages/en-CA`, `fr-FR`, `de-DE`,
     `es-419` and `pt-BR`; in a layer (`en-US`, `fr-CA`) only when it differs there. `yarn test` fails on
     a base missing one. The translations are Claude Code's; the docs say so.
 

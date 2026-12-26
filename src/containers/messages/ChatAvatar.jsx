@@ -3,18 +3,20 @@ import PropTypes from 'prop-types';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 
+import avatarSize from '../../utils/avatarSize';
 import messages from '../../utils/messages';
 import utils from '../../utils';
 
 const { getAvatarURL, getActorInitials } = utils.node;
 
-const SIZES = { small: 40, default: 48 };
+// 48 pixels, the size of a list's pictures in the main column.
+const SIDE = 48;
 
 // The picture a chat is known by: the other person's in a chat of two, the
 // chat's own photo when it has one, or two of the people in it, one over
 // the other, as a chat of several has no face of its own.
-const ChatAvatar = ({ chat, size = 'default' }) => {
-  const side = SIZES[size] || SIZES.default;
+const ChatAvatar = ({ chat }) => {
+  const side = SIDE;
   const other = messages.otherOf(chat);
 
   if (other) {
@@ -22,7 +24,7 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
       <Avatar
         alt=""
         src={getAvatarURL(other, 'small') || undefined}
-        sx={{ width: side, height: side }}
+        sx={avatarSize(side)}
       >
         {getActorInitials(other)}
       </Avatar>
@@ -31,7 +33,7 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
 
   const photo = chat.avatarUrls ? getAvatarURL(chat, 'small') : '';
   if (photo) {
-    return <Avatar alt="" src={photo} sx={{ width: side, height: side }} />;
+    return <Avatar alt="" src={photo} sx={avatarSize(side)} />;
   }
 
   const people = messages.peopleOf(chat).slice(0, 2);
@@ -41,7 +43,7 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
       <Avatar
         alt=""
         src={(person && getAvatarURL(person, 'small')) || undefined}
-        sx={{ width: side, height: side }}
+        sx={avatarSize(side)}
       >
         {person ? getActorInitials(person) : null}
       </Avatar>
@@ -49,11 +51,13 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
   }
 
   // Two, each two-thirds the size, the second over the first's corner,
-  // ringed in the paper's colour so that the two read apart.
+  // ringed in the paper's colour so that the two read apart. Too small for
+  // two letters with one over the other: each has its first, the one
+  // behind in the corner that shows.
   const inner = Math.round(side * 0.68);
   const ring = (theme) => {
     return {
-      width: inner, height: inner, fontSize: inner * 0.4, border: `2px solid ${theme.palette.background.paper}`,
+      ...avatarSize(inner), border: `2px solid ${theme.palette.background.paper}`,
     };
   };
   return (
@@ -73,11 +77,15 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
               return {
                 ...ring(theme),
                 position: 'absolute',
-                ...(index === 0 ? { top: 0, left: 0 } : { bottom: 0, right: 0 }),
+                ...(index === 0 ?
+                  {
+                    top: 0, left: 0, pr: '6px', pb: '6px',
+                  } :
+                  { bottom: 0, right: 0 }),
               };
             }}
           >
-            {getActorInitials(person)}
+            {getActorInitials(person).slice(0, 1)}
           </Avatar>
         );
       })}
@@ -87,7 +95,6 @@ const ChatAvatar = ({ chat, size = 'default' }) => {
 
 ChatAvatar.propTypes = {
   chat: PropTypes.object.isRequired,
-  size: PropTypes.oneOf(['small', 'default']),
 };
 
 export default ChatAvatar;

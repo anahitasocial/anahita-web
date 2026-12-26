@@ -321,6 +321,7 @@ history. The main paths:
 | `/rules` | The server's rules, where somebody behind on them is sent to read them (`AgreementsGate`) |
 | `/notifications` | The viewer's notifications |
 | `/messages`, `/messages/requests`, `/messages/:id` | The viewer's chats, the requests waiting for them, and one chat. Signed in only, and only where the server offers messages. See *Messages* |
+| `/messages/new` | A chat not begun yet, with the people in the router's state; reloaded, it leads back to `/messages` |
 | `/messages/invites/:code` | A chat's invite link: its name, how many followers, and Ask to join |
 | `/messages/:id/group` | Making a group of a chat, for its admins once the notice is over. See *Messages* |
 | `/admin/:tab` | The administration area. The tab is in the address so an email can link to it. See below |
@@ -2096,7 +2097,12 @@ wrote what, how messages are run together, is `utils/messages.js`.
    name; the other person's name; or first names, "Worf, Jadzia and 2
    more"), the latest message and when, and a dot when unread. Requests
    are a row at its top, with how many; + in the header is New message.
-   Infinite scroll.
+   Infinite scroll. With no chats yet, the people on this server the
+   viewer follows are listed under it (`Following.jsx`, `GET
+   /people/?filter=following&oid=`), and a tap opens a chat with one.
+   Signed in before messages were offered, the session lacks their scopes
+   (403 `insufficient_scope`): the list says to sign in again, with the
+   button to.
 4. **A chat** (`Chat.jsx`): bubbles, the viewer's on the right in the
    primary colour, others' on the left; messages from one person within
    five minutes run together, with the name over the first in a chat of
@@ -2119,9 +2125,16 @@ wrote what, how messages are run together, is `utils/messages.js`.
    admin, Remove as admin and Remove for an admin; Add people; the people
    asking to join, with Accept; and the invite link, made, copied, made
    anew or ended. Leave is in the chat's ⋮, in red, last.
-8. **New message** (`NewChat.jsx`): up to nine people, a name when there
-   are several, and the first message. To one person with whom there is a
-   chat already, it is written there.
+8. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
+   with one person, the chat of two there is between them
+   (`GET /messages/chats?with=`); otherwise, or with several, a chat not
+   begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is, which
+   its first message makes and the chat replaces. Nothing is made by
+   choosing somebody. **New message** (`NewChat.jsx`) chooses the people,
+   up to nine, by name or ticked among those the viewer follows, then
+   Chat. Add people in a chat of two does the same with the other person
+   and those chosen: a new chat, the first left as it is. A chat is named
+   afterwards, in Details.
 9. **Reporting** a message opens the report dialog with the message; the
    server sends the administrators the messages around it
    (`ReportDialog.jsx`, `messages: { chatId, ids }`).

@@ -7,72 +7,47 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import Following from './Following';
+import useOpenWith from './useOpenWith';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import NodesField from '../../components/NodesField';
-import { MAX_LENGTH } from './Composer';
-import sendOnEnter from '../../utils/sendOnEnter';
-import api from '../../api';
 import i18n from '../../languages';
 
 // The most people a chat is begun with, besides the viewer.
 const MOST = 9;
 
-const REFUSALS = {
-  cannot_message: 'messages:write.cannotMessage',
-  people_not_found: 'messages:write.notFound',
-};
-
-// Writing to people: who, a name when there are several, and the first
-// message, which sends on Enter as in a chat. With one person with whom
-// there is a chat already, it is written there.
-const NewChat = ({
-  open, onClose, onSent, to = [],
-}) => {
+// Choosing whom to write to, as an app for messages has it: anybody by name,
+// or among the people the viewer follows, ticked under the field. Chat
+// opens the chat of two there is with one person, or a chat not begun yet
+// (useOpenWith); nothing is made until something is written there.
+const NewChat = ({ open, onClose }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
-  const [people, setPeople] = useState(to);
-  const [name, setName] = useState('');
-  const [text, setText] = useState('');
-  const [error, setError] = useState('');
-  const [isSending, setIsSending] = useState(false);
+  const openWith = useOpenWith();
+  const [people, setPeople] = useState([]);
+  const [isOpening, setIsOpening] = useState(false);
 
   const close = () => {
     setPeople([]);
-    setName('');
-    setText('');
-    setError('');
     onClose();
   };
 
-  const canSend = people.length > 0 && text.trim().length > 0 &&
-    text.length <= MAX_LENGTH && !isSending;
-
-  const send = () => {
-    if (!canSend) {
-      return;
-    }
-    setIsSending(true);
-    setError('');
-    api.messages.add({
-      people: people.map((person) => { return person.id; }),
-      name: people.length > 1 ? name.trim() : '',
-      text: text.trim(),
-    }).then(({ data }) => {
-      close();
-      onSent(data);
-    }).catch((failure) => {
-      const response = failure && failure.response;
-      const refused = response && response.data && response.data.error;
-      if (response && response.status === 429) {
-        setError(i18n.t('messages:write.tooMany'));
-      } else {
-        setError(i18n.t(REFUSALS[refused] || 'messages:write.failed'));
+  const toggle = (person) => {
+    setPeople((now) => {
+      if (now.some((one) => { return one.id === person.id; })) {
+        return now.filter((one) => { return one.id !== person.id; });
       }
-    }).finally(() => {
-      setIsSending(false);
+      return now.length < MOST ? [...now, person] : now;
+    });
+  };
+
+  const chat = () => {
+    setIsOpening(true);
+    openWith(people).finally(() => {
+      setIsOpening(false);
+      close();
     });
   };
 
@@ -82,12 +57,12 @@ const NewChat = ({
       onClose={close}
       fullScreen={isMobile}
       fullWidth
-      maxWidth="sm"
+      maxWidth="xs"
       aria-labelledby="new-chat-title"
     >
       <ListDialogHeader id="new-chat-title" title={i18n.t('messages:write.title')} onClose={close} />
-      <DialogContent>
-        <Stack spacing={2} sx={{ pt: 1 }}>
+      <DialogContent id="new-chat-people">
+        <Stack spacing={1} sx={{ pt: 1 }}>
           <NodesField
             label={i18n.t('messages:write.to')}
             helperText={i18n.t('messages:write.toHelp')}
@@ -98,42 +73,24 @@ const NewChat = ({
               setPeople(nodes.filter((node) => { return node.id !== viewer.id; }));
             }}
           />
-          {people.length > 1 &&
-            <TextField
-              label={i18n.t('messages:write.name')}
-              helperText={i18n.t('messages:write.nameHelp')}
-              value={name}
-              onChange={(event) => { setName(event.target.value); }}
-              slotProps={{ htmlInput: { maxLength: 100 } }}
-            />}
-          <TextField
-            label={i18n.t('messages:write.message')}
-            multiline
-            minRows={3}
-            maxRows={10}
-            value={text}
-            error={Boolean(error) || text.length > MAX_LENGTH}
-            helperText={error || (text.length > MAX_LENGTH ?
-              i18n.t('messages:chat.tooLong', { count: text.length - MAX_LENGTH }) : ' ')}
-            onChange={(event) => { setText(event.target.value); }}
-            slotProps={{
-              htmlInput: {
-                enterKeyHint: 'send',
-                onKeyDown: (event) => {
-                  if (sendOnEnter(event)) {
-                    event.preventDefault();
-                    send();
-                  }
-                },
-              },
-            }}
+          <Following
+            chosen={people.map((person) => { return person.id; })}
+            onChoose={toggle}
+            scrollId="new-chat-people"
+            inset={3}
+            bleed
           />
         </Stack>
       </DialogContent>
       <DialogActions>
         <Button fullWidth onClick={close}>{i18n.t('actions:cancel')}</Button>
-        <Button fullWidth variant="contained" disabled={!canSend} onClick={send}>
-          {i18n.t('messages:write.send')}
+        <Button
+          fullWidth
+          variant="contained"
+          disabled={people.length === 0 || isOpening}
+          onClick={chat}
+        >
+          {i18n.t('messages:write.chat')}
         </Button>
       </DialogActions>
     </Dialog>
@@ -143,10 +100,6 @@ const NewChat = ({
 NewChat.propTypes = {
   open: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
-  // Given the chat written in.
-  onSent: PropTypes.func.isRequired,
-  // Who it is to, at first.
-  to: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default NewChat;

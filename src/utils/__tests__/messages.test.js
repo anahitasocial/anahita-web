@@ -115,3 +115,32 @@ describe('a fresh page', () => {
     expect(messages.merge(held, fresh).map((m) => { return m.id; })).toEqual([6, 5, 3, 2, 1]);
   });
 });
+
+describe('a draft', () => {
+  it('is a chat of two with one person, titled by their name', () => {
+    const draft = messages.draftOf([{ id: 5, name: 'Worf Mogh', alias: 'worf' }]);
+    expect(draft.direct).toBe(true);
+    expect(messages.titleOf(draft)).toBe('Worf Mogh');
+    expect(messages.otherOf(draft).alias).toBe('worf');
+  });
+
+  it('is a chat of several with more', () => {
+    const draft = messages.draftOf([
+      { id: 5, name: 'Worf Mogh', alias: 'worf' },
+      { id: 6, name: 'Jadzia Dax', alias: 'dax' },
+    ]);
+    expect(draft.direct).toBe(false);
+    expect(messages.titleOf(draft)).toBe('Worf, Jadzia');
+  });
+});
+
+describe('a missing scope', () => {
+  it('is a 403 saying insufficient_scope, and nothing else', () => {
+    expect(messages.isMissingScope({
+      response: { status: 403, data: { error: 'insufficient_scope' } },
+    })).toBe(true);
+    expect(messages.isMissingScope({ response: { status: 403, data: {} } })).toBe(false);
+    expect(messages.isMissingScope({ response: { status: 500 } })).toBe(false);
+    expect(messages.isMissingScope(undefined)).toBe(false);
+  });
+});

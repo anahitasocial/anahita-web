@@ -216,8 +216,39 @@ const merge = (held = [], fresh = []) => {
   return [...fresh, ...older];
 };
 
+// A chat not begun yet, with people chosen and nothing written: drawn as a
+// chat is, and made when its first message is sent.
+const draftOf = (people = []) => {
+  return {
+    id: 0,
+    direct: people.length === 1,
+    name: '',
+    followers: people.map((person) => {
+      return {
+        id: person.id,
+        type: person.type,
+        name: person.name,
+        alias: person.alias,
+        avatarUrls: person.avatarUrls,
+        role: 'follower',
+        state: 'accepted',
+      };
+    }),
+  };
+};
+
+// Whether a refusal is for a session signed in before messages were
+// offered, whose token lacks their scopes: signing in again mends it.
+const isMissingScope = (error) => {
+  const response = error && error.response;
+  return Boolean(response && response.status === 403 && response.data &&
+    response.data.error === 'insufficient_scope');
+};
+
 export default {
   RUN_GAP_MINUTES,
+  draftOf,
+  isMissingScope,
   peopleOf,
   askingOf,
   titleOf,

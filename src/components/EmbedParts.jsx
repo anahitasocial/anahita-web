@@ -11,6 +11,7 @@ import ActorHandle from './ActorHandle';
 import VerifiedMark from './VerifiedMark';
 import SmartLink from './SmartLink';
 import plainText from '../utils/plainText';
+import avatarSize from '../utils/avatarSize';
 import utils from '../utils';
 import i18n from '../languages';
 import { ARTICLE_COVER_RATIO } from '../constants/cover';
@@ -93,7 +94,7 @@ const Who = ({ actor, size = 24, byline = false }) => {
         sx={{
           display: 'flex',
           '& .MuiAvatar-root': {
-            width: size, height: size, fontSize: size / 2,
+            ...avatarSize(size),
           },
         }}
       >

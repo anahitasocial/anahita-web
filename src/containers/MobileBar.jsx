@@ -20,6 +20,7 @@ import ViewerType from '../proptypes/Viewer';
 import actions from '../actions';
 import i18n from '../languages';
 import utils from '../utils';
+import avatarSize from '../utils/avatarSize';
 
 const { getActorInitials, getAvatarURL, getAvatarPosition } = utils.node;
 
@@ -118,9 +119,7 @@ const MobileBar = ({
           src={getAvatarURL(viewer) || undefined}
           slotProps={{ img: { style: { objectPosition: getAvatarPosition(viewer) } } }}
           sx={{
-            width: 24,
-            height: 24,
-            fontSize: 11,
+            ...avatarSize(24),
             // A picture takes no colour: open, it is ringed instead.
             outline: open === 'profile' ? 2 : 0,
             outlineColor: 'primary.main',

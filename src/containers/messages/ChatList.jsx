@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
@@ -18,6 +19,9 @@ import BackIcon from '@mui/icons-material/ArrowBack';
 import ChevronIcon from '@mui/icons-material/ChevronRight';
 
 import ChatAvatar from './ChatAvatar';
+import Following from './Following';
+import useOpenWith from './useOpenWith';
+import actions from '../../actions';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
 import api from '../../api';
@@ -113,6 +117,10 @@ const ChatList = ({
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasFailed, setHasFailed] = useState(false);
+  // Signed in before messages were offered: their token lacks the scopes.
+  const [needsSignIn, setNeedsSignIn] = useState(false);
+  const dispatch = useDispatch();
+  const openWith = useOpenWith();
   const asked = useRef(0);
 
   const load = (start) => {
@@ -134,9 +142,10 @@ const ChatList = ({
       });
       setHasMore(page.length === LIMIT);
       setHasFailed(false);
-    }).catch(() => {
+    }).catch((error) => {
       if (mine === asked.current) {
         setHasFailed(true);
+        setNeedsSignIn(messages.isMissingScope(error));
       }
     }).finally(() => {
       if (mine === asked.current) {
@@ -198,14 +207,33 @@ const ChatList = ({
           <ChevronIcon color="action" />
         </ListItemButton>}
       {isLoading && <Progress />}
-      {!isLoading && hasFailed && chats.length === 0 &&
+      {!isLoading && needsSignIn &&
+        <Box sx={{ px: 2, py: 3 }}>
+          <Typography variant="body2" color="textSecondary">
+            {i18n.t('messages:signInAgain')}
+          </Typography>
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2 }}
+            onClick={() => { dispatch(actions.session.deleteItem()); }}
+          >
+            {i18n.t('messages:signInAgainAction')}
+          </Button>
+        </Box>}
+      {!isLoading && hasFailed && !needsSignIn && chats.length === 0 &&
         <Typography color="error" role="alert" variant="body2" sx={{ px: 2, py: 3 }}>
           {i18n.t('messages:failed')}
         </Typography>}
       {!isLoading && !hasFailed && chats.length === 0 &&
-        <Typography color="textSecondary" variant="body2" sx={{ px: 2, py: 3 }}>
+        <Typography color="textSecondary" variant="body2" sx={{ px: 2, pt: 3, pb: 1 }}>
           {i18n.t(requests ? 'messages:emptyRequests' : 'messages:empty')}
         </Typography>}
+      {!isLoading && !hasFailed && chats.length === 0 && !requests &&
+        <Following
+          onChoose={(person) => { openWith([person]); }}
+          scrollId={scrollId}
+        />}
       {chats.length > 0 &&
         <InfiniteScroll
           dataLength={chats.length}

@@ -28,6 +28,7 @@ import NotificationMessage, { decisionWhy } from './NotificationMessage';
 
 import NotificationType from '../../../proptypes/Notification';
 import timeAgo from '../../../utils/timeAgo';
+import avatarSize from '../../../utils/avatarSize';
 
 // Read by a screen reader and not seen: the dot says it to the eye.
 const unseen = {
@@ -159,9 +160,7 @@ const NotificationListItem = ({
           sx={{
             minWidth: compact ? 56 : 64,
             '& > .MuiAvatar-root, & > a > .MuiAvatar-root': {
-              width: compact ? 40 : 48,
-              height: compact ? 40 : 48,
-              fontSize: compact ? 16 : 20,
+              ...avatarSize(compact ? 40 : 48),
             },
           }}
         >

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate, useParams } from 'react-router-dom';
+import {
+  Navigate, useLocation, useNavigate, useParams,
+} from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -11,6 +13,7 @@ import ChatIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 
 import Chat from './Chat';
 import ChatList from './ChatList';
+import Draft from './Draft';
 import NewChat from './NewChat';
 import useKeyboardRoom from '../media/Composer/useKeyboardRoom';
 import i18n from '../../languages';
@@ -19,23 +22,27 @@ import i18n from '../../languages';
 // bar and the gap under the page.
 const FILLED = 'calc(100dvh - 64px - 16px)';
 
-// Messages (roadmap row 123): `/messages`, `/messages/requests` and
-// `/messages/{id}`.
+// Messages (roadmap row 123): `/messages`, `/messages/requests`,
+// `/messages/{id}`, and `/messages/new`, a chat not begun yet with the
+// people in the router's state (useOpenWith).
 //
 // On a desktop, the chats at the left and the one open at the right, in
 // one card that fills the screen, each scrolling on its own. Narrower, one
 // at a time: the list, or the chat; and on a mobile an open chat is the
 // whole screen, over the bars, its line to write in above the keyboard, as
 // a conversation is in any app for messages.
-const Messages = ({ requests = false }) => {
+const Messages = ({ requests = false, draft = false }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const params = useParams();
   const id = Number(params.id) || 0;
+  const draftPeople = draft && location.state && location.state.people;
   const twoPanes = useMediaQuery((theme) => { return theme.breakpoints.up('md'); });
   const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const [isWriting, setIsWriting] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const overScreen = isMobile && id > 0;
+  const open = id > 0 || Boolean(draftPeople);
+  const overScreen = isMobile && open;
   const room = useKeyboardRoom(overScreen);
 
   const list = (scrollId) => {
@@ -55,13 +62,26 @@ const Messages = ({ requests = false }) => {
     navigate(requests ? '/messages/requests' : '/messages');
   };
 
-  const chat = id > 0 &&
+  let chat = id > 0 &&
     <Chat
       key={id}
       id={id}
       onBack={twoPanes ? null : () => { navigate(-1); }}
       onGone={gone}
     />;
+  if (draftPeople) {
+    chat = (
+      <Draft
+        key={draftPeople.map((person) => { return person.id; }).join('-')}
+        people={draftPeople}
+        onBack={twoPanes ? null : () => { navigate(-1); }}
+        onMade={(made) => {
+          setRefreshKey((now) => { return now + 1; });
+          navigate(`/messages/${made.id}`, { replace: true });
+        }}
+      />
+    );
+  }
 
   let page;
   if (twoPanes) {
@@ -111,24 +131,22 @@ const Messages = ({ requests = false }) => {
         {chat}
       </Box>
     );
-  } else if (id > 0) {
+  } else if (open) {
     page = <Card sx={{ height: FILLED, display: 'flex', flexDirection: 'column' }}>{chat}</Card>;
   } else {
     page = <Card>{list('')}</Card>;
+  }
+
+  // Reloaded, a draft has nobody in it: back to the chats.
+  if (draft && !draftPeople) {
+    return <Navigate to="/messages" replace />;
   }
 
   return (
     <>
       <Helmet><title>{i18n.t(requests ? 'messages:requests' : 'messages:title')}</title></Helmet>
       {page}
-      <NewChat
-        open={isWriting}
-        onClose={() => { setIsWriting(false); }}
-        onSent={(written) => {
-          setRefreshKey((now) => { return now + 1; });
-          navigate(`/messages/${written.id}`);
-        }}
-      />
+      <NewChat open={isWriting} onClose={() => { setIsWriting(false); }} />
     </>
   );
 };
@@ -136,6 +154,8 @@ const Messages = ({ requests = false }) => {
 Messages.propTypes = {
   // The requests waiting for the viewer, in the list's place.
   requests: PropTypes.bool,
+  // A chat not begun yet, at /messages/new.
+  draft: PropTypes.bool,
 };
 
 export default Messages;

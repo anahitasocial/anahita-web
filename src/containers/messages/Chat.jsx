@@ -271,7 +271,7 @@ const Chat = ({ id, onBack = null, onGone }) => {
           }}
           aria-label={i18n.t('messages:chat.details')}
         >
-          <ChatAvatar chat={chat} size="small" />
+          <ChatAvatar chat={chat} />
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="subtitle1" component="h2" noWrap>{messages.titleOf(chat)}</Typography>
             <Typography variant="body2" color="textSecondary" noWrap>{subheader}</Typography>
