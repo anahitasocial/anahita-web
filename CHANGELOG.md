@@ -42,6 +42,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Messages: somebody added to a chat of several sees only what is written
   after they join; Add people says so. Everyone already in it keeps the
   whole history.
+- Messages: a chat of two is archived, not left: Archive takes it off your
+  list, and it comes back when either of you writes. Your newest message
+  says Sent; whether it was read is never shown.
 
 ## v1.16.0 Birth, 2026-12-24
 

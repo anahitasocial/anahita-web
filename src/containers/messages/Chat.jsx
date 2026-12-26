@@ -18,6 +18,7 @@ import AddPersonIcon from '@mui/icons-material/PersonAddAlt1Outlined';
 import BackIcon from '@mui/icons-material/ArrowBack';
 import DetailsIcon from '@mui/icons-material/InfoOutlined';
 import GroupsIcon from '@mui/icons-material/GroupsOutlined';
+import ArchiveIcon from '@mui/icons-material/ArchiveOutlined';
 import LeaveIcon from '@mui/icons-material/LogoutOutlined';
 import LockIcon from '@mui/icons-material/LockOutlined';
 import MoreIcon from '@mui/icons-material/MoreVert';
@@ -217,9 +218,11 @@ const Chat = ({
     });
   };
 
+  // A chat of two is archived, not left: off the list, its history kept,
+  // and back when either writes; there is only ever one between two.
   const leave = () => {
     api.messages.leave(id).then(() => {
-      dispatch(actions.app.alert.success(i18n.t('messages:chat.left')));
+      dispatch(actions.app.alert.success(i18n.t(chat.direct ? 'messages:chat.archived' : 'messages:chat.left')));
       dispatch(actions.messagesUnread.refresh());
       onGone();
     }).catch(() => {
@@ -319,8 +322,21 @@ const Chat = ({
               <MenuItemLabel icon={<GroupsIcon fontSize="small" />}>{i18n.t('messages:group.make')}</MenuItemLabel>
             </MenuItem>}
           {!isRequest &&
-            <MenuItem onClick={() => { setMenuAt(null); setOpen('leave'); }}>
-              <MenuItemLabel icon={<LeaveIcon fontSize="small" />} danger>{i18n.t('messages:chat.leave')}</MenuItemLabel>
+            <MenuItem
+              onClick={() => {
+                setMenuAt(null);
+                if (chat.direct) {
+                  leave();
+                } else {
+                  setOpen('leave');
+                }
+              }}
+            >
+              {chat.direct ? (
+                <MenuItemLabel icon={<ArchiveIcon fontSize="small" />}>{i18n.t('messages:chat.archive')}</MenuItemLabel>
+              ) : (
+                <MenuItemLabel icon={<LeaveIcon fontSize="small" />} danger>{i18n.t('messages:chat.leave')}</MenuItemLabel>
+              )}
             </MenuItem>}
         </Menu>
       </Box>
@@ -376,6 +392,7 @@ const Chat = ({
                 first={item.first}
                 last={item.last}
                 sending={message.id < 0}
+                sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
                 selected={selected === message.id}
                 onSelect={() => {
                   setSelected((now) => { return now === message.id ? 0 : message.id; });

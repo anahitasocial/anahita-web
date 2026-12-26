@@ -30,6 +30,9 @@ export default {
   chat: {
     newMessages: 'Nouveaux messages',
     details: 'Détails',
+    archive: 'Archiver',
+    archived: 'Discussion archivée. Elle revient dès que l’un de vous écrit.',
+    sent: 'Envoyé',
     leave: 'Quitter',
     leaveTitle: 'Quitter cette discussion ?',
     leaveMessage: 'Vous ne verrez plus ses messages, sauf si quelqu’un vous y ajoute à nouveau. Personne n’est prévenu.',

@@ -55,6 +55,7 @@ const Message = ({
   first,
   last,
   sending = false,
+  sent = false,
   selected = false,
   onSelect,
   onDelete = null,
@@ -132,6 +133,7 @@ const Message = ({
           }}
         >
           <Typography variant="caption" color="textSecondary" component="time" dateTime={when.toISOString()}>
+            {sent && !selected && `${i18n.t('messages:chat.sent')} · `}
             {selected ? when.format('llll') : when.format('LT')}
           </Typography>
           {selected && onDelete &&
@@ -163,6 +165,9 @@ Message.propTypes = {
   first: PropTypes.bool.isRequired,
   last: PropTypes.bool.isRequired,
   sending: PropTypes.bool,
+  // One's own newest message, the chat's newest too, kept by the server:
+  // Sent before its time. Whether it was read is never told.
+  sent: PropTypes.bool,
   selected: PropTypes.bool,
   onSelect: PropTypes.func.isRequired,
   onDelete: PropTypes.func,

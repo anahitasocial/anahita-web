@@ -2116,7 +2116,9 @@ wrote what, how messages are run together, is `utils/messages.js`.
    encrypted on the server but not end to end. While the chat is open it
    asks for new messages after 3 seconds, then less often, to every 30
    (`utils/heartbeat.js`); what the viewer sends shows at once and is put
-   in its place when the server answers.
+   in its place when the server answers. One's own newest message, when it
+   is the chat's newest, says Sent before its time; whether it was read is
+   never shown (Nobody is tracked).
 5. **Writing** (`Composer.jsx`) is one line that grows to six, and sends
    on Enter, Shift and Enter a new line, with no send button; how much is
    left shows near the 1,000 characters a message may have.
@@ -2132,7 +2134,9 @@ wrote what, how messages are run together, is `utils/messages.js`.
    chat's bar beside its ⋮, for a chat of two and for a chat's admins; the
    people
    asking to join, with Accept; and the invite link, made, copied, made
-   anew or ended. Leave is in the chat's ⋮, in red, last.
+   anew or ended. Leave is in the chat's ⋮, in red, last; in a chat of two
+   it is Archive, not red and not asked, for the chat comes back when
+   either writes.
 8. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
    with one person, the chat of two there is between them
    (`GET /messages/chats?with=`); otherwise, or with several, a chat not

@@ -30,6 +30,9 @@ export default {
   chat: {
     newMessages: 'Neue Nachrichten',
     details: 'Details',
+    archive: 'Archivieren',
+    archived: 'Chat archiviert. Er kommt zurück, sobald einer von euch schreibt.',
+    sent: 'Gesendet',
     leave: 'Verlassen',
     leaveTitle: 'Diesen Chat verlassen?',
     leaveMessage: 'Du siehst seine Nachrichten nicht mehr, außer jemand fügt dich wieder hinzu. Niemand wird informiert.',
