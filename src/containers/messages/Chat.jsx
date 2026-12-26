@@ -252,8 +252,8 @@ const Chat = ({
     };
     put(reactions);
     const request = emoji ?
-      api.messages.react(id, message.id, emoji) :
-      api.messages.unreact(id, message.id);
+      api.messages.addReaction(id, message.id, emoji) :
+      api.messages.deleteReaction(id, message.id);
     request.catch(() => {
       put(message.reactions || []);
       dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));

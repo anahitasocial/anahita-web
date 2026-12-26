@@ -2148,7 +2148,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
    sent, five reactions a tap away (`QUICK`), any other emoji behind +,
    then Reply, Copy text, and Remove and Report for somebody else's or
    Delete, last and in red, for one's own. One reaction each, the same
-   again taking it off, shown at once and kept by `api.messages.react`.
+   again taking it off, shown at once and kept by `api.messages.addReaction`.
    Under the bubble `Reactions.jsx` shows a few of them and how many;
    tapped, who reacted with what, one's own to take off. A reply quotes
    the message at the top of its bubble, two lines at most and cut with

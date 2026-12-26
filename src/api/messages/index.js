@@ -130,11 +130,11 @@ function addMessage(id, { text, post, replyTo }) {
 }
 
 // The viewer's one reaction to a message, in place of the one they had.
-function react(id, messageId, emoji) {
+function addReaction(id, messageId, emoji) {
   return axios.put(`/messages/chats/${id}/messages/${messageId}/reaction`, { emoji });
 }
 
-function unreact(id, messageId) {
+function deleteReaction(id, messageId) {
   return axios.delete(`/messages/chats/${id}/messages/${messageId}/reaction`);
 }
 
@@ -183,8 +183,8 @@ export default {
   addMessage,
   deleteMessage,
   removeMessage,
-  react,
-  unreact,
+  addReaction,
+  deleteReaction,
   settings,
   editSettings,
 };
