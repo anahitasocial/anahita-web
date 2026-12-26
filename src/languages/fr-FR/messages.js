@@ -104,6 +104,7 @@ export default {
     add: 'Ajouter des personnes',
     addTitle: 'Ajouter des personnes',
     addNew: 'Cela commence une nouvelle discussion. Celle-ci reste telle quelle.',
+    addFromNow: 'Ces personnes ne verront que ce qui sera écrit à partir de maintenant.',
     added: 'Ajouté.',
     notAdded: 'Personne n’a été ajouté.',
     full: 'Une discussion compte 10 personnes au plus.',

@@ -104,6 +104,7 @@ export default {
     add: 'Leute hinzufügen',
     addTitle: 'Leute hinzufügen',
     addNew: 'Das beginnt einen neuen Chat. Dieser bleibt, wie er ist.',
+    addFromNow: 'Sie sehen nur, was ab jetzt geschrieben wird.',
     added: 'Hinzugefügt.',
     notAdded: 'Niemand wurde hinzugefügt.',
     full: 'Ein Chat hat höchstens 10 Personen.',

@@ -19,7 +19,6 @@ import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
 
-
 // Choosing whom to write to, as an app for messages has it: anybody by name,
 // or among the people the viewer follows, ticked under the field. Chat
 // opens the chat of two there is with one person, or a chat not begun yet
@@ -28,15 +27,17 @@ import i18n from '../../languages';
 // Given a chat, it adds people to it, those in it already left out. Nobody
 // is added to a chat of two: with them, Chat opens a new chat, and this one
 // stays as it is (message-service, docs/messages.md).
-const NewChat = ({ open, onClose, chat = null, onAdded = () => {} }) => {
+const NewChat = ({
+  open, onClose, chat = null, onAdded = () => {},
+}) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
   const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const openWith = useOpenWith();
   const [people, setPeople] = useState([]);
   const [isOpening, setIsOpening] = useState(false);
-  const inside = chat ? [viewer.id, ...messages.peopleOf(chat).map((person) => { return person.id; })] : [viewer.id];
   const others = chat ? messages.peopleOf(chat) : [];
+  const inside = [viewer.id, ...others.map((person) => { return person.id; })];
   const most = messages.MOST - inside.length;
   const adds = Boolean(chat) && !chat.direct;
 
@@ -64,7 +65,8 @@ const NewChat = ({ open, onClose, chat = null, onAdded = () => {} }) => {
 
   const add = () => {
     setIsOpening(true);
-    api.messages.addFollowers(chat.id, people.map((person) => { return person.id; })).then(({ data }) => {
+    const ids = people.map((person) => { return person.id; });
+    api.messages.addFollowers(chat.id, ids).then(({ data }) => {
       onAdded(data && data.id && data.followers ? data : null);
       close();
     }).catch((error) => {
@@ -91,9 +93,9 @@ const NewChat = ({ open, onClose, chat = null, onAdded = () => {} }) => {
       />
       <DialogContent id="new-chat-people">
         <Stack spacing={1} sx={{ pt: 1 }}>
-          {chat && chat.direct &&
+          {chat &&
             <Typography variant="body2" color="textSecondary">
-              {i18n.t('messages:details.addNew')}
+              {i18n.t(chat.direct ? 'messages:details.addNew' : 'messages:details.addFromNow')}
             </Typography>}
           <NodesField
             label={i18n.t('messages:write.to')}

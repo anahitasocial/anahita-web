@@ -39,6 +39,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   message does.
 - Messages: a line, "New messages", above what came in since you last
   read a chat. Only you see where you read to; nobody is told.
+- Messages: somebody added to a chat of several sees only what is written
+  after they join; Add people says so. Everyone already in it keeps the
+  whole history.
 
 ## v1.16.0 Birth, 2026-12-24
 

@@ -2143,7 +2143,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
    Chat. Add people (`NewChat.jsx` given the chat) chooses the same way,
    those in the chat left out: in a chat of two, Chat opens a new chat
    with the other person and those chosen, the first left as it is; in a
-   chat of several, Add adds them. A chat is named
+   chat of several, Add adds them, a line saying they will see only what
+   is written from then on (the server keeps what came before from them). A chat is named
    afterwards, in Details.
 9. **Reporting** a message opens the report dialog with the message; the
    server sends the administrators the messages around it
