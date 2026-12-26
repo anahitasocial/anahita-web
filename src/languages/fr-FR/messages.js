@@ -28,6 +28,7 @@ export default {
 
   // The chat.
   chat: {
+    newMessages: 'Nouveaux messages',
     details: 'Détails',
     leave: 'Quitter',
     leaveTitle: 'Quitter cette discussion ?',

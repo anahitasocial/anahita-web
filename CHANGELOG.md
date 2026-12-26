@@ -37,6 +37,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   those you have a chat with left out. Add people is on a chat's bar,
   beside its menu, and chooses among the people you follow, as New
   message does.
+- Messages: a line, "New messages", above what came in since you last
+  read a chat. Only you see where you read to; nobody is told.
 
 ## v1.16.0 Birth, 2026-12-24
 

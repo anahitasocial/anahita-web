@@ -8,6 +8,7 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
+import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -70,11 +71,15 @@ const Chat = ({
   const [isAnswering, setIsAnswering] = useState(false);
   const lastRead = useRef(0);
   const beats = useRef(null);
+  const [readAt, setReadAt] = useState(null);
   const scrollId = `chat-${id}`;
 
   const readChat = () => {
     return api.messages.read(id).then(({ data }) => {
       setChat(data);
+      // Where the viewer had read to as the chat opened: the line stays
+      // there while it is open, as marking it read moves on.
+      setReadAt((held) => { return held === null ? (data.readMessageId || 0) : held; });
     }).catch((error) => {
       if (error.response && error.response.status === 404) {
         setNotFound(true);
@@ -169,6 +174,8 @@ const Chat = ({
         id: -key, authorId: viewer.id, text, createdAt: new Date().toISOString(),
       }, ...now];
     });
+    // Answered: what was new is no longer.
+    setReadAt(Number.POSITIVE_INFINITY);
     return api.messages.addMessage(id, { text }).then(({ data }) => {
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
@@ -231,8 +238,8 @@ const Chat = ({
   };
 
   const items = useMemo(() => {
-    return messages.layOut([...pending, ...list]);
-  }, [pending, list]);
+    return messages.layOut([...pending, ...list], { readId: readAt, viewerId: viewer.id });
+  }, [pending, list, readAt]);
 
   if (notFound) {
     return (
@@ -341,6 +348,13 @@ const Chat = ({
                 <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', mt: 3, mb: 1 }}>
                   {messages.dayLabel(item.date)}
                 </Typography>
+              );
+            }
+            if (item.kind === 'new') {
+              return (
+                <Divider key={item.key} sx={{ my: 2 }}>
+                  <Typography variant="caption" color="textSecondary">{i18n.t('messages:chat.newMessages')}</Typography>
+                </Divider>
               );
             }
             if (item.kind === 'notice') {

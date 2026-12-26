@@ -2107,8 +2107,10 @@ wrote what, how messages are run together, is `utils/messages.js`.
 4. **A chat** (`Chat.jsx`): bubbles, the viewer's on the right in the
    primary colour, others' on the left; messages from one person within
    five minutes run together, with the name over the first in a chat of
-   several and the time under the last, and a line for each day
-   (`utils/messages.js#layOut`). Tapping a message shows its full time and
+   several and the time under the last, a line for each day, and "New
+   messages" above the first message from somebody else since the viewer
+   last read the chat, as it opened (`read_message_id`; gone once they
+   write) (`utils/messages.js#layOut`). Tapping a message shows its full time and
    Delete, for one's own, or Report. Links are links (`http` and `https`
    only). At the start of the chat a line says that messages are kept
    encrypted on the server but not end to end. While the chat is open it

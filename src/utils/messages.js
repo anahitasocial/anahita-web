@@ -154,9 +154,30 @@ const dayLabel = (value, now = moment()) => {
 // A chat's messages, newest first as the server sends them, laid out
 // newest first too, for a column drawn from the bottom up: each message
 // with whether it begins and ends a run of one person's, and a line for
-// each day before its first message.
-const layOut = (messages = []) => {
+// each day before its first message. Given the newest message the viewer
+// had read (`readId`), a line goes before the first one since from somebody
+// else, as Signal draws it: theirs alone, never told to anybody. There is
+// no line when nothing older is there above it.
+const firstNewOf = (messages, readId, viewerId) => {
+  if (readId === null || readId === undefined) {
+    return 0;
+  }
+  for (let i = messages.length - 1; i > 0; i -= 1) {
+    const one = messages[i];
+    if (one.id > readId && !one.notice && one.authorId !== viewerId) {
+      return i < messages.length - 1 ? one.id : 0;
+    }
+  }
+  const newest = messages[0];
+  if (messages.length > 1 && newest.id > readId && !newest.notice && newest.authorId !== viewerId) {
+    return newest.id;
+  }
+  return 0;
+};
+
+const layOut = (messages = [], { readId = null, viewerId = null } = {}) => {
   const items = [];
+  const firstNew = firstNewOf(messages, readId, viewerId);
   messages.forEach((message, index) => {
     const older = messages[index + 1] || null;
     const newer = messages[index - 1] || null;
@@ -172,9 +193,12 @@ const layOut = (messages = []) => {
       kind: message.notice ? 'notice' : 'message',
       key: `m-${message.id}`,
       message,
-      first: !sameRun(older),
-      last: !sameRun(newer),
+      first: !sameRun(older) || message.id === firstNew,
+      last: !sameRun(newer) || (Boolean(newer) && newer.id === firstNew),
     });
+    if (message.id === firstNew) {
+      items.push({ kind: 'new', key: 'new' });
+    }
     if (!older || !moment(older.createdAt).isSame(at, 'day')) {
       items.push({ kind: 'day', key: `d-${at.format('YYYY-MM-DD')}`, date: message.createdAt });
     }

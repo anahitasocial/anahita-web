@@ -144,3 +144,31 @@ describe('a missing scope', () => {
     expect(messages.isMissingScope(undefined)).toBe(false);
   });
 });
+
+describe('the line before what is new', () => {
+  const at = (minutes) => { return moment('2026-12-20T10:00:00Z').add(minutes, 'minutes').toISOString(); };
+  const list = [
+    { id: 4, authorId: 2, createdAt: at(3) },
+    { id: 3, authorId: 2, createdAt: at(2) },
+    { id: 2, authorId: 1, createdAt: at(1) },
+    { id: 1, authorId: 2, createdAt: at(0) },
+  ];
+  const kinds = (items) => { return items.map((item) => { return item.key; }); };
+
+  it('goes before the first message from somebody else since the viewer read', () => {
+    const items = messages.layOut(list, { readId: 2, viewerId: 1 });
+    expect(kinds(items)).toEqual(['m-4', 'm-3', 'new', 'm-2', 'm-1', expect.stringMatching(/^d-/)]);
+    expect(items.find((item) => { return item.key === 'm-3'; }).first).toBe(true);
+  });
+
+  it('is not drawn when everything is read, or nothing older is above it', () => {
+    expect(kinds(messages.layOut(list, { readId: 4, viewerId: 1 }))).not.toContain('new');
+    expect(kinds(messages.layOut(list, { readId: 0, viewerId: 1 }))).not.toContain('new');
+    expect(kinds(messages.layOut(list))).not.toContain('new');
+  });
+
+  it('leaves out what the viewer wrote', () => {
+    const mine = [{ id: 5, authorId: 1, createdAt: at(4) }, ...list];
+    expect(kinds(messages.layOut(mine, { readId: 4, viewerId: 1 }))).not.toContain('new');
+  });
+});
