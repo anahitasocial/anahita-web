@@ -4,6 +4,8 @@ export default {
   icon_one: 'Messages, {{count}} en attente',
   icon_other: 'Messages, {{count}} en attente',
   add: 'Nouveau message',
+  // On a person's profile, beside + Follow: writing to them.
+  message: 'Message',
   empty: 'Aucun message pour l’instant.',
   emptyRequests: 'Aucune demande.',
   choose: 'Choisissez une discussion, ou commencez-en une.',

@@ -4,6 +4,8 @@ export default {
   icon_one: 'Nachrichten, {{count}} wartet',
   icon_other: 'Nachrichten, {{count}} warten',
   add: 'Neue Nachricht',
+  // On a person's profile, beside + Follow: writing to them.
+  message: 'Nachricht',
   empty: 'Noch keine Nachrichten.',
   emptyRequests: 'Keine Anfragen.',
   choose: 'Wähle einen Chat oder beginne einen neuen.',

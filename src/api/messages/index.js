@@ -15,6 +15,12 @@ function given(body) {
 
 // The viewer's chats, newest message first; `state: 'request'` the requests
 // waiting for them.
+// Whether the viewer may write to a person, in a chat or as a request:
+// `{ may }`, never which choice they made.
+function readPerson(id) {
+  return axios.get(`/messages/people/${id}`);
+}
+
 function browse(params) {
   return axios.get('/messages/chats', { params });
 }
@@ -159,6 +165,7 @@ function editSettings(changes) {
 export default {
   browse,
   read,
+  readPerson,
   add,
   edit,
   accept,

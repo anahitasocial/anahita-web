@@ -5,6 +5,8 @@ export default {
   icon_one: 'Messages, {{count}} waiting',
   icon_other: 'Messages, {{count}} waiting',
   add: 'New message',
+  // On a person's profile, beside + Follow: writing to them.
+  message: 'Message',
   empty: 'No messages yet.',
   emptyRequests: 'No requests.',
   choose: 'Choose a chat, or start a new one.',

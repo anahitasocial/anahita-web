@@ -14,15 +14,18 @@ import ListSubheader from '@mui/material/ListSubheader';
 import ChatAvatar from './ChatAvatar';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
+import socialgraph from '../../utils/socialgraph';
 import api from '../../api';
 import i18n from '../../languages';
 
 const LIMIT = 20;
 
-// The people on this server the viewer follows, the ones they are likeliest
-// to write to (roadmap row 123): under New message's field, ticked to be
-// chosen (`chosen`), and under the chats, where one tap opens a chat.
-// Nothing is drawn while there is nobody.
+// The people the viewer follows, the ones they are likeliest to write to
+// (roadmap row 123): here and on the fediverse, from their following list,
+// its groups and its people on Bluesky left out (utils/messages.js,
+// isWritable). Under New message's field, ticked to be chosen (`chosen`),
+// and under the chats, where one tap opens a chat. Nothing is drawn while
+// there is nobody.
 const Following = ({
   chosen = null, selectedId = 0, onChoose, scrollId = '', inset = 2, bleed = false,
   without = [],
@@ -31,19 +34,30 @@ const Following = ({
   const [people, setPeople] = useState([]);
   const [hasMore, setHasMore] = useState(false);
   const asked = useRef(0);
+  // How far into the list it has read: more than the people kept, for its
+  // groups are left out.
+  const read = useRef(0);
 
   const load = (start) => {
     asked.current += 1;
     const mine = asked.current;
-    return api.people.browse({
-      filter: 'following', oid: viewer.id, start, limit: LIMIT,
+    return api.socialgraph.browse({
+      filter: socialgraph.LEADERS, actor: viewer, start, limit: LIMIT,
     }).then(({ data }) => {
       if (mine !== asked.current) {
         return;
       }
-      const page = (data.data || []).filter((person) => { return !person.restricted; });
+      const all = data.data || [];
+      const page = all.filter((node) => { return messages.isWritable(node) && !node.restricted; });
+      const more = all.length === LIMIT;
+      read.current = start + all.length;
       setPeople((before) => { return start === 0 ? page : [...before, ...page]; });
-      setHasMore((data.data || []).length === LIMIT);
+      setHasMore(more);
+      // A page of groups alone shows nobody to scroll past: the next is
+      // read at once.
+      if (page.length === 0 && more) {
+        load(read.current);
+      }
     }).catch(() => {
       // Nobody to offer: New message's field is there all the same.
     });
@@ -61,7 +75,7 @@ const Following = ({
   return (
     <InfiniteScroll
       dataLength={people.length}
-      next={() => { return load(people.length); }}
+      next={() => { return load(read.current); }}
       hasMore={hasMore}
       loader={<Progress key="more" />}
       scrollableTarget={scrollId || undefined}

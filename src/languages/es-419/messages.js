@@ -4,6 +4,8 @@ export default {
   icon_one: 'Mensajes, {{count}} sin leer',
   icon_other: 'Mensajes, {{count}} sin leer',
   add: 'Nuevo mensaje',
+  // On a person's profile, beside + Follow: writing to them.
+  message: 'Mensaje',
   empty: 'Todavía no hay mensajes.',
   emptyRequests: 'No hay solicitudes.',
   choose: 'Elige un chat o empieza uno nuevo.',

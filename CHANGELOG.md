@@ -16,6 +16,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- Message, an icon beside + Follow on a person's profile, opens a chat
+  with them. It shows only where you may write to them, in a chat or as a
+  request. Needs Anahita Services with `GET /messages/people/{id}`.
+- Messages: New message and Send in a message find people on other
+  servers of the fediverse by name, and People you follow lists the people
+  you follow there too.
 - Messages with the fediverse: people on other ActivityPub servers, other
   Anahita servers among them, can be in a chat. A mark beside a chat's
   title says where it reaches beyond this server: the fediverse, Bluesky,

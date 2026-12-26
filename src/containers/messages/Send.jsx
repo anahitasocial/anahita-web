@@ -101,7 +101,8 @@ const Send = ({ post, onClose }) => {
         <Stack spacing={1} sx={{ pt: 1 }}>
           <NodesField
             label={i18n.t('messages:send.toPeople')}
-            namespaces={['people']}
+            namespaces={['people', 'remote']}
+            accept={messages.isWritable}
             max={MOST}
             value={people}
             onChange={(nodes) => {

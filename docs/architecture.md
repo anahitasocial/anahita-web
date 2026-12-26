@@ -2175,7 +2175,16 @@ wrote what, how messages are run together, is `utils/messages.js`.
    its first message makes and the chat replaces. Nothing is made by
    choosing somebody. **New message** (`NewChat.jsx`) chooses the people,
    up to nine, by name or ticked among those the viewer follows, then
-   Chat. Add people (`NewChat.jsx` given the chat) chooses the same way,
+   Chat. Both find people here and on the fediverse
+   (`utils/messages.js#isWritable`): the field searches people from
+   elsewhere kept here too (`NodesField`'s `remote`, with `accept`), and
+   the list (`Following.jsx`) is the viewer's following list, its groups
+   and its people on Bluesky left out. **Message**, an icon beside
+   + Follow on a person's profile (`ProfileMessage.jsx`), opens a chat with
+   them the same way. It is shown only where the server answers that the
+   viewer may write to them (`GET /messages/people/{id}`): in a chat or as
+   a request; never on one's own profile, signed out, or for a block
+   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) chooses the same way,
    those in the chat left out: in a chat of two, Chat opens a new chat
    with the other person and those chosen, the first left as it is; in a
    chat of several, Add adds them, a line saying they will see only what

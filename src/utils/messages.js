@@ -33,6 +33,16 @@ const isFromElsewhere = (person) => {
   return federation.isRemote(person);
 };
 
+// Whether a chat can be begun with somebody: a person here, or on a
+// server of the fediverse. Not a group, and not somebody on Bluesky, whom
+// messages do not reach yet (anahita-services docs/messages.md).
+const isWritable = (node) => {
+  if (!node || typeof node.type !== 'string' || !node.type.includes('person')) {
+    return false;
+  }
+  return !federation.isRemote(node) || federation.fromFediverse(node);
+};
+
 // Whether somebody's messages are drawn quieter: on another server that
 // does not say it keeps messages encrypted, as this one does (`sealed`,
 // from its NodeInfo, read by the server).
@@ -358,6 +368,7 @@ export default {
   adderOf,
   peopleOf,
   isFromElsewhere,
+  isWritable,
   isQuieter,
   networksOf,
   mentionableOf,

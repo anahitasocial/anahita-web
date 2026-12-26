@@ -73,6 +73,14 @@ describe('a chat', () => {
     expect(messages.isQuieter(worf)).toBe(false);
   });
 
+  it('begins chats with people here and on the fediverse, not groups or Bluesky', () => {
+    expect(messages.isWritable({ id: 7, type: 'node.actor.person-service.person.v1' })).toBe(true);
+    expect(messages.isWritable({ id: 8, type: 'node.actor.activitypub-service.person.v1' })).toBe(true);
+    expect(messages.isWritable({ id: 9, type: 'node.actor.atproto-service.person.v1' })).toBe(false);
+    expect(messages.isWritable({ id: 10, type: 'node.actor.group-service.group.v1' })).toBe(false);
+    expect(messages.isWritable(null)).toBe(false);
+  });
+
   it('says a post was shared when there are no words', () => {
     const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', post: { id: 9 } } };
     expect(messages.previewOf(chat, viewer)).not.toBe('');

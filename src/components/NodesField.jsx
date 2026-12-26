@@ -36,6 +36,9 @@ const EACH = 6;
 // everybody kept here: whoever somebody here followed or looked up. One
 // never looked up is not offered until they are.
 //
+// `accept`, when given, keeps only what it says yes to: the people a chat
+// can be begun with, in Messages.
+//
 // `suggested` are offered before anything is typed, with `suggestedNote`
 // under each: the viewer, as "You", for whose posts a feed shows.
 const NodesField = ({
@@ -48,6 +51,7 @@ const NodesField = ({
   disabled = false,
   suggested = [],
   suggestedNote = '',
+  accept = null,
 }) => {
   const [options, setOptions] = useState([]);
   const [typed, setTyped] = useState('');
@@ -96,7 +100,8 @@ const NodesField = ({
           });
       })).then((lists) => {
         if (mine === asked.current) {
-          setOptions(lists.flat());
+          const found = lists.flat();
+          setOptions(accept ? found.filter(accept) : found);
         }
       }).finally(() => {
         if (mine === asked.current) {
@@ -203,6 +208,8 @@ NodesField.propTypes = {
   // Offered before anything is typed.
   suggested: PropTypes.arrayOf(PropTypes.object),
   suggestedNote: PropTypes.string,
+  // Keeps only the options it says yes to.
+  accept: PropTypes.func,
 };
 
 export default NodesField;

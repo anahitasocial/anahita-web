@@ -103,7 +103,8 @@ const NewChat = ({
           <NodesField
             label={i18n.t('messages:write.to')}
             helperText={chat ? ' ' : i18n.t('messages:write.toHelp')}
-            namespaces={['people']}
+            namespaces={['people', 'remote']}
+            accept={messages.isWritable}
             max={most}
             value={people}
             onChange={(nodes) => {
