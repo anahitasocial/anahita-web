@@ -66,6 +66,13 @@ describe('a chat', () => {
     expect(messages.networksOf({ followers: [{ ...naomi, state: 'asking' }] })).toEqual(none);
   });
 
+  it('draws quieter only the people of a server that does not keep messages encrypted', () => {
+    const type = 'node.actor.activitypub-service.person.v1';
+    expect(messages.isQuieter({ id: 8, type })).toBe(true);
+    expect(messages.isQuieter({ id: 8, type, sealed: true })).toBe(false);
+    expect(messages.isQuieter(worf)).toBe(false);
+  });
+
   it('says a post was shared when there are no words', () => {
     const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', post: { id: 9 } } };
     expect(messages.previewOf(chat, viewer)).not.toBe('');

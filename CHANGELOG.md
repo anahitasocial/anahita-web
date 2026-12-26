@@ -19,8 +19,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Messages with the fediverse: people on other ActivityPub servers, other
   Anahita servers among them, can be in a chat. A mark beside a chat's
   title says where it reaches beyond this server: the fediverse, Bluesky,
-  or both. Their messages are drawn in a line, and the chat says their
-  copy is kept on their server. Needs Anahita Services with messages with
+  or both. Their messages are drawn in a line, unless their server keeps
+  messages encrypted as Anahita does, and the chat says their copy is kept
+  on their server. Needs Anahita Services with messages with
   the fediverse.
 - Messages: direct messages and chats of up to ten people on this server,
   under the new icon beside the bell. Text, links and posts shared as

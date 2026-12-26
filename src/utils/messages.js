@@ -33,6 +33,13 @@ const isFromElsewhere = (person) => {
   return federation.isRemote(person);
 };
 
+// Whether somebody's messages are drawn quieter: on another server that
+// does not say it keeps messages encrypted, as this one does (`sealed`,
+// from its NodeInfo, read by the server).
+const isQuieter = (person) => {
+  return isFromElsewhere(person) && !(person && person.sealed);
+};
+
 // Where a chat reaches beyond this server, by where its people are: the
 // fediverse, with people on other ActivityPub servers, other Anahita
 // servers among them; Bluesky, with people there; both; or neither, for
@@ -351,6 +358,7 @@ export default {
   adderOf,
   peopleOf,
   isFromElsewhere,
+  isQuieter,
   networksOf,
   mentionableOf,
   askingOf,

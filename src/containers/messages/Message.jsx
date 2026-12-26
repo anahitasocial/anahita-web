@@ -125,7 +125,8 @@ Quote.propTypes = {
 // was sent, a reaction, Reply, Copy text, and Remove, Report or Delete.
 // Its reactions sit under it (Reactions), and the message it answers at
 // its top (Quote). One from somebody on another server is quieter, drawn
-// in a line, not filled: it is kept there as their server keeps it.
+// in a line, not filled: it is kept there as their server keeps it; unless
+// their server says it keeps messages encrypted, as this one does.
 const Message = ({
   message,
   mine,
@@ -284,7 +285,8 @@ Message.propTypes = {
     reactions: PropTypes.array,
   }).isRequired,
   mine: PropTypes.bool.isRequired,
-  // Somebody else's, written on another server.
+  // Somebody else's, written on another server that does not say it keeps
+  // messages encrypted.
   fromElsewhere: PropTypes.bool,
   author: PropTypes.string,
   first: PropTypes.bool.isRequired,

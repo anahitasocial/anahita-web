@@ -2200,7 +2200,10 @@ wrote what, how messages are run together, is `utils/messages.js`.
     with people on other ActivityPub servers, other Anahita servers among
     them, Bluesky's with people on Bluesky, both, or none for a chat that
     stays here (the user, 2026-12-26). Their bubbles are drawn in a line,
-    not filled (`Message.jsx`, `fromElsewhere`), and the line at the
+    not filled (`Message.jsx`, `fromElsewhere`), unless their server says
+    in its NodeInfo that it keeps messages encrypted, as Anahita does; the
+    server reads that and marks them `sealed` (`utils/messages.js#isQuieter`).
+    The line at the
     chat's start says that their copy is kept on their server, where its
     administrators could read it (`EncryptedNote.jsx`, `elsewhere`). Such
     a chat never becomes a group: Make a group is not offered. Everybody
