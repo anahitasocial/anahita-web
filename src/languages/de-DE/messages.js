@@ -82,6 +82,7 @@ export default {
     sending: 'Wird gesendet',
     request: '{{name}} möchte dir eine Nachricht senden.',
     requestGroup: '{{name}} hat dich zu diesem Chat hinzugefügt.',
+    requestGroupAdmins: 'Einer seiner Admins hat dich zu diesem Chat hinzugefügt.',
     requestAbout: 'Nimm an, um zu antworten. Lehnst du ab, wird niemand informiert.',
     accept: 'Annehmen',
     decline: 'Ablehnen',

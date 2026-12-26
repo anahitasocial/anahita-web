@@ -82,6 +82,7 @@ export default {
     sending: 'Sending',
     request: '{{name}} would like to message you.',
     requestGroup: '{{name}} added you to this chat.',
+    requestGroupAdmins: 'One of its admins added you to this chat.',
     requestAbout: 'Accept to reply. If you decline, nobody is told.',
     accept: 'Accept',
     decline: 'Decline',

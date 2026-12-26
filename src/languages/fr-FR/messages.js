@@ -82,6 +82,7 @@ export default {
     sending: 'Envoi',
     request: '{{name}} souhaite vous écrire.',
     requestGroup: '{{name}} vous a ajouté à cette discussion.',
+    requestGroupAdmins: 'Un de ses admins vous a ajouté à cette discussion.',
     requestAbout: 'Acceptez pour répondre. Si vous refusez, personne n’est prévenu.',
     accept: 'Accepter',
     decline: 'Refuser',

@@ -71,6 +71,16 @@ const otherOf = (chat) => {
   return peopleOf(chat)[0] || null;
 };
 
+// Who added the viewer to a chat of several: its admin, when it has one,
+// for only admins add people; null when there are several, and who it was
+// is not known.
+const adderOf = (chat) => {
+  const admins = peopleOf(chat).filter((person) => {
+    return person.role === 'admin' && person.state === 'accepted';
+  });
+  return admins.length === 1 ? admins[0] : null;
+};
+
 const isAdmin = (chat) => {
   return Boolean(chat && chat.role === 'admin' && chat.state === 'accepted');
 };
@@ -320,6 +330,7 @@ export default {
   RUN_GAP_MINUTES,
   draftOf,
   isMissingScope,
+  adderOf,
   peopleOf,
   mentionableOf,
   askingOf,

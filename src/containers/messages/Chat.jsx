@@ -169,6 +169,9 @@ const Chat = ({
       lastRead.current = top.id;
       api.messages.markRead(id, top.id).then(() => {
         dispatch(actions.messagesUnread.refresh());
+        // The list shows it too, read and on top, though the counts may
+        // not have changed: it came and was read in one step.
+        onBackOnList();
       }).catch(() => {});
     }
   }, [list, chat]);
@@ -201,12 +204,12 @@ const Chat = ({
         }
         return [data, ...held].sort((a, b) => { return b.id - a.id; });
       });
-      // Answered, or written in again after leaving: in the chat, and on
-      // the list, again.
+      // Answered, or written in again after leaving: in the chat again.
       if (chat && chat.state !== 'accepted') {
         readChat();
-        onBackOnList();
       }
+      // On the list, the chat goes to the top, with what was just written.
+      onBackOnList();
       beats.current.start();
     }).catch((error) => {
       dispatch(actions.app.alert.error(i18n.t(refusalOf(error) === 'cannot_message' ?
@@ -297,6 +300,7 @@ const Chat = ({
     api.messages.deleteMessage(id, message.id).then(() => {
       setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
       dispatch(actions.app.alert.success(i18n.t('messages:chat.deleted')));
+      onBackOnList();
     }).catch(() => {
       dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
     });
@@ -306,6 +310,7 @@ const Chat = ({
     api.messages.removeMessage(id, message.id).then(() => {
       setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
       dispatch(actions.app.alert.success(i18n.t('messages:chat.removed')));
+      onBackOnList();
     }).catch(() => {
       dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
     });
@@ -348,6 +353,21 @@ const Chat = ({
   // room.
   const mayAdd = chat.state === 'accepted' && !chat.group &&
     (chat.direct || (admin && messages.peopleOf(chat).length + 1 < messages.MOST));
+
+  // A request says who asked: the other person in a chat of two; in a
+  // chat of several, its admin who added the viewer, or, with several
+  // admins, one of them.
+  const adder = chat.direct ? null : messages.adderOf(chat);
+  let requestLine = '';
+  if (chat.direct) {
+    requestLine = i18n.t('messages:chat.request', {
+      name: (other && other.name) || messages.titleOf(chat),
+    });
+  } else if (adder) {
+    requestLine = i18n.t('messages:chat.requestGroup', { name: adder.name || adder.alias });
+  } else {
+    requestLine = i18n.t('messages:chat.requestGroupAdmins');
+  }
 
   return (
     <Box sx={{
@@ -501,9 +521,7 @@ const Chat = ({
         }}
         >
           <Typography variant="body1">
-            {i18n.t(chat.direct ? 'messages:chat.request' : 'messages:chat.requestGroup', {
-              name: (other && other.name) || messages.titleOf(chat),
-            })}
+            {requestLine}
           </Typography>
           <Typography variant="body2" color="textSecondary">{i18n.t('messages:chat.requestAbout')}</Typography>
           <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>

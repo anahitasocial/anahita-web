@@ -22,6 +22,13 @@ describe('a chat', () => {
     expect(messages.titleOf({ followers: [worf, dax] })).toBe('Worf, Jadzia');
   });
 
+  it('knows who added the viewer only when it has one admin', () => {
+    expect(messages.adderOf({ followers: [worf, dax, kira] })).toBe(dax);
+    const sisko = { ...worf, id: 6, role: 'admin' };
+    expect(messages.adderOf({ followers: [worf, dax, sisko] })).toBeNull();
+    expect(messages.adderOf({ followers: [worf, { ...dax, state: 'request' }] })).toBeNull();
+  });
+
   it('counts those asked, never those asking', () => {
     const ids = messages.peopleOf({ followers: [worf, kira, odo] }).map((p) => { return p.id; });
     expect(ids).toEqual([2, 4]);
