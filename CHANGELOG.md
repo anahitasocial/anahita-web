@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- On a mobile, Messages is in the bar at the foot of the screen, and the
+  magnifying glass in the top bar, at its right.
+
 ## v1.17.0 Birth, 2026-12-26
 
 Works with Anahita Services v1.22.0 or later: messages, with the fediverse

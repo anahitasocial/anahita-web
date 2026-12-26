@@ -180,11 +180,12 @@ const App = ({
   // On the home page and a profile the viewer may post to (roadmap row 99).
   const composeTarget = useSelector((state) => { return state.composeTarget; });
   const hasComposeButton = isAuthenticated && Boolean(composeTarget);
-  // On a mobile, Home, Search, +, the bell and the viewer are in a bar at the
-  // foot of the screen (roadmap row 166), and the top bar keeps the menu and
-  // the logo. Not for a visitor on a members-only site, who has only the way
-  // in.
+  // On a mobile, Home, Messages, +, the bell and the viewer are in a bar at
+  // the foot of the screen (roadmap row 166), and the top bar keeps the
+  // menu, the logo and the magnifying glass (the user, 2026-12-26). Not
+  // for a visitor on a members-only site, who has only the way in.
   const hasBar = mobile && !isShutOut;
+  const hasMessages = isAuthenticated && offers.messages(nodeInfo.metadata);
 
   // For what floats above the bar, such as a snackbar (styles/index.js).
   useEffect(() => {
@@ -289,7 +290,7 @@ const App = ({
             </IconButton>}
           {/* Nothing to search on a members-only site until signed in:
               the search would only be refused. On a mobile the box is a
-              magnifying glass beside the bell, which turns the bar into
+              magnifying glass at the bar's right, which turns the bar into
               the box, at its whole width, with a way back (the user,
               2026-11-07, after Facebook); on the search page it stays so,
               for the search to be changed. */}
@@ -300,7 +301,7 @@ const App = ({
             <div className={classes.centredLogo}>
               <MenuLogo size={40} />
             </div>}
-          {!isShutOut && mobile && !searching && !hasBar &&
+          {!isShutOut && mobile && !searching &&
             <IconButton
               color="inherit"
               aria-label={i18n.t('search:cTitle')}
@@ -308,11 +309,10 @@ const App = ({
             >
               <SearchIcon />
             </IconButton>}
-          {/* Messages beside the bell; on a mobile, at the bar's right,
-              where the bell's place is in the bar at the foot (roadmap
-              row 123). */}
-          {isAuthenticated && offers.messages(nodeInfo.metadata) &&
-            !(mobile && searching) && <MessagesButton />}
+          {/* Messages beside the bell; on a mobile, in the bar at the
+              foot, and the magnifying glass at this bar's right (the
+              user, 2026-12-26). */}
+          {hasMessages && !mobile && <MessagesButton />}
           {!mobile && isAuthenticated && <NotificationButton />}
           {!(mobile && searching) && !hasBar &&
             <Viewer
@@ -380,8 +380,7 @@ const App = ({
         <MobileBar
           isAuthenticated={isAuthenticated}
           viewer={viewer}
-          searching={searching}
-          onSearch={() => { setSearchOpen(true); }}
+          hasMessages={hasMessages}
         />}
     </div>
   );

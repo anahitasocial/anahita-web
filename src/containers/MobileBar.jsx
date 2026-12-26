@@ -12,9 +12,9 @@ import { alpha } from '@mui/material/styles';
 import HomeIcon from '@mui/icons-material/Home';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import LoginIcon from '@mui/icons-material/Login';
-import SearchIcon from '@mui/icons-material/Search';
 
 import ComposeButton from './media/Composer/ComposeButton';
+import MessagesButton from './messages/Button';
 import NotificationButton from './notifications/Button';
 import ViewerType from '../proptypes/Viewer';
 import actions from '../actions';
@@ -43,21 +43,23 @@ const visuallyHidden = {
 export const MOBILE_BAR_HEIGHT = 56;
 
 // The bar at the foot of the screen on a mobile (roadmap row 166, for
-// anahita-mobile too): Home, Search, +, Notifications and the viewer's own
-// profile photo, five, with + in the middle. The rest is in the menu, ≡ at
-// the top. A visitor has Home, Search and Sign in.
+// anahita-mobile too): Home, Messages, +, Notifications and the viewer's
+// own profile photo, five, with + in the middle; four where this server
+// offers no messages. Search is a magnifying glass in the top bar, and the
+// rest is in the menu, ≡ at the top (the user, 2026-12-26). A visitor has
+// Home and Sign in.
 //
 // Material UI's own BottomNavigation (the user, 2026-11-21, after a
 // floating pill was tried): across the foot of the screen, icons alone, the
 // open page's in the theme's colour; their names are for screen readers. Its paper is 70%
 // opaque and blurs what scrolls under it. Home, tapped at home, goes back to
-// the top. The + and the bell are BottomNavigationActions drawn by their own
-// components (`inBar`), which keep what they do: the composers, the count.
+// the top. Messages, the + and the bell are BottomNavigationActions drawn by
+// their own components (`inBar`), which keep what they do: the composers,
+// the counts.
 const MobileBar = ({
   isAuthenticated,
   viewer,
-  searching,
-  onSearch,
+  hasMessages,
   login,
 }) => {
   const { pathname } = useLocation();
@@ -68,10 +70,10 @@ const MobileBar = ({
   const ownProfile = alias ? new RegExp(`^/(people/|@)${alias}(/|$)`, 'i') : /^$/;
 
   let open = null;
-  if (searching) {
-    open = 'search';
-  } else if (atHome) {
+  if (atHome) {
     open = 'home';
+  } else if (pathname.startsWith('/messages')) {
+    open = 'messages';
   } else if (pathname.startsWith('/notifications')) {
     open = 'notifications';
   } else if (ownProfile.test(pathname)) {
@@ -94,19 +96,9 @@ const MobileBar = ({
       }}
     />
   );
-  const search = (
-    <BottomNavigationAction
-      key="search"
-      value="search"
-      label={i18n.t('search:cTitle')}
-      icon={<SearchIcon />}
-      onClick={onSearch}
-    />
-  );
-
   const items = isAuthenticated ? [
     home,
-    search,
+    hasMessages && <MessagesButton key="messages" value="messages" inBar />,
     <ComposeButton key="compose" value="compose" inBar />,
     <NotificationButton key="notifications" value="notifications" inBar />,
     <BottomNavigationAction
@@ -132,9 +124,8 @@ const MobileBar = ({
       component={Link}
       to={profile}
     />,
-  ] : [
+  ].filter(Boolean) : [
     home,
-    search,
     <BottomNavigationAction
       key="login"
       value="login"
@@ -187,9 +178,8 @@ const MobileBar = ({
 MobileBar.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   viewer: ViewerType.isRequired,
-  // The search box is open in the top bar.
-  searching: PropTypes.bool.isRequired,
-  onSearch: PropTypes.func.isRequired,
+  // This server offers messages, and the viewer may have them.
+  hasMessages: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
 };
 

@@ -2081,7 +2081,8 @@ client is `api/messages`; what is worked out from a chat, its title, who
 wrote what, how messages are run together, is `utils/messages.js`.
 
 1. **The icon in the top bar** (`containers/messages/Button.jsx`), before
-   the bell, says how many chats have something unread, with the requests
+   the bell, and on a mobile second in the bar at the foot of the screen
+   (see The bar on a mobile), says how many chats have something unread, with the requests
    and the people asking to join chats the viewer is an admin of
    (`GET /messages/unread`, `reducers/messagesUnread.js`). A new message
    changes the count and nothing else: it is not a notification. It asks
@@ -3432,8 +3433,8 @@ draws nothing (`utils/federation.js#isAbsent`).
    `Autocomplete` in free-solo mode. Searching opens the search page
    through the router, without reloading the app, and marks the search as
    typed (see Looking somebody up, above). **On a mobile** it is the
-   magnifying glass in the bar at the foot of the screen (see The bar on a
-   mobile, below), which opens the box across the top bar, focused, with
+   magnifying glass at the top bar's right (see The bar on a mobile,
+   below), which opens the box across the top bar, focused, with
    Back in place of the menu; the logo comes back when the search page is
    left.
 2. **Recent searches** (`utils/recentSearches.js`): focused while empty,
@@ -3645,21 +3646,23 @@ and takes no second one.
 
 Below 600 pixels (`breakpoints.down('sm')`), the app's main places are in a
 bar at the foot of the screen (`containers/MobileBar.jsx`, roadmap row 166):
-Home, Search, + (a new post), Notifications and the viewer's own profile
-photo, five, with + in the middle: Material UI's own `BottomNavigation`, as
+Home, Messages, + (a new post), Notifications and the viewer's own profile
+photo, five, with + in the middle; four where the server offers no
+messages: Material UI's own `BottomNavigation`, as
 it comes (the user, 2026-11-21, after a floating pill was tried), across the
 foot of the screen, icons alone: the open page's is in the theme's colour,
 or ringed for the profile photo, and their names are for screen readers
 only. Its paper is 70% opaque and blurs what scrolls under it. Home, tapped
-at home, goes back to the top. A visitor has Home, Search and Sign in; a
+at home, goes back to the top. A visitor has Home and Sign in; a
 visitor on a members-only server has no bar, only the way in. It stays above
 the phone's home bar (`env(safe-area-inset-bottom)`), as anahita-mobile
 needs, and the page leaves room for it at its foot. A snackbar ("All marked
 as read") is the width of the screen there, 8 pixels in from each side and
 8 above the bar (`MuiSnackbar` in `styles/index.js`, over
 `--mobile-bar-height`, which `App.jsx` sets while the bar is shown). The top bar keeps ≡, the
-whole menu, and the server's logo in its middle, 40 pixels, 8 clear of the
-bar's top and foot. From 600 pixels up, the top bar holds the search box, the bell and
+whole menu, the server's logo in its middle, 40 pixels, 8 clear of the
+bar's top and foot, and the magnifying glass at its right (the user,
+2026-12-26). From 600 pixels up, the top bar holds the search box, the bell and
 the profile photo, and + is the round button at the bottom right.
 
 **Cards on a mobile** lie flat on the page, edge to edge: square, with no

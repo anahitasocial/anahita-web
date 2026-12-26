@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation } from 'react-router-dom';
 import Badge from '@mui/material/Badge';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import MessagesIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
@@ -17,10 +19,11 @@ import i18n from '../../languages';
 // hidden (anahita-services docs/plans/direct-messages.md, Part 3, item 12).
 const WAITS = [30000, 45000, 60000];
 
-// Messages, in the top bar beside the bell: what waits there counted at its
-// corner, and the way to it. A new message is told here and only here: it
-// is not a notification (roadmap row 123).
-const MessagesButton = () => {
+// Messages, in the top bar beside the bell, and on a mobile in the bar at
+// the foot of the screen: what waits there counted at its corner, and the
+// way to it. A new message is told here and only here: it is not a
+// notification (roadmap row 123; in the bar, the user, 2026-12-26).
+const MessagesButton = ({ inBar = false, ...inBarProps }) => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
   const unread = useSelector((state) => { return state.messagesUnread; });
@@ -54,6 +57,27 @@ const MessagesButton = () => {
     i18n.t('messages:icon', { count }) :
     i18n.t('messages:title');
 
+  const icon = (
+    <Badge badgeContent={count} color="secondary">
+      <MessagesIcon />
+    </Badge>
+  );
+
+  // In the bar at the foot of a mobile's screen (MobileBar.jsx), a
+  // BottomNavigationAction, given what the bar gives each of its actions.
+  if (inBar) {
+    return (
+      <BottomNavigationAction
+        {...inBarProps}
+        component={Link}
+        to="/messages"
+        label={i18n.t('messages:title')}
+        aria-label={label}
+        icon={icon}
+      />
+    );
+  }
+
   return (
     <Tooltip title={i18n.t('messages:title')}>
       <IconButton
@@ -63,12 +87,15 @@ const MessagesButton = () => {
         aria-label={label}
         aria-current={pathname.startsWith('/messages') ? 'page' : undefined}
       >
-        <Badge badgeContent={count} color="secondary">
-          <MessagesIcon />
-        </Badge>
+        {icon}
       </IconButton>
     </Tooltip>
   );
+};
+
+MessagesButton.propTypes = {
+  // In the bar at the foot of a mobile's screen.
+  inBar: PropTypes.bool,
 };
 
 export default MessagesButton;
