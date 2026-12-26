@@ -233,10 +233,6 @@ const TimelineViewer = ({
   const album = told && posts[place] && told.id === posts[place].id ? told : null;
   const hasNextPhoto = Boolean(album) && album.index < album.count - 1;
   const hasPrevPhoto = Boolean(album) && album.index > 0;
-  // A step on: the album's next photo first, then the next card; back, the
-  // same the other way, as in the post light box.
-  const next = () => { if (hasNextPhoto) { album.show(album.index + 1); } else { show(place + 1); } };
-  const prev = () => { if (hasPrevPhoto) { album.show(album.index - 1); } else { show(place - 1); } };
 
   useEffect(() => {
     const measure = () => { setLayout(layoutOf(mobile)); };
@@ -259,8 +255,8 @@ const TimelineViewer = ({
     if (!post || post.id === viewing) {
       return undefined;
     }
-    const told = setTimeout(() => { onView(post.id); }, 200);
-    return () => { clearTimeout(told); };
+    const timer = setTimeout(() => { onView(post.id); }, 200);
+    return () => { clearTimeout(timer); };
   }, [place]);
 
   useEffect(() => {
@@ -270,6 +266,23 @@ const TimelineViewer = ({
   const show = (to) => {
     if (row.current) {
       row.current.scrollTo({ left: within(to) * stage, behavior: isStill() ? 'auto' : 'smooth' });
+    }
+  };
+
+  // A step on: the album's next photo first, then the next card; back, the
+  // same the other way, as in the post light box.
+  const next = () => {
+    if (hasNextPhoto) {
+      album.show(album.index + 1);
+    } else {
+      show(place + 1);
+    }
+  };
+  const prev = () => {
+    if (hasPrevPhoto) {
+      album.show(album.index - 1);
+    } else {
+      show(place - 1);
     }
   };
 

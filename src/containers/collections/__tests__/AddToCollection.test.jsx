@@ -1,4 +1,4 @@
-/* global globalThis, KeyboardEvent */
+/* global globalThis, KeyboardEvent, MouseEvent */
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
@@ -224,6 +224,8 @@ describe('Add to collection', () => {
     expect(options[3].querySelector('.MuiAvatar-root')).not.toBeNull();
     act(() => { options[3].click(); });
     await settle();
-    expect(apis.collections.browse).toHaveBeenLastCalledWith(expect.objectContaining({ oid: 60, drafts: 1 }));
+    expect(apis.collections.browse).toHaveBeenLastCalledWith(
+      expect.objectContaining({ oid: 60, drafts: 1 }),
+    );
   });
 });

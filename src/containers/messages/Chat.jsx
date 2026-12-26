@@ -184,13 +184,17 @@ const Chat = ({
         text,
         createdAt: new Date().toISOString(),
         replyTo: answering ? {
-          id: answering.id, authorId: answering.authorId, text: answering.text, post: Boolean(answering.post),
+          id: answering.id,
+          authorId: answering.authorId,
+          text: answering.text,
+          post: Boolean(answering.post),
         } : undefined,
       }, ...now];
     });
     // Answered: what was new is no longer.
     setReadAt(Number.POSITIVE_INFINITY);
-    return api.messages.addMessage(id, { text, replyTo: answering ? answering.id : undefined }).then(({ data }) => {
+    const body = { text, replyTo: answering ? answering.id : undefined };
+    return api.messages.addMessage(id, body).then(({ data }) => {
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
           return held;
@@ -517,7 +521,9 @@ const Chat = ({
           onSend={send}
           autoFocus={!onBack}
           people={mentionable}
-          reply={replyTo ? { name: nameOf(replyTo.authorId), text: replyTo.text, post: Boolean(replyTo.post) } : null}
+          reply={replyTo ? {
+            name: nameOf(replyTo.authorId), text: replyTo.text, post: Boolean(replyTo.post),
+          } : null}
           onCancelReply={() => { setReplyTo(null); }}
         />
       )}

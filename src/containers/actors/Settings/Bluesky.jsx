@@ -51,6 +51,11 @@ const importChoices = (preview) => {
   return following <= most ? [...fewer, following] : fewer;
 };
 
+// What each import is: the account's followers, made followers here, or,
+// for a person, the accounts they follow, followed here.
+export const FOLLOWERS = 'followers';
+export const FOLLOWS = 'follows';
+
 // What a run says on the card while it goes, or after it stopped early:
 // the words, and how far along, 0 to 100, or null when the count is not
 // known.
@@ -87,11 +92,6 @@ export const endedMessage = (part, progress) => {
     i18n.t('federation:bluesky.import.followsDone', { count: added, formatted: added.toLocaleString(i18n.language) }) :
     i18n.t('federation:bluesky.import.followsNone');
 };
-
-// What each import is: the account's followers, made followers here, or,
-// for a person, the accounts they follow, followed here.
-export const FOLLOWERS = 'followers';
-export const FOLLOWS = 'follows';
 
 const formatted = (count) => {
   return { count, formatted: count.toLocaleString(i18n.language) };
@@ -391,7 +391,12 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
             >
               {i18n.t(profile ? 'federation:bluesky.import.helpChannel' : 'federation:bluesky.import.help')}
             </Typography>
-            <Box role="status" sx={{ gridArea: '1 / 1', display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <Box
+              role="status"
+              sx={{
+                gridArea: '1 / 1', display: 'flex', flexDirection: 'column', gap: 1,
+              }}
+            >
               {lines.map(({ part, line }) => {
                 return (
                   <Box key={part}>

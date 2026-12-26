@@ -12,7 +12,10 @@ import i18n from '../../languages';
 // "Kept encrypted").
 const EncryptedNote = () => {
   return (
-    <Box sx={{ px: 4, pt: 3, pb: 1, textAlign: 'center' }}>
+    <Box sx={{
+      px: 4, pt: 3, pb: 1, textAlign: 'center',
+    }}
+    >
       <Typography variant="caption" color="textSecondary" component="p" sx={{ maxWidth: 360, mx: 'auto' }}>
         <LockIcon sx={{ fontSize: 16, verticalAlign: 'text-bottom', mr: 0.5 }} color="action" />
         {i18n.t('messages:chat.encrypted')}

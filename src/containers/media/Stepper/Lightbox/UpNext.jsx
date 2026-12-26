@@ -269,7 +269,10 @@ export const UpNextPanel = ({ fill = false }) => {
         <Box sx={{ flex: 1 }} />
         <Buttons list={list} onClose={() => { list.fold(true); }} />
       </Box>
-      <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', pb: 'env(safe-area-inset-bottom)' }}>
+      <Box sx={{
+        flex: 1, minHeight: 0, overflowY: 'auto', pb: 'env(safe-area-inset-bottom)',
+      }}
+      >
         <Items list={list} maxHeight={fill ? null : LIST_HEIGHT} />
       </Box>
     </Box>

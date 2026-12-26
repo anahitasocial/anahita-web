@@ -26,7 +26,9 @@ describe('CaptionFiles', () => {
 
   const draw = (props) => {
     act(() => {
-      root.render(<CaptionFiles captions={captions} onLanguage={vi.fn()} onRemove={vi.fn()} {...props} />);
+      root.render(
+        <CaptionFiles captions={captions} onLanguage={vi.fn()} onRemove={vi.fn()} {...props} />,
+      );
     });
   };
 

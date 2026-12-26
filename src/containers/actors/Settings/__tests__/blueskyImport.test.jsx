@@ -50,7 +50,12 @@ describe('importing from Bluesky', () => {
 
   it('says when only the latest of them come', () => {
     const most = { count: 1000, formatted: (1000).toLocaleString(i18n.language) };
-    show({ part: FOLLOWERS, preview: { followers: 1000, more: true, counted: 36143942, most: 1000 } });
+    show({
+      part: FOLLOWERS,
+      preview: {
+        followers: 1000, more: true, counted: 36143942, most: 1000,
+      },
+    });
     const text = container.textContent;
     expect(text).toContain(i18n.t('federation:bluesky.import.followersMore', most));
     expect(text).toContain(i18n.t('federation:bluesky.import.followersMost', most));
@@ -124,7 +129,12 @@ describe('importing from Bluesky', () => {
 
   it('asks again only while a run goes, and tells of each that ended once', () => {
     const going = { followers: { state: 'running', done: 1, total: 2 }, follows: null };
-    const ended = { followers: { state: 'done', done: 2, total: 2, added: 2 }, follows: null };
+    const ended = {
+      followers: {
+        state: 'done', done: 2, total: 2, added: 2,
+      },
+      follows: null,
+    };
     expect(anyRunning(going)).toBe(true);
     expect(anyRunning(ended)).toBe(false);
     expect(anyRunning(null)).toBe(false);

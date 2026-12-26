@@ -8,8 +8,12 @@ import PlaylistContext from '../../playlistContext';
 import UpNext, { UpNextLine, UpNextPanel, nameOf } from '../UpNext';
 
 const amos = { id: 9, name: 'Amos Burton', alias: 'amos' };
-const video = { id: 1, title: 'Ceres at dawn', author: amos, video: { duration: 65, poster: 'poster.jpg' } };
-const sound = { id: 2, content: 'The drive humming on the Rocinante', author: amos, audio: { url: 'a.m4a', duration: 30 } };
+const video = {
+  id: 1, title: 'Ceres at dawn', author: amos, video: { duration: 65, poster: 'poster.jpg' },
+};
+const sound = {
+  id: 2, content: 'The drive humming on the Rocinante', author: amos, audio: { url: 'a.m4a', duration: 30 },
+};
 const album = {
   id: 3,
   author: amos,

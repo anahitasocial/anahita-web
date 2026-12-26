@@ -25,6 +25,7 @@ describe('useWarning, a Blur filter', () => {
   let root;
   let state;
 
+  // eslint-disable-next-line react/prop-types
   const Probe = ({ post }) => {
     state = useWarning(post);
     return null;

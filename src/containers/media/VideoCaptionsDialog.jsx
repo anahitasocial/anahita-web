@@ -119,7 +119,9 @@ const VideoCaptionsDialog = ({ medium, open, onClose }) => {
                     title={i18n.t('videos:captions.remove', { name: label })}
                     disabled={sending}
                     onClick={() => {
-                      setKept((before) => { return before.filter((each) => { return each !== n; }); });
+                      setKept((before) => {
+                        return before.filter((each) => { return each !== n; });
+                      });
                     }}
                   >
                     <CloseIcon fontSize="small" />

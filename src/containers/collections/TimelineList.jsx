@@ -74,12 +74,16 @@ export const AlbumRow = ({
 }) => {
   const files = photoFiles.filesOf(post);
   const count = files.length;
-  const { scroller, index, show, handleScroll } = useSlideRow(count);
+  const {
+    scroller, index, show, handleScroll,
+  } = useSlideRow(count);
   const told = Boolean(onAlbum);
 
   useEffect(() => {
     if (onAlbum) {
-      onAlbum({ id: post.id, index, count, show });
+      onAlbum({
+        id: post.id, index, count, show,
+      });
     }
   }, [index, told]);
 
@@ -90,12 +94,14 @@ export const AlbumRow = ({
         dir="ltr"
         data-album-row
         onScroll={handleScroll}
-        sx={{ ...rowStyles(), overscrollBehaviorX: 'auto', width: sx.width, ...(sx.height ? { height: sx.height } : {}) }}
+        sx={{
+          ...rowStyles(), overscrollBehaviorX: 'auto', width: sx.width, ...(sx.height ? { height: sx.height } : {}),
+        }}
       >
         {files.map((file, at) => {
           return (
             <Box
-              key={`album-${post.id}-${at}`}
+              key={photoFiles.urlOf(file, 'small') || photoFiles.urlOf(file, 'medium')}
               component="img"
               src={photoFiles.urlOf(file, 'medium') || photoFiles.urlOf(file, 'small')}
               alt={photoFiles.altOf(post, at)}

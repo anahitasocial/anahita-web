@@ -82,8 +82,8 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
       byId: played.byId,
       currentId: viewing,
       shuffled: playing.shuffled,
-    folded,
-    fold: setFolded,
+      folded,
+      fold: setFolded,
       // The next, when the one playing has played to its end; none after
       // the last: a playlist does not go round again.
       ended: () => {

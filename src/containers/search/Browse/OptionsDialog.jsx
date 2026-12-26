@@ -59,10 +59,14 @@ const SearchOptionsDialog = ({
 
   // What is being chosen, from what the search is set to each time the
   // dialog opens.
-  const [draft, setDraft] = useState({ scope, sort, km, ...choices });
+  const [draft, setDraft] = useState({
+    scope, sort, km, ...choices,
+  });
   useEffect(() => {
     if (open) {
-      setDraft({ scope, sort, km, ...choices });
+      setDraft({
+        scope, sort, km, ...choices,
+      });
     }
   }, [open]);
   const [isWeighing, setIsWeighing] = useState(false);
