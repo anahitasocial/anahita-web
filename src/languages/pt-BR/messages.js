@@ -130,7 +130,7 @@ export default {
     chat: 'Conversar',
     search: 'Pesquisar pessoas',
     clear: 'Limpar',
-    several: 'Várias pessoas',
+    several: 'Novo chat com várias pessoas',
     suggested: 'Sugestões',
     cannot: 'não recebe mensagens',
     nobody: 'Ninguém encontrado.',

@@ -2184,13 +2184,13 @@ wrote what, how messages are run together, is `utils/messages.js`.
    begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is, which
    its first message makes and the chat replaces. Nothing is made by
    choosing somebody. **New message** (`NewChat.jsx`), as an app for
-   messages has it: a line to search for people by name, then Several
-   people, then **Suggested** (`useSuggested.js`, `utils/suggested.js`):
+   messages has it: a line to search for people by name, then New chat
+   with several, then **Suggested** (`useSuggested.js`, `utils/suggested.js`):
    the people of the viewer's recent chats of two, then those who follow
    the viewer and are followed back, then the rest of their followers,
    then the rest of those they follow, each once, with infinite scroll;
    groups, and those who can't be messaged from where they are, left
-   out. A tap on somebody opens the chat with them. Several people ticks
+   out. A tap on somebody opens the chat with them. New chat with several ticks
    up to nine instead, shown as chips under the line, then Chat. What is
    typed replaces the list, in place: first the people of Suggested it
    matches, by name or handle, accents and case aside, then what the
@@ -2206,8 +2206,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
    them the same way. It is shown only where the server answers that the
    viewer may write to them (`GET /messages/people/{id}`): in a chat or as
    a request; never on one's own profile, signed out, or for a block
-   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) ticks people as Several
-   people does, those in the chat left out: in a chat of two, Chat opens a new chat
+   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) ticks people as New chat
+   with several does, those in the chat left out: in a chat of two, Chat opens a new chat
    with the other person and those chosen, the first left as it is; in a
    chat of several, Add adds them, a line saying they will see only what
    is written from then on (the server keeps what came before from them). A chat is named
@@ -2244,7 +2244,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
     are written in as the viewer's own Bluesky account. Somebody on
     Bluesky is written to alone: New message offers them for a chat of
     two, asking the server whether Bluesky lets the viewer's account
-    write to them, and never ticks them for Several people
+    write to them, and never ticks them for New chat with several
     (`isWritable` with `alone`, `isOnBluesky`). In such a chat a message
     is removed, one's own too, never deleted, and nobody is added.
     Reactions are Bluesky's own, both ways. When the viewer's own account cannot write there

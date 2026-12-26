@@ -26,6 +26,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Messages: ⚙ beside + opens Mark all as read and Settings, which goes
   straight to who can message you; with no chats yet, the list offers
   New message.
+- Messages: Several people in New message is called New chat with
+  several.
 
 ### Fixed
 

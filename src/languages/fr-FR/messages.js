@@ -130,7 +130,7 @@ export default {
     chat: 'Discuter',
     search: 'Chercher des personnes',
     clear: 'Effacer',
-    several: 'Plusieurs personnes',
+    several: 'Nouvelle discussion à plusieurs',
     suggested: 'Suggestions',
     cannot: 'ne reçoit pas de messages',
     nobody: 'Aucune personne trouvée.',

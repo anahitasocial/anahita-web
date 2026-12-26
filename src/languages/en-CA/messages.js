@@ -131,7 +131,7 @@ export default {
     chat: 'Chat',
     search: 'Search for people',
     clear: 'Clear',
-    several: 'Several people',
+    several: 'New chat with several',
     suggested: 'Suggested',
     cannot: 'can’t be messaged',
     nobody: 'Nobody found.',
