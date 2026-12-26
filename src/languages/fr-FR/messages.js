@@ -6,7 +6,11 @@ export default {
   add: 'Nouveau message',
   // On a person's profile, beside + Follow: writing to them.
   message: 'Message',
-  empty: 'Aucun message pour l’instant.',
+  empty: 'Aucun message pour l’instant',
+  emptyAbout: 'Écrivez à quelqu’un d’ici ou d’un autre serveur.',
+  options: 'Options',
+  markAllRead: 'Tout marquer comme lu',
+  settingsLink: 'Paramètres',
   emptyRequests: 'Aucune demande.',
   choose: 'Choisissez une discussion, ou commencez-en une.',
   failed: 'Les messages n’ont pas pu être chargés.',

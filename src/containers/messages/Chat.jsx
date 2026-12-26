@@ -582,7 +582,7 @@ const Chat = ({
         >
           <Typography variant="body2" color="textSecondary">{i18n.t('messages:blueskyAccount')}</Typography>
           <Box sx={{ display: 'flex', mt: 2 }}>
-            <Button fullWidth variant="outlined" component={Link} to={`/people/${viewer.id}/settings/fediverse`}>
+            <Button fullWidth variant="outlined" component={Link} to={`/people/${viewer.alias}/settings/fediverse`}>
               {i18n.t('messages:chat.blueskySettings')}
             </Button>
           </Box>

@@ -7,7 +7,11 @@ export default {
   add: 'New message',
   // On a person's profile, beside + Follow: writing to them.
   message: 'Message',
-  empty: 'No messages yet.',
+  empty: 'No messages yet',
+  emptyAbout: 'Write to somebody here or on another server.',
+  options: 'Options',
+  markAllRead: 'Mark all as read',
+  settingsLink: 'Settings',
   emptyRequests: 'No requests.',
   choose: 'Choose a chat, or start a new one.',
   failed: 'Messages could not be loaded.',

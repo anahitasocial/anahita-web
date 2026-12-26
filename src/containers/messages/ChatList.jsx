@@ -9,6 +9,8 @@ import Button from '@mui/material/Button';
 import CardHeader from '@mui/material/CardHeader';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
@@ -17,10 +19,14 @@ import Typography from '@mui/material/Typography';
 import AddIcon from '@mui/icons-material/Add';
 import BackIcon from '@mui/icons-material/ArrowBack';
 import ChevronIcon from '@mui/icons-material/ChevronRight';
+import ChatIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
+import ReadIcon from '@mui/icons-material/DoneAll';
+import SettingsIcon from '@mui/icons-material/SettingsOutlined';
 
 import ChatAvatar from './ChatAvatar';
 import NetworkMarks from './NetworkMarks';
 import actions from '../../actions';
+import MenuItemLabel from '../../components/MenuItemLabel';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
 import federation from '../../utils/federation';
@@ -135,8 +141,18 @@ const ChatList = ({
   const [hasFailed, setHasFailed] = useState(false);
   // Signed in before messages were offered: their token lacks the scopes.
   const [needsSignIn, setNeedsSignIn] = useState(false);
+  const [menuAt, setMenuAt] = useState(null);
   const dispatch = useDispatch();
   const asked = useRef(0);
+
+  // Mark all as read: every chat accepted, requests left as they are.
+  const markAllRead = () => {
+    setMenuAt(null);
+    setChats((before) => { return before.map((chat) => { return { ...chat, unread: false }; }); });
+    api.messages.markAllRead().finally(() => {
+      dispatch(actions.messagesUnread.refresh());
+    });
+  };
 
   const load = (start) => {
     asked.current += 1;
@@ -207,11 +223,42 @@ const ChatList = ({
       title={i18n.t('messages:title')}
       slotProps={{ title: { variant: 'h6', component: 'h1' } }}
       action={
-        <Tooltip title={i18n.t('messages:add')}>
-          <IconButton onClick={onAdd} aria-label={i18n.t('messages:add')}>
-            <AddIcon />
-          </IconButton>
-        </Tooltip>
+        <>
+          <Tooltip title={i18n.t('messages:options')}>
+            <IconButton
+              onClick={(event) => { setMenuAt(event.currentTarget); }}
+              aria-label={i18n.t('messages:options')}
+              aria-haspopup="menu"
+            >
+              <SettingsIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title={i18n.t('messages:add')}>
+            <IconButton onClick={onAdd} aria-label={i18n.t('messages:add')}>
+              <AddIcon />
+            </IconButton>
+          </Tooltip>
+          <Menu
+            anchorEl={menuAt}
+            open={Boolean(menuAt)}
+            onClose={() => { setMenuAt(null); }}
+          >
+            <MenuItem onClick={markAllRead} disabled={!unread.chats}>
+              <MenuItemLabel icon={<ReadIcon fontSize="small" />}>
+                {i18n.t('messages:markAllRead')}
+              </MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+              component={Link}
+              to={`/people/${viewer.alias}/settings/access#messages`}
+              onClick={() => { setMenuAt(null); }}
+            >
+              <MenuItemLabel icon={<SettingsIcon fontSize="small" />}>
+                {i18n.t('messages:settingsLink')}
+              </MenuItemLabel>
+            </MenuItem>
+          </Menu>
+        </>
       }
     />
   );
@@ -250,10 +297,23 @@ const ChatList = ({
         <Typography color="error" role="alert" variant="body2" sx={{ px: 2, py: 3 }}>
           {i18n.t('messages:failed')}
         </Typography>}
-      {!isLoading && !hasFailed && chats.length === 0 &&
+      {!isLoading && !hasFailed && chats.length === 0 && requests &&
         <Typography color="textSecondary" variant="body2" sx={{ px: 2, pt: 3, pb: 1 }}>
-          {i18n.t(requests ? 'messages:emptyRequests' : 'messages:empty')}
+          {i18n.t('messages:emptyRequests')}
         </Typography>}
+      {!isLoading && !hasFailed && chats.length === 0 && !requests &&
+        <Box sx={{ px: 2, py: 5, textAlign: 'center' }}>
+          <ChatIcon color="action" sx={{ fontSize: 40 }} />
+          <Typography variant="subtitle1" component="h2" sx={{ mt: 1 }}>
+            {i18n.t('messages:empty')}
+          </Typography>
+          <Typography variant="body2" color="textSecondary">
+            {i18n.t('messages:emptyAbout')}
+          </Typography>
+          <Button variant="contained" fullWidth sx={{ mt: 3 }} onClick={onAdd}>
+            {i18n.t('messages:add')}
+          </Button>
+        </Box>}
       {chats.length > 0 &&
         <InfiniteScroll
           dataLength={chats.length}

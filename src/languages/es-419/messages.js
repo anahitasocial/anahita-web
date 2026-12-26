@@ -6,7 +6,11 @@ export default {
   add: 'Nuevo mensaje',
   // On a person's profile, beside + Follow: writing to them.
   message: 'Mensaje',
-  empty: 'Todavía no hay mensajes.',
+  empty: 'Todavía no hay mensajes',
+  emptyAbout: 'Escribe a alguien de aquí o de otro servidor.',
+  options: 'Opciones',
+  markAllRead: 'Marcar todo como leído',
+  settingsLink: 'Ajustes',
   emptyRequests: 'No hay solicitudes.',
   choose: 'Elige un chat o empieza uno nuevo.',
   failed: 'No se pudieron cargar los mensajes.',

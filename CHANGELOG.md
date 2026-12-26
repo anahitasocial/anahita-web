@@ -23,6 +23,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   longer listed under the chats.
 - Messages: reactions work in chats on Bluesky too, and reach the
   fediverse (with Anahita Services from Embryo).
+- Messages: ⚙ beside + opens Mark all as read and Settings, which goes
+  straight to who can message you; with no chats yet, the list offers
+  New message.
+
+### Fixed
+
+- Messages: Settings in a chat on Bluesky, when one's account can't
+  write there, opens one's settings again, not an empty page.
 
 ## v1.17.0 Birth, 2026-12-26
 

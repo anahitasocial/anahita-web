@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -23,10 +24,20 @@ const ALLOW = ['following', 'following_followers', 'anyone', 'nobody'];
 // Who may begin a chat with the viewer, and whether their messages are in
 // the downloads of the people they write to (row 123). Saved as it is
 // chosen. Their own, and shown on their own settings only; on a server with
-// no message-service nothing is drawn.
+// no message-service nothing is drawn. Reached as #messages, from the ⚙ in
+// Messages, it is scrolled to once it is there.
 const ActorsSettingsMessages = ({ isOffered, alertSuccess, alertError }) => {
   const [choices, setChoices] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const { hash } = useLocation();
+  const card = useRef(null);
+  const loaded = Boolean(choices);
+
+  useEffect(() => {
+    if (loaded && hash === '#messages' && card.current) {
+      card.current.scrollIntoView({ block: 'start' });
+    }
+  }, [loaded, hash]);
 
   useEffect(() => {
     if (!isOffered) {
@@ -61,7 +72,7 @@ const ActorsSettingsMessages = ({ isOffered, alertSuccess, alertError }) => {
   };
 
   return (
-    <Card>
+    <Card id="messages" ref={card} sx={{ scrollMarginTop: 72 }}>
       <CardHeader title={i18n.t('messages:settings.title')} />
       <CardContent sx={{ pt: 0 }}>
         <FormControl disabled={isSaving}>

@@ -6,7 +6,11 @@ export default {
   add: 'Neue Nachricht',
   // On a person's profile, beside + Follow: writing to them.
   message: 'Nachricht',
-  empty: 'Noch keine Nachrichten.',
+  empty: 'Noch keine Nachrichten',
+  emptyAbout: 'Schreib jemandem hier oder auf einem anderen Server.',
+  options: 'Optionen',
+  markAllRead: 'Alle als gelesen markieren',
+  settingsLink: 'Einstellungen',
   emptyRequests: 'Keine Anfragen.',
   choose: 'Wähle einen Chat oder beginne einen neuen.',
   failed: 'Die Nachrichten konnten nicht geladen werden.',

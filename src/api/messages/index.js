@@ -60,6 +60,11 @@ function markRead(id, messageId) {
   return axios.post(`/messages/chats/${id}/read`, { messageId });
 }
 
+// Every chat the viewer accepted, read as far as its newest message.
+function markAllRead() {
+  return axios.post('/messages/chats/read');
+}
+
 // { chats, requests, asking }.
 function unread() {
   return axios.get('/messages/unread');
@@ -172,6 +177,7 @@ export default {
   decline,
   leave,
   markRead,
+  markAllRead,
   unread,
   addAvatar,
   deleteAvatar,

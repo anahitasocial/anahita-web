@@ -2101,9 +2101,14 @@ wrote what, how messages are run together, is `utils/messages.js`.
    more") with when beside it, and a dot at the end of the line when
    unread; in a chat of two, the other person's handle under it; then the
    latest message, in up to two lines. Requests
-   are a row at its top, with how many; + in the header is New message.
-   Infinite scroll. Nothing is under the chats: somebody new is found in
-   New message.
+   are a row at its top, with how many; + in the header is New message,
+   and ⚙ beside it opens a menu: Mark all as read (`POST
+   /messages/chats/read`, requests left as they are; off when nothing is
+   unread) and Settings, which opens the viewer's Privacy tab at its
+   Messages card (`#messages`). Infinite scroll. Nothing is under the
+   chats: somebody new is found in New message. With no chat yet, the
+   list says so in a line and one beside it, over New message, full
+   width.
    Signed in before messages were offered, the session lacks their scopes
    (403 `insufficient_scope`): the list says to sign in again, with the
    button to.
