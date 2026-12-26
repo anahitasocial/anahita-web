@@ -167,6 +167,13 @@ const ChatList = ({
     }
   }, [unread.chats, unread.requests, unread.asking, refreshKey]);
 
+  // Under the chats, once they are all there, the people the viewer
+  // follows and has no chat of two with: a tap away from writing to them,
+  // as in an app for messages, however many chats there are.
+  const withChats = chats.filter((chat) => { return chat.direct; }).flatMap((chat) => {
+    return messages.peopleOf(chat).map((person) => { return person.id; });
+  });
+
   const header = requests ? (
     <CardHeader
       avatar={
@@ -229,11 +236,6 @@ const ChatList = ({
         <Typography color="textSecondary" variant="body2" sx={{ px: 2, pt: 3, pb: 1 }}>
           {i18n.t(requests ? 'messages:emptyRequests' : 'messages:empty')}
         </Typography>}
-      {!isLoading && !hasFailed && chats.length === 0 && !requests &&
-        <Following
-          onChoose={(person) => { openWith([person]); }}
-          scrollId={scrollId}
-        />}
       {chats.length > 0 &&
         <InfiniteScroll
           dataLength={chats.length}
@@ -256,6 +258,12 @@ const ChatList = ({
             })}
           </List>
         </InfiniteScroll>}
+      {!isLoading && !hasFailed && !requests && !hasMore &&
+        <Following
+          onChoose={(person) => { openWith([person]); }}
+          scrollId={scrollId}
+          without={withChats}
+        />}
     </Box>
   );
 };

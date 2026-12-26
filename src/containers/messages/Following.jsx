@@ -21,10 +21,10 @@ const LIMIT = 20;
 
 // The people on this server the viewer follows, the ones they are likeliest
 // to write to (roadmap row 123): under New message's field, ticked to be
-// chosen (`chosen`), and in place of an empty list of chats, where one tap
-// opens a chat. Nothing is drawn while there is nobody.
+// chosen (`chosen`), and under the chats, where one tap opens a chat.
+// Nothing is drawn while there is nobody.
 const Following = ({
-  chosen = null, onChoose, scrollId = '', inset = 2, bleed = false,
+  chosen = null, onChoose, scrollId = '', inset = 2, bleed = false, without = [],
 }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [people, setPeople] = useState([]);
@@ -52,7 +52,8 @@ const Following = ({
     load(0);
   }, [viewer.id]);
 
-  if (people.length === 0) {
+  const shown = people.filter((person) => { return !without.includes(person.id); });
+  if (shown.length === 0) {
     return null;
   }
 
@@ -74,7 +75,7 @@ const Following = ({
           </ListSubheader>
         }
       >
-        {people.map((person) => {
+        {shown.map((person) => {
           const label = person.name || person.alias;
           return (
             <ListItem key={person.id} disablePadding>
@@ -115,6 +116,8 @@ Following.propTypes = {
   inset: PropTypes.number,
   // Out over that padding, so the rows meet the container's edges.
   bleed: PropTypes.bool,
+  // The ids left out: the people in the chat already.
+  without: PropTypes.arrayOf(PropTypes.number),
 };
 
 export default Following;

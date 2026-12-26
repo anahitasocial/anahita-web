@@ -1,33 +1,44 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import Following from './Following';
 import useOpenWith from './useOpenWith';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import NodesField from '../../components/NodesField';
+import messages from '../../utils/messages';
+import actions from '../../actions';
+import api from '../../api';
 import i18n from '../../languages';
 
-// The most people a chat is begun with, besides the viewer.
-const MOST = 9;
 
 // Choosing whom to write to, as an app for messages has it: anybody by name,
 // or among the people the viewer follows, ticked under the field. Chat
 // opens the chat of two there is with one person, or a chat not begun yet
 // (useOpenWith); nothing is made until something is written there.
-const NewChat = ({ open, onClose }) => {
+//
+// Given a chat, it adds people to it, those in it already left out. Nobody
+// is added to a chat of two: with them, Chat opens a new chat, and this one
+// stays as it is (message-service, docs/messages.md).
+const NewChat = ({ open, onClose, chat = null, onAdded = () => {} }) => {
+  const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
   const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const openWith = useOpenWith();
   const [people, setPeople] = useState([]);
   const [isOpening, setIsOpening] = useState(false);
+  const inside = chat ? [viewer.id, ...messages.peopleOf(chat).map((person) => { return person.id; })] : [viewer.id];
+  const others = chat ? messages.peopleOf(chat) : [];
+  const most = messages.MOST - inside.length;
+  const adds = Boolean(chat) && !chat.direct;
 
   const close = () => {
     setPeople([]);
@@ -39,15 +50,28 @@ const NewChat = ({ open, onClose }) => {
       if (now.some((one) => { return one.id === person.id; })) {
         return now.filter((one) => { return one.id !== person.id; });
       }
-      return now.length < MOST ? [...now, person] : now;
+      return now.length < most ? [...now, person] : now;
     });
   };
 
-  const chat = () => {
+  const begin = () => {
     setIsOpening(true);
-    openWith(people).finally(() => {
+    openWith([...others, ...people]).finally(() => {
       setIsOpening(false);
       close();
+    });
+  };
+
+  const add = () => {
+    setIsOpening(true);
+    api.messages.addFollowers(chat.id, people.map((person) => { return person.id; })).then(({ data }) => {
+      onAdded(data && data.id && data.followers ? data : null);
+      close();
+    }).catch((error) => {
+      const refused = error && error.response && error.response.data && error.response.data.error;
+      dispatch(actions.app.alert.error(i18n.t(refused === 'full' ? 'messages:details.full' : 'messages:details.notAdded')));
+    }).finally(() => {
+      setIsOpening(false);
     });
   };
 
@@ -60,17 +84,25 @@ const NewChat = ({ open, onClose }) => {
       maxWidth="xs"
       aria-labelledby="new-chat-title"
     >
-      <ListDialogHeader id="new-chat-title" title={i18n.t('messages:write.title')} onClose={close} />
+      <ListDialogHeader
+        id="new-chat-title"
+        title={i18n.t(chat ? 'messages:details.addTitle' : 'messages:write.title')}
+        onClose={close}
+      />
       <DialogContent id="new-chat-people">
         <Stack spacing={1} sx={{ pt: 1 }}>
+          {chat && chat.direct &&
+            <Typography variant="body2" color="textSecondary">
+              {i18n.t('messages:details.addNew')}
+            </Typography>}
           <NodesField
             label={i18n.t('messages:write.to')}
-            helperText={i18n.t('messages:write.toHelp')}
+            helperText={chat ? ' ' : i18n.t('messages:write.toHelp')}
             namespaces={['people']}
-            max={MOST}
+            max={most}
             value={people}
             onChange={(nodes) => {
-              setPeople(nodes.filter((node) => { return node.id !== viewer.id; }));
+              setPeople(nodes.filter((node) => { return !inside.includes(node.id); }));
             }}
           />
           <Following
@@ -79,6 +111,7 @@ const NewChat = ({ open, onClose }) => {
             scrollId="new-chat-people"
             inset={3}
             bleed
+            without={inside}
           />
         </Stack>
       </DialogContent>
@@ -88,9 +121,9 @@ const NewChat = ({ open, onClose }) => {
           fullWidth
           variant="contained"
           disabled={people.length === 0 || isOpening}
-          onClick={chat}
+          onClick={adds ? add : begin}
         >
-          {i18n.t('messages:write.chat')}
+          {i18n.t(adds ? 'messages:details.add' : 'messages:write.chat')}
         </Button>
       </DialogActions>
     </Dialog>
@@ -100,6 +133,10 @@ const NewChat = ({ open, onClose }) => {
 NewChat.propTypes = {
   open: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
+  // The chat people are added to; left out, a new one.
+  chat: PropTypes.object,
+  // Given the chat with them added, or null to read it again.
+  onAdded: PropTypes.func,
 };
 
 export default NewChat;

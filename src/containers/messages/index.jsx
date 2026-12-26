@@ -57,26 +57,32 @@ const Messages = ({ requests = false, draft = false }) => {
     );
   };
 
+  const listPath = requests ? '/messages/requests' : '/messages';
+  const refresh = () => { setRefreshKey((now) => { return now + 1; }); };
   const gone = () => {
-    setRefreshKey((now) => { return now + 1; });
-    navigate(requests ? '/messages/requests' : '/messages');
+    refresh();
+    navigate(listPath);
   };
+  // Back is always to the list, however the chat was opened: from a link,
+  // a profile or a reload, there may be nothing behind it.
+  const back = twoPanes ? null : () => { navigate(listPath); };
 
   let chat = id > 0 &&
     <Chat
       key={id}
       id={id}
-      onBack={twoPanes ? null : () => { navigate(-1); }}
+      onBack={back}
       onGone={gone}
+      onBackOnList={refresh}
     />;
   if (draftPeople) {
     chat = (
       <Draft
         key={draftPeople.map((person) => { return person.id; }).join('-')}
         people={draftPeople}
-        onBack={twoPanes ? null : () => { navigate(-1); }}
+        onBack={back}
         onMade={(made) => {
-          setRefreshKey((now) => { return now + 1; });
+          refresh();
           navigate(`/messages/${made.id}`, { replace: true });
         }}
       />

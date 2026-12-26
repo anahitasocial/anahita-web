@@ -245,7 +245,11 @@ const isMissingScope = (error) => {
     response.data.error === 'insufficient_scope');
 };
 
+// A chat has ten people at most, the viewer among them (message-service).
+const MOST = 10;
+
 export default {
+  MOST,
   RUN_GAP_MINUTES,
   draftOf,
   isMissingScope,

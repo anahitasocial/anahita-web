@@ -2097,9 +2097,10 @@ wrote what, how messages are run together, is `utils/messages.js`.
    name; the other person's name; or first names, "Worf, Jadzia and 2
    more"), the latest message and when, and a dot when unread. Requests
    are a row at its top, with how many; + in the header is New message.
-   Infinite scroll. With no chats yet, the people on this server the
-   viewer follows are listed under it (`Following.jsx`, `GET
-   /people/?filter=following&oid=`), and a tap opens a chat with one.
+   Infinite scroll. Under the chats, once they are all there, the people
+   on this server the viewer follows and has no chat of two with
+   (`Following.jsx`, `GET /people/?filter=following&oid=`); a tap opens a
+   chat with one.
    Signed in before messages were offered, the session lacks their scopes
    (403 `insufficient_scope`): the list says to sign in again, with the
    button to.
@@ -2119,10 +2120,15 @@ wrote what, how messages are run together, is `utils/messages.js`.
    left shows near the 1,000 characters a message may have.
 6. **A request**: somebody the viewer's setting does not let write to them
    at once sends a request. The chat shows what they wrote, with Decline
-   and Accept under it; declining tells nobody.
+   and Accept under it; declining tells nobody. Back, on a mobile and
+   below two panes, always goes to the list, however the chat was opened.
+   Leaving a chat of two only takes it off the list: opened again from
+   the person it has its history, and writing in it puts it back.
 7. **Details** (`Details.jsx`), from the chat's header: the chat's photo
    and name, for its admins to change; its followers, each with Make
-   admin, Remove as admin and Remove for an admin; Add people; the people
+   admin, Remove as admin and Remove for an admin; Add people, also on the
+   chat's bar beside its ⋮, for a chat of two and for a chat's admins; the
+   people
    asking to join, with Accept; and the invite link, made, copied, made
    anew or ended. Leave is in the chat's ⋮, in red, last.
 8. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
@@ -2132,8 +2138,10 @@ wrote what, how messages are run together, is `utils/messages.js`.
    its first message makes and the chat replaces. Nothing is made by
    choosing somebody. **New message** (`NewChat.jsx`) chooses the people,
    up to nine, by name or ticked among those the viewer follows, then
-   Chat. Add people in a chat of two does the same with the other person
-   and those chosen: a new chat, the first left as it is. A chat is named
+   Chat. Add people (`NewChat.jsx` given the chat) chooses the same way,
+   those in the chat left out: in a chat of two, Chat opens a new chat
+   with the other person and those chosen, the first left as it is; in a
+   chat of several, Add adds them. A chat is named
    afterwards, in Details.
 9. **Reporting** a message opens the report dialog with the message; the
    server sends the administrators the messages around it

@@ -6,9 +6,7 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -34,10 +32,9 @@ import RemoveIcon from '@mui/icons-material/PersonRemoveOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import DialogConfirm from '../../components/DialogConfirm';
-import useOpenWith from './useOpenWith';
+import NewChat from './NewChat';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import MenuItemLabel from '../../components/MenuItemLabel';
-import NodesField from '../../components/NodesField';
 import messages from '../../utils/messages';
 import actions from '../../actions';
 import api from '../../api';
@@ -46,8 +43,7 @@ import utils from '../../utils';
 
 const { getAvatarURL, getActorInitials, getURL } = utils.node;
 
-// A chat has ten people at most, the viewer among them.
-const MOST = 10;
+const { MOST } = messages;
 
 const inviteURL = (code) => {
   return `${window.location.origin}/messages/invites/${code}`;
@@ -67,13 +63,11 @@ const Details = ({ chat, onClose, onChange }) => {
   const [menu, setMenu] = useState(null);
   const [toRemove, setToRemove] = useState(null);
   const [adding, setAdding] = useState(false);
-  const [chosen, setChosen] = useState([]);
   const [photoMenuAt, setPhotoMenuAt] = useState(null);
   const file = useRef(null);
   const people = messages.peopleOf(chat);
   const asking = admin ? messages.askingOf(chat) : [];
   const room = MOST - 1 - people.length;
-  const openWith = useOpenWith();
 
   const failed = (key = 'messages:details.failed') => {
     dispatch(actions.app.alert.error(i18n.t(key)));
@@ -107,23 +101,6 @@ const Details = ({ chat, onClose, onChange }) => {
     if (picked) {
       act(() => { return api.messages.addAvatar(chat.id, picked); }, () => { failed('messages:details.photoFailed'); });
     }
-  };
-
-  const add = () => {
-    const ids = chosen.map((person) => { return person.id; });
-    setAdding(false);
-    setChosen([]);
-    // Nobody is added to a chat of two: a third person makes a new chat,
-    // and this one stays as it is (message-service, docs/messages.md).
-    if (chat.direct) {
-      onClose();
-      openWith([...people, ...chosen]);
-      return;
-    }
-    act(() => { return api.messages.addFollowers(chat.id, ids); }, (error) => {
-      const refused = error && error.response && error.response.data && error.response.data.error;
-      failed(refused === 'full' ? 'messages:details.full' : 'messages:details.notAdded');
-    });
   };
 
   const role = (person, next) => {
@@ -394,36 +371,12 @@ const Details = ({ chat, onClose, onChange }) => {
         confirm={i18n.t('messages:details.remove')}
       />
 
-      <Dialog open={adding} onClose={() => { setAdding(false); }} fullWidth maxWidth="xs" aria-labelledby="chat-add-title">
-        <DialogTitle id="chat-add-title">{i18n.t('messages:details.addTitle')}</DialogTitle>
-        <DialogContent>
-          {chat.direct &&
-            <Typography variant="body2" color="textSecondary">
-              {i18n.t('messages:details.addNew')}
-            </Typography>}
-          <Box sx={{ pt: 1 }}>
-            <NodesField
-              label={i18n.t('messages:write.to')}
-              namespaces={['people']}
-              max={room}
-              value={chosen}
-              onChange={(nodes) => {
-                const inside = new Set([
-                  viewer.id,
-                  ...(chat.followers || []).map((f) => { return f.id; }),
-                ]);
-                setChosen(nodes.filter((node) => { return !inside.has(node.id); }));
-              }}
-            />
-          </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button fullWidth onClick={() => { setAdding(false); }}>{i18n.t('actions:cancel')}</Button>
-          <Button fullWidth variant="contained" disabled={chosen.length === 0} onClick={add}>
-            {i18n.t(chat.direct ? 'messages:write.chat' : 'messages:details.add')}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <NewChat
+        chat={chat}
+        open={adding}
+        onClose={() => { setAdding(false); }}
+        onAdded={onChange}
+      />
     </Dialog>
   );
 };

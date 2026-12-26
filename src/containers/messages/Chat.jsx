@@ -11,7 +11,9 @@ import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
+import AddPersonIcon from '@mui/icons-material/PersonAddAlt1Outlined';
 import BackIcon from '@mui/icons-material/ArrowBack';
 import DetailsIcon from '@mui/icons-material/InfoOutlined';
 import GroupsIcon from '@mui/icons-material/GroupsOutlined';
@@ -25,6 +27,7 @@ import Details from './Details';
 import GroupAsk from './GroupAsk';
 import GroupCard from './GroupCard';
 import Message from './Message';
+import NewChat from './NewChat';
 import DialogConfirm from '../../components/DialogConfirm';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import Progress from '../../components/Progress';
@@ -49,7 +52,9 @@ const refusalOf = (error) => {
 // One chat: who it is with at the top, its messages from the bottom up,
 // and the line to write in at the foot. A request has Decline and Accept
 // in the line's place. `onBack` is the way back to the list, on a mobile.
-const Chat = ({ id, onBack = null, onGone }) => {
+const Chat = ({
+  id, onBack = null, onGone, onBackOnList = () => {},
+}) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });
   const [chat, setChat] = useState(null);
@@ -171,8 +176,11 @@ const Chat = ({ id, onBack = null, onGone }) => {
         }
         return [data, ...held].sort((a, b) => { return b.id - a.id; });
       });
-      if (chat && chat.state === 'request') {
+      // Answered, or written in again after leaving: in the chat, and on
+      // the list, again.
+      if (chat && chat.state !== 'accepted') {
         readChat();
+        onBackOnList();
       }
       beats.current.start();
     }).catch((error) => {
@@ -248,6 +256,11 @@ const Chat = ({ id, onBack = null, onGone }) => {
     `@${other.alias}` :
     i18n.t('messages:followers', { count: people.length + 1 });
   const mayAskGroup = admin && !chat.direct && !chat.group && !isRequest;
+  // Adding people is on the bar, where it is seen: with a chat of two, a
+  // new chat; with more, theirs to do who are its admins, while there is
+  // room.
+  const mayAdd = chat.state === 'accepted' && !chat.group &&
+    (chat.direct || (admin && messages.peopleOf(chat).length + 1 < messages.MOST));
 
   return (
     <Box sx={{
@@ -277,6 +290,12 @@ const Chat = ({ id, onBack = null, onGone }) => {
             <Typography variant="body2" color="textSecondary" noWrap>{subheader}</Typography>
           </Box>
         </ButtonBase>
+        {mayAdd &&
+          <Tooltip title={i18n.t('messages:details.add')}>
+            <IconButton aria-label={i18n.t('messages:details.add')} onClick={() => { setOpen('add'); }}>
+              <AddPersonIcon />
+            </IconButton>
+          </Tooltip>}
         <IconButton
           aria-label={i18n.t('actions:more')}
           aria-haspopup="menu"
@@ -389,6 +408,20 @@ const Chat = ({ id, onBack = null, onGone }) => {
         <Composer key={id} onSend={send} autoFocus={!onBack} />
       )}
 
+      {mayAdd &&
+        <NewChat
+          chat={chat}
+          open={open === 'add'}
+          onClose={() => { setOpen(''); }}
+          onAdded={(now) => {
+            if (now) {
+              setChat(now);
+            } else {
+              readChat();
+            }
+            newest().catch(() => {});
+          }}
+        />}
       {open === 'details' &&
         <Details
           chat={chat}
@@ -438,6 +471,9 @@ Chat.propTypes = {
   onBack: PropTypes.func,
   // The chat is gone from the viewer's list: left, or declined.
   onGone: PropTypes.func.isRequired,
+  // The chat is on the viewer's list again: a request answered, or a chat
+  // of two left and written in again.
+  onBackOnList: PropTypes.func,
 };
 
 export default Chat;

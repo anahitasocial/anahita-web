@@ -29,6 +29,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   begins. New message chooses people, then Chat; Add people in a chat of
   two begins a new chat. A session from before messages says to sign in
   again.
+- Messages: there is one chat between two people, always. Leaving it
+  takes it off your list and keeps its history: their name opens it
+  again, and writing in it puts it back. Back in a chat always goes to
+  the list, however the chat was opened.
+- Messages: the people you follow are listed under your chats, always,
+  those you have a chat with left out. Add people is on a chat's bar,
+  beside its menu, and chooses among the people you follow, as New
+  message does.
 
 ## v1.16.0 Birth, 2026-12-24
 
