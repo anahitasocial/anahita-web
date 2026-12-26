@@ -69,17 +69,11 @@ const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
             // the line under a conversation is.
             sx: {
               borderRadius: 3,
-              alignItems: 'flex-end',
               bgcolor: 'action.hover',
               '& fieldset': { border: 'none' },
             },
             endAdornment: (
-              <InputAdornment
-                position="end"
-                sx={{
-                  alignSelf: 'flex-end', height: 'auto', maxHeight: 'none', mb: 0.25, gap: 1,
-                }}
-              >
+              <InputAdornment position="end" sx={{ gap: 1 }}>
                 {left <= SHOW_LEFT &&
                   <Typography
                     variant="caption"
