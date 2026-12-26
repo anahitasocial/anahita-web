@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import moment from 'moment';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
+import MessageMenu from './MessageMenu';
+import Reactions from './Reactions';
 import SharedPost from './SharedPost';
 import messages from '../../utils/messages';
 import i18n from '../../languages';
@@ -49,12 +50,79 @@ Words.propTypes = {
   text: PropTypes.string.isRequired,
 };
 
+// The message another answers, at the top of its bubble: who wrote it and
+// a line or two of it, cut with an ellipsis (the user, 2026-12-26); or,
+// when the reader cannot read it any more, a line that says so. Tapped,
+// the chat goes to it, if it is loaded.
+const Quote = ({ quote, name, mine, onOpen }) => {
+  return (
+    <Box
+      component="span"
+      role={quote.gone ? undefined : 'button'}
+      tabIndex={quote.gone ? undefined : 0}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (!quote.gone) {
+          onOpen(quote.id);
+        }
+      }}
+      sx={{
+        display: 'block',
+        mb: 0.5,
+        pl: 1,
+        borderLeft: 3,
+        borderColor: mine ? 'primary.contrastText' : 'primary.main',
+        opacity: 0.85,
+        cursor: quote.gone ? 'default' : 'pointer',
+      }}
+    >
+      {quote.gone ?
+        <Typography variant="body2" component="span" sx={{ fontStyle: 'italic', display: 'block' }}>
+          {i18n.t('messages:chat.quoteGone')}
+        </Typography> :
+        <>
+          <Typography variant="caption" component="span" sx={{ fontWeight: 'fontWeightBold', display: 'block' }}>
+            {name}
+          </Typography>
+          <Typography
+            variant="body2"
+            component="span"
+            dir="auto"
+            sx={{
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {quote.text || (quote.post ? i18n.t('messages:chat.sharedPost') : '')}
+          </Typography>
+        </>}
+    </Box>
+  );
+};
+
+Quote.propTypes = {
+  quote: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    text: PropTypes.string,
+    post: PropTypes.bool,
+    gone: PropTypes.bool,
+  }).isRequired,
+  name: PropTypes.string,
+  mine: PropTypes.bool.isRequired,
+  onOpen: PropTypes.func.isRequired,
+};
+
 // One message, as a bubble: the viewer's at the right in the primary
 // colour, everybody else's at the left in grey. A run of one person's
 // messages reads as one, its inner corners tighter, the name of who wrote
 // it over its first in a chat of more than two, and the time under its
-// last. Tapped, it shows its time to the minute and what may be done with
-// it, under it, and nothing else moves.
+// last. Tapped, it opens what may be done with it (MessageMenu): when it
+// was sent, a reaction, Reply, Copy text, and Remove, Report or Delete.
+// Its reactions sit under it (Reactions), and the message it answers at
+// its top (Quote).
 const Message = ({
   message,
   mine,
@@ -63,12 +131,18 @@ const Message = ({
   last,
   sending = false,
   sent = false,
-  selected = false,
-  onSelect,
+  viewerId,
+  nameOf,
+  onReact = null,
+  onReply = null,
+  onCopy = null,
+  onOpenQuote = () => {},
   onDelete = null,
   onRemove = null,
   onReport = null,
 }) => {
+  const bubble = useRef(null);
+  const [menu, setMenu] = useState(false);
   const corners = mine ? {
     borderTopRightRadius: first ? ROUND : JOINED,
     borderBottomRightRadius: last ? ROUND : JOINED,
@@ -77,9 +151,18 @@ const Message = ({
     borderBottomLeftRadius: last ? ROUND : JOINED,
   };
   const when = moment(message.createdAt);
+  const reactions = message.reactions || [];
+  const own = reactions.find((reaction) => { return reaction.personId === viewerId; });
+  const kept = message.id > 0;
+  const open = () => {
+    if (kept) {
+      setMenu(true);
+    }
+  };
 
   return (
     <Box
+      id={`message-${message.id}`}
       sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -94,8 +177,10 @@ const Message = ({
         </Typography>}
       {message.text &&
         <ButtonBase
-          onClick={onSelect}
-          aria-expanded={selected}
+          ref={bubble}
+          onClick={open}
+          aria-haspopup="menu"
+          aria-expanded={menu}
           sx={(theme) => {
             return {
               display: 'block',
@@ -113,6 +198,13 @@ const Message = ({
             };
           }}
         >
+          {message.replyTo &&
+            <Quote
+              quote={message.replyTo}
+              name={message.replyTo.authorId ? nameOf(message.replyTo.authorId) : ''}
+              mine={mine}
+              onOpen={onOpenQuote}
+            />}
           <Typography
             variant="body1"
             component="span"
@@ -124,43 +216,49 @@ const Message = ({
         </ButtonBase>}
       {message.post &&
         <Box
+          ref={message.text ? undefined : bubble}
           sx={{ mt: message.text ? 0.5 : 0, maxWidth: 'min(75%, 320px)', width: 320 }}
-          onClick={!message.text ? onSelect : undefined}
+          onClick={!message.text ? open : undefined}
         >
           <SharedPost post={message.post} />
         </Box>}
-      {(selected || (last && !sending)) &&
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1,
-            flexDirection: mine ? 'row-reverse' : 'row',
-            px: 2,
-            mt: 0.25,
-          }}
+      <Reactions
+        reactions={reactions}
+        viewerId={viewerId}
+        nameOf={nameOf}
+        mine={mine}
+        onUnreact={onReact && own ? () => { onReact(null); } : null}
+      />
+      {last && !sending &&
+        <Typography
+          variant="caption"
+          color="textSecondary"
+          component="time"
+          dateTime={when.toISOString()}
+          sx={{ px: 2, mt: 0.25 }}
         >
-          <Typography variant="caption" color="textSecondary" component="time" dateTime={when.toISOString()}>
-            {sent && !selected && `${i18n.t('messages:chat.sent')} · `}
-            {selected ? when.format('llll') : when.format('LT')}
-          </Typography>
-          {selected && onDelete &&
-            <Button size="small" color="error" onClick={onDelete} sx={{ minWidth: 0, py: 0 }}>
-              {i18n.t('messages:chat.delete')}
-            </Button>}
-          {selected && onRemove &&
-            <Button size="small" onClick={onRemove} sx={{ minWidth: 0, py: 0 }}>
-              {i18n.t('messages:chat.remove')}
-            </Button>}
-          {selected && onReport &&
-            <Button size="small" onClick={onReport} sx={{ minWidth: 0, py: 0 }}>
-              {i18n.t('messages:chat.report')}
-            </Button>}
-        </Box>}
+          {sent && `${i18n.t('messages:chat.sent')} · `}
+          {when.format('LT')}
+        </Typography>}
       {sending && last &&
         <Typography variant="caption" color="textSecondary" sx={{ px: 2, mt: 0.25 }}>
           {i18n.t('messages:chat.sending')}
         </Typography>}
+      {kept &&
+        <MessageMenu
+          anchorEl={bubble.current}
+          open={menu}
+          onClose={() => { setMenu(false); }}
+          createdAt={message.createdAt}
+          side={mine ? 'right' : 'left'}
+          mine={own ? own.emoji : ''}
+          onReact={onReact}
+          onReply={onReply}
+          onCopy={message.text ? onCopy : null}
+          onRemove={onRemove}
+          onReport={onReport}
+          onDelete={onDelete}
+        />}
     </Box>
   );
 };
@@ -171,6 +269,8 @@ Message.propTypes = {
     text: PropTypes.string,
     post: PropTypes.object,
     createdAt: PropTypes.string,
+    replyTo: PropTypes.object,
+    reactions: PropTypes.array,
   }).isRequired,
   mine: PropTypes.bool.isRequired,
   author: PropTypes.string,
@@ -180,8 +280,15 @@ Message.propTypes = {
   // One's own newest message, the chat's newest too, kept by the server:
   // Sent before its time. Whether it was read is never told.
   sent: PropTypes.bool,
-  selected: PropTypes.bool,
-  onSelect: PropTypes.func.isRequired,
+  viewerId: PropTypes.number.isRequired,
+  // The name of somebody in the chat, by their id.
+  nameOf: PropTypes.func.isRequired,
+  // Given an emoji, or null to take the viewer's reaction off.
+  onReact: PropTypes.func,
+  onReply: PropTypes.func,
+  onCopy: PropTypes.func,
+  // Given the id of a message quoted: the chat goes to it.
+  onOpenQuote: PropTypes.func,
   onDelete: PropTypes.func,
   // Somebody else's: out of the viewer's own view, the others still see it.
   onRemove: PropTypes.func,

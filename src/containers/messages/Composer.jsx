@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
+import EmojiIcon from '@mui/icons-material/InsertEmoticonOutlined';
 import SendIcon from '@mui/icons-material/Send';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import EmojiPicker from '../../components/EmojiPicker';
 import HashtagSuggestions from '../../components/HashtagSuggestions';
 import useTextareaHashtags from '../media/Composer/useHashtagSuggestions';
 import sendOnEnter from '../../utils/sendOnEnter';
@@ -30,16 +33,50 @@ const NOBODY = [];
 //
 // In a chat of several, an @ offers its `people` to mention, and only them
 // (row 123): the posts' own list, as a reply has it.
+//
+// Answering a message (`reply`), who wrote it and a line of it show over
+// the line, with a way to stop. On a desktop, an emoji button beside send
+// opens standard emojis to put in where the caret is; a mobile has its
+// keyboard's (the user, 2026-12-26).
 const Composer = ({
-  onSend, autoFocus = false, disabled = false, people = undefined,
+  onSend,
+  autoFocus = false,
+  disabled = false,
+  people = undefined,
+  reply = null,
+  onCancelReply = () => {},
 }) => {
   const [text, setText] = useState('');
+  const emojiButton = useRef(null);
+  const [picking, setPicking] = useState(false);
   const left = MAX_LENGTH - text.length;
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const mentions = useTextareaHashtags({
     value: text, onChange: setText, mobile, people: people || NOBODY,
   });
   const { onKeyDown: keyForMentions, ...mentionHandlers } = mentions.handlers;
+
+  // Answering: the caret goes to the line.
+  useEffect(() => {
+    if (reply && mentions.inputRef.current) {
+      mentions.inputRef.current.focus();
+    }
+  }, [reply]);
+
+  // An emoji where the caret is, and the caret after it.
+  const putEmoji = (emoji) => {
+    const input = mentions.inputRef.current;
+    const at = input && input.selectionStart !== null ? input.selectionStart : text.length;
+    const end = input && input.selectionEnd !== null ? input.selectionEnd : at;
+    setText(`${text.slice(0, at)}${emoji}${text.slice(end)}`);
+    const caret = at + emoji.length;
+    window.requestAnimationFrame(() => {
+      if (input) {
+        input.focus();
+        input.setSelectionRange(caret, caret);
+      }
+    });
+  };
 
   const send = () => {
     const words = text.trim();
@@ -58,6 +95,28 @@ const Composer = ({
       px: 2, py: 1, borderTop: 1, borderColor: 'divider', bgcolor: 'background.paper',
     }}
     >
+      {reply &&
+        <Box sx={{
+          display: 'flex', alignItems: 'center', gap: 1, mb: 1, pl: 1, borderLeft: 3, borderColor: 'primary.main',
+        }}
+        >
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography variant="caption" component="p" sx={{ fontWeight: 'fontWeightBold' }}>
+              {i18n.t('messages:chat.replyingTo', { name: reply.name })}
+            </Typography>
+            <Typography variant="body2" color="textSecondary" noWrap>
+              {reply.text || (reply.post ? i18n.t('messages:chat.sharedPost') : '')}
+            </Typography>
+          </Box>
+          <IconButton
+            size="small"
+            aria-label={i18n.t('messages:chat.cancelReply')}
+            title={i18n.t('messages:chat.cancelReply')}
+            onClick={onCancelReply}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Box>}
       <TextField
         fullWidth
         multiline
@@ -102,6 +161,18 @@ const Composer = ({
                   >
                     {left}
                   </Typography>}
+                {!mobile &&
+                  <IconButton
+                    ref={emojiButton}
+                    size="small"
+                    aria-label={i18n.t('messages:chat.emoji')}
+                    title={i18n.t('messages:chat.emoji')}
+                    disabled={disabled}
+                    onClick={() => { setPicking(true); }}
+                    onMouseDown={(event) => { event.preventDefault(); }}
+                  >
+                    <EmojiIcon fontSize="small" />
+                  </IconButton>}
                 <IconButton
                   edge="end"
                   size="small"
@@ -119,6 +190,13 @@ const Composer = ({
         }}
       />
       <HashtagSuggestions {...mentions.overlay} />
+      {!mobile &&
+        <EmojiPicker
+          anchorEl={emojiButton.current}
+          open={picking}
+          onClose={() => { setPicking(false); }}
+          onPick={putEmoji}
+        />}
     </Box>
   );
 };
@@ -130,6 +208,14 @@ Composer.propTypes = {
   disabled: PropTypes.bool,
   // Who an @ offers, in a chat of several: people as the API sends them.
   people: PropTypes.arrayOf(PropTypes.object),
+  // The message being answered: who wrote it, its words, whether it
+  // shares a post.
+  reply: PropTypes.shape({
+    name: PropTypes.string,
+    text: PropTypes.string,
+    post: PropTypes.bool,
+  }),
+  onCancelReply: PropTypes.func,
 };
 
 export default Composer;

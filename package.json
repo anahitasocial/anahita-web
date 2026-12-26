@@ -85,7 +85,8 @@
     "remark-gfm": "^4.0.1",
     "slugify": "^1.6.9",
     "striptags": "^3.2.0",
-    "tss-react": "^4.9.21"
+    "tss-react": "^4.9.21",
+    "unicode-emoji-json": "0.9.0"
   },
   "scripts": {
     "start": "vite",

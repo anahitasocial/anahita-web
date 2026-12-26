@@ -2137,13 +2137,30 @@ wrote what, how messages are run together, is `utils/messages.js`.
    (`linkParts`, given their alias), and the bell says who and in which
    chat (`chat_mention`, its object a `chat`, linked to `/messages/{id}`
    by `utils/node.js` `getURL`).
-6. **A request**: somebody the viewer's setting does not let write to them
+
+   On a desktop, an emoji button beside send opens
+   `components/EmojiPicker.jsx`: standard emojis from `unicode-emoji-json`
+   (Unicode's own list, MIT), loaded the first time it opens, by group or
+   by their English names, without those newer than Unicode 15.1 that many
+   devices cannot draw yet; no emojis of a server's own (the user,
+   2026-12-26). A mobile has its keyboard's.
+6. **A message tapped** opens `MessageMenu.jsx` at its bubble: when it was
+   sent, five reactions a tap away (`QUICK`), any other emoji behind +,
+   then Reply, Copy text, and Remove and Report for somebody else's or
+   Delete, last and in red, for one's own. One reaction each, the same
+   again taking it off, shown at once and kept by `api.messages.react`.
+   Under the bubble `Reactions.jsx` shows a few of them and how many;
+   tapped, who reacted with what, one's own to take off. A reply quotes
+   the message at the top of its bubble, two lines at most and cut with
+   an ellipsis, or "Original message unavailable"; tapped, the chat goes
+   to it. Answering shows a line over the Composer with a way to stop.
+7. **A request**: somebody the viewer's setting does not let write to them
    at once sends a request. The chat shows what they wrote, with Decline
    and Accept under it; declining tells nobody. Back, on a mobile and
    below two panes, always goes to the list, however the chat was opened.
    Leaving a chat of two only takes it off the list: opened again from
    the person it has its history, and writing in it puts it back.
-7. **Details** (`Details.jsx`), from the chat's header: the chat's photo
+8. **Details** (`Details.jsx`), from the chat's header: the chat's photo
    and name, for its admins to change; its followers, each with Make
    admin, Remove as admin and Remove for an admin; Add people, also on the
    chat's bar beside its ⋮, for a chat of two and for a chat's admins; the
@@ -2152,7 +2169,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
    anew or ended. Leave is in the chat's ⋮, in red, last; in a chat of two
    it is Archive, not red and not asked, for the chat comes back when
    either writes.
-8. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
+9. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
    with one person, the chat of two there is between them
    (`GET /messages/chats?with=`); otherwise, or with several, a chat not
    begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is, which
@@ -2165,16 +2182,16 @@ wrote what, how messages are run together, is `utils/messages.js`.
    chat of several, Add adds them, a line saying they will see only what
    is written from then on (the server keeps what came before from them). A chat is named
    afterwards, in Details.
-9. **Reporting** a message opens the report dialog with the message; the
+10. **Reporting** a message opens the report dialog with the message; the
    server sends the administrators the messages around it
    (`ReportDialog.jsx`, `messages: { chatId, ids }`).
-10. **Settings › Privacy › Messages** (`actors/Settings/Messages.jsx`), on
+11. **Settings › Privacy › Messages** (`actors/Settings/Messages.jsx`), on
     a person's own settings: who can message them (People you follow, the
     default; People you follow and your followers; Anyone on this server;
     Nobody) and whether their messages are in the data download of
     somebody in a chat with them, off by default. Each is saved as it is
     chosen.
-11. **Send in a message**, in the share dialog, sends a post to recent
+12. **Send in a message**, in the share dialog, sends a post to recent
     chats or to people, with a line if one likes (`Send.jsx`). See
     *Sharing*.
 

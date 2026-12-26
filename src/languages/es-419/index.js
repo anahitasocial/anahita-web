@@ -9,6 +9,7 @@ import social from './social';
 import feed from './feed';
 import customFeeds from './customFeeds';
 import share from './share';
+import emoji from './emoji';
 import messages from './messages';
 import colours from './colours';
 import linkPreviews from './linkPreviews';
@@ -73,6 +74,7 @@ export default {
   feed,
   customFeeds,
   share,
+  emoji,
   messages,
   colours,
   linkPreviews,

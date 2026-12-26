@@ -56,6 +56,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   the chat, and only them; whoever is mentioned sees their name in bold,
   and the bell says who mentioned them and in which chat, never the
   words. Settings › Notifications has "Mentions in chats" to turn it off.
+- Messages: tap a message to react with an emoji, from a row of five or
+  any other behind +, to reply to it, quoted above yours and cut short,
+  or to copy its text; Remove, Report and Delete are there too. On a
+  desktop, an emoji button beside send opens standard emojis to write
+  with.
 
 ## v1.16.0 Birth, 2026-12-24
 

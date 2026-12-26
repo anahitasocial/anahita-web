@@ -64,7 +64,8 @@ const Chat = ({
   const [list, setList] = useState([]);
   const [hasMore, setHasMore] = useState(false);
   const [pending, setPending] = useState([]);
-  const [selected, setSelected] = useState(0);
+  // The message being answered: quoted over the line one writes in.
+  const [replyTo, setReplyTo] = useState(null);
   const [menuAt, setMenuAt] = useState(null);
   const [open, setOpen] = useState('');
   const [toDelete, setToDelete] = useState(null);
@@ -124,7 +125,7 @@ const Chat = ({
     setNotFound(false);
     setList([]);
     setPending([]);
-    setSelected(0);
+    setReplyTo(null);
     lastRead.current = 0;
     readChat();
     newest().catch(() => {});
@@ -171,14 +172,22 @@ const Chat = ({
 
   const send = (text) => {
     const key = Date.now();
+    const answering = replyTo;
+    setReplyTo(null);
     setPending((now) => {
       return [{
-        id: -key, authorId: viewer.id, text, createdAt: new Date().toISOString(),
+        id: -key,
+        authorId: viewer.id,
+        text,
+        createdAt: new Date().toISOString(),
+        replyTo: answering ? {
+          id: answering.id, authorId: answering.authorId, text: answering.text, post: Boolean(answering.post),
+        } : undefined,
       }, ...now];
     });
     // Answered: what was new is no longer.
     setReadAt(Number.POSITIVE_INFINITY);
-    return api.messages.addMessage(id, { text }).then(({ data }) => {
+    return api.messages.addMessage(id, { text, replyTo: answering ? answering.id : undefined }).then(({ data }) => {
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
           return held;
@@ -231,10 +240,55 @@ const Chat = ({
     });
   };
 
+  // The viewer's one reaction, shown at once, then kept; as it was, if
+  // it could not be.
+  const react = (message, emoji) => {
+    const others = (message.reactions || []).filter((r) => { return r.personId !== viewer.id; });
+    const reactions = emoji ? [...others, { personId: viewer.id, emoji }] : others;
+    const put = (list2) => {
+      setList((held) => {
+        return held.map((m) => { return m.id === message.id ? { ...m, reactions: list2 } : m; });
+      });
+    };
+    put(reactions);
+    const request = emoji ?
+      api.messages.react(id, message.id, emoji) :
+      api.messages.unreact(id, message.id);
+    request.catch(() => {
+      put(message.reactions || []);
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    });
+  };
+
+  const copy = (message) => {
+    navigator.clipboard.writeText(message.text).then(() => {
+      dispatch(actions.app.alert.success(i18n.t('messages:chat.copied')));
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    });
+  };
+
+  // A message quoted, if it is loaded: brought into view.
+  const openQuote = (messageId) => {
+    const element = document.getElementById(`message-${messageId}`);
+    if (element) {
+      element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  };
+
+  // Somebody in the chat by their id, as their name: "You" for the
+  // viewer.
+  const nameOf = (personId) => {
+    if (personId === viewer.id) {
+      return i18n.t('messages:chat.you');
+    }
+    const person = ((chat && chat.followers) || []).find((f) => { return f.id === personId; });
+    return person ? (person.name || person.alias) : i18n.t('actor:unknown');
+  };
+
   const deleteMessage = (message) => {
     api.messages.deleteMessage(id, message.id).then(() => {
       setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
-      setSelected(0);
       dispatch(actions.app.alert.success(i18n.t('messages:chat.deleted')));
     }).catch(() => {
       dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
@@ -244,7 +298,6 @@ const Chat = ({
   const removeMessage = (message) => {
     api.messages.removeMessage(id, message.id).then(() => {
       setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
-      setSelected(0);
       dispatch(actions.app.alert.success(i18n.t('messages:chat.removed')));
     }).catch(() => {
       dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
@@ -410,10 +463,12 @@ const Chat = ({
                 last={item.last}
                 sending={message.id < 0}
                 sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
-                selected={selected === message.id}
-                onSelect={() => {
-                  setSelected((now) => { return now === message.id ? 0 : message.id; });
-                }}
+                viewerId={viewer.id}
+                nameOf={nameOf}
+                onReact={!isRequest ? (emoji) => { react(message, emoji); } : null}
+                onReply={!isRequest ? () => { setReplyTo(message); } : null}
+                onCopy={() => { copy(message); }}
+                onOpenQuote={openQuote}
                 onDelete={mine && message.id > 0 ? () => { setToDelete(message); } : null}
                 onRemove={!mine ? () => { setToRemove(message); } : null}
                 onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
@@ -446,7 +501,14 @@ const Chat = ({
           </Box>
         </Box>
       ) : (
-        <Composer key={id} onSend={send} autoFocus={!onBack} people={mentionable} />
+        <Composer
+          key={id}
+          onSend={send}
+          autoFocus={!onBack}
+          people={mentionable}
+          reply={replyTo ? { name: nameOf(replyTo.authorId), text: replyTo.text, post: Boolean(replyTo.post) } : null}
+          onCancelReply={() => { setReplyTo(null); }}
+        />
       )}
 
       {mayAdd &&
