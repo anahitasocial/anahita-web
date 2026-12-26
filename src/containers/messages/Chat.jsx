@@ -291,7 +291,7 @@ const Chat = ({
       <Box
         component="header"
         sx={{
-          display: 'flex', alignItems: 'center', gap: 1, px: 1, py: 1, borderBottom: 1, borderColor: 'divider', minHeight: 64,
+          display: 'flex', alignItems: 'center', gap: 1, px: 1, borderBottom: 1, borderColor: 'divider', height: messages.HEADER_HEIGHT, flexShrink: 0,
         }}
       >
         {onBack &&

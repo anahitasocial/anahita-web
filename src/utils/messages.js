@@ -269,10 +269,16 @@ const isMissingScope = (error) => {
     response.data.error === 'insufficient_scope');
 };
 
+// The height of the bar at the top of the list and of a chat, its line
+// under it included, so that the two meet as one bar across the card: a
+// chat's 48-pixel picture with 12 pixels above and below.
+const HEADER_HEIGHT = 73;
+
 // A chat has ten people at most, the viewer among them (message-service).
 const MOST = 10;
 
 export default {
+  HEADER_HEIGHT,
   MOST,
   RUN_GAP_MINUTES,
   draftOf,

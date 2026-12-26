@@ -49,6 +49,7 @@ export default {
     left: 'Du hast den Chat verlassen.',
     notFound: 'Diesen Chat gibt es nicht, oder du bist nicht mehr darin.',
     encrypted: 'Auf diesem Server verschlüsselt gespeichert, aber nicht Ende-zu-Ende: Die Menschen, die ihn betreiben, könnten diese Nachrichten lesen.',
+    send: 'Senden',
     placeholder: 'Nachricht',
     tooLong: '{{count}} Zeichen zu viel',
     notSent: 'Deine Nachricht wurde nicht gesendet.',

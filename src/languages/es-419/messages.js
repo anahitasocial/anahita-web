@@ -49,6 +49,7 @@ export default {
     left: 'Saliste del chat.',
     notFound: 'Este chat no existe o ya no estás en él.',
     encrypted: 'Se guardan cifrados en este servidor, pero no de extremo a extremo: las personas que lo administran podrían leer estos mensajes.',
+    send: 'Enviar',
     placeholder: 'Mensaje',
     tooLong: '{{count}} caracteres de más',
     notSent: 'Tu mensaje no se envió.',

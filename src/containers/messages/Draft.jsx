@@ -62,10 +62,10 @@ const Draft = ({ people, onBack = null, onMade }) => {
           alignItems: 'center',
           gap: 1,
           px: 1,
-          py: 1,
           borderBottom: 1,
           borderColor: 'divider',
-          minHeight: 64,
+          height: messages.HEADER_HEIGHT,
+          flexShrink: 0,
         }}
       >
         {onBack &&

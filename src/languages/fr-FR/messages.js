@@ -49,6 +49,7 @@ export default {
     left: 'Vous avez quitté la discussion.',
     notFound: 'Cette discussion n’existe pas, ou vous n’en faites plus partie.',
     encrypted: 'Chiffrés sur ce serveur, mais pas de bout en bout : les personnes qui le gèrent pourraient lire ces messages.',
+    send: 'Envoyer',
     placeholder: 'Message',
     tooLong: '{{count}} caractères de trop',
     notSent: 'Votre message n’a pas été envoyé.',

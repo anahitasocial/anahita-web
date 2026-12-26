@@ -50,6 +50,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   of a chat says the people who run the server could read its messages,
   with an (i) that says exactly who. Needs Anahita Services with the
   `message_removals` migration.
+- Messages: a send button inside the line you write in, beside Enter. The
+  bar over the list of chats is as tall as a chat's, as one bar across.
 
 ## v1.16.0 Birth, 2026-12-24
 

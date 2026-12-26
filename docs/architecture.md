@@ -2092,7 +2092,9 @@ wrote what, how messages are run together, is `utils/messages.js`.
    height of the window; below it, the list or the chat. On a mobile an
    open chat is full screen, over the bars, and keeps above the keyboard
    (`media/Composer/useKeyboardRoom.js`).
-3. **The list** (`ChatList.jsx`): a chat's picture (the other person's
+3. **The list** (`ChatList.jsx`), its bar as tall as a chat's beside it,
+   with the same line under it (`utils/messages.js#HEADER_HEIGHT`): a
+   chat's picture (the other person's
    photo, the chat's photo, or two photos overlapping), its title (its
    name; the other person's name; or first names, "Worf, Jadzia and 2
    more"), the latest message and when, and a dot when unread. Requests
@@ -2124,8 +2126,11 @@ wrote what, how messages are run together, is `utils/messages.js`.
    is the chat's newest, says Sent before its time; whether it was read is
    never shown (Nobody is tracked).
 5. **Writing** (`Composer.jsx`) is one line that grows to six, and sends
-   on Enter, Shift and Enter a new line, with no send button; how much is
-   left shows near the 1,000 characters a message may have.
+   on Enter, Shift and Enter a new line, or with the send button inside
+   the line at its end, quiet until there is something to send: unlike a
+   reply (AGENTS.md, rule 10), as every app for messages has it (the user,
+   2026-12-26). How much is left shows near the 1,000 characters a message
+   may have.
 6. **A request**: somebody the viewer's setting does not let write to them
    at once sends a request. The chat shows what they wrote, with Decline
    and Accept under it; declining tells nobody. Back, on a mobile and

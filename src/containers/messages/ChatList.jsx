@@ -174,8 +174,17 @@ const ChatList = ({
     return messages.peopleOf(chat).map((person) => { return person.id; });
   });
 
+  // As tall as a chat's bar beside it, with the same line under it.
+  const bar = {
+    height: messages.HEADER_HEIGHT,
+    py: 0,
+    borderBottom: 1,
+    borderColor: 'divider',
+    '& .MuiCardHeader-action': { alignSelf: 'center', m: 0 },
+  };
   const header = requests ? (
     <CardHeader
+      sx={bar}
       avatar={
         <IconButton component={Link} to="/messages" edge="start" aria-label={i18n.t('messages:back')}>
           <BackIcon />
@@ -186,6 +195,7 @@ const ChatList = ({
     />
   ) : (
     <CardHeader
+      sx={bar}
       title={i18n.t('messages:title')}
       slotProps={{ title: { variant: 'h6', component: 'h1' } }}
       action={

@@ -49,6 +49,7 @@ export default {
     left: 'Você saiu do chat.',
     notFound: 'Este chat não existe, ou você não está mais nele.',
     encrypted: 'Guardado com criptografia neste servidor, mas não de ponta a ponta: as pessoas que o mantêm poderiam ler estas mensagens.',
+    send: 'Enviar',
     placeholder: 'Mensagem',
     tooLong: '{{count}} caracteres a mais',
     notSent: 'Sua mensagem não foi enviada.',

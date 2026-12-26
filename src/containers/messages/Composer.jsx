@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import SendIcon from '@mui/icons-material/Send';
 
 import sendOnEnter from '../../utils/sendOnEnter';
 import i18n from '../../languages';
@@ -15,9 +17,11 @@ const SHOW_LEFT = 100;
 
 // Where a message is written: one line that grows as it is written, and
 // sends on Enter, on a touch screen too, with Shift and Enter for a new
-// line, as a reply does (AGENTS.md, The interface, rule 10). No button
-// beside it. How much is left shows only near the end, inside the line, so
-// nothing below it moves.
+// line, as a reply does (AGENTS.md, The interface, rule 10). Unlike a
+// reply, it has a send button inside the line, at its end, as every app
+// for messages has (the user, 2026-12-26), quiet until there is something
+// to send. How much is left shows only near the end, beside it, so nothing
+// below it moves.
 const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
   const [text, setText] = useState('');
   const left = MAX_LENGTH - text.length;
@@ -69,18 +73,35 @@ const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
               bgcolor: 'action.hover',
               '& fieldset': { border: 'none' },
             },
-            endAdornment: left <= SHOW_LEFT ? (
-              <InputAdornment position="end" sx={{ alignSelf: 'flex-end', mb: 1 }}>
-                <Typography
-                  variant="caption"
-                  color={left < 0 ? 'error' : 'textSecondary'}
-                  aria-live="polite"
-                  aria-label={left < 0 ? i18n.t('messages:chat.tooLong', { count: -left }) : undefined}
+            endAdornment: (
+              <InputAdornment
+                position="end"
+                sx={{
+                  alignSelf: 'flex-end', height: 'auto', maxHeight: 'none', mb: 0.25, gap: 1,
+                }}
+              >
+                {left <= SHOW_LEFT &&
+                  <Typography
+                    variant="caption"
+                    color={left < 0 ? 'error' : 'textSecondary'}
+                    aria-live="polite"
+                    aria-label={left < 0 ? i18n.t('messages:chat.tooLong', { count: -left }) : undefined}
+                  >
+                    {left}
+                  </Typography>}
+                <IconButton
+                  edge="end"
+                  size="small"
+                  color="primary"
+                  aria-label={i18n.t('messages:chat.send')}
+                  disabled={!text.trim() || left < 0 || disabled}
+                  onClick={send}
+                  onMouseDown={(event) => { event.preventDefault(); }}
                 >
-                  {left}
-                </Typography>
+                  <SendIcon fontSize="small" />
+                </IconButton>
               </InputAdornment>
-            ) : null,
+            ),
           },
         }}
       />
