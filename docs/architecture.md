@@ -2102,10 +2102,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
    unread; in a chat of two, the other person's handle under it; then the
    latest message, in up to two lines. Requests
    are a row at its top, with how many; + in the header is New message.
-   Infinite scroll. Under the chats, once they are all there, the people
-   on this server the viewer follows and has no chat of two with
-   (`Following.jsx`, `GET /people/?filter=following&oid=`); a tap opens a
-   chat with one.
+   Infinite scroll. Nothing is under the chats: somebody new is found in
+   New message.
    Signed in before messages were offered, the session lacks their scopes
    (403 `insufficient_scope`): the list says to sign in again, with the
    button to.
@@ -2182,14 +2180,20 @@ wrote what, how messages are run together, is `utils/messages.js`.
    its first message makes and the chat replaces. Nothing is made by
    choosing somebody. **New message** (`NewChat.jsx`), as an app for
    messages has it: a line to search for people by name, then Several
-   people, then the people the viewer follows (`Following.jsx`, the
-   viewer's following list, its groups and its people on Bluesky left
-   out). A tap on somebody opens the chat with them. Several people ticks
+   people, then **Suggested** (`useSuggested.js`, `utils/suggested.js`):
+   the people of the viewer's recent chats of two, then those who follow
+   the viewer and are followed back, then the rest of their followers,
+   then the rest of those they follow, each once, with infinite scroll;
+   groups, and those who can't be messaged from where they are, left
+   out. A tap on somebody opens the chat with them. Several people ticks
    up to nine instead, shown as chips under the line, then Chat. What is
-   typed replaces the list with what is found, in place: people here and
-   people from elsewhere kept here (`utils/findNodes.js`, which
-   `NodesField` uses too). Somebody found who can't be messaged is shown
-   all the same, quieter, and says so after their handle
+   typed replaces the list, in place: first the people of Suggested it
+   matches, by name or handle, accents and case aside, then what the
+   server finds, people here and people from elsewhere kept here
+   (`utils/findNodes.js`, which `NodesField` uses too); a whole handle
+   (`@name@server`, or a Bluesky one) is looked up on its server too
+   (`api.federation.lookup`). Somebody found who can't be messaged is
+   shown all the same, quieter, and says so after their handle
    (`PersonRow.jsx`): by where they are (`utils/messages.js#isWritable`),
    or by what the server answers for them (`GET /messages/people/{id}`).
    The dialog keeps its height as somebody types. **Message**, an icon beside
@@ -2237,8 +2241,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
     two, asking the server whether Bluesky lets the viewer's account
     write to them, and never ticks them for Several people
     (`isWritable` with `alone`, `isOnBluesky`). In such a chat a message
-    is removed, one's own too, never deleted; there are no reactions, and
-    nobody is added. When the viewer's own account cannot write there
+    is removed, one's own too, never deleted, and nobody is added.
+    Reactions are Bluesky's own, both ways. When the viewer's own account cannot write there
     (`GET /atproto/settings`: not connected, broken, or without
     `messages`), a line and Settings, which opens the Federated tab, take
     the place of the reply box, and Reply is not offered. The server's

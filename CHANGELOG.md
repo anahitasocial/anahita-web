@@ -16,6 +16,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Messages: a chat's details show what the other person in a chat of two
   says of themselves, and a chat not begun yet opens its details from its
   header too.
+- Messages: New message suggests people, those of recent chats first,
+  then followers followed back, then other followers, then the rest one
+  follows; what is typed narrows it before the server's results, and a
+  whole handle is looked up on its server. The people one follows are no
+  longer listed under the chats.
+- Messages: reactions work in chats on Bluesky too, and reach the
+  fediverse (with Anahita Services from Embryo).
 
 ## v1.17.0 Birth, 2026-12-26
 

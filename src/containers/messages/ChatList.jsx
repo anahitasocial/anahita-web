@@ -20,8 +20,6 @@ import ChevronIcon from '@mui/icons-material/ChevronRight';
 
 import ChatAvatar from './ChatAvatar';
 import NetworkMarks from './NetworkMarks';
-import Following from './Following';
-import useOpenWith from './useOpenWith';
 import actions from '../../actions';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
@@ -125,7 +123,6 @@ ChatRow.propTypes = {
 const ChatList = ({
   requests = false,
   selectedId = 0,
-  draftPersonId = 0,
   scrollId = '',
   onAdd,
   refreshKey = 0,
@@ -139,7 +136,6 @@ const ChatList = ({
   // Signed in before messages were offered: their token lacks the scopes.
   const [needsSignIn, setNeedsSignIn] = useState(false);
   const dispatch = useDispatch();
-  const openWith = useOpenWith();
   const asked = useRef(0);
 
   const load = (start) => {
@@ -185,13 +181,6 @@ const ChatList = ({
       load(0);
     }
   }, [unread.chats, unread.requests, unread.asking, refreshKey]);
-
-  // Under the chats, once they are all there, the people the viewer
-  // follows and has no chat of two with: a tap away from writing to them,
-  // as in an app for messages, however many chats there are.
-  const withChats = chats.filter((chat) => { return chat.direct; }).flatMap((chat) => {
-    return messages.peopleOf(chat).map((person) => { return person.id; });
-  });
 
   // As tall as a chat's bar beside it, with the same line under it.
   const bar = {
@@ -287,13 +276,6 @@ const ChatList = ({
             })}
           </List>
         </InfiniteScroll>}
-      {!isLoading && !hasFailed && !requests && !hasMore &&
-        <Following
-          selectedId={draftPersonId}
-          onChoose={(person) => { openWith([person]); }}
-          scrollId={scrollId}
-          without={withChats}
-        />}
     </Box>
   );
 };
@@ -301,8 +283,6 @@ const ChatList = ({
 ChatList.propTypes = {
   requests: PropTypes.bool,
   selectedId: PropTypes.number,
-  // The person whose chat, not begun yet, is open beside the list.
-  draftPersonId: PropTypes.number,
   scrollId: PropTypes.string,
   onAdd: PropTypes.func.isRequired,
   refreshKey: PropTypes.number,

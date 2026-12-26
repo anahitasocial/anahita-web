@@ -541,7 +541,7 @@ const Chat = ({
                 sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
                 viewerId={viewer.id}
                 nameOf={nameOf}
-                onReact={!isRequest && !onBluesky ? (emoji) => { react(message, emoji); } : null}
+                onReact={!isRequest ? (emoji) => { react(message, emoji); } : null}
                 onReply={!isRequest && mayWrite ? () => { setReplyTo(message); } : null}
                 onCopy={() => { copy(message); }}
                 onOpenQuote={openQuote}

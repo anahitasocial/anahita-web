@@ -16,21 +16,25 @@ import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import ChevronIcon from '@mui/icons-material/ChevronRight';
 import ClearIcon from '@mui/icons-material/Cancel';
 import GroupIcon from '@mui/icons-material/GroupOutlined';
 import SearchIcon from '@mui/icons-material/Search';
+import InfiniteScroll from 'react-infinite-scroll-component';
 
-import Following from './Following';
 import PersonRow from './PersonRow';
 import useOpenWith from './useOpenWith';
+import useSuggested from './useSuggested';
 import ActorAvatar from '../../components/ActorAvatar';
 import ListDialogHeader from '../../components/ListDialogHeader';
 import Progress from '../../components/Progress';
+import federation from '../../utils/federation';
 import findNodes from '../../utils/findNodes';
 import messages from '../../utils/messages';
+import suggested from '../../utils/suggested';
 import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
@@ -39,7 +43,11 @@ const WAIT = 300;
 
 // Choosing whom to write to, as an app for messages has it: a line to
 // search for anybody by name, here or on other servers, and under it the
-// people the viewer follows. A tap on somebody opens the chat of two
+// people suggested (useSuggested): those the viewer chatted with lately,
+// then those they follow who follow them back, their followers, and the
+// rest they follow. Typing narrows the suggestions at once, and what
+// search finds comes after them; a whole handle, @alice@social.example or
+// a Bluesky address, is looked up on its own server. A tap on somebody opens the chat of two
 // there is with them, or a chat not begun yet (useOpenWith); nothing is
 // made until something is written there. New group chat ticks several
 // instead, and Chat opens a chat with them all.
@@ -79,6 +87,12 @@ const NewChat = ({
   const adds = Boolean(chat) && !chat.direct;
   const ticks = group || Boolean(chat);
   const searching = typed.trim().length >= 2;
+  const offers = useSuggested(open);
+  const offered = suggested.order({ ...offers.lists, without: inside });
+  const near = searching ?
+    offered.filter((person) => { return suggested.matches(person, typed); }) : [];
+  const nearIDs = near.map((person) => { return person.id; });
+  const farther = found.filter((person) => { return !nearIDs.includes(person.id); });
 
   useEffect(() => {
     return () => { clearTimeout(timer.current); };
@@ -127,10 +141,21 @@ const NewChat = ({
     const mine = asked.current;
     setIsFinding(true);
     timer.current = setTimeout(() => {
-      findNodes(['people', 'remote'], q).then((nodes) => {
+      // A whole handle is looked up on its own server, as the search page
+      // does; found, they come first.
+      const asking = q.trim();
+      const looked = federation.lookupKind(asking) ?
+        api.federation.lookup(asking)
+          .then(({ data }) => { return data ? [data] : []; })
+          .catch(() => { return []; }) :
+        Promise.resolve([]);
+      Promise.all([looked, findNodes(['people', 'remote'], q)]).then(([handles, named]) => {
         if (mine !== asked.current) {
           return;
         }
+        const nodes = [...handles, ...named.filter((node) => {
+          return !handles.some((one) => { return one.id === node.id; });
+        })];
         // People only, and not those in the chat already.
         const persons = nodes.filter((node) => {
           return typeof node.type === 'string' && node.type.includes('person') && !inside.includes(node.id);
@@ -282,21 +307,57 @@ const NewChat = ({
               </ListItemButton>
             </ListItem>
           </List>}
-        {!searching &&
-          <Following
-            chosen={ticks ? people.map((person) => { return person.id; }) : null}
-            onChoose={choose}
-            scrollId="new-chat-people"
-            without={inside}
-          />}
-        {searching && isFinding && found.length === 0 && <Progress />}
-        {searching && !isFinding && found.length === 0 &&
+        {!searching && offers.isLoading && offered.length === 0 && <Progress />}
+        {!searching && offered.length > 0 &&
+          <InfiniteScroll
+            dataLength={offered.length}
+            next={offers.loadMore}
+            hasMore={offers.hasMore}
+            loader={<Progress key="more" />}
+            scrollableTarget="new-chat-people"
+            style={{ overflow: 'visible' }}
+          >
+            <List
+              disablePadding
+              subheader={
+                <ListSubheader disableSticky sx={{ px: 2, bgcolor: 'transparent', lineHeight: '40px' }}>
+                  {i18n.t('messages:write.suggested')}
+                </ListSubheader>
+              }
+            >
+              {offered.map((person) => {
+                return (
+                  <PersonRow
+                    key={person.id}
+                    person={person}
+                    onChoose={choose}
+                    checked={ticks ? isChosen(person) : null}
+                  />
+                );
+              })}
+            </List>
+          </InfiniteScroll>}
+        {searching && near.length > 0 &&
+          <List disablePadding>
+            {near.map((person) => {
+              return (
+                <PersonRow
+                  key={person.id}
+                  person={person}
+                  onChoose={choose}
+                  checked={ticks ? isChosen(person) : null}
+                />
+              );
+            })}
+          </List>}
+        {searching && isFinding && near.length === 0 && found.length === 0 && <Progress />}
+        {searching && !isFinding && near.length === 0 && found.length === 0 &&
           <Typography variant="body2" color="textSecondary" sx={{ px: 2, py: 3 }}>
             {i18n.t('messages:write.nobody')}
           </Typography>}
-        {searching && found.length > 0 &&
+        {searching && farther.length > 0 &&
           <List disablePadding>
-            {found.map((person) => {
+            {farther.map((person) => {
               return (
                 <PersonRow
                   key={person.id}
