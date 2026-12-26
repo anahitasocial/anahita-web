@@ -121,9 +121,13 @@ export default {
   // Writing to people.
   write: {
     title: 'Nouveau message',
-    to: 'À',
     toHelp: 'Jusqu’à 9 personnes, d’ici ou d’autres serveurs.',
     chat: 'Discuter',
+    search: 'Chercher des personnes',
+    clear: 'Effacer',
+    several: 'Plusieurs personnes',
+    cannot: 'ne reçoit pas de messages',
+    nobody: 'Aucune personne trouvée.',
     failed: 'Votre message n’a pas été envoyé.',
     cannotMessage: 'Une personne choisie n’accepte pas vos messages.',
     notFound: 'Une personne choisie est introuvable.',

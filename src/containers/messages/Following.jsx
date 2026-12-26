@@ -3,15 +3,10 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import Checkbox from '@mui/material/Checkbox';
 import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
 import ListSubheader from '@mui/material/ListSubheader';
 
-import ChatAvatar from './ChatAvatar';
+import PersonRow from './PersonRow';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
 import socialgraph from '../../utils/socialgraph';
@@ -91,33 +86,15 @@ const Following = ({
         }
       >
         {shown.map((person) => {
-          const label = person.name || person.alias;
           return (
-            <ListItem key={person.id} disablePadding>
-              <ListItemButton
-                selected={person.id === selectedId}
-                onClick={() => { onChoose(person); }}
-                sx={{ px: inset }}
-              >
-                <ListItemAvatar>
-                  <ChatAvatar chat={messages.draftOf([person])} />
-                </ListItemAvatar>
-                <ListItemText
-                  primary={label}
-                  secondary={`@${person.alias}`}
-                  slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
-                  sx={{ minWidth: 0 }}
-                />
-                {chosen &&
-                  <Checkbox
-                    edge="end"
-                    tabIndex={-1}
-                    disableRipple
-                    checked={chosen.includes(person.id)}
-                    slotProps={{ input: { 'aria-label': label } }}
-                  />}
-              </ListItemButton>
-            </ListItem>
+            <PersonRow
+              key={person.id}
+              person={person}
+              onChoose={onChoose}
+              checked={chosen ? chosen.includes(person.id) : null}
+              selected={person.id === selectedId}
+              inset={inset}
+            />
           );
         })}
       </List>

@@ -13,6 +13,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - The initials in a small round picture are smaller with it, 40% of
   the circle, everywhere.
+- Messages: each chat in the list shows when beside its title, the other
+  person's handle in a chat of two, and two lines of its latest message.
+- Messages: New message is a line to search for people, Several people,
+  and the people you follow. A tap on somebody opens the chat; Several
+  people ticks up to nine. What is found shows in place, and somebody who
+  can't be messaged is shown all the same and says so.
 
 ### Added
 

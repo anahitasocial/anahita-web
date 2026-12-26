@@ -122,9 +122,13 @@ export default {
   // Writing to people.
   write: {
     title: 'New message',
-    to: 'To',
     toHelp: 'Up to 9 people, here or on other servers.',
     chat: 'Chat',
+    search: 'Search for people',
+    clear: 'Clear',
+    several: 'Several people',
+    cannot: 'can’t be messaged',
+    nobody: 'Nobody found.',
     failed: 'Your message was not sent.',
     cannotMessage: 'Somebody you chose doesn’t take messages from you.',
     notFound: 'Somebody you chose couldn’t be found.',

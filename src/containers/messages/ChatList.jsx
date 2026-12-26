@@ -25,26 +25,31 @@ import useOpenWith from './useOpenWith';
 import actions from '../../actions';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
+import federation from '../../utils/federation';
 import api from '../../api';
 import i18n from '../../languages';
 
 const LIMIT = 30;
 
-// One chat in the list: its picture, what it is called, its newest
-// message in a line, and when. Unread, its title is heavier and a dot
-// sits by the time; nothing else changes. Beside its title, where it
-// reaches beyond this server (NetworkMarks).
+// One chat in the list, as an app for messages has it: its picture; what
+// it is called, with when beside it and where it reaches beyond this
+// server (NetworkMarks); for a chat of two, the other person's handle,
+// so that two of one name can be told apart; and its newest message, in
+// up to two lines. Unread, its title is heavier and a dot sits at the end
+// of the first line; nothing else changes.
 const ChatRow = ({ chat, viewer, selected }) => {
   const when = chat.updatedAt || chat.createdAt;
+  const other = messages.otherOf(chat);
+  const handle = other ? federation.displayHandle(other) : '';
   return (
     <ListItemButton
       component={Link}
       to={`/messages/${chat.id}`}
       selected={selected}
       aria-current={selected ? 'page' : undefined}
-      sx={{ py: 1, gap: 0 }}
+      sx={{ py: 1, gap: 0, alignItems: 'flex-start' }}
     >
-      <ListItemAvatar sx={{ minWidth: 64 }}>
+      <ListItemAvatar sx={{ minWidth: 64, mt: 0.5 }}>
         <ChatAvatar chat={chat} />
       </ListItemAvatar>
       <ListItemText
@@ -55,43 +60,52 @@ const ChatRow = ({ chat, viewer, selected }) => {
               component="span"
               variant="body1"
               noWrap
-              sx={{ minWidth: 0, fontWeight: chat.unread ? 600 : 400 }}
+              sx={{ minWidth: 0, fontWeight: chat.unread ? 600 : 500 }}
             >
               {messages.titleOf(chat)}
             </Typography>
             <NetworkMarks chat={chat} />
-            <Box component="span" sx={{ flexGrow: 1 }} />
             <Typography
               component="span"
-              variant="caption"
-              color={chat.unread ? 'textPrimary' : 'textSecondary'}
+              variant="body2"
+              color="textSecondary"
               sx={{ flexShrink: 0 }}
             >
               {messages.shortWhen(when)}
             </Typography>
-          </Box>
-        }
-        secondary={
-          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography
-              component="span"
-              variant="body2"
-              color={chat.unread ? 'textPrimary' : 'textSecondary'}
-              noWrap
-              sx={{ flexGrow: 1, minWidth: 0 }}
-            >
-              {messages.previewOf(chat, viewer)}
-            </Typography>
+            <Box component="span" sx={{ flexGrow: 1 }} />
             {chat.unread &&
               <Box
                 component="span"
                 role="img"
                 aria-label={i18n.t('messages:unread')}
                 sx={{
-                  width: 8, height: 8, borderRadius: '50%', bgcolor: 'secondary.main', flexShrink: 0,
+                  width: 8, height: 8, borderRadius: '50%', bgcolor: 'secondary.main', flexShrink: 0, alignSelf: 'center',
                 }}
               />}
           </Box>
+        }
+        secondary={
+          <>
+            {handle &&
+              <Typography component="span" variant="body2" color="textSecondary" noWrap sx={{ display: 'block' }}>
+                {handle}
+              </Typography>}
+            <Typography
+              component="span"
+              variant="body2"
+              color={chat.unread ? 'textPrimary' : 'textSecondary'}
+              sx={{
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                overflowWrap: 'anywhere',
+              }}
+            >
+              {messages.previewOf(chat, viewer)}
+            </Typography>
+          </>
         }
         slotProps={{ secondary: { component: 'span' } }}
       />

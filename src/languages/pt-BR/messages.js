@@ -121,9 +121,13 @@ export default {
   // Escrever para pessoas.
   write: {
     title: 'Nova mensagem',
-    to: 'Para',
     toHelp: 'Até 9 pessoas, daqui ou de outros servidores.',
     chat: 'Conversar',
+    search: 'Pesquisar pessoas',
+    clear: 'Limpar',
+    several: 'Várias pessoas',
+    cannot: 'não recebe mensagens',
+    nobody: 'Ninguém encontrado.',
     failed: 'Sua mensagem não foi enviada.',
     cannotMessage: 'Alguém que você escolheu não aceita mensagens suas.',
     notFound: 'Não foi possível encontrar alguém que você escolheu.',

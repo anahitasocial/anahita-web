@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import axios from 'axios';
 
 import Autocomplete from '@mui/material/Autocomplete';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -12,15 +11,12 @@ import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 
 import ActorAvatar from './ActorAvatar';
 import utils from '../utils';
+import findNodes from '../utils/findNodes';
 
 const { getActorName, isActor } = utils.node;
 const { isRemote, displayHandle } = utils.federation;
 
-// Where people on other servers are looked for.
-const REMOTE = 'remote';
-
 const WAIT = 300;
-const EACH = 6;
 
 // Several profiles, or several places, found by typing part of a name and
 // kept as chips.
@@ -32,7 +28,7 @@ const EACH = 6;
 // viewer may see, since it is the lists they could open themselves.
 //
 // The lists of people and groups keep to this site's own. People from
-// Mastodon or Bluesky are found through the site's search, which has
+// the fediverse or Bluesky are found through the site's search, which has
 // everybody kept here: whoever somebody here followed or looked up. One
 // never looked up is not offered until they are.
 //
@@ -80,27 +76,8 @@ const NodesField = ({
       const mine = asked.current;
       setIsFetching(true);
 
-      Promise.all(namespaces.map((namespace) => {
-        const request = namespace === REMOTE ?
-          axios.get('/search/', { params: { term: q.trim(), scope: 'actors', limit: EACH * 3 } }) :
-          axios.get(`/${namespace}/`, { params: { q: q.trim(), limit: EACH } });
-
-        return request
-          .then((result) => {
-            const found = result.data.data || [];
-            if (namespace !== REMOTE) {
-              return found;
-            }
-            // The search has this site's own too, which the other lists
-            // give; only those from elsewhere are taken from it.
-            return found.filter(isRemote).slice(0, EACH);
-          })
-          .catch(() => {
-            return [];
-          });
-      })).then((lists) => {
+      findNodes(namespaces, q).then((found) => {
         if (mine === asked.current) {
-          const found = lists.flat();
           setOptions(accept ? found.filter(accept) : found);
         }
       }).finally(() => {

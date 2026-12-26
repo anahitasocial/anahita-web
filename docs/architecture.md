@@ -2095,9 +2095,11 @@ wrote what, how messages are run together, is `utils/messages.js`.
 3. **The list** (`ChatList.jsx`), its bar as tall as a chat's beside it,
    with the same line under it (`utils/messages.js#HEADER_HEIGHT`): a
    chat's picture (the other person's
-   photo, the chat's photo, or two photos overlapping), its title (its
+   photo, the chat's photo, or two photos overlapping); its title (its
    name; the other person's name; or first names, "Worf, Jadzia and 2
-   more"), the latest message and when, and a dot when unread. Requests
+   more") with when beside it, and a dot at the end of the line when
+   unread; in a chat of two, the other person's handle under it; then the
+   latest message, in up to two lines. Requests
    are a row at its top, with how many; + in the header is New message.
    Infinite scroll. Under the chats, once they are all there, the people
    on this server the viewer follows and has no chat of two with
@@ -2173,19 +2175,25 @@ wrote what, how messages are run together, is `utils/messages.js`.
    (`GET /messages/chats?with=`); otherwise, or with several, a chat not
    begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is, which
    its first message makes and the chat replaces. Nothing is made by
-   choosing somebody. **New message** (`NewChat.jsx`) chooses the people,
-   up to nine, by name or ticked among those the viewer follows, then
-   Chat. Both find people here and on the fediverse
-   (`utils/messages.js#isWritable`): the field searches people from
-   elsewhere kept here too (`NodesField`'s `remote`, with `accept`), and
-   the list (`Following.jsx`) is the viewer's following list, its groups
-   and its people on Bluesky left out. **Message**, an icon beside
+   choosing somebody. **New message** (`NewChat.jsx`), as an app for
+   messages has it: a line to search for people by name, then Several
+   people, then the people the viewer follows (`Following.jsx`, the
+   viewer's following list, its groups and its people on Bluesky left
+   out). A tap on somebody opens the chat with them. Several people ticks
+   up to nine instead, shown as chips under the line, then Chat. What is
+   typed replaces the list with what is found, in place: people here and
+   people from elsewhere kept here (`utils/findNodes.js`, which
+   `NodesField` uses too). Somebody found who can't be messaged is shown
+   all the same, quieter, and says so after their handle
+   (`PersonRow.jsx`): by where they are (`utils/messages.js#isWritable`),
+   or by what the server answers for them (`GET /messages/people/{id}`).
+   The dialog keeps its height as somebody types. **Message**, an icon beside
    + Follow on a person's profile (`ProfileMessage.jsx`), opens a chat with
    them the same way. It is shown only where the server answers that the
    viewer may write to them (`GET /messages/people/{id}`): in a chat or as
    a request; never on one's own profile, signed out, or for a block
-   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) chooses the same way,
-   those in the chat left out: in a chat of two, Chat opens a new chat
+   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) ticks people as Several
+   people does, those in the chat left out: in a chat of two, Chat opens a new chat
    with the other person and those chosen, the first left as it is; in a
    chat of several, Add adds them, a line saying they will see only what
    is written from then on (the server keeps what came before from them). A chat is named
