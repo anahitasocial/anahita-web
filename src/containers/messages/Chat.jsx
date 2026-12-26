@@ -20,10 +20,10 @@ import DetailsIcon from '@mui/icons-material/InfoOutlined';
 import GroupsIcon from '@mui/icons-material/GroupsOutlined';
 import ArchiveIcon from '@mui/icons-material/ArchiveOutlined';
 import LeaveIcon from '@mui/icons-material/LogoutOutlined';
-import LockIcon from '@mui/icons-material/LockOutlined';
 import MoreIcon from '@mui/icons-material/MoreVert';
 
 import ChatAvatar from './ChatAvatar';
+import EncryptedNote from './EncryptedNote';
 import Composer from './Composer';
 import Details from './Details';
 import GroupAsk from './GroupAsk';
@@ -68,6 +68,7 @@ const Chat = ({
   const [menuAt, setMenuAt] = useState(null);
   const [open, setOpen] = useState('');
   const [toDelete, setToDelete] = useState(null);
+  const [toRemove, setToRemove] = useState(null);
   const [toReport, setToReport] = useState(null);
   const [isAnswering, setIsAnswering] = useState(false);
   const lastRead = useRef(0);
@@ -240,6 +241,16 @@ const Chat = ({
     });
   };
 
+  const removeMessage = (message) => {
+    api.messages.removeMessage(id, message.id).then(() => {
+      setList((held) => { return held.filter((m) => { return m.id !== message.id; }); });
+      setSelected(0);
+      dispatch(actions.app.alert.success(i18n.t('messages:chat.removed')));
+    }).catch(() => {
+      dispatch(actions.app.alert.error(i18n.t('messages:details.failed')));
+    });
+  };
+
   const items = useMemo(() => {
     return messages.layOut([...pending, ...list], { readId: readAt, viewerId: viewer.id });
   }, [pending, list, readAt]);
@@ -398,20 +409,13 @@ const Chat = ({
                   setSelected((now) => { return now === message.id ? 0 : message.id; });
                 }}
                 onDelete={mine && message.id > 0 ? () => { setToDelete(message); } : null}
+                onRemove={!mine ? () => { setToRemove(message); } : null}
                 onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
               />
             );
           })}
           {!hasMore && list.length > 0 &&
-            <Box sx={{
-              display: 'flex', gap: 1, justifyContent: 'center', alignItems: 'flex-start', px: 4, pt: 3, pb: 1,
-            }}
-            >
-              <LockIcon sx={{ fontSize: 16, mt: 0.25 }} color="action" />
-              <Typography variant="caption" color="textSecondary" sx={{ maxWidth: 360 }}>
-                {i18n.t('messages:chat.encrypted')}
-              </Typography>
-            </Box>}
+            <EncryptedNote />}
         </InfiniteScroll>
       </Box>
 
@@ -486,6 +490,14 @@ const Chat = ({
         title={i18n.t('messages:chat.deleteTitle')}
         message={i18n.t('messages:chat.deleteMessage')}
         confirm={i18n.t('messages:chat.delete')}
+      />
+      <DialogConfirm
+        open={Boolean(toRemove)}
+        onClose={() => { setToRemove(null); }}
+        onConfirm={() => { const message = toRemove; setToRemove(null); removeMessage(message); }}
+        title={i18n.t('messages:chat.removeTitle')}
+        message={i18n.t('messages:chat.removeMessage')}
+        confirm={i18n.t('messages:chat.remove')}
       />
       {toReport &&
         <ReportDialog

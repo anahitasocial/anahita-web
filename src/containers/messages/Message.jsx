@@ -59,6 +59,7 @@ const Message = ({
   selected = false,
   onSelect,
   onDelete = null,
+  onRemove = null,
   onReport = null,
 }) => {
   const corners = mine ? {
@@ -140,6 +141,10 @@ const Message = ({
             <Button size="small" color="error" onClick={onDelete} sx={{ minWidth: 0, py: 0 }}>
               {i18n.t('messages:chat.delete')}
             </Button>}
+          {selected && onRemove &&
+            <Button size="small" onClick={onRemove} sx={{ minWidth: 0, py: 0 }}>
+              {i18n.t('messages:chat.remove')}
+            </Button>}
           {selected && onReport &&
             <Button size="small" onClick={onReport} sx={{ minWidth: 0, py: 0 }}>
               {i18n.t('messages:chat.report')}
@@ -171,6 +176,8 @@ Message.propTypes = {
   selected: PropTypes.bool,
   onSelect: PropTypes.func.isRequired,
   onDelete: PropTypes.func,
+  // Somebody else's: out of the viewer's own view, the others still see it.
+  onRemove: PropTypes.func,
   onReport: PropTypes.func,
 };
 

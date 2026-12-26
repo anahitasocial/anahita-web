@@ -26,6 +26,16 @@ export default {
   yesterday: 'Yesterday',
   unread: 'Unread',
 
+  // Who could read the messages: the (i) beside the line at a chat's start.
+  who: {
+    title: 'Who could read these messages',
+    both: '1. Whoever has both this server’s database, or a backup of it, and the server’s key. With a key kept in the server’s settings, that is anybody who can read those settings and the database; with a cloud key service, only those it lets ask, and each time is logged.',
+    running: '2. Whoever can get into the running server, which holds a chat’s key while it is open.',
+    admins: '3. Not administrators and super administrators as such: the app shows them only messages somebody reports.',
+    backups: '4. When everybody has left a chat, it is deleted with its key. A backup made before then can still be read with the server’s key, until that backup is gone.',
+    unsealed: '5. Not sealed: who is in a chat, when each message was sent and how long it is, and a chat’s name and photo.',
+  },
+
   // The chat.
   chat: {
     newMessages: 'New messages',
@@ -38,7 +48,7 @@ export default {
     leaveMessage: 'You won’t see its messages again unless somebody adds you back. Nobody is told.',
     left: 'You left the chat.',
     notFound: 'This chat isn’t there, or you’re no longer in it.',
-    encrypted: 'Kept encrypted on this server, but not end to end: its administrators can read these messages.',
+    encrypted: 'Kept encrypted on this server, but not end to end: the people who run it could read these messages.',
     placeholder: 'Message',
     tooLong: '{{count}} characters too many',
     notSent: 'Your message was not sent.',
@@ -47,6 +57,10 @@ export default {
     deleteTitle: 'Delete this message?',
     deleteMessage: 'It is deleted for everybody in the chat.',
     deleted: 'Message deleted.',
+    remove: 'Remove',
+    removeTitle: 'Remove this message?',
+    removeMessage: 'It is gone from your view of the chat. The others still see it, and nobody is told.',
+    removed: 'Message removed.',
     report: 'Report',
     older: 'Loading earlier messages',
     sending: 'Sending',

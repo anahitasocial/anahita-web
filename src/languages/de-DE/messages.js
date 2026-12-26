@@ -26,6 +26,16 @@ export default {
   yesterday: 'Gestern',
   unread: 'Ungelesen',
 
+  // Who could read the messages: the (i) beside the line at a chat's start.
+  who: {
+    title: 'Wer diese Nachrichten lesen könnte',
+    both: '1. Wer sowohl die Datenbank dieses Servers oder eine Sicherung davon als auch den Schlüssel des Servers hat. Liegt der Schlüssel in den Einstellungen des Servers, ist das jeder, der diese Einstellungen und die Datenbank lesen kann; bei einem Schlüsseldienst in der Cloud nur, wen er fragen lässt, und jede Anfrage wird protokolliert.',
+    running: '2. Wer in den laufenden Server gelangt, der den Schlüssel eines Chats hält, solange er offen ist.',
+    admins: '3. Nicht Administratoren und Super-Administratoren als solche: Die App zeigt ihnen nur Nachrichten, die jemand meldet.',
+    backups: '4. Haben alle einen Chat verlassen, wird er mit seinem Schlüssel gelöscht. Eine vorher erstellte Sicherung bleibt mit dem Schlüssel des Servers lesbar, bis sie gelöscht ist.',
+    unsealed: '5. Nicht verschlüsselt: wer in einem Chat ist, wann jede Nachricht gesendet wurde und wie lang sie ist, sowie Name und Foto eines Chats.',
+  },
+
   // The chat.
   chat: {
     newMessages: 'Neue Nachrichten',
@@ -38,7 +48,7 @@ export default {
     leaveMessage: 'Du siehst seine Nachrichten nicht mehr, außer jemand fügt dich wieder hinzu. Niemand wird informiert.',
     left: 'Du hast den Chat verlassen.',
     notFound: 'Diesen Chat gibt es nicht, oder du bist nicht mehr darin.',
-    encrypted: 'Auf diesem Server verschlüsselt gespeichert, aber nicht Ende-zu-Ende: Seine Administratoren können diese Nachrichten lesen.',
+    encrypted: 'Auf diesem Server verschlüsselt gespeichert, aber nicht Ende-zu-Ende: Die Menschen, die ihn betreiben, könnten diese Nachrichten lesen.',
     placeholder: 'Nachricht',
     tooLong: '{{count}} Zeichen zu viel',
     notSent: 'Deine Nachricht wurde nicht gesendet.',
@@ -47,6 +57,10 @@ export default {
     deleteTitle: 'Diese Nachricht löschen?',
     deleteMessage: 'Sie wird für alle im Chat gelöscht.',
     deleted: 'Nachricht gelöscht.',
+    remove: 'Entfernen',
+    removeTitle: 'Diese Nachricht entfernen?',
+    removeMessage: 'Sie verschwindet aus deiner Ansicht des Chats. Die anderen sehen sie weiterhin, und niemand wird benachrichtigt.',
+    removed: 'Nachricht entfernt.',
     report: 'Melden',
     older: 'Frühere Nachrichten werden geladen',
     sending: 'Wird gesendet',

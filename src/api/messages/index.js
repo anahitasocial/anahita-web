@@ -132,6 +132,11 @@ function deleteMessage(id, messageId) {
   return axios.delete(`/messages/chats/${id}/messages/${messageId}`);
 }
 
+// Somebody else's message, taken out of the viewer's own view.
+function removeMessage(id, messageId) {
+  return axios.post(`/messages/chats/${id}/messages/${messageId}/remove`);
+}
+
 // { allow, inDownloads, choices }.
 function settings() {
   return axios.get('/messages/settings');
@@ -167,6 +172,7 @@ export default {
   browseMessages,
   addMessage,
   deleteMessage,
+  removeMessage,
   settings,
   editSettings,
 };

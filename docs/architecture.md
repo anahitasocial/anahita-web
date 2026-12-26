@@ -2111,9 +2111,13 @@ wrote what, how messages are run together, is `utils/messages.js`.
    messages" above the first message from somebody else since the viewer
    last read the chat, as it opened (`read_message_id`; gone once they
    write) (`utils/messages.js#layOut`). Tapping a message shows its full time and
-   Delete, for one's own, or Report. Links are links (`http` and `https`
+   Delete, for one's own, or Remove and Report, for somebody else's:
+   Remove takes it out of one's own view, the others still seeing it. Links are links (`http` and `https`
    only). At the start of the chat a line says that messages are kept
-   encrypted on the server but not end to end. While the chat is open it
+   encrypted on the server but not end to end, so that the people who run
+   it could read them, centred, with an (i) that says exactly who could
+   (`EncryptedNote.jsx`, `components/InfoButton.jsx`, which
+   `TitleWithInfo.jsx` uses too). While the chat is open it
    asks for new messages after 3 seconds, then less often, to every 30
    (`utils/heartbeat.js`); what the viewer sends shows at once and is put
    in its place when the server answers. One's own newest message, when it

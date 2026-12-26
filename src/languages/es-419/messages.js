@@ -26,6 +26,16 @@ export default {
   yesterday: 'Ayer',
   unread: 'Sin leer',
 
+  // Who could read the messages: the (i) beside the line at a chat's start.
+  who: {
+    title: 'Quién podría leer estos mensajes',
+    both: '1. Quien tenga a la vez la base de datos de este servidor, o una copia de seguridad, y la clave del servidor. Con una clave guardada en la configuración del servidor, es cualquiera que pueda leer esa configuración y la base; con un servicio de claves en la nube, solo a quien este deje pedirla, y cada vez queda registrada.',
+    running: '2. Quien pueda entrar en el servidor en marcha, que guarda la clave de un chat mientras está abierto.',
+    admins: '3. No los administradores ni los superadministradores como tales: la app solo les muestra los mensajes que alguien denuncia.',
+    backups: '4. Cuando todos salen de un chat, se elimina con su clave. Una copia de seguridad hecha antes aún se puede leer con la clave del servidor, mientras exista.',
+    unsealed: '5. Sin cifrar: quién está en un chat, cuándo se envió cada mensaje y su longitud, y el nombre y la foto de un chat.',
+  },
+
   // The chat.
   chat: {
     newMessages: 'Mensajes nuevos',
@@ -38,7 +48,7 @@ export default {
     leaveMessage: 'No volverás a ver sus mensajes a menos que alguien te agregue de nuevo. No se le avisa a nadie.',
     left: 'Saliste del chat.',
     notFound: 'Este chat no existe o ya no estás en él.',
-    encrypted: 'Se guardan cifrados en este servidor, pero no de extremo a extremo: sus administradores pueden leer estos mensajes.',
+    encrypted: 'Se guardan cifrados en este servidor, pero no de extremo a extremo: las personas que lo administran podrían leer estos mensajes.',
     placeholder: 'Mensaje',
     tooLong: '{{count}} caracteres de más',
     notSent: 'Tu mensaje no se envió.',
@@ -47,6 +57,10 @@ export default {
     deleteTitle: '¿Eliminar este mensaje?',
     deleteMessage: 'Se elimina para todas las personas del chat.',
     deleted: 'Mensaje eliminado.',
+    remove: 'Quitar',
+    removeTitle: '¿Quitar este mensaje?',
+    removeMessage: 'Desaparece de tu vista del chat. Los demás lo siguen viendo y nadie recibe aviso.',
+    removed: 'Mensaje quitado.',
     report: 'Reportar',
     older: 'Cargando mensajes anteriores',
     sending: 'Enviando',

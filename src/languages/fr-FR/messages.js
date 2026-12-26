@@ -26,6 +26,16 @@ export default {
   yesterday: 'Hier',
   unread: 'Non lu',
 
+  // Who could read the messages: the (i) beside the line at a chat's start.
+  who: {
+    title: 'Qui pourrait lire ces messages',
+    both: '1. Quiconque a à la fois la base de données de ce serveur, ou une sauvegarde, et la clé du serveur. Avec une clé gardée dans les réglages du serveur, c’est toute personne qui peut lire ces réglages et la base ; avec un service de clés dans le nuage, seules les personnes qu’il autorise, et chaque demande est consignée.',
+    running: '2. Quiconque peut entrer dans le serveur en marche, qui garde la clé d’une discussion pendant qu’elle est ouverte.',
+    admins: '3. Pas les administrateurs et super administrateurs en tant que tels : l’application ne leur montre que les messages signalés.',
+    backups: '4. Quand tout le monde a quitté une discussion, elle est supprimée avec sa clé. Une sauvegarde faite avant reste lisible avec la clé du serveur, tant qu’elle existe.',
+    unsealed: '5. Non chiffrés : qui est dans une discussion, quand chaque message a été envoyé et sa longueur, ainsi que le nom et la photo d’une discussion.',
+  },
+
   // The chat.
   chat: {
     newMessages: 'Nouveaux messages',
@@ -38,7 +48,7 @@ export default {
     leaveMessage: 'Vous ne verrez plus ses messages, sauf si quelqu’un vous y ajoute à nouveau. Personne n’est prévenu.',
     left: 'Vous avez quitté la discussion.',
     notFound: 'Cette discussion n’existe pas, ou vous n’en faites plus partie.',
-    encrypted: 'Chiffrés sur ce serveur, mais pas de bout en bout : ses administrateurs peuvent lire ces messages.',
+    encrypted: 'Chiffrés sur ce serveur, mais pas de bout en bout : les personnes qui le gèrent pourraient lire ces messages.',
     placeholder: 'Message',
     tooLong: '{{count}} caractères de trop',
     notSent: 'Votre message n’a pas été envoyé.',
@@ -47,6 +57,10 @@ export default {
     deleteTitle: 'Supprimer ce message ?',
     deleteMessage: 'Il est supprimé pour tout le monde dans la discussion.',
     deleted: 'Message supprimé.',
+    remove: 'Retirer',
+    removeTitle: 'Retirer ce message ?',
+    removeMessage: 'Il disparaît de votre vue de la discussion. Les autres le voient toujours, et personne n’est prévenu.',
+    removed: 'Message retiré.',
     report: 'Signaler',
     older: 'Chargement des messages précédents',
     sending: 'Envoi',

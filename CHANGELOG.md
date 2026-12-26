@@ -45,6 +45,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Messages: a chat of two is archived, not left: Archive takes it off your
   list, and it comes back when either of you writes. Your newest message
   says Sent; whether it was read is never shown.
+- Messages: Remove takes somebody else's message out of your own view of
+  a chat; the others still see it, and nobody is told. The line at the top
+  of a chat says the people who run the server could read its messages,
+  with an (i) that says exactly who. Needs Anahita Services with the
+  `message_removals` migration.
 
 ## v1.16.0 Birth, 2026-12-24
 

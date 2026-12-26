@@ -6,9 +6,9 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import BackIcon from '@mui/icons-material/ArrowBack';
-import LockIcon from '@mui/icons-material/LockOutlined';
 
 import ChatAvatar from './ChatAvatar';
+import EncryptedNote from './EncryptedNote';
 import Composer from './Composer';
 import Message from './Message';
 import messages from '../../utils/messages';
@@ -100,15 +100,7 @@ const Draft = ({ people, onBack = null, onMade }) => {
         pb: 1,
       }}
       >
-        <Box sx={{
-          display: 'flex', gap: 1, justifyContent: 'center', alignItems: 'flex-start', px: 4, pt: 3, pb: 1,
-        }}
-        >
-          <LockIcon sx={{ fontSize: 16, mt: 0.25 }} color="action" />
-          <Typography variant="caption" color="textSecondary" sx={{ maxWidth: 360 }}>
-            {i18n.t('messages:chat.encrypted')}
-          </Typography>
-        </Box>
+        <EncryptedNote />
         {pending &&
           <Message
             message={pending}
