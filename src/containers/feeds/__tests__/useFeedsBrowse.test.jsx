@@ -17,7 +17,7 @@ vi.mock('../../../api', () => {
       customFeeds: {
         pinned: vi.fn(),
         discover: vi.fn(),
-        setPinned: vi.fn(),
+        editPinned: vi.fn(),
         deleteItem: vi.fn(),
         onChange: vi.fn(),
       },
@@ -142,14 +142,14 @@ describe('useFeedsBrowse', () => {
   });
 
   it('puts a feed on the home page, holding the buttons while it does', async () => {
-    api.customFeeds.setPinned.mockImplementation(() => { return Promise.resolve({}); });
+    api.customFeeds.editPinned.mockImplementation(() => { return Promise.resolve({}); });
     await draw();
 
     act(() => { result.pin(feed(1), true); });
     expect(result.waiting).toBe(true);
     await settled();
 
-    expect(api.customFeeds.setPinned.mock.calls[0]).toEqual([feed(1), true]);
+    expect(api.customFeeds.editPinned.mock.calls[0]).toEqual([feed(1), true]);
     expect(alerts[0][0]).toBe('success');
     expect(result.waiting).toBe(false);
   });

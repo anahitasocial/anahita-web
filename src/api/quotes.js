@@ -26,13 +26,13 @@ const detach = (note) => {
 };
 
 // Who may quote one post: "anyone", "followers" or "nobody".
-const setPolicy = (medium, quotePolicy) => {
+const editPolicy = (medium, quotePolicy) => {
   const namespace = utils.node.getNamespace(medium);
   return axios.patch(`/${namespace}/${medium.id}/quote-policy`, { quotePolicy });
 };
 
 // Who may quote a person's posts, for the posts that do not say.
-const setPersonPolicy = (person, quotePolicy) => {
+const editPersonPolicy = (person, quotePolicy) => {
   return axios.patch(`/people/${person.id}/quote-policy`, { quotePolicy });
 };
 
@@ -45,6 +45,6 @@ export default {
   add,
   detach,
   browse,
-  setPersonPolicy,
-  setPolicy,
+  editPersonPolicy,
+  editPolicy,
 };

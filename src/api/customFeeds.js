@@ -75,11 +75,11 @@ const pinned = () => {
 };
 
 // Replaces the feeds on the home page with these, in this order.
-const setPins = (ids) => {
+const editPins = (ids) => {
   return axios.put('/feeds/pins', { ids }).then(changed);
 };
 
-const setPinned = (feed, isPinned) => {
+const editPinned = (feed, isPinned) => {
   const path = `/feeds/${feed.id}/pin`;
   return (isPinned ? axios.put(path) : axios.delete(path)).then(changed);
 };
@@ -107,7 +107,7 @@ const follow = ({ name, icon, definition }, fingerprint) => {
       return added.data;
     });
   }).then((feed) => {
-    return setPinned(feed, true).then(() => {
+    return editPinned(feed, true).then(() => {
       return feed;
     });
   });
@@ -191,8 +191,8 @@ export default {
   discover,
   follow,
   pinned,
-  setPins,
-  setPinned,
+  editPins,
+  editPinned,
   browse,
   peek,
   onChange,

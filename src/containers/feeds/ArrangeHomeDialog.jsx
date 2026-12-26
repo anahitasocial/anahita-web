@@ -153,7 +153,7 @@ const ArrangeHomeDialog = ({ pinned, onClose }) => {
 
   const handleSave = () => {
     setSaving(true);
-    api.customFeeds.setPins(ids).then(() => {
+    api.customFeeds.editPins(ids).then(() => {
       dispatch(actions.app.alert.success(i18n.t('customFeeds:arrange.saved')));
       onClose();
     }).catch((response) => {

@@ -74,7 +74,7 @@ const SuggestionPreferencesDialog = ({
 
   const handleChange = (choice, isOn) => {
     setIsSaving(true);
-    api.recommendations.setPreferences({ [choice]: isOn }).then((result) => {
+    api.recommendations.editPreferences({ [choice]: isOn }).then((result) => {
       setChoices(result.data);
       setHasChanged(true);
     }).catch(() => {
@@ -85,7 +85,7 @@ const SuggestionPreferencesDialog = ({
   };
 
   const handleUndo = (actor) => {
-    api.recommendations.setDismissed(actor, false).then(() => {
+    api.recommendations.deleteDismissal(actor).then(() => {
       setDismissed((before) => {
         return before.filter((each) => {
           return each.id !== actor.id;

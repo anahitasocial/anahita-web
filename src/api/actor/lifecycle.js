@@ -22,7 +22,7 @@ const archive = (namespace) => {
 //
 // PATCH rather than POST because it sets a value that can be set back, which is
 // the whole distinction between this and the two beside it.
-const setEnabled = (namespace) => {
+const editEnabled = (namespace) => {
   return (actor, enabled, why = null) => {
     return axios.patch(`/${namespace}/${actor.id}/enabled`, { enabled, ...toRequest(why) });
   };
@@ -31,6 +31,6 @@ const setEnabled = (namespace) => {
 export default (namespace) => {
   return {
     archive: archive(namespace),
-    setEnabled: setEnabled(namespace),
+    editEnabled: editEnabled(namespace),
   };
 };

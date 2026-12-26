@@ -40,7 +40,7 @@ const ActorsSettingsSuggestions = ({ alertSuccess, alertError }) => {
 
   const handleChange = (event) => {
     setIsSaving(true);
-    api.recommendations.setPreferences({ discoverable: event.target.checked }).then((result) => {
+    api.recommendations.editPreferences({ discoverable: event.target.checked }).then((result) => {
       setChoices(result.data);
       alertSuccess(i18n.t('recommendations:settings.saved'));
     }).catch(() => {

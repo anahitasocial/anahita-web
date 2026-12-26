@@ -27,7 +27,7 @@ const ActorsSettingsQuotePolicy = ({ namespace }) => {
     const policy = event.target.value;
 
     save(() => {
-      return api.quotes.setPersonPolicy(actor, policy);
+      return api.quotes.editPersonPolicy(actor, policy);
     }, {
       saved: 'replies:quote.policy.saved',
       notSaved: 'replies:quote.policy.notSaved',

@@ -111,7 +111,7 @@ const ActorsSettingsMoving = ({ alertSuccess }) => {
   const saveAliases = (handles) => {
     setIsWorking(true);
     setAliasError('');
-    return api.federation.setAliases(handles).then((result) => {
+    return api.federation.editAliases(handles).then((result) => {
       setAliases(result.data.alsoKnownAs || []);
       setNewAlias('');
     }).catch((error) => {

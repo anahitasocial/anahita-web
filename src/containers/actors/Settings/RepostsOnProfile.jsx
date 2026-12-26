@@ -28,7 +28,7 @@ const ActorsSettingsRepostsOnProfile = ({ namespace }) => {
     const show = event.target.checked;
 
     save(() => {
-      return api.reposts.setOnProfile(namespace, actor, show);
+      return api.reposts.editOnProfile(namespace, actor, show);
     }, {
       saved: 'replies:repostsOnProfile.saved',
       notSaved: 'replies:repostsOnProfile.notSaved',

@@ -59,7 +59,7 @@ const ActorsSettingsDisable = (props) => {
     setSubmitting(true);
 
     return api[namespace][singularize(namespace)].lifecycle
-      .setEnabled(actor, !isEnabled, asksWhy ? why : null)
+      .editEnabled(actor, !isEnabled, asksWhy ? why : null)
       .then((response) => {
         if (response.status === 204) {
           // Already in that state. Nothing to celebrate and nothing wrong.

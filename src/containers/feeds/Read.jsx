@@ -105,7 +105,7 @@ const CustomFeedRead = ({
 
   const handlePin = () => {
     setWaiting(true);
-    api.customFeeds.setPinned(feed, !feed.isPinned).then(() => {
+    api.customFeeds.editPinned(feed, !feed.isPinned).then(() => {
       alertSuccess(i18n.t(feed.isPinned ? 'customFeeds:prompts.unpinned' : 'customFeeds:prompts.pinned'));
       return reload();
     }).catch(failed).finally(() => {

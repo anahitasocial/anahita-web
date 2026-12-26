@@ -102,7 +102,7 @@ const SuggestionWeightsDialog = ({
       choices.activeWithinDays = activeWithin;
     }
 
-    api.recommendations.setPreferences(choices).then(() => {
+    api.recommendations.editPreferences(choices).then(() => {
       alertSuccess(i18n.t(`${kind.words}.saved`));
       onSaved();
     }).catch(() => {

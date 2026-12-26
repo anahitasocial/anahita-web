@@ -16,7 +16,7 @@ vi.mock('../../../api', () => {
         add: vi.fn(),
         edit: vi.fn(),
         deleteItem: vi.fn(),
-        setHidden: vi.fn(),
+        editHidden: vi.fn(),
       },
       likes: { add: vi.fn(), deleteItem: vi.fn() },
       warnings: { edit: vi.fn() },
@@ -223,12 +223,12 @@ describe('useThread', () => {
 
   it('shows a reply again without asking, but asks before hiding one', async () => {
     answer([reply(102, 100, other)]);
-    api.replies.setHidden.mockResolvedValue({});
+    api.replies.editHidden.mockResolvedValue({});
     const { store } = sessionStore();
     await draw(store);
 
     await act(async () => { result.hide(reply(102, 100, other), false); });
-    expect(api.replies.setHidden).toHaveBeenCalledWith(reply(102, 100, other), false);
+    expect(api.replies.editHidden).toHaveBeenCalledWith(reply(102, 100, other), false);
     expect(result.asking).toBe(null);
 
     act(() => { result.hide(reply(102, 100, other), true); });

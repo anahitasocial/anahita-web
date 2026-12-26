@@ -28,7 +28,7 @@ const ActorsSettingsDownloadDefault = ({ namespace }) => {
     const allow = event.target.checked;
 
     save(() => {
-      return api.setDefault(namespace, actor, allow);
+      return api.editDefault(namespace, actor, allow);
     }, {
       saved: 'media:download.default.saved',
       notSaved: 'media:download.default.notSaved',

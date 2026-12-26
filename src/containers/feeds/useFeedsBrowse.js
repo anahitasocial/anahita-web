@@ -101,7 +101,7 @@ const useFeedsBrowse = ({
 
   const pin = (feed, isPinned) => {
     change(() => {
-      return api.customFeeds.setPinned(feed, isPinned).then(() => {
+      return api.customFeeds.editPinned(feed, isPinned).then(() => {
         alertSuccess(i18n.t(isPinned ? 'customFeeds:prompts.pinned' : 'customFeeds:prompts.unpinned'));
       });
     });

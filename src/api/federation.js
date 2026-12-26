@@ -11,7 +11,7 @@ import federation from '../utils/federation';
 
 // Whether other servers may list the viewer and find them: `{ discoverable }`,
 // `{ indexable }` or both. Theirs, or with a website, its administrators'.
-const setListing = (listing, profile = null) => {
+const editListing = (listing, profile = null) => {
   const params = profile && profile.id ? { person_id: profile.id } : undefined;
   return axios.put('/activitypub/settings', listing, { params });
 };
@@ -27,7 +27,7 @@ const settings = (person) => {
 };
 
 // The viewer's own choice, or, with a website, its administrators'.
-const setEnabled = (enabled, profile = null) => {
+const editEnabled = (enabled, profile = null) => {
   const params = profile && profile.id ? { person_id: profile.id } : undefined;
   return axios.put('/activitypub/settings', { enabled: Boolean(enabled) }, { params });
 };
@@ -190,7 +190,7 @@ const deleteAllow = (domain) => {
 };
 
 // Refused with `allowlist_empty` while no server is allowed.
-const setOnlyAllowed = (only) => {
+const editOnlyAllowed = (only) => {
   return axios.put('/activitypub/allows/only', { only });
 };
 
@@ -232,7 +232,7 @@ const aliases = () => {
 
 // Names them, by handle, in place of those before. 404 with `alias`
 // naming one that could not be found.
-const setAliases = (handles) => {
+const editAliases = (handles) => {
   return axios.put('/activitypub/aliases', { also_known_as: handles });
 };
 
@@ -265,11 +265,11 @@ export default {
   intent,
   comeBack,
   aliases,
-  setAliases,
+  editAliases,
   moveStatus,
   move,
-  setEnabled,
-  setListing,
+  editEnabled,
+  editListing,
   knownProfiles,
   lookup,
   restorePictures,
@@ -291,7 +291,7 @@ export default {
   allows,
   addAllow,
   deleteAllow,
-  setOnlyAllowed,
+  editOnlyAllowed,
   refusedAccounts,
   refuseAccount,
   letAccountBack,

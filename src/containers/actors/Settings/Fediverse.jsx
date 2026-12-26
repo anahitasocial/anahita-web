@@ -71,7 +71,7 @@ const ActorsSettingsFediverse = ({ profile = null, alertSuccess, alertError }) =
   const save = (enabled) => {
     setIsSaving(true);
     setIsLeaving(false);
-    api.federation.setEnabled(enabled, profile).then((result) => {
+    api.federation.editEnabled(enabled, profile).then((result) => {
       setSettings(result.data);
       // The composer says whether a note will be shared, from this. A
       // website's notes are not written in it.
@@ -90,7 +90,7 @@ const ActorsSettingsFediverse = ({ profile = null, alertSuccess, alertError }) =
   // on until they say otherwise, and free to change back, as leaving is not.
   const saveListing = (listing) => {
     setIsSaving(true);
-    api.federation.setListing(listing, profile).then((result) => {
+    api.federation.editListing(listing, profile).then((result) => {
       setSettings(result.data);
       alertSuccess(i18n.t('federation:settings.saved'));
     }).catch(() => {

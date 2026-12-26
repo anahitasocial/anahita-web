@@ -29,7 +29,7 @@ export const SIMILAR_DISMISSED = 'anahita:similar-dismissed';
 export const useDismissSimilar = () => {
   const dispatch = useDispatch();
   return (profile) => {
-    return api.recommendations.setDismissed(profile, true).then(() => {
+    return api.recommendations.addDismissal(profile).then(() => {
       window.dispatchEvent(new CustomEvent(SIMILAR_DISMISSED));
     }).catch((error) => {
       dispatch(actions.app.alert.error(i18n.t('recommendations:failed')));

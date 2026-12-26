@@ -28,9 +28,9 @@ const ControlsMediumReplyAccess = ({
 
     // Two settings, two requests. Who can quote is only sent when it was
     // changed: a post left on its author's setting stays on it.
-    const saves = [api.replies.setAccess(medium, value)];
+    const saves = [api.replies.editAccess(medium, value)];
     if (whoQuotes && whoQuotes !== (medium.quotePolicy || '')) {
-      saves.push(api.quotes.setPolicy(medium, whoQuotes));
+      saves.push(api.quotes.editPolicy(medium, whoQuotes));
     }
 
     Promise.all(saves).then(() => {

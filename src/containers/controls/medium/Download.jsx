@@ -181,7 +181,7 @@ const DownloadSwitchMenuItemBase = React.forwardRef(({
   const handleClick = () => {
     setIsWaiting(true);
 
-    api.setAllowed(medium, !allowed).then((result) => {
+    api.editAllowed(medium, !allowed).then((result) => {
       changed(utils.node.getNamespace(medium), result.data);
     }).catch(() => {
       alertError(i18n.t('media:download.failed'));

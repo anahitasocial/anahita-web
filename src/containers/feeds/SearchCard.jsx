@@ -39,7 +39,7 @@ const CustomFeedSearchCard = ({
 
   const handlePin = () => {
     setWaiting(true);
-    api.customFeeds.setPinned(feed, !isPinned).then(() => {
+    api.customFeeds.editPinned(feed, !isPinned).then(() => {
       alertSuccess(i18n.t(isPinned ? 'customFeeds:prompts.unpinned' : 'customFeeds:prompts.pinned'));
     }).catch((response) => {
       const data = (response.response && response.response.data) || {};

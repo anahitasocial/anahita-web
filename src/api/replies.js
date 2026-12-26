@@ -70,13 +70,13 @@ const addReplyThread = (parent, parts, warning = {}) => {
   return axios.post(`/notes/${parent.id}/replies/thread`, { parts, ...warning });
 };
 
-const setHidden = (reply, hidden) => {
+const editHidden = (reply, hidden) => {
   return axios.patch(`/notes/${reply.id}/hidden`, { hidden });
 };
 
 // Who may reply to a post: "anyone", "nobody", or groups joined by commas.
 // Set on the post itself, so under its own kind's address.
-const setAccess = (medium, replyAccess) => {
+const editAccess = (medium, replyAccess) => {
   const namespace = utils.node.getNamespace(medium);
   return axios.patch(`/${namespace}/${medium.id}/reply-access`, { replyAccess });
 };
@@ -95,7 +95,7 @@ export default {
   addWithPictures,
   edit,
   deleteItem,
-  setAccess,
-  setHidden,
+  editAccess,
+  editHidden,
   thread,
 };

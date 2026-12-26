@@ -48,7 +48,7 @@ const useSuggestions = (kind, limit) => {
       });
     });
 
-    return api.recommendations.setDismissed(actor, true);
+    return api.recommendations.addDismissal(actor);
   };
 
   return {

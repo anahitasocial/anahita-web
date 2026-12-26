@@ -23,7 +23,7 @@ const preferences = () => {
 };
 
 // Changes the choices sent, and leaves the others as they were.
-const setPreferences = (choices) => {
+const editPreferences = (choices) => {
   return axios.put('/recommendations/preferences', choices);
 };
 
@@ -32,11 +32,14 @@ const dismissals = () => {
   return axios.get('/recommendations/dismissals');
 };
 
-// Not interested in this one, or taking that back.
-const setDismissed = (actor, isDismissed) => {
-  return isDismissed ?
-    axios.post('/recommendations/dismissals', { actorId: actor.id }) :
-    axios.delete(`/recommendations/dismissals/${actor.id}`);
+// Not interested in this one.
+const addDismissal = (actor) => {
+  return axios.post('/recommendations/dismissals', { actorId: actor.id });
+};
+
+// Taking that back.
+const deleteDismissal = (actor) => {
+  return axios.delete(`/recommendations/dismissals/${actor.id}`);
 };
 
 // The posts related to a post, of any kind (roadmap row 215), each with
@@ -59,7 +62,8 @@ export default {
   similarProfiles,
   interests,
   preferences,
-  setPreferences,
+  editPreferences,
   dismissals,
-  setDismissed,
+  addDismissal,
+  deleteDismissal,
 };

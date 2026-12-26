@@ -213,9 +213,12 @@ The same in anahita-services' AGENTS.md.
 BREAD, in code and in addresses: **Browse, Read, Edit, Add, Delete**
 (the user, 2026-11-07). `/feeds/add`, not `/feeds/new`; `edit`, not
 `update`; `browse`, not `list`; `deleteItem` in the API client, where
-`delete` is a word JavaScript keeps. What a person does that is not one of
-the five keeps its own verb (`follow`, `rsvp`, `approve`). Labels may say
-otherwise ("Create"), though BREAD is preferred there too.
+`delete` is a word JavaScript keeps. In the API client, a field of a thing
+is `edit` and the field (`editHidden`, not `setHidden`), and adding or
+taking away a thing is `add` and `delete` (`addReaction`, `addDismissal`),
+as in anahita-services (the user, 2026-12-25). What a person does that is
+not one of the five keeps its own verb (`follow`, `rsvp`, `approve`).
+Labels may say otherwise ("Create"), though BREAD is preferred there too.
 
 **Mobile**, not "phone", in code and the docs (the user, 2026-11-07):
 `isMobile`, "full screen on a mobile". "Phone" only where phone numbers are

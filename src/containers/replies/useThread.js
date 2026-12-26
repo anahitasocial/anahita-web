@@ -236,7 +236,7 @@ const useThread = ({ root, under = null }) => {
   };
 
   const setHidden = (reply, hidden) => {
-    return api.replies.setHidden(reply, hidden).then(() => {
+    return api.replies.editHidden(reply, hidden).then(() => {
       setReplies((current) => { return thread.setHidden(current, reply.id, hidden); });
       alertSuccess(i18n.t(hidden ? 'replies:prompts.hidden' : 'replies:prompts.shown'));
     }).catch(() => {

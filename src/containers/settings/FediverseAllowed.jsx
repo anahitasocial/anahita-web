@@ -175,7 +175,7 @@ const FediverseAllowed = ({
   const switchTo = (next) => {
     setConfirming(false);
     setSubmitting(true);
-    return api.federation.setOnlyAllowed(next)
+    return api.federation.editOnlyAllowed(next)
       .then(() => {
         setOnly(next);
         alertSuccess(i18n.t(`settings:fediverse.allowed.${next ? 'on' : 'off'}`));
