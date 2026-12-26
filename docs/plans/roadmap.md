@@ -256,6 +256,7 @@ Each milestone ends in a shippable state.
 | 248 | ⬜ | Messages over TLS inside the cluster, asked for by the user on 2026-12-26: the gateway (nginx) reaches message-service over TLS, with the certificate it has already for gRPC (`anahita-grpc-message`), so that a message is encrypted from the app to the database and nowhere crosses the cluster's network in the clear. The docs (messages.md, the security pages) then say encrypted in transit and at rest, not end to end | to be written | services + recipes | 1 | 123 |
 | 249 | ⬜ | New scopes reach Anahita's own apps without signing in again, asked for by the user on 2026-12-26: when anahita-web or anahita-mobile refreshes a token, auth-service gives it the app's scopes as they are now, so a release that adds scopes (as `messages:read` and `messages:write` in v1.20.0) reaches everybody at their next refresh. Any other app's refreshed token keeps the scopes it was given, for nobody agreed to more. docs/oauth.md and the upgrade notes that say "people sign in once more" change with it | to be written | services | 1 | 123 |
 | 250 | ⬜ | Photos in messages, asked for by the user on 2026-12-26 while trying row 123's phase 2 with Mastodon, which sends pictures in private mentions: a message may carry photos, sent and received. Each is kept encrypted under its chat's key, a picture from another server copied in when it arrives, as other pictures from elsewhere are; one sent from here served to the other servers of the chat's people at an address nobody could guess, and to nobody else. The composer attaches them, as a post's does; bubbles show them, the light box opens them. Until then a picture from elsewhere is a line with 📎 and a link to it on its own server. To be decided: how many in a message, their size, and how long a copy for another server stays fetchable | to be written | services + web | 2–3 | 123 |
+| 251 | ⬜ | Replies held for approval, asked for by the user on 2026-12-26 after Pixelfed's protected comments: the author of a post may choose that replies to it wait for their approval, everybody's or only those of people they do not follow, and may close a post to new replies; a reply waiting is seen by its writer and the post's author alone, who approves or declines it, and declining tells nobody. A post's replies are already limited by who may reply ([Permissions](https://github.com/anahitasocial/anahita-services/blob/main/docs/permissions.md#replies)); this adds the step between. Replies from other servers wait the same way. How the approval goes to other servers is researched first, against what the fediverse does already (interaction policies, which ask for approval, and Pixelfed's own) | to be written | services + web | 2–3 | — |
 | 94 | ⬜ | 77 · An actor's own position, with consent, asked for by the user on 2026-10-18 as a plan of its own, for later: a profile that posts where it is, such as a device or an animal tracker, only with the consent of the person, or of the administrators of the profile. Everything row 82 left out belongs here: reading positions from posts, check-ins (`Arrive`), sending positions out, and the decisions row 82 listed on 2026-10-17 (whose positions, devices as accounts, consent per post, the operator's switch, precision and delays, who may see a trail and how long it is kept, readers hiding positions). Not planned yet | — | services + web | not estimated | 82 |
 | 61 | ✅ | 52 · Hashtags doubled by case: a hashtag arriving from another server in other capitals ("Anahita") is made anew beside the one there is ("anahita"), so its page and counts are split. Should find the existing one whatever its case, and the 14 doubles made on 2026-10-13 be merged. Found 2026-10-14 **Done 2026-10-14:** hashtags are matched whatever their capitals and their address kept in lower case; a migration merged the seven doubles that had an original and put the other seven's addresses in lower case | — | services | ½ | 25 |
 | 83 | ⬜ | 66 · More of a custom feed, **put off by the user on 2026-10-17** (not yet enough traffic for orders such as most cited or trending, and keywords already find mentions; nothing more for the feed builder for now), asked for by the user on 2026-10-17, from what was built that day: **orders** besides newest first (most cited; trending, by how many people engaged lately; the key `order` is there for them), and **filters**: posts that mention me, posts cited by people I follow, and posts that cite a given post. Each a value in the definition (`anahita-libs/feeds`), checked when saved and read again by the graph, and a choice in the builder | — | services + web | 1 | 80 |
@@ -270,7 +271,7 @@ Each milestone ends in a shippable state.
 | 71 | ⬜ | 19 · Licences on posts. Taken out of M4 on 2026-10-04: the licence label did not reach the fediverse or Bluesky. **Planned again on 2026-12-06,** with ActivityPub's specifications and Flickr as the references (the user): Flickr's choices (all rights reserved, the six CC 4.0, CC0, public domain, and its two special licences, No known copyright restrictions and US Government work, off unless the server turns them on and set for a profile by an administrator); `license` and `preferredLicense` by FEP-6757, which Pixelfed reads and sends; a profile's default and Apply to all; a sharing licence allows downloading; searching by licence. Not scheduled | [content-licences.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/content-licences.md) | services + web | 3 | 16, 17 |
 | 72 | ⬜ | 51 · Anahita as an AT Protocol server, as it is an ActivityPub one, beside being a Bluesky app: Bluesky's own PDS run beside the services, so that members with no Bluesky account get one under the server's domain (`name.your-server.example`), with a way to leave with their identity. **Moving a Bluesky account here** (the user, 2026-12-21): its DID kept, so its followers stay, its repository, pictures and preferences copied, the identity directory told; checked step by step. Before it, signing in to Bluesky with OAuth in place of app passwords (1½–2 days, a row of its own then). Later, **spaces** (public beta since 2026-12-01) for private groups and events, once a shared format for groups exists. Bluesky's relay holds a new PDS to 10,000 events a day, not to a number of accounts. Asked about on 2026-10-14; **planned again on 2026-12-21, for Q2 2027, once the mobile app and the command-line client are out** | [atproto-server.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/atproto-server.md) | services | 7–9½ | 26 |
 | 75 | ⬜ | 58 · Sharing documents: a service of its own for posting and reading documents (PDFs, Word and the like), asked for by the user on 2026-10-16 as later work. Not planned yet. The web app's leftover Documents composer and namespace were removed the same day, so it starts clean | — | services + web | not estimated | — |
-| 157 | ⬜ | Signed fetches (secure mode), asked for by the user on 2026-11-17, to be researched first: a site setting, off by default, by which other servers must sign every request to read (HTTP Signatures, as the inbox already asks), so that a server the site refuses, or somebody a person has blocked, cannot read public posts without saying who they are. Mastodon's "authorized fetch", named among phase 4's items in the federation plan. When it is built is to be decided after the user's research: with it on, servers and tools that do not sign read nothing, and each read costs a key lookup | — | services | not estimated | — |
+| 157 | ⬜ | Signed fetches (secure mode), asked for by the user on 2026-11-17, to be researched first: a site setting, off by default, by which other servers must sign every request to read (HTTP Signatures, as the inbox already asks), so that a server the site refuses, or somebody a person has blocked, cannot read public posts without saying who they are. Mastodon's "authorized fetch", named among phase 4's items in the federation plan. Placed fifth of the next ten on 2026-12-26 (the user), researched first: with it on, servers and tools that do not sign read nothing, and each read costs a key lookup | — | services | not estimated | — |
 | 158 | ✅ | Appealing a moderation decision, asked about by the user on 2026-11-17 and put after the moderation log on 2026-12-20: somebody a decision was taken against (a post taken down, a warning the administrators gave, their account disabled or removed as spam, a group archived) is told of it with the reason, sees it under a page of decisions about them, and asks once, within a time the server sets, with a few words, for it to be looked at again; an administrator says yes, which undoes it, or no, and the person is told either way. Today only a warning is told, a post's author cannot report their own post, and a disabled account has no way at all. Built on the moderation log (row 232), whose entries are the decisions; an appeal opens a case in Administration › Reports, as a report does. To decide: how a disabled account appeals (proposed: the email that tells it, with a link that signs it in to that page alone, rather than a narrower sign-in), and how a deleted post comes back (proposed: a post an administrator deletes is hidden until the time to appeal is over, then deleted). People on other servers appeal to their own. **Decided 2026-12-24** (the user): a disabled account appeals at sign-in, once the password is right; a post an administrator deletes is hidden for `APPEAL_DAYS` (20), then swept, its Delete sent to other servers at once; removing as spam cannot be appealed. **Done 2026-12-24:** appeals are a list of their own beside the reports in Administration › Reports (Show: Appeals), not cases; Settings › Decisions for a person and for a group's, an event's or a channel's admins; a profile the administrators deleted is appealed, not restored by its own admins; a group's removal of a post, here or on another server, is told to its author (`removed_by_group`, a ninth choice under the bell) and never appealed, its reason carried in the `Delete`'s `summary` both ways | [appeals.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/appeals.md) | services + web | 4–6 | 232 |
 | 160 | ⬜ | Bringing your posts from another Anahita, part 4 of row 124 until the user gave it a row of its own on 2026-11-18: the new installation imports a person's notes, articles, topics, photos and videos from their download, with their dates, audiences and pictures, through import-export-service, sent to no network; what points at the old installation (replies, mentions, likes) is decided when it is planned. Kept for when somebody moves between two Anahitas. Not planned yet | [moving.md, part 4](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/moving.md#part-4-bringing-your-posts) | services + web | 3–4 | 124 |
 | 161 | ✅ | Releases on anahita.io and in the Anahita channel, asked for by the user on 2026-11-18, nothing tied to GitHub: no webhooks and no bot, but anahita.io's own feed, which the channel reads already. Each day with Birth releases of anahita-services or anahita-web, read from their changelogs, is a page at `/releases/<date>/` with its own card (services, web or both) and listed at `/releases/`; it goes into `/feed.xml`, with the blog's posts, once the day is over in Vancouver, so the nightly build posts it the next morning, one post a day at most, with the blog's five hashtags. **Done 2026-11-18,** the first day in the feed that day's | [releases.md](https://github.com/anahitasocial/anahita.io/blob/main/docs/plans/done/releases.md) | anahita.io | 1 | 147 |
@@ -390,21 +391,46 @@ first thing"):
     appeals (the user, 2026-12-20), done 2026-12-24.
 19. **123,** direct messages, before the mobile app (the user,
     2026-12-21).
-20. **234,** Web Push, before the mobile app.
-21. **236,** signing in from any client, before the mobile app and the
+
+**Settled on 2026-12-26, the next ten** (the user, after comparing
+Pixelfed's newest federation features: signed fetches, replies held for
+approval, Content Credentials and translation moved among them; fetching a
+thread's replies is row 217, built already). **Row 123, direct messages,
+is finished before any of them** (the user, 2026-12-26): the fixes from
+the user's own trying of it, then its plan closed. Then its follow-ups,
+small and fresh; then what the mobile app's hackathon needs; then
+security before moderation, and moderation before what is new:
+
+20. **249,** new scopes reach Anahita's own apps without signing in again:
+    before Web Push, which will add scopes of its own.
+21. **248,** messages over TLS inside the cluster, so that the docs can
+    say encrypted in transit and at rest.
+22. **247,** abuse-report-service renamed moderation-service, before more
+    moderation is written in it.
+23. **234,** Web Push, before the mobile app.
+24. **236,** signing in from any client, before the mobile app and the
     command-line client (the user, 2026-12-21).
-22. **138,** the mobile app, at a hackathon in Q1 2027.
-23. **67,** the command-line client, after the mobile app.
-24. **72,** Anahita as an AT Protocol server, in Q2 2027 (the user,
+25. **157,** signed fetches: security first; researched, then built.
+26. **251,** replies held for approval: moderation before growth.
+27. **131,** Content Credentials.
+28. **62,** translating posts, on the server (settled 2026-12-20).
+29. **250,** photos in messages.
+
+**After them:**
+
+30. **138,** the mobile app, at a hackathon in Q1 2027.
+31. **67,** the command-line client, after the mobile app.
+32. **72,** Anahita as an AT Protocol server, in Q2 2027 (the user,
     2026-12-21).
-25. **131,** Content Credentials.
-26. **71,** licences on posts.
-27. **132,** deleting one's old posts.
-28. **62,** translating posts; placed here for now on 2026-12-12, until
-    the user settles where it goes.
-29. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
+33. **71,** licences on posts.
+34. **132,** deleting one's old posts.
+35. **189,** lists of profiles: moved to the end on 2026-12-18 (the user),
     with few people followed yet, there is nobody to sort into lists or
     mute.
+
+Stories (row 65) and custom emoji are not among them: the user,
+2026-12-26, will build Anahita's own stories later from what is there
+already, and custom emoji are not needed.
 
 **Settled on 2026-11-22, before the rest of the list** (the user, "your
 list is good"): small work that a site of 10 to 100 people uses first.
@@ -436,12 +462,12 @@ list is good"): small work that a site of 10 to 100 people uses first.
 Left out on 2026-11-22: lists, which custom feeds are already, and unlisted
 posts. Kept for later, for sites of thousands: limiting servers (row 210 since 2026-12-12, done
 2026-12-19), signed
-fetches (157), a full moderation log (row 232 since 2026-12-20), appeals (158, after it since 2026-12-20, done 2026-12-24) and a timeline of
+fetches (157, among the next ten since 2026-12-26), a full moderation log (row 232 since 2026-12-20), appeals (158, after it since 2026-12-20, done 2026-12-24) and a timeline of
 everything from everywhere.
 
 **Mastodon's features kept for later,** not planned:
 1. fetching the replies a conversation from elsewhere is missing, row 217,
-   planned 2026-12-14;
+   built;
 2. word filters, row 211, built 2026-12-12;
 3. a Mastodon-compatible API, so that Mastodon's apps work with Anahita.
 
