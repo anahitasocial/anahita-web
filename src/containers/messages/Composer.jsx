@@ -6,7 +6,10 @@ import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import SendIcon from '@mui/icons-material/Send';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
+import HashtagSuggestions from '../../components/HashtagSuggestions';
+import useTextareaHashtags from '../media/Composer/useHashtagSuggestions';
 import sendOnEnter from '../../utils/sendOnEnter';
 import i18n from '../../languages';
 
@@ -14,6 +17,8 @@ import i18n from '../../languages';
 // what is left is shown.
 export const MAX_LENGTH = 1000;
 const SHOW_LEFT = 100;
+// Nobody to mention, in a chat of two: no hashtags offered either.
+const NOBODY = [];
 
 // Where a message is written: one line that grows as it is written, and
 // sends on Enter, on a touch screen too, with Shift and Enter for a new
@@ -22,9 +27,19 @@ const SHOW_LEFT = 100;
 // for messages has (the user, 2026-12-26), quiet until there is something
 // to send. How much is left shows only near the end, beside it, so nothing
 // below it moves.
-const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
+//
+// In a chat of several, an @ offers its `people` to mention, and only them
+// (row 123): the posts' own list, as a reply has it.
+const Composer = ({
+  onSend, autoFocus = false, disabled = false, people = undefined,
+}) => {
   const [text, setText] = useState('');
   const left = MAX_LENGTH - text.length;
+  const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
+  const mentions = useTextareaHashtags({
+    value: text, onChange: setText, mobile, people: people || NOBODY,
+  });
+  const { onKeyDown: keyForMentions, ...mentionHandlers } = mentions.handlers;
 
   const send = () => {
     const words = text.trim();
@@ -53,12 +68,16 @@ const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
         disabled={disabled}
         placeholder={i18n.t('messages:chat.placeholder')}
         onChange={(event) => { setText(event.target.value); }}
+        inputRef={mentions.inputRef}
         slotProps={{
           htmlInput: {
             'aria-label': i18n.t('messages:chat.placeholder'),
             enterKeyHint: 'send',
+            ...mentionHandlers,
             onKeyDown: (event) => {
-              if (sendOnEnter(event)) {
+              keyForMentions(event);
+              // Enter that chose somebody has been used.
+              if (!event.defaultPrevented && sendOnEnter(event)) {
                 event.preventDefault();
                 send();
               }
@@ -99,6 +118,7 @@ const Composer = ({ onSend, autoFocus = false, disabled = false }) => {
           },
         }}
       />
+      <HashtagSuggestions {...mentions.overlay} />
     </Box>
   );
 };
@@ -108,6 +128,8 @@ Composer.propTypes = {
   onSend: PropTypes.func.isRequired,
   autoFocus: PropTypes.bool,
   disabled: PropTypes.bool,
+  // Who an @ offers, in a chat of several: people as the API sends them.
+  people: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default Composer;

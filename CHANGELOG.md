@@ -52,6 +52,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   `message_removals` migration.
 - Messages: a send button inside the line you write in, beside Enter. The
   bar over the list of chats is as tall as a chat's, as one bar across.
+- Messages: mentions in a chat of three or more. An @ offers the people in
+  the chat, and only them; whoever is mentioned sees their name in bold,
+  and the bell says who mentioned them and in which chat, never the
+  words. Settings › Notifications has "Mentions in chats" to turn it off.
 
 ## v1.16.0 Birth, 2026-12-24
 

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
 
 import api from '../../../api';
 import i18n from '../../../languages';
@@ -181,6 +183,19 @@ const useProfiles = (typed) => {
   return items;
 };
 
+// Those of `people` whose handle or name has what was typed after an @,
+// all of them for a bare @: a chat's own people, offered there and nobody
+// else (row 123). None when nothing is being typed.
+const chosenFrom = (people, typed) => {
+  if (typed === null) {
+    return [];
+  }
+  const key = typed.toLowerCase();
+  return people.filter((node) => {
+    return mentionable(node) && named(node, key);
+  }).slice(0, PROFILES);
+};
+
 // What a hashtag or a handle being typed is offered, and what the keys do
 // with it, for any text: the textarea of the short box and the reply form
 // here (useTextareaHashtags), the long editor in its own way. `typed` is
@@ -193,6 +208,7 @@ const useOffer = ({
   full,
   mobile,
   onPick,
+  people,
 }) => {
   // Escape puts it away until somebody types on.
   const [dismissed, setDismissed] = useState(null);
@@ -201,8 +217,12 @@ const useOffer = ({
   const tag = typed === null ? null : `${kind}:${typed}`;
   const asked = tag === dismissed ? '' : typed;
   const hashtags = useBegun(kind === 'hashtag' && !full ? asked : '');
-  const profiles = useProfiles(kind === 'profile' ? asked : '');
-  const items = kind === 'profile' ? profiles : hashtags;
+  const profiles = useProfiles(kind === 'profile' && !people ? asked : '');
+  // From `people` alone, when given: no search.
+  const chosen = useMemo(() => {
+    return people && kind === 'profile' ? chosenFrom(people, tag === dismissed ? null : typed) : null;
+  }, [people, kind, typed, tag, dismissed]);
+  const items = kind === 'profile' ? chosen || profiles : hashtags;
 
   useEffect(() => {
     setActive(0);
@@ -262,15 +282,19 @@ const samePlace = (was, now) => {
 // Hashtags and profiles offered as one is typed in a textarea (a
 // TextField's), after a # or an @: give the
 // TextField `inputRef` and the handlers, and draw `overlay`'s props with
-// components/HashtagSuggestions.
-const useTextareaHashtags = ({ value, onChange, mobile }) => {
+// components/HashtagSuggestions. Given `people`, only they are offered,
+// after an @, and no hashtags: a chat's mentions (row 123).
+const useTextareaHashtags = ({
+  value, onChange, mobile, people,
+}) => {
   const input = useRef(null);
   const [caret, setCaret] = useState(0);
   const [focused, setFocused] = useState(false);
   const [rect, setRect] = useState(null);
 
   const before = value.slice(0, caret);
-  const tag = focused ? typedTag(before) : null;
+  const found = focused ? typedTag(before) : null;
+  const tag = people && found && found.kind !== 'profile' ? null : found;
   const typed = tag ? tag.typed : null;
   const kind = tag ? tag.kind : 'hashtag';
   const full = kind === 'hashtag' && typed !== null && isFull(value, caret, typed);
@@ -291,7 +315,7 @@ const useTextareaHashtags = ({ value, onChange, mobile }) => {
   };
 
   const offer = useOffer({
-    typed, kind, full, mobile, onPick: pick,
+    typed, kind, full, mobile, onPick: pick, people,
   });
 
   // Where the caret is, while there is something to show by it, and again

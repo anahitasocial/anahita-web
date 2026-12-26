@@ -367,6 +367,10 @@ const getKindURL = (node) => {
 // server at theirs, /@ana@mastodon.social/. Anything else at its kind's
 // address.
 const getURL = (node) => {
+  // A chat, kept in message-service and no node, is read in Messages.
+  if (node && node.id && node.type === 'chat') {
+    return `/messages/${node.id}`;
+  }
   if (node && node.id && node.type && node.type.includes('.actor.') && node.alias) {
     return `/@${node.alias}/`;
   }

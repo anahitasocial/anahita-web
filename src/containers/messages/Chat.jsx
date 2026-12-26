@@ -255,6 +255,12 @@ const Chat = ({
     return messages.layOut([...pending, ...list], { readId: readAt, viewerId: viewer.id });
   }, [pending, list, readAt]);
 
+  // Who can be mentioned with @: those in a chat of several, not the
+  // viewer (row 123). In a chat of two, the other reads everything.
+  const mentionable = useMemo(() => {
+    return chat && !chat.direct ? messages.mentionableOf(chat, viewer.id) : undefined;
+  }, [chat]);
+
   if (notFound) {
     return (
       <Box sx={{ p: 3 }}>
@@ -440,7 +446,7 @@ const Chat = ({
           </Box>
         </Box>
       ) : (
-        <Composer key={id} onSend={send} autoFocus={!onBack} />
+        <Composer key={id} onSend={send} autoFocus={!onBack} people={mentionable} />
       )}
 
       {mayAdd &&

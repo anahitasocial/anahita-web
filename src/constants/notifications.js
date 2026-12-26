@@ -72,6 +72,9 @@ const KINDS = [
   // there.
   'bluesky_followers_imported',
   'bluesky_follows_imported',
+  // Somebody mentioned the reader in a chat of several (row 123): who, and
+  // the chat, never the words. Its object is the chat, of type `chat`.
+  'chat_mention',
 ];
 
 export default {

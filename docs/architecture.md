@@ -2130,7 +2130,13 @@ wrote what, how messages are run together, is `utils/messages.js`.
    the line at its end, quiet until there is something to send: unlike a
    reply (AGENTS.md, rule 10), as every app for messages has it (the user,
    2026-12-26). How much is left shows near the 1,000 characters a message
-   may have.
+   may have. In a chat of several, `@` offers the people in it, and only
+   them (`people`, from `utils/messages.js` `mentionableOf`), with the
+   posts' own list (`useHashtagSuggestions.js`, given `people`: no search,
+   no hashtags). Whoever is mentioned sees their `@alias` in bold
+   (`linkParts`, given their alias), and the bell says who and in which
+   chat (`chat_mention`, its object a `chat`, linked to `/messages/{id}`
+   by `utils/node.js` `getURL`).
 6. **A request**: somebody the viewer's setting does not let write to them
    at once sends a request. The chat shows what they wrote, with Decline
    and Accept under it; declining tells nobody. Back, on a mobile and

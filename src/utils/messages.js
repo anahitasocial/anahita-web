@@ -19,6 +19,14 @@ const peopleOf = (chat) => {
   });
 };
 
+// Those who can be mentioned in a chat: in it, not asked, nor the viewer
+// (message-service tells only them).
+const mentionableOf = (chat, viewerId) => {
+  return ((chat && chat.followers) || []).filter((follower) => {
+    return follower.state === 'accepted' && follower.id !== viewerId && follower.alias;
+  });
+};
+
 // Those asking to join by its invite link, which only its admins are sent.
 const askingOf = (chat) => {
   return ((chat && chat.followers) || []).filter((follower) => {
@@ -210,19 +218,48 @@ const layOut = (messages = [], { readId = null, viewerId = null } = {}) => {
 // Only http and https addresses are links; nothing is fetched for them.
 const LINK = /\bhttps?:\/\/[^\s<]+[^\s<.,:;"')\]!?]/gi;
 
-const linkParts = (text = '') => {
+const escaped = (words) => { return words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+
+// Words, with `@alias` wherever it mentions that person, as message-service
+// reads a mention (anahita-libs ParseMentions): after a space or at the
+// start, and not followed by more of a name or a server.
+const mentionParts = (text, alias) => {
+  if (!alias) {
+    return [{ text }];
+  }
+  const named = new RegExp(`(^|\\s)(@${escaped(alias)})(?![\\w@.-]*[\\w-])`, 'gi');
+  const parts = [];
+  let from = 0;
+  text.replace(named, (whole, space, mention, at) => {
+    const start = at + space.length;
+    if (start > from) {
+      parts.push({ text: text.slice(from, start) });
+    }
+    parts.push({ text: mention, mention: true });
+    from = start + mention.length;
+    return whole;
+  });
+  if (from < text.length) {
+    parts.push({ text: text.slice(from) });
+  }
+  return parts;
+};
+
+// A message's words in parts: links, and where it mentions `alias`, the
+// viewer, marked.
+const linkParts = (text = '', alias = '') => {
   const parts = [];
   let from = 0;
   text.replace(LINK, (href, at) => {
     if (at > from) {
-      parts.push({ text: text.slice(from, at) });
+      parts.push(...mentionParts(text.slice(from, at), alias));
     }
     parts.push({ text: href, href });
     from = at + href.length;
     return href;
   });
   if (from < text.length) {
-    parts.push({ text: text.slice(from) });
+    parts.push(...mentionParts(text.slice(from), alias));
   }
   return parts;
 };
@@ -284,6 +321,7 @@ export default {
   draftOf,
   isMissingScope,
   peopleOf,
+  mentionableOf,
   askingOf,
   titleOf,
   otherOf,

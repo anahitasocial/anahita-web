@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 import moment from 'moment';
 
 import Box from '@mui/material/Box';
@@ -18,9 +19,15 @@ const JOINED = 4;
 
 // A message's words, its links drawn as links that open elsewhere. Nothing
 // is fetched for them: a link is a link (Part 3, item 14).
+//
+// Where it mentions the viewer, their name is in bold (row 123).
 const Words = ({ text }) => {
-  return messages.linkParts(text).map((part, index) => {
+  const alias = useSelector((state) => { return state.session.viewer.alias; });
+  return messages.linkParts(text, alias).map((part, index) => {
     const key = `p-${index}`;
+    if (part.mention) {
+      return <Box key={key} component="strong" sx={{ fontWeight: 'fontWeightBold' }}>{part.text}</Box>;
+    }
     return part.href ?
       <Link
         key={key}
