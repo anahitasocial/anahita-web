@@ -9,6 +9,14 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- A message's menu opens from a ⋮ beside it, which shows when the pointer
+  is on the message, and always on a touch screen. Its text can be
+  selected.
+- A message's reactions a tap away are ❤️ 👍 👎 😂 😮 😢; any other is
+  still behind +.
+
 ## v1.19.0 Birth, 2026-12-26
 
 Works with Anahita Services v1.26.0 or later: translating profiles and

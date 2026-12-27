@@ -20,10 +20,11 @@ import EmojiPicker from '../../components/EmojiPicker';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import i18n from '../../languages';
 
-// The reactions a tap away, as messaging apps have them (2026-12-26); any other from the picker behind +.
-export const QUICK = ['❤️', '👍', '😂', '👀', '😭'];
+// The reactions a tap away, as messaging apps have them: love, yes, no,
+// funny, surprised, sad (2026-12-27); any other from the picker behind +.
+export const QUICK = ['❤️', '👍', '👎', '😂', '😮', '😢'];
 
-// What can be done with a message, opened by tapping it: when it was sent,
+// What can be done with a message, opened by the ⋮ beside it: when it was sent,
 // a row of reactions with the viewer's own marked, then Reply, Copy text,
 // and Remove and Report for somebody else's, or Delete, last and in red,
 // for one's own.
@@ -62,7 +63,7 @@ const MessageMenu = ({
         anchorEl={anchorEl}
         open={open && !picking}
         onClose={onClose}
-        // Under the bubble, on its own side, so that it stays in view.
+        // Under the ⋮, reaching over its bubble, so that it stays in view.
         anchorOrigin={{ vertical: 'bottom', horizontal: side }}
         transformOrigin={{ vertical: 'top', horizontal: side }}
       >
@@ -149,7 +150,8 @@ MessageMenu.propTypes = {
   open: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   createdAt: PropTypes.string,
-  // Which side of the chat the message is on: 'right' for the viewer's.
+  // The edge of the ⋮ it lines up with: 'left' for the viewer's
+  // messages, whose ⋮ is at the bubble's left.
   side: PropTypes.oneOf(['left', 'right']),
   // The viewer's own reaction, or ''.
   mine: PropTypes.string,

@@ -4,9 +4,10 @@ import { useSelector } from 'react-redux';
 import moment from 'moment';
 
 import Box from '@mui/material/Box';
-import ButtonBase from '@mui/material/ButtonBase';
+import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
+import MoreIcon from '@mui/icons-material/MoreVert';
 
 import MessageMenu from './MessageMenu';
 import Reactions from './Reactions';
@@ -123,8 +124,11 @@ Quote.propTypes = {
 // colour, everybody else's at the left in grey. A run of one person's
 // messages reads as one, its inner corners tighter, the name of who wrote
 // it over its first in a chat of more than two, and the time under its
-// last. Tapped, it opens what may be done with it (MessageMenu): when it
-// was sent, a reaction, Reply, Copy text, and Remove, Report or Delete.
+// last. A ⋮ beside it opens what may be done with it (MessageMenu): when it
+// was sent, a reaction, Reply, Copy text, and Remove, Report or Delete
+// (2026-12-27). With a mouse, the ⋮ shows while the pointer is on the
+// message; on a touch screen it is always there. The bubble itself is
+// only text, which can be selected.
 // Its reactions sit under it (Reactions), and the message it answers at
 // its top (Quote). One from somebody on another server is quieter, drawn
 // in a line, not filled: it is kept there as their server keeps it; unless
@@ -148,7 +152,7 @@ const Message = ({
   onRemove = null,
   onReport = null,
 }) => {
-  const bubble = useRef(null);
+  const button = useRef(null);
   const [menu, setMenu] = useState(false);
   const translating = useMessageTranslation(mine ? null : message);
   const { translation } = translating;
@@ -169,10 +173,34 @@ const Message = ({
   } else if (fromElsewhere) {
     fill = 'transparent';
   }
-  const open = () => {
-    if (kept) {
-      setMenu(true);
-    }
+  // The ⋮ beside the bubble, or beside a shared post sent alone; the
+  // menu opens from it.
+  const more = kept &&
+    <IconButton
+      ref={button}
+      size="small"
+      aria-label={i18n.t('actions:more')}
+      aria-haspopup="menu"
+      aria-expanded={menu}
+      onClick={() => { setMenu(true); }}
+      sx={{
+        flexShrink: 0,
+        color: 'text.secondary',
+        '@media (hover: hover)': {
+          opacity: menu ? 1 : 0,
+          '.message-row:hover &, &:focus-visible': { opacity: 1 },
+        },
+      }}
+    >
+      <MoreIcon fontSize="small" />
+    </IconButton>;
+  // The bubble's row: the ⋮ after somebody else's, before one's own.
+  const row = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 0.5,
+    width: '100%',
+    flexDirection: mine ? 'row-reverse' : 'row',
   };
 
   return (
@@ -191,45 +219,43 @@ const Message = ({
           {author}
         </Typography>}
       {message.text &&
-        <ButtonBase
-          ref={bubble}
-          onClick={open}
-          aria-haspopup="menu"
-          aria-expanded={menu}
-          sx={(theme) => {
-            return {
-              display: 'block',
-              textAlign: 'left',
-              maxWidth: 'min(75%, 560px)',
-              px: 2,
-              py: 1,
-              borderRadius: `${ROUND}px`,
-              ...corners,
-              bgcolor: fill,
-              boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
-              color: mine ? 'primary.contrastText' : 'text.primary',
-              opacity: sending ? 0.6 : 1,
-              transition: theme.transitions.create('opacity'),
-              '&:focus-visible': { outline: `2px solid ${theme.palette.secondary.main}`, outlineOffset: 2 },
-            };
-          }}
-        >
-          {message.replyTo &&
-            <Quote
-              quote={message.replyTo}
-              name={message.replyTo.authorId ? nameOf(message.replyTo.authorId) : ''}
-              mine={mine}
-              onOpen={onOpenQuote}
-            />}
-          <Typography
-            variant="body1"
-            component="span"
-            dir="auto"
-            sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', display: 'block' }}
+        <Box className="message-row" sx={row}>
+          <Box
+            sx={(theme) => {
+              return {
+                display: 'block',
+                textAlign: 'left',
+                maxWidth: 'min(75%, 560px)',
+                px: 2,
+                py: 1,
+                borderRadius: `${ROUND}px`,
+                ...corners,
+                bgcolor: fill,
+                boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
+                color: mine ? 'primary.contrastText' : 'text.primary',
+                opacity: sending ? 0.6 : 1,
+                transition: theme.transitions.create('opacity'),
+              };
+            }}
           >
-            <Words text={translation ? translation.text : message.text} />
-          </Typography>
-        </ButtonBase>}
+            {message.replyTo &&
+              <Quote
+                quote={message.replyTo}
+                name={message.replyTo.authorId ? nameOf(message.replyTo.authorId) : ''}
+                mine={mine}
+                onOpen={onOpenQuote}
+              />}
+            <Typography
+              variant="body1"
+              component="span"
+              dir="auto"
+              sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', display: 'block' }}
+            >
+              <Words text={translation ? translation.text : message.text} />
+            </Typography>
+          </Box>
+          {more}
+        </Box>}
       {/* In another language than the reader's: Translate under it, on
           this server alone (roadmap row 254). */}
       {message.text && translating.offered &&
@@ -237,12 +263,13 @@ const Message = ({
           <TranslateLine state={translating} />
         </Box>}
       {message.post &&
-        <Box
-          ref={message.text ? undefined : bubble}
-          sx={{ mt: message.text ? 0.5 : 0, maxWidth: 'min(75%, 320px)', width: 320 }}
-          onClick={!message.text ? open : undefined}
-        >
-          <SharedPost post={message.post} />
+        <Box className="message-row" sx={{ ...row, mt: message.text ? 0.5 : 0 }}>
+          <Box
+            sx={{ maxWidth: 'min(75%, 320px)', width: 320 }}
+          >
+            <SharedPost post={message.post} />
+          </Box>
+          {!message.text && more}
         </Box>}
       <Reactions
         reactions={reactions}
@@ -268,11 +295,11 @@ const Message = ({
         </Typography>}
       {kept &&
         <MessageMenu
-          anchorEl={bubble.current}
+          anchorEl={button.current}
           open={menu}
           onClose={() => { setMenu(false); }}
           createdAt={message.createdAt}
-          side={mine ? 'right' : 'left'}
+          side={mine ? 'left' : 'right'}
           mine={own ? own.emoji : ''}
           onReact={onReact}
           onReply={onReply}
