@@ -7,15 +7,15 @@ const PANE_HEIGHT = `calc(100vh - ${HEADER_HEIGHT}px)`;
 export default (theme) => {
   return {
     // On the page's own neutral ground, as a post's page is, so that its
-    // card stands on it rather than white on white (the user, 2026-12-08).
+    // card stands on it rather than white on white (2026-12-08).
     root: {
       flex: 1,
       minHeight: 0,
       overflowY: 'auto',
       backgroundColor: theme.palette.background.default,
       // Its scrollbar's room kept, there or not, so that stepping from a
-      // long post to a short one moves nothing sideways (the user,
-      // 2026-12-08): a scrollbar that takes room, on a Mac with a mouse,
+      // long post to a short one moves nothing sideways (2026-12-08): a
+      // scrollbar that takes room, on a Mac with a mouse,
       // moved a centred card by half its width.
       scrollbarGutter: 'stable',
       [theme.breakpoints.up('md')]: {

@@ -168,7 +168,7 @@ const MediumStepperLightboxDefault = ({
         />
         {/* A post with no picture, on a wide screen: the post in the
             middle of the left, what is said about it on the right, as a
-            photo's (the user, 2026-12-08). */}
+            photo's (2026-12-08). */}
         {words &&
         <Grid size={{ xs: 12, md: 8 }}>
           <div className={`${classes.details} ${classes.postColumn}`} id={POST_ID}>

@@ -20,7 +20,7 @@ export const DraftChip = ({ medium }) => {
   }
   const ns = utils.node.getNamespace(medium);
   // Amber, as a draft is commonly marked: seen at a glance, and not red,
-  // which is Anahita's accent and an error's (the user, 2026-12-09).
+  // which is Anahita's accent and an error's (2026-12-09).
   return <Chip size="small" color="warning" label={i18n.t(`${ns}:draft.chip`)} />;
 };
 

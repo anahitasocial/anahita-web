@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import audioPlayer from '../../../utils/audioPlayer';
 
-// A sound recorded in the page (the user, 2026-11-08): a file field offers
+// A sound recorded in the page (2026-11-08): a file field offers
 // no microphone on a mobile, only the photo library, the camera and files.
 // The browser's own MediaRecorder, with nothing else: what it records is
 // handed on as a file, as one chosen would be, and becomes an audio post
@@ -12,7 +12,7 @@ import audioPlayer from '../../../utils/audioPlayer';
 // Chrome and Firefox record; Opus in Ogg. The services take all three.
 const KINDS = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
 
-// What the microphone is asked for (the user, 2026-11-29): stereo; the
+// What the microphone is asked for (2026-11-29): stereo; the
 // browser's gain control on, which raises a quiet voice; noise suppression
 // on, for a voice note; echo cancellation off, as nothing plays while
 // recording and it thins a voice. Asked for, not demanded: a browser that

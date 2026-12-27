@@ -36,7 +36,7 @@ const CollectionItems = ({ collection, posts = null, columns = 3 }) => {
   // Opened from a card, its picture or its words, or from the collection's
   // card (Lightbox), the light box steps through every post
   // that stays, of every kind, in the collection's order, whoever posted
-  // them (the user, 2026-12-08). Which is open is the page's
+  // them (2026-12-08). Which is open is the page's
   // (useCollectionPosts), so that the collection's card can open it.
   const viewing = posts ? posts.viewing : null;
   const viewingPhoto = posts ? posts.viewingPhoto : 0;

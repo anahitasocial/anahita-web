@@ -10,7 +10,7 @@ import i18n from '../languages';
 import timeAgo from '../utils/timeAgo';
 
 // A post's date, the way to its own page, wherever the post is shown: a
-// card in a feed, a light box, a quote (the user, 2026-12-14). It reads as
+// card in a feed, a light box, a quote (2026-12-14). It reads as
 // a link without a hover, which a touch screen has not: a thin line under
 // it, quieter than the words, full on a hover or focus. Its name says where
 // it goes, after the words seen ("3 hours ago. View post"), its own name

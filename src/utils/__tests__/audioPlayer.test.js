@@ -128,7 +128,7 @@ describe('the waveform while recording', () => {
   });
 });
 
-// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): an audio
+// THE RULE THIS GUARDS (2026-12-19, roadmap row 205): an audio
 // album plays its recordings in order, or shuffled, each once, and stops
 // after the last.
 describe('nextOf', () => {

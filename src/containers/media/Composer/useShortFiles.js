@@ -308,7 +308,7 @@ const useShortFiles = ({
     coverUrl,
     // A picture chosen as the sound's cover, or none: made ready as a photo
     // is, no larger than is kept, a camera's HEIC made a JPEG, so that a
-    // photo just taken is not refused for its size (the user, 2026-11-30).
+    // photo just taken is not refused for its size (2026-11-30).
     // What video-service takes as it is: JPEG, PNG and WebP.
     chooseCover: (file) => {
       if (!file || !file.type || !file.type.startsWith('image/')) {

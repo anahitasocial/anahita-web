@@ -1,6 +1,6 @@
 # Anahita's colours
 
-*Chosen by the user on 2026-10-25, while building www.anahita.io (roadmap
+*Chosen on 2026-10-25, while building www.anahita.io (roadmap
 row 91), for the website and this app alike. The candidates are kept here to
 be tried again in the app.*
 
@@ -27,7 +27,7 @@ in since 2026-10-27; www.anahita.io's was taken out the same day.
 3. **Links** are close to the text's colour with an ink primary, so they keep
    their underline.
 4. **The top bar** was the page's own colour, with a fine line beneath it,
-   as on the website, until 2026-10-26, when the user had it back in the
+   as on the website, until 2026-10-26, when we had it back in the
    primary colour, which shows each palette of the picker better.
 
 ## What makes a pair usable
@@ -83,10 +83,10 @@ source, accessible, with links naturally distinct.
 
 ## The colour picker (2026-10-26)
 
-The user asked for the picker back, in this app and on www.anahita.io, with
+We asked for the picker back, in this app and on www.anahita.io, with
 palettes grouped by style; the website had one for a few hours on
-2026-10-26, taken out at the user's word. In this app it was on the dev
-server only until 2026-10-27, when the user asked for it for everybody
+2026-10-26, taken out. In this app it was on the dev
+server only until 2026-10-27, when we asked for it for everybody
 signed in, so that somebody can have colours of their own whatever the site
 is set to.
 
@@ -101,7 +101,7 @@ is set to.
 | The code | `src/components/ColourPicker.jsx`, `src/styles/palettes.js`, and `src/containers/Root.jsx`, which offers it |
 
 Five in each group, the furthest apart. Pride was taken out, since two colours
-cannot say a flag, and Space Age, at the user's word; Charcoal + rose gold
+cannot say a flag, and Space Age; Charcoal + rose gold
 took the place of Sapphire + silver in Art Deco. Dark mode's colours are worked out from light mode's as
 above.
 

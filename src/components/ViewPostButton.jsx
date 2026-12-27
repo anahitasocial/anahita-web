@@ -5,7 +5,7 @@ import { Link as RouterLink, useLocation } from 'react-router-dom';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 // A chain link, the way to the post's own address, for content of any
-// kind (the user, 2026-12-16; a page before, from 2026-12-14).
+// kind (2026-12-16; a page before, from 2026-12-14).
 import PostIcon from '@mui/icons-material/Link';
 
 import i18n from '../languages';
@@ -19,8 +19,7 @@ const samePage = (pathname, url) => {
 };
 
 // The way from a light box to the post's own page, in the top corner of
-// the post, for everybody, guests too, who have no menu (the user,
-// 2026-12-14): its icon alone, in the text's colour, View in its tooltip and
+// the post, for everybody, guests too, who have no menu (2026-12-14): its icon alone, in the text's colour, View in its tooltip and
 // its name. Its date is the other way, and in a card the only one. Not on
 // the post's own page, where it is already.
 const ViewPostButton = ({ post, sx = {}, ...buttonProps }) => {

@@ -85,7 +85,7 @@ Four components guard routes (`src/routes/`):
 2. **`CookieNotice`** (`components/CookieNotice.jsx`, drawn by `App`) says once,
    at the foot of the screen, that the site's cookies are only for signing in,
    and that without them nobody can; OK is its one button, since there is
-   nothing to decline (the user, 2026-10-28). Its reading is kept in the
+   nothing to decline (2026-10-28). Its reading is kept in the
    browser (`localStorage`, `anahita-cookie-notice`), and it links to the
    Privacy Policy, whose Cookies section says the same.
 3. **`AgreementsGate`** wraps the whole route table. It sends a signed-in person
@@ -216,9 +216,9 @@ width, in a bar that scrolls with the page, 16 pixels above what they open;
 in one column, the list is 600 pixels at most, its cards one under
 another, the page's header above it and as wide, and the tabs beside
 both on the right (`BesideTabs` in `components/SideTabs.jsx`): one
-column, not a T (the user, 2026-12-13). Recommendations is laid out the
+column, not a T (2026-12-13). Recommendations is laid out the
 same. It starts in columns, and is chosen apart from
-Home (the user, 2026-12-12).
+Home (2026-12-12).
 
 Posts, the first tab, is a feed built into the services,
 `GET /feeds/explore/items` (anahita-services `docs/feeds.md`, Explore):
@@ -230,7 +230,7 @@ first. It is drawn by `feed/Custom` as any custom feed is
 People and groups, on Explore and on their own pages alike, are one list
 each, those here first and then those from other servers, each of which
 says so in its whole handle (`@ana@social.example`), as the rest of the
-fediverse shows them (the user, 2026-12-12): people that chose to be
+fediverse shows them (2026-12-12): people that chose to be
 discovered, and from Bluesky those that did not ask to be hidden from
 visitors (`GET /people/?from=all`), and groups here with the groups on
 other servers that somebody here follows (`GET /groups/?from=all`). The
@@ -240,7 +240,7 @@ addresses of People's Local and Remote tabs, `/explore/people/local` and
 `/explore/people/remote`, still open Explore's People.
 
 Explore lists only profiles and events filled in, enough to show somebody
-deciding whether to join (the user, 2026-11-30): its People, Groups and
+deciding whether to join (2026-11-30): its People, Groups and
 Channels ask for `explore=1`, a profile photo, and a bio or a cover photo,
 and for a profile here at least `EXPLORE_PROFILES_MIN_FOLLOWERS` followers
 (3 unless set; a profile from another server is asked for no count), and
@@ -252,7 +252,7 @@ Posts leave out their own and those by or on profiles they follow, and its
 People, Groups and Channels ask for `unfollowed=1`, which leaves out the
 viewer, whoever they follow, asked to follow or muted, and every profile
 on a server they blocked for themselves, and a tab with only
-those in it is not shown (the user, 2026-11-30). The People page and
+those in it is not shown (2026-11-30). The People page and
 search keep everybody.
 
 ### Hooks and drawing
@@ -375,7 +375,7 @@ language.
 
 Going from one page of the app to another never loads the app again, so
 what plays in the bar at the bottom, a draft and the place in a list go on
-(the user, 2026-12-19). Every MUI `Link`, and every button or list row with
+(2026-12-19). Every MUI `Link`, and every button or list row with
 an `href`, goes through `components/LinkBehavior.jsx`, set in the theme
 (`MuiLink`'s `component`, `MuiButtonBase`'s `LinkComponent`): an address of
 the app goes by the router, anything else as the browser goes there.
@@ -850,8 +850,7 @@ is and shown by the size the server made of it (the upload's `urls`). One
 still heavier than the 10 MB photo-service takes (`MAX_PHOTO_BYTES`), as a
 busy PNG, is drawn again as a JPEG, smaller each time (`LIGHTER`), until it
 is light enough; one this browser cannot read and too heavy as it is is
-refused there, said as too large, and not sent (`fitPhoto`; the user,
-2026-12-07). The gateway's own 413 carries no CORS headers, so a browser
+refused there, said as too large, and not sent (`fitPhoto`; 2026-12-07). The gateway's own 413 carries no CORS headers, so a browser
 would see only a failure. It is
 then uploaded at once, in a request of its own
 (`api.photos.upload`), with its progress on it, and "Try again" if it fails.
@@ -903,7 +902,7 @@ is never a broken image.
 
 **A view in the address.** Every page with a switch of views whose address
 can be shared says the view in its address, so that an address sent to
-somebody opens the page as its sender saw it (the user, 2026-12-11). Home is
+somebody opens the page as its sender saw it (2026-12-11). Home is
 the viewer's own, and nobody else sees it: its view is kept in the browser
 alone, as before, and an address says nothing of it. Opened with one, a page is in that
 view first, and the reader's own choice is kept as it was; choosing a view
@@ -977,7 +976,7 @@ in its corners stay there as it is panned.
 
 **On a mobile** (below `md`, where the two panels used to stack), the
 lightbox is the picture alone, full screen on black
-(`Lightbox/Immersive.jsx`; the user, 2026-11-22): a bar at the top with
+(`Lightbox/Immersive.jsx`; 2026-11-22): a bar at the top with
 the way out, "2 of 4" and the post's menu, and one at the bottom with the
 writer, the words in two lines (all of them a tap away) and the post's
 buttons. Reply and its count open the post's replies in a sheet over the
@@ -993,7 +992,7 @@ a wider screen; a post with no picture or video, words alone, is a card to
 read, with the bar above to close it, swiped left and right to the next
 post and the one before (`Lightbox/hasPicture.js`). On a wider screen such
 a post is in the left column and its replies, Locations and Cited by in
-the right, as a photo's are (`Details`' `part`; the user, 2026-12-08). The
+the right, as a photo's are (`Details`' `part`; 2026-12-08). The
 bar's title is a post's title, or the start of its words as plain text
 (`utils/plainText.js`), never its Markdown. Under the bar the lightbox is
 on the page's neutral ground (`background.default`), as a post's page is,
@@ -1004,7 +1003,7 @@ from (`theme.anahita`), and the lightbox makes them again in dark.
 Every image carries its description as `alt`. One without a description falls
 back to the post's title.
 
-**Once it is posted, its pictures are final** (the user, 2026-12-07): the
+**Once it is posted, its pictures are final** (2026-12-07): the
 same ones, in the same order, as other servers were sent them; for others,
 it is deleted and posted again. Edit shows them in its form
 (`containers/media/EditForm.jsx`), the same editor as the composer's with
@@ -1241,7 +1240,7 @@ next note under it and "Show the thread" with how many notes it has
     which looks odd in a narrow card. The choice is the card's own, kept in
     the browser (`profilePhotos.view`), Carousel until one is made. Then
     **Slide show**, the nine one after another, full screen
-    (`components/PhotoSlideshow.jsx`; the user, 2026-12-13). Then
+    (`components/PhotoSlideshow.jsx`; 2026-12-13). Then
     administrators and Locations. The others fill the
     page in the same masonry as the lists of notes, articles and
     photos (`components/BreakpointMasonry.jsx`). In Reposts the reposted post
@@ -1276,8 +1275,7 @@ used, each a row (`components/DetailRow.jsx`, the `row` form of the
 audience, language, reply and download buttons): who can see it, the
 language, who can reply, whether photos may be downloaded, the location
 and who is tagged, what is chosen in chips under its row, then **Post**.
-The words step is written as Threads writes a post (the user,
-2026-11-08): the writer's name above the words, in bold, and, in a thread,
+The words step is written as Threads writes a post (2026-11-08): the writer's name above the words, in bold, and, in a thread,
 where each note is in it ("2/3", `NoteHead` in `Composer/NoteParts.jsx`).
 The writer is the viewer, or on a channel the channel, whose post it is
 (`writer` in `Composer/useComposer.js`): its name, its picture beside the
@@ -1378,7 +1376,7 @@ a request that fails as it does without the service
    reasons that change most what is suggested (`ADJUSTABLE` in
    `utils/recommendations.js`: people the viewer follows follow or cite
    them, they post about the same things, the viewer liked their posts,
-   they follow the viewer; the user, 2026-12-12), from nothing, which
+   they follow the viewer; 2026-12-12), from nothing, which
    leaves the reason out, to the most there is; the rest count at the
    installation's own weights. Reset puts them back to the installation's
    own. Saved, the list is read again. The server
@@ -1411,21 +1409,20 @@ a request that fails as it does without the service
    column when there are some. Whatever kind of post it is beside, its
    related photos (`kind=photo`) are a grid of pictures, three a row, nine
    at most, and with fewer the full rows there are, never one half full
-   (`picturesShown`; the user, 2026-12-13), each opening its post, and up
+   (`picturesShown`; 2026-12-13), each opening its post, and up
    to three of other kinds (`kind=other`) are rows under it, their text
    with no picture (`avatar={false}`) and a small icon before it of what
    kind of post each is, the icon of its tab on a profile
    (`actors/Read/tabIcons.jsx`), its name for a screen reader; the word
-   for the kind is then left out of the line under it (the user,
-   2026-12-16). A photo behind a content
+   for the kind is then left out of the line under it (2026-12-16). A photo behind a content
    warning is not in the grid; when none of them is a picture, the photos
    are rows too. See all, when there are more, opens every
    one of them, a hundred at most, by how related they are, whatever their
    kind, in the light box a collection's posts open in (`media/Stepper`,
    given the posts), from the most related, its bar saying "Related to"
-   the post; no new kind of view (the user, 2026-12-13). While they are
+   the post; no new kind of view (2026-12-13). While they are
    read, See all is MUI's loading button, a spinner in place of its words
-   (the user, 2026-12-13). For somebody
+   (2026-12-13). For somebody
    signed in, a Tune button in its header opens the dialog of item 4
    (`WeightsDialog.jsx`, `set="related"`) with the related posts' own five
    reasons and no "last here" slider; Save is off while every reason is
@@ -1438,11 +1435,10 @@ a request that fails as it does without the service
    has them (`components/Citations.jsx`, `PostRow`). Their rows, a
    similar profile's, Cited by's and an article's citations have a line
    between them and none after the last (`dividedRowsSx`): white space
-   alone left them apart from the rest of the page (the user,
-   2026-12-13). A similar profile's
+   alone left them apart from the rest of the page (2026-12-13). A similar profile's
    row is its photo, small, its name and its handle, with no reason: who to
    follow needs no case made for them; and never one the viewer follows
-   already (the user, 2026-12-13). For somebody
+   already (2026-12-13). For somebody
    signed in, at the row's end is its Follow button (`controls/Follow.jsx`,
    small, as text), + Follow, + Follow back or Following, from the
    viewer's follow state the answer carries, none for an event, as on
@@ -1451,13 +1447,13 @@ a request that fails as it does without the service
    (`POST /recommendations/dismissals`): the card reads its three again,
    and the next takes its place. The name and the handle are cut short
    before the two, so the row stays one row in the narrow column beside a
-   profile's posts (the user, 2026-12-13). See all, when there are more,
+   profile's posts (2026-12-13). See all, when there are more,
    opens every one, a hundred at most, in a dialog
    (`recommendations/SimilarProfilesDialog.jsx`, full screen on a mobile,
    twelve read at a time as it scrolls), in the same rows as the card
-   (`SimilarRow`, the user, 2026-12-13). Not the light
+   (`SimilarRow`, 2026-12-13). Not the light
    box related posts open in: these are profiles to follow, not posts to
-   read one by one (the user, 2026-12-13). Turning one down there reads
+   read one by one (2026-12-13). Turning one down there reads
    the card again too (`SIMILAR_DISMISSED`, said on the window). For visitors
    too, and nothing at all, not even while it is asked, when there is
    nothing.
@@ -1547,7 +1543,7 @@ own, because a video is too big to be sent with the post (the services'
     API's analyser, on the phone, nothing sent), with the time and Cancel
     under it. The microphone is asked for stereo, gain control and noise
     suppression on, echo cancellation off, and the recorder for 128 kbit/s
-    (the user, 2026-11-29); a browser that cannot do one records with its
+    (2026-11-29); a browser that cannot do one records with its
     own. Then it is taken as a sound chosen is, M4A
     or WebM as the browser records, stopping by itself at the longest a
     sound may be. Any sound, recorded or chosen, can be listened to before
@@ -1566,7 +1562,7 @@ own, because a video is too big to be sent with the post (the services'
     waveform, unseen, for taps, drags, the arrow keys and screen readers.
     One sound plays at a time (`utils/audioPlayer.js`), and the speed, 1×,
     1.5× or 2×, is chosen behind a cog at the end of its times, the
-    player's own settings (the user, 2026-11-29), and kept in the browser
+    player's own settings (2026-11-29), and kept in the browser
     for every sound. Its picture (phase 2) is the cover its author gave it:
     chosen in the composer beside the sound, Add cover (a picture icon
     beside ✕), made ready as a photo is (`utils/preparePhoto`: a
@@ -1638,7 +1634,7 @@ own, because a video is too big to be sent with the post (the services'
 A photo, a video or an audio post has Download in its menu wherever it
 is shown: a feed, a profile's lists, search, a hashtag's or a location's
 list, the lightbox and its own page (`DownloadMenuItem`, in
-`MediaMenu.jsx` and `feed/Menu.jsx`; the user, 2026-12-08), where the
+`MediaMenu.jsx` and `feed/Menu.jsx`; 2026-12-08), where the
 server said this viewer may download it (`authorized.download`, sent in
 every list since Anahita Services v1.13.2; `utils/downloads.js`). A post
 with several images opens a list beside it, one for each. A visitor, who
@@ -1666,7 +1662,7 @@ mobile.
 (`containers/actors/Settings/DataExport.jsx`), on the viewer's own
 settings: a copy of everything they put here, as one file, from the
 installation's import-export service (`/exports`; the services'
-`docs/data-export.md`). The tab is "Your data", the user's word
+`docs/data-export.md`). The tab is "Your data", our word
 (2026-11-08), where Mastodon says "Import and export"; it holds this card
 and the import's, below.
 
@@ -1701,8 +1697,7 @@ from another Anahita's download or a CSV of Mastodon's or Misskey's
 4. **When it is done**, a line says so, or how many could not be brought
    in, with Download list (`/imports/:id/failed`) beside Upload.
 5. **Every button in the two cards is full width,** alone or in a pair:
-   Download with its arrow down, Upload with its arrow up (the user,
-   2026-11-08), an exception to the rule that a lone button is its own
+   Download with its arrow down, Upload with its arrow up (2026-11-08), an exception to the rule that a lone button is its own
    size.
 ### People in a photo or a video
 
@@ -1772,7 +1767,7 @@ whose post is made only once its upload is ready.
 6. **On posting** they are sent with the post (`location_ids`), and the
    server ties them as it makes it, before it goes to other servers, which it
    then goes with: the first as its `location`, all as `Place`s in its `tag`
-   (the user, 2026-10-19: choosing them is the author's consent, for that
+   (2026-10-19: choosing them is the author's consent, for that
    post; part 3b). Where the post will go out, a line under the chips says
    so. A draft kept on the server is tied to them before it is published.
    A form sends a list as the same key once for each item
@@ -1909,10 +1904,9 @@ the post and its replies under it in two thirds of the page and, in the last
 third, its Locations and Cited by, each a card, one under the other; each
 only when it has something in it, here and as a tab in the light box
 (`useIsCited` in `media/Read/CitedByTab.jsx`, `locations/useLocations.js`;
-the user, 2026-12-06). With neither, the post and its replies are in the
+2026-12-06). With neither, the post and its replies are in the
 middle, a sixth of the page empty on either side, 2:8:2, and 8:4 only once
-something is known to go beside them (`media/Read/Default.jsx`; the user,
-2026-12-07). `MediaRead.jsx` reads the locations once, for the card and
+something is known to go beside them (`media/Read/Default.jsx`; 2026-12-07). `MediaRead.jsx` reads the locations once, for the card and
 for this. Each post in Cited by says what kind it is before
 who wrote it, "Collection · Worf Mogh @worf" (`kindOf` in
 `components/Citations.jsx`, `media:kinds`). A location is added from **Add location** in the
@@ -2100,11 +2094,11 @@ emailed.
    to follow, or a request to be tagged in a photo or a video (`answer_tag`,
    roadmap row 103), **+ Follow** whoever followed, and Reply, which leads
    to the post, to be read before it is answered: no reply form under the
-   notification (the user, 2026-11-22). Using one reads the notification.
+   notification (2026-11-22). Using one reads the notification.
    A pair, Decline and Accept, is under the words; + Follow back and Reply,
    one small button, are at the row's end, before the unread dot and the
    ⋮, and the words are cut to two lines, so that every row is as high as
-   the next (the user, 2026-12-13). On a mobile the button is after the
+   the next (2026-12-13). On a mobile the button is after the
    time, on its line, where there is room, and the words keep the row's
    width; it goes under the time only where the two do not fit, as in a
    language of longer words. A row's photo is 48 pixels on the
@@ -2186,8 +2180,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
 5. **Writing** (`Composer.jsx`) is one line that grows to six, and sends
    on Enter, Shift and Enter a new line, or with the send button inside
    the line at its end, quiet until there is something to send: unlike a
-   reply (AGENTS.md, rule 10), as every app for messages has it (the user,
-   2026-12-26). How much is left shows near the 1,000 characters a message
+   reply (AGENTS.md, rule 10), as every app for messages has it (2026-12-26). How much is left shows near the 1,000 characters a message
    may have. In a chat of several, `@` offers the people in it, and only
    them (`people`, from `utils/messages.js` `mentionableOf`), with the
    posts' own list (`useHashtagSuggestions.js`, given `people`: no search,
@@ -2200,8 +2193,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
    `components/EmojiPicker.jsx`: standard emojis from `unicode-emoji-json`
    (Unicode's own list, MIT), loaded the first time it opens, by group or
    by their English names, without those newer than Unicode 15.1 that many
-   devices cannot draw yet; no emojis of a server's own (the user,
-   2026-12-26). A mobile has its keyboard's.
+   devices cannot draw yet; no emojis of a server's own (2026-12-26). A mobile has its keyboard's.
 6. **A message tapped** opens `MessageMenu.jsx` at its bubble: when it was
    sent, five reactions a tap away (`QUICK`), any other emoji behind +,
    then Reply, Copy text, and Remove and Report for somebody else's or
@@ -2284,7 +2276,7 @@ wrote what, how messages are run together, is `utils/messages.js`.
     (`utils/messages.js#networksOf`): the fediverse's mark (the hub icon)
     with people on other ActivityPub servers, other Anahita servers among
     them, Bluesky's with people on Bluesky, both, or none for a chat that
-    stays here (the user, 2026-12-26). Their bubbles are drawn in a line,
+    stays here (2026-12-26). Their bubbles are drawn in a line,
     not filled (`Message.jsx`, `fromElsewhere`), unless their server says
     in its NodeInfo that it keeps messages encrypted, as Anahita does; the
     server reads that and marks them `sealed` (`utils/messages.js#isQuieter`).
@@ -2348,7 +2340,7 @@ are about, what to leave out. The server's side is in the services'
    counts, so `?feed=12` still opens it (`customFeeds.homeUrlOf`, roadmap
    row 176).
    The way to `/feeds` is "Feeds" in the left menu; the tabs have no button
-   of their own for it, which looked like a setting (the user, 2026-10-19).
+   of their own for it, which looked like a setting (2026-10-19).
 2. **Back to the top.** Once somebody has scrolled about a screen down Home
    or a profile, an arrow fades in at the bottom left, across from the +
    button, and takes them back up (`components/BackToTop.jsx`). On a mobile
@@ -2427,8 +2419,7 @@ are about, what to leave out. The server's side is in the services'
     has followed or looked them up; the lists of people and groups keep to
     this server's own. **Posts by** narrows to the people who wrote the
     posts, wherever they posted them, the viewer offered first as **You**
-    (`AuthorsField` in `TermsFields.jsx`, `filters.authors`; the user,
-    2026-12-16). "Posted on" (people, groups, events; people meaning
+    (`AuthorsField` in `TermsFields.jsx`, `filters.authors`; 2026-12-16). "Posted on" (people, groups, events; people meaning
     people here and elsewhere) is not offered when profiles named by hand
     are the feed's only source, since it could only hide some of their
     posts, and is not sent then. Once two kinds of thing to match are
@@ -2530,7 +2521,7 @@ square beside its caption (160 pixels in the Timeline view on a wide
 screen, 120 in Side by side, 96 on a mobile, cropped from the photo's medium size, for the
 squares of photos brought from the PHP site are only 100 pixels), whole and with its lines, or else what the
 post is called, cut at three lines, so that the events are followed at
-a glance (the user, 2026-12-08). An album is marked on its square, in the corner away from
+a glance (2026-12-08). An album is marked on its square, in the corner away from
 the card's ⋮, with the stacked-photos icon a profile's photos carry (the
 user, 2026-12-24); in the light box its photos are a row on its card,
 "2 of 3" in that corner, swiped through before the next card: the row
@@ -2563,7 +2554,7 @@ viewer's own time. Oldest first or newest first is the timeline's own
 setting, so that everybody reads it in the same order. It is chosen as
 the timeline is made, in Add timeline's **Order**, Newest first unless
 changed, for a story told from its start (`collections/useNewCollection.js`,
-the user, 2026-12-11); a new timeline made from Add to collection is newest
+2026-12-11); a new timeline made from Add to collection is newest
 first too. While it is a draft, its Edit form asks it again (`orderable`
 on `media/EditForm.jsx`, sent as `newest_first`). Whoever may change it
 turns it over later with the button among the page's views, which says the order it is in
@@ -2572,7 +2563,7 @@ description). Its Edit form needs only the title, as a
 collection's does (`bodyOptional` in `utils/postKinds.js`).
 
 A card's ⋮, over its top corner so that the whole card lights up when
-pointed at (the user, 2026-12-13), has **Edit** and **Reset**, for whoever may change the
+pointed at (2026-12-13), has **Edit** and **Reset**, for whoever may change the
 timeline, and **Remove**, for them, for whoever put the post in and for
 the post's author (`collections/TimelineItemMenu.jsx`); none where it
 would be empty, and never for a guest. Edit opens one dialog for both the
@@ -2603,7 +2594,7 @@ own, then every profile the viewer is an admin of where they may make
 that kind, by name: channels and groups (`GET /channels/` and `/groups/`
 with `?oid=<viewer>&filter=administering`) and the events they host
 (`GET /events/mine?filter=hosting`), each read whole for its
-`authorized.composers` (the user, 2026-12-12). Where there is more than one,
+`authorized.composers` (2026-12-12). Where there is more than one,
 a select at the top chooses among them, each with its profile photo and
 name (`placesFor`). Each item has a checkbox: ticked when the post is
 in it (`GET /collections/for/:post_id`). A tap puts the post in or takes it
@@ -2651,7 +2642,7 @@ in the feed's.
 A collection is made a draft, from Add to collection or from **Add
 collection** (**Add timeline** in the Timelines tab), the + in the header
 of a card first in the tab for whoever may make one there, with the kind's
-icon and its name (the user, 2026-12-09); it opens a small dialog of
+icon and its name (2026-12-09); it opens a small dialog of
 a title, a description and who can see it, and, made, the draft's page
 (`collections/AddCollection.jsx`). The viewer's own drafts come first in
 the tab's list, each card with its **Draft** chip and none of a post's
@@ -2779,10 +2770,9 @@ light box (`opensInView` on `MediumCard`), as does Lightbox on
 the collection's card, at the first post: at the foot of the card, Narrow,
 a line, then Side by side, Masonry and the lightbox, which posts before
 how they are seen. Not on a mobile, where the posts are read one under
-another already and a card's picture opens the light box (the user,
-2026-12-09). It steps through every post that
+another already and a card's picture opens the light box (2026-12-09). It steps through every post that
 stays when it is narrowed, of every kind, in the collection's order,
-whoever posted them (the user, 2026-12-08). Which post is open is the
+whoever posted them (2026-12-08). Which post is open is the
 page's (`useCollectionPosts`). Words alone are read as on the post's page:
 long writing in larger type, with its embeds and what it cites, a link's
 card and the post it quotes (`Lightbox/Details.jsx`). A Ctrl-, ⌘- or
@@ -2795,7 +2785,7 @@ or "Related to:", quieter, then the post's title, for a post's related
 posts, so that the label is not read as part of the title, in place of
 the post's own title, which is beside it already, and on a mobile over the
 picture (`Lightbox/Immersive.jsx`); with no origin, as on a profile's
-posts, the post's title (the user, 2026-12-13).
+posts, the post's title (2026-12-13).
 
 ### Narrowing a collection
 
@@ -3525,7 +3515,7 @@ draws nothing (`utils/federation.js#isAbsent`).
    when it is not among everything, and opens it, full screen on a mobile.
    **On a desktop, Show, Sort by and the distance are in the bar** itself:
    two selects and a small slider, which searches again when it is let go
-   (the user, 2026-12-11). The button there says **More options**, and is
+   (2026-12-11). The button there says **More options**, and is
    shown only to somebody signed in, with "Most relevant": the dialog then
    holds only the two choices below and Adjust ranking algorithm. At the
    bar's end, **how many the search finds** ("45 found"), on a mobile too,
@@ -3552,10 +3542,10 @@ draws nothing (`utils/federation.js#isAbsent`).
    rather than adding to the history.
 6. **Show: All, Posts, Media, Profiles or Feeds** (`scope` `all`,
    `posts`, `media`, `actors`, `feeds`), a select in the dialog and not
-   tabs over the results (the user, 2026-12-11): the tabs showed how many
+   tabs over the results (2026-12-11): the tabs showed how many
    each found, a search of their own for each, and on a busy server so
    many at once failed. Posts is every kind of post; Media is photos and
-   videos alone, as other networks mean it (the user, 2026-10-20).
+   videos alone, as other networks mean it (2026-10-20).
 7. **A search that finds nothing** says so (`search/Browse/NothingFound.jsx`),
    and offers the others that would find something, with how many. Only
    then are they counted, all in one request (`GET /search/counts`,
@@ -3601,7 +3591,7 @@ hashtags, places, saved, a profile's tabs) and the feed's
    user, 2026-12-08). A link with words of its own keeps them.
 3. **Where it was posted,** a group or somebody else's profile, in the
    author's own line: "Rastin Mehr ▸ Sarah Noble", in place of the author's
-   handle (`components/PostedOn.jsx`; the user, 2026-11-21). A row of its
+   handle (`components/PostedOn.jsx`; 2026-11-21). A row of its
    own above the author stood alone between two lines on a mobile. A post's
    own page keeps that row (`components/MediumOwnerCardHeader.jsx`).
 4. **What a reply answers** is quoted in plain words (`utils/plainText.js`),
@@ -3643,18 +3633,18 @@ place.
 Every item in the menus on posts, feed items, replies and profiles has an
 icon before its words, through `components/MenuItemLabel.jsx`. Delete is
 the last item of every menu it is in, in red (`MenuItemLabel`'s `danger`,
-which `controls/Delete.jsx` sets; the user, 2026-12-13), after Share where
+which `controls/Delete.jsx` sets; 2026-12-13), after Share where
 a menu has both.
 
 View on a profile photo or a cover photo has the eye for its icon,
 `VisibilityOutlined`: the page with an eye it had first was hard to make
-out (the user, 2026-12-13).
+out (2026-12-13).
 
 ### The way to a post's own page
 
 A post's date is the way to its own page, wherever the post is shown: a
 card in a feed, a repost, a quote, a reply, the light box and a timeline's
-cards (`components/PostDate.jsx`; the user, 2026-12-14). It is underlined
+cards (`components/PostDate.jsx`; 2026-12-14). It is underlined
 always, thinly, in `text.secondary`, the line full on a hover or a focus,
 so that it reads as a link on a touch screen, which has no hover. Its name
 says where it goes, after the words seen: "3 hours ago. View post", or
@@ -3665,7 +3655,7 @@ shows; the words are in a `<time>` with the date in its `datetime`.
 Every light box, the stepper over a list of posts, a collection's viewer,
 the photo theatre and a timeline's viewer, has a link to the post's page
 too, in the post's top corner (`components/ViewPostButton.jsx`): a chain
-link, `Link`, for content of any kind (the user, 2026-12-16), alone in the text's
+link, `Link`, for content of any kind (2026-12-16), alone in the text's
 colour, with no outline, **View** in its tooltip and its name. In the
 stepper it is beside the ⋮, and alone for a guest, who has no menu; full
 screen, at the end of the writer's line. It is not there on the post's own
@@ -3677,8 +3667,7 @@ places, and a menu is the last place one looks for the post itself.
 In every list of posts that scrolls on, a post's picture, its title and
 its words open it in the light box over the list; the arrows and a swipe
 step on through the list's posts, in its order, and closing it shows the
-list where the reader left it, with nothing read again (the user,
-2026-12-14 for a feed, 2026-12-17 for the rest). Its own page is a step
+list where the reader left it, with nothing read again (2026-12-14 for a feed, 2026-12-17 for the rest). Its own page is a step
 further, by its date or its page icon.
 
 | List | Where |
@@ -3721,7 +3710,7 @@ bar at the foot of the screen (`containers/MobileBar.jsx`, roadmap row 166):
 Home, Messages, + (a new post), Notifications and the viewer's own profile
 photo, five, with + in the middle; four where the server offers no
 messages: Material UI's own `BottomNavigation`, as
-it comes (the user, 2026-11-21, after a floating pill was tried), across the
+it comes (2026-11-21, after a floating pill was tried), across the
 foot of the screen, icons alone: the open page's is in the theme's colour,
 or ringed for the profile photo, and their names are for screen readers
 only. Its paper is 70% opaque and blurs what scrolls under it. Home, tapped
@@ -3733,8 +3722,7 @@ as read") is the width of the screen there, 8 pixels in from each side and
 8 above the bar (`MuiSnackbar` in `styles/index.js`, over
 `--mobile-bar-height`, which `App.jsx` sets while the bar is shown). The top bar keeps ≡, the
 whole menu, the server's logo in its middle, 40 pixels, 8 clear of the
-bar's top and foot, and the magnifying glass at its right (the user,
-2026-12-26). From 600 pixels up, the top bar holds the search box, the bell and
+bar's top and foot, and the magnifying glass at its right (2026-12-26). From 600 pixels up, the top bar holds the search box, the bell and
 the profile photo, and + is the round button at the bottom right.
 
 **Cards on a mobile** lie flat on the page, edge to edge: square, with no

@@ -1653,7 +1653,7 @@ A maintenance release of the web app alone, for Anahita Services v1.2.0.
    Get notifications and Stop notifications: following a post is hearing
    of its replies, as following a profile is hearing of its posts.
 15. **A card's buttons are full width,** one or two of them, on every card
-   (AGENTS.md, rule 2, the user, 2026-11-08): easy to reach with a thumb,
+   (AGENTS.md, rule 2, 2026-11-08): easy to reach with a thumb,
    and in the same place on every card. A third action is in a menu: a
    feed's page keeps Add to home and Edit (or Copy), with Copy and Delete
    in its ⋮; a report's case keeps Open, with Remove as spam and Refuse in

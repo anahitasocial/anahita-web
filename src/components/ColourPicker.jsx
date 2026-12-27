@@ -63,7 +63,7 @@ const CORNERS_KEY = 'anahita-corners';
 const STEP_NAMES = Object.keys(CORNER_RADII);
 
 // A step's mark under the slider: its name, but 0 for none, which is
-// shorter (the user, 2026-11-21); a screen reader still hears "none".
+// shorter (2026-11-21); a screen reader still hears "none".
 const markOf = (name) => {
   return name === 'none' ? '0' : name;
 };
@@ -222,7 +222,7 @@ const Palettes = ({
         })}
       </Box>
       {/* The corners, under the colours: a slider over the five steps
-          Material UI names (the user, 2026-11-21). Until somebody moves it,
+          Material UI names (2026-11-21). Until somebody moves it,
           it stands where the site's own are, and moving it makes them
           theirs; Reset gives the site's back. */}
       <Box sx={{ px: 2, mt: 1 }}>

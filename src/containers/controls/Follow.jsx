@@ -44,7 +44,7 @@ const ControlsFollow = React.forwardRef((props, ref) => {
     // following, outlined once following. Overrides `variant`.
     prominent = false,
     // MUI's size, small where it is one of a few under a line of text (a
-    // notification, the user, 2026-12-08).
+    // notification, 2026-12-08).
     size = 'medium',
   } = props;
 
@@ -62,7 +62,7 @@ const ControlsFollow = React.forwardRef((props, ref) => {
   const [menuAt, setMenuAt] = useState(null);
 
   // A follow or an unfollow that fails gives the button back and says so,
-  // in a sentence (the user, 2026-10-19). It used to wait for ever: the
+  // in a sentence (2026-10-19). It used to wait for ever: the
   // failure was never caught, and nothing was said.
   const failed = (key) => {
     return () => {

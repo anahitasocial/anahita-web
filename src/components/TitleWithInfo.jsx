@@ -8,8 +8,7 @@ import InfoButton from './InfoButton';
 
 // A card's title with an (i) beside it, which opens what the card is about
 // in a dialog. The subheader under the title stays one short line that
-// does not wrap, on a mobile too; the explanation is here (the user,
-// 2026-12-19).
+// does not wrap, on a mobile too; the explanation is here (2026-12-19).
 const TitleWithInfo = ({
   title, points, small = false, component = 'span',
 }) => {

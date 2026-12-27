@@ -20,8 +20,7 @@ import videos from '../../../utils/videos';
 // The post on its way, at the head of the home feed (roadmap row 115): a
 // video is posted in the background, as on other networks, and the
 // composer closes as soon as Post is pressed, so that nothing of one post
-// is left in the composer to be taken for part of the next (the user,
-// 2026-10-28). Its words, so that it is known for which post it is, how
+// is left in the composer to be taken for part of the next (2026-10-28). Its words, so that it is known for which post it is, how
 // far it has got and the minutes left, then that it is being prepared;
 // Cancel while it is sent; why it failed, with Try again. When it is
 // ready it is the post itself, put at the head of the feed, and this goes.

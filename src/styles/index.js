@@ -38,7 +38,7 @@ const v4Look = (prefersDarkMode) => {
       // twice that. A picture or anything else between them keeps both.
       // On a mobile a card's action row has 16 pixels under it, not 8: the
       // buttons belong to the card above them, not to the next card, which
-      // begins at the line just under them (the user, 2026-11-21).
+      // begins at the line just under them (2026-11-21).
       MuiCardActions: {
         styleOverrides: {
           root: ({ theme }) => {
@@ -52,7 +52,7 @@ const v4Look = (prefersDarkMode) => {
       },
       // On a mobile a snackbar is the width of the screen, 8 pixels in from
       // each side, and 8 above the bar at the foot when there is one
-      // (`--mobile-bar-height`, set by App.jsx; the user, 2026-11-29).
+      // (`--mobile-bar-height`, set by App.jsx; 2026-11-29).
       MuiSnackbar: {
         styleOverrides: {
           root: ({ theme }) => {
@@ -95,14 +95,13 @@ const v4Look = (prefersDarkMode) => {
       },
       // On a mobile, cards lie flat on the page, edge to edge: square, with
       // no shadow, and a line under each, as Bluesky and Threads have them
-      // (the user, 2026-11-21). The page is the cards' own colour, and the
+      // (2026-11-21). The page is the cards' own colour, and the
       // line is all there is between two cards.
       // How round corners are is for a wider screen.
       MuiCard: {
         styleOverrides: {
           // Not an outlined card: one inside another, as a post a repost
-          // quotes, keeps the site's corners and its own outline (the user,
-          // 2026-11-21).
+          // quotes, keeps the site's corners and its own outline (2026-11-21).
           root: ({ theme, ownerState }) => {
             if (ownerState && ownerState.variant === 'outlined') {
               return {};
@@ -114,7 +113,7 @@ const v4Look = (prefersDarkMode) => {
                 borderBottom: `1px solid ${theme.palette.divider}`,
                 // No gap under it: the line is the gap, and the gap with the
                 // next card's own padding was twice the room above its
-                // header (the user, 2026-11-21). Doubled, to outweigh the
+                // header (2026-11-21). Doubled, to outweigh the
                 // margins lists give their cards one by one.
                 '&&': { marginBottom: 0 },
               },
@@ -250,8 +249,8 @@ const v4Look = (prefersDarkMode) => {
       },
       // No ring round a field being typed in: its caret, and its own line
       // or border where it has one, say where the keyboard is. The ring
-      // drew a box round the composer's words as somebody wrote (the user,
-      // 2026-12-12); buttons, links and tabs keep it.
+      // drew a box round the composer's words as somebody wrote (2026-12-12);
+      // buttons, links and tabs keep it.
       MuiInputBase: {
         styleOverrides: {
           root: { '&&.Mui-focused': { outline: 'none', boxShadow: 'none' } },
@@ -321,7 +320,7 @@ export default (prefersDarkMode, palette, corners, moreContrast = false) => {
 
   // Primary and secondary readable as text on the page and on a card,
   // whichever palette, for somebody who asked their device for more
-  // contrast (styles/readable.js, row 148; the user, 2026-12-12: follow the
+  // contrast (styles/readable.js, row 148; 2026-12-12: follow the
   // OS's setting). One switch there turns it off.
   const merged = { ...base.palette, ...style.palette, ...ofChosen(palette, prefersDarkMode) };
   const ground = merged.background || {};

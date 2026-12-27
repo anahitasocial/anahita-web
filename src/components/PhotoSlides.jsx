@@ -40,8 +40,7 @@ const frameRatio = (medium) => {
 };
 
 // The first photo's own shape, kept nowhere within anything: in an article,
-// where a picture fills the column and is as tall as it is (the user,
-// 2026-10-16). 0 when the server does not know it.
+// where a picture fills the column and is as tall as it is (2026-10-16). 0 when the server does not know it.
 const ownRatio = (medium) => {
   const [first] = photoFiles.filesOf(medium);
   return first && first.width && first.height ? first.width / first.height : 0;
@@ -79,7 +78,7 @@ const useStyles = makeStyles()((theme) => {
       height: '100%',
       // Full bleed: the photo fills the frame, a little cut off at the
       // edges where its shape is not the frame's, as in any feed of photos;
-      // empty bands beside it looked poor (the user, 2026-10-28). The whole
+      // empty bands beside it looked poor (2026-10-28). The whole
       // photo is in the viewer it opens.
       objectFit: 'cover',
       userSelect: 'none',
@@ -200,7 +199,7 @@ const PhotoSlides = ({
             // In an article, a photo whose shape is not known yet is
             // given none: it lays itself out as it loads, at the full
             // width, rather than starting in a frame of a guessed shape and
-            // jumping to its own (the user, 2026-10-16).
+            // jumping to its own (2026-10-16).
             aspectRatio: natural ?
               (ownRatio(medium) || measured || undefined) :
               frameRatio(medium),

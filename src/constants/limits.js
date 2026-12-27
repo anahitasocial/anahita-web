@@ -1,6 +1,6 @@
 // How long what people write may be: the same numbers as the services'
 // anahita-libs/constants/limits.go, and fit for the networks it goes to
-// (the user, 2026-10-17). The services' docs/api.md lists them, and why.
+// (2026-10-17). The services' docs/api.md lists them, and why.
 //
 // A browser counts an emoji as two where the services count one, so the
 // browser is the stricter of the two, and never offers what is refused.

@@ -17,7 +17,7 @@ const album = {
 const photo = { id: 5, photos: [{ id: 9 }] };
 const note = { id: 6, body: 'Words alone' };
 
-// THE RULE THIS GUARDS (the user, 2026-12-24, roadmap row 245): a
+// THE RULE THIS GUARDS (2026-12-24, roadmap row 245): a
 // collection's playlist holds its audio and video posts only, in its
 // order; photos, text and GIFs are not in it.
 describe('a collection\'s playlist', () => {

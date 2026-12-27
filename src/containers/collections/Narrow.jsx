@@ -243,7 +243,7 @@ const Narrow = ({
 };
 
 // The choices in a dialog of their own, opened from the collection's card,
-// so the posts keep the page (the user, 2026-12-08): full screen on a
+// so the posts keep the page (2026-12-08): full screen on a
 // mobile. Under its title, in fine print that stays as the chips scroll,
 // where the tags come from; the title says what they are for. The posts narrow as each
 // is chosen; Clear lets them all go, Done closes it.
@@ -267,8 +267,7 @@ export const NarrowDialog = ({ open, onClose, ...props }) => {
         <span id="narrow-title" style={{ flexGrow: 1 }}>
           {i18n.t('collections:narrow.title')}
         </span>
-        {/* A way out at the top as well, as every dialog has (the user,
-            2026-12-08): Done is at the foot, past the chips. */}
+        {/* A way out at the top as well, as every dialog has (2026-12-08): Done is at the foot, past the chips. */}
         <IconButton
           onClick={onClose}
           aria-label={i18n.t('actions:close')}

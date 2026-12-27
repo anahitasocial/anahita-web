@@ -10,23 +10,23 @@ viewer may post to: a button that opened the short composer in a dialog, and
 beside it the way to the long one. It took the top of those pages, where
 content belongs, and was nowhere else.
 
-The user, 2026-10-19: modern social networks have stopped putting the
+On 2026-10-19 we noted that modern social networks have stopped putting the
 composer at the top, as Facebook does, and put a floating **+** button at the
 bottom of the page instead; it opens the small composer, which can be
 expanded. That improves the home page and the profiles.
 
 ## Decisions
 
-Settled with the user on 2026-10-19:
+Settled on 2026-10-19:
 
 - **A large round button with a +**, at the bottom right. Material Design,
   Bluesky and Gmail put it there; it is under the thumb on a phone, and on a
   desktop it leaves the left menu alone.
 - **On the home page and on a profile the viewer may post to, and nowhere
-  else** (the user, 2026-10-19). On the home page it posts to their own
+  else** (2026-10-19). On the home page it posts to their own
   profile; on a profile, to that profile (their own, or a group or event
   that takes their posts). The composer is called "New post" wherever it is: the
-  page says where (the user, 2026-10-19).
+  page says where (2026-10-19).
 - **It opens the short composer,** in a dialog (the whole screen on a phone),
   as the box did, with its way to the long composer. A profile that takes
   only long writing opens the long composer at once.

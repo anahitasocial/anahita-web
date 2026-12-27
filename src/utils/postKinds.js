@@ -66,7 +66,7 @@ const KINDS = {
   },
   // Pictures, a GIF or a video go into an article's content as blocks; a
   // topic is talked about, with links pasted in, and has neither, nor a
-  // cover (the user, 2026-10-16).
+  // cover (2026-10-16).
   article: {
     composer: 'long',
     namespace: 'articles',

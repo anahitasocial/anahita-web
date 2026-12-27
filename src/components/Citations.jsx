@@ -36,7 +36,7 @@ const {
 
 // A list of rows, a line between each and none after the last, as the
 // other cards beside a post or a profile draw theirs: white space alone
-// left the rows apart from everything else (the user, 2026-12-13).
+// left the rows apart from everything else (2026-12-13).
 const dividedRowsSx = {
   '& > :not(:last-child)': { borderBottom: 1, borderColor: 'divider' },
 };
@@ -54,8 +54,7 @@ const CitationRow = ({
   menu = null,
 }) => {
   const outbound = !to;
-  // The whole row is the link, an easy target for a finger (the user,
-  // 2026-10-17): within Anahita by the app's router, elsewhere in a new
+  // The whole row is the link, an easy target for a finger (2026-10-17): within Anahita by the app's router, elsewhere in a new
   // tab, marked, telling that site nothing of where it came from.
   const link = outbound ?
     {
@@ -211,7 +210,7 @@ export const kindOf = (post) => {
 
 // A post that cites one, in Cited by: what it is called or opens with, and
 // under it what kind of post it is and who wrote it, "Photo · Rastin Mehr
-// @rastin" (the user, 2026-12-07).
+// @rastin" (2026-12-07).
 const PostRow = ({
   post, menu = null, secondary = '', avatar = null, icon = null,
 }) => {
@@ -251,8 +250,7 @@ const citedIn = (text = '') => {
   const addresses = [];
   String(text).split('\n').forEach((line) => {
     const address = embeds.alone(line);
-    // A profile shown is named, a mention, and not a citation (the user,
-    // 2026-10-17): its card is in the text, and it is not listed here.
+    // A profile shown is named, a mention, and not a citation (2026-10-17): its card is in the text, and it is not listed here.
     const isProfile = address && embeds.isOurs(address) && embeds.profileAt(address);
     if (address && !isProfile && !addresses.includes(address)) {
       addresses.push(address);
@@ -275,9 +273,9 @@ const Citations = ({ text = '', cards = [] }) => {
   return (
     <Box component="section" sx={{ mt: 4 }}>
       {/* A heading of its own, with a line under it, as the end of an
-          article sets its references apart (the user, 2026-10-16). Its
+          article sets its references apart (2026-10-16). Its
           icon, one line splitting into many, is the mirror of Cited by's,
-          many joining into one (the user, 2026-12-12). */}
+          many joining into one (2026-12-12). */}
       <Typography
         variant="h6"
         component="h2"

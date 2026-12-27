@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 // The title of a card beside a profile or a post: Locations, About, Admins,
 // Photos, Cited by. A small icon goes before it, in the quieter text colour,
 // the same one the app shows for that thing elsewhere, so the cards are
-// told apart at a glance and the title still leads (the user, 2026-12-07:
+// told apart at a glance and the title still leads (2026-12-07:
 // bare titles looked too plain).
 const GadgetHeader = ({ icon: Icon, title, action = null }) => {
   return (

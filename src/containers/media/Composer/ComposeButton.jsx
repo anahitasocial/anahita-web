@@ -22,7 +22,7 @@ const { node } = utils;
 // The + button (roadmap row 99, docs/plans/compose-button.md): a large round
 // button at the bottom right of the home page, which posts to the viewer's
 // own profile, and of a profile they may post to, which it posts to; nowhere
-// else (the user, 2026-10-19). The page says which, while it is open
+// else (2026-10-19). The page says which, while it is open
 // (reducers/composeTarget.js). It opens the short composer, which expands to
 // the long one; a profile that takes only long writing opens the long one at
 // once. What either offers is what that profile takes from the viewer

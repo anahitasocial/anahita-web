@@ -2,7 +2,7 @@ import embeds from './embeds';
 import plainText from './plainText';
 
 // How an article or a topic is shown in a list or a feed, made from its
-// content now that it has no excerpt (the user, 2026-10-16): its opening,
+// content now that it has no excerpt (2026-10-16): its opening,
 // as plain words, and what is in it. An address on a line of its own is
 // shown on the page, as what it is to, and is not part of the opening; nor
 // is code.
@@ -51,7 +51,7 @@ const contentsOf = (text = '', origin = window.location.origin) => {
     }
     seen.push(address);
     // A profile shown is named, a mention, and not one of its citations
-    // (the user, 2026-10-17).
+    // (2026-10-17).
     if (embeds.isOurs(address, origin) && embeds.profileAt(address)) {
       return;
     }

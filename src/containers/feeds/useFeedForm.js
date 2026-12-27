@@ -90,8 +90,8 @@ const useFeedForm = ({
     return chosenFrom(values.definition.exclude.actors, references);
   });
   const [error, setError] = useState('');
-  // Where the posts come from, as one choice of three (the user,
-  // 2026-10-17: a hashtag feed showed only the posts of profiles followed,
+  // Where the posts come from, as one choice of three (2026-10-17: a hashtag
+  // feed showed only the posts of profiles followed,
   // as the tick a new feed started with said, and nobody saw it).
   const [from, setFrom] = useState(() => {
     if ((values.definition.sources.actors || []).length > 0) {

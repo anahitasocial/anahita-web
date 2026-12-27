@@ -42,13 +42,12 @@ DismissButton.propTypes = {
   onClick: PropTypes.func.isRequired,
 };
 
-// A profile suggested to follow, the same row wherever one is (the user,
-// 2026-12-14): Who to follow on the home page, a profile's similar
+// A profile suggested to follow, the same row wherever one is (2026-12-14): Who to follow on the home page, a profile's similar
 // profiles and their See all. Its photo, small, its name and a second line
 // (why, or its handle), cut short before Follow, a small text button, and
 // a small ✕ after it, 8 pixels from the row's end, under a card's own ✕;
 // quiet and short, so it stays light in the narrow column beside a
-// profile's posts (the user, 2026-12-13). An event is answered on its own
+// profile's posts (2026-12-13). An event is answered on its own
 // page, not followed from here, as on Recommendations: its ✕ alone.
 const SuggestionRow = ({
   profile,
@@ -67,7 +66,7 @@ const SuggestionRow = ({
         </Box>}
     >
       {/* A small photo, 40 pixels, MUI's own Avatar size, leaving the
-          name room in a narrow column (the user, 2026-12-13). */}
+          name room in a narrow column (2026-12-13). */}
       <ListItemAvatar
         sx={{
           minWidth: 56,

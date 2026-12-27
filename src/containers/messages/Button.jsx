@@ -22,7 +22,7 @@ const WAITS = [30000, 45000, 60000];
 // Messages, in the top bar beside the bell, and on a mobile in the bar at
 // the foot of the screen: what waits there counted at its corner, and the
 // way to it. A new message is told here and only here: it is not a
-// notification (roadmap row 123; in the bar, the user, 2026-12-26).
+// notification (roadmap row 123; in the bar, 2026-12-26).
 const MessagesButton = ({ inBar = false, ...inBarProps }) => {
   const dispatch = useDispatch();
   const { pathname } = useLocation();

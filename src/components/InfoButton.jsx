@@ -15,7 +15,7 @@ import i18n from '../languages';
 
 // An (i) that opens what takes longer to say than a line, in a dialog:
 // beside a card's title (TitleWithInfo.jsx), or at the end of a line of
-// text (the user, 2026-12-19).
+// text (2026-12-19).
 const InfoButton = ({ title, points, label = '' }) => {
   const [open, setOpen] = useState(false);
   const named = label || i18n.t('commons:howItWorks');

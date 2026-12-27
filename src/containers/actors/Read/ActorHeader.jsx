@@ -57,7 +57,7 @@ const ActorHeader = ({
     <Card
       sx={{
         // On a mobile no line under it: the tabs right under it are its
-        // edge (the user, 2026-11-21).
+        // edge (2026-11-21).
         borderBottom: { xs: 0 },
         ...(!actor.enabled ? { border: 1, borderColor: 'warning.light' } : {}),
       }}
@@ -81,7 +81,7 @@ const ActorHeader = ({
               zIndex: 1,
               // Back by the width of its white ring (Forms/Avatar.jsx), which
               // shows only over the cover: the picture itself starts where
-              // the name below it does (the user, 2026-11-21).
+              // the name below it does (2026-11-21).
               ml: '-4px',
               // The picture's own button is sized for a larger circle; here
               // the circle is the size, smaller on a mobile.
@@ -113,8 +113,7 @@ const ActorHeader = ({
               pb: 0.5,
               mt: hasCover ? { xs: 7, sm: 9 } : 0,
               // On a mobile, the ⋮ against the card's edge, its own padding
-              // the margin, and the buttons beside it small (the user,
-              // 2026-11-21): at full size, Following and Invite took the
+              // the margin, and the buttons beside it small (2026-11-21): at full size, Following and Invite took the
               // row.
               mr: { xs: -1, sm: 0 },
               '& .MuiButton-root': {

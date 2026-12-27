@@ -78,7 +78,7 @@ const Pictures = ({
         onIndexChange={onIndexChange}
       />}
       {/* One photo opens in the theatre too, as several do, to be seen
-        larger and zoomed into (asked for again by the user on
+        larger and zoomed into (asked for again on
         2026-10-17). */}
       {elsewhere &&
       <VideoElsewhere

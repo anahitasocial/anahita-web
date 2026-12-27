@@ -21,7 +21,7 @@ const seen = () => {
 
 // Says, once, that the site's cookies are only for signing in, and that
 // without them nobody can sign in. There is nothing to decline, so OK is
-// the one button (the user, 2026-10-28). The reading of
+// the one button (2026-10-28). The reading of
 // it is kept in this browser; where it cannot be, it is shown again.
 const CookieNotice = () => {
   const [open, setOpen] = useState(() => { return !seen(); });
@@ -48,7 +48,7 @@ const CookieNotice = () => {
         position: 'fixed',
         zIndex: (theme) => { return theme.zIndex.snackbar; },
         // At the foot, as on a wider screen: at the top on a mobile it lay
-        // over the logo (the user, 2026-11-07). There it sits a step above
+        // over the logo (2026-11-07). There it sits a step above
         // the bar at the foot of the screen (MobileBar.jsx, 56 high, above
         // the home bar), as it did above the + button (roadmap row 112).
         bottom: { xs: 'calc(72px + env(safe-area-inset-bottom))', sm: 16 },

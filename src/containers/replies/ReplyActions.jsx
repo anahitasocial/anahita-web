@@ -10,7 +10,7 @@ import ReplyIcon from '@mui/icons-material/ModeCommentOutlined';
 import i18n from '../../languages';
 
 // A reply's buttons: an icon and its number, as small as the text, close
-// together at the left (after Threads, the user, 2026-11-07). A number shown
+// together at the left (after Threads, 2026-11-07). A number shown
 // where the button cannot be pressed is in grey, not faded.
 const action = {
   minWidth: 0,

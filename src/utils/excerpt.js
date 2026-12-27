@@ -5,7 +5,7 @@ import plainText from './plainText';
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>()[\]]+)/g;
 
 // What a short excerpt of a post is made of: plain words, and its links,
-// to draw as links and not as Markdown written out (the user, 2026-11-08:
+// to draw as links and not as Markdown written out (2026-11-08:
 // a quoted post showed "[https://t.co/…](https://t.co/…)"). Cut at `max`
 // characters of what is shown, with "…" when there was more.
 //

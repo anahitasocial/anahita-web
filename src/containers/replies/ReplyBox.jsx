@@ -10,8 +10,7 @@ import ReplyForm from './ReplyForm';
 import i18n from '../../languages';
 
 // A new reply: one line that sends on Enter, and beside it a way to the whole
-// of the form, in a dialog, for pictures, a video or a thread (the user,
-// 2026-11-01). The words go with it both ways. The dialog closes only by its
+// of the form, in a dialog, for pictures, a video or a thread (2026-11-01). The words go with it both ways. The dialog closes only by its
 // own buttons: a click beside it would lose pictures being uploaded.
 const ReplyBox = ({
   onSubmit,

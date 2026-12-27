@@ -279,7 +279,7 @@ describe('Add collection, Add timeline and Publish', () => {
     expect(apis.timelines.add.mock.calls[1][0].newestFirst).toBe(false);
   });
 
-  // THE RULE THIS GUARDS (roadmap row 220, the user, 2026-12-16): the
+  // THE RULE THIS GUARDS (roadmap row 220, 2026-12-16): the
   // header's + makes an empty timeline in one step, to be filled by hand;
   // its red dot, beside it, records one.
   it('makes an empty timeline with the +, in one step', async () => {
@@ -333,7 +333,7 @@ describe('Add collection, Add timeline and Publish', () => {
     act(() => { buttonNamed(i18n.t('actions:next')).click(); });
   };
 
-  // THE RULE THIS GUARDS (roadmap row 220, the user, 2026-12-16): a
+  // THE RULE THIS GUARDS (roadmap row 220, 2026-12-16): a
   // recorded timeline is made in three steps under a stepper, what it is,
   // the posts it gathers, then when: Record, from now, for its days, and
   // published when done if asked. Back returns with everything kept.
@@ -486,7 +486,7 @@ describe('Add collection, Add timeline and Publish', () => {
       expect(buttonNamed(i18n.t('timelines:recorder.stop'))).toBeTruthy();
     });
 
-    // THE RULE THIS GUARDS (row 220, the user, 2026-12-16): Change what
+    // THE RULE THIS GUARDS (row 220, 2026-12-16): Change what
     // it gathers starts from what it gathers now, the people who wrote
     // the posts too; a published timeline is not offered Publish when
     // done; Record sends the terms, for its days from now.

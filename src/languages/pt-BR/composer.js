@@ -28,7 +28,7 @@ export default {
   addVideo: 'Adicionar um vídeo',
   audio: 'Áudio',
   addAudio: 'Adicionar um áudio',
-  // Recording a sound in the page (the user, 2026-11-08).
+  // Recording a sound in the page (2026-11-08).
   record: 'Gravar',
   recordTip: 'Gravar um áudio',
   recording: 'Gravando',

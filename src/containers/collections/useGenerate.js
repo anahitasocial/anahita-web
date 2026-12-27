@@ -38,7 +38,7 @@ const nodesOf = (ids, references) => {
 };
 
 // Why the times cannot be sent, or '': a start, now when it is left empty,
-// not still to come, as far back as one likes (the user, 2026-12-16); an
+// not still to come, as far back as one likes (2026-12-16); an
 // end, if any, after it.
 export const timesProblem = (start, end, now = new Date()) => {
   const from = start ? toServer(start) : now.toISOString();
@@ -115,7 +115,7 @@ export const CAPTURE = 'capture';
 // `from` is a timeline's recording, GET /timelines/:id/recording, to
 // change what it gathers: its terms and times are where the fields start.
 // `ownerId` is the profile the timeline is on: its own posts are gathered
-// whoever may see them, others' only when public (the user, 2026-12-16).
+// whoever may see them, others' only when public (2026-12-16).
 //
 //   const generate = useGenerate(ns, on, { from, ownerId });
 //   generate.termsReady // a hashtag, a location or a person, narrow enough

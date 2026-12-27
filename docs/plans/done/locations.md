@@ -11,17 +11,17 @@ is required, and the point is always worked out from it by the geocoder, so
 a beach, a trail or a viewpoint cannot be added without making up an address.
 A post is tied to a location only after it is posted, from its Locations tab.
 
-Row 82 began as locations to and from other servers. On 2026-10-17 the user
+Row 82 began as locations to and from other servers. On 2026-10-17 we
 decided that locations come in from the fediverse and none go out; on
 2026-10-18 the row took in four smaller pieces of work on locations that make
 it easier for people here, done first. On 2026-10-19, with the composer's
-location button built, the user decided that a location somebody chooses for
+location button built, we decided that a location somebody chooses for
 a post goes out with it (part 3b): choosing it is their consent, for that
 post.
 
 ## Decisions
 
-Settled with the user on 2026-10-18:
+Settled on 2026-10-18:
 
 - **"Location" is the word in what people read,** as Instagram has it, since
   Anahita's people are leaving Meta. "Place" is used only for the
@@ -29,7 +29,7 @@ Settled with the user on 2026-10-18:
 - **A location needs a name and a point.** The address is optional: it is
   there to find a point, and many locations have none.
 - **Locations come in from the fediverse,** and **go out with a post its
-  author tagged** (the user, 2026-10-19). A `Place` on a post from another
+  author tagged** (2026-10-19). A `Place` on a post from another
   server becomes a location here, or is matched to one, and the post is
   tagged with it. A location chosen for a post here goes out with the post,
   and no further: only with a post that goes to other servers anyway, and
@@ -100,7 +100,7 @@ height: the map sits in its scrolling part.
 
 ### 3b. Locations go out with the post
 
-Decided by the user on 2026-10-19 ("If people select a location, wouldn't
+Decided on 2026-10-19 ("If people select a location, wouldn't
 that be a form of consent?").
 
 - **What goes out:** the first location chosen as the post's `location`, one
@@ -171,7 +171,7 @@ the code before relying on it.
   branch `locations` was made from that `main` on 2026-10-18. Nothing on it
   yet; `git fetch` and bring it up to date with `main` before starting.
 - Work in the order of the Design, one commit per part in each repository.
-  Ask the user before each commit, showing the message (their `CLAUDE.md`).
+  Ask before each commit, showing the message (their `CLAUDE.md`).
   Say when the row is ready to merge, with the pull request text for both.
 
 ### Part 1, one word: where "place" is said
@@ -266,7 +266,7 @@ where the photo uploads start). Nothing about the position is sent but the
   remove it with `docker rm -fv`.
 - **In a browser:** headless Chrome (`puppeteer-core` in a scratchpad
   folder, Chrome at `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`)
-  against the user's own dev server on :3000, at 1280×900 and 390×844
+  against our own dev server on :3000, at 1280×900 and 390×844
   (touch). Sign in as the dev test account (in the agent's memory, *Dev test
   account*); the app's API calls use cookies, so a script's own calls need
   `credentials: 'include'`. A note is posted as a form with `content` and
@@ -306,7 +306,7 @@ where the photo uploads start). Nothing about the position is sent but the
 
 ## Open questions
 
-None. The operator's switch was settled by the user on 2026-10-19:
+None. The operator's switch was settled on 2026-10-19:
 `FEDERATION_LOCATIONS`, on unless `off`.
 
 ## Estimate

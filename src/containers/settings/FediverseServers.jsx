@@ -81,7 +81,7 @@ const applyLabel = (summary) => {
 // is sent to it, and nobody on it can be looked up. A limited one (roadmap
 // row 210): its posts reach only those who follow its profiles, and a
 // follow from it waits for approval. One list, each with a chip saying
-// which, and one dialog that asks which (the user, 2026-12-20).
+// which, and one dialog that asks which (2026-12-20).
 //
 // Here, with the other settings that are the whole installation's, and
 // not with the reports: refusing a server is a choice made for everybody
@@ -96,7 +96,7 @@ const applyLabel = (summary) => {
 // Many at once come from a file, Mastodon's CSV or one name a line, as
 // communities share them (roadmap row 108): in the ⋮ of the card's header,
 // with Download, the list as the same CSV. Import says first what a file
-// may hold, for somebody making their own (the user, 2026-12-05); a file
+// may hold, for somebody making their own (2026-12-05); a file
 // chosen is looked at, the dialog says what it would do, and nothing
 // changes until Refuse.
 //
@@ -320,7 +320,7 @@ const FediverseServers = ({
           }
         subheader={i18n.t('settings:fediverse.cDescription')}
         // Adding is the header's +, beside the file's menu, so it is there
-        // without scrolling past a long list (the user, 2026-12-05).
+        // without scrolling past a long list (2026-12-05).
         action={!absent &&
           <Box sx={{ display: 'flex' }}>
             <Tooltip title={i18n.t('settings:fediverse.open')}>

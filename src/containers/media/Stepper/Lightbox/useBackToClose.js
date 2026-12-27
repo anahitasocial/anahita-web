@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef } from 'react';
 // One step for the whole light box, whatever its posts are laid out as, a
 // picture over the screen or a post with none read as a card: taken by a
 // part of it, the step came and went as it stepped from one to the other,
-// and Close then went a page too far back (the user, 2026-12-14).
+// and Close then went a page too far back (2026-12-14).
 //
 // The step is marked in the router's own state (`usr`), which the address
 // carries on as it changes, stepping from post to post (useLightboxParam):
@@ -43,8 +43,7 @@ const useBackToClose = (onClose, enabled = true) => {
       // Its step is taken back only while it is the one on show. Gone
       // from by a link in it (the post's date, View post, its writer), the
       // page linked to is on show, and going back took the person back to
-      // where the lightbox was opened, not to the post (the user,
-      // 2026-12-16).
+      // where the lightbox was opened, not to the post (2026-12-16).
       if (pushed.current && isOurs(window.history.state)) {
         window.history.back();
       }

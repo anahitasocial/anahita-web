@@ -123,7 +123,7 @@ describe('useShortFiles', () => {
     expect(hook.result.current.video).toBe(null);
   });
 
-  // THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): sounds
+  // THE RULE THIS GUARDS (2026-12-19, roadmap row 205): sounds
   // picked together are an audio album, each named, its first the sound
   // the post goes with; one taken out leaves the rest, one left is a sound
   // alone; more than the server takes, or a file that is no sound, is

@@ -130,7 +130,7 @@ export const ImportChoices = ({
     }
     // The active followers Bluesky lists, which is who can come, out of
     // its own count, often far more, which takes in deactivated, deleted
-    // and suspended accounts (the user, 2026-12-12).
+    // and suspended accounts (2026-12-12).
     const key = isChannel ? 'followersChannel' : 'followers';
     const counted = preview.counted || 0;
     let says = i18n.t(`federation:bluesky.import.${key}`, formatted(followers));
@@ -518,7 +518,7 @@ const ActorsSettingsBluesky = ({ alertSuccess, alertError, profile = null }) => 
           <>
             {/* Disconnect, then each import, saying what it brings: two
                 of them, rather than one that does both, and three buttons
-                in the row (the user, 2026-12-12). A website follows
+                in the row (2026-12-12). A website follows
                 nobody. */}
             <Button
               fullWidth

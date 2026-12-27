@@ -26,7 +26,7 @@ import PersonType from '../../../proptypes/Person';
 //
 // One list of the people who chose to be discovered, here and on other
 // servers, those here first; one from elsewhere says so in its handle
-// (the user, 2026-12-12). No line under the title.
+// (2026-12-12). No line under the title.
 const Browse = ActorsBrowse('people');
 const FROM_ALL = { from: 'all' };
 

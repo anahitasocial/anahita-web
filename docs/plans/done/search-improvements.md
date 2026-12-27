@@ -1,6 +1,6 @@
 # Search: recent searches, and a search that keeps its place
 
-*Roadmap item 36, raised by the user on 2026-10-11 ("jazz up our search so it caches recent searches"). Row 33 of M10. See the [roadmap](../roadmap.md).*
+*Roadmap item 36, raised on 2026-10-11 ("jazz up our search so it caches recent searches"). Row 33 of M10. See the [roadmap](../roadmap.md).*
 
 ## Context
 
@@ -66,11 +66,11 @@ A few results under the box while typing: the first profiles and groups that mat
 
 Left out unless asked for. If it is, it should wait 300 ms after the last key, ask only for actors (`scope=actors&limit=5`), ask nothing under three characters, and drop an answer that arrives after a newer question.
 
-## Part 5: A better "Most relevant" (asked for by the user, 2026-10-13)
+## Part 5: A better "Most relevant" (asked for 2026-10-13)
 
 **What it is today** (`graph-grpc-service/data/repositories/search.go`, `GetRelevantSortQuery`): popularity alone, replies + likes + subscribers + followers, highest first. The words searched for decide what is found, not the order. So a post that mentions "seeds" once comes before a group called *Seeds* when the post has more likes; nothing new can rise above what is old and liked; and with no tiebreak, results with equal counts may come back in another order on the next page, so scrolling can show some twice and skip others.
 
-**A principle, from the user (2026-10-13): old and useful counts as much as new.** Anahita is meant for building knowledge as well as for news: a school's notes, a library's guides, a research group's findings stay useful for years. So the order must never push something down only for being old. What it may weigh is whether something is **still being found useful**, which is a different thing from when it was written.
+**A principle, of ours (2026-10-13): old and useful counts as much as new.** Anahita is meant for building knowledge as well as for news: a school's notes, a library's guides, a research group's findings stay useful for years. So the order must never push something down only for being old. What it may weigh is whether something is **still being found useful**, which is a different thing from when it was written.
 
 It is built in three layers, each useful alone.
 
@@ -108,9 +108,9 @@ Interest kept by when it happened needs the time of each like, save and reply, w
 **Who tunes it:**
 
 - **The operator,** with every number above in a weights file, as the recommendation service has. The recipes (item 40) give each kind of site its own: `newsroom` short, `library`, `research`, `school` and `university` long or never.
-- **Each person,** with a switch or two rather than weights, kept with their settings: "put people and groups I follow first", and perhaps "prefer what is recent". Which switches is to be settled with the user.
+- **Each person,** with a switch or two rather than weights, kept with their settings: "put people and groups I follow first", and perhaps "prefer what is recent". Which switches is to be settled.
 
-**To check it:** a handful of searches the user really makes, with the result they expect first ("coffee", "rastin"), made into tests, so that the weights are held to what people expect and not to guesses.
+**To check it:** a handful of searches we really make, with the result we expect first ("coffee", "rastin"), made into tests, so that the weights are held to what people expect and not to guesses.
 
 Services only, apart from the switches. **About 1½–2 sessions,** with time counted by interest; half a session more for the switches. "Most recent" stays as it is.
 
@@ -130,9 +130,9 @@ Search today matches with `LIKE '%coffee%'`, which reads every row and knows not
 
 ### Layer 3: ranking by citation (to be decided, a few months from now)
 
-**Set aside by the user on 2026-10-13, to be decided in a few months, when there are more nodes and a denser graph.** Not part of row 33: row 33's Part 5 is done with layers 1 and 2.
+**Set aside by us on 2026-10-13, to be decided in a few months, when there are more nodes and a denser graph.** Not part of row 33: row 33's Part 5 is done with layers 1 and 2.
 
-Asked about by the user on 2026-10-13, as Google ranks the web: PageRank on Anahita's own graph. A citation between posts is a quote, a repost, a reply or a link from one post to another; between profiles, a follow, a mention or a like of their posts. One counts for more when it comes from something itself well cited. It would run as a job every hour, keep a score for each node, and become one more part of the score in layer 1. Its personalised form, started from the people and groups the searcher follows, ranks by what their part of the network cites.
+Asked about by us on 2026-10-13, as Google ranks the web: PageRank on Anahita's own graph. A citation between posts is a quote, a repost, a reply or a link from one post to another; between profiles, a follow, a mention or a like of their posts. One counts for more when it comes from something itself well cited. It would run as a job every hour, keep a score for each node, and become one more part of the score in layer 1. Its personalised form, started from the people and groups the searcher follows, ranks by what their part of the network cites.
 
 **It suits knowledge systems especially,** which is why it is kept: it is how scholarly citation works, and it values what is old and still cited, which is the principle above.
 
@@ -217,8 +217,8 @@ A phase is finished only when these pages match the code.
 
 As planned, with these differences:
 
-- **A handle typed into the box is looked up at once** (asked for by the user while this was built). Only an unmistakable one: `@alice@social.example`, a Bluesky DID, or a Bluesky handle written with `@` or on `bsky.social`. A bare name with dots (`seeds.org`) may be a word, and an address may be anything; those keep the button. Only when it was typed and Enter pressed: a link to the same search waits for the button, or a link could make the site call any server by being opened. Who is found is shown on the search page with their card and Follow button, for the button too; it first opened their profile, and the user asked for it to stay on the search page.
-- **A distance needs a place** (found by the user: "coffee" within 25 km showed a café in Amsterdam). The browser had not given the page its location, and the server leaves the distance out when it is not told where the searcher is, so the search was everywhere and looked as though it was near. The page now says when that is so, and waits while the browser is asking. **And the real cause was in the page:** it compared the distance in metres (25,000) with the limit in kilometres (100), took every distance for "anywhere" and never sent the browser's location, permission or not. That had been so before this work; the distance is now kept in kilometres until it is sent, in metres.
+- **A handle typed into the box is looked up at once** (asked for by us while this was built). Only an unmistakable one: `@alice@social.example`, a Bluesky DID, or a Bluesky handle written with `@` or on `bsky.social`. A bare name with dots (`seeds.org`) may be a word, and an address may be anything; those keep the button. Only when it was typed and Enter pressed: a link to the same search waits for the button, or a link could make the site call any server by being opened. Who is found is shown on the search page with their card and Follow button, for the button too; it first opened their profile, and we asked for it to stay on the search page.
+- **A distance needs a place** (found by us: "coffee" within 25 km showed a café in Amsterdam). The browser had not given the page its location, and the server leaves the distance out when it is not told where the searcher is, so the search was everywhere and looked as though it was near. The page now says when that is so, and waits while the browser is asking. **And the real cause was in the page:** it compared the distance in metres (25,000) with the limit in kilometres (100), took every distance for "anywhere" and never sent the browser's location, permission or not. That had been so before this work; the distance is now kept in kilometres until it is sent, in metres.
 - **The card of somebody looked up had no picture:** the lookup answers with who they are and not with their avatar, so they are now read as their profile is before the card is drawn.
 - **The distance is in the address as `km`,** and written there when the slider is let go, not while it is dragged.
 - **The search list was not refetched for a new term** when the page was reached without reloading, since its key left the term out. Harmless while the box reloaded the app; it is in the key now.
@@ -235,10 +235,10 @@ Built in graph-grpc-service, as planned, with these differences:
 - **Inside the handle** (`decafcoffeeclub`) counts as inside the name, and a handle typed with its `@` is matched without it, so `@rastin.example` finds rastin.example (such a handle was found before only by posts that mention it).
 - **Interest fades by half every 365 days as it comes.** `half_life_days` in the file; 0 for never.
 - **The weights are in `graph-grpc-defaults/search_ranking.json`,** read again when it changes; anahita-services `docs/search.md` says how to tune it.
-- **Not built: each person's switches.** Which ones is still to be settled with the user.
+- **Not built: each person's switches.** Which ones is still to be settled.
 
 Checked against MySQL with searches as people make them (`search_ranking_integration_test.go`), and on the development database: "coffee" opens on the group *Coffee Love*, then photos whose titles begin with the word; a person's handle on that person, then a handle with it inside, then posts that mention it.
-- **Too slow at first, for common words** (found by the user: "joomla" answered 500). A word in thousands of posts took 11 to 36 seconds and the query was cut off at three. Not the character sets, which were checked and are the same throughout (`utf8mb4_0900_ai_ci`), but one lookup: quotes were counted by when they were made, and with nearly no post quoting another, the database judged the index on `quote_id` not worth using and read every node for every result. The index is now named in the query. With it, and the page's ids ranked before its rows are read whole, the commonest words answer in a third of a second.
+- **Too slow at first, for common words** (found by us: "joomla" answered 500). A word in thousands of posts took 11 to 36 seconds and the query was cut off at three. Not the character sets, which were checked and are the same throughout (`utf8mb4_0900_ai_ci`), but one lookup: quotes were counted by when they were made, and with nearly no post quoting another, the database judged the index on `quote_id` not worth using and read every node for every result. The index is now named in the query. With it, and the page's ids ranked before its rows are read whole, the commonest words answer in a third of a second.
 
 ### Each person's choices: 2026-10-14
 

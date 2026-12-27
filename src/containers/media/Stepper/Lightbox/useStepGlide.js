@@ -3,7 +3,7 @@ import {
 } from 'react';
 
 // Going from one post to another in the lightbox moves as going from one
-// photo of a post to the next does (the user, 2026-12-09): the post on show
+// photo of a post to the next does (2026-12-09): the post on show
 // slides away and fades toward the side it is left by, and the next comes
 // in from the other side, together about the pace of the browser's smooth
 // scroll, which moves the photos. The browser's own animation, and nothing

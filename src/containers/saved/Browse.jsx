@@ -138,8 +138,7 @@ const SavedBrowse = () => {
                 }
                 // The bookmark, filled since the post is saved: pressed,
                 // it unsaves, as the same icon saves elsewhere. A button
-                // of the row's own kind, not a label of its own (the user,
-                // 2026-12-06).
+                // of the row's own kind, not a label of its own (2026-12-06).
                   actions={
                     <Button
                       color="inherit"

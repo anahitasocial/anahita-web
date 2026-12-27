@@ -21,7 +21,7 @@ banu.io with the hachyderm.io thread that raised this.
 
 ## Context
 
-The user, 2026-12-14: "some threads we only get the first post", on the
+On 2026-12-14: "some threads we only get the first post", on the
 fediverse and on Bluesky. The example was a post of three parts from
 hachyderm.io, with eighteen replies there: banu.io had the first part
 alone, and none of the replies.
@@ -35,7 +35,7 @@ Mastodon's features kept for later on the roadmap. Mastodon has read a
 thread's replies from its server since 4.4, once every fifteen minutes at
 most, when it is looked at.
 
-Settled with the user, 2026-12-14:
+Settled, 2026-12-14:
 
 1. **Everybody's public replies,** not only the author's own parts: the
    thread reads here as it does on its own server.

@@ -30,8 +30,7 @@ const { LIMITS } = customFeeds;
 // A choice of a radio group with a line under it that says what it means.
 const RADIO_WITH_HELP = { alignItems: 'flex-start', '& .MuiRadio-root': { pt: 0.5 } };
 
-// An area: around where the person is, as far as they choose (the user,
-// 2026-10-17: "a near me feed, and set the radius").
+// An area: around where the person is, as far as they choose (2026-10-17: "a near me feed, and set the radius").
 const NearField = ({ form }) => {
   const {
     definition,

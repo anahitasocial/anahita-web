@@ -14,7 +14,7 @@ import { announceItemsChanged } from './itemsChanged';
 
 // Oldest first or newest first, on a timeline's page (roadmap row 66): the
 // timeline's own setting, so everybody reads it in the same order, turned
-// over here by whoever may change it (the user, 2026-12-08). It says the
+// over here by whoever may change it (2026-12-08). It says the
 // order it is in; its accessible name, what a press does.
 // Whether the viewer may turn a timeline's order over: a timeline made
 // here, that the viewer may change.

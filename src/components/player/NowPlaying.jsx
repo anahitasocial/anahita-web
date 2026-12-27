@@ -31,7 +31,7 @@ import { useSharedPlayer } from './SharedPlayer';
 export const NOW_PLAYING_HEIGHT = 64;
 
 // The bar at the bottom of the screen with what plays (roadmap row 226),
-// calm (the user, 2026-12-19): the recording's picture, its name and whose
+// calm (2026-12-19): the recording's picture, its name and whose
 // it is, the name leading to its post; previous, play and next; where it is,
 // with its times; shuffle, for an album; and ✕, which stops it and closes
 // the bar. No volume, which devices have of their own, no repeat, no like and

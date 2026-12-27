@@ -18,7 +18,7 @@ import customFeeds from '../../utils/customFeeds';
 // custom feed's own (FormFilters.jsx), and an auto-generated timeline's
 // (collections/AddDialog.jsx), which gathers what a feed would show between
 // two times. One set, so that a change to a feed's terms is a change to both
-// (the user, 2026-12-09). Their words are the custom feeds' own.
+// (2026-12-09). Their words are the custom feeds' own.
 
 const { LIMITS } = customFeeds;
 
@@ -116,7 +116,7 @@ LocationsField.propTypes = {
 };
 
 // Whose posts they are: only those these people wrote, wherever they
-// posted them, the viewer offered first, as "You" (the user, 2026-12-16).
+// posted them, the viewer offered first, as "You" (2026-12-16).
 export const AuthorsField = ({ value, onChange, disabled = false }) => {
   const viewer = useSelector((state) => { return state.session.viewer; });
   const you = viewer && viewer.id ? [viewer] : [];

@@ -156,7 +156,7 @@ const ActorAvatarForm = ({
             src={avatar}
             alt={getActorName(node)}
             // Round, as the picture is everywhere else, with a ring the
-            // colour of the page around it (the user, 2026-11-07).
+            // colour of the page around it (2026-11-07).
             sx={{
               display: 'block',
               width: 'min(480px, calc(100vw - 32px), calc(100dvh - 32px))',

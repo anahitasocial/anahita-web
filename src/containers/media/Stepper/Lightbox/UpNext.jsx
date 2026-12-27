@@ -35,7 +35,7 @@ import { usePlaylist } from '../playlistContext';
 const LIST_HEIGHT = 320;
 
 // It meets the post under it at a line, as the post meets its tabs: no
-// space kept between them (the user, 2026-12-24).
+// space kept between them (2026-12-24).
 const UP_NEXT_CARD = {
   borderBottom: 1,
   borderColor: 'divider',
@@ -97,7 +97,7 @@ const nextLine = (list) => {
 
 // Shuffle, and ✕: on the card it stops playing, the light box closing; on
 // a mobile it folds the list to its line, the light box's own ✕ being the
-// way to stop (the user, 2026-12-24).
+// way to stop (2026-12-24).
 const Buttons = ({ list, children = null, onClose = null }) => {
   const shuffleLabel = i18n.t('collections:playlist.shuffle');
   const stopLabel = i18n.t(onClose ? 'commons:close' : 'collections:playlist.stop');
@@ -237,7 +237,7 @@ export const UpNextLine = () => {
 };
 
 // On a mobile, the list open under the video, as it is when a playlist
-// starts, until ✕ folds it to its line (the user, 2026-12-24): the
+// starts, until ✕ folds it to its line (2026-12-24): the
 // collection's title, Shuffle and ✕, then its posts. `fill`: all the
 // height it is given, in the full-screen light box; else as tall as
 // LIST_HEIGHT at most, above the post.
@@ -262,7 +262,7 @@ export const UpNextPanel = ({ fill = false }) => {
           {list.title}
         </Typography>
         {/* Which is playing, of how many, where nothing else says it: the
-            full-screen light box's bar does not (the user, 2026-12-24). */}
+            full-screen light box's bar does not (2026-12-24). */}
         <Typography variant="body2" color="text.secondary" sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
           {fill && positionOf(list)}
         </Typography>

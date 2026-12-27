@@ -74,7 +74,7 @@ const isQuieter = (person) => {
 // Where a chat reaches beyond this server, by where its people are: the
 // fediverse, with people on other ActivityPub servers, other Anahita
 // servers among them; Bluesky, with people there; both; or neither, for
-// a chat that stays here (the user, 2026-12-26).
+// a chat that stays here (2026-12-26).
 const networksOf = (chat) => {
   const elsewhere = peopleOf(chat).filter(isFromElsewhere);
   return {

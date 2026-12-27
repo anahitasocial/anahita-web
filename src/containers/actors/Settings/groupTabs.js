@@ -120,7 +120,7 @@ export const getGroupDangerItems = ({
   // website's and the site keeps them.
   canArchive = true,
   // Scheduled for deletion: only the way back is offered, the Delete card
-  // showing Restore, and removing it for good (the user, 2026-10-18).
+  // showing Restore, and removing it for good (2026-10-18).
   // Calling it off, disabling it and archiving it are for a live one, and
   // its Disable card would read "disabled" with an Enable that is refused.
   isDeleted = false,

@@ -21,7 +21,7 @@ import i18n from '../../languages';
 const PAGE = 12;
 
 // Not interested in this one: never suggested to the viewer again, here or
-// on Recommendations (the user, 2026-12-13). Said on the window, so that
+// on Recommendations (2026-12-13). Said on the window, so that
 // the card the dialog was opened from reads its three again.
 export const SIMILAR_DISMISSED = 'anahita:similar-dismissed';
 
@@ -40,7 +40,7 @@ export const useDismissSimilar = () => {
 // Every profile similar to a profile, best first, in the rows the card has,
 // each to follow or turn down: what See all on the card of three opens. Not
 // the light box related posts open in, for these are profiles to follow,
-// not posts to read one by one (the user, 2026-12-13).
+// not posts to read one by one (2026-12-13).
 const SimilarProfilesDialog = ({
   actor, kind, open, onClose,
 }) => {

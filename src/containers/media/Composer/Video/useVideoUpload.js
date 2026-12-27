@@ -399,8 +399,8 @@ const useVideoUpload = () => {
         if (at === 0 && cover) {
           // eslint-disable-next-line no-await-in-loop
           await api.cover(upload, cover).catch((failure) => {
-            // Said, not lost: the sound goes without it (the user,
-            // 2026-11-30, after a photo just taken went missing).
+            // Said, not lost: the sound goes without it (2026-11-30, after a
+            // photo just taken went missing).
             dispatch(appActions.alert.error(`${i18n.t(uploads.refusalKey(failure))} ${i18n.t('audio:cover.refused')}`));
           });
         }

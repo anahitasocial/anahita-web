@@ -117,7 +117,7 @@ export const preparePhoto = async (file, asItIs = SENT_AS_IT_IS) => {
 };
 
 // A photo made ready, as preparePhoto makes it, and light enough to send
-// (the user, 2026-12-07). One still heavier than the server takes, as a
+// (2026-12-07). One still heavier than the server takes, as a
 // busy PNG, is drawn again as a JPEG, smaller each time, until it is light
 // enough. One this browser cannot read, as a HEIC outside Safari, and too
 // heavy as it is, is refused here, not sent to be refused: tooLarge.

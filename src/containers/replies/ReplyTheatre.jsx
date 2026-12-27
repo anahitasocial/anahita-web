@@ -6,7 +6,7 @@ import ReplyActions from './ReplyActions';
 
 // A reply's pictures in the theatre, as a photo post's are: full screen, to
 // be seen larger, zoomed into, and stepped or swiped through, its writer and
-// words beside them, with its heart (the user, 2026-11-22). It steps through
+// words beside them, with its heart (2026-11-22). It steps through
 // this reply's pictures only, and has no tabs: the thread it is in is the
 // post's, behind it.
 const ReplyTheatre = ({

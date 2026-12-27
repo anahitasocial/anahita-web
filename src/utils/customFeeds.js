@@ -51,7 +51,7 @@ const complete = (definition) => {
       keywordsAny: list(filters.keywordsAny),
       locationsAny: list(filters.locationsAny),
       // Only posts these profiles wrote: it always narrows, whatever the
-      // match (the user, 2026-12-16: "every time I had a coffee").
+      // match (2026-12-16: "every time I had a coffee").
       authors: list(filters.authors),
       language: filters.language || '',
       // An area: a point and a radius in kilometres, or nothing.
@@ -80,7 +80,7 @@ const complete = (definition) => {
 };
 
 // What a new feed starts as: whoever the viewer follows, and, once more is
-// asked for, a post matching any of it (the user, 2026-11-15).
+// asked for, a post matching any of it (2026-11-15).
 const starting = () => {
   return complete({ sources: { following: true }, match: MATCH_ANY });
 };

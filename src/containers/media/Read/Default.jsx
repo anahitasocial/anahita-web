@@ -153,7 +153,7 @@ const MediumReadDefault = ({
   const showViews = Boolean(items) && collectionView.isWide && !inDialog;
   // A collection's posts, read here with their tags, for the Narrow button
   // on its card and its posts below to share (roadmap row 204), in both
-  // views and on a mobile (the user, 2026-12-08).
+  // views and on a mobile (2026-12-08).
   const collectionPosts = useCollectionPosts(medium, Boolean(items), !inDialog);
   const [narrowing, setNarrowing] = useState(false);
   // On a mobile, its Posts or its Replies (collections/Layout.jsx).
@@ -169,9 +169,9 @@ const MediumReadDefault = ({
     />
   ) : null;
   // Its posts one after another in the light box, from the first that
-  // stays (the user, 2026-12-08), as a card's picture or words open it: a
+  // stays (2026-12-08), as a card's picture or words open it: a
   // third way to see them, after the two views. Not on a mobile, where the
-  // posts are read one under another already (the user, 2026-12-09).
+  // posts are read one under another already (2026-12-09).
   const firstShown = items && !isMobile && collectionPosts.shown.length > 0 ?
     collectionPosts.shown[0] :
     null;
@@ -187,7 +187,7 @@ const MediumReadDefault = ({
   ) : null;
   // Its audio and video, played one after the other in the light box
   // (roadmap row 245): a play button after the light box's, on a mobile
-  // too (the user, 2026-12-24); a collection's, never a timeline's, which
+  // too (2026-12-24); a collection's, never a timeline's, which
   // has its own viewer.
   const playButton = items && !collectionKinds.of(medium)?.dated &&
     collectionPosts.playable.allIds.length > 0 ? (
@@ -203,7 +203,7 @@ const MediumReadDefault = ({
         <PlayIcon fontSize="small" />
       </IconButton>
     ) : null;
-  // Which posts, then how they are seen (the user, 2026-12-08): Narrow
+  // Which posts, then how they are seen (2026-12-08): Narrow
   // first, a line, then the two views and the lightbox, the third way, at
   // the end.
   const ways = showViews || stepButton || playButton;
@@ -238,7 +238,7 @@ const MediumReadDefault = ({
 
   // A post of several photos, on its own page: how they are laid out, one
   // choice for every photo post, and a slide show of them (roadmap row 66;
-  // the user, 2026-12-07). In the theatre over a list, the carousel.
+  // 2026-12-07). In the theatre over a list, the carousel.
   const photoView = usePhotoView(!inDialog);
   // In the address, `?slideshow=<photo>` (useSlideshowParam.js).
   const slideshow = useSlideshowParam();
@@ -368,7 +368,7 @@ const MediumReadDefault = ({
             {quote}
             <SignInPrompt show={Boolean(medium.truncated)} />
             {/* A collection's views, at the foot of its card, at the
-                right, as a profile's are (the user, 2026-12-07). */}
+                right, as a profile's are (2026-12-07). */}
             {/* A photo post's, there too. */}
             {(switcher || photoSwitcher) &&
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
@@ -435,7 +435,7 @@ const MediumReadDefault = ({
 
   // A post's page stands 16 below the app bar on a wider screen, every
   // corner of its cards round, where other pages meet the bar (App.jsx's
-  // `data-apart`; the user, 2026-12-11). Not in a dialog.
+  // `data-apart`; 2026-12-11). Not in a dialog.
   const apart = (page) => {
     return inDialog ? page : (
       <Box data-apart sx={{ pt: { xs: 0, sm: 2 } }}>
@@ -457,7 +457,7 @@ const MediumReadDefault = ({
   }
 
   // With nothing beside it, the post and its replies in the middle, a sixth
-  // of the page on either side, 2:8:2 (the user, 2026-12-07): until
+  // of the page on either side, 2:8:2 (2026-12-07): until
   // something is known to cite it, and for a post with no location.
   if (!hasSide) {
     return apart(

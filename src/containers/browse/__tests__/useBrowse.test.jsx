@@ -193,7 +193,7 @@ describe('useBrowse', () => {
   });
 
   // A post read on its own page joins its kind's list in the store; the
-  // list opened next must not begin with it (the user, 2026-12-23).
+  // list opened next must not begin with it (2026-12-23).
   it('empties the list when it is opened, before it is drawn and asked for', () => {
     const { store, asked } = listStore();
     act(() => { store.dispatch({ type: 'ANSWER', ids: [264452], total: 1 }); });
@@ -215,7 +215,7 @@ describe('useBrowse', () => {
   });
 
   // A list counted by its total, as search, has none before the first
-  // answer: it is loading then, not ended (the user, 2026-12-23).
+  // answer: it is loading then, not ended (2026-12-23).
   it('has more to come until the server first answers, for a list counted by its total', () => {
     const { store } = listStore();
     draw(store);

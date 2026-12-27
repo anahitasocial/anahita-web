@@ -6,13 +6,13 @@ const baseURL = window.location.origin.toString();
 // It links to /@name/, which finds whichever kind of profile the name is,
 // a person, a group, an event or a channel (containers/actors/ByHandle.jsx):
 // /people/name/ led a channel's or a group's name to a person's page that
-// is not there (the user, 2026-11-16).
+// is not there (2026-11-16).
 //
 // A name followed by a second @ and a host, @alice@mastodon.social, is
 // somebody on another server, and links to /@alice@mastodon.social/: their
 // profile as this server knows it, or a search that offers to look them
 // up. Left as written, Markdown made the end of it an email address, and
-// opened a message to alice@mastodon.social (the user, 2026-12-05). The
+// opened a message to alice@mastodon.social (2026-12-05). The
 // host is the server's own pattern (entities.ParseMentions): a dot in it,
 // beginning and ending in a letter or digit, so a sentence's full stop is
 // not taken for part of it. A name with a second @ and no host after it

@@ -20,7 +20,7 @@ const TYPES = ['video/mp4', 'video/quicktime', 'video/webm', ...ANIMATION_TYPES]
 // What the file picker is asked for: any video, as it is. An iPhone told a
 // list of types converts a video to one of them before handing it over,
 // which for a long one keeps its picker waiting for minutes; told any video,
-// it hands it over at once (the user, 2026-10-28). The GIFs and PNGs that
+// it hands it over at once (2026-10-28). The GIFs and PNGs that
 // move are asked for by their own types.
 const MOVIES = 'video/*';
 const PICKER = [MOVIES, ...ANIMATION_TYPES].join(',');

@@ -26,7 +26,7 @@ const useNewCollection = (ns, place, viewer) => {
     return place ? audience.defaultFor(place, viewer) : '';
   });
   // A timeline's order: what happened last first, as in a feed, unless
-  // it is told as a story is, from its start (the user, 2026-12-11). Turned
+  // it is told as a story is, from its start (2026-12-11). Turned
   // over later on its page (TimelineOrder.jsx).
   const dated = Boolean(collectionKinds.byNamespace(ns)?.dated);
   const [newestFirst, setNewestFirst] = useState(true);

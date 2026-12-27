@@ -20,11 +20,11 @@ import utils from '../../../utils';
 // request to follow, being tagged, or a post waiting to go in a collection;
 // + Follow whoever followed, or reply. Using any of them
 // reads it (`onActed`). Reply leads to the post, to be read before it is
-// answered, and not to a box here (the user, 2026-11-22).
+// answered, and not to a box here (2026-11-22).
 //
 // Where: a pair to answer with, Decline and Accept, `under` the words; a
 // single button, + Follow back or Reply, small, at the row's `end`, so
-// that the row is as high as one with none (the user, 2026-12-13).
+// that the row is as high as one with none (2026-12-13).
 const PAIRS = ['answer_request', 'answer_tag', 'answer_item'];
 const SINGLES = ['follow', 'reply'];
 

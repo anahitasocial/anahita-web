@@ -47,8 +47,7 @@ const worf = { id: 5, username: 'worf' };
 const note = { id: 7, author: worf, owner: worf };
 
 // THE RULE THIS GUARDS: the Locations card takes no room until there is a
-// location; adding one is in the profile's or the post's menu (the user,
-// 2026-12-06).
+// location; adding one is in the profile's or the post's menu (2026-12-06).
 describe('Locations', () => {
   let box;
   let root;

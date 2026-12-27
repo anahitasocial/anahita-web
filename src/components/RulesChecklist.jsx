@@ -15,7 +15,7 @@ import { isNumbered } from '../utils/lists';
 // How long after a tick the next rule comes forward.
 const PAUSE = 600;
 
-// Rules ticked one at a time (roadmap row 102; the user, 2026-10-19: "we
+// Rules ticked one at a time (roadmap row 102; 2026-10-19: "we
 // really want them to abide by them out of personal responsibility"): only
 // the first is there, and ticking one brings the next forward, a moment
 // later, zooming in, the keyboard following. "I agree" once every one is

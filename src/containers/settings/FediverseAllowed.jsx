@@ -42,7 +42,7 @@ const LIMIT = 50;
 // How long after the last key the list is asked for again.
 const SEARCH_WAIT = 300;
 
-// Bluesky is one entry on the list, as a whole (the user, 2026-12-20).
+// Bluesky is one entry on the list, as a whole (2026-12-20).
 const BLUESKY = 'bsky.app';
 
 // A server as it is shown: Bluesky by its name, the rest by theirs.

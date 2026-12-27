@@ -10,7 +10,7 @@ import i18n from '../languages';
 // The width of the left menu where it stays open (App.jsx).
 const MENU_WIDTH = 240;
 
-// Back to the top of a long feed (the user, 2026-10-20): an arrow at the
+// Back to the top of a long feed (2026-10-20): an arrow at the
 // bottom left, across from the + button, once somebody has scrolled a
 // screen or so down, and gone again near the top. On a mobile, a step above
 // the bar at the foot of the screen (MobileBar.jsx, 56 high), where Home,

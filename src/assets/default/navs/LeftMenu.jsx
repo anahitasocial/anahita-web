@@ -78,8 +78,7 @@ const LeftMenu = ({
   // somebody who cannot use it.
   const inviteSettings = (nodeInfo && nodeInfo.metadata) || {};
 
-  // The menu is one flat list in groups, a line between each (the user,
-  // 2026-11-29): what is the viewer's (Home, its feeds, Saved); what there is
+  // The menu is one flat list in groups, a line between each (2026-11-29): what is the viewer's (Home, its feeds, Saved); what there is
   // to find (Explore, Recommendations, People and the rest); the site's
   // administration; about the site; and the viewer's colours and Sign
   // out, last, where nobody presses it by mistake. A group with nothing in

@@ -130,7 +130,7 @@ Who.propTypes = {
 // What goes under an embedded photo or video, as a caption: its title, a
 // link to the post; what it says of itself, in grey, three lines of it at
 // most, the rest on the post; and who it is by: a tiny avatar, their name
-// black and their handle grey (the user, 2026-10-16).
+// black and their handle grey (2026-10-16).
 const Caption = ({ post }) => {
   const author = getAuthor(post);
   const said = plainText(post.content || '').replace(/\s+/g, ' ').trim();
@@ -161,7 +161,7 @@ Caption.propTypes = {
 };
 
 // Framed as a page's card is, a light border and slightly rounded corners
-// (the user, 2026-10-16), with a cover across its top where there is one:
+// (2026-10-16), with a cover across its top where there is one:
 // an embedded post of words, or a profile.
 const Framed = ({
   cover = '',
@@ -251,7 +251,7 @@ const Words = ({ post }) => {
           {text}
         </Typography>}
       <Typography variant="body2" component="div" sx={{ mt: 1 }}>
-        {/* Within Anahita: in the same tab (the user, 2026-10-16). */}
+        {/* Within Anahita: in the same tab (2026-10-16). */}
         <Link component={RouterLink} to={url} underline="hover">
           {i18n.t('media:embed.readMore')}
         </Link>

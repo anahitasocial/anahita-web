@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 // the post's third photo, counted from 1. Who opens an address with one
 // sees the slide show playing from that photo, as its sender did; opening,
 // sliding on and closing it change the address without a step in the
-// history, as the lightbox does (useLightboxParam.js; the user, 2026-12-12).
+// history, as the lightbox does (useLightboxParam.js; 2026-12-12).
 export const SLIDESHOW_PARAM = 'slideshow';
 
 const useSlideshowParam = () => {

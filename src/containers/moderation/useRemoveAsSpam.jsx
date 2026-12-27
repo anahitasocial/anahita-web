@@ -18,8 +18,7 @@ const { isRemote } = utils.federation;
 
 // "Remove as spam", for an administrator, on a person or a group (roadmap
 // row 102): at once and for good, without the thirty days a deleted account
-// waits, since "by the time we get to it, it might be too late" (the user,
-// 2026-10-19). Asked once more, saying it cannot be undone.
+// waits, since "by the time we get to it, it might be too late" (2026-10-19). Asked once more, saying it cannot be undone.
 //
 //   const spam = useRemoveAsSpam(viewer, actor, onRemoved);
 //   {spam.canRemove && <MenuItem onClick={() => { close(); spam.open(); }}>…}
@@ -28,8 +27,7 @@ const { isRemote } = utils.federation;
 // Never offered on oneself, nor on somebody who runs the site, nor on an
 // account here longer than the site allows (SPAM_REMOVAL_MAX_DAYS, NodeInfo's
 // spamRemovalMaxDays, 30 unless said): spam is new, and an older account is
-// disabled or deleted, with the thirty days to bring it back (the user,
-// 2026-10-19). The server refuses all three; where the account's age is not
+// disabled or deleted, with the thirty days to bring it back (2026-10-19). The server refuses all three; where the account's age is not
 // known here, its answer is said in words. Nor on a profile from another
 // network, which the purge is not for: that is refused instead
 // (useRefuseAccount).

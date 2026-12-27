@@ -42,7 +42,7 @@ Done 2026-12-15. As built, different from the plan below:
 
 ## Context
 
-The user, 2026-12-14:
+Ours, on 2026-12-14:
 
 - "Would it be a good idea to fetch 3 most recent posts instead of 1 when
   visiting a profile we aren't following yet? … we sometimes need an
@@ -72,7 +72,7 @@ What is there now:
 
 Neither is on FediDB's list; its Boosts row is Yes already.
 
-## Settled with the user, 2026-12-14
+## Settled, 2026-12-14
 
 - **Three posts,** enough to judge a profile by, light on both servers.
 - **A new row,** both repositories, the two parts above.

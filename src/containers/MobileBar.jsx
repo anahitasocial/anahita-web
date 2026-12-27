@@ -46,10 +46,10 @@ export const MOBILE_BAR_HEIGHT = 56;
 // anahita-mobile too): Home, Messages, +, Notifications and the viewer's
 // own profile photo, five, with + in the middle; four where this server
 // offers no messages. Search is a magnifying glass in the top bar, and the
-// rest is in the menu, ≡ at the top (the user, 2026-12-26). A visitor has
+// rest is in the menu, ≡ at the top (2026-12-26). A visitor has
 // Home and Sign in.
 //
-// Material UI's own BottomNavigation (the user, 2026-11-21, after a
+// Material UI's own BottomNavigation (2026-11-21, after a
 // floating pill was tried): across the foot of the screen, icons alone, the
 // open page's in the theme's colour; their names are for screen readers. Its paper is 70%
 // opaque and blurs what scrolls under it. Home, tapped at home, goes back to
@@ -162,8 +162,7 @@ const MobileBar = ({
         sx={{
           bgcolor: 'transparent',
           // Icons alone, the open one in the theme's colour, all on one
-          // line: the names are for screen readers only (the user,
-          // 2026-11-21), and the open one is not lifted to make room for
+          // line: the names are for screen readers only (2026-11-21), and the open one is not lifted to make room for
           // its name.
           '& .MuiBottomNavigationAction-root': { minWidth: 0, py: 0 },
           '& .MuiBottomNavigationAction-label': visuallyHidden,

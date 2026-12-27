@@ -61,7 +61,7 @@ const store = createStore(combineReducers({
 }));
 
 // THE RULE THIS GUARDS: Cited by is shown only where something cites the
-// post, on its page and in the light box (the user, 2026-12-07); and its
+// post, on its page and in the light box (2026-12-07); and its
 // author may take it out of a collection from there (decision 54).
 describe('Cited by', () => {
   let box;

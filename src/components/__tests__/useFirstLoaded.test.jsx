@@ -6,7 +6,7 @@ import { vi } from 'vitest';
 
 import PhotoSlideshow, { slidesOf } from '../PhotoSlideshow';
 
-// THE RULE THIS GUARDS (the user, 2026-12-13): a size the API lists is not
+// THE RULE THIS GUARDS (2026-12-13): a size the API lists is not
 // always one it stored. A photo from 2009 has no 'large', and the slide
 // show, as the light box, shows the next size down, not a broken image.
 describe('a photo with no large copy, in the slide show', () => {

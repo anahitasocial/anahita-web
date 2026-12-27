@@ -184,7 +184,7 @@ const ActorsSettingsDataExport = ({ alertSuccess, alertError }) => {
               {i18n.t('actions:download')}
             </Button>}
           {/* Full width, as Upload is in the card under it, its arrow the
-              other way (the user, 2026-11-08). */}
+              other way (2026-11-08). */}
           {!isActive && !dataExports.isReady(shown) &&
             <Button
               fullWidth

@@ -23,10 +23,10 @@ const PROFILES = 'profiles';
 // Server settings' Federated tab: what this server has to do with other
 // servers, in four lists. Servers, refused or limited for everybody on
 // them, and Allowed servers, the only ones federated with when a switch
-// says so (roadmap rows 209 and 210; the user, 2026-12-20), both by super
+// says so (roadmap rows 209 and 210; 2026-12-20), both by super
 // administrators; Refused profiles, one by one, by administrators too; and
 // Remote profiles, who from other servers is kept here, for administrators
-// to see (the user, 2026-11-01; named 2026-12-04). On a mobile the tabs
+// to see (2026-11-01; named 2026-12-04). On a mobile the tabs
 // scroll, since four side by side would wrap.
 const SettingsFediverse = () => {
   const viewer = useSelector((state) => { return state.session.viewer; });

@@ -58,7 +58,7 @@ const TABS = [
   },
   {
     // Every profile scheduled for deletion, of every kind, with the days
-    // it has left (the user, 2026-10-18). Super administrators only, who
+    // it has left (2026-10-18). Super administrators only, who
     // see them all; nowhere else lists them together.
     key: 'scheduled',
     title: 'admin:scheduled.title',

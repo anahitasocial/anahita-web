@@ -13,8 +13,7 @@ import useSite, { textIn } from '../site/useSite';
 import { listProps } from '../../utils/lists';
 import i18n from '../../languages';
 
-// The site's rules, read where somebody is, without leaving it (the user,
-// 2026-10-19): from a group's or an event's Rules tab, which says they apply
+// The site's rules, read where somebody is, without leaving it (2026-10-19): from a group's or an event's Rules tab, which says they apply
 // there too.
 const SiteRulesDialog = ({ open, onClose }) => {
   const site = useSite();

@@ -84,7 +84,7 @@ const Found = () => {
   return <MediumNode medium={medium} />;
 };
 
-// THE RULE THIS GUARDS (the user, 2026-12-08): a post found by search, or
+// THE RULE THIS GUARDS (2026-12-08): a post found by search, or
 // tagged with a hashtag or a location, has the same row under it as in any
 // other list of posts, Like, Reply, Repost, Share and Interactions, and a
 // like shows on it at once, though the list is not its kind's.

@@ -22,9 +22,8 @@ import {
 // How a post of several photos is shown on its own page, as a feed's
 // layout is chosen: icons, the chosen one in the text's colour and the
 // others quieter. After them, apart, Slide show, which is not a way of
-// laying the photos out but a thing to do with them (the user,
-// 2026-12-07). A profile's Photos card offers Carousel and Grid alone: a
-// masonry in a narrow card looks odd (the user, 2026-12-13).
+// laying the photos out but a thing to do with them (2026-12-07). A profile's Photos card offers Carousel and Grid alone: a
+// masonry in a narrow card looks odd (2026-12-13).
 const LABELS = {
   [CAROUSEL]: ['photos:views.carousel', CarouselIcon],
   [MASONRY]: ['photos:views.masonry', MasonryIcon],

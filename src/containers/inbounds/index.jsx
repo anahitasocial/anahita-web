@@ -21,7 +21,7 @@ const useStyles = makeStyles()((theme) => {
   return {
     root: {
       // On a wider screen 16 from the card above, as between cards, and
-      // with a card's corners (the user, 2026-12-11).
+      // with a card's corners (2026-12-11).
       marginTop: theme.spacing(2),
       borderRadius: theme.shape.borderRadius,
       overflow: 'hidden',
@@ -40,8 +40,7 @@ const useStyles = makeStyles()((theme) => {
 });
 
 // A hashtag's or a place's posts: newest first by default, as every list of
-// posts is, or Most relevant, ranked as search ranks it (the user,
-// 2026-10-17; Popular, an all-time sum, kept an old hit on top for good).
+// posts is, or Most relevant, ranked as search ranks it (2026-10-17; Popular, an all-time sum, kept an old hit on top for good).
 const Inbounds = ({
   selectedTab = RECENT,
   tag,

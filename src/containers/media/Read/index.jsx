@@ -159,7 +159,7 @@ const MediaRead = ({
 
     if (utils.form.isValid(newFields)) {
       const formData = utils.form.fieldsToData(newFields);
-      // A draft timeline's order, from its form (the user, 2026-12-11).
+      // A draft timeline's order, from its form (2026-12-11).
       const ordered = Boolean(current.draft) &&
         Boolean(collectionKinds.byNamespace(namespace)?.dated);
       editItem({

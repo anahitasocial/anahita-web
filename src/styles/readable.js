@@ -1,6 +1,6 @@
 // Colours made readable (roadmap row 148), for somebody who asked their
 // device for more contrast (`prefers-contrast: more`, Increase contrast on
-// macOS and iOS; the user, 2026-12-12): a palette's primary and secondary,
+// macOS and iOS; 2026-12-12): a palette's primary and secondary,
 // as the theme is made, lightened in dark mode or darkened in
 // light mode, keeping their hue, until text in them reads at 4.5 to 1 on
 // the page and on a card (WCAG 1.4.3). A colour that reads already is left
@@ -8,7 +8,7 @@
 // are not changed.
 //
 // To go back to the palettes' colours as they are, set READABLE_COLOURS to
-// false (the user, 2026-12-12: "with the option to revert them").
+// false (2026-12-12: "with the option to revert them").
 export const READABLE_COLOURS = true;
 
 // Text's minimum, WCAG AA.

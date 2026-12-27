@@ -11,7 +11,7 @@ import InfoIcon from '@mui/icons-material/InfoOutlined';
 import i18n from '../languages';
 
 // The (i) beside a dialog's title that opens how what it adjusts works
-// (the user, 2026-10-17: in the settings of suggestions and of search).
+// (2026-10-17: in the settings of suggestions and of search).
 const HowItWorksButton = ({ open, onToggle, controls }) => {
   const label = i18n.t('commons:howItWorks');
   return (

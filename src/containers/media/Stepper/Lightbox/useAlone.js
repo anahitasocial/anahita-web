@@ -15,7 +15,7 @@ export const isTypingTarget = (target) => {
 };
 
 // The picture alone in the browser's window, on a desktop (roadmap row
-// 202, asked for by the user on 2026-12-06): between the lightbox, the
+// 202, asked for on 2026-12-06): between the lightbox, the
 // picture beside its post, and the screen's full-screen mode (row 197,
 // useFullScreen.js), the post's panel and the lightbox's bar go and the
 // picture has the whole window. As most photo sites do.

@@ -18,7 +18,7 @@ const album = {
   ],
 };
 
-// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): an audio
+// THE RULE THIS GUARDS (2026-12-19, roadmap row 205): an audio
 // album is one player with its recordings listed under it, each named,
 // with its length; tapped, one is what plays; and shuffle is beside the
 // player's settings. A sound alone has no list.
@@ -84,7 +84,7 @@ describe('an audio album in the player', () => {
     expect(box.querySelector(`[aria-label="${i18n.t('audio:player.shuffle')}"]`)).toBe(null);
   });
 
-  // THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 226): an
+  // THE RULE THIS GUARDS (2026-12-19, roadmap row 226): an
   // album's cover image is large across the top, never its author's
   // profile photo; how many and how long is said once; each recording has
   // its own picture, behind the play button while it plays.

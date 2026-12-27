@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 // The first of these addresses that loads, or '' until one does (or none
 // does). A size the API lists is not necessarily a size it stored: a
-// photo from before this platform may have no 'large' (the user,
-// 2026-12-13), so a picture is given its sizes from the one wanted down,
+// photo from before this platform may have no 'large' (2026-12-13), so a
+// picture is given its sizes from the one wanted down,
 // and each is tried in turn.
 //
 // Tried out of band, with an Image of its own, not by pointing the

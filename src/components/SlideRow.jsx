@@ -81,7 +81,7 @@ const useStyles = makeStyles()((theme, { top }) => {
       padding: theme.spacing(0.5),
     },
     // On the photo, at its foot, on a soft dark pill so that they read on
-    // any picture (the user, 2026-11-21): the one on show white, the rest
+    // any picture (2026-11-21): the one on show white, the rest
     // half so.
     dotsOver: {
       position: 'absolute',

@@ -79,7 +79,7 @@ const MediumFormEdit = (props) => {
   const bodyTooLong = length > most;
 
   // A photo post's pictures: final once posted, so only what each shows
-  // and where its subject is change (the user, 2026-12-07). Told to the
+  // and where its subject is change (2026-12-07). Told to the
   // form as `pictures`, the long editor's way, only once they differ.
   const isPhoto = utils.node.getNamespace(medium) === 'photos' && photoFiles.countOf(medium) > 0;
   const [pictures, setPictures] = useState(() => {

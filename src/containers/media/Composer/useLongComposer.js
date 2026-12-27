@@ -26,8 +26,7 @@ const PAUSE = 800;
 //
 // A title is needed, of any length, and the text, within what the server
 // takes. It is posted, or saved as a draft on the server, seen by nobody
-// else, to be taken up again here or on another device (the user,
-// 2026-10-16).
+// else, to be taken up again here or on another device (2026-10-16).
 //
 // `kinds` is what the profile takes of article and topic. `carried` is
 // what was written in the short box before it was expanded.
@@ -105,7 +104,7 @@ const useLongComposer = ({
 
   const name = title.trim();
   const text = body.trim();
-  // A title is needed, of any length (the user, 2026-10-17: "Pulse" is a
+  // A title is needed, of any length (2026-10-17: "Pulse" is a
   // title; nobody else asks for ten letters).
   const titleShort = name.trim() === '';
   const bodyMissing = !text;

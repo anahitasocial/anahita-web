@@ -36,8 +36,7 @@ import visitor from '../../utils/visitor';
 //
 // On a mobile with a share sheet of its own, Share opens that sheet at once
 // and no dialog: it has copying, email, messages and the Mastodon and
-// Bluesky apps already, and whatever else the person uses (the user,
-// 2026-11-22). Not for something that is not public, which the dialog says
+// Bluesky apps already, and whatever else the person uses (2026-11-22). Not for something that is not public, which the dialog says
 // who can open; not for a post somebody signed in can send in a message,
 // which the sheet cannot do; and the dialog after all when the sheet will
 // not open.

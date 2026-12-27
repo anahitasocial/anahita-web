@@ -76,7 +76,7 @@ export const asksOn = (place, kindName) => {
 // there (`authorized.composers`, as its admins) or ask to, a follower
 // where it lets them (asksOn); the viewer's own; then the channels,
 // groups and events the viewer looks after, by name, where they may make
-// that kind (the user, 2026-12-12: a timeline on a channel was out of
+// that kind (2026-12-12: a timeline on a channel was out of
 // reach, and the one list shown could have been anybody's). Each once.
 export const placesFor = (viewer, owner, kindName, administered = []) => {
   const elsewhere = owner && owner.id && owner.id !== viewer.id &&
@@ -93,7 +93,7 @@ export const placesFor = (viewer, owner, kindName, administered = []) => {
 
 // The profiles somebody looks after, of each kind that holds collections:
 // the channels and groups they are an admin of, and the events they host
-// (the user, 2026-12-12: any profile the viewer is an admin of). The
+// (2026-12-12: any profile the viewer is an admin of). The
 // first 50 of each, few for anybody.
 const LOOKED_AFTER = [
   {
@@ -457,7 +457,7 @@ const AddToCollectionDialog = ({ post, ns = 'collections', onClose }) => {
           </List>}
       </DialogContent>
       {/* Each tick is saved as it is made: Done only closes it, a button
-          alone at the right, its own size (the user, 2026-12-24). */}
+          alone at the right, its own size (2026-12-24). */}
       <DialogActions>
         <Button variant="contained" onClick={onClose}>
           {i18n.t('actions:done')}

@@ -245,7 +245,7 @@ const ActorsSettingsDataImport = ({ alertError }) => {
       {items && !isAbsent &&
         <CardActions sx={{ justifyContent: 'flex-end' }}>
           {/* Every button here full width, alone or in a pair, as in the
-              card above it (the user, 2026-11-08). */}
+              card above it (2026-11-08). */}
           {(isOn(shown) || asking) &&
             <Button
               fullWidth

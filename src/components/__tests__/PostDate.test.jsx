@@ -12,7 +12,7 @@ import ViewPostButton from '../ViewPostButton';
 
 const post = { id: 166613, type: 'node.medium.photo-service.photo.v1' };
 
-// THE RULE THIS GUARDS (the user, 2026-12-14): a post's date is the way to
+// THE RULE THIS GUARDS (2026-12-14): a post's date is the way to
 // its own page, seen as a link with no hover, named for where it goes; a
 // light box has a page icon too, for everybody, but not on that page.
 describe('the way to a post\'s own page', () => {

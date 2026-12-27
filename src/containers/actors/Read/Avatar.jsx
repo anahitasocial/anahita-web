@@ -23,7 +23,7 @@ const ActorsAvatar = (props) => {
   // The picture of the profile it is given, again whenever another profile
   // or another picture comes in. It was read once, so a page moved from one
   // profile to another went on showing the first one's picture: the
-  // viewer's own on somebody else's profile (the user, 2026-11-07).
+  // viewer's own on somebody else's profile (2026-11-07).
   const given = node.avatarUrls && node.avatarUrls.large && node.avatarUrls.large.url;
   // Where its subject is (roadmap row 136), kept here as it is moved.
   const givenPoint = focal.pointOf(node.avatarUrls);

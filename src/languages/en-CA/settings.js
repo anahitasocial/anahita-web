@@ -191,7 +191,7 @@ export default {
       too_many_lines: 'That file has more than 10,000 lines.',
       generic: 'That did not work. Please try again.',
     },
-    // The tab's lists (the user, 2026-10-29; Allowed servers 2026-12-20):
+    // The tab's lists (2026-10-29; Allowed servers 2026-12-20):
     // the servers refused or limited, those allowed, and the accounts
     // refused one by one, which administrators see too.
     tabs: {

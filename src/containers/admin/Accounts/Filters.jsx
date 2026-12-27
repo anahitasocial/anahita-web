@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 import i18n from '../../../languages';
 import { ANY } from './useAccounts';
 
-// Events too (the user, 2026-10-18), so a super administrator can find a
+// Events too (2026-10-18), so a super administrator can find a
 // deleted one, which no other list shows them.
 const KINDS = ['person', 'group', 'event', 'channel'];
 const TIERS = ['empty', 'dormant', 'active'];

@@ -9,7 +9,7 @@ import EditForm from '../EditForm';
 import i18n from '../../../languages';
 import form from '../../../utils/form';
 
-// A draft timeline's order, in its Edit form (the user, 2026-12-11).
+// A draft timeline's order, in its Edit form (2026-12-11).
 describe('Edit form, a draft timeline\'s order', () => {
   let box;
   let root;

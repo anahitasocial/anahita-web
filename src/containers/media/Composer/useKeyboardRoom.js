@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 // Answers the `sx` for the dialog's container and paper: the paper as tall
 // as what is left and at its top, so that the words and the rows under them
 // are above the keyboard. Centred in the whole screen, as a dialog is, a
-// shorter paper put its bottom under the keyboard (the user, 2026-10-28).
+// shorter paper put its bottom under the keyboard (2026-10-28).
 const useKeyboardRoom = (active) => {
   const [room, setRoom] = useState(null);
 

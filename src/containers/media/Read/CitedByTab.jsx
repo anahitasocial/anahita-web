@@ -17,7 +17,7 @@ import CitedByRemove, { canTakeOut } from '../../collections/CitedByRemove';
 const LIMIT = 20;
 
 // Whether anything here cites a post: null until it is known. Cited by is
-// shown only when something does (the user, 2026-12-07), and its count is
+// shown only when something does (2026-12-07), and its count is
 // no guide, counting people and not posts. Not asked while not `enabled`.
 export const useIsCited = (medium, enabled = true) => {
   const [cited, setCited] = useState(null);
@@ -44,7 +44,7 @@ export const useIsCited = (medium, enabled = true) => {
 };
 
 // What cites a post here, in a tab of its own beside its replies and its
-// places (the user, 2026-10-17: "citations are part of the article, cited
+// places (2026-10-17: "citations are part of the article, cited
 // by are relations"): newest first, as the viewer may see them, more as
 // they scroll. What an article cites stays at the end of its text. With
 // nothing citing the post, nothing is shown: as a card of its own, not

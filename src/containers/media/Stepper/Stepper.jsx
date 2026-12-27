@@ -145,7 +145,7 @@ const MediaStepperView = ({
           className={classes.title}
         >
           {/* Where the posts come from, when they come from somewhere: the
-              post's own title is beside it already (the user, 2026-12-13). */}
+              post's own title is beside it already (2026-12-13). */}
           {origin || title}
         </Typography>
         {itemCount > 1 && index > -1 &&

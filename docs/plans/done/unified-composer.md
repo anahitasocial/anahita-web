@@ -11,7 +11,7 @@ has to decide what kind of post they are writing before they write it.
 
 The reply form does not ask. Words make a reply, pictures make it a photo post
 in the thread, a video makes it a video post (`containers/replies/ReplyForm.jsx`,
-row 39). The user, 2026-10-16: "Our replies look quite nice and unified ... perhaps
+row 39). On 2026-10-16: "Our replies look quite nice and unified ... perhaps
 we can do something similar with our composer." Every network people come from
 works that way: one box, and what you add decides what it is.
 
@@ -26,7 +26,7 @@ What stands in the way today:
 - **Mobile.** A row of tabs above a card is cramped on a phone, and the card
   scrolls with the page.
 
-## Decisions (the user, 2026-10-16)
+## Decisions (2026-10-16)
 
 1. **One box for short posts,** as the reply form: words, pictures, a GIF or a
    video. A note, a photo post or a video post follows from what is in it.
@@ -39,17 +39,17 @@ What stands in the way today:
    (order, alt text, cropping) than the short box.
 4. **No Todo or File composer.** Neither exists, and their leftover forms are
    removed. Sharing documents is a service of its own, kept for later (row 75).
-5. **Pictures and videos in the extended composer too** (the user, later the
+5. **Pictures and videos in the extended composer too** (later the
    same day): "Media decides". Pictures added there make a photo post, with a
    title and a long description; a video makes a video post with a title;
    with nothing attached it is an article or a topic, by the tabs, which go
    once something is attached. No change to the services.
 6. **For 1.0, and it has to be excellent on a phone as well as on a desktop.**
-   The user: "IMPORTANT: it has to look good and deliver excellent ui/ux for
+   In our words: "IMPORTANT: it has to look good and deliver excellent ui/ux for
    mobile users as well as desktop users."
 
 **Open, to settle before building:** whether topics and articles become one
-kind of post. The user sees them growing alike ("for the sake of minimalism"),
+kind of post. We see them growing alike ("for the sake of minimalism"),
 and the cost is the separate Topics and Articles lists on a profile. My view:
 keep both for 1.0, behind the extended composer's two tabs, which costs nothing
 now and keeps the lists; merge later if the tabs show nobody tells them apart.
@@ -90,7 +90,7 @@ for the composer.
 
 ### Embedding posts and pages in long writing
 
-The user's design, 2026-10-16: paste an address; a page elsewhere shows as
+Our design, 2026-10-16: paste an address; a page elsewhere shows as
 its preview, a post here as itself, in the text, seamless, with a
 paragraph's margins. And an edge between the two posts, for search and
 recommendations.
@@ -109,17 +109,17 @@ recommendations.
   the post is saved, text-service copies the kept previews into its meta
   (`link_previews`, beside a note's single `link_preview`), so a card reads
   the same later and nobody's reading fetches anything. No card, a link.
-- **The edge, a citation** (the user's name for it): `edge.medium.citation.v1`,
+- **The edge, a citation** (our name for it): `edge.medium.citation.v1`,
   from the post to each post here it embeds, written by text-service when the post is added or edited, and
   taken away with the line. Search and recommendations reading it come
   later, as their own work.
 - **Not now:** embedding in short posts; notifying the author of a post
-  that was embedded (to ask the user); sending embeds as anything but
+  that was embedded (to ask us); sending embeds as anything but
   links to other servers.
 
 ### The media library in the editor
 
-The user's idea, 2026-10-16, after WordPress's media manager: put photos and
+Our idea, 2026-10-16, after WordPress's media manager: put photos and
 videos of one's own into an article, picked from a library or uploaded
 there and then.
 
@@ -130,7 +130,7 @@ there and then.
 - **Putting one in** is an embed: its address goes in where the caret is,
   as a block of its own, shown as itself, and a citation is written when
   the article is saved. Nothing new in how an article is kept or read.
-- **What an upload becomes** (the user's choice): a photo or video post
+- **What an upload becomes** (our choice): a photo or video post
   that is **in the library only**. It has its own page and is seen by whoever
   may see it, but it is not announced: not in a feed, a profile's lists,
   search, a hashtag's or a place's list, recommendations, and not sent to
@@ -144,7 +144,7 @@ there and then.
 - The sheet and the full-screen dialog move with the keyboard, so Post is never
   under it.
 - No height that changes as somebody types: an error's line is kept, a row of
-  pictures has its height before they arrive (the user's rule: no jiggly UI).
+  pictures has its height before they arrive (our rule: no jiggly UI).
 - Nothing written is lost by closing it by mistake: a draft is kept in the
   browser until it is posted or thrown away.
 - Checked at 360px wide, a tablet, and a desktop, in light and dark, before each
@@ -196,13 +196,13 @@ words, as a reply with pictures does.
 
 | Item | State |
 | --- | --- |
-| Plan | written 2026-10-16, with the user's decisions |
+| Plan | written 2026-10-16, with our decisions |
 | Todo and File composer forms | removed 2026-10-16 |
-| Order | the composer before the Website profile (row 38, then called Pulse), at the user's word on 2026-10-16 |
+| Order | the composer before the Website profile (row 38, then called Pulse) on 2026-10-16 |
 | Phase 1 | done 2026-10-16 on branch `unified-composer` |
 | Phase 2 | done 2026-10-16: the long content form, the editor (Tiptap), the cover, embeds and citations, the media library, drafts |
-| Phase 3 | done 2026-10-16: the old forms removed; tried at a desktop's width and a phone's, as each piece was built, and considered tested by the user on 2026-10-16. They are using it, and will report what they find |
-| Done | 2026-10-16, merged by the user |
+| Phase 3 | done 2026-10-16: the old forms removed; tried at a desktop's width and a phone's, as each piece was built, and considered tested by us on 2026-10-16. We are using it, and will report what we find |
+| Done | 2026-10-16, merged by us |
 
 ### What phase 1 did
 
@@ -260,7 +260,7 @@ words, as a reply with pictures does.
   the composer asks for page previews as it is written. Tried on dev: a
   photo, a note and Wikipedia embedded in an article, at a desktop's
   width and a phone's; both citations and the card were there; deleted after.
-- **The editor** (Tiptap 3.31.4, the user's choice, 2026-10-16):
+- **The editor** (Tiptap 3.31.4, our choice, 2026-10-16):
   `LongEditor.jsx`, what is written shown as it reads, with Bold,
   Italic, Heading, the two lists, Quote and Link above it. It keeps
   Markdown, so nothing stored changes; a link reading as its own address
@@ -270,9 +270,9 @@ words, as a reply with pictures does.
   own line, posted and read back as written.
 - **Not done:** a cover can't be cleared from the edit form, only from the
   page; articles are still not sent to other servers.
-- **The excerpt is gone** (the user, 2026-10-16): from the forms, the API,
+- **The excerpt is gone** (2026-10-16): from the forms, the API,
   the graph and the `nodes` table, with what was in it, the old site's 702
-  included, at the user's word. Where a short form of a post is wanted it
+  included. Where a short form of a post is wanted it
   is made from the opening of its text, as WordPress makes one.
 - **What the fields are called**, as WordPress calls them: Title for every
   post; Content for the text of an article, a topic or a note; Description
@@ -281,7 +281,7 @@ words, as a reply with pictures does.
 
 ### Media are blocks in long writing (2026-10-16)
 
-The user, once the editor took photos and videos as blocks: the long
+Ours, once the editor took photos and videos as blocks: the long
 content form's Photo, GIF and Video buttons put them into the content as
 blocks too, as the editor's library does, and long writing is always an
 article or a topic. "Media decides" (decision 5) is withdrawn: a photo or
@@ -295,7 +295,7 @@ library and goes in once it is prepared.
   or the first photo it shows; its title; its opening as plain words,
   without the addresses on lines of their own or code; what is in it
   ("2 photos · 5 citations"); and Read more (`components/LongSummary.jsx`,
-  `utils/summary.js`). For the user to judge against real content; written
+  `utils/summary.js`). For us to judge against real content; written
   excerpts can come back before deploying, should they serve better.
 - **No players of other sites:** a YouTube, Vimeo or SoundCloud link is its
   card, which leads to the source; react-player is gone. Videos put up here
@@ -310,7 +310,7 @@ library and goes in once it is prepared.
 - **Drafts:** Save draft and Drafts in the long content form; a draft is its
   author's alone, listed nowhere, announced to nobody, citing nothing;
   published, it is a post from then (services `nodes.draft`,
-  `POST /articles|topics/:id/publish`). No revisions, at the user's word.
+  `POST /articles|topics/:id/publish`). No revisions.
 - **Bluesky** takes back a post made private, as the fediverse does.
 
 ### Found on the way, not part of this row

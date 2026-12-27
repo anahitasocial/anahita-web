@@ -36,7 +36,7 @@ describe('NewPosts', () => {
   });
 
   // THE RULE THIS GUARDS: it goes by itself after a few seconds, so that
-  // it does not sit over the posts being read (the user, 2026-12-14).
+  // it does not sit over the posts being read (2026-12-14).
   it('slides away after a few seconds', () => {
     draw(3);
     expect(button()).not.toBeNull();

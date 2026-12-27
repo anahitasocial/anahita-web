@@ -80,7 +80,7 @@ const peaksOf = (samples, count = 100) => {
 // scale, as ears hear it and voice memo apps draw it: from 50 dB below the
 // loudest a microphone takes (0) to the loudest (255). On a straight scale
 // ordinary speech, which seldom reaches a quarter of the loudest, drew low
-// bars, as if the microphone heard nothing (the user, 2026-11-29). Read
+// bars, as if the microphone heard nothing (2026-11-29). Read
 // from an analyser's time-domain bytes, where 128 is silence.
 const FLOOR_DB = 50;
 

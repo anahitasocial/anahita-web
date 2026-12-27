@@ -55,7 +55,7 @@ const write = (key, locations) => {
 //
 // They are sent with the post (`location_ids`), and the server ties them as
 // it makes it, before it goes to other servers, which it then goes with
-// (the user, 2026-10-19; part 3b). A draft kept on the server is tied to
+// (2026-10-19; part 3b). A draft kept on the server is tied to
 // them before it is published (`tag`), for the same reason.
 const usePostLocations = (actorId) => {
   const key = keyFor(actorId);

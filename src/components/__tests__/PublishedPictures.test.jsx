@@ -16,7 +16,7 @@ vi.mock('../../api', () => {
   return { default: { photos: { upload: vi.fn() } } };
 });
 
-// A published photo post's pictures are final (the user, 2026-12-07): what
+// A published photo post's pictures are final (2026-12-07): what
 // each shows and where its subject is change, not which there are nor their
 // order.
 describe('a published post’s pictures', () => {

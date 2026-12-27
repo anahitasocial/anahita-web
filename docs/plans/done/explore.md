@@ -1,6 +1,6 @@
 # Explore
 
-*Roadmap row 185. Asked for by the user on 2026-11-29: "every instance has
+*Roadmap row 185. Asked for on 2026-11-29: "every instance has
 an explore page … so people who are deciding to join or not can explore the
 content and people … People are visual, they want to see pictures, profiles,
 hashtags and locations." Planned the same day, after looking at Mastodon's
@@ -28,7 +28,7 @@ starter packs, feeds to try, trending videos).
 
 ## Decisions
 
-The user's, on 2026-11-29:
+Ours, on 2026-11-29:
 
 1. **A page of its own, `/explore`,** with no search box: search is in the
    app bar on a desktop and behind the bottom bar's search icon on a
@@ -38,7 +38,7 @@ The user's, on 2026-11-29:
    somebody deciding whether to join. On a new server Explore may be People
    alone, and fills as the server does.
 3. **Only profiles that chose to be discovered,** here and elsewhere; and
-   the People page gets the same two tabs, Local and Remote (the user's
+   the People page gets the same two tabs, Local and Remote (our
    words, over Here and Elsewhere).
 4. **Within the product's principles:** posts newest first, never ranked;
    no server-wide "trending posts", as Mastodon has (a server that wants a
@@ -69,7 +69,7 @@ there are more than five.
 
 ## The Posts tab
 
-Asked for by the user on 2026-11-30: "a feed of most recent of high
+Asked for on 2026-11-30: "a feed of most recent of high
 quality posts". Quality is a threshold a post passes, never a ranking: what
 is let in is shown newest first, as every feed is by default.
 
@@ -91,19 +91,19 @@ is let in is shown newest first, as every feed is by default.
    built in, and anybody can make one like it for themselves.
 5. **For somebody signed in,** posts by profiles they follow are left
    out, as on Explore's other tabs: Explore is what they have not found
-   yet (the user, 2026-11-30).
-6. **One list, as Home shows a feed** (the user, 2026-11-30): the same
+   yet (2026-11-30).
+6. **One list, as Home shows a feed** (2026-11-30): the same
    post cards, with no tabs for kinds of post. On a desktop, the reader's
    own choice for feeds, masonry in columns or one column, made on Home
-   and not offered here (the user, 2026-12-01); on a mobile, one column. Several photos in a post are its carousel, as everywhere.
+   and not offered here (2026-12-01); on a mobile, one column. Several photos in a post are its carousel, as everywhere.
    It loads more as it is scrolled.
 7. **Called Posts,** not "Trending" or "Popular", which would say it is
-   ranked; with no line under it (taken away by the user, 2026-11-30).
+   ranked; with no line under it (taken away 2026-11-30).
 
 ## Who is discoverable
 
 Explore lists only profiles and events filled in, enough to show somebody
-deciding whether to join (the user, 2026-11-30): a profile photo, and a bio
+deciding whether to join (2026-11-30): a profile photo, and a bio
 or a cover photo, and for a profile here at least 3 followers,
 `EXPLORE_PROFILES_MIN_FOLLOWERS`; a profile from another server is asked
 for no count, since only its followers here are known; an event needs a
@@ -121,7 +121,7 @@ everybody who chose to be discovered.
    one-off command may fetch them in the background.
 3. **Bluesky:** it has no such flag, so a Bluesky profile is in Remote
    unless its owner asked Bluesky not to show it to people who are not
-   signed in, the `!no-unauthenticated` label (the user, 2026-11-30).
+   signed in, the `!no-unauthenticated` label (2026-11-30).
 4. Each from elsewhere is labelled with its server, `@ana@social.example`,
    so that nobody takes it for somebody here.
 
@@ -134,26 +134,24 @@ everybody who chose to be discovered.
 2. **Posts, and an address for every tab:** the Posts tab, built in
    ([The Posts tab](#the-posts-tab)), with its two feed keys and
    `EXPLORE_POSTS_MIN_REACTIONS`. Each tab at an address of its own, People's two too:
-   `/explore/people/local` and `/explore/people/remote` (the user,
-   2026-11-30; built that day in the web app).
+   `/explore/people/local` and `/explore/people/remote` (2026-11-30; built that day in the web app).
 3. **The visitor's home page:** one Explore tile, beside About this
    server, in place of the five buttons (People, Groups, Hashtags,
-   Locations, Channels) that led to each list's own page (the user,
-   2026-11-30). The rest that was phase 3, the Feeds tab,
+   Locations, Channels) that led to each list's own page (2026-11-30). The rest that was phase 3, the Feeds tab,
    link-preview cards for each tab, pictures on trending hashtags and
-   locations, and a Links tab, was left out by the user on 2026-11-30:
+   locations, and a Links tab, was left out on 2026-11-30:
    "we already have enough for our explore page."
 
 ## Left for later
 
 1. Explore in a visitor's bottom bar (Home, Search, Sign in), as a fourth
-   icon: for the user to choose.
+   icon: for us to choose.
 2. Recommendations (`/recommendations`) folded into Explore's People, as
    suggestions for somebody signed in.
 3. People by topic, as Bluesky has them, once a profile can say what it is
    about.
 
-Left out by the user on 2026-11-30: a public feed chosen by the operator
+Left out on 2026-11-30: a public feed chosen by the operator
 in Server settings in place of the built-in one, a grid of photos, tabs for
 kinds of post, a Feeds tab, link-preview cards for each tab, pictures on
 trending hashtags and locations, and a Links tab.
@@ -162,6 +160,6 @@ trending hashtags and locations, and a Links tab.
 
 | Phase | | Notes |
 | --- | --- | --- |
-| 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by the user) |
+| 1. Explore and People | ✅ | 2026-11-29: `/explore` and its tabs only when not empty; `nodes.discoverable` and `GET /people/?from=local\|remote` in the services; Local and Remote on Explore and the People page (named so by us) |
 | 2. Posts, an address for every tab | ✅ | 2026-11-30: `min_reactions`, `discoverable_only` and `exclude.following` in feed definitions, `GET /feeds/explore/items` and `EXPLORE_POSTS_MIN_REACTIONS` in the services; the Posts tab, first, on the web; addresses for every tab |
 | 3. The visitor's home page | ✅ | 2026-11-30: one Explore tile and About this server, a half each, then Support, Terms and Privacy (`assets/default/home/index.jsx`); the rest left out the same day |

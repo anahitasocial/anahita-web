@@ -73,7 +73,7 @@ const row = (hashtag) => {
   return <HashtagRow key={`hashtag-${hashtag.id}`} hashtag={hashtag} />;
 };
 
-// The Hashtags page (the user, 2026-10-17): what is trending, with how many
+// The Hashtags page (2026-10-17): what is trending, with how many
 // profiles used each and over what span of time; and all of them, A to Z,
 // to search. Popular and Recent were dropped: an all-time count that never
 // changes, and the newest hashtags, which are mostly one-offs. Following

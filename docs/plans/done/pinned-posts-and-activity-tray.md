@@ -113,7 +113,7 @@ A phase is finished only when these pages match the code. anahita-services pages
 first on a profile's posts and on its lists of one kind, "Pin to profile" in
 both menus and a "Pinned" label.
 
-- **One pin a profile, not five.** The user's decision while it was being
+- **One pin a profile, not five.** Our decision while it was being
   built: one is what a profile leads with, and it is exactly what Bluesky
   has. Pinning another post moves the pin; there is no "too many" to answer.
 - **Pinned first is one ordering over the whole list**, not something done to
@@ -124,12 +124,12 @@ both menus and a "Pinned" label.
 - After pinning in a feed the label shows at once; the order changes when the
   list is next read.
 
-**New from people you follow: built, then taken out the same day.** The user
+**New from people you follow: built, then taken out the same day.** We
 tried it and judged it unnecessary for now: a new installation has too few
 people and too little activity for a row of who posted lately to say
 anything. The endpoint, the row and its viewer were removed again, from both
 repos (they are in the history of `m5-conversations`, commits `59b2324` in
-anahita-services and `273b1c6` in anahita-web). What the user has in mind
+anahita-services and `273b1c6` in anahita-web). What we have in mind
 instead, for later, is recorded in the roadmap under Kept for later: stories
 as a queue of shared posts that lasts 24 hours, shown above the feed, one
 queue for each actor.
@@ -152,7 +152,7 @@ entries in the compose file, the gateway, Kubernetes and the Makefile are
 gone, and so are the web app's `containers/stories`, its actions, reducers and
 prop types.
 
-**Home.** At the user's asking `Dashboard.jsx` became `containers/feeds/
+**Home.** `Dashboard.jsx` became `containers/feeds/
 index.jsx`, where custom feeds (item 14) will be tabs, and the menu item reads
 "Home" signed in as it did signed out. `/dashboard` leads to `/`.
 

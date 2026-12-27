@@ -53,7 +53,7 @@ Words.propTypes = {
 };
 
 // The message another answers, at the top of its bubble: who wrote it and
-// a line or two of it, cut with an ellipsis (the user, 2026-12-26); or,
+// a line or two of it, cut with an ellipsis (2026-12-26); or,
 // when the reader cannot read it any more, a line that says so. Tapped,
 // the chat goes to it, if it is loaded.
 const Quote = ({

@@ -1,7 +1,7 @@
 /* eslint-env jest */
 import account from '../account';
 
-// Who may change a person's type, and to what (the user, 2026-10-18).
+// Who may change a person's type, and to what (2026-10-18).
 // Mirrors MayChangePersonType in anahita-libs, which decides; the point is
 // that what is offered agrees with what the server allows.
 

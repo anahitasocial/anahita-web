@@ -18,7 +18,7 @@ const count = (value) => {
   return Number(value) || 0;
 };
 
-// The five lines (roadmap row 233; the user, 2026-12-20), each here and on
+// The five lines (roadmap row 233; 2026-12-20), each here and on
 // other servers, from metadata.stats: people, of the fediverse and Bluesky
 // together; groups; events coming up; people active this month; and
 // everything kept.

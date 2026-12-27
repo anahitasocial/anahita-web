@@ -1,6 +1,6 @@
 # Finishing the signup workflow, now that there are recommendations (item 45)
 
-Asked for by the user on 2026-10-13: "finishing up the signup workflow now
+Asked for on 2026-10-13: "finishing up the signup workflow now
 that we have recommendations". Built 2026-10-14; see What was built.
 
 ## Where it was left
@@ -55,7 +55,7 @@ not ask it yet.
 ## A site that has just been set up
 
 The "Interests" step offers the hashtags most used on the installation,
-and a new installation has none. The user's thought (2026-10-12): when
+and a new installation has none. Our thought (2026-10-12): when
 the recipes are made (item 40), a recipe can put in the hashtags a site
 of its kind is likely to use, so there is something to pick from on the
 first day. Recorded in the services' `docs/plans/recipes.md`, under what
@@ -124,10 +124,10 @@ for you**, then the home page.
   MySQL that a followed hashtag is recommended by and what is offered
   (`signals_integration_test.go`).
 
-### After the user tried it: 2026-10-14
+### After we tried it: 2026-10-14
 
-The user made an account (Captain Picard), went through, and deleted it.
-Changed from what they saw:
+We made an account (Captain Picard), went through, and deleted it.
+Changed from what we saw:
 
 - **The profile comes before the photo,** so the circle can show the
   initials of the name just given. The circle was white on a white card;
@@ -138,7 +138,7 @@ Changed from what they saw:
   computer's, rather than on nothing chosen.
 - **What is picked makes one feed, "My interests",** of all the hashtags
   picked, not a feed for each: up to ten, as many as a feed takes. First
-  called "For You", and renamed at the user's word: on other platforms
+  called "For You", and renamed: on other platforms
   "For You" is a feed an algorithm chooses, and this one is the posts with
   the hashtags they chose, newest first. The last step is called
   "Recommended".

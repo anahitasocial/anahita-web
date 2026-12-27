@@ -1,6 +1,6 @@
 # Alt text for photos that people can find (item 46)
 
-Asked for by the user on 2026-10-13: "we need alt text for our photos,
+Asked for on 2026-10-13: "we need alt text for our photos,
 everyone keeps asking for it". Planned, not built.
 
 ## Where it is today
@@ -68,7 +68,7 @@ itself could hold one description for all of them.
   "Description" under it with the hint in it, there to be written in
   (`components/PhotoFilesEditor.jsx`). The small "ALT" mark and the dialog
   behind it are gone. (First built as a stack of rows; made a carousel the
-  same day at the user's word, for phones.)
+  same day, for phones.)
 - **Photos without one.** Under the list: "2 photos have no description
   yet", with why one matters. Said, and never in the way of posting.
 - **Reading it.** An "ALT" badge in the corner of a photo that has a

@@ -38,7 +38,7 @@ const textSx = (theme, height) => {
     ...theme.typography.body1,
     // 8px more than an outlined field's own 14px, so the text
     // and what is embedded in it start where the B of the bold
-    // button does (the user, 2026-10-17).
+    // button does (2026-10-17).
     px: '22px',
     py: 2,
     cursor: 'text',
@@ -200,7 +200,7 @@ const LongEditor = ({
         />
         {/* The handle to drag, in the middle of the bottom edge, set into
             the border as the label is into the top one, and the border's
-            own grey (the user, 2026-10-17, in place of a corner of slanted
+            own grey (2026-10-17, in place of a corner of slanted
             lines). A finger's width. */}
         <Box sx={{ position: 'relative', height: 0 }}>
           <Box
@@ -307,8 +307,7 @@ LongEditor.propTypes = {
   // writing's own audience.
   uploadAccess: PropTypes.string,
   // The media library and its button: an article's. A topic is talked
-  // about, with links pasted in, and no pictures of its own (the user,
-  // 2026-10-16).
+  // about, with links pasted in, and no pictures of its own (2026-10-16).
   withMedia: PropTypes.bool,
 };
 

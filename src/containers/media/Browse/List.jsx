@@ -16,7 +16,7 @@ import MediaType from '../../../proptypes/Media';
 const useStyles = makeStyles()((theme) => {
   return {
     // On a mobile no gap between them, only the cards' own lines, as the
-    // feed has them (the user, 2026-11-21).
+    // feed has them (2026-11-21).
     card: {
       marginBottom: theme.spacing(2),
       [theme.breakpoints.down('sm')]: {
@@ -71,8 +71,7 @@ const MediaList = ({
 
   const cards = cardsOf(items, pinned, drafts);
   // A post's title and words open it in the light box too, as its
-  // pictures do, and the list stays where it was left (the user,
-  // 2026-12-17). A collection or a timeline opens its own page.
+  // pictures do, and the list stays where it was left (2026-12-17). A collection or a timeline opens its own page.
   const opensInView = !collectionKinds.isKind(namespace);
 
   return (

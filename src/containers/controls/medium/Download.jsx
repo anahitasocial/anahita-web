@@ -89,7 +89,7 @@ DownloadAction.propTypes = {
 
 // Download, in a post's menu, wherever the post is shown: in a feed, a
 // profile's lists, search, a hashtag's or a location's, the lightbox and
-// its own page (the user, 2026-12-08). Shown only where the server said
+// its own page (2026-12-08). Shown only where the server said
 // this viewer may. A post with several images opens a short list beside
 // it, one for each; anything else downloads at the press.
 const DownloadMenuItem = React.forwardRef(({ node, onDone = null }, ref) => {

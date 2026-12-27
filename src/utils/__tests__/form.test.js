@@ -10,7 +10,7 @@ const buildForm = (html) => {
 };
 
 describe('validateForm', () => {
-  // The bug the user hit: touching the usertype radios adds "usertype" to the
+  // The bug we hit: touching the usertype radios adds "usertype" to the
   // field list, and every save afterwards did nothing, silently.
   it('validates a radio group instead of choking on the RadioNodeList', () => {
     const el = buildForm(`

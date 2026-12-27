@@ -35,7 +35,7 @@ const settle = () => {
   });
 };
 
-// THE RULE THIS GUARDS (roadmap row 220, the user, 2026-12-16): a list of
+// THE RULE THIS GUARDS (roadmap row 220, 2026-12-16): a list of
 // timelines asks once which of them record, and each that does shows its
 // clock and Stop on its card; the others show nothing.
 describe('recorded timelines in a list', () => {

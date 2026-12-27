@@ -26,7 +26,7 @@ const LABELS = {
   'super-administrator': 'superAdministrator',
 };
 
-// Changes a person's account type (the user, 2026-10-18), offering only the
+// Changes a person's account type (2026-10-18), offering only the
 // choices the viewer may make (permissions.account.personTypesFor): an
 // administrator makes administrators of registered people, a super
 // administrator anything. Never offered for the viewer's own: the server

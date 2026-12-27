@@ -56,7 +56,7 @@ const networksKey = (networks) => {
   return bluesky ? 'atproto' : '';
 };
 
-// What somebody who is not signed in may look at (the user, 2026-11-30):
+// What somebody who is not signed in may look at (2026-11-30):
 // Explore, which holds the people, groups, channels, hashtags and
 // locations, and About this server, a half each; then Support, Terms and
 // Privacy, a third each. One under another on a mobile.

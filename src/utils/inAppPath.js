@@ -1,6 +1,6 @@
 // Whether an address is a page of the app itself, to be gone to by its own
 // router, without loading the app again: what plays, a draft, a scroll go on
-// (the user, 2026-12-19). It is the path to go to, or null for an address
+// (2026-12-19). It is the path to go to, or null for an address
 // that must be loaded as a page of its own: another site's, an email or a
 // phone number, and what this site's own server answers in place of the
 // app (web-shell): a feed's RSS, its link cards and pictures (`/_shell/`),

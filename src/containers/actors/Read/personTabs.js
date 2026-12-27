@@ -4,13 +4,13 @@ import utils from '../../../utils';
 // posted and reposted, what they chose to put out, comes first; then the
 // lists of each kind (notes, articles, photos); then the feeds they made
 // (roadmap row 207), their replies, and the photos and videos they are in
-// (roadmap row 103), which are other people's posts (the user,
-// 2026-10-28). Only people reply, repost and are tagged, so a group or any
+// (roadmap row 103), which are other people's posts (2026-10-28). Only people
+// reply, repost and are tagged, so a group or any
 // other kind of actor has Posts alone. Somebody on another server has
 // their reposts (roadmap row 218), and not the rest: their replies are
 // kept only in threads read here, and nobody elsewhere is tagged here.
 // Last, on a person's own profile, what they liked: theirs alone, as on
-// Bluesky (the user, 2026-11-18).
+// Bluesky (2026-11-18).
 const personTabs = (actor, featureList, withLikes = false) => {
   if (!utils.node.isPerson(actor) || !featureList.includes('feed')) {
     return featureList;

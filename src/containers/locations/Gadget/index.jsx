@@ -19,13 +19,13 @@ import useLocations, { announceChanged } from '../useLocations';
 import GadgetHeader from '../../../components/GadgetHeader';
 
 // The map's shape: wider than tall, by the golden ratio, whatever the
-// width of the column it is in (the user, 2026-12-07: square was too tall).
+// width of the column it is in (2026-12-07: square was too tall).
 const MAP_RATIO = '1.618 / 1';
 
 // The locations a profile or a post is tied to, on a map and in a list. It
 // is drawn only when there is one: adding one is "Add location" in the
 // profile's or the post's menu (useAddLocation), which tells this card to
-// read its list again (the user, 2026-12-06).
+// read its list again (2026-12-06).
 const LocationsGadget = ({
   node,
   viewer,

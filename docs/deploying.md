@@ -18,7 +18,7 @@ Use the newest Birth release that works with the anahita-services your
 server runs. Each release says which version it needs. It says so at the
 top of its changelog section and in its notes on GitHub ("Works with Anahita
 Services v1.3.4 or later"). The web app has its own versions. The services lead, and
-the web app follows (the user, 2026-11-09).
+the web app follows (2026-11-09).
 
 [www.anahita.io/releases](https://www.anahita.io/releases/) shows every
 release, with its notes. It reads them from the changelogs by their headings

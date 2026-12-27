@@ -76,7 +76,7 @@ describe('useLongEditor', () => {
   });
 
   // A picture put in was left selected, and what came next took its place
-  // (the user, 2026-11-23, on a mobile).
+  // (2026-11-23, on a mobile).
   const kinds = (editor) => {
     const found = [];
     editor.state.doc.forEach((node) => { found.push(node.type.name); });

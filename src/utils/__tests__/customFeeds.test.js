@@ -74,7 +74,7 @@ describe('a custom feed\'s definition', () => {
       });
     };
     expect(feeds.problem({ filters: { locationsAny: places(41) } })).toBe('too_many_locations');
-    // A region's places, and a country's words, fit (the user, 2026-11-01).
+    // A region's places, and a country's words, fit (2026-11-01).
     expect(feeds.problem({ filters: { locationsAny: places(40) } })).toBe('');
     expect(feeds.problem({ filters: { keywordsAny: many(40) } })).toBe('');
     expect(feeds.problem({ filters: { hashtagsAny: many(40) } })).toBe('');

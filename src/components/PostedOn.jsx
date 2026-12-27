@@ -23,11 +23,11 @@ const visuallyHidden = {
 };
 
 // Where a post was made, in its author's own line on a card in a list:
-// "Rastin Mehr ▸ Sarah Noble" (the user, 2026-11-21). It was a row of its own
+// "Rastin Mehr ▸ Sarah Noble" (2026-11-21). It was a row of its own
 // above the author, which on a mobile, where cards are parted by a line,
 // stood alone between two lines. Only when the two differ: a post on its
 // author's own profile says nothing new by naming them twice. The name is in
-// the author's size and colour, so it can be read (the user, 2026-10-17);
+// the author's size and colour, so it can be read (2026-10-17);
 // a screen reader hears "on Sarah Noble". A post's own page keeps the row
 // (MediumOwnerCardHeader.jsx).
 export const isElsewhere = (owner, author) => {

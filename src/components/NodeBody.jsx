@@ -127,7 +127,7 @@ const LINKS = { p: PlainParagraph, a: Anchor };
 const WITH_EMBEDS = { p: Paragraph, a: Anchor };
 
 // What a post says, in a card and on a note's own page: Material UI's own
-// body1, 16 pixels on a desktop and a mobile (the user, 2026-12-08), as an
+// body1, 16 pixels on a desktop and a mobile (2026-12-08), as an
 // article's summary on a card is (LongSummary). An article's own page
 // reads larger (reading).
 const useStyles = makeStyles()((theme) => {
@@ -204,7 +204,7 @@ const useStyles = makeStyles()((theme) => {
     // Long writing on its own page, read at length: a little larger on a
     // wide screen, where its lines are long, and the size of every post on a
     // mobile; more room between its lines either way. 18 px read too large
-    // in this face (the user, 2026-11-23). Its cards keep their own size.
+    // in this face (2026-11-23). Its cards keep their own size.
     reading: {
       ...body1,
       fontSize: '1.0625rem',

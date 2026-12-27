@@ -141,8 +141,7 @@ const Actors = ({
               oid: owner.id,
               filter: tab,
               // Groups from here and from other servers that somebody
-              // here follows, in one list, those here first (the user,
-              // 2026-12-12).
+              // here follows, in one list, those here first (2026-12-12).
               ...(namespace === 'groups' ? { from: 'all' } : {}),
             }}
           />

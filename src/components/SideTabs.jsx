@@ -84,7 +84,7 @@ export const useTabbedList = (above = 80) => {
 // The page's bounce at its ends, off while a column beside a feed is
 // shown: Safari moves what sticks with the bounce, and a fast scroll that
 // reaches the end of a feed before its next page sent the tabs up and down
-// (the user, 2026-12-24). Only on a wide screen, where the column is; a
+// (2026-12-24). Only on a wide screen, where the column is; a
 // mobile keeps its pull to refresh.
 const useNoBounce = () => {
   useEffect(() => {
@@ -118,8 +118,7 @@ SideTabs.propTypes = {
 // middle, 600 pixels at most, its cards one under another, and in the
 // column on the right `side`, the buttons that choose the view and the tabs
 // (Explore, Recommendations). `head`, the page's header, is above the list
-// and as wide, so that the page is one column and not a T (the user,
-// 2026-12-13).
+// and as wide, so that the page is one column and not a T (2026-12-13).
 export const BesideTabs = ({ head = null, side, children }) => {
   return (
     <Box

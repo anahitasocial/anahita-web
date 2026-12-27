@@ -11,8 +11,7 @@ import CardActions from '@mui/material/CardActions';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import Tooltip from '@mui/material/Tooltip';
-// Two circles that overlap: what two things have in common (the user,
-// 2026-12-13: not the hub, which reads as the fediverse's).
+// Two circles that overlap: what two things have in common (2026-12-13: not the hub, which reads as the fediverse's).
 import RelatedIcon from '@mui/icons-material/JoinInnerOutlined';
 import TuneIcon from '@mui/icons-material/TuneOutlined';
 
@@ -37,7 +36,7 @@ import warnings from '../../utils/warnings';
 // Related posts under a post, and similar profiles on a profile (roadmap
 // row 215): what the same edges lead to, from the graph alone, each with
 // why. A post's are RELATED, of any kind; a profile's are SIMILAR, of its
-// own kind (the user, 2026-12-12). Rows as Cited by has them, in a card
+// own kind (2026-12-12). Rows as Cited by has them, in a card
 // beside the post or the profile. Nothing at all when there is nothing,
 // nor while it is asked: no card that appears only to go.
 
@@ -98,15 +97,13 @@ const isPhotoPost = (post) => {
   return Boolean(post && post.type && post.type.includes('.photo.'));
 };
 
-// The most rows the card shows, the rest a step away in See all (the user,
-// 2026-12-13); under a photo, these are under its grid of photos.
+// The most rows the card shows, the rest a step away in See all (2026-12-13); under a photo, these are under its grid of photos.
 const ROWS = 3;
 
 // The posts related to a post the card shows, for the page to know whether
 // it has a side column, and to give to RelatedPosts: the photos among
 // them, nine at most, for a grid, and as `others` three of every other
-// kind, for rows under it, whatever kind of post it is beside (the user,
-// 2026-12-13: a note's related photos are a grid too).
+// kind, for rows under it, whatever kind of post it is beside (2026-12-13: a note's related photos are a grid too).
 const readRelated = (medium) => {
   const read = api.recommendations.relatedPosts;
   const nothing = () => { return { data: NOTHING }; };
@@ -161,10 +158,9 @@ const readAll = (medium) => {
 };
 
 // Every post related to a post, of every kind, by how related it is, one
-// at a time in the light box a collection's posts open in (the user,
-// 2026-12-13), from the most related. `open` asks for them; nothing shows
+// at a time in the light box a collection's posts open in (2026-12-13), from the most related. `open` asks for them; nothing shows
 // until they are read, and `onRead` says when they are, so that See all
-// can say they are coming meanwhile (the user, 2026-12-13).
+// can say they are coming meanwhile (2026-12-13).
 const RelatedPostsStepper = ({
   medium, open, onClose, onRead = () => {},
 }) => {
@@ -210,7 +206,7 @@ const RelatedPostsStepper = ({
       mediumId={viewing}
       onStep={(id) => { setViewing(id); }}
       items={posts}
-      // "Related to:", quieter, then the post's title (the user, 2026-12-13:
+      // "Related to:", quieter, then the post's title (2026-12-13:
       // not read as part of the title).
       origin={(
         <>
@@ -299,10 +295,9 @@ export const RelatedPosts = ({ answer = null, medium = null }) => {
               <PostRow
                 key={`related-${item.postId}`}
                 post={item.post}
-                // The text alone, the card's whole width (the user,
-                // 2026-12-13): the row says why it is related, and a small
+                // The text alone, the card's whole width (2026-12-13): the row says why it is related, and a small
                 // icon before it what kind of post it is, the icon of its
-                // tab on a profile (the user, 2026-12-16).
+                // tab on a profile (2026-12-16).
                 avatar={false}
                 icon={tabIcon(
                   utils.node.isAudio(item.post) ? 'audio' : utils.node.getNamespace(item.post),
@@ -369,8 +364,7 @@ const readSimilar = (actor) => {
 
 // A profile's similar profiles: three, the best, as rows of photo, name and
 // handle, no reason (who to follow needs no case made for them), each with
-// its Follow button and an ✕ to turn it down for good (the user,
-// 2026-12-13); See all, when there are more, opens every one, in the same
+// its Follow button and an ✕ to turn it down for good (2026-12-13); See all, when there are more, opens every one, in the same
 // rows, in a dialog. Read again when one is turned down, here or there, so that the
 // next takes its place.
 export const SimilarProfiles = ({ actor }) => {

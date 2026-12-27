@@ -30,10 +30,9 @@ const SHOWN = 3;
 // not interested.
 //
 // `columns`: the three side by side, as the feeds under it are when they
-// are read in columns (the user, 2026-10-19); a list, one under another,
+// are read in columns (2026-10-19); a list, one under another,
 // when they are not. Each is the same line either way, its ✕ at its end,
-// and in columns a thin line between them, as under the header (the user,
-// 2026-12-14).
+// and in columns a thin line between them, as under the header (2026-12-14).
 //
 // The ✕ in its corner puts the whole card away for a week.
 //

@@ -7,8 +7,7 @@ import ListItemText from '@mui/material/ListItemText';
 // What goes inside a menu's item: an icon, then the words. Every item in
 // the menus on posts, replies and feed items is written with it, so they
 // line up and none is a bare line of text among ones with icons. Delete
-// is `danger`: in red, and the last item of its menu (the user,
-// 2026-12-13).
+// is `danger`: in red, and the last item of its menu (2026-12-13).
 const MenuItemLabel = ({ icon, children, danger = false }) => {
   const sx = danger ? { color: 'error.main' } : undefined;
   return (

@@ -207,7 +207,7 @@ describe('a timeline in the light box, as a carousel', () => {
   });
 
   // An album is swiped through on its card, and the keys step through its
-  // photos before the next card (the user, 2026-12-24).
+  // photos before the next card (2026-12-24).
   it('steps through an album on show before the next card', () => {
     const scrolled = vi.fn();
     const own = Element.prototype.scrollTo;
@@ -245,10 +245,10 @@ describe('a timeline in the light box, as a carousel', () => {
     Element.prototype.scrollTo = own;
   });
 
-  // The light box had no way to the post on show (the user, 2026-12-12):
+  // The light box had no way to the post on show (2026-12-12):
   // a link on top of each card, to the post's own page; only the card on
   // show's is reached from the keyboard. Its icon alone, View its name;
-  // each card has its post's date under its words (the user, 2026-12-14).
+  // each card has its post's date under its words (2026-12-14).
   it('links each card to its post, on its own page', () => {
     act(() => {
       root.render(

@@ -44,8 +44,7 @@ export const slidesOf = (medium) => {
   const files = photoFiles.filesOf(medium);
   return files.map((file, index) => {
     // Its sizes from 'large' down, each tried in turn, as in the light box:
-    // a photo from before this platform may have no 'large' (the user,
-    // 2026-12-13).
+    // a photo from before this platform may have no 'large' (2026-12-13).
     const srcs = utils.node.getPortraitURLs(photoFiles.asSingle(medium, index), 'large');
     return {
       key: `${medium.id}-${file.id || index}`,
@@ -141,10 +140,10 @@ Slide.propTypes = {
   hidden: PropTypes.bool,
 };
 
-// A photo post's slide show (roadmap row 66; the user, 2026-12-07): its
+// A photo post's slide show (roadmap row 66; 2026-12-07): its
 // photos alone, one at a time, over the whole screen where the browser
 // allows it and the whole window otherwise. Each slides in from the side
-// as on a post's carousel (the user, 2026-12-12): the same row the
+// as on a post's carousel (2026-12-12): the same row the
 // browser scrolls and brings to rest on one photo (SlideRow.jsx), so a
 // finger or a trackpad moves it too. Over each photo's foot are the post's
 // title, what the photo shows and its date, where there are any. It plays

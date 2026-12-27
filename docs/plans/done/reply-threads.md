@@ -1,6 +1,6 @@
 # Conversations that read as conversations (roadmap row 129)
 
-Asked for by the user on 2026-11-07: "each time we reply to someone's reply,
+Asked for on 2026-11-07: "each time we reply to someone's reply,
 it becomes a new nested reply with their reply as the parent. Ideally we want
 a thread under a post or under a reply rather than reply on a reply on a
 reply on a reply." And, once the direction was set: "a design decision,
@@ -74,7 +74,7 @@ while respecting the reply tree at the data level." Done the same day.
 
 ## Done
 
-2026-11-07, both phases, before v1.0.18 at the user's word. The rules in
+2026-11-07, both phases, before v1.0.18. The rules in
 `utils/thread.js` (`conversationOf`, with tests), the post's page and a
 reply's page; tried at both sizes with a conversation of seven replies, one
 branch, between two people on the development stack, deleted after. Three
@@ -83,7 +83,7 @@ changes from the plan while building it:
 1. **The link to a branch** sits right under the reply it answers and names
    its writer, "1 more reply to Worf Mogh": placed after the reply followed,
    it read as answering that one.
-2. **No step in at all,** after the user showed how Threads draws it: each
+2. **No step in at all,** after we looked at how Threads draws it: each
    reply of a conversation at the same width, joined to the next by a line
    in the pictures' column, from under one picture to the next. The writer's
    own chain on the post's page is drawn the same way. The links to more

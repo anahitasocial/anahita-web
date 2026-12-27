@@ -17,7 +17,7 @@ import i18n from '../languages';
 const { getPortraitURL } = utils.node;
 
 // Whether a post is long writing, an article or a topic, which a list shows
-// by its summary and not in full (the user, 2026-10-16).
+// by its summary and not in full (2026-10-16).
 const { isLong } = postKinds;
 
 // The picture of an article that has no cover: the first photo it shows,

@@ -2,7 +2,7 @@ import { albumStateOf, preparingOf, preparingWords } from '../Video/useVideoUplo
 
 const names = ['Dawn', 'Noon', 'Dusk'];
 
-// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 205): an audio
+// THE RULE THIS GUARDS (2026-12-19, roadmap row 205): an audio
 // album is posted once any of its uploads is, the recordings that failed
 // left out and named; it fails only when none can be posted; and it is on
 // its way while any is.
@@ -48,7 +48,7 @@ describe('albumStateOf', () => {
   });
 });
 
-// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 226): while what
+// THE RULE THIS GUARDS (2026-12-19, roadmap row 226): while what
 // was sent is made, how far it has got is said, never a wait that looks
 // the same whether work goes on or not.
 describe('preparingOf', () => {

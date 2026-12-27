@@ -223,7 +223,7 @@ PhotoFilesEditor.propTypes = {
   onIncomingTaken: PropTypes.func,
   // A published post's: the pictures are final, so nothing is added,
   // taken out or moved, and only what each shows and where its subject is
-  // change (the user, 2026-12-07).
+  // change (2026-12-07).
   fixed: PropTypes.bool,
 };
 

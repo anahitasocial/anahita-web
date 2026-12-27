@@ -157,7 +157,7 @@ const ActorsRead = (props) => {
   // The profile kept in the store is the last one read, which until the new
   // one arrives is the one before: somebody else's, or the viewer's own,
   // under this address, their name and their picture on a stranger's page
-  // (the user, 2026-11-07). Shown only once it is the one asked for. One
+  // (2026-11-07). Shown only once it is the one asked for. One
   // read that comes back after a later one would put the earlier profile
   // back; it is then asked for once more.
   const isAsked = isProfileAsked(actor, id, namespace);
@@ -436,8 +436,7 @@ const ActorsRead = (props) => {
         feedView={feedView}
         // A group's events, and a channel's (roadmap row 147, phase 5). Not
         // a group's from another server: events do not come from there yet
-        // (roadmap row 200), so there would never be any (the user,
-        // 2026-12-11).
+        // (roadmap row 200), so there would never be any (2026-12-11).
         events={['groups', 'channels'].includes(namespace) && actor.id && offersEvents &&
         !utils.federation.isRemote(actor) &&
         <EventsHosted
@@ -491,8 +490,7 @@ const ActorsRead = (props) => {
           key={`feed-liked-${actor.id}`}
         />}
         // Drawn only when it has a location; one is added from the
-        // profile's menu, a profile from another server's too (the user,
-        // 2026-10-19), by the server's administrators.
+        // profile's menu, a profile from another server's too (2026-10-19), by the server's administrators.
         // No column kept for it while there is none.
         locations={located && located.length > 0 &&
         <LocationsGadget

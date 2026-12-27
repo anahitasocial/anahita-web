@@ -67,7 +67,7 @@ const ShortComposer = ({
 
   // The notes after the first: beside the writer's small picture on a
   // desktop, joined by one line to theirs on the first, as Threads writes a
-  // thread (the user, 2026-11-08); on a mobile, where the words have the
+  // thread (2026-11-08); on a mobile, where the words have the
   // width, a line alone.
   const thread = (
     <ThreadParts
@@ -129,7 +129,7 @@ const ShortComposer = ({
             above the keyboard; on Details, Back in place of Close, and
             Post. */}
         {/* What is seen sits 16 px from the edges, as the words below do,
-            at every width (the user, 2026-11-08): the X's glyph, inside its
+            at every width (2026-11-08): the X's glyph, inside its
             button's own 8 px, and Next. MUI's Toolbar would pad 24 px and
             stand 64 px tall from 600 px up. */}
         <Toolbar

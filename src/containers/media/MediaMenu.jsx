@@ -69,7 +69,7 @@ const MediaMenu = ({
   const [menuAnchorEl, setAnchorEl] = React.useState(null);
   const [isTagging, setIsTagging] = React.useState(false);
   const [isCaptioning, setIsCaptioning] = React.useState(false);
-  // Remove from collection, asked first (the user, 2026-12-07).
+  // Remove from collection, asked first (2026-12-07).
   const [isRemoving, setIsRemoving] = React.useState(false);
   const [isSettingReplies, setIsSettingReplies] = React.useState(false);
   const [isSettingWarning, setIsSettingWarning] = React.useState(false);

@@ -326,7 +326,7 @@ const useLongEditor = ({
       // selected, never in its place; then the caret on a new line under
       // it. Left selected, the embed was taken away by whatever came next,
       // text pasted or a hashtag typed, unseen on a mobile, where it is
-      // out of sight above (the user, 2026-11-23).
+      // out of sight above (2026-11-23).
       pick: (url) => {
         setIsLibraryOpen(false);
         chain()

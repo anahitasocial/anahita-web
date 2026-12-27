@@ -10,7 +10,7 @@ const { isMedium, isRepost } = utils.node;
 // A list's posts open in the light box, over the list, and step on to the
 // next post in it; the post's own page is a step further, by its date or
 // its page icon. Closing it shows the list where it was left, with
-// nothing read again (the user, 2026-12-14 for a feed, 2026-12-17 for
+// nothing read again (2026-12-14 for a feed, 2026-12-17 for
 // every list that scrolls on: search, a hashtag's, a location's, Saved, a
 // profile's tabs). A repost opens the post reposted. A reply opens its
 // thread on its page, and a collection or a timeline its own page, as

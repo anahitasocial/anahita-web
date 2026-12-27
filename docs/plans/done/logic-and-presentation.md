@@ -1,6 +1,6 @@
 # Logic apart from presentation
 
-*Roadmap row 140. Planned on 2026-11-07, at the user's word; this plan
+*Roadmap row 140. Planned on 2026-11-07; this plan
 written 2026-11-08, when stage 1 was reached; done 2026-11-18. See the
 [roadmap](../roadmap.md) for order.*
 
@@ -23,7 +23,7 @@ masonry, and let a site choose; the mobile app will want the same data with
 a different face. Both are easier when what a list holds and how it is drawn
 are apart.
 
-In stages, between the features, never all at once (the user, 2026-11-07:
+In stages, between the features, never all at once (2026-11-07:
 "I don't want the items down the list starve while we are code
 refactoring"). Each stage is the area the next features touch.
 
@@ -87,7 +87,7 @@ About two sessions.
 ## The stages after
 
 Planned one at a time between the features; done together on 2026-11-18,
-at the user's word ("for what we have now do your best and we can check
+at our word ("for what we have now do your best and we can check
 this row green"): the four areas at once, each apart, then put together and
 checked as one.
 
@@ -116,7 +116,7 @@ posting, replying and the lightbox tried in headless Chrome.
 
 ## From here on
 
-The user, 2026-11-18: "This will be an ongoing process." The direction is
+On 2026-11-18: "This will be an ongoing process." The direction is
 BREAD that is modular and flexible, so that anahita-web is set up for each
 recipe rather than changed for it. A part that grows past a few hundred
 lines, or mixes what it reads with how it draws, is split the same way when

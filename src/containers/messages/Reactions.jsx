@@ -26,7 +26,7 @@ export const summaryOf = (reactions = []) => {
 
 // The reactions to a message, small, under its bubble on its own side: a
 // few of the emojis and how many reacted. Tapped, who reacted with what,
-// and the viewer's own to take off (the user, 2026-12-26). Nobody is told
+// and the viewer's own to take off (2026-12-26). Nobody is told
 // of a reaction.
 const Reactions = ({
   reactions, viewerId, nameOf, mine, onUnreact = null,

@@ -15,7 +15,7 @@ import utils from '../../../utils';
 // The short box's second step (roadmap row 114): what goes with the post,
 // each a row, who can see it, its language, who may reply, its location
 // and who is in it, each with the room it needs. Laid out rather than
-// hidden behind a link, so that they are used (the user, 2026-10-28). Who
+// hidden behind a link, so that they are used (2026-10-28). Who
 // can see it and whether it goes to other servers is said under them.
 //
 // `composer` is what useShortComposer gives.

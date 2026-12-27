@@ -20,7 +20,7 @@ import useSaveSetting, { forNamespace } from './useSaveSetting';
 // Who may see a profile's followers and whom it follows (roadmap row 151),
 // without making the profile itself more private. Laid out as the Access
 // card is, with its names and descriptions for the levels, so that nobody
-// learns them twice (the user, 2026-11-15); "Same as this profile" first,
+// learns them twice (2026-11-15); "Same as this profile" first,
 // then only the levels narrower than the profile's own
 // (utils/graphAccess.js). Saved as soon as it is chosen.
 const ActorsSettingsGraphAccess = ({ namespace }) => {

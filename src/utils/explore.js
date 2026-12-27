@@ -1,8 +1,8 @@
 // The Explore page (roadmap row 185): which of its tabs are shown, and
 // which is open. Plain functions, so they can be tested without the page.
 
-// In the order they are shown, what people here wrote first (the user,
-// 2026-11-30). People always: a site has somebody.
+// In the order they are shown, what people here wrote first (2026-11-30).
+// People always: a site has somebody.
 const TABS = ['posts', 'people', 'groups', 'events', 'channels', 'hashtags', 'locations'];
 
 // Whether an answer to "the first one" of a list has one: a list with a
@@ -20,7 +20,7 @@ const hasAny = (response) => {
 };
 
 // The tabs that have something in them: no empty page is shown to somebody
-// deciding whether to join (the user, 2026-11-29).
+// deciding whether to join (2026-11-29).
 const visible = (found = {}) => {
   return TABS.filter((tab) => { return tab === 'people' || Boolean(found[tab]); });
 };

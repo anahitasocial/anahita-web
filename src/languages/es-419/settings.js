@@ -191,7 +191,7 @@ export default {
       too_many_lines: 'Ese archivo tiene más de 10.000 líneas.',
       generic: 'No funcionó. Inténtalo de nuevo.',
     },
-    // The tab's lists (the user, 2026-10-29; Allowed servers 2026-12-20).
+    // The tab's lists (2026-10-29; Allowed servers 2026-12-20).
     tabs: {
       servers: 'Servidores',
       allowed: 'Servidores permitidos',

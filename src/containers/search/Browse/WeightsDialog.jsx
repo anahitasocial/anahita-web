@@ -23,7 +23,7 @@ const STEP_NAMES = ['off', 'less', 'asIs', 'more', 'muchMore'];
 const AS_IS = 1;
 
 // How much each sign that something was found useful counts for the viewer
-// in "Most relevant" (the user, 2026-10-16: as they adjust their
+// in "Most relevant" (2026-10-16: as they adjust their
 // suggestions). A slider a sign, over the steps the server gives, from Off
 // to Much more; As is, in the middle, is the installation's own weight.
 //

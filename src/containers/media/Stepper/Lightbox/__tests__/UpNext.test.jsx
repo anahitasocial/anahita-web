@@ -24,7 +24,7 @@ const album = {
   },
 };
 
-// THE RULE THIS GUARDS (the user, 2026-12-24, roadmap row 245): Up next
+// THE RULE THIS GUARDS (2026-12-24, roadmap row 245): Up next
 // lists a collection's audio and video posts, numbered, the one playing
 // marked; each plays when chosen; Shuffle, folding to one line and ✕.
 describe('Up next', () => {

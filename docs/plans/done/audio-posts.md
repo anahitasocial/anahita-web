@@ -1,6 +1,6 @@
 # Audio posts, presented
 
-*Roadmap row 184. Asked for by the user on 2026-11-29, after a recorded
+*Roadmap row 184. Asked for on 2026-11-29, after a recorded
 audio post went to Mastodon as a file of no known kind and to Bluesky as a
 card with no picture; planned and done the same day. See the
 [roadmap](../roadmap.md) for order.*
@@ -27,7 +27,7 @@ description both.
 
 ## Decisions
 
-The user's, on 2026-11-29:
+Ours, on 2026-11-29:
 
 1. **Never blank:** a cover the author may upload, and without one
    **the author's profile photo**, so that no audio post is blank.
@@ -79,7 +79,7 @@ bars, each the loudest of its part, 0 to 255, kept in the post's meta beside
 the sound and sent as `audio.peaks`. What was posted before has no peaks,
 and shows even bars.
 
-**Moving waves while it plays,** asked about by the user on 2026-11-29: the
+**Moving waves while it plays,** asked about by us on 2026-11-29: the
 waveform fills with the theme's colour as it plays, which costs nothing. A
 live picture of the sound (the Web Audio API's `AnalyserNode`) would need
 the storage to answer the browser's CORS for every sound, or the sound goes
@@ -106,7 +106,7 @@ sound is recorded in the composer, may be worth a row of its own.
 
 One picture, 1200 × 630, made when the post is made or its cover changes:
 the cover or profile photo, square, on flat dark grey (#2E2E2E), a round
-▶ over it, and how long it plays in large type. The user chose this, B,
+▶ over it, and how long it plays in large type. We chose this, B,
 over the cover blurred behind it, A, on 2026-11-29. No title on it, and no
 site name: a title may be in any script, which would need many fonts, and
 the site's domain is not told to video-service; Bluesky's card says both.
@@ -136,7 +136,7 @@ only if the post is sent again, as row 180's article covers.
 | 2. The cover | ✅ | 2026-11-29: Add, Change and Remove cover in the ⋮ menu (`controls/medium/AudioCover.jsx`); identity-image-service keeps it; video-service signs `cover_urls`; the player falls back to the profile photo. Not in the composer: see the phase |
 | 3. The listening card | ✅ | 2026-11-29: `encode.Card` and `video-service/cards`, drawn by the worker and by the API when missing; Bluesky, the fediverse and web-shell send it; the sweeper keeps a live post's cards. Tried on dev: drawn from a cover and with no picture; Bluesky and Mastodon not tried from dev |
 
-After the row, on 2026-11-29, from the user trying it on banu.io: a cover
+After the row, on 2026-11-29, from our trying it on banu.io: a cover
 can be chosen in the composer and goes with the upload (so Bluesky and
 the fediverse have it at once); the fediverse is sent the square picture,
 not the wide card, which Mastodon cut to its grey middle; every sound is

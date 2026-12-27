@@ -54,12 +54,12 @@ export const columnsOf = (count, columns) => {
 };
 
 // A post's photos on its own page, other than in the carousel (roadmap row
-// 66; the user, 2026-12-07): Masonry, two or three across, each whole in
+// 66; 2026-12-07): Masonry, two or three across, each whole in
 // its own shape; or
 // Grid, squares of one size, three or four across, each cut around where
 // its subject is. Each with the card's own corners, 16 pixels apart and
 // 16 in from the card's edges, one even gutter, in line with the words
-// under them (the user, 2026-12-08).
+// under them (2026-12-08).
 // Each opens the light box at that photo. A screen reader is told each
 // one's place in the post, whatever column it is in.
 const PhotoViews = ({ medium, view, onOpen = null }) => {

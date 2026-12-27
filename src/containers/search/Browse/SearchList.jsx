@@ -35,7 +35,7 @@ const {
 const useStyles = makeStyles()((theme) => {
   return {
     // On a mobile no gap between them, only the cards' own lines, as the
-    // feed has them (the user, 2026-11-21).
+    // feed has them (2026-11-21).
     card: {
       marginBottom: theme.spacing(2),
       [theme.breakpoints.down('sm')]: {
@@ -102,13 +102,12 @@ const SearchList = ({
 
   // A post found opens in the light box over the results, and closing it
   // leaves the reader where they were, a few pages down, with nothing
-  // searched again (the user, 2026-12-17).
+  // searched again (2026-12-17).
   const { viewerFor, stepper } = usePostStepper(items, { namespace: 'search', like: LikeAnywhere });
 
   // A search that failed, said once and plainly, with the way to ask
   // again: never the request's own message ("Request failed with status
-  // code 400"), which says nothing to anybody reading it (the user,
-  // 2026-10-19).
+  // code 400"), which says nothing to anybody reading it (2026-10-19).
   if (error) {
     return (
       <Alert

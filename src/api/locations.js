@@ -35,7 +35,7 @@ const deleteItem = (id) => {
   return axios.delete(`/locations/${id}`);
 };
 
-// The lists of the Locations page (the user, 2026-10-17): what is trending,
+// The lists of the Locations page (2026-10-17): what is trending,
 // with how many people (`people`) and over what span of time (`window`);
 // the nearest to a point first; or all of them, A to Z, perhaps searched.
 const trending = ({ limit = 20 } = {}) => {

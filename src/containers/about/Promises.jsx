@@ -17,7 +17,7 @@ import i18n from '../../languages';
 
 // What this site promises the people who use it (roadmap row 102): the
 // promises in the server's site.json, short and plain so that they are read
-// (the user, 2026-10-19), with the way to the site's rules. Nothing while
+// (2026-10-19), with the way to the site's rules. Nothing while
 // the site has not said, or has nothing to say.
 const Promises = () => {
   const site = useSite();

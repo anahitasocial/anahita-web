@@ -65,7 +65,7 @@ const SIDE = {
 
 // The link to a post's page, on top of its card, in its top corner: the
 // card's own padding, then 8 more. Its icon alone, in the text's colour,
-// with no outline and on nothing of its own (the user, 2026-12-14).
+// with no outline and on nothing of its own (2026-12-14).
 const ON_CARD = {
   position: 'absolute',
   top: 24,
@@ -185,7 +185,7 @@ Thumb.propTypes = {
   onClick: PropTypes.func.isRequired,
 };
 
-// A timeline in the light box, as a carousel (roadmap row 66, the user,
+// A timeline in the light box, as a carousel (roadmap row 66,
 // 2026-12-08): on the stage, the post on show as its card is on the page,
 // its picture large and its caption, those before and after it faded at
 // the edges; under it, the rail, the line of dates with a thumbnail for
@@ -198,7 +198,7 @@ Thumb.propTypes = {
 // it and the thumbnails scroll it; a mouse, which cannot swipe, drags it.
 // The rail follows where the row is, as it moves. The cards are to be read:
 // the post itself is on its own page, a step away by the link on top of its
-// card (the user, 2026-12-12). Which post is on show is the page's, as the
+// card (2026-12-12). Which post is on show is the page's, as the
 // light box's is (useCollectionPosts), told once the row is at rest.
 const TimelineViewer = ({
   title = '', posts, viewing, onView, onClose,
@@ -484,7 +484,7 @@ const TimelineViewer = ({
                       dateTabIndex={current ? 0 : -1}
                     />
                     {/* The post on its own page: on top of its card, in
-                        its corner (the user, 2026-12-12), as in every light
+                        its corner (2026-12-12), as in every light
                         box (ViewPostButton). Only the card on show's is
                         pressed. */}
                     <ViewPostButton

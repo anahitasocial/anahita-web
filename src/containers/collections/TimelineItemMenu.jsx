@@ -28,7 +28,7 @@ import useRemoveFromCollection from './useRemoveFromCollection';
 // timeline. Edit and Reset for whoever may change the timeline; Remove for
 // them, for whoever put the post in and for its author, as the server
 // allows. None when it would be empty: the post's own page is its date's,
-// in the light box (the user, 2026-12-14).
+// in the light box (2026-12-14).
 const TimelineItemMenu = ({ timeline, post }) => {
   const dispatch = useDispatch();
   const viewer = useSelector((state) => { return state.session.viewer; });

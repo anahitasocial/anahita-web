@@ -24,7 +24,7 @@ const post = {
   },
 };
 
-// THE RULE THIS GUARDS (the user, 2026-12-19, roadmap row 226): a post's
+// THE RULE THIS GUARDS (2026-12-19, roadmap row 226): a post's
 // sound plays in one player for the whole app, shown in a bar at the
 // bottom of the screen that stays from page to page; the post's own player
 // shows it while it is the one playing; and ✕ stops it and closes the bar.

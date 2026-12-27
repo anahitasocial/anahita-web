@@ -169,8 +169,7 @@ const MediaPane = ({
         size={{ xs: 12, md: 8 }}
         // On a mobile, the whole space between the bars is the video's, as
         // a photo's is: the pane is a container, the video as wide as it or
-        // as tall, whichever comes first, its cog on the picture (the user,
-        // 2026-12-24).
+        // as tall, whichever comes first, its cog on the picture (2026-12-24).
         sx={immersive ? { containerType: 'size' } : undefined}
       >
         <Box

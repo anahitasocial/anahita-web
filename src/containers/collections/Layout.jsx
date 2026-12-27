@@ -24,10 +24,9 @@ const REPLIES = 'replies';
 const LOCATIONS = 'locations';
 const CITED = 'cited';
 
-// A collection on its own page, laid out as a profile is (the user,
-// 2026-12-07): the collection across the whole page, and under it, by the
+// A collection on its own page, laid out as a profile is (2026-12-07): the collection across the whole page, and under it, by the
 // viewer's choice (useFeedView, COLLECTIONS), one of two views, each about
-// one thing (the user, 2026-12-08):
+// one thing (2026-12-08):
 //
 // Side by side is the collection itself: its posts in one column on the
 // left, and on the right, in view as they scroll, what
@@ -44,7 +43,7 @@ const CITED = 'cited';
 // On a mobile, tabs right under the collection: its posts first, then its
 // replies, its Locations and Cited by, each a tab of its own, the last two
 // only when they have something. So the reply box is a tap away, never at
-// the foot of a long page (the user, 2026-12-08).
+// the foot of a long page (2026-12-08).
 const CollectionLayout = ({
   medium,
   post,
@@ -80,10 +79,9 @@ const CollectionLayout = ({
     const these = !narrowable && posts.items ? { ...posts, shown: posts.items } : posts;
     return React.cloneElement(items, { columns, posts: these });
   };
-  // The posts alone, across the page, in three columns (the user,
-  // 2026-12-07); beside what is said about them, half and half, in one.
+  // The posts alone, across the page, in three columns (2026-12-07); beside what is said about them, half and half, in one.
   const alone = 3;
-  // Back to the top, as in a feed (the user, 2026-12-08): a collection's
+  // Back to the top, as in a feed (2026-12-08): a collection's
   // posts are a long page. Not in a dialog, which scrolls on its own.
   const back = inDialog ? null : <BackToTop />;
 
@@ -97,7 +95,7 @@ const CollectionLayout = ({
   // A tab that has gone, its last location removed, leaves for the posts.
   const open = tabs.some((each) => { return each.value === tab; }) ? tab : POSTS;
   // A swipe across what a tab shows, left or right, opens the next tab or
-  // the one before, as on Home (the user, 2026-12-08). Kept in a ref, so
+  // the one before, as on Home (2026-12-08). Kept in a ref, so
   // that the listener, added once, chooses from the tabs as they are now.
   const swiped = useRef(null);
   swiped.current = (direction) => {

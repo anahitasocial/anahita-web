@@ -78,9 +78,9 @@ FeedName.propTypes = {
 // beside them, or by a pair of buttons in columns, with the tabs above and the
 // width of the page. On a narrow one there is one column with the tabs above,
 // and the buttons are not shown. Tabs above the feed stay under the top bar
-// as it is scrolled, in columns too (the user, 2026-12-19), as tabs beside
+// as it is scrolled, in columns too (2026-12-19), as tabs beside
 // it stay in view; on a mobile a swipe across the feed, left or right, opens
-// the next feed or the one before (the user, 2026-12-05).
+// the next feed or the one before (2026-12-05).
 const FeedsPage = ({
   viewer,
 }) => {

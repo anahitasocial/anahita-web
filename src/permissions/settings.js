@@ -24,7 +24,7 @@ const {
 // because both are super admin. Opening the area and changing things
 // in it are the same privilege here, so there is one name for it.
 //
-// With one opening (the user, 2026-10-29): administrators refuse accounts
+// With one opening (2026-10-29): administrators refuse accounts
 // from other networks one by one, so the list of them, the Federated tab's
 // Accounts, is theirs too. They see Site settings with that tab alone, and
 // in it that list alone; everything else stays super administrators'.

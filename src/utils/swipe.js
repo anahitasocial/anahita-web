@@ -1,5 +1,5 @@
 // A swipe across a list, to open the next tab or the one before it: Home's
-// feeds on a mobile (the user, 2026-12-05). Only a quick, mostly sideways
+// feeds on a mobile (2026-12-05). Only a quick, mostly sideways
 // movement counts, and never one that something under the finger needs for
 // itself.
 

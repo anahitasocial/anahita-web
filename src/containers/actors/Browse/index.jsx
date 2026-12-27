@@ -23,7 +23,7 @@ const DEFAULT_FILTERS = {
 const useStyles = makeStyles()((theme) => {
   return {
     // On a mobile no gap between them, only the cards' own lines, as the
-    // feed has them (the user, 2026-11-21).
+    // feed has them (2026-11-21).
     card: {
       marginBottom: theme.spacing(2),
       [theme.breakpoints.down('sm')]: {
@@ -46,15 +46,14 @@ const ActorsBrowse = ({ namespace, queryFilters = DEFAULT_FILTERS }) => {
     oid = 0,
     filter = '',
     // People and groups: `all`, here and on other servers in one list,
-    // those here first (the user, 2026-12-12); `local` or `remote` for one
+    // those here first (2026-12-12); `local` or `remote` for one
     // of the two.
     from = '',
     // Not the viewer, nor whoever they follow: Explore, for somebody
-    // signed in (the user, 2026-11-30).
+    // signed in (2026-11-30).
     unfollowed = false,
     // Only those filled in, as Explore lists them: a profile photo, and a
-    // bio or a cover photo, and followers for one here (the user,
-    // 2026-11-30).
+    // bio or a cover photo, and followers for one here (2026-11-30).
     explore = false,
   } = queryFilters;
 

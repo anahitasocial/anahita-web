@@ -141,7 +141,7 @@ SuggestionsList.propTypes = {
 //
 // On a wide screen the cards are in columns, the tabs above, or in one
 // column with the tabs beside them, as Home is: chosen here, and kept apart
-// from Home's choice (the user, 2026-12-12).
+// from Home's choice (2026-12-12).
 const SuggestionsPage = ({ alertSuccess, alertError }) => {
   const [params, setParams] = useSearchParams();
   const asked = params.get('kind');
@@ -157,7 +157,7 @@ const SuggestionsPage = ({ alertSuccess, alertError }) => {
   const kinds = [...offered, FEED];
   const kind = kinds.includes(asked) ? asked : 'person';
   // Five tabs and two buttons are more than a mobile's width: there they
-  // slide, and never wrap (the user, 2026-10-29).
+  // slide, and never wrap (2026-10-29).
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const [isTuning, setIsTuning] = useState(false);
   const [isChoosing, setIsChoosing] = useState(false);

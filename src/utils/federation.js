@@ -148,7 +148,7 @@ const isLookup = (text) => {
 // button: `@alice@mastodon.social`, a Bluesky DID, a Bluesky handle written
 // with its `@` or on bsky.social, or the address of a profile
 // (`https://pixelfed.social/dansup`), which is what Pixelfed and others show
-// people (the user, 2026-10-19). A bare name with dots in it (`seeds.org`)
+// people (2026-10-19). A bare name with dots in it (`seeds.org`)
 // may be a word somebody is searching for, and keeps the button.
 const isClearHandle = (text) => {
   const query = typeof text === 'string' ? text.trim() : '';

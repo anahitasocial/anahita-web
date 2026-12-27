@@ -96,8 +96,8 @@ const toRequest = (warning) => {
 
 // Whether a post's warning lies over its pictures alone: a post with a
 // photo, a GIF, a video or a sound shows its words, and only what it shows
-// besides them is behind the warning, as Bluesky and Mastodon do (the user,
-// 2026-11-09). An article or a topic, whose words may hold pictures, and a
+// besides them is behind the warning, as Bluesky and Mastodon do (2026-11-09).
+// An article or a topic, whose words may hold pictures, and a
 // post of words alone, are behind it whole.
 const hasMedia = (post) => {
   if (!post || postKinds.isLong(post)) {

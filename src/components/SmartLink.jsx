@@ -8,7 +8,7 @@ import OutboundIcon from '@mui/icons-material/OpenInNew';
 import i18n from '../languages';
 
 // Whether a link leaves this installation: an address of another site.
-// A path, or an address of the web app's own, stays (the user, 2026-10-16).
+// A path, or an address of the web app's own, stays (2026-10-16).
 const isOutbound = (href = '', origin = window.location.origin) => {
   if (!/^https?:\/\//i.test(href)) {
     return false;
@@ -53,7 +53,7 @@ const SmartLink = ({ href = '', children, ...rest }) => {
   if (/^https?:\/\//i.test(href)) {
     // An address a browser cannot read, such as one with a space in it, is
     // shown as the words it was written with and leads nowhere: one bad
-    // link in a post must not stop the page around it (the user, 2026-11-02).
+    // link in a post must not stop the page around it (2026-11-02).
     let address;
     try {
       address = new URL(href);

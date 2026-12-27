@@ -52,7 +52,7 @@ Said.propTypes = {
 // The short box's first step, beside the writer's picture on a desktop:
 // the first note's words, and what is put with them, photos, or a GIF, a
 // video or a sound; then one line under it, as under each note of a thread
-// (the user, 2026-11-08, after Threads), with what can be added to it and
+// (2026-11-08, after Threads), with what can be added to it and
 // how much room is left. Nothing in it changes height as somebody types.
 //
 // `composer` is what useShortComposer gives; `thread`, the notes after the
@@ -92,7 +92,7 @@ const ShortWords = ({ composer, thread }) => {
         multiline
         // Room to write in, until a photo, a video or a link's preview is
         // the post's: then two lines, so that it sits close under the words
-        // (the user, 2026-12-12); one, as each note after it, once a thread
+        // (2026-12-12); one, as each note after it, once a thread
         // has a second note.
         minRows={(composer.moreParts.length > 0 && 1) ||
           (hasPhotos || video || linkPreview.preview ? 2 : 6)}

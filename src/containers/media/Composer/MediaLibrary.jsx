@@ -178,7 +178,7 @@ Grid.propTypes = {
 
 // Pictures, or a GIF or a video, put up from here: a post in one's media
 // library only, listed nowhere and announced to nobody, to be shown in what
-// is being written (the user's choice). It is seen by whoever may see the
+// is being written (our choice). It is seen by whoever may see the
 // writing it is put up for (`access`).
 const Upload = ({
   viewer,
@@ -341,7 +341,7 @@ Upload.propTypes = {
 };
 
 // One's own photos and videos, to put into what is being written, as
-// WordPress's media library is (the user, 2026-10-16). A dialog, full
+// WordPress's media library is (2026-10-16). A dialog, full
 // screen on a mobile. What is picked goes in as its address, an embed.
 const MediaLibrary = ({
   open,

@@ -28,7 +28,7 @@ const { MOVIES } = videos;
 // useLongEditor says whether it is on, its icon, its words, and what it
 // does to the editor's chain. Code is kept as it was written: pasted into a
 // code block, its lines and indentation stay. No colours: they would add to
-// what the page loads (the user, 2026-10-16).
+// what the page loads (2026-10-16).
 const FORMATS = [
   ['bold', BoldIcon, 'composer:editor.bold', (chain) => { return chain.toggleBold(); }],
   ['italic', ItalicIcon, 'composer:editor.italic', (chain) => { return chain.toggleItalic(); }],
@@ -45,7 +45,7 @@ const FORMATS = [
 //
 // `editing` is what useLongEditor gives; `withMedia`, the Photo, GIF, Video
 // and Media buttons, which put one in where the caret is, as the library's
-// Upload does, the same in writing and in editing (the user, 2026-10-16);
+// Upload does, the same in writing and in editing (2026-10-16);
 // the library, what is there already. GIF and Video only where the server
 // takes videos (`canVideo`).
 const EditorToolbar = ({

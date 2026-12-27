@@ -82,7 +82,7 @@ const DetailsFields = ({
 }) => {
   return (
     <>
-      {/* What it is (the user, 2026-12-09). */}
+      {/* What it is (2026-12-09). */}
       <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
         {i18n.t(`${ns}:add.intro`)}
       </Typography>
@@ -119,7 +119,7 @@ const DetailsFields = ({
         row
       />
       {/* A timeline's order, newest first unless it is told from its
-          start (the user, 2026-12-11). */}
+          start (2026-12-11). */}
       {fresh.dated &&
         <TextField
           select
@@ -133,7 +133,7 @@ const DetailsFields = ({
           <MenuItem value="newest">{i18n.t('timelines:order.newest')}</MenuItem>
           <MenuItem value="oldest">{i18n.t('timelines:order.oldest')}</MenuItem>
         </TextField>}
-      {/* What it is made as, above the buttons (the user, 2026-12-09). */}
+      {/* What it is made as, above the buttons (2026-12-09). */}
       <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
         {i18n.t(`${ns}:add.draft`)}
       </Typography>
@@ -266,7 +266,7 @@ const WhenStep = ({
               })}
             </TextField>
             {/* One choice, on or off: a switch, as MUI has it for a
-                setting, easy to flip on a mobile (the user, 2026-12-16).
+                setting, easy to flip on a mobile (2026-12-16).
                 A published timeline has nothing left to publish. */}
             {draft &&
               <FormControlLabel
@@ -389,7 +389,7 @@ AddDialog.propTypes = {
 
 // Record timeline, the header's REC button (roadmap row 220): in steps under
 // a stepper rather than one long form, which put off whoever makes their
-// first (the user, 2026-12-15): what it is, the posts it gathers, then
+// first (2026-12-15): what it is, the posts it gathers, then
 // when, Record or Capture. Back returns with everything kept. Made, its
 // page opens, with its recorder.
 export const RecordDialog = ({
@@ -466,7 +466,7 @@ RecordDialog.propTypes = {
 };
 
 // Record, from a timeline's menu, on one that is there already (roadmap row
-// 220, the user, 2026-12-16): one made by hand, to gather an event's
+// 220, 2026-12-16): one made by hand, to gather an event's
 // posts as it happens, or a recorded one, to Change what it gathers,
 // its fields starting from what it gathers now. The posts, then when;
 // what is in it stays, and what was taken out stays out. Done, the page
@@ -584,7 +584,7 @@ RecordOnDialog.propTypes = {
 
 // Add collection, or Add timeline, first in a profile's tab of them, for
 // whoever may make one there (roadmap row 66): a card of the kind's icon
-// and name, its + the way to a new draft (the user, 2026-12-09); a
+// and name, its + the way to a new draft (2026-12-09); a
 // timeline's, its REC button beside it the way to a recorded one (row 220),
 // where the server records them. The viewer's drafts are in the list
 // under it, first.
@@ -613,8 +613,7 @@ const AddCollection = ({ ns, owner, viewer }) => {
           }}
           action={
             <Stack direction="row" sx={{ alignItems: 'center' }}>
-              {/* Outlined, with REC, as on a camera (the user,
-                  2026-12-16): a button to press, not a status light. */}
+              {/* Outlined, with REC, as on a camera (2026-12-16): a button to press, not a status light. */}
               {records &&
                 <Tooltip title={recordLabel}>
                   <Button

@@ -13,7 +13,7 @@ const useStyles = makeStyles()((theme) => {
   return {
     // The logo as it is drawn: no fill and no border of our own, which
     // showed as a white ring round it on the coloured top bar of a mobile,
-    // through the clear margin a logo's image has (the user, 2026-11-23).
+    // through the clear margin a logo's image has (2026-11-23).
     logo: {
       backgroundColor: 'transparent',
       width: theme.spacing(6),

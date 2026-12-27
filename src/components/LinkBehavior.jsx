@@ -7,7 +7,7 @@ import inAppPath from '../utils/inAppPath';
 // Every link and button with an `href` in the app, by the theme
 // (styles/index.js, MuiLink and MuiButtonBase): to a page of the app, by its
 // own router, so that the app is not loaded again and what plays goes on
-// (the user, 2026-12-19); to anything else, as the browser goes there. A
+// (2026-12-19); to anything else, as the browser goes there. A
 // link that opens a tab of its own, or downloads, is the browser's too.
 // Signing in and out go on loading the page (api/session.js).
 const LinkBehavior = forwardRef(({

@@ -26,7 +26,7 @@ const PERSON_HERE = 'node.actor.person-service.person.v1';
 const PERSON_TYPES = ['registered', 'administrator', 'super-administrator'];
 
 // Whether somebody of viewerType may change a person from one type to
-// another (the user, 2026-10-18). Mirrors MayChangePersonType in
+// another (2026-10-18). Mirrors MayChangePersonType in
 // anahita-libs/constants/person_types.go, which graph-grpc and auth-service
 // both ask: an administrator makes administrators of registered people, and
 // the rest is a super administrator's.

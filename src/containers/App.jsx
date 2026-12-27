@@ -49,7 +49,7 @@ const { LeftMenu } = assets.navs;
 // child's first child, down to four levels. `:not(* + *)` is the first
 // child, said in a way Emotion does not warn of. A page that stands apart
 // from the app bar, with every corner round, marks its top with
-// `data-apart` (a post's page; the user, 2026-12-11).
+// `data-apart` (a post's page; 2026-12-11).
 const FIRST = ':not(* + *):not([data-apart])';
 const FIRST_CARD = [0, 1, 2, 3, 4].map((depth) => {
   return `&${` > ${FIRST}`.repeat(depth)} > .MuiPaper-root${FIRST}`;
@@ -61,7 +61,7 @@ const useStyles = makeStyles()((theme) => {
     root: {
       display: 'flex',
     },
-    // The top bar in the primary colour (the user, 2026-10-26: better than
+    // The top bar in the primary colour (2026-10-26: better than
     // the page's own colour, with the palettes of the colour picker).
     appBar: {
       [theme.breakpoints.up('lg')]: {
@@ -103,7 +103,7 @@ const useStyles = makeStyles()((theme) => {
       // Neither `auto` nor `clip`: the window scrolls, and a box that
       // scrolls here would hold back whatever sticks to the top of it;
       // clipped, Safari lets it jump on a fast scroll (WebKit bug 280316;
-      // the user, 2026-12-24). Nothing is wider than the page.
+      // 2026-12-24). Nothing is wider than the page.
       minWidth: 0,
       // And room for what plays, at the bottom of the screen, while it
       // shows (roadmap row 226).
@@ -129,7 +129,7 @@ const useStyles = makeStyles()((theme) => {
     // maxWidth and gutters take over.
     // The card a page begins with meets the app bar, and its top corners
     // are square, however round the corners are chosen, so the bar does
-    // not cut them (the user, 2026-12-11). The card is the page's first
+    // not cut them (2026-12-11). The card is the page's first
     // child, or the first child of its first child, a few levels down.
     container: {
       [FIRST_CARD]: {
@@ -182,7 +182,7 @@ const App = ({
   const hasComposeButton = isAuthenticated && Boolean(composeTarget);
   // On a mobile, Home, Messages, +, the bell and the viewer are in a bar at
   // the foot of the screen (roadmap row 166), and the top bar keeps the
-  // menu, the logo and the magnifying glass (the user, 2026-12-26). Not
+  // menu, the logo and the magnifying glass (2026-12-26). Not
   // for a visitor on a members-only site, who has only the way in.
   const hasBar = mobile && !isShutOut;
   const hasMessages = isAuthenticated && offers.messages(nodeInfo.metadata);
@@ -291,8 +291,7 @@ const App = ({
           {/* Nothing to search on a members-only site until signed in:
               the search would only be refused. On a mobile the box is a
               magnifying glass at the bar's right, which turns the bar into
-              the box, at its whole width, with a way back (the user,
-              2026-11-07, after Facebook); on the search page it stays so,
+              the box, at its whole width, with a way back (2026-11-07, after Facebook); on the search page it stays so,
               for the search to be changed. */}
           {!isShutOut && (!mobile || searching) &&
             <SearchBox autoFocus={mobile && !onSearchPage} />}

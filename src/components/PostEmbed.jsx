@@ -38,7 +38,7 @@ const Reading = () => {
 
 // A profile here, a person, a group or an event, framed as a page's card
 // is: its cover, who it is, a few lines of what it says of itself, and a
-// way to it (the user, 2026-10-16).
+// way to it (2026-10-16).
 const Profile = ({ url, alias }) => {
   const { actor, failed } = useProfile(alias);
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 // The picture alone over the whole screen, on a desktop, by the browser's
-// own full-screen mode (asked for by the user on 2026-12-06, row 197): the
+// own full-screen mode (asked for on 2026-12-06, row 197): the
 // pane that holds it is what goes full screen, so the arrows and the zoom
 // over it go too. Esc, the browser's own, comes back.
 //

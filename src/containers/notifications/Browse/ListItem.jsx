@@ -50,7 +50,7 @@ const NotificationListItem = ({
   const [anchorEl, setAnchorEl] = useState(null);
   // On a mobile, + Follow back and Reply are on the line of its time, where
   // there is room, and not at the row's end, which leaves the words two or
-  // three to a line (the user, 2026-12-13).
+  // three to a line (2026-12-13).
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const subject = item.subject || {};
   const target = item.target || {};
@@ -92,8 +92,7 @@ const NotificationListItem = ({
         secondaryAction={
           <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
             {/* + Follow back or Reply, small, at the row's end, so that
-                the row is as high as one with no button (the user,
-                2026-12-13). */}
+                the row is as high as one with no button (2026-12-13). */}
             {!mobile && <NotificationActions item={item} onActed={handleOpen} at="end" />}
             <Badge
               color="primary"
@@ -155,7 +154,7 @@ const NotificationListItem = ({
       >
         {/* In the popup, 40 pixels, MUI's own Avatar size, as in a card
           or a dialog; on the Notifications page, in the main column, 48,
-          as a profile's photo is elsewhere there (the user, 2026-12-13). */}
+          as a profile's photo is elsewhere there (2026-12-13). */}
         <ListItemAvatar
           sx={{
             minWidth: compact ? 56 : 64,
@@ -243,7 +242,7 @@ const NotificationListItem = ({
         // paragraph.
           slotProps={{
             // Two lines at most, so that a long one is as high as the
-            // rest (the user, 2026-12-13).
+            // rest (2026-12-13).
             primary: {
               sx: {
                 display: '-webkit-box',

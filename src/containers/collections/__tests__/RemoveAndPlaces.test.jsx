@@ -39,7 +39,7 @@ describe('whose collections Add to collection lists', () => {
   });
 
   // The channels and groups the viewer looks after were out of reach: a
-  // timeline on a channel could not be added to (the user, 2026-12-12).
+  // timeline on a channel could not be added to (2026-12-12).
   it('is then the channels, groups and events the viewer looks after, by name, where they may make that kind', () => {
     const tycho = {
       id: 60, name: 'Tycho Station Notices', type: 'node.actor.actor-service.channel.v1', authorized: { composers: ['timeline'] },

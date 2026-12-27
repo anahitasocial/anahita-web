@@ -92,7 +92,7 @@ const OAuthClients = ({
         }
         subheader={i18n.t('settings:oauthClients.cDescription')}
         // Adding is the header's +, as on the other lists, so it is there
-        // without scrolling past a long list (the user, 2026-12-05).
+        // without scrolling past a long list (2026-12-05).
         action={canAdd &&
           <Tooltip title={i18n.t('settings:oauthClients.actions.add')}>
             <IconButton

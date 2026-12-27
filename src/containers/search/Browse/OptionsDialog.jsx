@@ -38,7 +38,7 @@ const SCOPES = [SCOPE.ALL, SCOPE.POSTS, SCOPE.MEDIA, SCOPE.ACTORS, SCOPE.FEEDS];
 // third of the screen above the results. Full screen on a mobile. What is
 // changed here is the search only on Done; Cancel leaves it as it was. What
 // is searched among is here too, a select, and not tabs over the results,
-// whose counts cost a search of their own for each (the user, 2026-12-11).
+// whose counts cost a search of their own for each (2026-12-11).
 // On a desktop the bar has Show, Sort by and the distance, and this dialog,
 // "More options", only the choices for "Most relevant".
 // "Adjust ranking algorithm" is a step of its own, the weights (WeightsDialog), in this

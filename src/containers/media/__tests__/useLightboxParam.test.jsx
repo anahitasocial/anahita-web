@@ -6,7 +6,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 
 import useLightboxParam, { pageOf } from '../useLightboxParam';
 
-// The post open in the lightbox, in the address (the user, 2026-12-11).
+// The post open in the lightbox, in the address (2026-12-11).
 describe('useLightboxParam', () => {
   let box;
   let root;
@@ -76,7 +76,7 @@ describe('useLightboxParam', () => {
   });
 });
 
-// THE RULE THIS GUARDS (the user, 2026-12-17): opening, stepping and
+// THE RULE THIS GUARDS (2026-12-17): opening, stepping and
 // closing the light box over a list leaves the reader where they were in
 // it; the routes take the page to its top only when the page changes.
 describe('pageOf', () => {

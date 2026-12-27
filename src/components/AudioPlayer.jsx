@@ -74,7 +74,7 @@ export const Waveform = ({ drawn, played, color = 'primary' }) => {
             component="rect"
             // eslint-disable-next-line react/no-array-index-key
             key={i}
-            // Thin and close together (the user, 2026-12-19): each bar 60
+            // Thin and close together (2026-12-19): each bar 60
             // per cent of its step.
             x={i * 2 + 0.4}
             y={(WAVE_HEIGHT - height) / 2}
@@ -131,7 +131,7 @@ const AudioPlayer = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState((current && current.duration) || 0);
-  // The player's own settings, behind its cog (the user, 2026-11-29): the
+  // The player's own settings, behind its cog (2026-11-29): the
   // speed, for every sound.
   const [settingsAt, setSettingsAt] = useState(null);
   const [speed, setSpeed] = useState(audioPlayer.speed);
@@ -311,8 +311,7 @@ const AudioPlayer = ({
           {view.isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
         </IconButton>
       </Box>
-      {/* The waveform is centred on the play button (the user,
-          2026-11-29); its times hang under it, and take no part in
+      {/* The waveform is centred on the play button (2026-11-29); its times hang under it, and take no part in
           centring it. */}
       <Box sx={{ flexGrow: 1, minWidth: 0, position: 'relative' }}>
         <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
@@ -477,7 +476,7 @@ const AudioPlayer = ({
           src={coverImage}
           alt=""
           loading="lazy"
-          // Wide, as an article's cover is (the user, 2026-12-19): a square
+          // Wide, as an article's cover is (2026-12-19): a square
           // picture is cut to its middle.
           sx={{
             display: 'block', width: '100%', aspectRatio: '1.91 / 1', objectFit: 'cover', mb: 1,

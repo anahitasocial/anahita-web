@@ -52,7 +52,7 @@ const Conversation = ({ node, drawReply }) => {
   return (
     <Box>
       {/* A thin rule between one conversation and the next: the line joins
-          only within one (after Threads, the user, 2026-11-07). */}
+          only within one (after Threads, 2026-11-07). */}
       <Divider sx={{ mt: 1 }} />
       {drawn.map((each, index) => {
         const next = steps[index];

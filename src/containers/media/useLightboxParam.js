@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 // `&photo=2` where it shows a photo of the post after its first. Who opens
 // an address with one sees the lightbox open on that post, as its sender
 // did; opening, stepping and closing it change the address, without a step
-// in the history, as a view does (useViewParam.js; the user, 2026-12-11).
+// in the history, as a view does (useViewParam.js; 2026-12-11).
 //
 // `enabled` is false for what is shown over a page, in a dialog, whose
 // address is the page's: there which post is open is kept here alone.
@@ -15,7 +15,7 @@ export const PHOTO_PARAM = 'photo';
 // The page an address shows, without the light box open over it: opening,
 // stepping and closing it change the address, and must not take the page
 // back to its top, where the reader would lose their place in a long list
-// (routes/index.jsx; the user, 2026-12-17).
+// (routes/index.jsx; 2026-12-17).
 export const pageOf = (pathname, search) => {
   const params = new URLSearchParams(search || '');
   params.delete(LIGHTBOX_PARAM);

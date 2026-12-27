@@ -63,7 +63,7 @@ const distanceOf = (touches) => {
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 };
 
-// The lightbox on a mobile (the user, 2026-11-22): the picture has the
+// The lightbox on a mobile (2026-11-22): the picture has the
 // whole screen, on black. Over it, a bar with the way out and which picture
 // this is, and at the bottom the writer, the words and the post's buttons.
 // A tap hides them, to see the picture alone, and brings them back.
@@ -74,7 +74,7 @@ const distanceOf = (touches) => {
 // gesture closes it.
 //
 // Reply opens the post's replies in a sheet over the picture, to be read and
-// answered without leaving it (the user, 2026-11-22); pulled down, tapped
+// answered without leaving it (2026-11-22); pulled down, tapped
 // above or gone back from, it closes, and the picture is as it was. Its
 // locations and what cites it are on the post's own page. On a wider screen
 // the lightbox keeps its side panel (Default.jsx).
@@ -122,7 +122,7 @@ const Immersive = ({
   const [isSheetOpen, setIsSheetOpen] = useSheet(medium.id);
   // A playlist's Up next (roadmap row 245): its list open under the video
   // when it starts, the post's words and actions out of the way, until ✕
-  // folds it to a line in the bar (the user, 2026-12-24).
+  // folds it to a line in the bar (2026-12-24).
   const list = usePlaylist();
   const isListOpen = Boolean(list) && !list.folded;
 
@@ -373,7 +373,7 @@ const Immersive = ({
                 sx={{ flexShrink: 0, opacity: 0.8 }}
               />
               {/* The post's own page, at the end of its writer's line, for
-                  guests too (the user, 2026-12-14). */}
+                  guests too (2026-12-14). */}
               <ViewPostButton post={medium} sx={{ ml: 'auto', flexShrink: 0 }} />
             </Box>
             {hasWords &&

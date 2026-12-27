@@ -23,7 +23,7 @@ const photo = (id, files, download) => {
   };
 };
 
-// THE RULE THIS GUARDS (the user, 2026-12-08): Download is in a post's
+// THE RULE THIS GUARDS (2026-12-08): Download is in a post's
 // menu wherever the post is, for whoever the server says may download it;
 // one press for one file, and a list of the photos for a post of several.
 describe('Download in a post\'s menu', () => {

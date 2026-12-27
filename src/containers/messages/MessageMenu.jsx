@@ -20,8 +20,7 @@ import EmojiPicker from '../../components/EmojiPicker';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import i18n from '../../languages';
 
-// The reactions a tap away, as messaging apps have them (the user,
-// 2026-12-26); any other from the picker behind +.
+// The reactions a tap away, as messaging apps have them (2026-12-26); any other from the picker behind +.
 export const QUICK = ['❤️', '👍', '😂', '👀', '😭'];
 
 // What can be done with a message, opened by tapping it: when it was sent,

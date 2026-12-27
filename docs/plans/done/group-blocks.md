@@ -5,10 +5,10 @@ the web app could not tell from a post whether the viewer runs the group it
 is in, so the services now answer it with each post and reply
 (`authorized.block_from_owner`, `permissions.CanBlockFromOwner`), for the
 group's administrators, and for site administrators on the post's own page
-only (the user, 2026-10-15: they may change any post, but not from feeds and
+only (2026-10-15: they may change any post, but not from feeds and
 lists). Events have it as groups do.
 
-Decided by the user on 2026-10-15, while finishing item 44
+Decided on 2026-10-15, while finishing item 44
 ([hiding-replies-across-servers.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/hiding-replies-across-servers.md)):
 a person's block does not reach the groups they administer, because that
 "will really complicate things". A group blocks somebody in its own right,

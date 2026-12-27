@@ -117,7 +117,7 @@ const ReplyItem = ({
           {context}
         </Typography>}
       {/* On a mobile, a step around the picture, not two: the words have
-          the room (the user, 2026-11-07, after Threads). */}
+          the room (2026-11-07, after Threads). */}
       <Box sx={{
         display: 'flex', alignItems: 'flex-start', gap: EDGE, px: EDGE, pt: context ? 1 : 2, pb: 1,
       }}

@@ -42,7 +42,7 @@ export const SECTIONS = {
   // Other networks: the fediverse, by ActivityPub, and Bluesky. One tab
   // for both, since to whoever sets them they are one question: where
   // else am I, and what of mine goes there. Called Federated, which both
-  // are (the user, 2026-11-23: "Fediverse" is ActivityPub's alone); the
+  // are (2026-11-23: "Fediverse" is ActivityPub's alone); the
   // key and the address stay, so that links to it keep working.
   FEDIVERSE: 'fediverse',
   // What the person is told about (roadmap row 97). Their own.
@@ -51,7 +51,7 @@ export const SECTIONS = {
   // 122, phase 2). Their own.
   CONTENT: 'content',
   // Their data, out and in: the download, and bringing their lists in
-  // (roadmap row 124). "Your data", the user's word (2026-11-08), where
+  // (roadmap row 124). "Your data", our word (2026-11-08), where
   // Mastodon says "Import and export".
   DATA: 'data',
   // What the server's administrators decided about them, and appealing

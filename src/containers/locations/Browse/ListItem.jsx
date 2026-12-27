@@ -45,10 +45,10 @@ const LocationsListItem = ({
           </Avatar>
         </ListItemAvatar>
         {/* One line each, cut short, so that every row is as tall as the
-            next (the user, 2026-12-07); the whole address is on the location's
+            next (2026-12-07); the whole address is on the location's
             page, not in a tooltip of the browser's, which covered the card
             and reached nobody on a touch screen or with a screen reader
-            (the user, 2026-12-14). */}
+            (2026-12-14). */}
         <ListItemText
           primary={location.name}
           secondary={detail ?

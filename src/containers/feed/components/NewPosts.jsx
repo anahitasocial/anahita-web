@@ -10,7 +10,7 @@ import NewIcon from '@mui/icons-material/ArrowUpward';
 import i18n from '../../../languages';
 
 // How long it stays, in milliseconds: long enough to press it, short
-// enough not to sit over the posts being read (the user, 2026-12-14).
+// enough not to sit over the posts being read (2026-12-14).
 export const SHOWN_FOR = 5000;
 
 // Says that there are new posts above, to somebody reading further down,

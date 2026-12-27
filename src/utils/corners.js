@@ -14,7 +14,7 @@ export const CORNER_RADII = {
 export const MAX_CORNER = CORNER_RADII.xl;
 
 // The site's own corners, in pixels, for whoever has not chosen theirs: the
-// app's own to say, set when it is built (the user, 2026-11-21: a matter of
+// app's own to say, set when it is built (2026-11-21: a matter of
 // how it looks, not of the server). REACT_APP_CORNER_RADIUS on a wider
 // screen, sm unless set; REACT_APP_CORNER_RADIUS_MOBILE below 600 pixels,
 // md unless set. A name it does not know is the default.

@@ -24,7 +24,7 @@ describe('an auto-generated timeline\'s times', () => {
     expect(timesProblem('2026-12-01T09:00', '2027-01-01T09:00', now)).toBe('');
   });
 
-  // THE RULE THIS GUARDS (the user, 2026-12-16): a capture may start
+  // THE RULE THIS GUARDS (2026-12-16): a capture may start
   // years back, every coffee since 2010.
   it('start as far back as one likes', () => {
     expect(timesProblem('2010-01-01T08:00', '', now)).toBe('');

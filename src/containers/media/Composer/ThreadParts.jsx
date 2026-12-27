@@ -30,8 +30,7 @@ export {
 // With `writer`, as in the composer on a desktop, each note has the
 // writer's small picture in the column under theirs on the first, and one
 // line runs down through them to "Add to thread", as a thread is shown in
-// its replies (ReplyItem.jsx) and as Threads writes one (the user,
-// 2026-11-08).
+// its replies (ReplyItem.jsx) and as Threads writes one (2026-11-08).
 const ThreadParts = ({
   parts,
   onChange,
@@ -101,7 +100,7 @@ const ThreadParts = ({
       {parts.length + 1 < max && !writer &&
         <Box sx={{ mt: 1 }}>
           {/* 8 px to the left, so that the plus, not the button's own
-              padding, lines up with the words above (the user, 2026-11-08). */}
+              padding, lines up with the words above (2026-11-08). */}
           <Button
             size="small"
             startIcon={<AddIcon />}

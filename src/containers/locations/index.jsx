@@ -90,7 +90,7 @@ const useWhereIAm = (wanted) => {
   return [where, () => { setAttempt(attempt + 1); }];
 };
 
-// The Locations page (the user, 2026-10-17): what is trending, with how
+// The Locations page (2026-10-17): what is trending, with how
 // many profiles used each and over what span of time; the locations
 // nearest the viewer; and all of them, A to Z, to search. Popular and
 // Recent were dropped, as on the Hashtags page.

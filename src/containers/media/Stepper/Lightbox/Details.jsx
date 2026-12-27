@@ -55,8 +55,7 @@ const TABS = {
 //
 // `part` draws one half alone: `post`, the post and the arrows, or `about`,
 // the tabs. A post with no picture on a wide screen has the two in columns
-// of their own, as a photo has its picture and the rest (the user,
-// 2026-12-08): what is said about a post is always on the right.
+// of their own, as a photo has its picture and the rest (2026-12-08): what is said about a post is always on the right.
 const Details = ({
   classes,
   medium,
@@ -127,7 +126,7 @@ const Details = ({
             </>
           }
           // The post's own page, in its top corner, beside the menu, and
-          // alone for guests, who have none (the user, 2026-12-14).
+          // alone for guests, who have none (2026-12-14).
           action={
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <ViewPostButton post={medium} />

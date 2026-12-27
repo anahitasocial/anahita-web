@@ -14,7 +14,7 @@ dependencies.*
 
 ## Context
 
-Asked for by the user on 2026-12-12: a visualiser of the data on an
+Asked for on 2026-12-12: a visualiser of the data on an
 Anahita server, charts, numbers and the nodes and edges themselves, to
 show how Anahita holds what it holds: everything is a node or an edge.
 From live data, not made-up data, and for administrators and super
@@ -32,12 +32,11 @@ administrators.
 
 ## Decisions
 
-1. **Administrators and super administrators only** (the user,
-   2026-12-12): a tab in Administration, `/admin/graph`, with the same
+1. **Administrators and super administrators only** (2026-12-12): a tab in Administration, `/admin/graph`, with the same
    rule as the tabs there (`utils.node.isAdmin`), and the endpoint
    refuses everybody else. No setting to turn it on: it is a page of
    Administration like the others.
-2. **Profiles and follows only** (the user, 2026-12-12): the nodes are
+2. **Profiles and follows only** (2026-12-12): the nodes are
    the public profiles, people, groups, events and channels, here and on
    other servers, and the edges are the follows among them. No posts,
    likes, citations or tags; never blocks, mutes or reports, nor what is
@@ -63,7 +62,7 @@ administrators.
 6. **Charts:** how many profiles of each kind (a bar each), how many
    from this server and from others, how many follows, and new profiles
    and follows by the month for the last twelve. Months, not days, as row 171 counts.
-7. **The social graph is the point** (the user, 2026-12-12): profiles,
+7. **The social graph is the point** (2026-12-12): profiles,
    from here and elsewhere, and the follows among them, drawn whole. Dots and lines only, nothing
    more about them. A capture of it, banu.io's included, may be posted:
    that is what it is for.

@@ -41,7 +41,7 @@ const Alerts = ({
           }}
           severity={alert.severity}
           // A post just made: View goes to it, wherever the feed it went
-          // to is scrolled (the user, 2026-10-28).
+          // to is scrolled (2026-10-28).
           action={alert.link ?
             <Button
               color="inherit"

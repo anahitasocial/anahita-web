@@ -21,7 +21,7 @@ import i18n from '../../../languages';
 const NAMESPACES = { article: 'articles', topic: 'topics' };
 
 // One's drafts on this profile, articles and topics still being written,
-// to take up again or to throw away (the user, 2026-10-16). Kept on the
+// to take up again or to throw away (2026-10-16). Kept on the
 // server, so they are there on any device; seen by nobody else. On a
 // mobile, where the header has no room for both, Save draft is the menu's
 // first item (`onSave`), and Drafts says its name rather than being an icon

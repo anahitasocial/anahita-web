@@ -14,7 +14,7 @@ import i18n from '../../../languages';
 // its count, what is said of a split, and the line that joins the notes of
 // a thread.
 
-// How much room is left, as Bluesky counts it down (the user, 2026-11-08):
+// How much room is left, as Bluesky counts it down (2026-11-08):
 // what is left, then a ring that fills. Ink as it fills; the error's past
 // the limit, where the post cannot go.
 export const CharacterCount = ({ length, limit }) => {
@@ -127,7 +127,7 @@ SplitWords.propTypes = {
 };
 
 // The words of a note in the composer: 15 px, as Threads writes them, a
-// step under MUI's 16 (the user, 2026-11-08); but 16 on a touch screen,
+// step under MUI's 16 (2026-11-08); but 16 on a touch screen,
 // where Safari zooms the page into any field smaller as it is focused, and
 // the composer opened wider than the screen.
 export const WORDS = {
@@ -136,8 +136,7 @@ export const WORDS = {
 };
 
 // Above a note's words in the composer: its writer's name, and, in a thread,
-// where it is in it, "2/3", as Threads writes a thread (the user,
-// 2026-11-08).
+// where it is in it, "2/3", as Threads writes a thread (2026-11-08).
 export const NoteHead = ({ name, number = 0, count = 0 }) => {
   return (
     <Box sx={{

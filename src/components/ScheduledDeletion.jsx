@@ -9,7 +9,7 @@ import deletion, { graceDays } from '../utils/deletion';
 import i18n from '../languages';
 
 // "Scheduled for deletion · 27 days left", on a profile that was deleted and
-// is not yet purged (the user, 2026-10-18). Its followers and administrators
+// is not yet purged (2026-10-18). Its followers and administrators
 // still find it, in their lists and on its page, and an administrator can
 // restore it from its settings until then. Nothing when it is not scheduled.
 const ScheduledDeletion = ({ actor, sx = {} }) => {

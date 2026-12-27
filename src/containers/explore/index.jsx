@@ -32,7 +32,7 @@ const Channels = ActorsBrowse('channels');
 // shown: nothing empty is shown to somebody deciding whether to join. For
 // somebody signed in, profiles they follow are left out (`mine`), so a tab
 // of only those is not shown either. Only profiles and events filled in
-// are listed (`explore`, the user, 2026-11-30): a picture, and words about
+// are listed (`explore`, 2026-11-30): a picture, and words about
 // them, and followers for a profile here.
 const PROBES = {
   posts: () => { return api.customFeeds.peek({ feed: api.customFeeds.EXPLORE, limit: 1 }); },
@@ -51,7 +51,7 @@ const PROBES = {
   locations: () => { return api.locations.trending({ limit: 1 }); },
 };
 
-// Explore (roadmap row 185, the user, 2026-11-29; 16 pixels under its tabs): what there is on the
+// Explore (roadmap row 185, 2026-11-29; 16 pixels under its tabs): what there is on the
 // site, for somebody deciding whether to join, pictures first. A page of
 // its own, with no search box (search is in the app bar); its tabs Posts,
 // People, Groups, Events, Channels, Hashtags and Locations, each shown only
@@ -60,11 +60,11 @@ const PROBES = {
 //
 // Posts is what people who chose to be discovered wrote, here and on other
 // servers, as every feed holds them, once others answered it, newest first
-// and never ranked; with no line to say so (the user, 2026-11-30).
+// and never ranked; with no line to say so (2026-11-30).
 //
 // On a wide screen it is seen in columns, the tabs above, or in one column
 // with the tabs beside it, as Home is: chosen here, and kept apart from
-// Home's choice (the user, 2026-12-12).
+// Home's choice (2026-12-12).
 // What a visitor may see is the site's to say (SITE_READ_ACCESS), as on
 // each list's own page.
 const Explore = () => {
@@ -131,10 +131,10 @@ const Explore = () => {
   );
 
   // For somebody signed in, Explore is what they have not found yet: nobody
-  // and nothing they follow, and not themselves (the user, 2026-11-30). The
+  // and nothing they follow, and not themselves (2026-11-30). The
   // People page and search keep everybody. People and groups from here and
   // from other servers in one list, those here first; events are in time
-  // order, wherever they are held (the user, 2026-12-12).
+  // order, wherever they are held (2026-12-12).
   const list = (
     <>
       {tab === 'posts' &&

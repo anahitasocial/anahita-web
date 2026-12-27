@@ -13,7 +13,7 @@ formatted by `en`, which `Intl` reads as American; in other places `en-GB`
 is written in (`src/utils/events.js`, `src/utils/exports.js`,
 `src/components/EventDateTile.jsx`).
 
-The user asked on 2026-10-17 for English for Canada as the base and the
+We asked on 2026-10-17 for English for Canada as the base and the
 default, American English and Quebec French as layers, and French from
 France as the French base. Rows 86 to 89 (German, Spanish, Portuguese, and
 a test that every language has every string) come after this one and need
@@ -21,7 +21,7 @@ it: it makes the languages a set the browser chooses from.
 
 ## Decisions
 
-Settled with the user on 2026-10-17:
+Settled on 2026-10-17:
 
 - **`en-CA` is the base and the default.** Today's strings are British, and
   Canadian already except for *recognise* (two strings).

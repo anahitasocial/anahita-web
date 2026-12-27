@@ -27,7 +27,7 @@ const NOBODY = [];
 // sends on Enter, on a touch screen too, with Shift and Enter for a new
 // line, as a reply does (AGENTS.md, The interface, rule 10). Unlike a
 // reply, it has a send button inside the line, at its end, as every app
-// for messages has (the user, 2026-12-26), quiet until there is something
+// for messages has (2026-12-26), quiet until there is something
 // to send. How much is left shows only near the end, beside it, so nothing
 // below it moves.
 //
@@ -37,7 +37,7 @@ const NOBODY = [];
 // Answering a message (`reply`), who wrote it and a line of it show over
 // the line, with a way to stop. On a desktop, an emoji button beside send
 // opens standard emojis to put in where the caret is; a mobile has its
-// keyboard's (the user, 2026-12-26).
+// keyboard's (2026-12-26).
 const Composer = ({
   onSend,
   autoFocus = false,

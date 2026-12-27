@@ -203,7 +203,7 @@ const RuleList = ({
         }
         subheader={t('cDescription')}
         // Adding is the header's +, as on the other lists, so it is there
-        // without scrolling past a long list (the user, 2026-12-05).
+        // without scrolling past a long list (2026-12-05).
         action={
           <Tooltip title={t('open')}>
             <IconButton

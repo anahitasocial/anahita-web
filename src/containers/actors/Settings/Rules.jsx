@@ -24,7 +24,7 @@ import i18n from '../../../languages';
 import ActorType from '../../../proptypes/Actor';
 import SiteRulesDialog from '../../rules/SiteRulesDialog';
 
-// At most ten, so that every one is read (the user, 2026-10-19), and the
+// At most ten, so that every one is read (2026-10-19), and the
 // lengths the server takes.
 const MAX = 10;
 const TITLE_MAX = 100;

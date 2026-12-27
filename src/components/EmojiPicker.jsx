@@ -59,7 +59,7 @@ const load = () => {
 };
 
 // Standard emojis to pick one from, by group or by name, in a small
-// popover under what opened it (the user, 2026-12-26): no emojis of a
+// popover under what opened it (2026-12-26): no emojis of a
 // server's own. Names are Unicode's, in English, for searching.
 const EmojiPicker = ({
   anchorEl, open, onClose, onPick,

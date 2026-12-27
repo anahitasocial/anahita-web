@@ -1,6 +1,6 @@
 # Recorded timelines
 
-*Roadmap row 220, planned 2026-12-15 by the user, done 2026-12-16. It reshapes the
+*Roadmap row 220, planned 2026-12-15 by us, done 2026-12-16. It reshapes the
 auto-generated timelines of row 203 and their recording, row 206 (the
 services' [plan](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/generated-timelines.md)).
 See the [roadmap](../roadmap.md) for order and dependencies.*
@@ -35,24 +35,23 @@ Done 2026-12-16 (UTC), in both repositories. As built:
    a recording can begin empty.
 4. **The recorder's Record** reads the page again after it gathers, so
    what came in at once is seen.
-5. **No limit on how far back a start may be** (the user, 2026-12-16):
+5. **No limit on how far back a start may be** (2026-12-16):
    Record starts now, and Capture, gathered once, reads its window only
    until it finds more than 100 posts. `CURATION_RECORDING_BACK_DAYS`
    was built, then taken out before release.
-6. **Posts by** (the user, 2026-12-16, "every time I had a coffee"): a
+6. **Posts by** (2026-12-16, "every time I had a coffee"): a
    custom feed's `filters.authors`, which always narrows, whoever wrote
    the post wherever it was posted, in Record timeline's Posts step and in
    the custom feed form; **You** offered before anything is typed.
-7. **Record on a timeline that is there** (the user, 2026-12-16, an
+7. **Record on a timeline that is there** (2026-12-16, an
    event's posts gathered as it happens): **Record** in a timeline's ⋮, on
    a draft or a published one, one made by hand too, or **Change what it
    gathers** on a recorded one, starting from what it gathers now
    (`POST /timelines/:id/recording` with `generate`). What is in it stays,
    and what was taken out stays out; **Publish when done** a draft's alone.
 8. **Switches** for single on and off choices, as MUI has them for
-   settings on a mobile; lists keep their checkboxes (the user,
-   2026-12-16).
-9. **The profile's own, and what is public** (the user, 2026-12-16):
+   settings on a mobile; lists keep their checkboxes (2026-12-16).
+9. **The profile's own, and what is public** (2026-12-16):
    terms gather any post on the timeline's own profile, whoever may see
    it, so a private group's or event's timeline holds its own private
    posts; others' only when the post and the profile it is on are both
@@ -70,7 +69,7 @@ opened, a Bluesky post once somebody here follows its author, a server
 catching up. A timeline of a past event that keeps looking for a few days
 gathers those too.
 
-## Decided by the user
+## Decided by us
 
 1. **Record replaces Auto-generate.** The dialog has no checkbox; filling in
    the posts to gather is the choice, and the main button then reads
@@ -85,7 +84,7 @@ gathers those too.
 5. **What is gathered right away shows at once,** and it keeps recording
    until its days are up (2026-12-15).
 
-## Recommended, and agreed by the user
+## Recommended, and agreed by us
 
 1. **An optional end,** empty by default. Empty, it records forward from
    the start. In the past, nothing after it is added, and Record keeps
@@ -108,12 +107,12 @@ gathers those too.
 
 ### The dialog
 
-Two ways in, from the Timelines tab's header (the user, 2026-12-16): its
+Two ways in, from the Timelines tab's header (2026-12-16): its
 **+** asks for the details alone and **Create** makes an empty timeline;
 an outlined **REC** button beside it, with a red ring and dot, **Record
 timeline**, walks three steps under a
 stepper, rather than one long form, which put off whoever makes their
-first (the user, 2026-12-15):
+first (2026-12-15):
 
 1. **Details:** title, description, who can see it, order.
 2. **Posts:** hashtags, locations and kinds of post (the custom feed

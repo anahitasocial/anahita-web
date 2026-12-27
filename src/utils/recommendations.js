@@ -173,7 +173,7 @@ const weightKey = (reason = '') => {
 };
 
 // The reasons somebody may weigh for themselves: the five that change
-// most what is suggested (the user, 2026-12-12, "only keep the ones that
+// most what is suggested (2026-12-12, "only keep the ones that
 // make a major difference"). The rest, in photos together, an invitation,
 // a group hosting an event, being cited by others, followed lately or
 // featured, add a little or seldom, and count at the server's own weights.

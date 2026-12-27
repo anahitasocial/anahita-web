@@ -1,6 +1,6 @@
 # A long note on Bluesky: held to 300
 
-*Roadmap row 224, raised by the user on 2026-12-16 and done the same day,
+*Roadmap row 224, raised on 2026-12-16 and done the same day,
 then designed again that night. It follows row 179, where the web app
 holds a note going to Bluesky to 300 characters, and row 219, Bluesky post
 edits. See the [roadmap](../roadmap.md) for order and dependencies.*
@@ -34,7 +34,7 @@ on `main` after v1.12.1, the services in v1.18.1. As built:
    `profileId`), each profile's answer remembered.
 3. **Splitting is the writer's**, in the composer, where they choose where
    each note ends ("Split into a thread"). The server never splits a post
-   (the user, 2026-12-16).
+   (2026-12-16).
 4. **The services refuse** a note, a reply, a thread's notes, or the words
    of a photo, video or audio post longer than 300 on a profile with a
    Bluesky account connected and working, a person's or a channel's,
@@ -57,7 +57,7 @@ on `main` after v1.12.1, the services in v1.18.1. As built:
    post to Bluesky as a thread of its own, split at a paragraph, a sentence
    or a space, each part remembered in `atproto_sent.part`. A note posted
    as the anahita channel, whose Bluesky account the composer had not asked
-   about, went there in four parts, formatted by the server. The user
+   about, went there in four parts, formatted by the server. We
    decided that night that the writer splits, in the composer, and the
    services hold a connected profile to 300. v1.18.1 takes the split out;
    migration `20261216000006_atproto_sent_parts_dropped` drops `part` and
@@ -65,7 +65,7 @@ on `main` after v1.12.1, the services in v1.18.1. As built:
 2. **The limit is asked, not kept on the profile.** Keeping it on the
    profile's node would have changed the graph's protocol and every
    service's API reference; keeping it in Valkey would have made a cache
-   hold the rule. The user chose to ask atproto-service, as the composer
+   hold the rule. We chose to ask atproto-service, as the composer
    does.
 3. **Seen on the dev stack** with a stand-in channel, Ceres Station, whose
    Bluesky account was on a `.test` server: a long note, an edit, a

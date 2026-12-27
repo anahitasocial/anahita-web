@@ -1,6 +1,6 @@
 // A list of more than three is numbered, so that an item can be pointed to
 // by its number ("that breaks rule 4"); three or fewer read at a glance
-// (the user, 2026-10-19).
+// (2026-10-19).
 export const NUMBERED_FROM = 4;
 
 export const isNumbered = (items) => {

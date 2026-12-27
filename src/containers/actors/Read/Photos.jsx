@@ -22,12 +22,12 @@ import GadgetHeader from '../../../components/GadgetHeader';
 
 const { getURL } = utils.node;
 
-// How many: nine, three rows of three in the Grid (the user, 2026-12-13).
+// How many: nine, three rows of three in the Grid (2026-12-13).
 const SHOWN = 9;
 
 // Carousel or Grid, the card's own choice, kept in the browser; the
 // carousel until one is made. No masonry, which looks odd in a narrow card
-// (the user, 2026-12-13).
+// (2026-12-13).
 const VIEWS = [CAROUSEL, GRID];
 const KEY = 'profilePhotos.view';
 
@@ -42,10 +42,10 @@ const remembered = () => {
 
 // The profile's latest photos, beside its posts, between About and
 // Locations: a photo says at a glance who somebody is and what they care
-// about (the user, 2026-10-28). Each post by its first image, and each
+// about (2026-10-28). Each post by its first image, and each
 // opens its post; See all opens the Photos tab. In its header, as on a
 // post of several photos, Carousel and Grid, then Slide show, the nine
-// one after another, full screen (the user, 2026-12-13). Only its own, not those it
+// one after another, full screen (2026-12-13). Only its own, not those it
 // is tagged in (Tagged), and nothing at all where it has none.
 const ActorPhotos = ({ actor, onSeeAll }) => {
   const navigate = useNavigate();

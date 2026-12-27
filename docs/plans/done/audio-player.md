@@ -5,7 +5,7 @@ and square, its recordings listed under it, each with its own picture,
 and one player at the bottom of the screen that goes on playing while
 somebody moves from page to page. And what happens to a file after it is
 sent, said as it happens, never a wait that looks the same whether work
-is going on or not. Raised by the user on 2026-12-19, with screenshots
+is going on or not. Raised on 2026-12-19, with screenshots
 of music players as references, after posting an album of seven
 MP3s that took over two minutes to be made with only a spinning bar to
 show for it.
@@ -32,10 +32,10 @@ show for it.
 
 ## Decided
 
-Settled with the user on 2026-12-19.
+Settled on 2026-12-19.
 
 1. **The album's cover image** is wide (1.91 : 1, as an article's cover;
-   the user, 2026-12-19, after seeing it square) and full width across
+   2026-12-19, after we saw it square) and full width across
    the top of its card and its page, with no play button on it, the
    player's being right under it; under it, how many recordings and how long, then the
    list. The same on a mobile and a desktop. "Cover image", never
@@ -88,7 +88,7 @@ Settled with the user on 2026-12-19.
 | --- | --- | --- |
 | 1. The services | ✅ | 2026-12-19, services d2f9dbbb: each recording's art as `recordings[].cover` (`cover-N.jpg`), `progress` from ffmpeg's report with `waiting` and `stalled`, Bluesky's video and the card for an album's first recording alone: three 8-minute recordings made in about 43 seconds |
 | 2. The progress | ✅ | 2026-12-19: the card at the head of the home feed, the + button's ring, the earlier uploads' list (an album one row) and a reply's video, each on a bar that fills; tried on the development stack at both sizes |
-| 3. The cover image and the list | ✅ | 2026-12-19: the cover image wide (made so the same day, at the user's word, after square) and full width above the player, no button of its own (the player's is under it, not said twice); "3 recordings · 24:00"; each recording's picture in the list and behind the play button while it plays. Tried on the development stack at both sizes |
+| 3. The cover image and the list | ✅ | 2026-12-19: the cover image wide (made so the same day, after square) and full width above the player, no button of its own (the player's is under it, not said twice); "3 recordings · 24:00"; each recording's picture in the list and behind the play button while it plays. Tried on the development stack at both sizes |
 | 4. The player at the bottom | ✅ | 2026-12-19: one player for the app round the routes, the bar at desktop and mobile sizes, cards and pages playing through it, the device's own buttons; the logo leads home within the app. Tried on the development stack: played from an album's page, went on playing to Home, Next from the bar, the card in the feed marking it, ✕ closing it |
 
 Planned and done 2026-12-19.

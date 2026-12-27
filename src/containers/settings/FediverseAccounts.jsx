@@ -204,7 +204,7 @@ const FediverseAccounts = ({
         }
         subheader={i18n.t('settings:fediverse.accounts.cDescription')}
         // Adding is the header's +, so it is there without scrolling past
-        // a long list (the user, 2026-12-05).
+        // a long list (2026-12-05).
         action={!absent &&
           <Tooltip title={i18n.t('settings:fediverse.accounts.open')}>
             <IconButton

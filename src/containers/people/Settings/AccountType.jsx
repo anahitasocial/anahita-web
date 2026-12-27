@@ -26,7 +26,7 @@ const LABELS = {
   'super-administrator': 'superAdministrator',
 };
 
-// A person's account type, in Administration (the user, 2026-10-18):
+// A person's account type, in Administration (2026-10-18):
 // registered, administrator or super administrator, and Change, for what
 // the viewer may make it (permissions.account.personTypesFor). An
 // administrator makes administrators of registered people; the rest is a

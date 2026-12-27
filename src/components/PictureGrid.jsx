@@ -9,7 +9,7 @@ import photoFiles from '../utils/photoFiles';
 import utils from '../utils';
 
 // How many pictures the grid shows of those there are: nine at most, in
-// rows of three (the user, 2026-12-13), never a row half full.
+// rows of three (2026-12-13), never a row half full.
 export const picturesShown = (count) => {
   if (count >= 9) return 9;
   if (count >= 3) return Math.floor(count / 3) * 3;
@@ -18,7 +18,7 @@ export const picturesShown = (count) => {
 
 // Photo posts as squares, by their first image, three a row, each opening
 // its post: related photos under a photo, and a profile's photos in its
-// Photos card's Grid (the user, 2026-12-13).
+// Photos card's Grid (2026-12-13).
 const PictureGrid = ({ posts }) => {
   const shown = posts.slice(0, picturesShown(posts.length));
   const columns = Math.min(3, shown.length);

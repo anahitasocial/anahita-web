@@ -65,7 +65,7 @@ const BrowseHeader = ({
         }}
       />
       {/* What the page's list is narrowed by, in the header's own card and
-          not floating under it (the user, 2026-11-08). */}
+          not floating under it (2026-11-08). */}
       {children &&
         <CardContent>
           {children}

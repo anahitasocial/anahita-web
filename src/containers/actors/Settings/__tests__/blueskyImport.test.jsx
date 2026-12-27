@@ -37,7 +37,7 @@ const show = (props) => {
 };
 
 // Each import is its own button and its own dialog, which says what it
-// brings and nothing of the other (the user, 2026-12-12).
+// brings and nothing of the other (2026-12-12).
 describe('importing from Bluesky', () => {
   it('says how many followers come, and how', () => {
     show({ part: FOLLOWERS, preview: { followers: 626, following: 312, most: 1000 } });
@@ -63,7 +63,7 @@ describe('importing from Bluesky', () => {
   });
 
   // Bluesky counts accounts it no longer lists: the number said is who
-  // can come, with its count beside it (the user, 2026-12-12).
+  // can come, with its count beside it (2026-12-12).
   it('says the active followers, and Bluesky\'s own count beside them', () => {
     show({ part: FOLLOWERS, preview: { followers: 315, counted: 626, most: 1000 } });
     const text = container.textContent;

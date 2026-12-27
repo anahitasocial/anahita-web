@@ -35,7 +35,7 @@ import federation from '../../utils/federation';
 // goes, for that network and not for the other.
 //
 // A lookup that fails says what happened and what to try, naming the server
-// (the user, 2026-10-19: lookups are part of searching and following, and
+// (2026-10-19: lookups are part of searching and following, and
 // should be pleasant). An answer (nobody by that name, not a profile, a
 // server this site does not connect to) is said, and the button goes; a
 // failure that may pass (the server did not answer, too many lookups) offers

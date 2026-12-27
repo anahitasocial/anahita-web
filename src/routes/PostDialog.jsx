@@ -12,7 +12,7 @@ import i18n from '../languages';
 import InPostDialog from './postDialogContext';
 
 // A post read over the list it was opened from, so that answering it does not
-// lose somebody's place (the user, 2026-11-01). It has the post's own address:
+// lose somebody's place (2026-11-01). It has the post's own address:
 // a link to it opens the page, and going back closes this. On a mobile it
 // fills the screen, and looks like the page. It is about answering the post:
 // its places and what cites it are on its own page, not here.

@@ -62,7 +62,7 @@ const ON_PICTURE = {
 
 // An album's photos in the timeline's light box, a row the browser scrolls
 // sideways as a profile's photos are (SlideRow.jsx), "2 of 3" in its
-// corner (the user, 2026-12-24). A swipe goes through the album first: at
+// corner (2026-12-24). A swipe goes through the album first: at
 // its last photo the row has nowhere further to go, and the next swipe
 // carries on to the stage around it, to the next card; for that the row
 // lets a swipe at its end go on (`overscrollBehaviorX`), where a post's
@@ -145,7 +145,7 @@ AlbumRow.propTypes = {
 // The picture on the side of the line. Pressed, it opens in the light box,
 // along the line (TimelineViewer); its ⋮ over the top corner at its other
 // end, so that the whole card is what is pressed and lights up, not all of
-// it but a column (the user, 2026-12-13). With nothing to open, there, it
+// it but a column (2026-12-13). With nothing to open, there, it
 // is only read.
 export const TimelineCard = ({
   post, onOpen = null, size = 160, flip = false, menu = null, stacked = false,
@@ -234,7 +234,7 @@ export const TimelineCard = ({
           </Typography>
           {/* Its date under its words, where the card is seen alone, as in
               the light box, and as a post's date is, the way to its own
-              page (the user, 2026-12-14); beside the line, the line says
+              page (2026-12-14); beside the line, the line says
               it. */}
           {showDate && post.dated &&
             <Typography
@@ -360,7 +360,7 @@ const TimelineList = ({
   const glide = useGlide(posts);
   // A card's ⋮: Edit, Reset and Remove, as far as the viewer may; none for
   // a guest, who may do none of them. The post's own page is its date's, in
-  // the light box (the user, 2026-12-14).
+  // the light box (2026-12-14).
   const signedIn = useSelector((state) => {
     return Boolean(state.session.viewer && state.session.viewer.id);
   });

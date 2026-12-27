@@ -5,7 +5,7 @@ for order and dependencies.*
 
 ## Context
 
-The user, 2026-10-28, after posting a video and Mehrzad photos from an
+On 2026-10-28, after posting a video and Mehrzad photos from an
 iPhone on banu.io: the composers are not easy to use on a phone, the file
 pickers stall, the layout wastes the screen, and "composer design makes or
 breaks a social network, because people just won't be posting content".
@@ -26,13 +26,13 @@ What was found, on the development stack at 390 by 844 and on banu.io:
    several megabytes, though banu.io keeps it at most about 2,000 pixels
    wide.
 4. **An upload stops when the phone sleeps:** Safari holds a page that is
-   not in front, and the user's video finished only because the phone was
+   not in front, and our video finished only because the phone was
    left awake.
 5. **The bottom row is cut off.** Photo, GIF, video and location share it
    with who can see, the language and who can reply, and "Anyone can reply"
    runs off the screen.
 6. **The avatar takes a column of its own** beside the text, a fifth of a
-   phone's width (the user: "the avatar on the side takes up a lot of nice
+   phone's width (in our words: "the avatar on the side takes up a lot of nice
    space").
 7. **The keyboard.** Safari does not make the page shorter for it, so a row
    fixed to the bottom is under it, and the attachments are out of reach
@@ -43,7 +43,7 @@ What was found, on the development stack at 390 by 844 and on banu.io:
 
 ## Decisions
 
-Proposed 2026-10-28, and left by the user to be designed ("your inner Jony
+Proposed 2026-10-28, and left by us to be designed ("your inner Jony
 Ive"); as built:
 
 - **The text has the width.** No avatar column on a phone: who is posting
@@ -77,8 +77,7 @@ Ive"); as built:
 - **The reply box** opens the picker in one tap too, the same editor under it.
 - **The cookie notice** is at the top on a phone, clear of the + button.
 - **A video posted from the + button is the app's to send,** not the
-  composer's, so leaving the page no longer stops it (the user,
-  2026-10-28: "What happens if I go to a different page while the animation
+  composer's, so leaving the page no longer stops it (2026-10-28: "What happens if I go to a different page while the animation
   is going around the + button"). The composer can be closed while it is
   sent; the ring round the + fills as it is sent and turns while it is
   prepared, a small line takes its place on pages without one, the notice
@@ -102,7 +101,7 @@ Ive"); as built:
 | 9 | A video from the + button sent by the app, from page to page (`Composer/Video/SharedVideoUpload.jsx`) | web |
 
 Each part is checked at 390 by 844 and 1280 by 900 in headless Chrome, and
-then by the user on an iPhone, which headless Chrome is not: the pickers,
+then by us on an iPhone, which headless Chrome is not: the pickers,
 the keyboard and Safari's handling of a page set aside are only seen there.
 
 ## Status
@@ -111,6 +110,6 @@ the keyboard and Safari's handling of a page set aside are only seen there.
 | --- | --- |
 | Plan | written 2026-10-28 |
 | Part 1 | done 2026-10-28 |
-| Parts 2 to 8 | done 2026-10-28; tried by the user on an iPhone: "significantly improved" |
+| Parts 2 to 8 | done 2026-10-28; tried by us on an iPhone: "significantly improved" |
 | Part 9 | done 2026-10-28, checked in headless Chrome with storage stood in for |
 | Not tried on the development stack | a photo or a video really being stored: the development bucket is gone (banu.io's `docs/plans/launch.md`, row A7), so each upload there fails, which shows Try again |

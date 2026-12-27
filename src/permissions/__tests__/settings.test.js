@@ -1,7 +1,7 @@
 /* eslint-env jest */
 import settings from '../settings';
 
-// Who opens Site settings, and what of it (the user, 2026-10-29): super
+// Who opens Site settings, and what of it (2026-10-29): super
 // administrators all of it, administrators the Fediverse tab alone, for
 // the accounts refused one by one; the servers stay super administrators'.
 // Mirrors activitypub-service's checks, which decide.

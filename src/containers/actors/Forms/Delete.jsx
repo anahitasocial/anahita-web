@@ -62,7 +62,7 @@ const ActorDeleteForm = (props) => {
   // endpoint and no person restore copy — without this guard an administrator
   // opening a deleted person's settings got a button labelled with the raw
   // i18n key that would have 404ed if pressed.
-  // Events too (the user, 2026-10-18): POST /events/:id/restore was there
+  // Events too (2026-10-18): POST /events/:id/restore was there
   // and its strings were, but an event's administrators were never offered
   // it.
   const canRestore = ['groups', 'channels', 'events'].includes(namespace);

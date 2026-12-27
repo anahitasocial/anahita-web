@@ -24,7 +24,7 @@ import warnings from '../../utils/warnings';
 // menu's own state. Only the items that will work are in it, in this order:
 // the original elsewhere, Edit, the content warning, Hide or Show,
 // blocking from the group, Mute, Filter, Report, then Delete, last and in
-// red as in every menu (the user, 2026-12-13).
+// red as in every menu (2026-12-13).
 const ReplyMenu = ({
   reply,
   item,

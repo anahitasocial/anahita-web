@@ -19,7 +19,7 @@ import { COLUMNS, STREAM } from '../containers/feeds/useFeedView';
 // Outlined, beside the tabs' own line, they were one line too many (the
 // user, 2026-11-21). A collection's are named for what they are there
 // (`collection`): Side by side, its details beside its posts, and Masonry,
-// its posts alone (the user, 2026-12-07); a timeline's second is
+// its posts alone (2026-12-07); a timeline's second is
 // Timeline, its posts alone down its line of dates (`dated`).
 const FeedViewToggle = ({
   view = '',

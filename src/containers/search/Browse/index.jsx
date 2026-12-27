@@ -45,7 +45,7 @@ const useStyles = makeStyles()((theme) => {
       position: 'sticky',
       // Under the app bar, which is 64 high from `sm` up and 56 below it
       // (MUI's Toolbar): at 56 everywhere, the top of the bar, Show and Sort
-      // by, was under it on a desktop (the user, 2026-12-11).
+      // by, was under it on a desktop (2026-12-11).
       top: 8 * 8,
       zIndex: 8,
       width: '100%',
@@ -227,7 +227,7 @@ const Search = ({ viewerId, total }) => {
             relevant", the distance, and what is searched among (roadmap
             row 164; no tabs since 2026-12-11). */}
         {/* On a desktop 8 more above, for the labels of Show and Sort by,
-            which sit over their fields' top edge (the user, 2026-12-11). */}
+            which sit over their fields' top edge (2026-12-11). */}
         <Box sx={{
           px: 1, pt: { xs: 1, sm: 2 }, pb: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1,
         }}

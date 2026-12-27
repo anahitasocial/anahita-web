@@ -187,7 +187,7 @@ describe('Add to collection', () => {
   });
 
   // A channel Naomi looks after was out of reach, and the one list shown
-  // could have been anybody's (the user, 2026-12-12): the choice is at the
+  // could have been anybody's (2026-12-12): the choice is at the
   // top, each with its photo and name, and the list is the one chosen.
   it('offers the channels, groups and events the viewer looks after, and lists the one chosen', async () => {
     const tycho = {

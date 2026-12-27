@@ -31,7 +31,7 @@ const suggestFor = ({ title = '', content = '', limit = 8 }) => {
   return axios.post('/hashtags/_suggest', { title, content, limit });
 };
 
-// The lists of the Hashtags page (the user, 2026-10-17). Each answers a
+// The lists of the Hashtags page (2026-10-17). Each answers a
 // page, as every list does; trending says over what span of time
 // (`window`) and how many people posted with each (`people`); the others
 // how many posts anybody may see carry each (`uses`).

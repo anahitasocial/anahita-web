@@ -16,7 +16,7 @@
 
 ## Context
 
-The user, 2026-12-12: people had two tabs, Local and Remote (row 185),
+On 2026-12-12, people had two tabs, Local and Remote (row 185),
 groups listed only those here, and events were one list, wherever they
 are held. "If they are combined, why not combine people too?" Other
 servers mostly combine: Mastodon's directory is one list with a toggle,

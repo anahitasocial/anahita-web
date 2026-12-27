@@ -177,8 +177,7 @@ const DiscoverEvents = ({ isAuthenticated, explore = false }) => {
 
 DiscoverEvents.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
-  // Only those with a picture and a description: on Explore (the user,
-  // 2026-11-30).
+  // Only those with a picture and a description: on Explore (2026-11-30).
   explore: PropTypes.bool,
 };
 

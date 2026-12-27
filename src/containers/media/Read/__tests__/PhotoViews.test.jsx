@@ -12,8 +12,7 @@ import usePhotoView, {
 import PhotoViewToggle from '../../../../components/PhotoViewToggle';
 import { slidesOf } from '../../../../components/PhotoSlideshow';
 
-// A post of several photos, on its own page (roadmap row 66; the user,
-// 2026-12-07): the carousel, Masonry or Grid, one choice for all,
+// A post of several photos, on its own page (roadmap row 66; 2026-12-07): the carousel, Masonry or Grid, one choice for all,
 // and a slide show.
 describe('a photo post’s views', () => {
   let box;

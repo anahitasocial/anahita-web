@@ -130,7 +130,7 @@ const View = ({
         sx={{
           position: 'relative',
           // Dotted, light and square: a block set into the text, soon to
-          // be part of it, not a frame (the user, 2026-10-16). Darker and
+          // be part of it, not a frame (2026-10-16). Darker and
           // heavier while it is selected. An outline, not a border, so
           // nothing in it moves when it is selected.
           outlineStyle: 'dotted',
@@ -144,8 +144,7 @@ const View = ({
           <PostEmbed url={url} cards={cards} />
         </Box>
         {/* Show it as a link instead, a line of addresses being written
-            for what they say and not for what they show (the user,
-            2026-10-16); or take it out. */}
+            for what they say and not for what they show (2026-10-16); or take it out. */}
         <Stack
           direction="row"
           spacing={1}
@@ -259,7 +258,7 @@ const EmbedNode = Node.create({
       new Plugin({
         key: KEY,
         // An embed selected is never written over: what is typed or pasted
-        // goes on a line after it (the user, 2026-11-23). Taking it out is
+        // goes on a line after it (2026-11-23). Taking it out is
         // its own button, or Backspace.
         props: {
           handleTextInput: (view, from, to, text) => {

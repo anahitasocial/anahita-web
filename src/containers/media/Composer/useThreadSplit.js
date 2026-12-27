@@ -11,7 +11,7 @@ import threadSplit from '../../../utils/threadSplit';
 // them as they were, while the first note is still as the split left it.
 // "Add to thread" is offered once the last note has words, wherever the post
 // goes: a post that stays here holds 8,000 letters, too many to wait for
-// (the user, 2026-11-08).
+// (2026-11-08).
 const useThreadSplit = ({
   body,
   setBody,
