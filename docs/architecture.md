@@ -2076,7 +2076,11 @@ phases 1 and 2; the services' side is its `docs/messages.md`). Text and links, a
 card. The app offers them only where NodeInfo says so
 (`metadata.offers.messages`, `utils/offers.js#messages`), and asks for the
 scopes `messages:read` and `messages:write` (`constants/auth.js`): somebody
-signed in before they were added signs in again to have them. The API
+signed in before they were added has them at the next renewal of their
+token, within 15 minutes, as auth-service gives Anahita's own apps their
+scopes as they are now (anahita-services' `docs/signing-in.md`, Staying
+signed in; roadmap row 249); with services before it, they sign in
+again. The API
 client is `api/messages`; what is worked out from a chat, its title, who
 wrote what, how messages are run together, is `utils/messages.js`.
 
@@ -2109,9 +2113,9 @@ wrote what, how messages are run together, is `utils/messages.js`.
    chats: somebody new is found in New message. With no chat yet, the
    list says so in a line and one beside it, over New message, full
    width.
-   Signed in before messages were offered, the session lacks their scopes
-   (403 `insufficient_scope`): the list says to sign in again, with the
-   button to.
+   A session that lacks their scopes (403 `insufficient_scope`), which
+   with services from row 249 on lasts at most until the token's next
+   renewal: the list says to sign in again, with the button to.
 4. **A chat** (`Chat.jsx`): bubbles, the viewer's on the right in the
    primary colour, others' on the left; messages from one person within
    five minutes run together, with the name over the first in a chat of
