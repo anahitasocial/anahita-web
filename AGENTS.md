@@ -239,6 +239,12 @@ meant, and what goes with them, as text messages (SMS): `SUPPORT_PHONE`,
 5. A list of more than three items is numbered, in the docs as in the app;
    three or fewer are bullets. `yarn test` names a list that is not
    (`src/__tests__/docsLists.test.js`).
+6. Thank those who inspire us. When a design or a feature takes
+   inspiration from another person's or project's work, name them and thank
+   them in the docs: a line where the feature is described, and in the
+   README's "With thanks" (made when first needed). Sincere and specific;
+   in the docs, not code comments; and a credit, once given, is never
+   removed (2026-12-27).
 
 ## Steps, in docs people follow
 
