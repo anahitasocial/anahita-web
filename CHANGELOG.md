@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.19.0 Birth, 2026-12-26
+
+Works with Anahita Services v1.26.0 or later: translating profiles and
+messages needs it.
+
 ### Added
 
 - Translate under a post, a reply or a feed's card in another language,
