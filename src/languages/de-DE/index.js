@@ -13,6 +13,7 @@ import emoji from './emoji';
 import messages from './messages';
 import colours from './colours';
 import linkPreviews from './linkPreviews';
+import translations from './translations';
 import federation from './federation';
 import recommendations from './recommendations';
 import replies from './replies';
@@ -78,6 +79,7 @@ export default {
   messages,
   colours,
   linkPreviews,
+  translations,
   federation,
   recommendations,
   replies,

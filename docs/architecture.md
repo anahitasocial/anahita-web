@@ -777,6 +777,34 @@ writes in, not the language of the interface.
 What the server stores and accepts is in the services'
 `docs/post-language.md`.
 
+### Translating a post
+
+A post in another language than the one the app is read in has a quiet
+Translate under its words (`components/TranslateLine.jsx`, roadmap row
+62): on a feed's card (`feed/components/Default.jsx`), a card in a list
+(`MediumCard.jsx`), a post's page, the light box and a reply. Pressed, the
+translation takes the post's place, its title and its words, with
+"Translated from French" under it, "by DeepL" when DeepL made it, and Show
+original, which puts the post back at once. While it comes the line says
+"Translating…"; one that fails says so beside Translate, which may be
+pressed again.
+
+`components/usePostTranslation.js` holds it. It asks the server once a
+page load, signed in only, which languages it can translate
+(`GET /translations/languages`, `api/translations.js`), and offers
+Translate only where the post's language and the reader's are both among
+them and differ (`utils/translations.js`, by the base language, so `en-CA`
+and `en-US` are one). A server that does not translate answers 404 or 502,
+and nothing is shown. The translation is asked for in the app's language
+(`POST /translations`) and kept with the card while it is on the screen;
+the server keeps it for everybody. An article or a topic in a list is
+translated on its own page, not on its card; a video from elsewhere is not
+translated. Descriptions of pictures, which the answer carries, are not
+shown translated yet.
+
+Which provider translates, and which posts may go to DeepL, is the
+server's: the services' `docs/translation.md`.
+
 ### The photos of a post
 
 A photo post holds up to twenty images, or fewer where the installation says

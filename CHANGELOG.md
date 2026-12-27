@@ -9,6 +9,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Translate under a post, a reply or a feed's card in another language,
+  for whoever is signed in: the translation takes the post's place, with
+  Show original under it. Needs Anahita Services with translation-service
+  and a provider.
+
 ### Changed
 
 - Messages: while one's Bluesky account can't write messages from here,

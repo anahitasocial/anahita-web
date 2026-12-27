@@ -68,6 +68,7 @@ import tagGraph from './tag_graph';
 import totp from './totp';
 import api from '../utils/api';
 import webauthn from './webauthn';
+import translations from './translations';
 
 axios.defaults.baseURL = process.env.REACT_APP_API_BASE_URL;
 axios.defaults.withCredentials = true;
@@ -211,6 +212,7 @@ const apis = {
   username,
   warnings,
   wordFilters,
+  translations,
 };
 
 namespaces.actors.forEach((ns) => {

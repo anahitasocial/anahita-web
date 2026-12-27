@@ -37,6 +37,9 @@ import WarningCover, { HiddenLine, PreviewCover, useWarning } from '../../../com
 import warnings from '../../../utils/warnings';
 import WrittenBy from '../../../components/WrittenBy';
 import PostDate from '../../../components/PostDate';
+import TranslateLine from '../../../components/TranslateLine';
+import usePostTranslation from '../../../components/usePostTranslation';
+import i18n from '../../../languages';
 
 const {
   getURL,
@@ -100,10 +103,16 @@ const FeedCardDefault = ({
   // A video from elsewhere shows as its poster, leading to it, and its
   // words without the line that did.
   const elsewhere = videoElsewhere.of(node);
-  const content = elsewhere ? elsewhere.content : node.content;
-  const title = node.title || '';
   const url = getURL(node);
   const long = isLong(node);
+  // Translated in its place, on request: not an article or a topic, whose
+  // words are on its page, nor a video from elsewhere.
+  const translating = usePostTranslation(elsewhere || long ? null : node);
+  const { translation } = translating;
+  const lang = translation ? i18n.language : node.language;
+  const words = elsewhere ? elsewhere.content : node.content;
+  const content = (translation && translation.content) || words;
+  const title = (translation && translation.title) || node.title || '';
   const warned = useWarning(node);
   const media = warnings.hasMedia(node);
 
@@ -218,16 +227,17 @@ const FeedCardDefault = ({
           is being selected or a link in it was clicked. */}
         <CardContent {...openOnClick.handlersFor(url, onOpen ? () => { onOpen(); } : navigate)}>
           {title &&
-          <PostTitle href={url} lang={node.language} onOpen={onOpen}>
+          <PostTitle href={url} lang={lang} onOpen={onOpen}>
             {title}
           </PostTitle>}
           {/* An article or a topic by its summary: what it shows within
             itself is on its page. */}
           {content && long && <LongSummary node={node} url={url} />}
           {content && !long &&
-          <ReadMore contentFilter to={url}>
+          <ReadMore contentFilter lang={lang} to={url}>
             {content}
           </ReadMore>}
+          <TranslateLine state={translating} from={node.language} />
           {linkPreviews.isShown(node.linkPreview) &&
           <PreviewCover state={warned} media={media}>
             <LinkPreviewCard preview={node.linkPreview} />

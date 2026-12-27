@@ -21,6 +21,8 @@ import linkPreviews from '../../utils/linkPreviews';
 import openOnClick from '../../utils/openOnClick';
 import utils from '../../utils';
 import PostDate from '../../components/PostDate';
+import TranslateLine from '../../components/TranslateLine';
+import usePostTranslation from '../../components/usePostTranslation';
 
 const { getActorName, getURL } = utils.node;
 
@@ -55,6 +57,9 @@ const ReplyContent = ({
   const navigate = useNavigate();
   // The reply's own page: what it answers above it, its replies under it.
   const page = getURL(reply);
+  // Translate under its words (row 62).
+  const translating = usePostTranslation(reply);
+  const { translation } = translating;
 
   return (
     <>
@@ -127,10 +132,15 @@ const ReplyContent = ({
           sx={{ '& p:first-of-type': { mt: 0 } }}
           {...openOnClick.handlersFor(page, navigate)}
         >
-          <EntityBody contentFilter size="body2" lang={reply.language}>
-            {reply.content || ''}
+          <EntityBody
+            contentFilter
+            size="body2"
+            lang={translation ? i18n.language : reply.language}
+          >
+            {(translation && translation.content) || reply.content || ''}
           </EntityBody>
         </Box>}
+        {!isEditing && <TranslateLine state={translating} from={reply.language} />}
         {!isEditing && linkPreviews.isShown(reply.linkPreview) &&
         <PreviewCover state={warned} media={media}>
           <LinkPreviewCard preview={reply.linkPreview} />

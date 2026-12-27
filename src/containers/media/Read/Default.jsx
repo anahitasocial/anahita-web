@@ -27,6 +27,8 @@ import VideoPlayer from '../../../components/VideoPlayer';
 import AudioPlayer from '../../../components/AudioPlayer';
 import linkPreviews from '../../../utils/linkPreviews';
 import EntityBody from '../../../components/NodeBody';
+import TranslateLine from '../../../components/TranslateLine';
+import usePostTranslation from '../../../components/usePostTranslation';
 import Citations from '../../../components/Citations';
 import CitedByTab, { useIsCited } from './CitedByTab';
 import { RelatedPosts, hasRelated, useRelatedPosts } from '../../recommendations/Related';
@@ -125,6 +127,14 @@ const MediumReadDefault = ({
     media,
     isLong,
   } = read;
+  // Translate under its words (row 62), but for a video from elsewhere,
+  // whose words lose a line.
+  const translating = usePostTranslation(elsewhere ? null : medium);
+  const { translation } = translating;
+  const own = medium.language && medium.language !== 'und' ? medium.language : undefined;
+  const lang = translation ? i18n.language : own;
+  const title = (translation && translation.title) || medium.title;
+  const words = (translation && translation.content) || content;
   const Top = read.coversPictures ? WarningCover : Blurred;
   const Playing = read.coversPlaying ? WarningCover : Blurred;
   const author = getAuthor(medium);
@@ -321,17 +331,17 @@ const MediumReadDefault = ({
             Reader, Firefox's) look for: an article within an article
             read as none. */}
           <CardContent>
-            {medium.title &&
+            {title &&
             <Typography
               variant="h2"
               component="h1"
               dir="auto"
-              lang={medium.language && medium.language !== 'und' ? medium.language : undefined}
+              lang={lang}
               className={classes.title}
             >
-              {medium.title}
+              {title}
             </Typography>}
-            {content &&
+            {words &&
             // A collection's card is as wide as the page; its description
             // stays at a length of line that is easy to read.
             <Box sx={items ? { maxWidth: '70ch' } : null}>
@@ -339,15 +349,16 @@ const MediumReadDefault = ({
                 contentFilter
             // Long writing is read at length, in larger type.
                 size={isLong ? 'reading' : 'body1'}
-                lang={medium.language}
+                lang={lang}
             // Long writing shows what an address on a line of its own
             // is to: a post here as itself, a page by its card.
                 embeds={isLong}
                 cards={medium.linkPreviews || []}
               >
-                {content}
+                {words}
               </EntityBody>
             </Box>}
+            <TranslateLine state={translating} from={medium.language} />
             {isLong && medium.content &&
             <Citations text={medium.content} cards={medium.linkPreviews || []} />}
             {linkPreviews.isShown(medium.linkPreview) &&

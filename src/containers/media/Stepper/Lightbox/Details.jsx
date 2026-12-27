@@ -33,6 +33,8 @@ import UpNext from './UpNext';
 import useLocations from '../../../locations/useLocations';
 import PostDate from '../../../../components/PostDate';
 import ViewPostButton from '../../../../components/ViewPostButton';
+import TranslateLine from '../../../../components/TranslateLine';
+import usePostTranslation from '../../../../components/usePostTranslation';
 
 const {
   getAuthor,
@@ -87,6 +89,12 @@ const Details = ({
   const url = getURL(medium);
   const author = getAuthor(medium);
   const isLong = kinds.isLong(medium);
+  // Translated in its place, on request, as on its own page.
+  const translating = usePostTranslation(medium);
+  const { translation } = translating;
+  const lang = translation ? i18n.language : medium.language;
+  const title = (translation && translation.title) || medium.title;
+  const words = (translation && translation.content) || medium.content;
 
   return (
     <div className={hasPicture || part === 'about' ? undefined : classes.detailsInner}>
@@ -148,7 +156,7 @@ const Details = ({
                   // page's size, a step above the headings in its text.
                   sx={hasPicture ? null : { fontSize: { sm: 26 } }}
                 >
-                  {medium.title}
+                  {title}
                 </Typography>}
                 {/* As on its own page: long writing in larger type, an
                     address on a line of its own as what it is to, and
@@ -159,16 +167,16 @@ const Details = ({
                 <EntityBody
                   contentFilter
                   size="reading"
-                  lang={medium.language}
+                  lang={lang}
                   embeds
                   cards={medium.linkPreviews || []}
                 >
-                  {medium.content}
+                  {words}
                 </EntityBody>}
                 {medium.content && !isLong &&
-                <EntityBody lang={medium.language}>
+                <EntityBody lang={lang}>
                   {utils.contentfilter({
-                    text: medium.content,
+                    text: words,
                     filters: [
                       'hashtag',
                       'mention',
@@ -176,6 +184,7 @@ const Details = ({
                     ],
                   })}
                 </EntityBody>}
+                <TranslateLine state={translating} from={medium.language} />
                 {isLong && medium.content &&
                 <Citations text={medium.content} cards={medium.linkPreviews || []} />}
                 {linkPreviews.isShown(medium.linkPreview) &&

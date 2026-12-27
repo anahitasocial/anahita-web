@@ -44,6 +44,8 @@ import warnings from '../utils/warnings';
 import WrittenBy, { AddedBy } from './WrittenBy';
 import SubheaderRow from './SubheaderRow';
 import PostDate from './PostDate';
+import TranslateLine from './TranslateLine';
+import usePostTranslation from './usePostTranslation';
 
 const {
   getAuthor,
@@ -100,6 +102,15 @@ const MediumCard = ({
   // all of it, an article's cover too, when it has none. One View opens all.
   const warned = useWarning(medium);
   const media = warnings.hasMedia(medium);
+
+  // Translate under its words (row 62), for a post read here whole: not
+  // long writing, whose card shows its summary and its page Translate, nor
+  // a video from elsewhere, whose words lose a line.
+  const translating = usePostTranslation(elsewhere || isLong(medium) ? null : medium);
+  const { translation } = translating;
+  const lang = translation ? i18n.language : medium.language;
+  const title = (translation && translation.title) || medium.title;
+  const words = (translation && translation.content) || content;
 
   useEffect(() => {
     if (portrait) {
@@ -272,15 +283,16 @@ const MediumCard = ({
           className={classes.content}
           {...openOnClick.handlersFor(url, inView || navigate)}
         >
-          {medium.title &&
-          <PostTitle href={url} lang={medium.language} onOpen={inView}>
-            {medium.title}
+          {title &&
+          <PostTitle href={url} lang={lang} onOpen={inView}>
+            {title}
           </PostTitle>}
           {medium.content && isLong(medium) && <LongSummary node={medium} url={url} />}
-          {content && !isLong(medium) &&
-          <ReadMore contentFilter lang={medium.language} to={url}>
-            {content}
+          {words && !isLong(medium) &&
+          <ReadMore contentFilter lang={lang} to={url}>
+            {words}
           </ReadMore>}
+          <TranslateLine state={translating} from={medium.language} />
           {linkPreviews.isShown(medium.linkPreview) &&
           <PreviewCover state={warned} media={media}>
             <LinkPreviewCard preview={medium.linkPreview} />
