@@ -29,10 +29,14 @@ const ask = () => {
 // the original. A translation is the server's, made once for everybody;
 // here it is only shown or not.
 //
-// node is the post or the profile; says, the language it says it is in, or
-// '' for the one the server detects, asked only where it has words to tell
-// it by; add(id, language) asks for the translation.
-const useTranslation = (node, { says = '', hasWords = false, add }) => {
+// node is the post, the profile or the message; says, the language it says
+// it is in, or '' for the one the server detects, asked only where it has
+// words to tell it by; add(id, language) asks for the translation; and
+// privately, for a message, which only a translator the server runs itself
+// may be given: Translate is offered by what those have.
+const useTranslation = (node, {
+  says = '', hasWords = false, add, privately = false,
+}) => {
   const signedIn = useSelector((state) => { return state.session.isAuthenticated; });
   const [languages, setLanguages] = useState(known);
   const [detected, setDetected] = useState({ id: null, language: '' });
@@ -75,7 +79,8 @@ const useTranslation = (node, { says = '', hasWords = false, add }) => {
   }, [detecting, id]);
 
   const language = says || (detected.id === id ? detected.language : '');
-  const offered = Boolean(signedIn && id) && isOffered(languages, language, reader);
+  const offering = privately ? (languages && languages.private) : languages;
+  const offered = Boolean(signedIn && id) && isOffered(offering, language, reader);
 
   const translate = () => {
     setFailed(false);

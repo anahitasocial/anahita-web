@@ -18,6 +18,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - Translate under a profile's About text, on its page and on its card,
   and under a post from another server that says no language, where the
   server can tell which language it is in.
+- Translate under somebody's message in another language, translated on
+  the server alone, never by DeepL. Needs Anahita Services with message
+  translation.
 
 ### Changed
 

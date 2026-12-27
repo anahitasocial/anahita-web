@@ -140,6 +140,12 @@ function addMessage(id, { text, post, replyTo }) {
   return axios.post(`/messages/chats/${id}/messages`, given({ text, post, replyTo }));
 }
 
+// A message's words in a language, translated on the server alone:
+// { text, from, provider }.
+const addTranslation = (id, messageId, language) => {
+  return axios.post(`/messages/chats/${id}/messages/${messageId}/translation`, { language });
+};
+
 // The viewer's one reaction to a message, in place of the one they had.
 function addReaction(id, messageId, emoji) {
   return axios.put(`/messages/chats/${id}/messages/${messageId}/reaction`, { emoji });
@@ -198,6 +204,7 @@ export default {
   removeMessage,
   addReaction,
   deleteReaction,
+  addTranslation,
   settings,
   editSettings,
 };

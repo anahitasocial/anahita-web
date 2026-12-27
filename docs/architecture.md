@@ -777,7 +777,7 @@ writes in, not the language of the interface.
 What the server stores and accepts is in the services'
 `docs/post-language.md`.
 
-### Translating a post or a profile
+### Translating a post, a profile or a message
 
 A post in another language than the one the app is read in has a quiet
 Translate under its words (`components/TranslateLine.jsx`, roadmap row
@@ -812,6 +812,16 @@ only where the reader's language is one the server translates into.
 into one `GET /translations/detections`, at most 50 a request, and keeps the
 answers for the page. A profile or a post whose language cannot be told for
 sure has no Translate.
+
+Somebody else's message has the line under its bubble too
+(`messages/Message.jsx`, `components/useMessageTranslation.js`, roadmap row
+254). Its language comes with it from message-service, detected there, so
+the app asks for none; Translate is offered by `private` of
+`GET /translations/languages`, what a translator the server runs itself has,
+for a message goes to no other, and the translation comes from
+`POST /messages/chats/{id}/messages/{message_id}/translation`. The quote
+above a reply stays as it is. A chat encrypted end to end, which the server
+cannot read, would be translated on the device instead.
 
 Which provider translates, which posts and profiles may go to DeepL, and
 how a language is detected, is the server's: the services'

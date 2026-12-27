@@ -12,6 +12,8 @@ import MessageMenu from './MessageMenu';
 import Reactions from './Reactions';
 import SharedPost from './SharedPost';
 import messages from '../../utils/messages';
+import TranslateLine from '../../components/TranslateLine';
+import useMessageTranslation from '../../components/useMessageTranslation';
 import i18n from '../../languages';
 
 // The round of a bubble, and of its corner where a run goes on.
@@ -148,6 +150,8 @@ const Message = ({
 }) => {
   const bubble = useRef(null);
   const [menu, setMenu] = useState(false);
+  const translating = useMessageTranslation(mine ? null : message);
+  const { translation } = translating;
   const corners = mine ? {
     borderTopRightRadius: first ? ROUND : JOINED,
     borderBottomRightRadius: last ? ROUND : JOINED,
@@ -223,9 +227,15 @@ const Message = ({
             dir="auto"
             sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', display: 'block' }}
           >
-            <Words text={message.text} />
+            <Words text={translation ? translation.text : message.text} />
           </Typography>
         </ButtonBase>}
+      {/* In another language than the reader's: Translate under it, on
+          this server alone (roadmap row 254). */}
+      {message.text && translating.offered &&
+        <Box sx={{ px: 2, maxWidth: 'min(75%, 560px)', '& p': { mt: 0.25 } }}>
+          <TranslateLine state={translating} />
+        </Box>}
       {message.post &&
         <Box
           ref={message.text ? undefined : bubble}
@@ -283,6 +293,10 @@ Message.propTypes = {
     createdAt: PropTypes.string,
     replyTo: PropTypes.object,
     reactions: PropTypes.array,
+    // The chat it is in, for its translation.
+    chatId: PropTypes.number,
+    // The language of somebody else's, as the server detects it.
+    language: PropTypes.string,
   }).isRequired,
   mine: PropTypes.bool.isRequired,
   // Somebody else's, written on another server that does not say it keeps
