@@ -104,7 +104,7 @@ Decided on 2026-10-19 ("If people select a location, wouldn't
 that be a form of consent?").
 
 - **What goes out:** the first location chosen as the post's `location`, one
-  `Place` with its name, point and address, as Pixelfed sends and reads it;
+  `Place` with its name, point and address, as photo-sharing servers on the fediverse send and read it;
   every location, the first included, as a `Place` in the post's `tag`.
   ActivityStreams 2.0 allows several in `location`, but servers that read it
   expect one. Mastodon ignores both and shows nothing; Bluesky has no field,
@@ -131,9 +131,9 @@ people followed here):
    point, and its `id` when it has one (places.pub gives OpenStreetMap
    places stable addresses). At most five, as for any post.
 2. **Match** each to a location here: one with the same name within
-   25 km (Pixelfed's places are mostly cities); else any within 100 m. A
+   25 km (the places of photo-sharing servers are mostly cities); else any within 100 m. A
    place's own address is not kept yet (built 2026-10-19): the graph keeps
-   addresses only for profiles and posts from elsewhere, and Pixelfed sends
+   addresses only for profiles and posts from elsewhere, and photo-sharing servers send
    none; keeping one would need the graph to take it for a location.
 3. **Make** one when none matches: its name, its point rounded to four
    decimals (about 11 m), its address as its `uri` when it has one, and the

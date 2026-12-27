@@ -3435,7 +3435,7 @@ draws nothing (`utils/federation.js#isAbsent`).
     handle into the search box and pressed Enter (`isClearHandle`:
     `@alice@social.example`, a Bluesky DID, a Bluesky handle written
     with `@` or on `bsky.social`, or the address of a profile,
-    `https://pixelfed.social/dansup`, which is what Pixelfed and others show
+    `https://social.example/@naomi`, which is what many servers show
     people). The box says so in the router's state; a
     link to the same search does not, so a link cannot make this server call
     another server just by being opened. See [Search](#search).
