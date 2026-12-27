@@ -58,8 +58,8 @@ const isWritable = (node, { alone = false } = {}) => {
 };
 
 // Whether a chat is a chat on Bluesky: written in as the viewer's own
-// Bluesky account; what Bluesky's app manages, its people, its name and
-// reactions, is not done here, and a message is removed, never deleted.
+// Bluesky account; what Bluesky's app manages, its people and its name, is
+// not done here, and a message is removed, never deleted.
 const isBlueskyChat = (chat) => {
   return Boolean(chat && chat.network === 'atproto');
 };

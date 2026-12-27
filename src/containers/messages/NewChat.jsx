@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
@@ -26,6 +27,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import PersonRow from './PersonRow';
+import useBlueskyWriting from './useBlueskyWriting';
 import useOpenWith from './useOpenWith';
 import useSuggested from './useSuggested';
 import ActorAvatar from '../../components/ActorAvatar';
@@ -49,15 +51,18 @@ const WAIT = 300;
 // search finds comes after them; a whole handle, @alice@social.example or
 // a Bluesky address, is looked up on its own server. A tap on somebody opens the chat of two
 // there is with them, or a chat not begun yet (useOpenWith); nothing is
-// made until something is written there. New group chat ticks several
-// instead, and Chat opens a chat with them all.
+// made until something is written there. New chat with several ticks
+// several instead, and Chat opens a chat with them all.
 //
 // Somebody found who can't be messaged is shown all the same, quieter,
 // and says so: by what message-service answers for them (`GET
 // /messages/people/{id}`), which minds their choice of who may write to
 // them and any block, and, for somebody on Bluesky, asks Bluesky as the
 // viewer's own account. Somebody on Bluesky is written to alone, never
-// ticked for a group nor added to a chat.
+// ticked for a group nor added to a chat. While the viewer's own Bluesky
+// account cannot write messages from here (useBlueskyWriting), people on
+// Bluesky can't be messaged, and a line over the list says why and leads
+// to the Bluesky card in their settings.
 //
 // Given a chat, it adds people to it, those in it already left out, ticked
 // as for a group. Nobody is added to a chat of two: with them, Chat opens
@@ -93,6 +98,14 @@ const NewChat = ({
     offered.filter((person) => { return suggested.matches(person, typed); }) : [];
   const nearIDs = near.map((person) => { return person.id; });
   const farther = found.filter((person) => { return !nearIDs.includes(person.id); });
+  const blueskyWrites = useBlueskyWriting(open && !ticks);
+  const blueskyBlocked = blueskyWrites === false && !ticks;
+  const shown = searching ? [...near, ...farther] : offered;
+  const showsHint = blueskyBlocked && shown.some(messages.isOnBluesky);
+  // Who can't be messaged from what is known here, before the server says.
+  const cannotHere = (person) => {
+    return Boolean(cannot[person.id]) || (messages.isOnBluesky(person) && (ticks || blueskyBlocked));
+  };
 
   useEffect(() => {
     return () => { clearTimeout(timer.current); };
@@ -307,6 +320,19 @@ const NewChat = ({
               </ListItemButton>
             </ListItem>
           </List>}
+        {showsHint &&
+          <ListItemButton
+            component={Link}
+            to={`/people/${viewer.alias}/settings/fediverse`}
+            onClick={close}
+            sx={{ px: 2, py: 1, borderBottom: 1, borderColor: 'divider' }}
+          >
+            <ListItemText
+              primary={i18n.t('messages:blueskyAccount')}
+              slotProps={{ primary: { variant: 'body2', color: 'textSecondary' } }}
+            />
+            <ChevronIcon color="action" />
+          </ListItemButton>}
         {!searching && offers.isLoading && offered.length === 0 && <Progress />}
         {!searching && offered.length > 0 &&
           <InfiniteScroll
@@ -332,6 +358,7 @@ const NewChat = ({
                     person={person}
                     onChoose={choose}
                     checked={ticks ? isChosen(person) : null}
+                    cannot={cannotHere(person)}
                   />
                 );
               })}
@@ -346,6 +373,7 @@ const NewChat = ({
                   person={person}
                   onChoose={choose}
                   checked={ticks ? isChosen(person) : null}
+                  cannot={cannotHere(person)}
                 />
               );
             })}
@@ -364,7 +392,7 @@ const NewChat = ({
                   person={person}
                   onChoose={choose}
                   checked={ticks ? isChosen(person) : null}
-                  cannot={Boolean(cannot[person.id]) || (ticks && messages.isOnBluesky(person))}
+                  cannot={cannotHere(person)}
                 />
               );
             })}

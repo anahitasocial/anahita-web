@@ -2250,7 +2250,12 @@ wrote what, how messages are run together, is `utils/messages.js`.
     Reactions are Bluesky's own, both ways. When the viewer's own account cannot write there
     (`GET /atproto/settings`: not connected, broken, or without
     `messages`), a line and Settings, which opens the Federated tab, take
-    the place of the reply box, and Reply is not offered. The server's
+    the place of the reply box, and Reply is not offered. Before a chat
+    begins, the same is said (`useBlueskyWriting.js`): in New message, a
+    line over the people found, which opens the Federated tab, while
+    people on Bluesky among them can't be messaged; and on the profile of
+    somebody on Bluesky, Message is shown all the same and opens a dialog
+    with the line, Cancel and Settings. The server's
     `bluesky_account`, `bluesky_alone` and `not_sent` are said in words.
 
 #### Making a group from a chat

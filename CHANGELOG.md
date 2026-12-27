@@ -9,6 +9,13 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- Messages: while one's Bluesky account can't write messages from here,
+  New message says so over the people on Bluesky it finds, and Message
+  on a Bluesky profile explains why, each with the way to the Bluesky
+  settings.
+
 ## v1.18.0 Birth, 2026-12-26
 
 Works with Anahita Services v1.22.1 or later: Mark all as read, and
