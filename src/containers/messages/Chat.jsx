@@ -193,7 +193,7 @@ const Chat = ({
     }
   }, [list, chat]);
 
-  const send = (text) => {
+  const send = (text, photos = []) => {
     const key = Date.now();
     const answering = replyTo;
     setReplyTo(null);
@@ -202,18 +202,24 @@ const Chat = ({
         id: -key,
         authorId: viewer.id,
         text,
+        photos: photos.length > 0 ? photos : undefined,
         createdAt: new Date().toISOString(),
         replyTo: answering ? {
           id: answering.id,
           authorId: answering.authorId,
           text: answering.text,
           post: Boolean(answering.post),
+          photos: (answering.photos || []).length || undefined,
         } : undefined,
       }, ...now];
     });
     // Answered: what was new is no longer.
     setReadAt(Number.POSITIVE_INFINITY);
-    const body = { text, replyTo: answering ? answering.id : undefined };
+    const body = {
+      text: text || undefined,
+      replyTo: answering ? answering.id : undefined,
+      photos: photos.map((photo) => { return { id: photo.id, description: photo.description }; }),
+    };
     return api.messages.addMessage(id, body).then(({ data }) => {
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
@@ -237,6 +243,7 @@ const Chat = ({
         cannot_message: 'messages:chat.cannotMessage',
         not_federating: 'messages:notFederating',
         bluesky_account: 'messages:blueskyAccount',
+        photos: 'messages:chat.photosNotSent',
       }[refused] || 'messages:chat.notSent')));
       throw error;
     }).finally(() => {
@@ -594,9 +601,16 @@ const Chat = ({
           autoFocus={!onBack}
           people={mentionable}
           reply={replyTo ? {
-            name: nameOf(replyTo.authorId), text: replyTo.text, post: Boolean(replyTo.post),
+            name: nameOf(replyTo.authorId),
+            text: replyTo.text,
+            post: Boolean(replyTo.post),
+            photos: (replyTo.photos || []).length,
           } : null}
           onCancelReply={() => { setReplyTo(null); }}
+          onUpload={onBluesky ? null : (file, onProgress) => {
+            return api.messages.addPhoto(id, file, onProgress);
+          }}
+          photosNote={onBluesky ? i18n.t('messages:chat.photosBluesky') : ''}
         />}
 
       {mayAdd &&

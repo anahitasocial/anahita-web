@@ -57,6 +57,10 @@ const isPhoto = (file, supportedMimetypes) => {
 // instead, how many of the last pick were left out, the dropzone's props
 // for the add button, and `canRetry(key)` and `retry(key)` for a photo
 // whose upload failed.
+// `upload(file, onProgress)`, where given, sends a photo somewhere else than
+// a post's uploads: a message's (roadmap row 250). It answers as
+// api.photos.upload does, `{ data: { uploadId } }`, with `photo`, what the
+// server said of it, beside.
 const usePhotoUploads = ({
   owner,
   items,
@@ -69,6 +73,7 @@ const usePhotoUploads = ({
   onPicked = null,
   incoming = null,
   onIncomingTaken = null,
+  upload = null,
 }) => {
   // How many photos of the last pick did not fit. The system's own file
   // window cannot be told how many to allow, so somebody can pick more
@@ -125,11 +130,14 @@ const usePhotoUploads = ({
           return photoFiles.update(current, key, { previewUrl });
         });
       }
-      return api.photos.upload(owner, prepared, (progress) => {
+      const onProgress = (progress) => {
         onChange((current) => {
           return photoFiles.update(current, key, { progress });
         });
-      }, camera);
+      };
+      return upload ?
+        upload(prepared, onProgress) :
+        api.photos.upload(owner, prepared, onProgress, camera);
     }).then((result) => {
       delete originals.current[key];
       // A HEIC this browser could not read was sent as it is (roadmap row
@@ -140,6 +148,8 @@ const usePhotoUploads = ({
         return photoFiles.update(current, key, {
           status: STATUS.READY,
           uploadId: result.data.uploadId,
+          // What else the server said of it, where it says more.
+          ...(result.data.photo ? { photo: result.data.photo } : {}),
           ...(made && made.url ? { previewUrl: made.url } : {}),
         });
       });

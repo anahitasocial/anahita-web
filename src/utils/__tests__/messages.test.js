@@ -49,6 +49,13 @@ describe('a chat', () => {
     expect(messages.previewOf(mine, viewer)).not.toBe('Agreed');
   });
 
+  it('says how many photos its newest message has, where it has no words', () => {
+    const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', photos: [{ id: 1 }, { id: 2 }] } };
+    expect(messages.previewOf(chat, viewer)).toBe('2 photos');
+    expect(messages.photosSaid({ photos: 1 })).toBe('A photo');
+    expect(messages.photosSaid({ text: 'Qapla’' })).toBe('');
+  });
+
   it('says where it reaches beyond this server, by where its people are', () => {
     const naomi = {
       id: 8, name: 'Naomi Nagata', state: 'accepted', type: 'node.actor.activitypub-service.person.v1',

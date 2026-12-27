@@ -7,10 +7,15 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import EmojiIcon from '@mui/icons-material/InsertEmoticonOutlined';
+import PhotoIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import SendIcon from '@mui/icons-material/Send';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import EmojiPicker from '../../components/EmojiPicker';
+import usePhotoUploads from '../../components/usePhotoUploads';
+import photoFiles from '../../utils/photoFiles';
+import { MAX_PHOTOS } from '../../utils/messagePhotos';
+import PhotoPicks from './PhotoPicks';
 import HashtagSuggestions from '../../components/HashtagSuggestions';
 import useTextareaHashtags from '../media/Composer/useHashtagSuggestions';
 import sendOnEnter from '../../utils/sendOnEnter';
@@ -22,6 +27,8 @@ export const MAX_LENGTH = 1000;
 const SHOW_LEFT = 100;
 // Nobody to mention, in a chat of two: no hashtags offered either.
 const NOBODY = [];
+// Photos are sent to the chat, not to a profile.
+const NO_OWNER = { id: 0 };
 
 // Where a message is written: one line that grows as it is written, and
 // sends on Enter, on a touch screen too, with Shift and Enter for a new
@@ -38,6 +45,13 @@ const NOBODY = [];
 // the line, with a way to stop. On a desktop, an emoji button beside send
 // opens standard emojis to put in where the caret is; a mobile has its
 // keyboard's (2026-12-26).
+//
+// Where the chat takes photos (`onUpload`), a photo button at the start of
+// the line opens the system's picker (roadmap row 250). Each photo picked
+// is sent to the chat at once, and shows as a small square over the line,
+// to be described or taken out (PhotoPicks); up to four, and the button
+// rests once there are four. A message may be photos alone. Where the chat
+// takes none, `photosNote` says why, in a line under it.
 const Composer = ({
   onSend,
   autoFocus = false,
@@ -45,8 +59,24 @@ const Composer = ({
   people = undefined,
   reply = null,
   onCancelReply = () => {},
+  onUpload = null,
+  photosNote = '',
 }) => {
   const [text, setText] = useState('');
+  const [photos, setPhotos] = useState([]);
+  const uploads = usePhotoUploads({
+    owner: NO_OWNER,
+    items: photos,
+    onChange: setPhotos,
+    max: MAX_PHOTOS,
+    disabled: disabled || !onUpload,
+    upload: (file, onProgress) => {
+      return onUpload(file, onProgress).then((response) => {
+        return { data: { uploadId: response.data.id, photo: response.data } };
+      });
+    },
+  });
+  const photosReady = photos.length === 0 || photoFiles.canSubmit(photos);
   const emojiButton = useRef(null);
   const [picking, setPicking] = useState(false);
   const left = MAX_LENGTH - text.length;
@@ -78,15 +108,30 @@ const Composer = ({
     });
   };
 
+  const canSend = Boolean(text.trim() || photos.length > 0) && photosReady && left >= 0 && !disabled;
+
   const send = () => {
     const words = text.trim();
-    if (!words || left < 0 || disabled) {
+    if (!canSend) {
       return;
     }
+    const sent = photos;
     setText('');
-    onSend(words).catch(() => {
-      // Not sent: the words come back, unless more was written meanwhile.
+    setPhotos([]);
+    uploads.setLeftOut(0);
+    const picked = sent.map((item) => {
+      return {
+        ...(item.photo || {}),
+        id: item.uploadId,
+        description: (item.altText || '').trim(),
+        previewUrl: item.previewUrl,
+      };
+    });
+    onSend(words, picked).catch(() => {
+      // Not sent: the words and photos come back, unless more was written
+      // or picked meanwhile.
       setText((now) => { return now || words; });
+      setPhotos((now) => { return now.length > 0 ? now : sent; });
     });
   };
 
@@ -105,7 +150,8 @@ const Composer = ({
               {i18n.t('messages:chat.replyingTo', { name: reply.name })}
             </Typography>
             <Typography variant="body2" color="textSecondary" noWrap>
-              {reply.text || (reply.post ? i18n.t('messages:chat.sharedPost') : '')}
+              {reply.text || (reply.photos ? i18n.t('messages:photos', { count: reply.photos }) : '') ||
+                (reply.post ? i18n.t('messages:chat.sharedPost') : '')}
             </Typography>
           </Box>
           <IconButton
@@ -117,6 +163,19 @@ const Composer = ({
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>}
+      {photos.length > 0 &&
+        <PhotoPicks
+          items={photos}
+          onRemove={(key) => {
+            uploads.setLeftOut(0);
+            setPhotos((current) => { return photoFiles.remove(current, key); });
+          }}
+          onDescribe={(key, altText) => {
+            setPhotos((current) => { return photoFiles.update(current, key, { altText }); });
+          }}
+          canRetry={uploads.canRetry}
+          onRetry={uploads.retry}
+        />}
       <TextField
         fullWidth
         multiline
@@ -150,6 +209,22 @@ const Composer = ({
               bgcolor: 'action.hover',
               '& fieldset': { border: 'none' },
             },
+            startAdornment: onUpload ? (
+              <InputAdornment position="start">
+                <IconButton
+                  {...uploads.getRootProps()}
+                  edge="start"
+                  size="small"
+                  aria-label={i18n.t('messages:chat.photos')}
+                  title={i18n.t('messages:chat.photos')}
+                  disabled={disabled || uploads.room === 0}
+                  onMouseDown={(event) => { event.preventDefault(); }}
+                >
+                  <input {...uploads.getInputProps()} />
+                  <PhotoIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ) : undefined,
             endAdornment: (
               <InputAdornment position="end" sx={{ gap: 1 }}>
                 {left <= SHOW_LEFT &&
@@ -178,7 +253,7 @@ const Composer = ({
                   size="small"
                   color="primary"
                   aria-label={i18n.t('messages:chat.send')}
-                  disabled={!text.trim() || left < 0 || disabled}
+                  disabled={!canSend}
                   onClick={send}
                   onMouseDown={(event) => { event.preventDefault(); }}
                 >
@@ -189,6 +264,14 @@ const Composer = ({
           },
         }}
       />
+      {uploads.leftOut > 0 &&
+        <Typography variant="caption" color="error" component="p" role="alert" sx={{ mt: 0.5, px: 1 }}>
+          {i18n.t('messages:chat.photosLeftOut', { count: uploads.leftOut, max: MAX_PHOTOS })}
+        </Typography>}
+      {photosNote &&
+        <Typography variant="caption" color="textSecondary" component="p" sx={{ mt: 0.5, px: 1 }}>
+          {photosNote}
+        </Typography>}
       <HashtagSuggestions {...mentions.overlay} />
       {!mobile &&
         <EmojiPicker
@@ -202,7 +285,9 @@ const Composer = ({
 };
 
 Composer.propTypes = {
-  // Sends the words; answers a promise, rejected when not sent.
+  // Sends the words, and the photos picked, each as the server answered
+  // for it with its description and the browser's copy; answers a promise,
+  // rejected when not sent.
   onSend: PropTypes.func.isRequired,
   autoFocus: PropTypes.bool,
   disabled: PropTypes.bool,
@@ -214,8 +299,16 @@ Composer.propTypes = {
     name: PropTypes.string,
     text: PropTypes.string,
     post: PropTypes.bool,
+    // How many photos it has.
+    photos: PropTypes.number,
   }),
   onCancelReply: PropTypes.func,
+  // Sends a photo to the chat: given the file and a function told how far
+  // it has got, it answers the server's answer. None where the chat takes
+  // no photos.
+  onUpload: PropTypes.func,
+  // Why the chat takes no photos, in a line under the box.
+  photosNote: PropTypes.string,
 };
 
 export default Composer;

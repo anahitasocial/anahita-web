@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography';
 import MoreIcon from '@mui/icons-material/MoreVert';
 
 import MessageMenu from './MessageMenu';
+import MessagePhotos from './MessagePhotos';
 import Reactions from './Reactions';
 import SharedPost from './SharedPost';
 import messages from '../../utils/messages';
@@ -101,7 +102,7 @@ const Quote = ({
               overflowWrap: 'anywhere',
             }}
           >
-            {quote.text || (quote.post ? i18n.t('messages:chat.sharedPost') : '')}
+            {quote.text || messages.photosSaid(quote) || (quote.post ? i18n.t('messages:chat.sharedPost') : '')}
           </Typography>
         </>}
     </Box>
@@ -113,6 +114,8 @@ Quote.propTypes = {
     id: PropTypes.number.isRequired,
     text: PropTypes.string,
     post: PropTypes.bool,
+    // How many photos it has.
+    photos: PropTypes.number,
     gone: PropTypes.bool,
   }).isRequired,
   name: PropTypes.string,
@@ -124,7 +127,8 @@ Quote.propTypes = {
 // colour, everybody else's at the left in grey. A run of one person's
 // messages reads as one, its inner corners tighter, the name of who wrote
 // it over its first in a chat of more than two, and the time under its
-// last. A ⋮ beside it opens what may be done with it (MessageMenu): when it
+// last. Its photos come first, over its words (MessagePhotos). A ⋮
+// beside it opens what may be done with it (MessageMenu): when it
 // was sent, a reaction, Reply, Copy text, and Remove, Report or Delete
 // (2026-12-27). With a mouse, the ⋮ shows while the pointer is on the
 // message; on a touch screen it is always there. The bubble itself is
@@ -163,6 +167,14 @@ const Message = ({
     borderTopLeftRadius: first ? ROUND : JOINED,
     borderBottomLeftRadius: last ? ROUND : JOINED,
   };
+  const photos = message.photos || [];
+  const hasPhotos = photos.length > 0;
+  const hasWords = Boolean(message.text || message.replyTo);
+  // Photos over words: where they meet, the corners on the writer's side
+  // are joined, as in a run.
+  const side = mine ? 'Right' : 'Left';
+  const photoCorners = hasWords ? { ...corners, [`borderBottom${side}Radius`]: JOINED } : corners;
+  const wordCorners = hasPhotos ? { ...corners, [`borderTop${side}Radius`]: JOINED } : corners;
   const when = moment(message.createdAt);
   const reactions = message.reactions || [];
   const own = reactions.find((reaction) => { return reaction.personId === viewerId; });
@@ -218,8 +230,18 @@ const Message = ({
         <Typography variant="caption" color="textSecondary" sx={{ px: 2, mb: 0.25 }}>
           {author}
         </Typography>}
-      {message.text &&
+      {hasPhotos &&
         <Box className="message-row" sx={row}>
+          <MessagePhotos
+            photos={photos}
+            corners={photoCorners}
+            width="min(75%, 320px)"
+            sending={sending}
+          />
+          {!hasWords && more}
+        </Box>}
+      {hasWords &&
+        <Box className="message-row" sx={{ ...row, mt: hasPhotos ? 0.25 : 0 }}>
           <Box
             sx={(theme) => {
               return {
@@ -229,7 +251,7 @@ const Message = ({
                 px: 2,
                 py: 1,
                 borderRadius: `${ROUND}px`,
-                ...corners,
+                ...wordCorners,
                 bgcolor: fill,
                 boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
                 color: mine ? 'primary.contrastText' : 'text.primary',
@@ -245,14 +267,15 @@ const Message = ({
                 mine={mine}
                 onOpen={onOpenQuote}
               />}
-            <Typography
-              variant="body1"
-              component="span"
-              dir="auto"
-              sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', display: 'block' }}
-            >
-              <Words text={translation ? translation.text : message.text} />
-            </Typography>
+            {message.text &&
+              <Typography
+                variant="body1"
+                component="span"
+                dir="auto"
+                sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', display: 'block' }}
+              >
+                <Words text={translation ? translation.text : message.text} />
+              </Typography>}
           </Box>
           {more}
         </Box>}
@@ -263,13 +286,13 @@ const Message = ({
           <TranslateLine state={translating} />
         </Box>}
       {message.post &&
-        <Box className="message-row" sx={{ ...row, mt: message.text ? 0.5 : 0 }}>
+        <Box className="message-row" sx={{ ...row, mt: hasWords || hasPhotos ? 0.5 : 0 }}>
           <Box
             sx={{ maxWidth: 'min(75%, 320px)', width: 320 }}
           >
             <SharedPost post={message.post} />
           </Box>
-          {!message.text && more}
+          {!hasWords && !hasPhotos && more}
         </Box>}
       <Reactions
         reactions={reactions}
@@ -317,6 +340,8 @@ Message.propTypes = {
     id: PropTypes.number.isRequired,
     text: PropTypes.string,
     post: PropTypes.object,
+    // Its photos, in order (MessagePhotos).
+    photos: PropTypes.arrayOf(PropTypes.object),
     createdAt: PropTypes.string,
     replyTo: PropTypes.object,
     reactions: PropTypes.array,

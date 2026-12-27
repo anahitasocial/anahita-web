@@ -166,6 +166,14 @@ const noticeText = (chat, message, viewer) => {
   }
 };
 
+// How many photos a message has, in words, or '' for none: a message
+// sends them as a list, a quote of one as a count (roadmap row 250).
+const photosSaid = (message) => {
+  const photos = message && message.photos;
+  const count = Array.isArray(photos) ? photos.length : Number(photos) || 0;
+  return count > 0 ? i18n.t('messages:photos', { count }) : '';
+};
+
 // One line for a chat's newest message, as the list shows it.
 const previewOf = (chat, viewer) => {
   const message = chat && chat.lastMessage;
@@ -176,7 +184,7 @@ const previewOf = (chat, viewer) => {
     return noticeText(chat, message, viewer);
   }
   const words = (message.text || '').replace(/\s+/g, ' ').trim();
-  const said = words || i18n.t('messages:sharedAPost');
+  const said = words || photosSaid(message) || i18n.t('messages:sharedAPost');
   const mine = Boolean(viewer && message.authorId === viewer.id);
   if (mine) {
     return i18n.t('messages:youSaid', { words: said });
@@ -402,6 +410,7 @@ export default {
   authorOf,
   noticeText,
   previewOf,
+  photosSaid,
   shortWhen,
   dayLabel,
   layOut,

@@ -154,22 +154,34 @@ Slide.propTypes = {
 // Close. The arrows and Space step it by hand; Esc closes it. Where the
 // viewer asks for less motion, a step is a jump. `onStep` is told which
 // photo is on show, for the address.
+//
+// A message's photos open here too (roadmap row 250), given as `slides`
+// with no post, and `still`: they do not play, nor go round, nor take the
+// whole screen by themselves, and stop at either end. `actions(index)`
+// puts what may be done with the photo on show before Close: Download.
 const PhotoSlideshow = ({
-  medium, onClose, start = 0, onStep = null,
+  medium = null,
+  slides: given = null,
+  label: named = '',
+  still = false,
+  actions = null,
+  onClose,
+  start = 0,
+  onStep = null,
 }) => {
-  const slides = useMemo(() => { return slidesOf(medium); }, [medium]);
-  const label = medium.title || i18n.t('photos:mTitle');
+  const slides = useMemo(() => { return given || slidesOf(medium); }, [given, medium]);
+  const label = named || (medium && medium.title) || i18n.t('photos:mTitle');
   const total = slides.length;
   const mobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const first = Math.min(Math.max(start, 0), Math.max(total - 1, 0));
   const [index, setIndex] = useState(first);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(!still);
   const [awake, setAwake] = useState(true);
   const paneRef = useRef(null);
   const rowRef = useRef(null);
   const sleepRef = useRef(null);
   const { canFullScreen, isFullScreen, toggleFullScreen } = useFullScreen(paneRef);
-  const goesRound = total > 1;
+  const goesRound = !still && total > 1;
 
   // Opened at its photo, without a slide, as soon as the row is there:
   // the dialog puts it in the page after this has drawn.
@@ -209,6 +221,11 @@ const PhotoSlideshow = ({
   const go = useCallback((to) => {
     const row = rowRef.current;
     if (!row || total < 2) return;
+    if (still) {
+      // Held at either end.
+      scrollRow(row, Math.min(Math.max(to, 0), total - 1));
+      return;
+    }
     if (to < 0) {
       // Before the first is the last, at once.
       scrollRow(row, total - 1, false);
@@ -216,7 +233,7 @@ const PhotoSlideshow = ({
     }
     // After the last, the copy of the first slides in.
     scrollRow(row, Math.min(to, total));
-  }, [total]);
+  }, [total, still]);
 
   // On by itself, round again after the last.
   useEffect(() => {
@@ -236,7 +253,7 @@ const PhotoSlideshow = ({
   // The whole screen, where the browser has it: opened by a press, so it
   // may ask.
   useEffect(() => {
-    if (canFullScreen && !mobile) {
+    if (canFullScreen && !mobile && !still) {
       toggleFullScreen();
     }
   }, []);
@@ -255,7 +272,7 @@ const PhotoSlideshow = ({
   const onKeyDown = (event) => {
     if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); wake(); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); wake(); }
-    if (event.key === ' ') {
+    if (event.key === ' ' && !still) {
       event.preventDefault();
       setPlaying((before) => { return !before; });
       wake();
@@ -327,7 +344,7 @@ const PhotoSlideshow = ({
           }}
         >
           {total > 1 && button(i18n.t('photos:slides.previous'), <PreviousIcon />, () => { go(index - 1); })}
-          {total > 1 && button(
+          {total > 1 && !still && button(
             i18n.t(playing ? 'photos:slideshow.pause' : 'photos:slideshow.play'),
             playing ? <PauseIcon /> : <PlayIcon />,
             () => { setPlaying((before) => { return !before; }); },
@@ -339,6 +356,7 @@ const PhotoSlideshow = ({
             isFullScreen ? <FullScreenExitIcon /> : <FullScreenIcon />,
             toggleFullScreen,
           )}
+          {actions && actions(index, button)}
           {button(i18n.t('commons:close'), <CloseIcon />, onClose)}
         </Box>
       </Box>
@@ -347,7 +365,17 @@ const PhotoSlideshow = ({
 };
 
 PhotoSlideshow.propTypes = {
-  medium: MediumType.isRequired,
+  // The post whose photos it shows; or, with none, `slides`, as slidesOf
+  // makes them.
+  medium: MediumType,
+  slides: PropTypes.arrayOf(PropTypes.object),
+  // What it is called to a screen reader, without a post.
+  label: PropTypes.string,
+  // Held, not played: a message's photos.
+  still: PropTypes.bool,
+  // Given the index on show and the bar's own button maker, what goes
+  // before Close.
+  actions: PropTypes.func,
   onClose: PropTypes.func.isRequired,
   // The photo it opens on, counted from 0.
   start: PropTypes.number,

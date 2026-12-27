@@ -136,8 +136,34 @@ function browseMessages(id, params) {
 }
 
 // `replyTo` a message of the chat, quoted above the new one.
-function addMessage(id, { text, post, replyTo }) {
-  return axios.post(`/messages/chats/${id}/messages`, given({ text, post, replyTo }));
+// `photos`, up to four, are those added to the chat for it (addPhoto),
+// each `{ id, description }`, in order.
+function addMessage(id, {
+  text, post, replyTo, photos,
+}) {
+  return axios.post(`/messages/chats/${id}/messages`, given({
+    text, post, replyTo, photos: photos && photos.length > 0 ? photos : undefined,
+  }));
+}
+
+// A photo added to the chat for a message about to be sent (roadmap row
+// 250): { id, width, height, urls }. Not sent within a day, it is swept.
+function addPhoto(id, file, onProgress = null) {
+  const formData = new FormData();
+  formData.append('photo', file);
+  return axios.post(`/messages/chats/${id}/photos`, formData, onProgress ? {
+    onUploadProgress: (event) => {
+      if (event.total) {
+        onProgress(Math.round((event.loaded / event.total) * 100));
+      }
+    },
+  } : undefined);
+}
+
+// One size of a message's photo, or a reported one's copy, as a file: its
+// address as the server gave it, made one at the app's own API base.
+function readPhoto(address) {
+  return axios.get(address, { baseURL: '', responseType: 'blob' });
 }
 
 // A message's words in a language, translated on the server alone:
@@ -200,6 +226,8 @@ export default {
   moveToGroup,
   browseMessages,
   addMessage,
+  addPhoto,
+  readPhoto,
   deleteMessage,
   removeMessage,
   addReaction,

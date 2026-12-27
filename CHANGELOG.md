@@ -9,6 +9,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Photos in messages: up to four in a message, picked with the photo
+  button at the start of the line, each with a description if you like.
+  They open larger with a tap, with Download. A message may be photos
+  alone. Not in Bluesky chats, which take words alone. Needs Anahita
+  Services with photos in messages.
+- A case of reported messages shows them, with the photos of those
+  reported.
+
 ### Changed
 
 - A message's menu opens from a ⋮ beside it, which shows when the pointer

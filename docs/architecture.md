@@ -272,11 +272,12 @@ with several kinds of post to choose between, is a plain function
 | A post's page | `media/Read/useMediumRead.js` | `media/Read/Default.jsx`, `Pictures.jsx` |
 | The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js`, `useStepGlide.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
+| A message's photos | `utils/messagePhotos.js`, `components/usePhotoUploads.js` (given `upload`) | `messages/PhotoPicks.jsx`, `MessagePhotos.jsx`; `components/PhotoSlideshow.jsx`, `still` |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
 | A profile's settings | `actors/Settings/useActorSettings.js`, `useSaveSetting.js` (a choice saved as it is made); what each kind of profile has, `sections.js`, `items.js`, `groupTabs.js` | `index.jsx`, `panels.jsx` |
 | Accounts, in the administration | `admin/Accounts/useAccounts.js` | `index.jsx`, `Filters.jsx`, `AccountItem.jsx` |
-| A report's case | `admin/Reports/useCase.js` | `Case.jsx`, `CaseTarget.jsx`, `CaseRecord.jsx` |
+| A report's case | `admin/Reports/useCase.js` | `Case.jsx`, `CaseTarget.jsx`, `CaseRecord.jsx`, `ReportedMessages.jsx` |
 | Custom feeds, and the form | `feeds/useFeedsBrowse.js`, `useFeedForm.js` | `ProfileFeeds.jsx`, `FeedRow.jsx`, `FeedDialog.jsx`, `Form.jsx`, `FormFilters.jsx`, `ArrangeHomeDialog.jsx` |
 | An app, in settings | `settings/OAuthClients/useOAuthClientForm.js` | `OAuthClientForm.jsx` |
 
@@ -598,7 +599,12 @@ nothing moves as somebody types. Ticked, the report is sent with `forward`,
 and the thank-you says whether it reached the other server (`forwarded_to`
 in the answer). The server's name comes from the thing's own
 (`utils/federation.js`, `domainOf`). A case says "Sent to …" beside the
-date of a report that went (`admin/Reports/CaseRecord.jsx`).
+date of a report that went (`admin/Reports/CaseRecord.jsx`). A report of
+messages shows them under its details, oldest first: those the reporter
+picked, and before them, quieter, the few that came first
+(`ReportedMessages.jsx`). The photos of the messages picked were copied
+into the report at their medium size; four fit in a row on a mobile, and
+each opens larger in the slide show. The others' photos are only counted.
 
 For a post or a profile from Bluesky, the tick is "Also tell Bluesky", and
 only for somebody whose own Bluesky account is connected and working
@@ -899,6 +905,9 @@ lightbox is. Each photo is the first of its sizes that loads, from
 stored, and a photo from before this platform may have no `large` (the
 user, 2026-12-13). Nothing shows until one has loaded, so a missing size
 is never a broken image.
+A message's photos open in it too, given as `slides` and `still`: they
+neither play nor go round, it takes the whole screen only when asked, and
+`actions` puts Download before Close (roadmap row 250).
 
 **A view in the address.** Every page with a switch of views whose address
 can be shared says the view in its address, so that an address sent to
@@ -2197,6 +2206,35 @@ wrote what, how messages are run together, is `utils/messages.js`.
    (Unicode's own list, MIT), loaded the first time it opens, by group or
    by their English names, without those newer than Unicode 15.1 that many
    devices cannot draw yet; no emojis of a server's own (2026-12-26). A mobile has its keyboard's.
+
+   **Photos** (roadmap row 250): a photo button at the start of the
+   line opens the system's picker. Each photo picked is made ready as a
+   post's is (`utils/preparePhoto.js`) and sent to the chat at once,
+   `api.messages.addPhoto` (`usePhotoUploads.js`, given `upload`); it shows
+   as a small square over the line (`PhotoPicks.jsx`), with a × to take it
+   out and, pressed, a dialog to describe it, "ALT" once described. Up to
+   four (`utils/messagePhotos.js` `MAX_PHOTOS`); the button rests at four.
+   Send waits until all of them are sent, and a message may be photos
+   alone. A chat on Bluesky has no photo button, and a line under the box
+   says why (`photosNote`). A chat not begun yet has none either: its
+   first message carries no photos (`Draft.jsx`).
+
+   In a bubble (`MessagePhotos.jsx`) the photos come before the words,
+   in a frame as round as a bubble: one alone at its own shape, kept
+   between a tall 3 by 4 and a wide 2 by 1; two side by side; three with
+   the first across the top; four two by two (`messagePhotos.layoutOf`).
+   Each keeps its room from its width and height before it arrives, and
+   one being sent shows the browser's own copy. Pressed, a photo opens the
+   slide show, still (`PhotoSlideshow.jsx`, `still`): it does not play or
+   go round, and has Download in its bar, which saves the largest size
+   kept, and the photo's description over its foot. No Share: a message's
+   photo is not a post. A photo opens only for the people in its chat,
+   with their sign-in, so its address is made one at the app's own API
+   base (`messagePhotos.local`): the server names its public address,
+   which on a development stack is another site than the app's, where the
+   browser would not send the sign-in cookie. A message of photos alone
+   says how many in the list of chats and in a quote of it
+   (`utils/messages.js` `photosSaid`).
 6. **The ⋮ beside a message** opens `MessageMenu.jsx`: when it was
    sent, six reactions a tap away (`QUICK`: ❤️ 👍 👎 😂 😮 😢), any other emoji behind +,
    then Reply, Copy text, and Remove and Report for somebody else's or

@@ -18,6 +18,7 @@ import Typography from '@mui/material/Typography';
 
 import i18n from '../../../languages';
 import utils from '../../../utils';
+import ReportedMessages from './ReportedMessages';
 import target from './target';
 
 const { getURL } = utils.node;
@@ -122,7 +123,8 @@ CaseDecision.propTypes = {
   report: PropTypes.object.isRequired,
 };
 
-// Who reported it and why, and the same thing reported before, each earlier
+// Who reported it and why, with the messages they picked where it was
+// messages (ReportedMessages), and the same thing reported before, each earlier
 // case leading to its own page.
 export const CaseReports = ({ item }) => {
   return (
@@ -156,6 +158,7 @@ export const CaseReports = ({ item }) => {
                         <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
                           {report.details || i18n.t('abuseReports:case.noDetails')}
                         </Typography>
+                        <ReportedMessages messages={report.messages} />
                         <Typography variant="caption" color="textSecondary">
                           {i18n.t('abuseReports:case.reportedOn', {
                             date: formatDateTime(report.createdAt),
