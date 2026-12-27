@@ -28,7 +28,7 @@ import utils from '../../../utils';
 
 const LIMIT = 20;
 
-// As much as an appeal may say, as abuse-report-service keeps.
+// As much as an appeal may say, as moderation-service keeps.
 const TEXT_MAX = 1000;
 
 // The chip for each status of an appeal.

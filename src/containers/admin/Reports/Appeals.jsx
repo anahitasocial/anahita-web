@@ -26,7 +26,7 @@ import i18n from '../../../languages';
 
 const LIMIT = 20;
 
-// As much as a note may say, as abuse-report-service keeps.
+// As much as a note may say, as moderation-service keeps.
 const NOTE_MAX = 2000;
 
 const CHIP_COLOURS = { open: 'default', accepted: 'success', rejected: 'default' };
