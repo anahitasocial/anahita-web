@@ -777,7 +777,7 @@ writes in, not the language of the interface.
 What the server stores and accepts is in the services'
 `docs/post-language.md`.
 
-### Translating a post
+### Translating a post or a profile
 
 A post in another language than the one the app is read in has a quiet
 Translate under its words (`components/TranslateLine.jsx`, roadmap row
@@ -789,12 +789,12 @@ original, which puts the post back at once. While it comes the line says
 "Translating…"; one that fails says so beside Translate, which may be
 pressed again.
 
-`components/usePostTranslation.js` holds it. It asks the server once a
-page load, signed in only, which languages it can translate
-(`GET /translations/languages`, `api/translations.js`), and offers
-Translate only where the post's language and the reader's are both among
-them and differ (`utils/translations.js`, by the base language, so `en-CA`
-and `en-US` are one). A server that does not translate answers 404 or 502,
+`components/useTranslation.js` holds it, for `usePostTranslation.js` and
+`useProfileTranslation.js`. It asks the server once a page load, signed in
+only, which languages it can translate (`GET /translations/languages`,
+`api/translations.js`), and offers Translate only where the post's language
+and the reader's are both among them and differ (`utils/translations.js`,
+by the base language, so `en-CA` and `en-US` are one). A server that does not translate answers 404 or 502,
 and nothing is shown. The translation is asked for in the app's language
 (`POST /translations`) and kept with the card while it is on the screen;
 the server keeps it for everybody. An article or a topic in a list is
@@ -802,8 +802,20 @@ translated on its own page, not on its card; a video from elsewhere is not
 translated. Descriptions of pictures, which the answer carries, are not
 shown translated yet.
 
-Which provider translates, and which posts may go to DeepL, is the
-server's: the services' `docs/translation.md`.
+A profile's About text has the same line under it, on its page's About
+card (`actors/Read/About.jsx`) and on its card in a list
+(`components/ActorCard.jsx`, roadmap row 255), and is translated by
+`POST /translations/profiles`. A profile says no language, nor do some
+posts from other servers: the server detects one, and the app asks for it
+only where the reader's language is one the server translates into.
+`components/detectedLanguages.js` gathers what the cards drawn at once ask
+into one `GET /translations/detections`, at most 50 a request, and keeps the
+answers for the page. A profile or a post whose language cannot be told for
+sure has no Translate.
+
+Which provider translates, which posts and profiles may go to DeepL, and
+how a language is detected, is the server's: the services'
+`docs/translation.md`.
 
 ### The photos of a post
 

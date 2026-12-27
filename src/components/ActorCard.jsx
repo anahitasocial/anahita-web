@@ -17,6 +17,8 @@ import PersonType from '../proptypes/Person';
 import ActorTitle from './ActorTitle';
 import ActorAvatar from './ActorAvatar';
 import ReadMore from './ReadMore';
+import TranslateLine from './TranslateLine';
+import useProfileTranslation from './useProfileTranslation';
 import utils from '../utils';
 import i18n from '../languages';
 
@@ -59,6 +61,10 @@ const ActorCard = ({
 }) => {
   const cover = getCoverURL(actor);
   const url = getURL(actor);
+  // What they say of themselves, in the reader's language when asked for
+  // (roadmap row 255).
+  const translating = useProfileTranslation(actor);
+  const { translation } = translating;
   const slug = utils.federation.displayHandle(actor, slugify);
   const createdAt = moment.utc(actor.createdAt).local().format('LLL').toString();
   // Only when the server says when. It does not send this for anybody, and
@@ -125,9 +131,10 @@ const ActorCard = ({
         </CardContent>}
       {actor.body &&
       <CardContent>
-        <ReadMore lines={4} contentFilter to={url}>
-          {actor.body}
+        <ReadMore lines={4} contentFilter to={url} lang={translation ? i18n.language : ''}>
+          {translation ? translation.content : actor.body}
         </ReadMore>
+        <TranslateLine state={translating} />
       </CardContent>}
       {/* When somebody joined, for administrators: not for a profile from
           another server, whose date here is only when this server met it. */}

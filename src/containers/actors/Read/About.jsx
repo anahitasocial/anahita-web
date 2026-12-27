@@ -39,6 +39,8 @@ import events from '../../../utils/events';
 import ActorType from '../../../proptypes/Actor';
 import useFediverseHandle from './useFediverseHandle';
 import GadgetHeader from '../../../components/GadgetHeader';
+import TranslateLine from '../../../components/TranslateLine';
+import useProfileTranslation from '../../../components/useProfileTranslation';
 
 // The host of an address, without its "www.": example.com.
 const hostOf = (address) => {
@@ -65,6 +67,10 @@ const ActorBodyAbout = (props) => {
   // row 102, part 5): shown at all times, in order.
   const ruleItems = (rules && rules.items) || [];
   const { body } = actor;
+  // What they say of themselves, in the reader's language when asked for
+  // (roadmap row 255).
+  const translating = useProfileTranslation(actor);
+  const { translation } = translating;
 
   // Where an event is held: the address kept on it, which the server sends
   // to whoever is going, and where that is on a map when whoever made the
@@ -127,9 +133,10 @@ const ActorBodyAbout = (props) => {
       <GadgetHeader icon={AboutIcon} title={i18n.t('actor:about')} />
       {body &&
         <CardContent>
-          <EntityBody contentFilter>
-            {body}
+          <EntityBody contentFilter lang={translation ? i18n.language : ''}>
+            {translation ? translation.content : body}
           </EntityBody>
+          <TranslateLine state={translating} />
         </CardContent>}
       {/* One list: its website, then where it is held, so the map sits
           right under its address. Pressing where it is offers the maps it

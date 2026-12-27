@@ -37,7 +37,7 @@ const TranslateLine = ({ state, from = '' }) => {
   };
 
   if (translation) {
-    const language = languageName(translation.from || from, i18n.language);
+    const language = languageName(translation.from || from || state.language, i18n.language);
     const said = translation.provider === 'deepl' ?
       i18n.t('translations:byDeepL', { language }) :
       i18n.t('translations:from', { language });
@@ -69,8 +69,10 @@ TranslateLine.propTypes = {
     failed: PropTypes.bool.isRequired,
     translate: PropTypes.func.isRequired,
     showOriginal: PropTypes.func.isRequired,
+    // The language it is in, said or detected.
+    language: PropTypes.string,
   }).isRequired,
-  // The post's language, where the translation does not say.
+  // The post's language, where neither the translation nor the state says.
   from: PropTypes.string,
 };
 

@@ -15,6 +15,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   for whoever is signed in: the translation takes the post's place, with
   Show original under it. Needs Anahita Services with translation-service
   and a provider.
+- Translate under a profile's About text, on its page and on its card,
+  and under a post from another server that says no language, where the
+  server can tell which language it is in.
 
 ### Changed
 
