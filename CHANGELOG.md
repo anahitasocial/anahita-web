@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.18.0 Birth, 2026-12-26
+
+Works with Anahita Services v1.22.1 or later: Mark all as read, and
+reactions that reach other servers, need it.
+
 ### Changed
 
 - On a mobile, Messages is in the bar at the foot of the screen, and the
@@ -22,7 +27,7 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   whole handle is looked up on its server. The people one follows are no
   longer listed under the chats.
 - Messages: reactions work in chats on Bluesky too, and reach the
-  fediverse (with Anahita Services from Embryo).
+  fediverse.
 - Messages: ⚙ beside + opens Mark all as read and Settings, which goes
   straight to who can message you; with no chats yet, the list offers
   New message.
