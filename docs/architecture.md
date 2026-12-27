@@ -2114,9 +2114,10 @@ emailed.
 
 ### Messages
 
-Direct messages and chats of up to ten people, on this server and with
-people on other ActivityPub servers (anahita-services roadmap row 123,
-phases 1 and 2; the services' side is its `docs/messages.md`). Text and links, and a post shared, which shows as a
+Direct messages and chats of up to ten people, on this server, with
+people on other ActivityPub servers, and on Bluesky for somebody who has
+connected an account (roadmap row 123, phases 1, 2 and 5; the services'
+side is their `docs/messages.md`). Text and links, and a post shared, which shows as a
 card. The app offers them only where NodeInfo says so
 (`metadata.offers.messages`, `utils/offers.js#messages`), and asks for the
 scopes `messages:read` and `messages:write` (`constants/auth.js`): somebody
