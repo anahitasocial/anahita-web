@@ -11,7 +11,7 @@ const { getNamespace } = utils.node;
 
 // A post shared in a message, read by the reader with their own
 // permissions through the post's own route, never a copy (anahita-services
-// docs/plans/direct-messages.md, Part 3, item 15). Drawn as a quoted post
+// docs/plans/done/direct-messages.md, Part 3, item 15). Drawn as a quoted post
 // is; one the reader may not see, or that is gone, is a line saying so.
 const SharedPost = ({ post }) => {
   const [quote, setQuote] = useState(null);

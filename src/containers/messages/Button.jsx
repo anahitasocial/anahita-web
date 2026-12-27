@@ -16,7 +16,7 @@ import api from '../../api';
 import i18n from '../../languages';
 
 // Every 30 to 60 seconds while the page is looked at, never while it is
-// hidden (anahita-services docs/plans/direct-messages.md, Part 3, item 12).
+// hidden (anahita-services docs/plans/done/direct-messages.md, Part 3, item 12).
 const WAITS = [30000, 45000, 60000];
 
 // Messages, in the top bar beside the bell, and on a mobile in the bar at
