@@ -89,7 +89,7 @@ export default {
     photos: 'Adicionar fotos',
     photosLeftOut_one: 'Uma mensagem leva {{max}} fotos, então 1 ficou de fora.',
     photosLeftOut_other: 'Uma mensagem leva {{max}} fotos, então {{count}} ficaram de fora.',
-    photosBluesky: 'Os chats do Bluesky levam só palavras, sem fotos nem mensagens de voz.',
+    photosBluesky: 'Os chats do Bluesky são só texto; fotos e mensagens de voz ainda não são suportadas.',
     photosNotSent: 'As fotos não foram enviadas. Adicione-as de novo.',
     openPhoto: 'Abrir a foto',
     photosTitle: 'Fotos',

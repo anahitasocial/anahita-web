@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Changed
+
+- A Bluesky chat says it is text only: photos and voice notes aren’t yet
+  supported there.
+
 ## v1.20.0 Birth, 2026-12-27
 
 Works with Anahita Services v1.27.1 or later: photos and voice notes in

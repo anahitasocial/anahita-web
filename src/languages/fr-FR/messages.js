@@ -89,7 +89,7 @@ export default {
     photos: 'Ajouter des photos',
     photosLeftOut_one: 'Un message contient {{max}} photos : 1 a été laissée de côté.',
     photosLeftOut_other: 'Un message contient {{max}} photos : {{count}} ont été laissées de côté.',
-    photosBluesky: 'Les discussions de Bluesky ne prennent que des mots, sans photos ni messages vocaux.',
+    photosBluesky: 'Les discussions Bluesky sont en texte seul ; les photos et les messages vocaux n’y sont pas encore pris en charge.',
     photosNotSent: 'Les photos n’ont pas été envoyées. Ajoutez-les de nouveau.',
     openPhoto: 'Ouvrir la photo',
     photosTitle: 'Photos',
