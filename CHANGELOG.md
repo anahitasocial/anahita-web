@@ -7,7 +7,10 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.21.0 Birth, 2026-12-27
+
+Works with Anahita Services v1.27.2 or later: deleting old posts and
+vanishing messages need it.
 
 ### Added
 
@@ -16,14 +19,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   years deleted, here and on other servers, keeping pinned posts, posts
   you saved, articles and posts with at least 10 likes and reposts, as
   you choose. The card says how many would go before you save, and
-  nothing is deleted until a day later. Off unless you turn it on. Needs
-  Anahita Services with row 132 (old posts).
+  nothing is deleted until a day later. Off unless you turn it on.
 - Vanishing messages: a chat's Details has a timer, Off, 1 day, 1 week
   or 4 weeks, for either of two in a chat of two or a chat's admins. The
   messages sent after it is set vanish that long after, for everybody,
   and leave the screen when their time comes; the chat says who set it.
-  Not in Bluesky chats. Needs Anahita Services with row 132 (vanishing
-  messages).
+  Not in Bluesky chats.
 
 ### Changed
 
