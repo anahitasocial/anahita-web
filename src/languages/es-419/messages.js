@@ -148,6 +148,27 @@ export default {
       you: 'Detuviste la conversión de este chat en un grupo.',
       them: '{{name}} detuvo la conversión de este chat en un grupo.',
     },
+    vanish: {
+      you: {
+        on: 'Configuraste los mensajes temporales en {{after}}.',
+        off: 'Desactivaste los mensajes temporales.',
+      },
+      them: {
+        on: '{{name}} configuró los mensajes temporales en {{after}}.',
+        off: '{{name}} desactivó los mensajes temporales.',
+      },
+    },
+  },
+
+  // Vanishing messages: a chat's timer (roadmap row 132).
+  vanish: {
+    title: 'Mensajes temporales',
+    off: 'Desactivados',
+    day: '1 día',
+    week: '1 semana',
+    weeks: '4 semanas',
+    on: 'Los mensajes nuevos desaparecen después de {{after}}.',
+    failed: 'No se pudo configurar el temporizador. Inténtalo de nuevo.',
   },
 
   // Writing to people.

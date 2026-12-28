@@ -96,6 +96,12 @@ function editRole(id, personId, role) {
   return axios.put(`/messages/chats/${id}/followers/${personId}/role`, { role });
 }
 
+// Its timer for vanishing messages, in seconds; 0 for off (roadmap row
+// 132).
+function editVanish(id, after) {
+  return axios.put(`/messages/chats/${id}/vanish`, { after });
+}
+
 // Its invite link.
 function addInvite(id) {
   return axios.post(`/messages/chats/${id}/invite`);
@@ -227,6 +233,7 @@ export default {
   addFollowers,
   deleteFollower,
   editRole,
+  editVanish,
   addInvite,
   deleteInvite,
   readInvite,

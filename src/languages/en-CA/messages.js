@@ -149,6 +149,27 @@ export default {
       you: 'You stopped this chat becoming a group.',
       them: '{{name}} stopped this chat becoming a group.',
     },
+    vanish: {
+      you: {
+        on: 'You set vanishing messages to {{after}}.',
+        off: 'You turned off vanishing messages.',
+      },
+      them: {
+        on: '{{name}} set vanishing messages to {{after}}.',
+        off: '{{name}} turned off vanishing messages.',
+      },
+    },
+  },
+
+  // Vanishing messages: a chat's timer (roadmap row 132).
+  vanish: {
+    title: 'Vanishing messages',
+    off: 'Off',
+    day: '1 day',
+    week: '1 week',
+    weeks: '4 weeks',
+    on: 'New messages vanish after {{after}}.',
+    failed: 'The timer couldn’t be set. Try again.',
   },
 
   // Writing to people.

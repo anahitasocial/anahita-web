@@ -40,6 +40,7 @@ import ReportDialog from '../reports/ReportDialog';
 import heartbeat from '../../utils/heartbeat';
 import messages from '../../utils/messages';
 import messageSounds from '../../utils/messageSounds';
+import vanish from '../../utils/vanish';
 import utils from '../../utils';
 import actions from '../../actions';
 import api from '../../api';
@@ -378,9 +379,23 @@ const Chat = ({
     });
   };
 
+  // Vanishing messages (roadmap row 132): one whose time comes leaves the
+  // screen then, as the server stops sending it; `clock` ticks for the next
+  // to go, and at least hourly, as a timer waits no more than 24 days.
+  const [clock, setClock] = useState(() => { return Date.now(); });
+  useEffect(() => {
+    const next = vanish.nextIn([...pending, ...list], Date.now());
+    if (next === null) {
+      return undefined;
+    }
+    const timer = setTimeout(() => { setClock(Date.now()); }, Math.min(next + 250, 60 * 60 * 1000));
+    return () => { clearTimeout(timer); };
+  }, [pending, list, clock]);
+
   const items = useMemo(() => {
-    return messages.layOut([...pending, ...list], { readId: readAt, viewerId: viewer.id });
-  }, [pending, list, readAt]);
+    const shown = vanish.shown([...pending, ...list], Math.max(clock, Date.now()));
+    return messages.layOut(shown, { readId: readAt, viewerId: viewer.id });
+  }, [pending, list, readAt, clock]);
 
   // Who can be mentioned with @: those in a chat of several, not the
   // viewer (row 123). In a chat of two, the other reads everything.
@@ -590,7 +605,10 @@ const Chat = ({
             );
           })}
           {!hasMore && list.length > 0 &&
-            <EncryptedNote elsewhere={elsewhere} />}
+            <EncryptedNote
+              elsewhere={elsewhere}
+              vanishAfter={onBluesky ? 0 : chat.vanishAfter || 0}
+            />}
         </InfiniteScroll>
       </Box>
 

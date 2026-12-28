@@ -2334,8 +2334,18 @@ wrote what, how messages are run together, is `utils/messages.js`.
    opening their profile, with Make admin, Remove as admin and Remove for
    an admin; Add people, also on the chat's bar beside its ⋮, for a chat
    of two and for a chat's admins; the people asking to join, with Accept;
-   and the invite link, made, copied, made anew or ended. In a chat of
-   two, who it is with: their photo, their name, their alias opening their
+   and the invite link, made, copied, made anew or ended; and Vanishing
+   messages, the chat's timer (row 132), Off, 1 day, 1 week or 4 weeks,
+   chosen from a menu by either of two in a chat of two or by a chat's
+   admins (`utils/vanish.js#mayTime`, `PUT
+   /messages/chats/{id}/vanish`), shown to the others only while it is
+   set, and never in a Bluesky chat. Setting it writes a notice in the
+   chat ("You set vanishing messages to 1 week"), and the line at the
+   chat's start says when new messages vanish (`EncryptedNote.jsx`,
+   `vanishAfter`). A message whose time comes leaves the screen then,
+   though the chat is open: the server stops sending it, and the chat
+   ticks for the next to go (`Chat.jsx`, `utils/vanish.js#shown`). In a
+   chat of two, who it is with: their photo, their name, their alias opening their
    profile, and what they say of themselves, read from it (`GET
    /people/{alias}`). A chat not begun yet opens the same from its header,
    with nothing to change. In a chat of two, View profile is first in the

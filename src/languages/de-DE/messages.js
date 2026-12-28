@@ -148,6 +148,27 @@ export default {
       you: 'Du hast verhindert, dass dieser Chat eine Gruppe wird.',
       them: '{{name}} hat verhindert, dass dieser Chat eine Gruppe wird.',
     },
+    vanish: {
+      you: {
+        on: 'Du hast verschwindende Nachrichten auf {{after}} gestellt.',
+        off: 'Du hast verschwindende Nachrichten ausgeschaltet.',
+      },
+      them: {
+        on: '{{name}} hat verschwindende Nachrichten auf {{after}} gestellt.',
+        off: '{{name}} hat verschwindende Nachrichten ausgeschaltet.',
+      },
+    },
+  },
+
+  // Vanishing messages: a chat's timer (roadmap row 132).
+  vanish: {
+    title: 'Verschwindende Nachrichten',
+    off: 'Aus',
+    day: '1 Tag',
+    week: '1 Woche',
+    weeks: '4 Wochen',
+    on: 'Neue Nachrichten verschwinden nach {{after}}.',
+    failed: 'Der Timer konnte nicht gestellt werden. Versuche es noch einmal.',
   },
 
   // Writing to people.

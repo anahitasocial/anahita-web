@@ -18,6 +18,12 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   you choose. The card says how many would go before you save, and
   nothing is deleted until a day later. Off unless you turn it on. Needs
   Anahita Services with row 132 (old posts).
+- Vanishing messages: a chat's Details has a timer, Off, 1 day, 1 week
+  or 4 weeks, for either of two in a chat of two or a chat's admins. The
+  messages sent after it is set vanish that long after, for everybody,
+  and leave the screen when their time comes; the chat says who set it.
+  Not in Bluesky chats. Needs Anahita Services with row 132 (vanishing
+  messages).
 
 ### Changed
 

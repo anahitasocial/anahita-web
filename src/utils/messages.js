@@ -2,6 +2,7 @@ import moment from 'moment';
 
 import i18n from '../languages';
 import federation from './federation';
+import vanish from './vanish';
 
 // What the Messages pages work out from a chat and its messages (roadmap
 // row 123). Plain functions, tested in __tests__/messages.test.js.
@@ -161,6 +162,11 @@ const noticeText = (chat, message, viewer) => {
       return i18n.t(`messages:notice.asked.${who}.${message.keep ? 'kept' : 'deleted'}`, { name });
     case 'group_stopped':
       return i18n.t(`messages:notice.stopped.${who}`, { name });
+    case 'vanish':
+      if (!message.vanishAfter) {
+        return i18n.t(`messages:notice.vanish.${who}.off`, { name });
+      }
+      return i18n.t(`messages:notice.vanish.${who}.on`, { name, after: vanish.said(message.vanishAfter) });
     default:
       return '';
   }

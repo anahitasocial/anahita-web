@@ -148,6 +148,27 @@ export default {
       you: 'Vous avez empêché cette discussion de devenir un groupe.',
       them: '{{name}} a empêché cette discussion de devenir un groupe.',
     },
+    vanish: {
+      you: {
+        on: 'Vous avez réglé les messages éphémères sur {{after}}.',
+        off: 'Vous avez désactivé les messages éphémères.',
+      },
+      them: {
+        on: '{{name}} a réglé les messages éphémères sur {{after}}.',
+        off: '{{name}} a désactivé les messages éphémères.',
+      },
+    },
+  },
+
+  // Vanishing messages: a chat's timer (roadmap row 132).
+  vanish: {
+    title: 'Messages éphémères',
+    off: 'Désactivés',
+    day: '1 jour',
+    week: '1 semaine',
+    weeks: '4 semaines',
+    on: 'Les nouveaux messages disparaissent après {{after}}.',
+    failed: 'Le minuteur n’a pas pu être réglé. Réessayez.',
   },
 
   // Writing to people.

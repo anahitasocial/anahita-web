@@ -30,6 +30,8 @@ import MoreIcon from '@mui/icons-material/MoreVert';
 import PhotoIcon from '@mui/icons-material/PhotoCameraOutlined';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import RemoveIcon from '@mui/icons-material/PersonRemoveOutlined';
+import TimerIcon from '@mui/icons-material/TimerOutlined';
+import TimerOffIcon from '@mui/icons-material/TimerOffOutlined';
 
 import ActorAvatar from '../../components/ActorAvatar';
 import DialogConfirm from '../../components/DialogConfirm';
@@ -38,6 +40,7 @@ import ListDialogHeader from '../../components/ListDialogHeader';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import NodeBody from '../../components/NodeBody';
 import messages from '../../utils/messages';
+import vanish from '../../utils/vanish';
 import actions from '../../actions';
 import api from '../../api';
 import i18n from '../../languages';
@@ -67,6 +70,7 @@ const Details = ({ chat, onClose, onChange }) => {
   const [toRemove, setToRemove] = useState(null);
   const [adding, setAdding] = useState(false);
   const [photoMenuAt, setPhotoMenuAt] = useState(null);
+  const [timerAt, setTimerAt] = useState(null);
   const file = useRef(null);
   const people = messages.peopleOf(chat);
   const asking = admin ? messages.askingOf(chat) : [];
@@ -233,6 +237,41 @@ const Details = ({ chat, onClose, onChange }) => {
     );
   };
 
+  // Vanishing messages (roadmap row 132): who may set the timer sees a
+  // button that opens its choices; the others see it only while it is set.
+  const vanishAfter = chat.vanishAfter || 0;
+  const mayTime = vanish.mayTime(chat);
+  const timer = (after) => {
+    setTimerAt(null);
+    if (after !== vanishAfter) {
+      act(() => { return api.messages.editVanish(chat.id, after); }, () => { failed('messages:vanish.failed'); });
+    }
+  };
+  const timerRow = () => {
+    const icon = (
+      <ListItemAvatar>
+        <Avatar sx={{ bgcolor: 'action.selected', color: 'text.primary' }}>
+          {vanishAfter ? <TimerIcon /> : <TimerOffIcon />}
+        </Avatar>
+      </ListItemAvatar>
+    );
+    const text = <ListItemText primary={i18n.t('messages:vanish.title')} secondary={vanish.said(vanishAfter)} />;
+    if (mayTime) {
+      return (
+        <ListItemButton aria-haspopup="menu" disabled={busy} onClick={(event) => { setTimerAt(event.currentTarget); }}>
+          {icon}
+          {text}
+        </ListItemButton>
+      );
+    }
+    return (
+      <ListItem>
+        {icon}
+        {text}
+      </ListItem>
+    );
+  };
+
   const stateOf = (person) => {
     if (person.state === 'request') {
       return i18n.t('messages:details.asked');
@@ -349,7 +388,27 @@ const Details = ({ chat, onClose, onChange }) => {
                 />
               </ListItem>}
           </List>}
+        {chat.id > 0 && !messages.isBlueskyChat(chat) && (mayTime || vanishAfter > 0) &&
+          <List disablePadding>{timerRow()}</List>}
       </DialogContent>
+
+      <Menu anchorEl={timerAt} open={Boolean(timerAt)} onClose={() => { setTimerAt(null); }}>
+        {vanish.CHOICES.map((after) => {
+          return (
+            <MenuItem
+              key={after}
+              selected={after === vanishAfter}
+              onClick={() => { timer(after); }}
+            >
+              <MenuItemLabel
+                icon={after ? <TimerIcon fontSize="small" /> : <TimerOffIcon fontSize="small" />}
+              >
+                {vanish.said(after)}
+              </MenuItemLabel>
+            </MenuItem>
+          );
+        })}
+      </Menu>
 
       <Menu anchorEl={menu && menu.at} open={Boolean(menu)} onClose={() => { setMenu(null); }}>
         {menu && menu.invite && [
