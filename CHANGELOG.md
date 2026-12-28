@@ -37,6 +37,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 - While a sound is recorded for a post, its waveform and stop button are
   in the secondary colour, as a voice note's are while it is recorded, not
   red.
+- Headings in a post's text, which posts from other servers often carry,
+  are no larger than a post's title on a card, and as long writing's
+  editor shows them on an article's own page.
 
 ## v1.19.0 Birth, 2026-12-26
 

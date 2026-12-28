@@ -126,12 +126,35 @@ Anchor.propTypes = {
 const LINKS = { p: PlainParagraph, a: Anchor };
 const WITH_EMBEDS = { p: Paragraph, a: Anchor };
 
+// Headings in what was written: ours are only h2 and h3, from long
+// writing's editor (LongEditor), but posts from other servers can carry
+// any, h1 too, which the browser drew at twice the text's size and bold,
+// larger than the post's own title (2026-12-27). Each size here keeps them
+// a step or two above the text and no more: `big` for the heading the
+// largest take, `small` for h4 to h6, which read as a bold line.
+const headings = (theme, big, middle, small) => {
+  const line = { ...small, fontWeight: theme.typography.fontWeightMedium };
+  return {
+    '& h1, & h2': big,
+    '& h3': middle,
+    '& h4, & h5, & h6': line,
+  };
+};
+
 // What a post says, in a card and on a note's own page: Material UI's own
 // body1, 16 pixels on a desktop and a mobile (2026-12-08), as an
 // article's summary on a card is (LongSummary). An article's own page
 // reads larger (reading).
 const useStyles = makeStyles()((theme) => {
-  const { body1, body2 } = theme.typography;
+  const {
+    body1, body2, h5, h6, subtitle1,
+  } = theme.typography;
+  const medium = { ...subtitle1, fontWeight: theme.typography.fontWeightMedium };
+  // A post's own title (PostTitle), which a heading in its text never
+  // outgrows on a card.
+  const title = {
+    fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3,
+  };
   return {
     root: {
       '& a': {
@@ -183,6 +206,11 @@ const useStyles = makeStyles()((theme) => {
         unicodeBidi: 'plaintext',
         textAlign: 'start',
       },
+      // A heading a line's space above it and half that under, so it
+      // belongs to what follows.
+      '& h1, & h2, & h3, & h4, & h5, & h6': {
+        margin: theme.spacing(2, 0, 1),
+      },
       // A paragraph keeps a line's space from the next, but none above the
       // first or below the last: the card around the text has its own
       // padding, and a browser's margin on top of it left a wide gap
@@ -199,8 +227,8 @@ const useStyles = makeStyles()((theme) => {
         marginBottom: 0,
       },
     },
-    body1,
-    body2,
+    body1: { ...body1, ...headings(theme, title, medium, body1) },
+    body2: { ...body2, ...headings(theme, medium, medium, body2) },
     // Long writing on its own page, read at length: a little larger on a
     // wide screen, where its lines are long, and the size of every post on a
     // mobile; more room between its lines either way. 18 px read too large
@@ -212,6 +240,8 @@ const useStyles = makeStyles()((theme) => {
       [theme.breakpoints.down('sm')]: {
         fontSize: '1rem',
       },
+      // As long writing's editor draws them (LongEditor).
+      ...headings(theme, h5, h6, body1),
     },
   };
 });

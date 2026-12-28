@@ -3658,7 +3658,14 @@ hashtags, places, saved, a profile's tabs) and the feed's
    little tighter (-0.01em), over text of 16 pixels, Material UI's own
    body1 (`components/NodeBody.jsx`, and `components/LongSummary.jsx` for
    an article's summary), and light enough for narrow columns, in the
-   text's colour, a link with no underline.
+   text's colour, a link with no underline. A heading in a post's text
+   never outgrows it: on a card, `h1` and `h2` take the title's own
+   style, `h3` is subtitle1 and `h4` to `h6` a medium-weight line at the
+   text's size; an article's own page (`reading`) draws `h1` and `h2` as
+   h5 and `h3` as h6, as long writing's editor does (`LongEditor.jsx`).
+   Ours are only `h2` and `h3`, but posts from other servers carry any,
+   `h1` too, which the browser drew at twice the text's size until
+   2026-12-27.
 2. **The title and the text open the post** when clicked
    (`utils/openOnClick.js`), unless text is being selected, so it can still
    be copied, or the click was on a link or a button in it: a hashtag, a
