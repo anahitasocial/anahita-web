@@ -7,7 +7,9 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
-## Embryo
+## v1.21.1 Birth, 2026-12-28
+
+Works with Anahita Services v1.27.2 or later, as v1.21.0 does.
 
 ### Changed
 
