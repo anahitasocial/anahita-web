@@ -2203,7 +2203,14 @@ wrote what, how messages are run together, is `utils/messages.js`.
    several and the time under the last, a line for each day, and "New
    messages" above the first message from somebody else since the viewer
    last read the chat, as it opened (`read_message_id`; gone once they
-   write) (`utils/messages.js#layOut`). A ⋮ beside a message opens its
+   write) (`utils/messages.js#layOut`). A new message, sent or come in,
+   opens its row as it fades in, rising 8 pixels, in 200 ms; one deleted
+   or vanished fades as its row closes, so that nothing jumps; what was
+   there as the chat opened, and older messages read on scrolling up,
+   are simply there (`Arrive.jsx`, a `TransitionGroup` in `Chat.jsx`;
+   instant for reduced motion, `styles/index.js`). One's own message, once
+   the server has it, keeps the place of its copy being sent, and goes
+   on moving as it was. A ⋮ beside a message opens its
    menu (item 6): with a mouse it shows while the pointer is on the
    message, on a touch screen it is always there, and the bubble's text
    can be selected. Links are links (`http` and `https` only). At the start of the chat a line says that messages are kept

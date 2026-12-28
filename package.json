@@ -78,6 +78,7 @@
     "react-masonry-css": "^1.0.14",
     "react-redux": "^9",
     "react-router-dom": "^7.18.4",
+    "react-transition-group": "^4.4.5",
     "react-truncate": "^2.4.0",
     "redux": "^5",
     "redux-logger": "^3.0.6",

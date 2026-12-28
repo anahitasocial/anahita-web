@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import { TransitionGroup } from 'react-transition-group';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -24,6 +25,7 @@ import LeaveIcon from '@mui/icons-material/LogoutOutlined';
 import MoreIcon from '@mui/icons-material/MoreVert';
 import ProfileIcon from '@mui/icons-material/PersonOutlined';
 
+import Arrive from './Arrive';
 import ChatAvatar from './ChatAvatar';
 import EncryptedNote from './EncryptedNote';
 import NetworkMarks from './NetworkMarks';
@@ -79,6 +81,12 @@ const Chat = ({
   const [toReport, setToReport] = useState(null);
   const [isAnswering, setIsAnswering] = useState(false);
   const lastRead = useRef(0);
+  // What moves as it comes (Arrive.jsx): a message newer than the newest
+  // there was as the chat opened, or one being sent. One's own, once the
+  // server has it, takes the place of its copy being sent under that
+  // copy's key, so that it goes on moving as it was (`sentAs`).
+  const openedAt = useRef(null);
+  const sentAs = useRef(new Map());
   const beats = useRef(null);
   const [readAt, setReadAt] = useState(null);
   // In a chat on Bluesky, whether the viewer's own Bluesky account can
@@ -103,6 +111,9 @@ const Chat = ({
   const newest = () => {
     return api.messages.browseMessages(id, { limit: LIMIT }).then(({ data }) => {
       const page = data.data || [];
+      if (openedAt.current === null) {
+        openedAt.current = page.length > 0 ? page[0].id : 0;
+      }
       let fresh = false;
       setList((held) => {
         fresh = held.length > 0 && page.length > 0 && page[0].id !== held[0].id;
@@ -148,6 +159,8 @@ const Chat = ({
     setPending([]);
     setReplyTo(null);
     lastRead.current = 0;
+    openedAt.current = null;
+    sentAs.current = new Map();
     readChat();
     newest().catch(() => {});
 
@@ -246,6 +259,8 @@ const Chat = ({
       }) :
       api.messages.addMessage(id, body);
     return sending.then(({ data }) => {
+      sentAs.current.set(data.id, `m-${-key}`);
+      setPending((now) => { return now.filter((m) => { return m.id !== -key; }); });
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
           return held;
@@ -452,6 +467,73 @@ const Chat = ({
     requestLine = i18n.t('messages:chat.requestGroupAdmins');
   }
 
+  // One line of the chat: a day, the line before what is new, a notice or
+  // a message.
+  // Whether a message comes in moving (Arrive.jsx).
+  const isNew = (message) => {
+    if (!message) {
+      return false;
+    }
+    if (message.id < 0) {
+      return true;
+    }
+    const opened = openedAt.current;
+    return opened !== null && message.id > opened;
+  };
+
+  const lineOf = (item) => {
+    if (item.kind === 'day') {
+      return (
+        <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', mt: 3, mb: 1 }}>
+          {messages.dayLabel(item.date)}
+        </Typography>
+      );
+    }
+    if (item.kind === 'new') {
+      return (
+        <Divider key={item.key} sx={{ my: 2 }}>
+          <Typography variant="caption" color="textSecondary">{i18n.t('messages:chat.newMessages')}</Typography>
+        </Divider>
+      );
+    }
+    if (item.kind === 'notice') {
+      return (
+        <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', px: 4, my: 1 }}>
+          {messages.noticeText(chat, item.message, viewer)}
+        </Typography>
+      );
+    }
+    const { message } = item;
+    const mine = message.authorId === viewer.id;
+    const author = messages.authorOf(chat, message, viewer);
+    // On Bluesky a message is removed from one's own view, one's
+    // own too: Bluesky deletes for nobody else.
+    const deletable = mine && message.id > 0 && !onBluesky;
+    const removable = (!mine || onBluesky) && message.id > 0;
+    return (
+      <Message
+        key={item.key}
+        message={message}
+        mine={mine}
+        fromElsewhere={!mine && Boolean(author) && messages.isQuieter(author)}
+        author={!mine && !chat.direct && author ? (author.name || author.alias) : ''}
+        first={item.first}
+        last={item.last}
+        sending={message.id < 0}
+        sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
+        viewerId={viewer.id}
+        nameOf={nameOf}
+        onReact={!isRequest ? (emoji) => { react(message, emoji); } : null}
+        onReply={!isRequest && mayWrite ? () => { setReplyTo(message); } : null}
+        onCopy={() => { copy(message); }}
+        onOpenQuote={openQuote}
+        onDelete={deletable ? () => { setToDelete(message); } : null}
+        onRemove={removable ? () => { setToRemove(message); } : null}
+        onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
+      />
+    );
+  };
+
   return (
     <Box sx={{
       display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
@@ -552,58 +634,20 @@ const Chat = ({
           scrollableTarget={scrollId}
           style={{ display: 'flex', flexDirection: 'column-reverse', overflow: 'visible' }}
         >
-          {items.map((item) => {
-            if (item.kind === 'day') {
+          <TransitionGroup key={id} component={null}>
+            {items.map((item) => {
+              const line = lineOf(item);
               return (
-                <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', mt: 3, mb: 1 }}>
-                  {messages.dayLabel(item.date)}
-                </Typography>
+                <Arrive
+                  key={(item.message && sentAs.current.get(item.message.id)) || item.key}
+                  enter={isNew(item.message)}
+                  exit={!item.message || item.message.id > 0}
+                >
+                  {line}
+                </Arrive>
               );
-            }
-            if (item.kind === 'new') {
-              return (
-                <Divider key={item.key} sx={{ my: 2 }}>
-                  <Typography variant="caption" color="textSecondary">{i18n.t('messages:chat.newMessages')}</Typography>
-                </Divider>
-              );
-            }
-            if (item.kind === 'notice') {
-              return (
-                <Typography key={item.key} variant="caption" color="textSecondary" component="p" sx={{ textAlign: 'center', px: 4, my: 1 }}>
-                  {messages.noticeText(chat, item.message, viewer)}
-                </Typography>
-              );
-            }
-            const { message } = item;
-            const mine = message.authorId === viewer.id;
-            const author = messages.authorOf(chat, message, viewer);
-            // On Bluesky a message is removed from one's own view, one's
-            // own too: Bluesky deletes for nobody else.
-            const deletable = mine && message.id > 0 && !onBluesky;
-            const removable = (!mine || onBluesky) && message.id > 0;
-            return (
-              <Message
-                key={item.key}
-                message={message}
-                mine={mine}
-                fromElsewhere={!mine && Boolean(author) && messages.isQuieter(author)}
-                author={!mine && !chat.direct && author ? (author.name || author.alias) : ''}
-                first={item.first}
-                last={item.last}
-                sending={message.id < 0}
-                sent={mine && pending.length === 0 && list.length > 0 && list[0].id === message.id}
-                viewerId={viewer.id}
-                nameOf={nameOf}
-                onReact={!isRequest ? (emoji) => { react(message, emoji); } : null}
-                onReply={!isRequest && mayWrite ? () => { setReplyTo(message); } : null}
-                onCopy={() => { copy(message); }}
-                onOpenQuote={openQuote}
-                onDelete={deletable ? () => { setToDelete(message); } : null}
-                onRemove={removable ? () => { setToRemove(message); } : null}
-                onReport={!mine && author ? () => { setToReport({ author, message }); } : null}
-              />
-            );
-          })}
+            })}
+          </TransitionGroup>
           {!hasMore && list.length > 0 &&
             <EncryptedNote
               elsewhere={elsewhere}

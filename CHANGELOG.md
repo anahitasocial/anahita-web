@@ -7,6 +7,15 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Changed
+
+- Messages come and go gently: a new one opens its line as it fades in,
+  and one deleted or vanished fades as its line closes, so that nothing
+  in the chat jumps. Nothing moves for somebody who asks their system
+  for reduced motion.
+
 ## v1.21.0 Birth, 2026-12-27
 
 Works with Anahita Services v1.27.2 or later: deleting old posts and
