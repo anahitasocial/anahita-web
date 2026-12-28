@@ -11,6 +11,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Added
 
+- Sounds in messages: a soft tick when yours is sent, and a light chime
+  when somebody writes to you. Made by the browser, with no recording.
+  Turn them off or on in the Messages menu (the gear).
 - Photos in messages: up to four in a message, picked with the photo
   button at the start of the line, each with a description if you like.
   They open larger with a tap, with Download. A message may be photos

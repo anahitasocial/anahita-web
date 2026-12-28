@@ -22,6 +22,8 @@ import ChevronIcon from '@mui/icons-material/ChevronRight';
 import ChatIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import ReadIcon from '@mui/icons-material/DoneAll';
 import SettingsIcon from '@mui/icons-material/SettingsOutlined';
+import SoundOnIcon from '@mui/icons-material/VolumeUpOutlined';
+import SoundOffIcon from '@mui/icons-material/VolumeOffOutlined';
 
 import ChatAvatar from './ChatAvatar';
 import NetworkMarks from './NetworkMarks';
@@ -29,6 +31,7 @@ import actions from '../../actions';
 import MenuItemLabel from '../../components/MenuItemLabel';
 import Progress from '../../components/Progress';
 import messages from '../../utils/messages';
+import messageSounds from '../../utils/messageSounds';
 import federation from '../../utils/federation';
 import api from '../../api';
 import i18n from '../../languages';
@@ -142,6 +145,7 @@ const ChatList = ({
   // Signed in before messages were offered: their token lacks the scopes.
   const [needsSignIn, setNeedsSignIn] = useState(false);
   const [menuAt, setMenuAt] = useState(null);
+  const [sounds, setSounds] = useState(messageSounds.isOn);
   const dispatch = useDispatch();
   const asked = useRef(0);
 
@@ -152,6 +156,18 @@ const ChatList = ({
     api.messages.markAllRead().finally(() => {
       dispatch(actions.messagesUnread.refresh());
     });
+  };
+
+  // A message's sounds, on or off in this browser (utils/messageSounds.js);
+  // turned on, the tick is heard at once.
+  const toggleSounds = () => {
+    setMenuAt(null);
+    const on = !sounds;
+    messageSounds.setOn(on);
+    setSounds(on);
+    if (on) {
+      messageSounds.play('sent', { unless: 0 });
+    }
   };
 
   const load = (start) => {
@@ -246,6 +262,11 @@ const ChatList = ({
             <MenuItem onClick={markAllRead} disabled={!unread.chats}>
               <MenuItemLabel icon={<ReadIcon fontSize="small" />}>
                 {i18n.t('messages:markAllRead')}
+              </MenuItemLabel>
+            </MenuItem>
+            <MenuItem onClick={toggleSounds}>
+              <MenuItemLabel icon={sounds ? <SoundOffIcon fontSize="small" /> : <SoundOnIcon fontSize="small" />}>
+                {i18n.t(sounds ? 'messages:soundsOff' : 'messages:soundsOn')}
               </MenuItemLabel>
             </MenuItem>
             <MenuItem

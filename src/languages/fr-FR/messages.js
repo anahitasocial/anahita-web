@@ -11,6 +11,8 @@ export default {
   options: 'Options',
   markAllRead: 'Tout marquer comme lu',
   settingsLink: 'Paramètres',
+  soundsOff: 'Couper les sons',
+  soundsOn: 'Activer les sons',
   emptyRequests: 'Aucune demande.',
   choose: 'Choisissez une discussion, ou commencez-en une.',
   failed: 'Les messages n’ont pas pu être chargés.',

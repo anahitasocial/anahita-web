@@ -39,6 +39,7 @@ import Progress from '../../components/Progress';
 import ReportDialog from '../reports/ReportDialog';
 import heartbeat from '../../utils/heartbeat';
 import messages from '../../utils/messages';
+import messageSounds from '../../utils/messageSounds';
 import utils from '../../utils';
 import actions from '../../actions';
 import api from '../../api';
@@ -106,6 +107,17 @@ const Chat = ({
         fresh = held.length > 0 && page.length > 0 && page[0].id !== held[0].id;
         if (held.length === 0) {
           setHasMore(Boolean(data.hasMore));
+        }
+        // Somebody else has written since: their chime. Not for what was
+        // there when the chat opened, nor for one's own from elsewhere.
+        if (held.length > 0) {
+          const known = new Set(held.map((message) => { return message.id; }));
+          const theirs = page.some((message) => {
+            return !known.has(message.id) && message.authorId !== viewer.id;
+          });
+          if (theirs) {
+            messageSounds.play('received');
+          }
         }
         return messages.merge(held, page);
       });
@@ -246,6 +258,7 @@ const Chat = ({
       // On the list, the chat goes to the top, with what was just written.
       onBackOnList();
       beats.current.start();
+      messageSounds.play('sent');
     }).catch((error) => {
       const refused = refusalOf(error);
       if (refused === 'bluesky_account') {

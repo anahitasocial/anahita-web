@@ -11,6 +11,8 @@ export default {
   options: 'Optionen',
   markAllRead: 'Alle als gelesen markieren',
   settingsLink: 'Einstellungen',
+  soundsOff: 'Töne ausschalten',
+  soundsOn: 'Töne einschalten',
   emptyRequests: 'Keine Anfragen.',
   choose: 'Wähle einen Chat oder beginne einen neuen.',
   failed: 'Die Nachrichten konnten nicht geladen werden.',

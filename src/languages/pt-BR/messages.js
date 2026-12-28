@@ -11,6 +11,8 @@ export default {
   options: 'Opções',
   markAllRead: 'Marcar tudo como lido',
   settingsLink: 'Configurações',
+  soundsOff: 'Desativar sons',
+  soundsOn: 'Ativar sons',
   emptyRequests: 'Nenhum pedido.',
   choose: 'Escolha um chat, ou comece um novo.',
   failed: 'Não foi possível carregar as mensagens.',

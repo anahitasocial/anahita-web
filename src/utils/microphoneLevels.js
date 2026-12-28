@@ -6,6 +6,12 @@ import audioPlayer from './audioPlayer';
 // composer (roadmap row 184) and in a message (row 256). `onLevel` is given
 // each reading. Answers what stops it; where the browser has no analyser,
 // nothing is measured, and the recording is the same.
+//
+// How many microphones are being measured, so that a message's sounds keep
+// quiet while somebody records (utils/messageSounds.js).
+let open = 0;
+const isListening = () => { return open > 0; };
+
 const listen = (microphone, onLevel, every = 100) => {
   const Context = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
   if (!Context) {
@@ -26,7 +32,13 @@ const listen = (microphone, onLevel, every = 100) => {
       analyser.getByteTimeDomainData(bytes);
       onLevel(audioPlayer.loudnessOf(bytes));
     }, every);
+    open += 1;
+    let stopped = false;
     return () => {
+      if (!stopped) {
+        stopped = true;
+        open -= 1;
+      }
       window.clearInterval(timer);
       if (context.close) {
         context.close().catch(() => {});
@@ -37,4 +49,4 @@ const listen = (microphone, onLevel, every = 100) => {
   }
 };
 
-export default { listen };
+export default { listen, isListening };

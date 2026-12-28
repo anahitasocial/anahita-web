@@ -174,6 +174,12 @@ const started = (element) => {
   playing = element;
 };
 
+// Whether a sound is playing now, so that a message's sounds keep quiet
+// over it (utils/messageSounds.js).
+const isPlaying = () => {
+  return Boolean(playing && !playing.paused);
+};
+
 const stopped = (element) => {
   if (playing === element) {
     playing = null;
@@ -219,4 +225,5 @@ export default {
   speedLabel,
   started,
   stopped,
+  isPlaying,
 };

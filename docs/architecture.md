@@ -2196,6 +2196,19 @@ wrote what, how messages are run together, is `utils/messages.js`.
    in its place when the server answers. One's own newest message, when it
    is the chat's newest, says Sent before its time; whether it was read is
    never shown (Nobody is tracked).
+   **Sounds** (2026-12-27, `utils/messageSounds.js`): a soft tick, one
+   880 Hz note, when the server has one's message, and a light rising
+   chime, 1320 then 1760 Hz, when somebody else's arrives in the open
+   chat, or when the count on the messages button rises elsewhere in the
+   app (`Button.jsx`), unless the open chat chimed within the last minute.
+   The browser makes them with the Web Audio API, a sine through a
+   low-pass filter with a quick rise and a fade, so there is no recording
+   and nothing of anybody else's to license; we tuned them by ear on a
+   page of sliders. Never for one's own messages from another device, nor
+   while somebody records or plays a sound (`microphoneLevels.isListening`,
+   `audioPlayer.isPlaying`), nor in a hidden tab. On by default; the
+   Messages menu (the gear) has Turn sounds off and Turn sounds on, kept
+   in the browser, as a sound's speed is.
 5. **Writing** (`Composer.jsx`) is one line that grows to six, and sends
    on Enter, Shift and Enter a new line, or with the send button inside
    the line at its end, quiet until there is something to send: unlike a
