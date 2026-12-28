@@ -9,6 +9,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+## v1.20.0 Birth, 2026-12-27
+
+Works with Anahita Services v1.27.1 or later: photos and voice notes in
+messages need it.
+
 ### Added
 
 - Sounds in messages: a soft tick when yours is sent, and a light chime
@@ -27,8 +32,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   at a time. Not in Bluesky chats. Needs Anahita Services with voice
   notes in messages. A reported voice note plays in its case. While it
   records, its waveform grows as you speak, in the secondary colour, as
-  a sound recorded for a post does, with a button to stop; stopped, it can be heard before it is sent, or thrown away and
-  recorded again.
+  a sound recorded for a post does, with a button to stop; stopped, it
+  can be heard before it is sent, or thrown away and recorded again.
 
 ### Changed
 
