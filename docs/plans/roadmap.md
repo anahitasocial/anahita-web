@@ -261,6 +261,7 @@ Each milestone ends in a shippable state.
 | 252 | ⬜ | Signing in with a fediverse or Bluesky account, planned 2026-12-26: a linked account under one's own profile, made at the first sign-in by the server's registration, through AT Protocol's OAuth and Mastodon's OAuth API; no buttons of commercial platforms; other Anahita servers by OpenID Connect, beside row 159's cluster of servers, each way configured for its own uses. Raised on 2026-12-26 while row 123 was refined: somebody with an account on an ActivityPub server or on Bluesky signs in here with it, through their own server's OAuth (Mastodon's API, which most ActivityPub servers offer, and AT Protocol's OAuth), and their profile here is the one they have there, not a new one. To be decided: what such a person may do here besides messages, whether an operator may offer only this way in, and what happens when their server goes away | [sign-in-from-other-servers.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/sign-in-from-other-servers.md) | services + web | 4–5 | 123; 236 for other Anahita servers |
 | 253 | ⬜ | A recipe for private messaging, raised on 2026-12-26 while row 123 was refined, once messages are as good as we want them: a server for chats alone, where people from the fediverse and Bluesky talk to each other, and anybody may run one. Messages, profiles and search; no feeds, groups, events or channels. Its name, French as the other recipes', is ours to choose | to be written | recipes + services + web | 1–2 | 123, 230, 252 |
 | 254 | ✅ | Translating messages, asked for on 2026-12-27 once posts were translated (row 62): people who write in different languages read each other in their own, in a chat. By Bergamot alone, run by the server, never DeepL, a message being private; message-service checks the reader, opens the message and asks translation-service over gRPC, and nothing is kept in Valkey. Each message says its language: the writer's posting language here, `contentMap` from the fediverse, `langs` from Bluesky. The same Translate and Show original under a message. Once messages are encrypted end to end (row 138), translating moves to the device. Done 2026-12-27: not kept, the language detected as row 255 detects it, through message-service over servicecalls; chats encrypted end to end would be translated on the device | [message-translation.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/done/message-translation.md) | services + web | 2 | 62, 123 |
+| 256 | 🚧 | Voice notes in messages, asked for on 2026-12-27 once photos went into messages (row 250): a message may be a voice note, recorded in the app, never chosen from a file, up to five minutes, alone in its message. Every recording made into one format, AAC in an M4A at 32 kbit/s, a conversation's quality, with its waveform; sealed with the chat's key by message-service and kept as long as its message, the chat's own timer deleting it with its message once row 132 brings one; Bluesky chats stay text only. Built 2026-12-27 in both repositories' Embryo, with downloads and reports, tried with GoToSocial in the federation lab; Mastodon from banu.io once released | [voice-notes.md](https://github.com/anahitasocial/anahita-services/blob/main/docs/plans/voice-notes.md) | services + web | 2 | 250 |
 | 94 | ⬜ | 77 · An actor's own position, with consent, asked for on 2026-10-18 as a plan of its own, for later: a profile that posts where it is, such as a device or an animal tracker, only with the consent of the person, or of the administrators of the profile. Everything row 82 left out belongs here: reading positions from posts, check-ins (`Arrive`), sending positions out, and the decisions row 82 listed on 2026-10-17 (whose positions, devices as accounts, consent per post, the operator's switch, precision and delays, who may see a trail and how long it is kept, readers hiding positions). Not planned yet | — | services + web | not estimated | 82 |
 | 61 | ✅ | 52 · Hashtags doubled by case: a hashtag arriving from another server in other capitals ("Anahita") is made anew beside the one there is ("anahita"), so its page and counts are split. Should find the existing one whatever its case, and the 14 doubles made on 2026-10-13 be merged. Found 2026-10-14 **Done 2026-10-14:** hashtags are matched whatever their capitals and their address kept in lower case; a migration merged the seven doubles that had an original and put the other seven's addresses in lower case | — | services | ½ | 25 |
 | 83 | ⬜ | 66 · More of a custom feed, **put off by us on 2026-10-17** (not yet enough traffic for orders such as most cited or trending, and keywords already find mentions; nothing more for the feed builder for now), asked for on 2026-10-17, from what was built that day: **orders** besides newest first (most cited; trending, by how many people engaged lately; the key `order` is there for them), and **filters**: posts that mention me, posts cited by people I follow, and posts that cite a given post. Each a value in the definition (`anahita-libs/feeds`), checked when saved and read again by the graph, and a choice in the builder | — | services + web | 1 | 80 |
@@ -412,21 +413,22 @@ security before moderation, and moderation before what is new:
 23. **62,** translating posts, on the server (settled 2026-12-20); moved
     up on 2026-12-26, after the rename.
 24. **250,** photos in messages, after it.
-25. **234,** Web Push, before the mobile app.
-26. **236,** signing in from any client, before the mobile app and the
+25. **256,** voice notes in messages, with it (2026-12-27).
+26. **234,** Web Push, before the mobile app.
+27. **236,** signing in from any client, before the mobile app and the
     command-line client (2026-12-21).
-27. **157,** signed fetches: security first; researched, then built.
-28. **251,** withholding replies for approval: moderation before growth.
-29. **131,** Content Credentials.
+28. **157,** signed fetches: security first; researched, then built.
+29. **251,** withholding replies for approval: moderation before growth.
+30. **131,** Content Credentials.
 
 **After them:**
 
-30. **138,** the mobile app, at a hackathon in Q1 2027.
-31. **67,** the command-line client, after the mobile app.
-32. **72,** Anahita as an AT Protocol server, in Q2 2027 (2026-12-21).
-33. **71,** licences on posts.
-34. **132,** deleting one's old posts.
-35. **189,** lists of profiles: moved to the end on 2026-12-18,
+31. **138,** the mobile app, at a hackathon in Q1 2027.
+32. **67,** the command-line client, after the mobile app.
+33. **72,** Anahita as an AT Protocol server, in Q2 2027 (2026-12-21).
+34. **71,** licences on posts.
+35. **132,** deleting one's old posts.
+36. **189,** lists of profiles: moved to the end on 2026-12-18,
     with few people followed yet, there is nobody to sort into lists or
     mute.
 
