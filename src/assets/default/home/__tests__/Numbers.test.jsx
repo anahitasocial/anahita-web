@@ -13,15 +13,15 @@ const stats = {
 };
 
 // THE RULE THIS GUARDS (roadmap row 233): the guest Home says the server in
-// numbers, here and on other servers, the fediverse and Bluesky together;
+// numbers, here and from other servers, the fediverse and Bluesky together;
 // nought elsewhere is not said, a line with nothing in it is left out, and
 // a server that said no numbers shows no section.
 describe('this server in numbers', () => {
-  it('says each line here and on other servers', () => {
+  it('says each line here and from other servers', () => {
     expect(numberLines(stats).map(numberLine)).toEqual([
-      '9 people here, 1,240 on other servers',
+      '9 people here, 1,240 from other servers',
       '3 groups here',
-      '1 active this month, 380 on other servers',
+      '1 active this month, 380 from other servers',
       '29,224 things kept',
     ]);
   });
