@@ -193,16 +193,19 @@ const Chat = ({
     }
   }, [list, chat]);
 
-  const send = (text, photos = []) => {
+  const send = (text, photos = [], recorded = null) => {
     const key = Date.now();
     const answering = replyTo;
     setReplyTo(null);
+    // A voice note plays the browser's own copy while it is sent.
+    const preview = recorded ? URL.createObjectURL(recorded.blob) : '';
     setPending((now) => {
       return [{
         id: -key,
         authorId: viewer.id,
         text,
         photos: photos.length > 0 ? photos : undefined,
+        voiceNote: recorded ? { duration: recorded.seconds, previewUrl: preview } : undefined,
         createdAt: new Date().toISOString(),
         replyTo: answering ? {
           id: answering.id,
@@ -210,6 +213,7 @@ const Chat = ({
           text: answering.text,
           post: Boolean(answering.post),
           photos: (answering.photos || []).length || undefined,
+          voiceNote: Boolean(answering.voiceNote),
         } : undefined,
       }, ...now];
     });
@@ -220,7 +224,13 @@ const Chat = ({
       replyTo: answering ? answering.id : undefined,
       photos: photos.map((photo) => { return { id: photo.id, description: photo.description }; }),
     };
-    return api.messages.addMessage(id, body).then(({ data }) => {
+    // A voice note is added to the chat first, then sent.
+    const sending = recorded ?
+      api.messages.addVoiceNote(id, recorded.blob).then(({ data: added }) => {
+        return api.messages.addMessage(id, { ...body, voiceNote: { id: added.id } });
+      }) :
+      api.messages.addMessage(id, body);
+    return sending.then(({ data }) => {
       setList((held) => {
         if (held.some((m) => { return m.id === data.id; })) {
           return held;
@@ -244,10 +254,16 @@ const Chat = ({
         not_federating: 'messages:notFederating',
         bluesky_account: 'messages:blueskyAccount',
         photos: 'messages:chat.photosNotSent',
+        voice_note: 'messages:chat.voiceNotSent',
+        voice_note_unreadable: 'messages:chat.voiceNotSent',
+        voice_note_too_long: 'messages:chat.voiceTooLong',
       }[refused] || 'messages:chat.notSent')));
       throw error;
     }).finally(() => {
       setPending((now) => { return now.filter((m) => { return m.id !== -key; }); });
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
     });
   };
 
@@ -605,12 +621,14 @@ const Chat = ({
             text: replyTo.text,
             post: Boolean(replyTo.post),
             photos: (replyTo.photos || []).length,
+            voiceNote: Boolean(replyTo.voiceNote),
           } : null}
           onCancelReply={() => { setReplyTo(null); }}
           onUpload={onBluesky ? null : (file, onProgress) => {
             return api.messages.addPhoto(id, file, onProgress);
           }}
           photosNote={onBluesky ? i18n.t('messages:chat.photosBluesky') : ''}
+          voiceNotes={!onBluesky}
         />}
 
       {mayAdd &&

@@ -56,6 +56,13 @@ describe('a chat', () => {
     expect(messages.photosSaid({ text: 'Qapla’' })).toBe('');
   });
 
+  it('says its newest message is a voice note', () => {
+    const chat = { direct: true, followers: [worf], lastMessage: { authorId: 2, text: '', voiceNote: { id: 3 } } };
+    expect(messages.previewOf(chat, viewer)).toBe('Voice note');
+    expect(messages.voiceSaid({ voiceNote: true })).toBe('Voice note');
+    expect(messages.voiceSaid({ text: 'Qapla’' })).toBe('');
+  });
+
   it('says where it reaches beyond this server, by where its people are', () => {
     const naomi = {
       id: 8, name: 'Naomi Nagata', state: 'accepted', type: 'node.actor.activitypub-service.person.v1',

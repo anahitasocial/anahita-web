@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
+import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -56,7 +57,9 @@ export const WAVE_HEIGHT = 40;
 
 // The bars, drawn: what has played in `color`, the rest in grey. Also the
 // waveform drawn while a sound is recorded (Composer/RecordingPlayer.jsx).
-export const Waveform = ({ drawn, played, color = 'primary' }) => {
+export const Waveform = ({
+  drawn, played, color = 'primary', inverse = false,
+}) => {
   const width = drawn.length * 2;
   const reached = played * drawn.length;
   return (
@@ -83,6 +86,13 @@ export const Waveform = ({ drawn, played, color = 'primary' }) => {
             rx={0.6}
             sx={{
               fill: (theme) => {
+                // On the theme's colour, a voice note of one's own (row
+                // 256): what has played in its text colour, the rest fainter.
+                if (inverse) {
+                  return i < reached ?
+                    theme.palette[color].contrastText :
+                    alpha(theme.palette[color].contrastText, 0.4);
+                }
                 return i < reached ?
                   theme.palette[color].main :
                   theme.palette.action.disabled;
@@ -100,6 +110,8 @@ Waveform.propTypes = {
   played: PropTypes.number.isRequired,
   // The theme's colour for what has played: `error`, red, while recording.
   color: PropTypes.string,
+  // Drawn on that colour, not in it.
+  inverse: PropTypes.bool,
 };
 
 const AudioPlayer = ({
@@ -311,8 +323,8 @@ const AudioPlayer = ({
           {view.isPlaying ? <PauseIcon fontSize="large" /> : <PlayIcon fontSize="large" />}
         </IconButton>
       </Box>
-      {/* The waveform is centred on the play button (2026-11-29); its times hang under it, and take no part in
-          centring it. */}
+      {/* The waveform is centred on the play button (2026-11-29); its times hang
+          under it, and take no part in centring it. */}
       <Box sx={{ flexGrow: 1, minWidth: 0, position: 'relative' }}>
         <Box sx={{ position: 'relative', height: WAVE_HEIGHT }}>
           <Waveform drawn={drawn} played={reached} />

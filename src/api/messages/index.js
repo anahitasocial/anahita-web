@@ -137,13 +137,24 @@ function browseMessages(id, params) {
 
 // `replyTo` a message of the chat, quoted above the new one.
 // `photos`, up to four, are those added to the chat for it (addPhoto),
-// each `{ id, description }`, in order.
+// each `{ id, description }`, in order. `voiceNote`, `{ id }`, one added
+// for it (addVoiceNote), sent alone.
 function addMessage(id, {
-  text, post, replyTo, photos,
+  text, post, replyTo, photos, voiceNote,
 }) {
   return axios.post(`/messages/chats/${id}/messages`, given({
-    text, post, replyTo, photos: photos && photos.length > 0 ? photos : undefined,
+    text, post, replyTo, photos: photos && photos.length > 0 ? photos : undefined, voiceNote,
   }));
+}
+
+// A voice note added to the chat for a message about to be sent (roadmap
+// row 256), the browser's recording: { id, duration, peaks, url }. Not sent
+// within a day, it is swept.
+function addVoiceNote(id, recording) {
+  const formData = new FormData();
+  const name = (recording.type || '').includes('mp4') ? 'voice.m4a' : 'voice.webm';
+  formData.append('voice_note', recording, name);
+  return axios.post(`/messages/chats/${id}/voice-notes`, formData);
 }
 
 // A photo added to the chat for a message about to be sent (roadmap row
@@ -227,6 +238,7 @@ export default {
   browseMessages,
   addMessage,
   addPhoto,
+  addVoiceNote,
   readPhoto,
   deleteMessage,
   removeMessage,

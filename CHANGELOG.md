@@ -18,6 +18,11 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   Services with photos in messages.
 - A case of reported messages shows them, with the photos of those
   reported.
+- Voice notes in messages: while the line is empty, the microphone records
+  one, up to five minutes, sent with Enter or the send button, or
+  cancelled with ×. It plays in its bubble with its waveform, one sound
+  at a time. Not in Bluesky chats. Needs Anahita Services with voice
+  notes in messages. A reported voice note plays in its case.
 
 ### Changed
 

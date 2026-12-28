@@ -174,6 +174,12 @@ const photosSaid = (message) => {
   return count > 0 ? i18n.t('messages:photos', { count }) : '';
 };
 
+// "Voice note", for a message that is one, in the list of chats and in a
+// quote of it (roadmap row 256); "" for one that is not.
+const voiceSaid = (message) => {
+  return message && message.voiceNote ? i18n.t('messages:voiceNote') : '';
+};
+
 // One line for a chat's newest message, as the list shows it.
 const previewOf = (chat, viewer) => {
   const message = chat && chat.lastMessage;
@@ -184,7 +190,7 @@ const previewOf = (chat, viewer) => {
     return noticeText(chat, message, viewer);
   }
   const words = (message.text || '').replace(/\s+/g, ' ').trim();
-  const said = words || photosSaid(message) || i18n.t('messages:sharedAPost');
+  const said = words || photosSaid(message) || voiceSaid(message) || i18n.t('messages:sharedAPost');
   const mine = Boolean(viewer && message.authorId === viewer.id);
   if (mine) {
     return i18n.t('messages:youSaid', { words: said });
@@ -411,6 +417,7 @@ export default {
   noticeText,
   previewOf,
   photosSaid,
+  voiceSaid,
   shortWhen,
   dayLabel,
   layOut,

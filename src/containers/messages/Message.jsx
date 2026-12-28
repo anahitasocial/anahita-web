@@ -11,6 +11,7 @@ import MoreIcon from '@mui/icons-material/MoreVert';
 
 import MessageMenu from './MessageMenu';
 import MessagePhotos from './MessagePhotos';
+import VoiceNote from './VoiceNote';
 import Reactions from './Reactions';
 import SharedPost from './SharedPost';
 import messages from '../../utils/messages';
@@ -102,7 +103,8 @@ const Quote = ({
               overflowWrap: 'anywhere',
             }}
           >
-            {quote.text || messages.photosSaid(quote) || (quote.post ? i18n.t('messages:chat.sharedPost') : '')}
+            {quote.text || messages.photosSaid(quote) || messages.voiceSaid(quote) ||
+              (quote.post ? i18n.t('messages:chat.sharedPost') : '')}
           </Typography>
         </>}
     </Box>
@@ -116,6 +118,8 @@ Quote.propTypes = {
     post: PropTypes.bool,
     // How many photos it has.
     photos: PropTypes.number,
+    // Whether it is a voice note.
+    voiceNote: PropTypes.bool,
     gone: PropTypes.bool,
   }).isRequired,
   name: PropTypes.string,
@@ -130,7 +134,8 @@ Quote.propTypes = {
 // messages reads as one, its inner corners tighter, the name of who wrote
 // it over its first in a chat of more than two, and the time under its
 // last. Its photos come first, over its words (MessagePhotos); the
-// message it answers is over both, in a small bubble of its own. A ⋮
+// message it answers is over both, in a small bubble of its own. A voice
+// note is a bubble of its own, its player (VoiceNote, row 256). A ⋮
 // beside it opens what may be done with it (MessageMenu): when it
 // was sent, a reaction, Reply, Copy text, and Remove, Report or Delete
 // (2026-12-27). With a mouse, the ⋮ shows while the pointer is on the
@@ -174,12 +179,13 @@ const Message = ({
   const hasPhotos = photos.length > 0;
   // With photos, the message it answers is a bubble of its own over them;
   // without, it is at the top of the words.
-  const quoteAlone = Boolean(message.replyTo) && hasPhotos;
+  const hasVoice = Boolean(message.voiceNote);
+  const quoteAlone = Boolean(message.replyTo) && (hasPhotos || hasVoice);
   const hasWords = Boolean(message.text || (message.replyTo && !quoteAlone));
   // Quote, photos, words: where two meet, the corners on the writer's side
   // are joined, as in a run.
   const side = mine ? 'Right' : 'Left';
-  const parts = [quoteAlone && 'quote', hasPhotos && 'photos', hasWords && 'words'].filter(Boolean);
+  const parts = [quoteAlone && 'quote', hasPhotos && 'photos', hasVoice && 'voice', hasWords && 'words'].filter(Boolean);
   const cornersOf = (part) => {
     const at = parts.indexOf(part);
     return {
@@ -284,10 +290,17 @@ const Message = ({
             width="min(75%, 320px)"
             sending={sending}
           />
+          {!hasWords && !hasVoice && more}
+        </Box>}
+      {hasVoice &&
+        <Box className="message-row" sx={{ ...row, mt: hasPhotos ? 0.25 : 0 }}>
+          <Box sx={bubble(cornersOf('voice'))}>
+            <VoiceNote voiceNote={message.voiceNote} mine={mine} sending={sending} />
+          </Box>
           {!hasWords && more}
         </Box>}
       {hasWords &&
-        <Box className="message-row" sx={{ ...row, mt: hasPhotos ? 0.25 : 0 }}>
+        <Box className="message-row" sx={{ ...row, mt: hasPhotos || hasVoice ? 0.25 : 0 }}>
           <Box sx={bubble(cornersOf('words'))}>
             {!quoteAlone && quote}
             {message.text &&
@@ -309,13 +322,13 @@ const Message = ({
           <TranslateLine state={translating} />
         </Box>}
       {message.post &&
-        <Box className="message-row" sx={{ ...row, mt: hasWords || hasPhotos ? 0.5 : 0 }}>
+        <Box className="message-row" sx={{ ...row, mt: hasWords || hasPhotos || hasVoice ? 0.5 : 0 }}>
           <Box
             sx={{ maxWidth: 'min(75%, 320px)', width: 320 }}
           >
             <SharedPost post={message.post} />
           </Box>
-          {!hasWords && !hasPhotos && more}
+          {!hasWords && !hasPhotos && !hasVoice && more}
         </Box>}
       <Reactions
         reactions={reactions}
@@ -365,6 +378,8 @@ Message.propTypes = {
     post: PropTypes.object,
     // Its photos, in order (MessagePhotos).
     photos: PropTypes.arrayOf(PropTypes.object),
+    // Its voice note (VoiceNote).
+    voiceNote: PropTypes.object,
     createdAt: PropTypes.string,
     replyTo: PropTypes.object,
     reactions: PropTypes.array,

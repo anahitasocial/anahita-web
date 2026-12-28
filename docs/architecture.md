@@ -273,6 +273,7 @@ with several kinds of post to choose between, is a plain function
 | The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js`, `useStepGlide.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
 | A message's photos | `utils/messagePhotos.js`, `components/usePhotoUploads.js` (given `upload`) | `messages/PhotoPicks.jsx`, `MessagePhotos.jsx`; `components/PhotoSlideshow.jsx`, `still` |
+| A message's voice note | `components/useVoiceRecorder.js`, `utils/audioPlayer.js` | `messages/Composer.jsx` (recording), `VoiceNote.jsx`; `components/AudioPlayer.jsx` (`Waveform`) |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
 | A profile's settings | `actors/Settings/useActorSettings.js`, `useSaveSetting.js` (a choice saved as it is made); what each kind of profile has, `sections.js`, `items.js`, `groupTabs.js` | `index.jsx`, `panels.jsx` |
@@ -2235,6 +2236,26 @@ wrote what, how messages are run together, is `utils/messages.js`.
    browser would not send the sign-in cookie. A message of photos alone
    says how many in the list of chats and in a quote of it
    (`utils/messages.js` `photosSaid`).
+
+   **Voice notes** (roadmap row 256): while the line is empty, a
+   microphone stands where send is (`Composer.jsx`). Pressed, the browser
+   asks for the microphone once, and the line becomes the recording: a ×
+   to cancel, a red dot, the time, and send, which has the focus, so that
+   Enter sends too. `components/useVoiceRecorder.js` records with the
+   browser's `MediaRecorder`, WebM with Opus where it can, MP4 with AAC in
+   Safari, at 32 kbit/s, and stops by itself at five minutes
+   (`MAX_SECONDS`); there is no way to pick a sound from a file.
+   `api.messages.addVoiceNote` sends the recording, then the message names
+   it; meanwhile the bubble plays the browser's own copy. In a bubble
+   (`VoiceNote.jsx`) a voice note is play and pause, the waveform an audio
+   post's player draws (`AudioPlayer.jsx` `Waveform`, `inverse` on one's
+   own colour), where a tap or a drag goes to a place, and its length,
+   then the time left as it plays. One sound plays at a time in the app
+   (`utils/audioPlayer.js`). The file is asked for only when played, at
+   the app's own API base, as a photo's (`messagePhotos.local`). A chat on
+   Bluesky has no microphone. The list of chats and a quote say "Voice
+   note" (`utils/messages.js` `voiceSaid`). A reported voice note plays the
+   same way in the case (`admin/Reports/ReportedMessages.jsx`).
 6. **The ⋮ beside a message** opens `MessageMenu.jsx`: when it was
    sent, six reactions a tap away (`QUICK`: ❤️ 👍 👎 😂 😮 😢), any other emoji behind +,
    then Reply, Copy text, and Remove and Report for somebody else's or

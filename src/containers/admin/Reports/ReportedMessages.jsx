@@ -7,6 +7,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 
 import PhotoSlideshow from '../../../components/PhotoSlideshow';
+import VoiceNote from '../../messages/VoiceNote';
 import i18n from '../../../languages';
 import messagePhotos from '../../../utils/messagePhotos';
 
@@ -18,7 +19,9 @@ const SIDE = 96;
 // them: those they picked, and before them, quieter, the few that came
 // first. A photo of one picked was copied into the report at its medium
 // size (anahita-services docs/messages.md, Reports), and opens larger,
-// still, in the slide show; the photos of the others are only counted.
+// still, in the slide show; the photos of the others are only counted. A
+// voice note of one picked was copied whole, and plays as in a chat; that
+// of the others is only said to be there, with its length.
 const ReportedMessages = ({ messages }) => {
   const [open, setOpen] = useState(null);
 
@@ -38,6 +41,7 @@ const ReportedMessages = ({ messages }) => {
             return { ...photo, id: `${message.id}-${index}`, urls: { medium: photo.url } };
           });
         const counted = photos.length - copied.length;
+        const voice = message.voiceNote;
         return (
           <Box
             component="li"
@@ -77,6 +81,17 @@ const ReportedMessages = ({ messages }) => {
                   );
                 })}
               </Box>}
+            {voice && voice.copied && voice.url &&
+              <Box sx={{
+                maxWidth: 320, mt: 0.5, px: 1.5, py: 1, borderRadius: 2, bgcolor: 'action.hover',
+              }}
+              >
+                <VoiceNote voiceNote={voice} />
+              </Box>}
+            {voice && !(voice.copied && voice.url) &&
+              <Typography variant="caption" component="p" color="textSecondary">
+                {`${i18n.t('messages:voiceNote')} · ${moment.utc(voice.duration * 1000).format('m:ss')}`}
+              </Typography>}
             {counted > 0 &&
               <Typography variant="caption" component="p" color="textSecondary">
                 {i18n.t('messages:photos', { count: counted })}

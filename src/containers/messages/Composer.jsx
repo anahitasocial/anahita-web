@@ -7,12 +7,15 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import EmojiIcon from '@mui/icons-material/InsertEmoticonOutlined';
+import MicIcon from '@mui/icons-material/MicNoneOutlined';
 import PhotoIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import SendIcon from '@mui/icons-material/Send';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import EmojiPicker from '../../components/EmojiPicker';
 import usePhotoUploads from '../../components/usePhotoUploads';
+import useVoiceRecorder, { canRecord, MAX_SECONDS } from '../../components/useVoiceRecorder';
+import audioPlayer from '../../utils/audioPlayer';
 import photoFiles from '../../utils/photoFiles';
 import { MAX_PHOTOS } from '../../utils/messagePhotos';
 import PhotoPicks from './PhotoPicks';
@@ -52,6 +55,12 @@ const NO_OWNER = { id: 0 };
 // to be described or taken out (PhotoPicks); up to four, and the button
 // rests once there are four. A message may be photos alone. Where the chat
 // takes none, `photosNote` says why, in a line under it.
+//
+// Where it takes voice notes (`voiceNotes`, row 256), the send button is a
+// microphone while the line is empty: pressed, the line becomes the
+// recording, the time running in red, with Cancel at its start and send
+// at its end, where they were; Enter sends too. At five minutes it stops by
+// itself and waits to be sent. A voice note is a message alone.
 const Composer = ({
   onSend,
   autoFocus = false,
@@ -61,6 +70,7 @@ const Composer = ({
   onCancelReply = () => {},
   onUpload = null,
   photosNote = '',
+  voiceNotes = false,
 }) => {
   const [text, setText] = useState('');
   const [photos, setPhotos] = useState([]);
@@ -108,7 +118,45 @@ const Composer = ({
     });
   };
 
-  const canSend = Boolean(text.trim() || photos.length > 0) && photosReady && left >= 0 && !disabled;
+  const canSend = Boolean(text.trim() || photos.length > 0) && photosReady && left >= 0 &&
+    !disabled;
+  const recorder = useVoiceRecorder();
+  const recording = recorder.state !== 'idle';
+  const sendVoiceButton = useRef(null);
+  // Once: Enter and a press on send are not two voice notes.
+  const voiceSent = useRef(false);
+  // Recording: send has the focus, so that Enter sends.
+  useEffect(() => {
+    if (recorder.state === 'recording' && sendVoiceButton.current) {
+      sendVoiceButton.current.focus();
+    }
+  }, [recorder.state]);
+  const [microphone, setMicrophone] = useState('');
+  const offerMicrophone = voiceNotes && canRecord() && !text.trim() && photos.length === 0 &&
+    !disabled;
+
+  const record = () => {
+    voiceSent.current = false;
+    setMicrophone('');
+    recorder.start().catch(() => {
+      setMicrophone(i18n.t('messages:chat.microphone'));
+    });
+  };
+
+  const sendVoice = () => {
+    if (voiceSent.current) {
+      return;
+    }
+    voiceSent.current = true;
+    recorder.stop().then((recorded) => {
+      recorder.reset();
+      voiceSent.current = false;
+      if (recorded) {
+        // Not sent: Chat says so; the recording is not kept.
+        onSend('', [], recorded).catch(() => {});
+      }
+    });
+  };
 
   const send = () => {
     const words = text.trim();
@@ -151,6 +199,7 @@ const Composer = ({
             </Typography>
             <Typography variant="body2" color="textSecondary" noWrap>
               {reply.text || (reply.photos ? i18n.t('messages:photos', { count: reply.photos }) : '') ||
+                (reply.voiceNote ? i18n.t('messages:voiceNote') : '') ||
                 (reply.post ? i18n.t('messages:chat.sharedPost') : '')}
             </Typography>
           </Box>
@@ -176,58 +225,121 @@ const Composer = ({
           canRetry={uploads.canRetry}
           onRetry={uploads.retry}
         />}
-      <TextField
-        fullWidth
-        multiline
-        maxRows={6}
-        size="small"
-        value={text}
-        autoFocus={autoFocus}
-        disabled={disabled}
-        placeholder={i18n.t('messages:chat.placeholder')}
-        onChange={(event) => { setText(event.target.value); }}
-        inputRef={mentions.inputRef}
-        slotProps={{
-          htmlInput: {
-            'aria-label': i18n.t('messages:chat.placeholder'),
-            enterKeyHint: 'send',
-            ...mentionHandlers,
-            onKeyDown: (event) => {
-              keyForMentions(event);
-              // Enter that chose somebody has been used.
-              if (!event.defaultPrevented && sendOnEnter(event)) {
-                event.preventDefault();
-                send();
-              }
+      {recording ?
+        <Box
+          role="group"
+          aria-label={i18n.t('messages:chat.recording')}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault();
+              sendVoice();
+            }
+          }}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            minHeight: 40,
+            px: 1,
+            borderRadius: 3,
+            bgcolor: 'action.hover',
+          }}
+        >
+          <IconButton
+            size="small"
+            edge="start"
+            aria-label={i18n.t('messages:chat.cancelRecording')}
+            title={i18n.t('messages:chat.cancelRecording')}
+            onClick={recorder.cancel}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+          <Box
+            aria-hidden="true"
+            sx={{
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
+              bgcolor: 'error.main',
+              '@media (prefers-reduced-motion: no-preference)': {
+                animation: recorder.state === 'recording' ? 'anahita-recording 1.2s ease-in-out infinite' : 'none',
+              },
+              '@keyframes anahita-recording': { '50%': { opacity: 0.3 } },
+            }}
+          />
+          <Typography
+            variant="body2"
+            color={recorder.state === 'stopped' ? 'textSecondary' : 'error'}
+            aria-live="off"
+            sx={{ flexGrow: 1, fontVariantNumeric: 'tabular-nums' }}
+          >
+            {audioPlayer.clock(recorder.seconds)}
+            {recorder.seconds >= MAX_SECONDS - 30 && ` / ${audioPlayer.clock(MAX_SECONDS)}`}
+          </Typography>
+          <IconButton
+            ref={sendVoiceButton}
+            edge="end"
+            size="small"
+            color="primary"
+            aria-label={i18n.t('messages:chat.send')}
+            disabled={recorder.state === 'starting'}
+            onClick={sendVoice}
+          >
+            <SendIcon fontSize="small" />
+          </IconButton>
+        </Box> :
+        <TextField
+          fullWidth
+          multiline
+          maxRows={6}
+          size="small"
+          value={text}
+          autoFocus={autoFocus}
+          disabled={disabled}
+          placeholder={i18n.t('messages:chat.placeholder')}
+          onChange={(event) => { setText(event.target.value); }}
+          inputRef={mentions.inputRef}
+          slotProps={{
+            htmlInput: {
+              'aria-label': i18n.t('messages:chat.placeholder'),
+              enterKeyHint: 'send',
+              ...mentionHandlers,
+              onKeyDown: (event) => {
+                keyForMentions(event);
+                // Enter that chose somebody has been used.
+                if (!event.defaultPrevented && sendOnEnter(event)) {
+                  event.preventDefault();
+                  send();
+                }
+              },
             },
-          },
-          input: {
+            input: {
             // Filled, with no outline: the quietest field there is, as
             // the line under a conversation is.
-            sx: {
-              borderRadius: 3,
-              bgcolor: 'action.hover',
-              '& fieldset': { border: 'none' },
-            },
-            startAdornment: onUpload ? (
-              <InputAdornment position="start">
-                <IconButton
-                  {...uploads.getRootProps()}
-                  edge="start"
-                  size="small"
-                  aria-label={i18n.t('messages:chat.photos')}
-                  title={i18n.t('messages:chat.photos')}
-                  disabled={disabled || uploads.room === 0}
-                  onMouseDown={(event) => { event.preventDefault(); }}
-                >
-                  <input {...uploads.getInputProps()} />
-                  <PhotoIcon fontSize="small" />
-                </IconButton>
-              </InputAdornment>
-            ) : undefined,
-            endAdornment: (
-              <InputAdornment position="end" sx={{ gap: 1 }}>
-                {left <= SHOW_LEFT &&
+              sx: {
+                borderRadius: 3,
+                bgcolor: 'action.hover',
+                '& fieldset': { border: 'none' },
+              },
+              startAdornment: onUpload ? (
+                <InputAdornment position="start">
+                  <IconButton
+                    {...uploads.getRootProps()}
+                    edge="start"
+                    size="small"
+                    aria-label={i18n.t('messages:chat.photos')}
+                    title={i18n.t('messages:chat.photos')}
+                    disabled={disabled || uploads.room === 0}
+                    onMouseDown={(event) => { event.preventDefault(); }}
+                  >
+                    <input {...uploads.getInputProps()} />
+                    <PhotoIcon fontSize="small" />
+                  </IconButton>
+                </InputAdornment>
+              ) : undefined,
+              endAdornment: (
+                <InputAdornment position="end" sx={{ gap: 1 }}>
+                  {left <= SHOW_LEFT &&
                   <Typography
                     variant="caption"
                     color={left < 0 ? 'error' : 'textSecondary'}
@@ -236,7 +348,7 @@ const Composer = ({
                   >
                     {left}
                   </Typography>}
-                {!mobile &&
+                  {!mobile &&
                   <IconButton
                     ref={emojiButton}
                     size="small"
@@ -248,22 +360,37 @@ const Composer = ({
                   >
                     <EmojiIcon fontSize="small" />
                   </IconButton>}
-                <IconButton
-                  edge="end"
-                  size="small"
-                  color="primary"
-                  aria-label={i18n.t('messages:chat.send')}
-                  disabled={!canSend}
-                  onClick={send}
-                  onMouseDown={(event) => { event.preventDefault(); }}
-                >
-                  <SendIcon fontSize="small" />
-                </IconButton>
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
+                  {offerMicrophone ?
+                    <IconButton
+                      edge="end"
+                      size="small"
+                      aria-label={i18n.t('messages:chat.record')}
+                      title={i18n.t('messages:chat.record')}
+                      onClick={record}
+                      onMouseDown={(event) => { event.preventDefault(); }}
+                    >
+                      <MicIcon fontSize="small" />
+                    </IconButton> :
+                    <IconButton
+                      edge="end"
+                      size="small"
+                      color="primary"
+                      aria-label={i18n.t('messages:chat.send')}
+                      disabled={!canSend}
+                      onClick={send}
+                      onMouseDown={(event) => { event.preventDefault(); }}
+                    >
+                      <SendIcon fontSize="small" />
+                    </IconButton>}
+                </InputAdornment>
+              ),
+            },
+          }}
+        />}
+      {microphone &&
+        <Typography variant="caption" color="error" component="p" role="alert" sx={{ mt: 0.5, px: 1 }}>
+          {microphone}
+        </Typography>}
       {uploads.leftOut > 0 &&
         <Typography variant="caption" color="error" component="p" role="alert" sx={{ mt: 0.5, px: 1 }}>
           {i18n.t('messages:chat.photosLeftOut', { count: uploads.leftOut, max: MAX_PHOTOS })}
@@ -301,6 +428,8 @@ Composer.propTypes = {
     post: PropTypes.bool,
     // How many photos it has.
     photos: PropTypes.number,
+    // Whether it is a voice note.
+    voiceNote: PropTypes.bool,
   }),
   onCancelReply: PropTypes.func,
   // Sends a photo to the chat: given the file and a function told how far
@@ -309,6 +438,9 @@ Composer.propTypes = {
   onUpload: PropTypes.func,
   // Why the chat takes no photos, in a line under the box.
   photosNote: PropTypes.string,
+  // Whether the chat takes voice notes: a microphone where send is, while
+  // the line is empty. onSend is then given the recording, third.
+  voiceNotes: PropTypes.bool,
 };
 
 export default Composer;
