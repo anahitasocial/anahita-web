@@ -9,6 +9,16 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ## Embryo
 
+### Added
+
+- Delete old posts, under Settings › Your data: choose to have your posts
+  and replies older than a month, three months, six months, a year or two
+  years deleted, here and on other servers, keeping pinned posts, posts
+  you saved, articles and posts with at least 10 likes and reposts, as
+  you choose. The card says how many would go before you save, and
+  nothing is deleted until a day later. Off unless you turn it on. Needs
+  Anahita Services with row 132 (old posts).
+
 ### Changed
 
 - A Bluesky chat says it is text only: photos and voice notes aren’t yet

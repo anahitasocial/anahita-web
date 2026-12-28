@@ -47,6 +47,7 @@ import BlockedServers from './BlockedServers';
 import ActorBlocked from './Blocked';
 import DataExport from './DataExport';
 import DataImport from './DataImport';
+import OldPosts from './OldPosts';
 import ActorSuggestions from './Suggestions';
 import ActorMessages from './Messages';
 import ActorNotificationChoices from './NotificationChoices';
@@ -175,6 +176,7 @@ export const panelsOfPerson = ({ actor, viewer }) => {
     [ITEMS.BLOCKED_SERVERS]: <BlockedServers />,
     [ITEMS.DATA_EXPORT]: <DataExport />,
     [ITEMS.DATA_IMPORT]: <DataImport />,
+    [ITEMS.OLD_POSTS]: <OldPosts />,
     [ITEMS.DECISIONS]: <ActorDecisions />,
     [ITEMS.SUGGESTIONS]: <ActorSuggestions />,
     [ITEMS.MESSAGES]: <ActorMessages />,

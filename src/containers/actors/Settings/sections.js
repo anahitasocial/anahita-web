@@ -181,6 +181,8 @@ const ALL_SECTIONS = [
     items: [
       { key: ITEMS.DATA_EXPORT, bare: false, viewerOnly: true },
       { key: ITEMS.DATA_IMPORT, bare: false, viewerOnly: true },
+      // Deleting their old posts, after the download that keeps a copy.
+      { key: ITEMS.OLD_POSTS, bare: false, viewerOnly: true },
     ],
   },
   {

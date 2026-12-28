@@ -32,6 +32,8 @@ export const ITEMS = {
   DATA_EXPORT: 'dataExport',
   // Who they follow, block and mute, and what they saved, from a file.
   DATA_IMPORT: 'dataImport',
+  // Deleting their old posts, as they choose (roadmap row 132).
+  OLD_POSTS: 'oldPosts',
   // The people the viewer has blocked.
   BLOCKED: 'blocked',
   // The people the viewer has muted (roadmap row 133).

@@ -1715,6 +1715,26 @@ from another Anahita's download or a CSV of Mastodon's or Misskey's
 5. **Every button in the two cards is full width,** alone or in a pair:
    Download with its arrow down, Upload with its arrow up (2026-11-08), an exception to the rule that a lone button is its own
    size.
+
+**Settings › Your data › Delete old posts**
+(`containers/actors/Settings/OldPosts.jsx`, `api/oldPosts.js`,
+`utils/oldPosts.js`; roadmap row 132): the viewer's posts and replies
+older than an age they choose are deleted, here and on other servers, by
+the services' sweeper (`/people/:id/old-posts`; the services'
+`docs/account-lifecycle.md`, "Deleting old posts"). Off for everybody.
+
+1. **Delete posts** is a select: Never, or older than a month, three
+   months, six months, a year or two years.
+2. **Keep** is four ticks, all ticked at first: pinned posts, posts they
+   saved, articles, and posts with at least 10 likes and reposts. They
+   stay when it is Never, only not to be changed, so that the card keeps
+   its height.
+3. **A line under them** says how many posts would be deleted by this
+   time tomorrow, read again at each change without saving it.
+4. **Save**, full width, the card's one action, and not saved at each
+   change as other settings are: deleting cannot be undone. Saved, the
+   alert says the day it starts, a day later.
+
 ### People in a photo or a video
 
 Who is in a photo or a video (roadmap row 103) shows on its page, right

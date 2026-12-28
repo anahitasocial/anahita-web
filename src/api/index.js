@@ -16,6 +16,7 @@ import citations from './citations';
 import collections from './collections';
 import collectionKinds from '../utils/collectionKinds';
 import searchPreferences from './searchPreferences';
+import oldPosts from './oldPosts';
 import reposts from './reposts';
 import graphAccess from './graphAccess';
 import searchEngines from './searchEngines';
@@ -195,6 +196,7 @@ const apis = {
   saved,
   citations,
   searchPreferences,
+  oldPosts,
   reposts,
   graphAccess,
   searchEngines,
