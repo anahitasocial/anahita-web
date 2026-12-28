@@ -415,23 +415,24 @@ security before moderation, and moderation before what is new:
 24. **250,** photos in messages, after it; done 2026-12-27.
 25. **256,** voice notes in messages, with it (2026-12-27); done
     2026-12-27.
-26. **234,** Web Push, before the mobile app.
-27. **236,** signing in from any client, before the mobile app and the
+26. **132,** deleting one's old posts, and vanishing messages: moved up
+    from after them; done 2026-12-27.
+27. **131,** Content Credentials: moved up on 2026-12-27, with signing
+    the files posted here, so that a copy says where it came from and who
+    made it, to be planned with it.
+28. **189,** lists of profiles: moved up from the end on 2026-12-27.
+29. **71,** licences on posts: moved up on 2026-12-27.
+30. **234,** Web Push, before the mobile app.
+31. **236,** signing in from any client, before the mobile app and the
     command-line client (2026-12-21).
-28. **157,** signed fetches: security first; researched, then built.
-29. **251,** withholding replies for approval: moderation before growth.
-30. **131,** Content Credentials.
+32. **157,** signed fetches: security first; researched, then built.
+33. **251,** withholding replies for approval: moderation before growth.
 
 **After them:**
 
-31. **138,** the mobile app, at a hackathon in Q1 2027.
-32. **67,** the command-line client, after the mobile app.
-33. **72,** Anahita as an AT Protocol server, in Q2 2027 (2026-12-21).
-34. **71,** licences on posts.
-35. **132,** deleting one's old posts, and vanishing messages.
-36. **189,** lists of profiles: moved to the end on 2026-12-18,
-    with few people followed yet, there is nobody to sort into lists or
-    mute.
+34. **138,** the mobile app, at a hackathon in Q1 2027.
+35. **67,** the command-line client, after the mobile app.
+36. **72,** Anahita as an AT Protocol server, in Q2 2027 (2026-12-21).
 
 Stories (row 65) and custom emoji are not among them: on
 2026-12-26 we chose to build Anahita's own stories later from what is there
