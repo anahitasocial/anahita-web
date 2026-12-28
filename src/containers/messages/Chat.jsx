@@ -205,7 +205,9 @@ const Chat = ({
         authorId: viewer.id,
         text,
         photos: photos.length > 0 ? photos : undefined,
-        voiceNote: recorded ? { duration: recorded.seconds, previewUrl: preview } : undefined,
+        voiceNote: recorded ? {
+          duration: recorded.seconds, peaks: recorded.peaks, previewUrl: preview,
+        } : undefined,
         createdAt: new Date().toISOString(),
         replyTo: answering ? {
           id: answering.id,

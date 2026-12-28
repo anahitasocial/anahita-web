@@ -95,6 +95,7 @@ export default {
     record: 'Gravar uma mensagem de voz',
     recording: 'Gravando uma mensagem de voz',
     cancelRecording: 'Cancelar',
+    stopRecording: 'Parar',
     microphone: 'Para gravar uma mensagem de voz, permita que este site use o microfone.',
     voiceNotSent: 'A mensagem de voz não foi enviada. Grave-a de novo.',
     voiceTooLong: 'Uma mensagem de voz dura no máximo cinco minutos.',

@@ -10,15 +10,19 @@ import EmojiIcon from '@mui/icons-material/InsertEmoticonOutlined';
 import MicIcon from '@mui/icons-material/MicNoneOutlined';
 import PhotoIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import SendIcon from '@mui/icons-material/Send';
+import StopIcon from '@mui/icons-material/StopRounded';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import EmojiPicker from '../../components/EmojiPicker';
+import { Waveform } from '../../components/AudioPlayer';
+import useWidth from '../../components/useWidth';
 import usePhotoUploads from '../../components/usePhotoUploads';
 import useVoiceRecorder, { canRecord, MAX_SECONDS } from '../../components/useVoiceRecorder';
 import audioPlayer from '../../utils/audioPlayer';
 import photoFiles from '../../utils/photoFiles';
 import { MAX_PHOTOS } from '../../utils/messagePhotos';
 import PhotoPicks from './PhotoPicks';
+import VoiceNote, { barsFor } from './VoiceNote';
 import HashtagSuggestions from '../../components/HashtagSuggestions';
 import useTextareaHashtags from '../media/Composer/useHashtagSuggestions';
 import sendOnEnter from '../../utils/sendOnEnter';
@@ -58,9 +62,16 @@ const NO_OWNER = { id: 0 };
 //
 // Where it takes voice notes (`voiceNotes`, row 256), the send button is a
 // microphone while the line is empty: pressed, the line becomes the
-// recording, the time running in red, with Cancel at its start and send
-// at its end, where they were; Enter sends too. At five minutes it stops by
-// itself and waits to be sent. A voice note is a message alone.
+// recording, with Cancel at its start and send at its end, where they
+// were, and between them the voice note being made, in a pill of the
+// theme's secondary colour, as a post's composer records too
+// (RecordingPlayer), never red (2026-12-27): a stop button and its
+// waveform, drawn as somebody speaks, in that colour's text colour, its
+// bars as thin as a bubble's, and the time. Stopped, by the button or by
+// itself at five minutes, it is the bubble's player in one's own colour,
+// as it will be sent, to be heard before it is sent, or thrown away with Cancel and recorded
+// again. Enter sends, recording or stopped. A voice note is a message
+// alone, and its bubble shows the waveform recorded at once.
 const Composer = ({
   onSend,
   autoFocus = false,
@@ -121,39 +132,97 @@ const Composer = ({
   const canSend = Boolean(text.trim() || photos.length > 0) && photosReady && left >= 0 &&
     !disabled;
   const recorder = useVoiceRecorder();
-  const recording = recorder.state !== 'idle';
+  // A recording stopped, to be heard before it is sent: the recorder's,
+  // with its address in the browser.
+  const [draft, setDraft] = useState(null);
+  const recording = recorder.state !== 'idle' || Boolean(draft);
+  const [liveWave, liveWidth] = useWidth();
+  // As loud as the microphone has been, filling from the left, then
+  // moving on.
+  const liveBars = audioPlayer.recordingBars(recorder.levels, barsFor(liveWidth)).map((level) => {
+    return Math.max(0.06, level / 255);
+  });
   const sendVoiceButton = useRef(null);
   // Once: Enter and a press on send are not two voice notes.
   const voiceSent = useRef(false);
-  // Recording: send has the focus, so that Enter sends.
+  // Once: a recording stopped is made ready to hear once.
+  const drafting = useRef(false);
+  // Recording, or stopped: send has the focus, so that Enter sends.
   useEffect(() => {
-    if (recorder.state === 'recording' && sendVoiceButton.current) {
+    if ((recorder.state === 'recording' || draft) && sendVoiceButton.current) {
       sendVoiceButton.current.focus();
     }
-  }, [recorder.state]);
+  }, [recorder.state, draft]);
+  // Stopped, by the red button or at five minutes: ready to be heard.
+  useEffect(() => {
+    if (recorder.state !== 'stopped' || voiceSent.current || drafting.current) {
+      return;
+    }
+    drafting.current = true;
+    recorder.stop().then((recorded) => {
+      if (voiceSent.current) {
+        return;
+      }
+      if (!recorded) {
+        recorder.reset();
+        return;
+      }
+      setDraft({
+        ...recorded, duration: recorded.seconds, previewUrl: URL.createObjectURL(recorded.blob),
+      });
+    });
+  }, [recorder.state, recorder]);
+  // Its address in the browser goes with it.
+  useEffect(() => {
+    return () => {
+      if (draft) {
+        URL.revokeObjectURL(draft.previewUrl);
+      }
+    };
+  }, [draft]);
   const [microphone, setMicrophone] = useState('');
   const offerMicrophone = voiceNotes && canRecord() && !text.trim() && photos.length === 0 &&
     !disabled;
 
   const record = () => {
     voiceSent.current = false;
+    drafting.current = false;
     setMicrophone('');
     recorder.start().catch(() => {
       setMicrophone(i18n.t('messages:chat.microphone'));
     });
   };
 
+  // Back to the line: a recording thrown away, or one sent.
+  const done = () => {
+    setDraft(null);
+    recorder.reset();
+    drafting.current = false;
+  };
+
+  // The × : what was recorded is thrown away, to record again.
+  const discard = () => {
+    if (draft) {
+      done();
+      return;
+    }
+    recorder.cancel();
+  };
+
+  // Sent as it is: stopped first while it still records.
   const sendVoice = () => {
-    if (voiceSent.current) {
+    if (voiceSent.current || recorder.state === 'starting') {
       return;
     }
     voiceSent.current = true;
-    recorder.stop().then((recorded) => {
-      recorder.reset();
+    const ready = draft ? Promise.resolve(draft) : recorder.stop();
+    ready.then((recorded) => {
+      done();
       voiceSent.current = false;
       if (recorded) {
         // Not sent: Chat says so; the recording is not kept.
-        onSend('', [], recorded).catch(() => {});
+        onSend('', [], { blob: recorded.blob, seconds: recorded.seconds, peaks: recorded.peaks })
+          .catch(() => {});
       }
     });
   };
@@ -250,32 +319,70 @@ const Composer = ({
             edge="start"
             aria-label={i18n.t('messages:chat.cancelRecording')}
             title={i18n.t('messages:chat.cancelRecording')}
-            onClick={recorder.cancel}
+            onClick={discard}
           >
             <CloseIcon fontSize="small" />
           </IconButton>
-          <Box
-            aria-hidden="true"
-            sx={{
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              bgcolor: 'error.main',
-              '@media (prefers-reduced-motion: no-preference)': {
-                animation: recorder.state === 'recording' ? 'anahita-recording 1.2s ease-in-out infinite' : 'none',
-              },
-              '@keyframes anahita-recording': { '50%': { opacity: 0.3 } },
-            }}
-          />
-          <Typography
-            variant="body2"
-            color={recorder.state === 'stopped' ? 'textSecondary' : 'error'}
-            aria-live="off"
-            sx={{ flexGrow: 1, fontVariantNumeric: 'tabular-nums' }}
+          {/* Recording, a pill in the secondary colour, as a post's
+              composer records too (RecordingPlayer), its bars as thin as
+              a bubble's (VoiceNote's BAR_STEP); stopped, the bubble as it
+              will be sent, in one's own colour. */}
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            flexGrow: 1,
+            minWidth: 0,
+            my: 0.5,
+            px: 1,
+            borderRadius: '18px',
+            bgcolor: draft ? 'primary.main' : 'secondary.main',
+            color: draft ? 'primary.contrastText' : 'secondary.contrastText',
+          }}
           >
-            {audioPlayer.clock(recorder.seconds)}
-            {recorder.seconds >= MAX_SECONDS - 30 && ` / ${audioPlayer.clock(MAX_SECONDS)}`}
-          </Typography>
+            {draft ?
+              <VoiceNote voiceNote={draft} mine fill /> :
+              <>
+                <IconButton
+                  size="small"
+                  edge="start"
+                  aria-label={i18n.t('messages:chat.stopRecording')}
+                  title={i18n.t('messages:chat.stopRecording')}
+                  disabled={recorder.state !== 'recording'}
+                  onClick={() => { recorder.stop(); }}
+                  sx={{
+                    bgcolor: 'secondary.contrastText',
+                    color: 'secondary.main',
+                    '&:hover': { bgcolor: 'secondary.contrastText', opacity: 0.85 },
+                    '&.Mui-disabled': { bgcolor: 'secondary.contrastText', color: 'secondary.main', opacity: 0.6 },
+                  }}
+                >
+                  <StopIcon fontSize="small" />
+                </IconButton>
+                <Box ref={liveWave} sx={{ flexGrow: 1, minWidth: 0 }}>
+                  <Waveform
+                    drawn={liveBars}
+                    played={1}
+                    color="secondary"
+                    inverse
+                  />
+                </Box>
+                <Typography
+                  variant="caption"
+                  aria-live="off"
+                  sx={{
+                    flexShrink: 0,
+                    minWidth: 32,
+                    textAlign: 'right',
+                    opacity: 0.85,
+                    fontVariantNumeric: 'tabular-nums',
+                  }}
+                >
+                  {audioPlayer.clock(recorder.seconds)}
+                  {recorder.seconds >= MAX_SECONDS - 30 && ` / ${audioPlayer.clock(MAX_SECONDS)}`}
+                </Typography>
+              </>}
+          </Box>
           <IconButton
             ref={sendVoiceButton}
             edge="end"

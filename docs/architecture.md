@@ -273,7 +273,7 @@ with several kinds of post to choose between, is a plain function
 | The lightbox | `media/Stepper/Lightbox/usePortrait.js`, `useSwipe.js`, `useFullScreen.js`, `useAlone.js`, `useStepGlide.js` | `Default.jsx`, `MediaPane.jsx`, `Details.jsx`; over any page, `media/Theatre.jsx` |
 | A row of photos, and editing them | `components/useSlideRow.js`, `usePhotoUploads.js` | `PhotoSlides.jsx`, `SlideRow.jsx`, `PhotoFilesEditor.jsx`, `PhotoFileSlide.jsx` |
 | A message's photos | `utils/messagePhotos.js`, `components/usePhotoUploads.js` (given `upload`) | `messages/PhotoPicks.jsx`, `MessagePhotos.jsx`; `components/PhotoSlideshow.jsx`, `still` |
-| A message's voice note | `components/useVoiceRecorder.js`, `utils/audioPlayer.js` | `messages/Composer.jsx` (recording), `VoiceNote.jsx`; `components/AudioPlayer.jsx` (`Waveform`) |
+| A message's voice note | `components/useVoiceRecorder.js`, `utils/microphoneLevels.js`, `utils/audioPlayer.js` | `messages/Composer.jsx` (recording), `VoiceNote.jsx`; `components/AudioPlayer.jsx` (`Waveform`) |
 | A post or a profile shown in another | `components/useEmbedded.js` | `PostEmbed.jsx`, `EmbedParts.jsx`, `Citations.jsx` |
 | Replies | `replies/useThread.js`, `useReplyItem.js`, `useReplyForm.js`, `sendReply.js` | `Thread.jsx`, `Conversation.jsx`, `ReplyItem.jsx`, `ReplyContent.jsx`, `ReplyMenu.jsx`, `ReplyForm.jsx`, `ReplyAttachments.jsx` |
 | A profile's settings | `actors/Settings/useActorSettings.js`, `useSaveSetting.js` (a choice saved as it is made); what each kind of profile has, `sections.js`, `items.js`, `groupTabs.js` | `index.jsx`, `panels.jsx` |
@@ -1547,10 +1547,16 @@ own, because a video is too big to be sent with the post (the services'
     (`Composer/useVoiceRecorder.js`, the browser's own `MediaRecorder`; the
     user, 2026-11-08): while recording, the player it will be
     (`Composer/RecordingPlayer.jsx`, roadmap row 184): the writer's photo
-    with a round red stop button, which is Done, and the waveform growing
-    from the left in red as they speak, from how loud the microphone is ten
-    times a second on a decibel scale, as ears hear it (the Web Audio
-    API's analyser, on the phone, nothing sent), with the time and Cancel
+    with a round stop button, which is Done, and the waveform growing
+    from the left as they speak, in a pill of the theme's secondary
+    colour with its bars and stop button in that colour's text colour, as
+    the message line records (red until 2026-12-27, when we chose a calm
+    colour that makes nobody nervous; `BAR_STEP` and `barsFor` from
+    `VoiceNote.jsx` give it a bubble's bars), from
+    how loud the microphone is ten times a second on a decibel scale, as
+    ears hear it (the Web Audio
+    API's analyser, on the device, nothing sent; `utils/microphoneLevels.js`,
+    which a message's voice note shares), with the time and Cancel
     under it. The microphone is asked for stereo, gain control and noise
     suppression on, echo cancellation off, and the recorder for 128 kbit/s
     (2026-11-29); a browser that cannot do one records with its
@@ -2240,8 +2246,23 @@ wrote what, how messages are run together, is `utils/messages.js`.
    **Voice notes** (roadmap row 256): while the line is empty, a
    microphone stands where send is (`Composer.jsx`). Pressed, the browser
    asks for the microphone once, and the line becomes the recording: a ×
-   to cancel, a red dot, the time, and send, which has the focus, so that
-   Enter sends too. `components/useVoiceRecorder.js` records with the
+   to cancel at its start, send at its end, which has the focus, so that
+   Enter sends too, and between them the voice note being made, in a
+   pill of the theme's secondary colour, with its bars and stop button in
+   that colour's text colour, the same as a post's composer records, never
+   red (2026-12-27): a stop button, the waveform
+   drawn as one speaks, filling from the left and then moving on, and the
+   time.
+   Its bars are as thin as a bubble's, as many as fit its width at a
+   bubble's step (`VoiceNote.jsx` `BAR_STEP`, `barsFor`;
+   `components/useWidth.js`). The levels are the post composer's
+   (`RecordingPlayer.jsx`), ten readings of the microphone a second,
+   measured on the device (`utils/microphoneLevels.js`). Stopped, by the
+   button or by itself at five minutes, the line holds the bubble's own
+   player in one's own colour (`VoiceNote` with `fill`), to hear it before
+   it is sent; × throws it away, to record again. Every reading is kept as
+   the recording's peaks, so its bubble shows its waveform while it is
+   still being sent. `components/useVoiceRecorder.js` records with the
    browser's `MediaRecorder`, WebM with Opus where it can, MP4 with AAC in
    Safari, at 32 kbit/s, and stops by itself at five minutes
    (`MAX_SECONDS`); there is no way to pick a sound from a file.
@@ -2254,118 +2275,116 @@ wrote what, how messages are run together, is `utils/messages.js`.
    (`utils/audioPlayer.js`). The file is asked for only when played, at
    the app's own API base, as a photo's (`messagePhotos.local`). A chat on
    Bluesky has no microphone. The list of chats and a quote say "Voice
-   note" (`utils/messages.js` `voiceSaid`). A reported voice note plays the
-   same way in the case (`admin/Reports/ReportedMessages.jsx`).
-6. **The ⋮ beside a message** opens `MessageMenu.jsx`: when it was
-   sent, six reactions a tap away (`QUICK`: ❤️ 👍 👎 😂 😮 😢), any other emoji behind +,
-   then Reply, Copy text, and Remove and Report for somebody else's or
-   Delete, last and in red, for one's own. Remove takes it out of one's
-   own view, the others still seeing it. One reaction each, the same
-   again taking it off, shown at once and kept by `api.messages.addReaction`.
-   Under the bubble `Reactions.jsx` shows a few of them and how many;
-   tapped, who reacted with what, one's own to take off. A reply quotes
-   the message at the top of its bubble, two lines at most and cut with
-   an ellipsis, or "Original message unavailable"; tapped, the chat goes
-   to it. A reply with photos has the quote over them, in a small bubble
-   of its own joined to them (2026-12-27). Answering shows a line over the Composer with a way to stop.
-7. **A request**: somebody the viewer's setting does not let write to them
-   at once sends a request. The chat shows what they wrote, with Decline
-   and Accept under it; declining tells nobody. Back, on a mobile and
-   below two panes, always goes to the list, however the chat was opened.
-   Leaving a chat of two only takes it off the list: opened again from
-   the person it has its history, and writing in it puts it back.
-8. **Details** (`Details.jsx`), from the chat's header: the chat's photo
-   and name, for its admins to change; its followers, each opening their
-   profile, with Make admin, Remove as admin and Remove for an admin; Add
-   people, also on the chat's bar beside its ⋮, for a chat of two and for
-   a chat's admins; the people asking to join, with Accept; and the invite
-   link, made, copied, made anew or ended. In a chat of two, who it is
-   with: their photo, their name, their alias opening their profile, and
-   what they say of themselves, read from it (`GET /people/{alias}`). A chat
-   not begun yet opens the same from its header, with nothing to change.
-   In a chat of two, View profile
-   is first in the chat's ⋮. Leave is in the chat's ⋮, in red, last; in a
-   chat of two it is Archive, not red and not asked, for the chat comes
-   back when either writes.
-9. **Opening a chat with people** is one way everywhere (`useOpenWith.js`):
-   with one person, the chat of two there is between them
-   (`GET /messages/chats?with=`); otherwise, or with several, a chat not
-   begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is, which
-   its first message makes and the chat replaces. Nothing is made by
+   note" (`utils/messages.js` `voiceSaid`). A reported voice note plays
+   the same way in the case (`admin/Reports/ReportedMessages.jsx`). 6.
+   **The ⋮ beside a message** opens `MessageMenu.jsx`: when it was sent,
+   six reactions a tap away (`QUICK`: ❤️ 👍 👎 😂 😮 😢), any other emoji
+   behind +, then Reply, Copy text, and Remove and Report for somebody
+   else's or Delete, last and in red, for one's own. Remove takes it out
+   of one's own view, the others still seeing it. One reaction each, the
+   same again taking it off, shown at once and kept by
+   `api.messages.addReaction`. Under the bubble `Reactions.jsx` shows a
+   few of them and how many; tapped, who reacted with what, one's own to
+   take off. A reply quotes the message at the top of its bubble, two
+   lines at most and cut with an ellipsis, or "Original message
+   unavailable"; tapped, the chat goes to it. A reply with photos has the
+   quote over them, in a small bubble of its own joined to them
+   (2026-12-27). Answering shows a line over the Composer with a way to
+   stop. 7. **A request**: somebody the viewer's setting does not let
+   write to them at once sends a request. The chat shows what they wrote,
+   with Decline and Accept under it; declining tells nobody. Back, on a
+   mobile and below two panes, always goes to the list, however the chat
+   was opened. Leaving a chat of two only takes it off the list: opened
+   again from the person it has its history, and writing in it puts it
+   back. 8. **Details** (`Details.jsx`), from the chat's header: the
+   chat's photo and name, for its admins to change; its followers, each
+   opening their profile, with Make admin, Remove as admin and Remove for
+   an admin; Add people, also on the chat's bar beside its ⋮, for a chat
+   of two and for a chat's admins; the people asking to join, with Accept;
+   and the invite link, made, copied, made anew or ended. In a chat of
+   two, who it is with: their photo, their name, their alias opening their
+   profile, and what they say of themselves, read from it (`GET
+   /people/{alias}`). A chat not begun yet opens the same from its header,
+   with nothing to change. In a chat of two, View profile is first in the
+   chat's ⋮. Leave is in the chat's ⋮, in red, last; in a chat of two it
+   is Archive, not red and not asked, for the chat comes back when either
+   writes. 9. **Opening a chat with people** is one way everywhere
+   (`useOpenWith.js`): with one person, the chat of two there is between
+   them (`GET /messages/chats?with=`); otherwise, or with several, a chat
+   not begun yet at `/messages/new` (`Draft.jsx`), drawn as a chat is,
+   which its first message makes and the chat replaces. Nothing is made by
    choosing somebody. **New message** (`NewChat.jsx`), as an app for
    messages has it: a line to search for people by name, then New chat
-   with several, then **Suggested** (`useSuggested.js`, `utils/suggested.js`):
-   the people of the viewer's recent chats of two, then those who follow
-   the viewer and are followed back, then the rest of their followers,
-   then the rest of those they follow, each once, with infinite scroll;
-   groups, and those who can't be messaged from where they are, left
-   out. A tap on somebody opens the chat with them. New chat with several ticks
-   up to nine instead, shown as chips under the line, then Chat. What is
-   typed replaces the list, in place: first the people of Suggested it
-   matches, by name or handle, accents and case aside, then what the
-   server finds, people here and people from elsewhere kept here
-   (`utils/findNodes.js`, which `NodesField` uses too); a whole handle
-   (`@name@server`, or a Bluesky one) is looked up on its server too
-   (`api.federation.lookup`). Somebody found who can't be messaged is
-   shown all the same, quieter, and says so after their handle
+   with several, then **Suggested** (`useSuggested.js`,
+   `utils/suggested.js`): the people of the viewer's recent chats of two,
+   then those who follow the viewer and are followed back, then the rest
+   of their followers, then the rest of those they follow, each once, with
+   infinite scroll; groups, and those who can't be messaged from where
+   they are, left out. A tap on somebody opens the chat with them. New
+   chat with several ticks up to nine instead, shown as chips under the
+   line, then Chat. What is typed replaces the list, in place: first the
+   people of Suggested it matches, by name or handle, accents and case
+   aside, then what the server finds, people here and people from
+   elsewhere kept here (`utils/findNodes.js`, which `NodesField` uses
+   too); a whole handle (`@name@server`, or a Bluesky one) is looked up on
+   its server too (`api.federation.lookup`). Somebody found who can't be
+   messaged is shown all the same, quieter, and says so after their handle
    (`PersonRow.jsx`): by where they are (`utils/messages.js#isWritable`),
    or by what the server answers for them (`GET /messages/people/{id}`).
-   The dialog keeps its height as somebody types. **Message**, an icon beside
-   + Follow on a person's profile (`ProfileMessage.jsx`), opens a chat with
-   them the same way. It is shown only where the server answers that the
-   viewer may write to them (`GET /messages/people/{id}`): in a chat or as
-   a request; never on one's own profile, signed out, or for a block
-   either way or somebody who takes no messages. Add people (`NewChat.jsx` given the chat) ticks people as New chat
-   with several does, those in the chat left out: in a chat of two, Chat opens a new chat
-   with the other person and those chosen, the first left as it is; in a
-   chat of several, Add adds them, a line saying they will see only what
-   is written from then on (the server keeps what came before from them). A chat is named
-   afterwards, in Details.
-10. **Reporting** a message opens the report dialog with the message; the
-   server sends the administrators the messages around it
-   (`ReportDialog.jsx`, `messages: { chatId, ids }`).
-11. **Settings › Privacy › Messages** (`actors/Settings/Messages.jsx`), on
-    a person's own settings: who can message them (People you follow, the
-    default; People you follow and your followers; Anyone;
-    Nobody) and whether their messages are in the data download of
-    somebody in a chat with them, off by default. Each is saved as it is
-    chosen.
-12. **Send in a message**, in the share dialog, sends a post to recent
-    chats or to people, with a line if one likes (`Send.jsx`). See
-    *Sharing*.
-13. **People from other servers** are in a chat as anybody is. Beside a
-    chat's title, in the list and its header, `NetworkMarks.jsx` shows
-    where it reaches beyond this server, by where its people are
-    (`utils/messages.js#networksOf`): the fediverse's mark (the hub icon)
-    with people on other ActivityPub servers, other Anahita servers among
-    them, Bluesky's with people on Bluesky, both, or none for a chat that
-    stays here (2026-12-26). Their bubbles are drawn in a line,
-    not filled (`Message.jsx`, `fromElsewhere`), unless their server says
-    in its NodeInfo that it keeps messages encrypted, as Anahita does; the
-    server reads that and marks them `sealed` (`utils/messages.js#isQuieter`).
-    The line at the
-    chat's start says that their copy is kept on their server, where its
-    administrators could read it (`EncryptedNote.jsx`, `elsewhere`). Such
-    a chat never becomes a group: Make a group is not offered. Everybody
-    here in it must have the fediverse on; the server refuses otherwise
-    (`not_federating`), and the app says so.
-14. **Chats on Bluesky** (`network` `atproto`, `utils/messages.js#isBlueskyChat`)
-    are written in as the viewer's own Bluesky account. Somebody on
-    Bluesky is written to alone: New message offers them for a chat of
-    two, asking the server whether Bluesky lets the viewer's account
-    write to them, and never ticks them for New chat with several
-    (`isWritable` with `alone`, `isOnBluesky`). In such a chat a message
-    is removed, one's own too, never deleted, and nobody is added.
-    Reactions are Bluesky's own, both ways. When the viewer's own account cannot write there
-    (`GET /atproto/settings`: not connected, broken, or without
-    `messages`), a line and Settings, which opens the Federated tab, take
-    the place of the reply box, and Reply is not offered. Before a chat
-    begins, the same is said (`useBlueskyWriting.js`): in New message, a
-    line over the people found, which opens the Federated tab, while
-    people on Bluesky among them can't be messaged; and on the profile of
-    somebody on Bluesky, Message is shown all the same and opens a dialog
-    with the line, Cancel and Settings. The server's
-    `bluesky_account`, `bluesky_alone` and `not_sent` are said in words.
+   The dialog keeps its height as somebody types. **Message**, an icon
+   beside + Follow on a person's profile (`ProfileMessage.jsx`), opens a
+   chat with them the same way. It is shown only where the server answers
+   that the viewer may write to them (`GET /messages/people/{id}`): in a
+   chat or as a request; never on one's own profile, signed out, or for a
+   block either way or somebody who takes no messages. Add people
+   (`NewChat.jsx` given the chat) ticks people as New chat with several
+   does, those in the chat left out: in a chat of two, Chat opens a new
+   chat with the other person and those chosen, the first left as it is;
+   in a chat of several, Add adds them, a line saying they will see only
+   what is written from then on (the server keeps what came before from
+   them). A chat is named afterwards, in Details. 10. **Reporting** a
+   message opens the report dialog with the message; the server sends the
+   administrators the messages around it (`ReportDialog.jsx`, `messages: {
+   chatId, ids }`). 11. **Settings › Privacy › Messages**
+   (`actors/Settings/Messages.jsx`), on a person's own settings: who can
+   message them (People you follow, the default; People you follow and
+   your followers; Anyone; Nobody) and whether their messages are in the
+   data download of somebody in a chat with them, off by default. Each is
+   saved as it is chosen. 12. **Send in a message**, in the share dialog,
+   sends a post to recent chats or to people, with a line if one likes
+   (`Send.jsx`). See *Sharing*. 13. **People from other servers** are in a
+   chat as anybody is. Beside a chat's title, in the list and its header,
+   `NetworkMarks.jsx` shows where it reaches beyond this server, by where
+   its people are (`utils/messages.js#networksOf`): the fediverse's mark
+   (the hub icon) with people on other ActivityPub servers, other Anahita
+   servers among them, Bluesky's with people on Bluesky, both, or none for
+   a chat that stays here (2026-12-26). Their bubbles are drawn in a line,
+   not filled (`Message.jsx`, `fromElsewhere`), unless their server says
+   in its NodeInfo that it keeps messages encrypted, as Anahita does; the
+   server reads that and marks them `sealed`
+   (`utils/messages.js#isQuieter`). The line at the chat's start says that
+   their copy is kept on their server, where its administrators could read
+   it (`EncryptedNote.jsx`, `elsewhere`). Such a chat never becomes a
+   group: Make a group is not offered. Everybody here in it must have the
+   fediverse on; the server refuses otherwise (`not_federating`), and the
+   app says so. 14. **Chats on Bluesky** (`network` `atproto`,
+   `utils/messages.js#isBlueskyChat`) are written in as the viewer's own
+   Bluesky account. Somebody on Bluesky is written to alone: New message
+   offers them for a chat of two, asking the server whether Bluesky lets
+   the viewer's account write to them, and never ticks them for New chat
+   with several (`isWritable` with `alone`, `isOnBluesky`). In such a chat
+   a message is removed, one's own too, never deleted, and nobody is
+   added. Reactions are Bluesky's own, both ways. When the viewer's own
+   account cannot write there (`GET /atproto/settings`: not connected,
+   broken, or without `messages`), a line and Settings, which opens the
+   Federated tab, take the place of the reply box, and Reply is not
+   offered. Before a chat begins, the same is said
+   (`useBlueskyWriting.js`): in New message, a line over the people found,
+   which opens the Federated tab, while people on Bluesky among them can't
+   be messaged; and on the profile of somebody on Bluesky, Message is
+   shown all the same and opens a dialog with the line, Cancel and
+   Settings. The server's `bluesky_account`, `bluesky_alone` and
+   `not_sent` are said in words.
 
 #### Making a group from a chat
 

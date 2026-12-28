@@ -2,6 +2,8 @@ import {
   useCallback, useEffect, useRef, useState,
 } from 'react';
 
+import microphoneLevels from '../utils/microphoneLevels';
+
 // The longest voice note, in seconds: message-service's (roadmap row 256).
 export const MAX_SECONDS = 300;
 
@@ -29,12 +31,19 @@ export const canRecord = () => {
 
 // Records a voice note from the microphone (roadmap row 256): `start` asks
 // for it, the first time the browser asks the person; `stop` answers the
-// recording, a Blob, and how long it is; `cancel` throws it away. It stops
-// by itself at MAX_SECONDS, and waits to be sent. `state` is idle,
-// starting, recording or stopped; `seconds` how long it has run.
+// recording, a Blob, how long it is, and its waveform; `cancel` throws it
+// away. It stops by itself at MAX_SECONDS, and waits to be sent. `state` is
+// idle, starting, recording or stopped; `seconds` how long it has run;
+// `levels` how loud the microphone has been, ten times a second, from 0 to
+// 255, for the waveform drawn as somebody speaks (utils/microphoneLevels).
+// Every reading is kept, and is the recording's `peaks`, so that its bubble
+// shows its waveform before the server has measured it.
 const useVoiceRecorder = () => {
   const [state, setState] = useState('idle');
   const [seconds, setSeconds] = useState(0);
+  const [levels, setLevels] = useState([]);
+  const heard = useRef([]);
+  const meter = useRef(null);
   const recorder = useRef(null);
   const stream = useRef(null);
   const chunks = useRef([]);
@@ -45,6 +54,10 @@ const useVoiceRecorder = () => {
   const release = useCallback(() => {
     window.clearInterval(ticker.current);
     ticker.current = null;
+    if (meter.current) {
+      meter.current();
+      meter.current = null;
+    }
     if (stream.current) {
       stream.current.getTracks().forEach((track) => { track.stop(); });
       stream.current = null;
@@ -60,6 +73,7 @@ const useVoiceRecorder = () => {
     const r = recorder.current;
     if (r && r.state !== 'inactive') {
       r.stop();
+      setState('stopped');
     }
     return done();
   }, [done]);
@@ -88,12 +102,18 @@ const useVoiceRecorder = () => {
           const length = Math.min(MAX_SECONDS, (Date.now() - began.current) / 1000);
           const blob = chunks.current.length > 0 ?
             new Blob(chunks.current, { type: r.mimeType || kind || 'audio/webm' }) : null;
-          resolve(blob ? { blob, seconds: length } : null);
+          resolve(blob ? { blob, seconds: length, peaks: heard.current } : null);
         };
       });
       recorder.current = r;
       began.current = Date.now();
       setSeconds(0);
+      heard.current = [];
+      setLevels([]);
+      meter.current = microphoneLevels.listen(media, (level) => {
+        heard.current = [...heard.current, level];
+        setLevels(heard.current);
+      });
       r.start(1000);
       setState('recording');
       ticker.current = window.setInterval(() => {
@@ -115,6 +135,8 @@ const useVoiceRecorder = () => {
     recorder.current = null;
     finished.current = null;
     chunks.current = [];
+    heard.current = [];
+    setLevels([]);
     setSeconds(0);
     setState('idle');
   }, []);
@@ -142,7 +164,7 @@ const useVoiceRecorder = () => {
   }, [release]);
 
   return {
-    state, seconds, start, stop, cancel, reset,
+    state, seconds, levels, start, stop, cancel, reset,
   };
 };
 

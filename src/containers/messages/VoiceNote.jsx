@@ -8,12 +8,24 @@ import PauseIcon from '@mui/icons-material/PauseRounded';
 import PlayIcon from '@mui/icons-material/PlayArrowRounded';
 
 import { Waveform, WAVE_HEIGHT } from '../../components/AudioPlayer';
+import useWidth from '../../components/useWidth';
 import audioPlayer from '../../utils/audioPlayer';
 import messagePhotos from '../../utils/messagePhotos';
 import i18n from '../../languages';
 
 // The bars of a voice note's waveform: one for each the server measures.
 const BARS = 48;
+
+// How far apart they are, in pixels, in a bubble: wherever a voice note's
+// waveform is drawn wider, as in the line it is recorded in, it has as many
+// as fit at this step, so that its bars are as thin as a bubble's.
+export const BAR_STEP = 3.3;
+
+// The bars that fit in a width, at a bubble's step; a bubble's own until
+// the width is known.
+export const barsFor = (width) => {
+  return width > 0 ? Math.max(12, Math.floor(width / BAR_STEP)) : BARS;
+};
 
 // A voice note in a bubble (roadmap row 256): play and pause, the waveform
 // as an audio post's player draws it (AudioPlayer.jsx), which is also where
@@ -24,13 +36,14 @@ const BARS = 48;
 // at the app's own API base, with the viewer's sign-in
 // (messagePhotos.local); one being sent plays the browser's own copy.
 const VoiceNote = ({
-  voiceNote, mine = false, sending = false,
+  voiceNote, mine = false, sending = false, fill = false,
 }) => {
+  const [wave, width] = useWidth();
   const element = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState(Number(voiceNote.duration) || 0);
-  const drawn = audioPlayer.bars(voiceNote.peaks, BARS);
+  const drawn = audioPlayer.bars(voiceNote.peaks, fill ? barsFor(width) : BARS);
   const reached = length > 0 ? Math.min(1, time / length) : 0;
   const source = voiceNote.previewUrl || messagePhotos.local(voiceNote.url);
 
@@ -61,7 +74,7 @@ const VoiceNote = ({
   const color = mine ? 'primary.contrastText' : 'text.primary';
   return (
     <Box sx={{
-      display: 'flex', alignItems: 'center', gap: 1, width: 240, maxWidth: '100%',
+      display: 'flex', alignItems: 'center', gap: 1, width: fill ? '100%' : 240, maxWidth: '100%',
     }}
     >
       <audio
@@ -92,9 +105,11 @@ const VoiceNote = ({
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
       </IconButton>
-      <Box sx={{
-        flexGrow: 1, minWidth: 0, position: 'relative', height: WAVE_HEIGHT,
-      }}
+      <Box
+        ref={wave}
+        sx={{
+          flexGrow: 1, minWidth: 0, position: 'relative', height: WAVE_HEIGHT,
+        }}
       >
         <Waveform drawn={drawn} played={reached} inverse={mine} />
         <Slider
@@ -157,6 +172,9 @@ VoiceNote.propTypes = {
   // One's own, on the theme's colour.
   mine: PropTypes.bool,
   sending: PropTypes.bool,
+  // As wide as where it is, with as many bars as fit, as in the line a
+  // voice note is recorded in, to be heard before it is sent.
+  fill: PropTypes.bool,
 };
 
 export default VoiceNote;

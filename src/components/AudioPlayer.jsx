@@ -108,7 +108,7 @@ export const Waveform = ({
 Waveform.propTypes = {
   drawn: PropTypes.arrayOf(PropTypes.number).isRequired,
   played: PropTypes.number.isRequired,
-  // The theme's colour for what has played: `error`, red, while recording.
+  // The theme's colour for what has played.
   color: PropTypes.string,
   // Drawn on that colour, not in it.
   inverse: PropTypes.bool,

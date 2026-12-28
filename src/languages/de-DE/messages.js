@@ -95,6 +95,7 @@ export default {
     record: 'Sprachnachricht aufnehmen',
     recording: 'Sprachnachricht wird aufgenommen',
     cancelRecording: 'Abbrechen',
+    stopRecording: 'Stoppen',
     microphone: 'Um eine Sprachnachricht aufzunehmen, erlaube dieser Website, das Mikrofon zu nutzen.',
     voiceNotSent: 'Die Sprachnachricht wurde nicht gesendet. Nimm sie erneut auf.',
     voiceTooLong: 'Eine Sprachnachricht dauert höchstens fünf Minuten.',

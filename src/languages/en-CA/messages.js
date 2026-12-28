@@ -96,6 +96,7 @@ export default {
     record: 'Record a voice note',
     recording: 'Recording a voice note',
     cancelRecording: 'Cancel',
+    stopRecording: 'Stop',
     microphone: 'To record a voice note, allow this site to use the microphone.',
     voiceNotSent: 'The voice note was not sent. Record it again.',
     voiceTooLong: 'A voice note is five minutes long at most.',

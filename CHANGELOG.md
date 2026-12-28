@@ -22,7 +22,10 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   one, up to five minutes, sent with Enter or the send button, or
   cancelled with ×. It plays in its bubble with its waveform, one sound
   at a time. Not in Bluesky chats. Needs Anahita Services with voice
-  notes in messages. A reported voice note plays in its case.
+  notes in messages. A reported voice note plays in its case. While it
+  records, its waveform grows as you speak, in the secondary colour, as
+  a sound recorded for a post does, with a button to stop; stopped, it can be heard before it is sent, or thrown away and
+  recorded again.
 
 ### Changed
 
@@ -31,6 +34,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
   selected.
 - A message's reactions a tap away are ❤️ 👍 👎 😂 😮 😢; any other is
   still behind +.
+- While a sound is recorded for a post, its waveform and stop button are
+  in the secondary colour, as a voice note's are while it is recorded, not
+  red.
 
 ## v1.19.0 Birth, 2026-12-26
 

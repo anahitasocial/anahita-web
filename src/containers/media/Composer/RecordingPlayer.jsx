@@ -9,19 +9,26 @@ import Typography from '@mui/material/Typography';
 import StopIcon from '@mui/icons-material/StopRounded';
 
 import { COVER, WAVE_HEIGHT, Waveform } from '../../../components/AudioPlayer';
+import useWidth from '../../../components/useWidth';
+import { barsFor } from '../../messages/VoiceNote';
 import i18n from '../../../languages';
 import ActorType from '../../../proptypes/Actor';
 import utils from '../../../utils';
 import audioPlayer from '../../../utils/audioPlayer';
 
 // While a sound is recorded (roadmap row 184), the player it will be: the
-// writer's photo with a round red stop button over it, and the waveform
-// growing from the left in red as they speak, from how loud the microphone
-// is (useVoiceRecorder's `levels`); under it, the time, and Cancel. Stopped,
-// it becomes the listen-back player in the same place.
+// writer's photo with a round stop button over it, and the waveform
+// growing from the left as they speak, from how loud the microphone is
+// (useVoiceRecorder's `levels`). It looks as a message's voice note does
+// while it is recorded, one system (2026-12-27): the waveform in a pill of
+// the theme's secondary colour, its bars as thin as a voice note's
+// bubble's, and they and the stop button in that colour's text colour;
+// never red, which would make somebody nervous. Under it, the time, and
+// Cancel. Stopped, it becomes the listen-back player in the same place.
 const RecordingPlayer = ({ recorder, writer }) => {
   const photo = utils.node.getAvatarURL(writer, 'large');
-  const drawn = audioPlayer.recordingBars(recorder.levels).map((level) => {
+  const [wave, width] = useWidth();
+  const drawn = audioPlayer.recordingBars(recorder.levels, barsFor(width)).map((level) => {
     return Math.max(0.06, level / 255);
   });
 
@@ -60,18 +67,23 @@ const RecordingPlayer = ({ recorder, writer }) => {
             transform: 'translate(-50%, -50%)',
             width: 48,
             height: 48,
-            bgcolor: 'error.main',
-            color: 'error.contrastText',
+            bgcolor: 'secondary.contrastText',
+            color: 'secondary.main',
             boxShadow: 2,
-            '&:hover': { bgcolor: 'error.dark' },
+            '&:hover': { bgcolor: 'secondary.contrastText', opacity: 0.85 },
           }}
         >
           <StopIcon fontSize="large" />
         </IconButton>
       </Box>
       <Box sx={{ flexGrow: 1, minWidth: 0, position: 'relative' }}>
-        <Box sx={{ height: WAVE_HEIGHT }}>
-          <Waveform drawn={drawn} played={1} color="error" />
+        <Box sx={{
+          py: 1, px: 1.5, borderRadius: '18px', bgcolor: 'secondary.main',
+        }}
+        >
+          <Box ref={wave} sx={{ height: WAVE_HEIGHT }}>
+            <Waveform drawn={drawn} played={1} color="secondary" inverse />
+          </Box>
         </Box>
         {/* The time and Cancel hang under the waveform, which is centred
             on the button, as the player's times are. */}

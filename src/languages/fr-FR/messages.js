@@ -95,6 +95,7 @@ export default {
     record: 'Enregistrer un message vocal',
     recording: 'Enregistrement d’un message vocal',
     cancelRecording: 'Annuler',
+    stopRecording: 'Arrêter',
     microphone: 'Pour enregistrer un message vocal, autorisez ce site à utiliser le micro.',
     voiceNotSent: 'Le message vocal n’a pas été envoyé. Enregistrez-le de nouveau.',
     voiceTooLong: 'Un message vocal dure cinq minutes au plus.',
