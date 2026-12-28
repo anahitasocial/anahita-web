@@ -2245,7 +2245,8 @@ wrote what, how messages are run together, is `utils/messages.js`.
    tapped, who reacted with what, one's own to take off. A reply quotes
    the message at the top of its bubble, two lines at most and cut with
    an ellipsis, or "Original message unavailable"; tapped, the chat goes
-   to it. Answering shows a line over the Composer with a way to stop.
+   to it. A reply with photos has the quote over them, in a small bubble
+   of its own joined to them (2026-12-27). Answering shows a line over the Composer with a way to stop.
 7. **A request**: somebody the viewer's setting does not let write to them
    at once sends a request. The chat shows what they wrote, with Decline
    and Accept under it; declining tells nobody. Back, on a mobile and

@@ -59,7 +59,7 @@ Words.propTypes = {
 // when the reader cannot read it any more, a line that says so. Tapped,
 // the chat goes to it, if it is loaded.
 const Quote = ({
-  quote, name, mine, onOpen,
+  quote, name, mine, onOpen, alone = false,
 }) => {
   return (
     <Box
@@ -74,7 +74,7 @@ const Quote = ({
       }}
       sx={{
         display: 'block',
-        mb: 0.5,
+        mb: alone ? 0 : 0.5,
         pl: 1,
         borderLeft: 3,
         borderColor: mine ? 'primary.contrastText' : 'primary.main',
@@ -121,13 +121,16 @@ Quote.propTypes = {
   name: PropTypes.string,
   mine: PropTypes.bool.isRequired,
   onOpen: PropTypes.func.isRequired,
+  // In a bubble of its own, over the photos.
+  alone: PropTypes.bool,
 };
 
 // One message, as a bubble: the viewer's at the right in the primary
 // colour, everybody else's at the left in grey. A run of one person's
 // messages reads as one, its inner corners tighter, the name of who wrote
 // it over its first in a chat of more than two, and the time under its
-// last. Its photos come first, over its words (MessagePhotos). A ⋮
+// last. Its photos come first, over its words (MessagePhotos); the
+// message it answers is over both, in a small bubble of its own. A ⋮
 // beside it opens what may be done with it (MessageMenu): when it
 // was sent, a reaction, Reply, Copy text, and Remove, Report or Delete
 // (2026-12-27). With a mouse, the ⋮ shows while the pointer is on the
@@ -169,12 +172,22 @@ const Message = ({
   };
   const photos = message.photos || [];
   const hasPhotos = photos.length > 0;
-  const hasWords = Boolean(message.text || message.replyTo);
-  // Photos over words: where they meet, the corners on the writer's side
+  // With photos, the message it answers is a bubble of its own over them;
+  // without, it is at the top of the words.
+  const quoteAlone = Boolean(message.replyTo) && hasPhotos;
+  const hasWords = Boolean(message.text || (message.replyTo && !quoteAlone));
+  // Quote, photos, words: where two meet, the corners on the writer's side
   // are joined, as in a run.
   const side = mine ? 'Right' : 'Left';
-  const photoCorners = hasWords ? { ...corners, [`borderBottom${side}Radius`]: JOINED } : corners;
-  const wordCorners = hasPhotos ? { ...corners, [`borderTop${side}Radius`]: JOINED } : corners;
+  const parts = [quoteAlone && 'quote', hasPhotos && 'photos', hasWords && 'words'].filter(Boolean);
+  const cornersOf = (part) => {
+    const at = parts.indexOf(part);
+    return {
+      ...corners,
+      ...(at > 0 ? { [`borderTop${side}Radius`]: JOINED } : {}),
+      ...(at < parts.length - 1 ? { [`borderBottom${side}Radius`]: JOINED } : {}),
+    };
+  };
   const when = moment(message.createdAt);
   const reactions = message.reactions || [];
   const own = reactions.find((reaction) => { return reaction.personId === viewerId; });
@@ -206,6 +219,33 @@ const Message = ({
     >
       <MoreIcon fontSize="small" />
     </IconButton>;
+  // A bubble of words, or of the message it answers.
+  const bubble = (partCorners) => {
+    return (theme) => {
+      return {
+        display: 'block',
+        textAlign: 'left',
+        maxWidth: 'min(75%, 560px)',
+        px: 2,
+        py: 1,
+        borderRadius: `${ROUND}px`,
+        ...partCorners,
+        bgcolor: fill,
+        boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
+        color: mine ? 'primary.contrastText' : 'text.primary',
+        opacity: sending ? 0.6 : 1,
+        transition: theme.transitions.create('opacity'),
+      };
+    };
+  };
+  const quote = message.replyTo &&
+    <Quote
+      quote={message.replyTo}
+      name={message.replyTo.authorId ? nameOf(message.replyTo.authorId) : ''}
+      mine={mine}
+      onOpen={onOpenQuote}
+      alone={quoteAlone}
+    />;
   // The bubble's row: the ⋮ after somebody else's, before one's own.
   const row = {
     display: 'flex',
@@ -230,11 +270,17 @@ const Message = ({
         <Typography variant="caption" color="textSecondary" sx={{ px: 2, mb: 0.25 }}>
           {author}
         </Typography>}
+      {quoteAlone &&
+        <Box sx={{ ...row, mb: 0.25 }}>
+          <Box sx={bubble(cornersOf('quote'))}>
+            {quote}
+          </Box>
+        </Box>}
       {hasPhotos &&
         <Box className="message-row" sx={row}>
           <MessagePhotos
             photos={photos}
-            corners={photoCorners}
+            corners={cornersOf('photos')}
             width="min(75%, 320px)"
             sending={sending}
           />
@@ -242,31 +288,8 @@ const Message = ({
         </Box>}
       {hasWords &&
         <Box className="message-row" sx={{ ...row, mt: hasPhotos ? 0.25 : 0 }}>
-          <Box
-            sx={(theme) => {
-              return {
-                display: 'block',
-                textAlign: 'left',
-                maxWidth: 'min(75%, 560px)',
-                px: 2,
-                py: 1,
-                borderRadius: `${ROUND}px`,
-                ...wordCorners,
-                bgcolor: fill,
-                boxShadow: fromElsewhere ? `inset 0 0 0 1px ${theme.palette.divider}` : 'none',
-                color: mine ? 'primary.contrastText' : 'text.primary',
-                opacity: sending ? 0.6 : 1,
-                transition: theme.transitions.create('opacity'),
-              };
-            }}
-          >
-            {message.replyTo &&
-              <Quote
-                quote={message.replyTo}
-                name={message.replyTo.authorId ? nameOf(message.replyTo.authorId) : ''}
-                mine={mine}
-                onOpen={onOpenQuote}
-              />}
+          <Box sx={bubble(cornersOf('words'))}>
+            {!quoteAlone && quote}
             {message.text &&
               <Typography
                 variant="body1"
