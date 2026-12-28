@@ -13,6 +13,8 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 - A Bluesky chat says it is text only: photos and voice notes aren’t yet
   supported there.
+- The homepage counts people from other servers, not on other servers:
+  those this server knows of.
 
 ## v1.20.0 Birth, 2026-12-27
 
