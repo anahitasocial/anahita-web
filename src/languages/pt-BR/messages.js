@@ -198,6 +198,7 @@ export default {
     asking: 'Pedindo para entrar',
     name: 'Nome',
     namePlaceholder: 'Adicionar um nome',
+    editName: 'Editar nome',
     renamed: 'Nome salvo.',
     notRenamed: 'O nome não foi salvo.',
     photo: 'Foto',

@@ -27,6 +27,9 @@ when it is made. Kept from 2026-11-07; what came before is in the commits.
 
 ### Changed
 
+- A chat's name, in its Details, is text with a pencil for its admins:
+  it opens a field with Cancel and Save, in place of a field always open
+  that saved when you left it. The chat's photo and name sit at the left.
 - A Bluesky chat says it is text only: photos and voice notes aren’t yet
   supported there.
 - The homepage counts people from other servers, not on other servers:

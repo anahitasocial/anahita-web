@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import ButtonBase from '@mui/material/ButtonBase';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
@@ -24,6 +25,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import AddPersonIcon from '@mui/icons-material/PersonAddAlt1Outlined';
 import AdminIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import CopyIcon from '@mui/icons-material/ContentCopy';
+import EditIcon from '@mui/icons-material/EditOutlined';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 import MoreIcon from '@mui/icons-material/MoreVert';
@@ -65,6 +67,7 @@ const Details = ({ chat, onClose, onChange }) => {
   const isMobile = useMediaQuery((theme) => { return theme.breakpoints.down('sm'); });
   const admin = messages.isAdmin(chat);
   const [name, setName] = useState(chat.name || '');
+  const [naming, setNaming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [menu, setMenu] = useState(null);
   const [toRemove, setToRemove] = useState(null);
@@ -90,15 +93,25 @@ const Details = ({ chat, onClose, onChange }) => {
     });
   };
 
+  // The name is text until an admin opens it, then a field with Cancel
+  // and Save; a failed save keeps what they wrote.
   const rename = () => {
     const next = name.trim();
     if (next === (chat.name || '')) {
+      setNaming(false);
       return;
     }
-    act(() => { return api.messages.edit(chat.id, next); }, () => {
-      setName(chat.name || '');
-      failed('messages:details.notRenamed');
-    });
+    act(() => {
+      return api.messages.edit(chat.id, next).then((answer) => {
+        setNaming(false);
+        return answer;
+      });
+    }, () => { failed('messages:details.notRenamed'); });
+  };
+
+  const stopNaming = () => {
+    setName(chat.name || '');
+    setNaming(false);
   };
 
   const photo = (event) => {
@@ -154,7 +167,7 @@ const Details = ({ chat, onClose, onChange }) => {
     </Box>
   ) : (
     <Box sx={{
-      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1, py: 2, px: 2,
+      display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 1, py: 2, px: 2,
     }}
     >
       <Avatar alt="" src={photoURL || undefined} sx={{ width: 96, height: 96 }}>
@@ -194,28 +207,54 @@ const Details = ({ chat, onClose, onChange }) => {
             </MenuItem>
           </Menu>
         </>}
-      {admin ? (
-        <TextField
-          fullWidth
-          size="small"
-          label={i18n.t('messages:details.name')}
-          placeholder={i18n.t('messages:details.namePlaceholder')}
-          value={name}
+      {admin && naming &&
+        <Box sx={{ width: '100%', mt: 1 }}>
+          <TextField
+            fullWidth
+            autoFocus
+            size="small"
+            label={i18n.t('messages:details.name')}
+            placeholder={i18n.t('messages:details.namePlaceholder')}
+            value={name}
+            disabled={busy}
+            onChange={(event) => { setName(event.target.value); }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                rename();
+              } else if (event.key === 'Escape') {
+                event.stopPropagation();
+                stopNaming();
+              }
+            }}
+            slotProps={{ htmlInput: { maxLength: 100 } }}
+          />
+          <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+            <Button fullWidth disabled={busy} onClick={stopNaming}>{i18n.t('actions:cancel')}</Button>
+            <Button
+              fullWidth
+              variant="contained"
+              disabled={busy || name.trim() === (chat.name || '')}
+              onClick={rename}
+            >
+              {i18n.t('actions:save')}
+            </Button>
+          </Box>
+        </Box>}
+      {admin && !naming &&
+        <ButtonBase
+          aria-label={i18n.t('messages:details.editName')}
           disabled={busy}
-          onChange={(event) => { setName(event.target.value); }}
-          onBlur={rename}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              event.preventDefault();
-              event.target.blur();
-            }
+          onClick={() => { setNaming(true); }}
+          sx={{
+            gap: 1, borderRadius: 1, maxWidth: '100%', justifyContent: 'flex-start',
           }}
-          slotProps={{ htmlInput: { maxLength: 100 } }}
-          sx={{ mt: 1, maxWidth: 360 }}
-        />
-      ) : (
-        <Typography variant="subtitle1" component="p">{messages.titleOf(chat)}</Typography>
-      )}
+        >
+          <Typography variant="subtitle1" component="span" noWrap>{messages.titleOf(chat)}</Typography>
+          <EditIcon fontSize="small" color="action" />
+        </ButtonBase>}
+      {!admin &&
+        <Typography variant="subtitle1" component="p">{messages.titleOf(chat)}</Typography>}
     </Box>
   );
 

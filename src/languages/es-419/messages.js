@@ -198,6 +198,7 @@ export default {
     asking: 'Pide unirse',
     name: 'Nombre',
     namePlaceholder: 'Agrega un nombre',
+    editName: 'Editar nombre',
     renamed: 'Nombre guardado.',
     notRenamed: 'No se guardó el nombre.',
     photo: 'Foto',

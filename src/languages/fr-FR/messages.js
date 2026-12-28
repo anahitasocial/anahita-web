@@ -198,6 +198,7 @@ export default {
     asking: 'Demande à rejoindre',
     name: 'Nom',
     namePlaceholder: 'Ajouter un nom',
+    editName: 'Modifier le nom',
     renamed: 'Nom enregistré.',
     notRenamed: 'Le nom n’a pas été enregistré.',
     photo: 'Photo',

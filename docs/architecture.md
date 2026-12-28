@@ -2330,7 +2330,9 @@ wrote what, how messages are run together, is `utils/messages.js`.
    was opened. Leaving a chat of two only takes it off the list: opened
    again from the person it has its history, and writing in it puts it
    back. 8. **Details** (`Details.jsx`), from the chat's header: the
-   chat's photo and name, for its admins to change; its followers, each
+   chat's photo and name, for its admins to change, at the left; the name
+   is text with a pencil until an admin opens it, then a field with Cancel
+   and Save, Enter saving and Escape cancelling; its followers, each
    opening their profile, with Make admin, Remove as admin and Remove for
    an admin; Add people, also on the chat's bar beside its ⋮, for a chat
    of two and for a chat's admins; the people asking to join, with Accept;

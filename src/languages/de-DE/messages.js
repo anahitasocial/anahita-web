@@ -198,6 +198,7 @@ export default {
     asking: 'Möchte beitreten',
     name: 'Name',
     namePlaceholder: 'Namen hinzufügen',
+    editName: 'Namen bearbeiten',
     renamed: 'Name gespeichert.',
     notRenamed: 'Der Name wurde nicht gespeichert.',
     photo: 'Foto',

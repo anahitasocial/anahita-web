@@ -199,6 +199,7 @@ export default {
     asking: 'Asking to join',
     name: 'Name',
     namePlaceholder: 'Add a name',
+    editName: 'Edit name',
     renamed: 'Name saved.',
     notRenamed: 'The name was not saved.',
     photo: 'Photo',
