@@ -7,6 +7,15 @@ the Embryo section under its version and date, and says first which
 Anahita Services releases it works with. Each change adds its line here
 when it is made. Kept from 2026-11-07; what came before is in the commits.
 
+## Embryo
+
+### Changed
+
+- A new message's chime is heard only in the open chat, as the message
+  shows, and no longer from the messages button elsewhere in the app.
+  When the count on that button rises, the open chat shows what is new at
+  once, instead of after up to half a minute.
+
 ## v1.21.1 Birth, 2026-12-28
 
 Works with Anahita Services v1.27.2 or later, as v1.21.0 does.

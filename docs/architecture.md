@@ -2225,9 +2225,11 @@ wrote what, how messages are run together, is `utils/messages.js`.
    never shown (Nobody is tracked).
    **Sounds** (2026-12-27, `utils/messageSounds.js`): a soft tick, one
    880 Hz note, when the server has one's message, and a light rising
-   chime, 1320 then 1760 Hz, when somebody else's arrives in the open
-   chat, or when the count on the messages button rises elsewhere in the
-   app (`Button.jsx`), unless the open chat chimed within the last minute.
+   chime, 1320 then 1760 Hz, when somebody else's shows in the open chat,
+   and nowhere else, so that the chime and the message come together
+   (2026-12-28). When the count on the messages button rises
+   (`Button.jsx`), it tells the open chat (`messages.ARRIVED_EVENT`), which
+   asks for its newest at once instead of waiting for its next turn.
    The browser makes them with the Web Audio API, a sine through a
    low-pass filter with a quick rise and a fade, so there is no recording
    and nothing of anybody else's to license; we tuned them by ear on a

@@ -20,8 +20,7 @@ const SOUNDS = {
   },
 };
 
-// The two together are never heard twice in this long: a chat and the
-// count in the top bar may both learn of one message.
+// Neither is heard twice in this long.
 const AGAIN_MS = 1500;
 
 // On unless turned off, in this browser, from the Messages menu.

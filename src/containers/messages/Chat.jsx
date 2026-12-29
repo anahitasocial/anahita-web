@@ -183,9 +183,13 @@ const Chat = ({
       }
     };
     document.addEventListener('visibilitychange', seen);
+    // The count in the top bar rose: something may be new here.
+    const arrived = () => { beats.current.wake(); };
+    window.addEventListener(messages.ARRIVED_EVENT, arrived);
     return () => {
       beats.current.stop();
       document.removeEventListener('visibilitychange', seen);
+      window.removeEventListener(messages.ARRIVED_EVENT, arrived);
     };
   }, [id]);
 

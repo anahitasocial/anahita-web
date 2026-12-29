@@ -400,7 +400,12 @@ const HEADER_HEIGHT = 73;
 // A chat has ten people at most, the viewer among them (message-service).
 const MOST = 10;
 
+// Sent on the window when the count on the messages button rises, so that
+// an open chat asks for its newest at once (Button.jsx, Chat.jsx).
+const ARRIVED_EVENT = 'anahita-messages-arrived';
+
 export default {
+  ARRIVED_EVENT,
   HEADER_HEIGHT,
   MOST,
   RUN_GAP_MINUTES,
